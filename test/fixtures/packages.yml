@@ -1,40 +1,21 @@
-# == Schema Information
-#
-# Table name: packages
-#
-#  id          :bigint           not null, primary key
-#  created     :datetime
-#  description :string
-#  github_url  :string
-#  name        :string
-#  registered  :boolean
-#  search      :text
-#  slug        :string
-#  stars       :integer
-#  updated     :datetime
-#  website     :string
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#  user_id     :bigint           not null
-#
-# Indexes
-#
-#  index_packages_on_slug     (slug) UNIQUE
-#  index_packages_on_user_id  (user_id)
-#
-# Foreign Keys
-#
-#  fk_rails_...  (user_id => users.id)
-#
-
 one:
-  name: MyString
-  description: MyString
-  readme: MyString
-  stars: 1
+  name: Example
+  slug: example
+  description: Example Julia package
+  search: Example Julia package
+  stars: 4
+  user: one
+  registered: true
+  uuid: 7876af07-990d-54b4-ab0e-23690620f79a
+  repository_url: https://github.com/JuliaLang/Example.jl
+  updated: 2026-01-03
+  created: 2020-01-01
 
 two:
-  name: MyString
-  description: MyString
-  readme: MyString
+  name: Fixture
+  slug: fixture
+  description: Another Julia package
+  search: Another Julia package
   stars: 1
+  user: two
+  registered: false

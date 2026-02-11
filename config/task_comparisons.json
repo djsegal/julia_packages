@@ -1,0 +1,142 @@
+{
+  "differential-equations": {
+    "task": "ODE solvers with events",
+    "title": "Compare ODE solvers with events",
+    "reviewed_on": "2026-12-10",
+    "packages": {
+      "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed": {
+        "name": "OrdinaryDiffEq",
+        "role": "Julia ODE solvers with the SciML callback interface",
+        "passage": "96c9aa6905d01f413fc27d533900ec113f4f9c692f1aeb7bfc57087b97d9541d"
+      },
+      "c3572dad-4567-51f8-b174-8c6c989267f4": {
+        "name": "Sundials",
+        "role": "SUNDIALS library wrapper with the SciML callback interface",
+        "passage": "ec22aa3911cde9be41ac7e50cf3da7d64e795917f7ba6687310c57ab8d8c2a3c"
+      }
+    }
+  },
+  "numerical-linear-algebra": {
+    "task": "sparse linear systems",
+    "title": "Compare ways to solve a sparse linear system",
+    "reviewed_on": "2026-12-10",
+    "packages": {
+      "37e2e46d-f89d-539d-b4ee-838fcccc9c8e": {
+        "name": "LinearAlgebra",
+        "role": "Built-in sparse matrix solve by dispatch on the matrix type",
+        "julia_version": "1.13.5",
+        "anchor": "Base.:%5C-Tuple%7BAbstractMatrix%2C%20AbstractVecOrMat%7D"
+      },
+      "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae": {
+        "name": "LinearSolve",
+        "role": "Solver interface with explicit sparse factorization selection",
+        "passage": "39be6a1e365330e69c44e287e083b73b46bd72075df15f62bdcd12ee1d9e84ce"
+      }
+    }
+  },
+  "scientific-file-formats": {
+    "packages": {
+      "30363a11-5582-574a-97bb-aa9a979735b9": {
+        "name": "NetCDF",
+        "passage": "382a6a6400d4255ab576122a35a9a1671086bf4db86833fcc9e38735e342832a",
+        "path": "src/NetCDF.jl",
+        "proof_lines": [
+          1039,
+          1061
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Reads a named variable directly with start and count for dimension slices",
+        "source": "https://storage.julialang.net/package/30363a11-5582-574a-97bb-aa9a979735b9/853b381b2164bbe980b94e8411324a6b3b811dd6",
+        "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+        "version": "0.12.2"
+      },
+      "85f8d34a-cbdd-5861-8df4-14fed0d494ab": {
+        "name": "NCDatasets",
+        "passage": "0b9520a21df8b66a7252ec1d72859f83c8d6d552a39f61d22a46b8a1de58e3af",
+        "path": "src/dataset.jl",
+        "proof_lines": [
+          242,
+          252
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Opens a dataset and accesses named variables by array indexing",
+        "source": "https://storage.julialang.net/package/85f8d34a-cbdd-5861-8df4-14fed0d494ab/ffef6cf90302171ab0dc7204a5582830435f167f",
+        "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+        "version": "0.14.16"
+      }
+    },
+    "reviewed_on": "2026-12-10",
+    "task": "Read a NetCDF variable",
+    "title": "Compare NetCDF readers"
+  },
+  "tabular-formats": {
+    "packages": {
+      "626c502c-15b0-58ad-a749-f091afb673ae": {
+        "name": "Parquet",
+        "passage": "ad0130f2fa3dbe32ad5620b3a826b1151798ba0e7cf811651f4cbfeab06e270d",
+        "path": "src/simple_reader.jl",
+        "proof_lines": [
+          14,
+          26
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Reads a single file or a directory dataset into a Tables.jl-compatible object",
+        "source": "https://storage.julialang.net/package/626c502c-15b0-58ad-a749-f091afb673ae/b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "version": "0.8.6"
+      },
+      "98572fba-bba0-415d-956f-fa77e587d26d": {
+        "name": "Parquet2",
+        "passage": "0ec0659f6bd6f5a23f4d68785df693a2dcc02200a1287ae0d7232149393dae08",
+        "path": "src/dataset.jl",
+        "proof_lines": [
+          110,
+          116
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Opens a dataset from a path, IO stream, or byte buffer",
+        "source": "https://storage.julialang.net/package/98572fba-bba0-415d-956f-fa77e587d26d/aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+        "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+        "version": "0.2.37"
+      }
+    },
+    "reviewed_on": "2026-12-10",
+    "task": "Open a Parquet-backed table",
+    "title": "Compare Parquet table readers"
+  },
+  "orbital-dynamics": {
+    "task": "Convert orbital elements and Cartesian states",
+    "title": "Compare orbital state conversions",
+    "reviewed_on": "2026-12-10",
+    "packages": {
+      "27fb9038-6a9d-4e07-8d5d-d0805b53c4cb": {
+        "name": "AstroCoords",
+        "path": "docs/src/coordinates/GEqOE.md",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "source": "https://github.com/HAMMERHEAD-Space/AstroCoords.jl/blob/2e52c321b694a85a5659d407147fff865c201afb/docs/src/coordinates/GEqOE.md#L41-L52",
+        "tree": "abf2d3a438173ffefee1591bfc4721a92156235b",
+        "version": "0.4.3",
+        "passage": "69b735ada68f867f6b4f20a493dd2e423e1422aeb6543a4d333ad5ea18bc1b0a",
+        "proof_lines": [
+          38,
+          52
+        ],
+        "role": "Converts a Cartesian position and velocity to generalized equinoctial elements and back, with an explicit disturbing-potential setting"
+      },
+      "9e17983a-0463-41a7-9a16-1682db6d8b66": {
+        "name": "SatelliteToolboxBase",
+        "path": "src/orbit/kepler_to_sv.jl",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "source": "https://storage.julialang.net/package/9e17983a-0463-41a7-9a16-1682db6d8b66/e9389ac10fda577ff2d971bb683f7d37f6419ee3",
+        "tree": "e9389ac10fda577ff2d971bb683f7d37f6419ee3",
+        "version": "2.1.0",
+        "passage": "9c207fdec25c747810ea6e74713354137a73c7ce95eb7db3c160ed512faabf1d",
+        "proof_lines": [
+          9,
+          27
+        ],
+        "role": "Converts elliptical Keplerian elements to an orbit state vector with an optional gravitational parameter"
+      }
+    }
+  }
+}

@@ -53,7 +53,7 @@ class SuggestionsController < ApplicationController
     cur_params = suggestion_params
     cur_params.delete_if { |k, v| !v.present? }
 
-    @package = Package.friendly.find(cur_params[:package_slug])
+    @package = Package.find_permalink!(cur_params[:package_slug])
     cur_params[:package_slug] = @package.slug
 
     suggestion_dict = {

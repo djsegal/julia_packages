@@ -1,0 +1,73 @@
+{
+  "tested_pins": {
+    "rails": "23c5c57504ef35cadb7ced3a30fa0268dbbd045c",
+    "julia": "8fa185a938f7ae944ae5847661e5c7628f96507d"
+  },
+  "web": {
+    "aliases": 368,
+    "legacy": 1040,
+    "verified": 28467,
+    "passages": 35986,
+    "passage_packages": 105
+  },
+  "browser": {
+    "checks": 216,
+    "per_engine": {
+      "chromium": 72,
+      "firefox": 72,
+      "webkit": 72
+    },
+    "versions": {
+      "chromium": "158.0.8127.108",
+      "firefox": "159.0",
+      "webkit": "27.2"
+    },
+    "widths": [
+      1280,
+      390,
+      320
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "suites": {
+    "rails_tests": 19,
+    "rails_assertions": 111,
+    "rails_system_tests": 1,
+    "rails_system_assertions": 4,
+    "python_tests": 12,
+    "julia_assertions": 8
+  },
+  "replay": {
+    "alias_imports": 2,
+    "aliases_retained": 368,
+    "unresolved_retained": 1040,
+    "prior_label_uuids_byte_identical": 260
+  },
+  "data_stream": {
+    "catalog_uuids": 28467,
+    "delta_operations": 3956,
+    "matching_downstream_references": 2
+  },
+  "mcp": {
+    "sdk": "1.26.0",
+    "protocol": "2025-11-25",
+    "tools": [
+      "compare",
+      "get_example",
+      "get_package",
+      "search"
+    ],
+    "snapshot": "558a592af5c414bb22f75a69b6b9b92d6aef5177cdc84faeca1f47081212e574",
+    "shared_downstream_count": 2,
+    "parquet_source_count": 1
+  },
+  "refresh_recovery": {
+    "cause": "An upstream README had an unresolved Markdown footnote.",
+    "changed_blobs_on_recovery": 1538,
+    "escaped_plain_text_fallbacks": 1
+  },
+  "first_tranche_receipt_test": "synthetic 20-attempt receipt passed phase, elapsed, and allocated byte checks"
+}

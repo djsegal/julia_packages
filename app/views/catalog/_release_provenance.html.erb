@@ -1,0 +1,25 @@
+<section aria-labelledby="release-source" class="mt-5 rounded-lg border border-panel-boundary px-4 py-4">
+  <h2 id="release-source" class="text-lg font-semibold">Release provenance</h2>
+  <% if registry["archive"].present? %>
+    <p class="mt-2 break-all text-sm">Registry archive <code><%= registry["archive"] %></code></p>
+    <p class="mt-1 break-all text-sm">Registry archive SHA-256 <code><%= registry["sha256"] %></code></p>
+  <% end %>
+  <% observations.each do |observation| %>
+    <div class="mt-3 border-t border-list-divider pt-3 text-sm">
+      <% stamp = Time.iso8601(observation.fetch("observed_at")).utc %>
+      <% if observation["status"] == "verified_exact_tree" %>
+        <p><%= link_to "Verified package-server archive", observation["source"], class: "text-indigo-700 underline" %> ·
+          <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
+        <p class="mt-1 break-all">Source archive SHA-256 <code><%= observation["archive_sha256"] %></code></p>
+      <% elsif observation["status"] == "exact_tree_uuid_matched" %>
+        <p><%= link_to "Verified tagged Project.toml", observation["project"], class: "text-indigo-700 underline" %> ·
+          <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
+        <p class="mt-1 break-all">Source commit <code><%= observation["commit"] %></code></p>
+        <p class="mt-1">Package-server observation returned HTTP 404.</p>
+      <% end %>
+    </div>
+  <% end %>
+  <% if observations.empty? %>
+    <p class="mt-2 text-sm text-gray-700">Exact source verification is pending.</p>
+  <% end %>
+</section>

@@ -1,0 +1,124 @@
+{
+  "snapshot": "7268c2c6791e999acec0d1ab2419e917212af9f0cb4f69158eb6eefea27d78ca",
+  "descriptions_verified_in_html_and_uuid_api": 26,
+  "stdlib_cursor_uuids": 62,
+  "tombstoned_uuids_absent_in_api": 23,
+  "verified_snapshot_files": 3,
+  "reviewed_comparison_pairs": 2,
+  "rails_tests": {
+    "tests": 21,
+    "assertions": 143
+  },
+  "python_tests": 16,
+  "julia_assertions": 8,
+  "mcp": {
+    "sdk": "1.26.0",
+    "protocol": "2025-11-25",
+    "verified_calls": 6
+  },
+  "browser": [
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "theme": "light",
+      "status": "passed"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "theme": "dark",
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "theme": "dark",
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 1280,
+      "theme": "dark",
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "theme": "light",
+      "status": "passed"
+    }
+  ],
+  "accessibility": {
+    "axe_version": "4.14.1",
+    "scoped_scans": 36,
+    "scoped_violations": 0,
+    "follow_up_readmes": [
+      "ForwardDiff",
+      "NCDatasets"
+    ],
+    "wrap_css_served": true,
+    "follow_up_post_fix_browser_verified": false
+  },
+  "search": {
+    "fresh_baseline": {
+      "task": {
+        "total": 10,
+        "top_five": 2,
+        "cited_top_five": 0,
+        "median_ms": 1705.55
+      },
+      "symbol": {
+        "total": 4,
+        "top_five": 1,
+        "cited_top_five": 1,
+        "median_ms": 1006.85
+      },
+      "alternatives": {
+        "total": 3,
+        "top_five": 0,
+        "cited_top_five": 0,
+        "median_ms": 1334.2
+      }
+    },
+    "fresh_final": {
+      "task": {
+        "total": 10,
+        "top_five": 2,
+        "cited_top_five": 0,
+        "median_ms": 169.3
+      },
+      "symbol": {
+        "total": 4,
+        "top_five": 1,
+        "cited_top_five": 1,
+        "median_ms": 546.15
+      },
+      "alternatives": {
+        "total": 3,
+        "top_five": 0,
+        "cited_top_five": 0,
+        "median_ms": 124.8
+      }
+    },
+    "predecessor_final": {
+      "task": {
+        "total": 10,
+        "top_five": 1,
+        "cited_top_five": 0,
+        "median_ms": 57.5
+      },
+      "symbol": {
+        "total": 4,
+        "top_five": 3,
+        "cited_top_five": 3,
+        "median_ms": 158.95
+      },
+      "alternatives": {
+        "total": 3,
+        "top_five": 1,
+        "cited_top_five": 0,
+        "median_ms": 45.1
+      }
+    }
+  }
+}

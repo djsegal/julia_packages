@@ -1,0 +1,39 @@
+<section aria-labelledby="project-declarations" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 sm:px-7">
+  <h2 id="project-declarations" class="text-lg font-semibold text-gray-900">Declared dependencies</h2>
+  <p class="mt-2 text-sm text-gray-700">
+    <%= link_to declaration["path"], declaration["source"], class: "text-indigo-700 underline" %>
+    <% if declaration["julia_version"] %> · Shipped in Julia <%= declaration["julia_version"] %><% end %>
+    <% if declaration["version"] %> · Package version <%= declaration["version"] %><% end %>
+    · <code class="break-all"><%= declaration["revision"] %></code>
+  </p>
+  <% maps = declaration.values_at("deps", "weakdeps").map { |entries| entries || {} } %>
+  <% packages = Package.where(uuid: maps.flat_map(&:values).uniq).index_by(&:uuid) %>
+  <% maps.zip(["Direct", "Weak"]).each do |entries, kind| %>
+    <h3 class="mt-4 font-medium"><%= kind %> dependencies</h3>
+    <% if entries.empty? %>
+      <p class="mt-1 text-sm text-gray-700">None declared.</p>
+    <% else %>
+      <ul class="mt-1 space-y-1 break-all text-sm">
+        <% entries.sort.each do |name, uuid| %>
+          <li>
+            <% if (package = packages[uuid]) %>
+              <%= link_to name, pkg_path(package), class: "text-indigo-700 underline" %>
+            <% else %>
+              <%= name %> · Unresolved
+            <% end %>
+            · <code><%= uuid %></code>
+            <% if (compat = declaration.dig("compat", name)) %> · <%= compat %><% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+  <% if (extensions = declaration["extensions"]).present? %>
+    <h3 class="mt-4 font-medium">Extension triggers</h3>
+    <ul class="mt-1 space-y-1 text-sm">
+      <% extensions.sort.each do |name, triggers| %>
+        <li><%= name %> · <%= Array(triggers).join(" and ") %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

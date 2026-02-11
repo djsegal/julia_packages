@@ -1,0 +1,126 @@
+<% content_for :page_title, "Compare Julia packages" %>
+<main class="mx-auto max-w-5xl px-4 py-8 sm:px-8">
+  <nav class="mb-6 flex gap-4 text-sm text-indigo-700">
+    <%= link_to "JuliaPackages", root_path, class: "underline" %>
+    <%= link_to "Packages", packages_path, class: "underline" %>
+    <% if @comparison_topic %>
+      <% topic_filters = params.permit(:sort, :order, :search, :s, :since, :min_stars, :registration, :depth, :page).to_h %>
+      <%= link_to @comparison_topic.name, cat_path(@comparison_topic, **topic_filters.symbolize_keys), class: "underline" %>
+    <% end %>
+  </nav>
+  <h1 class="text-3xl font-semibold text-gray-900">Compare packages</h1>
+  <% if @comparison_topic && @comparison.all? %>
+    <details class="mt-4">
+      <summary class="cursor-pointer text-sm font-medium text-indigo-700">Compare a different pair</summary>
+  <% else %>
+    <p class="mt-2 text-gray-700">Enter a package name, UUID, or path like /p/example.</p>
+  <% end %>
+  <%= form_with url: compare_path, method: :get, class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
+    <%= form.hidden_field :topic, value: @comparison_topic.slug if @comparison_topic %>
+    <% %i[left right].each_with_index do |side, index| %>
+      <div class="min-w-0 flex-1 basis-52">
+        <%= form.label side, "Package #{index + 1}", class: "mb-1 block text-sm font-medium" %>
+        <%= form.text_field side, value: @requested[index], required: true, maxlength: 200,
+                            class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+      </div>
+    <% end %>
+    <div class="min-w-0 flex-1 basis-52">
+      <%= form.label :task, "Task (optional)", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :task, value: @task, maxlength: 200,
+                          class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+    </div>
+    <%= form.submit "Compare", class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
+  <% end %>
+  <% if @comparison_topic && @comparison.all? %>
+    </details>
+  <% end %>
+  <% @comparison.each_with_index do |package, index| %>
+    <% if (choices = @comparison_choices[index]) %>
+      <p class="text-gray-700">Choose an identity for package <%= index + 1 %>.</p>
+      <ul class="mt-1 mb-4 space-y-1 break-all text-sm">
+        <% choices.each do |choice| %>
+          <% values = @requested.dup %>
+          <% values[index] = choice["uuid"] || "/p/#{choice['slug']}" %>
+          <li><%= link_to [choice["name"], choice["repository_url"], choice["uuid"]].compact.join(" · "),
+                          compare_path(left: values[0], right: values[1], task: @task, topic: @comparison_topic&.slug),
+                          class: "text-indigo-700 underline" %></li>
+        <% end %>
+      </ul>
+    <% elsif package.nil? && @requested[index].present? %>
+      <p class="text-gray-700">Package <%= index + 1 %> could not be resolved. <%= link_to "Search the catalog", packages_path(search: @requested[index]), class: "text-indigo-700 underline" %></p>
+    <% end %>
+  <% end %>
+  <% if @comparison.all? %>
+    <div class="mt-4 overflow-hidden rounded-lg border border-panel-boundary">
+      <table class="block w-full border-collapse text-sm sm:table" role="table" aria-label="Package comparison">
+        <thead class="block sm:table-header-group" role="rowgroup">
+          <tr class="grid grid-cols-2 bg-gray-100 text-left sm:table-row" role="row">
+            <th scope="col" class="sr-only sm:not-sr-only sm:p-3" role="columnheader">Field</th>
+            <% @comparison.each do |package| %>
+              <th scope="col" class="min-w-0 break-words p-3 sm:w-2/5" role="columnheader"><%= link_to package[:name], package[:url], class: "text-indigo-700 underline" %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody class="block sm:table-row-group" role="rowgroup">
+          <% if @task %>
+            <tr class="grid grid-cols-2 border-b border-list-divider sm:table-row" role="row">
+              <th scope="row" class="col-span-2 break-words px-3 pt-3 text-left align-top sm:p-3" role="rowheader">Release evidence for <%= @task %></th>
+              <% @comparison.each do |package| %>
+                <td class="min-w-0 break-words p-3 align-top" role="cell">
+                  <% if (evidence = package[:task_evidence]) %>
+                    <p class="font-medium"><%= evidence["role"] %></p>
+                    <% if evidence["kind"] == "official_manual" %>
+                      <%= link_to "Julia #{evidence['julia_version']} manual", evidence["url"], class: "mt-2 block text-indigo-700 underline" %>
+                      <%= link_to "Exact shipped source", evidence["source"], class: "mt-1 block text-indigo-700 underline" %>
+                    <% else %>
+                      <% unless evidence["role"] %>
+                        <p class="whitespace-pre-wrap"><%= truncate(evidence["excerpt"].gsub(/!?\[([^\]]+)\]\s*\([^)]+\)/, '\1'), length: 240, separator: " ") %></p>
+                      <% end %>
+                      <%= link_to "#{evidence["version"]} · #{evidence["path"]}:#{evidence["first_line"]}", evidence["url"],
+                                  class: "mt-2 block break-all text-indigo-700 underline" %>
+                      <% if (proof = evidence["proof_lines"]) %>
+                        <%= link_to "Release source, lines #{proof.join('–')}", evidence["proof_source"], class: "mt-1 block text-indigo-700 underline" %>
+                      <% end %>
+                    <% end %>
+                    <% if (reviewed = evidence["reviewed_on"]) %>
+                      <p class="mt-1 text-xs text-gray-600">Reviewed <time datetime="<%= reviewed %>"><%= reviewed %></time></p>
+                    <% end %>
+                  <% else %>
+                    Unknown
+                  <% end %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+          <% fields = {
+            "Purpose" => ->(p) { p[:description] },
+            "Registry" => ->(p) { p[:registry_names].join(", ").presence || ("No registry entry" if p[:stdlib]) },
+            "Shipped with Julia" => ->(p) { p.dig(:stdlib, "julia_version") || ("Separate installation" if @comparison.any? { |entry| entry[:stdlib] }) },
+            "Selected registry version" => ->(p) { p[:latest_version] },
+            "Repository subdirectory" => ->(p) { p[:subdir] },
+            "License declaration" => ->(p) { p[:license] unless p[:license] == "NOASSERTION" },
+            "Documentation" => ->(p) { link_to("Manual", p[:documentation], class: "text-indigo-700 underline") if p[:documentation] },
+            "Homepage" => ->(p) { link_to("Project homepage", p[:homepage], class: "text-indigo-700 underline") if p[:homepage] },
+            "Local build observation" => ->(p) { p[:build]&.then { |b| [b["version"], "Julia #{b["julia"]}", b["platform"],
+              {"exact_tree_matched" => "Exact tree", "version_only" => "Version-level", "tree_conflict" => "Different tree"}[p[:build_source_scope]],
+              (b["load"] ? "Load passed" : b["failure_class"] unless p[:build_source_scope] == "tree_conflict")].compact.join(" · ") } },
+            "Direct dependents in catalog" => ->(p) { p[:direct_dependents] },
+            "UUID" => ->(p) { p[:uuid] }
+          } %>
+          <% fields.each do |label, value| %>
+            <% cells = @comparison.map { |package| value.call(package) } %>
+            <% next if cells.none? { |cell| cell.present? } %>
+            <tr class="grid grid-cols-2 border-b border-list-divider last:border-b-0 sm:table-row" role="row">
+              <th scope="row" class="col-span-2 px-3 pt-3 text-left align-top sm:p-3" role="rowheader"><%= label %></th>
+              <% cells.each do |cell| %>
+                <td class="min-w-0 break-words p-3 align-top" role="cell"><%= cell.presence || "Unknown" %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <%= link_to "Comparison JSON", "/api/v1/compare?#{request.query_parameters.slice('left', 'right', 'task', 'topic').to_query}",
+                class: "mt-4 inline-block text-sm text-indigo-700 underline" %>
+  <% end %>
+</main>

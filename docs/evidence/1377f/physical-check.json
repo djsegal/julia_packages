@@ -1,0 +1,119 @@
+{
+  "observed_at": "2026-12-10T20:24:53.798605+00:00",
+  "catalog_uuids": 28467,
+  "mirror": {
+    "by_host": {
+      "codeberg.org": {
+        "eligible": 10,
+        "verified_bare": 9
+      },
+      "git.noc.ruhr-uni-bochum.de": {
+        "eligible": 1,
+        "verified_bare": 1
+      },
+      "git.sr.ht": {
+        "eligible": 2,
+        "verified_bare": 2
+      },
+      "github.com": {
+        "eligible": 15840,
+        "verified_bare": 5043
+      },
+      "gitlab.com": {
+        "eligible": 88,
+        "verified_bare": 0
+      },
+      "gitlab.emse.fr": {
+        "eligible": 1,
+        "verified_bare": 0
+      },
+      "gitlab.esa.int": {
+        "eligible": 3,
+        "verified_bare": 0
+      },
+      "gitlab.git.nrw": {
+        "eligible": 1,
+        "verified_bare": 0
+      },
+      "gitlab.gwdg.de": {
+        "eligible": 4,
+        "verified_bare": 0
+      },
+      "gitlab.stce.rwth-aachen.de": {
+        "eligible": 3,
+        "verified_bare": 0
+      },
+      "repos.wias-berlin.de": {
+        "eligible": 1,
+        "verified_bare": 0
+      }
+    },
+    "distinct_recovered_trees": 113,
+    "eligible": 15954,
+    "inventory": "registry-v3.jsonl",
+    "release_recovery_outcomes": {
+      "compressed_size_limit": 1,
+      "http_404": 2,
+      "verified_exact_tree": 118
+    },
+    "verified_bare": 5055,
+    "verified_releases": 113
+  },
+  "build": {
+    "counts": {
+      "install_passed": 1,
+      "load_passed": 1,
+      "observed": 1,
+      "outside_queue": 1,
+      "pending": 16416,
+      "precompile_passed": 1,
+      "queued": 16417
+    },
+    "first_tranche": null,
+    "julia": "1.13.5",
+    "last_receipt_at": "2026-12-10T15:58:47.716573+00:00",
+    "queue": "build-queue.tsv"
+  },
+  "discovery": {
+    "codeberg": {
+      "last_observed_at": "2026-12-10T20:13:01.203792+00:00",
+      "partitions": {
+        "http_429": 1
+      },
+      "retries": [
+        {
+          "next_page": 1,
+          "partition": "codeberg-.jl",
+          "retry_after": 1796935381.201489,
+          "status": "http_429"
+        }
+      ]
+    },
+    "github": {
+      "last_observed_at": "2026-12-10T19:38:41.262372+00:00",
+      "partitions": {
+        "pages_observed": 188,
+        "split_by_date": 140,
+        "split_by_size": 30
+      },
+      "retries": []
+    },
+    "gitlab": {
+      "last_observed_at": "2026-12-10T20:13:00.883030+00:00",
+      "partitions": {
+        "page_observed": 1,
+        "terminal_page_observed": 1
+      },
+      "retries": []
+    }
+  },
+  "free_bytes": 782360809472,
+  "floor_bytes": 50000000000,
+  "worker_stop_bytes": 52000000000,
+  "first_pass_gate": {
+    "state": "running",
+    "first_pass_finished": false
+  },
+  "first_tranche_observed": false,
+  "julia_processes_at_landing": 0
+}

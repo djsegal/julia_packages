@@ -10,7 +10,11 @@
 
 <% else %>
 
-  <ul style="max-height: 45vh; overflow-y: scroll;">
+  <% unless cur_dependencies.any?(&:last) %>
+    <p class="direct-dependencies-empty px-6 py-3.5 text-gray-500">No direct packages found.</p>
+  <% end %>
+
+  <ul id="<%= more_param %>-packages" class="max-h-[45vh] overflow-y-auto">
 
     <% has_shallow = false %>
 
@@ -24,7 +28,7 @@
         end
       %>
 
-      <li class="<%= tmp_class %> <%= 'cs-deep' unless cur_shallow %>">
+      <li class="<%= tmp_class %> <%= 'transitive-package' unless cur_shallow %>">
         <%= link_to pkg_path(cur_dependency), class: "block hover:bg-gray-50 focus:outline-none focus:bg-gray-50 transition duration-150 ease-in-out" do %>
           <div class="px-4 py-4 flex items-center sm:px-6">
             <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">

@@ -1,0 +1,11 @@
+query	useful_slugs
+DataFrames.select!	dataframes
+CSV.File	csv
+Makie.Figure	makie
+LinearAlgebra.mul!	linearalgebra
+solve!	scimlbase,linearsolve,ordinarydiffeq,differentialequations,nlsolve
+@variable	jump
+alternatives to DataFrames	juliadb,typedtables,indexedtables,polars,flexijoins,tablature
+alternatives to Plots	makie,gadfly,vegalite,plotlyjs,unicodeplots,gr,pgfplotsx
+ODE solvers with events	ordinarydiffeq,differentialequations,sundials
+CSV readers with streaming	csv,csvfiles,delimitedfiles

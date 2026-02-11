@@ -1,0 +1,15 @@
+query	known_target_slugs	baseline_matches	loaded_matches
+stiff differential equations	dassl,delaydiffeq,ordinarydiffeq,ordinarydiffeqbdf,ordinarydiffeqrosenbrock,sundials	/p/delaydiffeq	/p/dassl
+read csv missing values	csv,csvfiles		
+linear mixed models	metida,mixedmodels,mixedmodelsim	/p/mixedmodels	
+automatic differentiation	differentiationinterface,diffractor,enzyme,finitediff,forwarddiff,reversediff,zygote		/p/enzyme,/p/forwarddiff
+sparse linear solve	iterativesolvers,klu,krylov,linearsolve,pardiso,sparsearrays		
+read netcdf	ncdatasets,netcdf		
+fourier transform	abstractffts,dsp,fasttransforms,fftw,nfft		/p/nfft
+sparse jacobian	differentiationinterface,finitediff,forwarddiff,sparsedifftools,sparsematrixcolorings	/p/sparsedifftools	/p/sparsematrixcolorings,/p/sparsedifftools
+bayesian inference	bayesbase,dynamicppl,gen,soss,stan,stansample,turing		
+integer programming	cbc,cplex,glpk,gurobi,highs,jump,scip		
+survival analysis	survival,survivalmodels	/p/survival	/p/survival
+write parquet	parquet,parquet2	/p/parquet	/p/parquet
+parallel hdf5	hdf5,mpihdf5		
+spectral clustering	clustering,graphs,spectralclustering	/p/spectralclustering	/p/spectralclustering

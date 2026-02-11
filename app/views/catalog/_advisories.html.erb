@@ -1,0 +1,16 @@
+<section aria-labelledby="advisories" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 sm:px-7">
+  <h2 id="advisories" class="text-lg font-semibold text-gray-900">Julia security advisories</h2>
+  <p class="mt-2 text-sm text-gray-700">
+    General release <%= observation[:version] %> · <%= link_to "Julia OSV feed", observation[:source], class: "text-indigo-700 underline" %>
+    · <time datetime="<%= observation[:observed_at] %>"><%= observation[:observed_at].first(10) %></time>
+  </p>
+  <% if observation[:advisories].empty? %>
+    <p class="mt-2 text-sm text-gray-700">No published advisory in this feed snapshot matched this release.</p>
+  <% else %>
+    <ul class="mt-2 space-y-1 text-sm">
+      <% observation[:advisories].each do |advisory| %>
+        <li><%= link_to advisory["id"], advisory["source"], class: "text-indigo-700 underline" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -60,7 +60,7 @@
           <%= suggestion.created_at.in_time_zone("Central Time (US & Canada)").strftime "%m/%d/%y" %>
         </td>
         <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 font-medium text-gray-900">
-          <%= link_to Package.friendly.find(suggestion.package_slug).name, pkg_path(suggestion.package_slug) %>
+          <%= link_to Package.find_permalink!(suggestion.package_slug).name, pkg_path(suggestion.package_slug) %>
         </td>
         <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500">
           <%= link_to Category.friendly.find(suggestion.category_slug).name, cat_path(suggestion.category_slug) %>

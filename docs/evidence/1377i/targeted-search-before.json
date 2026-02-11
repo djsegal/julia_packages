@@ -1,0 +1,184 @@
+[
+  {
+    "intent": "scientific_task",
+    "query": "transformation between orbital elements and Cartesian state vectors",
+    "useful_any_of": "AstroCoords,SatelliteToolboxTransformations,SatelliteToolboxBase",
+    "target_basis": "Coordinate transformations in pinned docs",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.739,
+    "top": [
+      [
+        "CelestialMechanics",
+        "Package text match"
+      ],
+      [
+        "Lambert",
+        "Package text match"
+      ],
+      [
+        "SLCE",
+        "Package text match"
+      ]
+    ],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "estimate the distribution of power spectral density in seismic traces",
+    "useful_any_of": "SeisPDF",
+    "target_basis": "Seismic spectral-density examples in pinned guide",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.741,
+    "top": [],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "simulate noise-induced tipping in an evolving dynamical system",
+    "useful_any_of": "CriticalTransitions",
+    "target_basis": "Critical transitions README scope",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.14,
+    "top": [],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "use discrete state-space phase type probability distributions",
+    "useful_any_of": "PhaseTypeDistributions",
+    "target_basis": "Phase-type distribution README",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.157,
+    "top": [
+      [
+        "SymbolicInference",
+        "Package text match"
+      ]
+    ],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "build Petri net reaction models and simulate them as ordinary differential equations",
+    "useful_any_of": "Petri,AlgebraicPetri",
+    "target_basis": "Petri net and ODE documentation",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.07,
+    "top": [],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "grid-based electrical impedance tomography inverse problem",
+    "useful_any_of": "ModularEITGridap,ModularEIT",
+    "target_basis": "EIT backend module documentation",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.053,
+    "top": [],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "work with centripetal Catmull Rom spline interpolation",
+    "useful_any_of": "CatmullRom",
+    "target_basis": "Catmull\u2013Rom README",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.175,
+    "top": [],
+    "hit": false
+  },
+  {
+    "intent": "scientific_task",
+    "query": "iterate over a large sparse array of arbitrary dimension",
+    "useful_any_of": "NDimensionalSparseArrays,SparseArrayKit,SparseArraysCOO",
+    "target_basis": "Arbitrary-dimensional sparse array README",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.2,
+    "top": [
+      [
+        "NLsolve",
+        "Package text match"
+      ],
+      [
+        "NTL",
+        "Package text match"
+      ],
+      [
+        "MixedComplementarityProblems",
+        "Package text match"
+      ],
+      [
+        "SparsifyAndSweep",
+        "Package text match"
+      ],
+      [
+        "Asap",
+        "Package text match"
+      ]
+    ],
+    "hit": false
+  },
+  {
+    "intent": "software_task",
+    "query": "call my Julia functions from LabVIEW over ZeroMQ",
+    "useful_any_of": "LVServer,LabVIEW0",
+    "target_basis": "LabVIEW server declaration",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.066,
+    "top": [
+      [
+        "LabVIEW0",
+        "Package text match"
+      ]
+    ],
+    "hit": true
+  },
+  {
+    "intent": "software_task",
+    "query": "bundle Julia project dependencies for an air-gapped machine",
+    "useful_any_of": "DepotDelivery,PackageCompiler",
+    "target_basis": "Air-gapped deployment documentation",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.065,
+    "top": [
+      [
+        "CoherentSearch",
+        "Package text match"
+      ]
+    ],
+    "hit": false
+  },
+  {
+    "intent": "software_task",
+    "query": "stream decompression of data in the Zstandard format",
+    "useful_any_of": "ZstdInflate,CodecZstd,ChunkCodecLibZstd",
+    "target_basis": "Exact Zstandard README and established codecs",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.087,
+    "top": [
+      [
+        "Zstandard",
+        "Package text match"
+      ],
+      [
+        "BeveFormat",
+        "Package text match"
+      ],
+      [
+        "ZstdInflate",
+        "Package text match"
+      ]
+    ],
+    "hit": true
+  },
+  {
+    "intent": "software_task",
+    "query": "measure execution with Intel VTune instrumentation and tracing",
+    "useful_any_of": "IntelITT,IntelITTAPI",
+    "target_basis": "Pinned interface and profiling README",
+    "snapshot": "e389300f306dedb1798ae3b302bcd26ed24c42db44a618b7ff89ff75678e96b4",
+    "seconds": 0.104,
+    "top": [],
+    "hit": false
+  }
+]

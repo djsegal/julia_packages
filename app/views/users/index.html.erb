@@ -1,6 +1,6 @@
 <p id="notice"><%= notice %></p>
 
-<div class="h-screen flex overflow-hidden bg-gray-100" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
+<div class="cs-index-shell" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
 
   <%= render partial: 'layouts/index_sidebar' %>
 
@@ -17,7 +17,7 @@
 
             <div class="bg-white px-4 py-6 sm:px-6">
               <h1 class="text-xl leading-6 text-gray-700">
-                Package Developers
+                Repository namespaces
               </h1>
             </div>
 

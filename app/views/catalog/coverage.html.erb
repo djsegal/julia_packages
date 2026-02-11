@@ -1,0 +1,101 @@
+<% content_for :page_title, "Catalog coverage" %>
+<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+  <nav class="mb-6 flex flex-wrap gap-4 text-sm">
+    <%= link_to "JuliaPackages", root_path, class: "text-indigo-700 underline" %>
+    <%= link_to "Packages", packages_path, class: "text-indigo-700 underline" %>
+    <%= link_to "Coverage JSON", "/api/v1/coverage", class: "text-indigo-700 underline" %>
+  </nav>
+  <h1 class="text-3xl font-semibold text-gray-900">Catalog coverage</h1>
+  <% if (observed = @coverage["observed_at"]) %>
+    <p class="mt-2 text-gray-700">Observed <time datetime="<%= observed %>"><%= Time.iso8601(observed).utc.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
+  <% end %>
+  <% counts = @coverage.fetch("packages_by_host") %>
+  <% mirror = @coverage["mirror"] || {} %>
+  <% build = @coverage.dig("build", "counts") || {} %>
+  <dl class="my-6 grid grid-cols-2 gap-3 sm:gap-4">
+    <% {
+      "Registered UUIDs" => counts.fetch("registered").values.sum,
+      "Verified unregistered UUIDs" => counts.fetch("unregistered").values.sum,
+      "Standard library UUIDs" => @coverage.dig("evidence_coverage", "standard_library"),
+      "Shipped without a registry entry" => counts.fetch("stdlib_only", {}).values.sum,
+      "Registry identities" => @coverage.fetch("registry_identities"),
+      "Legacy web listings awaiting UUID verification" => @coverage.fetch("legacy_web_rows"),
+      "Verified bare histories" => (number_with_delimiter(mirror["verified_bare"]) + " of " + number_with_delimiter(mirror["eligible"]) if mirror["eligible"]),
+      "Exact releases recovered from package storage" => mirror["verified_releases"],
+      "Queued release observations" => (number_with_delimiter(build.fetch("observed", 0)) + " of " + number_with_delimiter(build["queued"]) if build["queued"])
+    }.compact.each do |label, value| %>
+      <div class="rounded-lg border border-panel-boundary p-3 sm:p-4">
+        <dt class="text-gray-700"><%= label %></dt>
+        <dd class="mt-1 text-xl font-semibold text-gray-900"><%= number_with_delimiter(value) %></dd>
+      </div>
+    <% end %>
+  </dl>
+  <h2 class="text-xl font-semibold text-gray-900">Packages by host</h2>
+  <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Coverage table">
+    <table class="w-full border-collapse text-sm">
+      <thead><tr class="bg-gray-100 text-left">
+        <th scope="col" class="p-3">Host</th>
+        <th scope="col" class="p-3 text-right">Registered</th>
+        <th scope="col" class="p-3 text-right">Unregistered</th>
+        <% if counts.key?("stdlib_only") %><th scope="col" class="p-3 text-right">Shipped only</th><% end %>
+      </tr></thead>
+      <tbody>
+        <% counts.values.flat_map(&:keys).uniq.sort.each do |host| %>
+          <tr class="border-b border-list-divider">
+            <th scope="row" class="p-3 text-left font-medium"><%= host %></th>
+            <td class="p-3 text-right"><%= number_with_delimiter(counts.dig("registered", host) || 0) %></td>
+            <td class="p-3 text-right"><%= number_with_delimiter(counts.dig("unregistered", host) || 0) %></td>
+            <% if counts.key?("stdlib_only") %><td class="p-3 text-right"><%= number_with_delimiter(counts.dig("stdlib_only", host) || 0) %></td><% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <% if (leaves = @coverage.dig("discovery", "github", "reconciliation")).present? %>
+    <section class="mt-6" aria-labelledby="github-reconciliation">
+      <h2 id="github-reconciliation" class="text-xl font-semibold text-gray-900">GitHub discovery gaps</h2>
+      <p class="mt-2 text-sm text-gray-700"><%= pluralize(leaves.size, "partition") %> have fewer cached repositories than GitHub advertised.</p>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+        <% leaves.each do |leaf| %>
+          <li><%= leaf["partition"].delete_prefix("github-") %> · <%= leaf["unique_repositories"] %> of <%= leaf["advertised"] %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+  <% if build.present? %>
+    <h2 class="mt-6 text-xl font-semibold text-gray-900">Build census on Julia <%= @coverage.dig("build", "julia") %></h2>
+    <p class="mt-2 text-gray-700"><%= number_with_delimiter(build.fetch("pending")) %> pending.
+      <%= number_with_delimiter(build.fetch("exact_tree_matched", 0)) %> exact-tree receipts.
+      <%= number_with_delimiter(build.fetch("retry", 0)) %> pending with an earlier observation.</p>
+    <p class="mt-2 text-gray-700">Exact-tree phases passed.
+      <%= number_with_delimiter(build.fetch("install_passed", 0)) %> installed,
+      <%= number_with_delimiter(build.fetch("precompile_passed", 0)) %> precompiled,
+      <%= number_with_delimiter(build.fetch("load_passed", 0)) %> loaded.</p>
+  <% end %>
+  <% Array(@coverage["pkgeval"]).each do |report| %>
+    <section class="mt-6 rounded-lg border border-panel-boundary p-4" aria-label="Upstream PkgEval coverage">
+      <h2 class="text-xl font-semibold text-gray-900">Upstream PkgEval tests</h2>
+      <p class="mt-2 text-sm text-gray-700">
+        <%= number_with_delimiter(report["matched_latest"]) %> current General versions matched the
+        <%= link_to "#{report["date"]} daily report", report["source"], class: "text-indigo-700 underline" %>.
+        Julia development commit <code class="break-all"><%= report.dig("julia_build", "sha") %></code>.
+        Platform: <%= report["platform"] || "unreported in the daily JSON" %>.
+      </p>
+    </section>
+  <% end %>
+  <% if (coverage = @coverage["evidence_coverage"]) && coverage.key?("registered_upstream_ci_checked") %>
+    <section class="mt-6 rounded-lg border border-panel-boundary p-4" aria-label="Registered release evidence coverage">
+      <h2 class="text-xl font-semibold text-gray-900">Registered release evidence</h2>
+      <dl class="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+        <% { "Commit check rollups" => "upstream_ci_observed", "Verified project files" => "archive_project",
+             "Manual entry files" => "archive_documentation", "Citation files" => "archive_citations" }.each do |label, key| %>
+          <div>
+            <dt class="text-gray-700"><%= label %></dt>
+            <dd class="font-semibold"><%= number_with_delimiter(coverage.fetch("registered_#{key}", 0)) %></dd>
+          </div>
+        <% end %>
+      </dl>
+      <p class="mt-3 text-sm text-gray-700"><%= number_with_delimiter(coverage.fetch("registered_upstream_ci_checked")) %> UUIDs checked for release commit results.</p>
+    </section>
+  <% end %>
+</main>

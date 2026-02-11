@@ -1,28 +1,25 @@
 <ul>
 
   <% @users.each do |user| %>
+    <% teasers = @teasers.fetch(user.id, []) %>
+    <% namespace = teasers.filter_map { |package| user.namespace_url(package.repository_url || package.github_url) }.first %>
 
     <li class="border-t border-gray-200">
       <%= link_to usr_path(user, init_params), class: "block hover:bg-gray-50 focus:outline-none focus:bg-gray-50 transition duration-150 ease-in-out" do %>
         <div class="flex items-center px-4 py-4 sm:px-6">
           <div class="min-w-0 flex-1 flex items-center">
             <div class="flex-shrink-0">
-              <img class="h-12 w-12 rounded-md" src="https://github.com/<%= user.name %>.png" onerror="javascript:this.src='/user.png'"/>
+              <%= render "avatar", user: user, namespace: namespace, size: "h-12 w-12" %>
             </div>
             <div class="min-w-0 flex-1 px-5 md:grid md:grid-cols-1 md:gap-4">
               <div class="px-0.5">
-                <div class="text-sm leading-5 font-medium text-indigo-600 truncate"><%= user.name %> <span class="text-gray-400">(<%= user.packages_count %>)</span></div>
+                <div class="wrap-anywhere text-sm leading-5 font-medium text-indigo-700">
+                  <%= user.name %>
+                  <span class="block text-gray-600 sm:inline">(<%= teasers.first&.verified_package_count || 0 %> verified)</span>
+                </div>
                 <div class="mt-2 flex items-center text-sm leading-5 text-gray-500">
                   <span class="truncate">
-                    <% user_packages = user.packages.order(stars: :desc).first(5) %>
-
-                    <% user_packages.each_with_index do |user_package, cur_index| %>
-                      <% if cur_index == user_packages.length - 1 %>
-                        <%= user_package.name %>
-                      <% else %>
-                        <%= user_package.name %>,
-                      <% end %>
-                    <% end %>
+                    <%= teasers.map(&:name).join(", ") %>
                   </span>
                 </div>
               </div>

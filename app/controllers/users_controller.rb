@@ -4,15 +4,22 @@ class UsersController < ApplicationController
   # GET /users
   # GET /users.json
   def index
-    user_scope = User.includes(:packages).order(packages_count: :desc).where(packages_count: 2..Float::INFINITY).limit(500)
+    user_scope = User.order(packages_count: :desc, id: :asc).where(packages_count: 2..Float::INFINITY).limit(500)
 
     @pagy, @users = pagy(user_scope, items: 25)
+    ranked = Package.where(user_id: @users.map(&:id))
+      .select(:id, :user_id, :name, :repository_url, :github_url,
+              "count(uuid) OVER (PARTITION BY user_id) AS verified_package_count",
+              "row_number() OVER (PARTITION BY user_id ORDER BY stars DESC, id) AS teaser_rank")
+    @teasers = Package.unscoped.from(ranked, :packages).where("teaser_rank <= 5").order(:teaser_rank).group_by(&:user_id)
   end
 
   # GET /users/1
   # GET /users/1.json
   def show
     set_packages @user.packages
+    @namespace_url = @user.namespace_url(@user.packages.where.not(repository_url: nil).order(:id).pick(:repository_url))
+    @verified_package_count = @user.packages.where.not(uuid: nil).count
   end
 
   # GET /users/new

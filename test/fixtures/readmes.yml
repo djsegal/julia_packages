@@ -1,29 +1,4 @@
-# == Schema Information
-#
-# Table name: readmes
-#
-#  id         :bigint           not null, primary key
-#  html       :text
-#  is_empty   :boolean
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  package_id :bigint           not null
-#
-# Indexes
-#
-#  index_readmes_on_package_id  (package_id)
-#
-# Foreign Keys
-#
-#  fk_rails_...  (package_id => packages.id)
-#
-
 one:
-  html: MyString
-  search: MyString
+  html: "<p>Example documentation</p><a href='docs/page.md'>Usage notes</a><script>alert(1)</script>"
   package: one
-
-two:
-  html: MyString
-  search: MyString
-  package: two
+  is_empty: false

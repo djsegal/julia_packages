@@ -2,18 +2,18 @@
 # of editing this file, please use the migrations feature of Active Record to
 # incrementally modify your database, and then regenerate this schema definition.
 #
-# This file is the source Rails uses to define your schema when running `rails
-# db:schema:load`. When creating a new database, `rails db:schema:load` tends to
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
 # be faster and is potentially less error prone than running all of your
 # migrations from scratch. Old migrations may fail to apply correctly if those
 # migrations use external dependencies or application code.
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_04_18_214356) do
-
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_222000) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
 
   create_table "ahoy_events", force: :cascade do |t|
     t.bigint "visit_id"
@@ -59,8 +59,8 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
 
   create_table "categories", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "slug"
     t.integer "labels_count"
     t.index ["labels_count"], name: "index_categories_on_labels_count"
@@ -71,10 +71,24 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
     t.bigint "depender_id", null: false
     t.bigint "dependee_id", null: false
     t.boolean "shallow"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "catalog", default: false, null: false
     t.index ["dependee_id"], name: "index_dependencies_on_dependee_id"
+    t.index ["depender_id", "dependee_id"], name: "index_catalog_dependencies_on_pair", unique: true, where: "catalog"
     t.index ["depender_id"], name: "index_dependencies_on_depender_id"
+  end
+
+  create_table "evidence_passages", id: :string, force: :cascade do |t|
+    t.uuid "package_uuid", null: false
+    t.string "tree", null: false
+    t.string "kind", null: false
+    t.string "symbol"
+    t.text "excerpt", null: false
+    t.jsonb "locator", null: false
+    t.index "lower((symbol)::text)", name: "index_evidence_passages_on_symbol"
+    t.index "to_tsvector('english'::regconfig, excerpt)", name: "index_evidence_passages_on_excerpt", using: :gin
+    t.index ["package_uuid", "tree"], name: "index_evidence_passages_on_package_uuid_and_tree"
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -91,8 +105,9 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
   create_table "labels", force: :cascade do |t|
     t.bigint "package_id", null: false
     t.bigint "category_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "catalog_evidence"
     t.index ["category_id"], name: "index_labels_on_category_id"
     t.index ["package_id"], name: "index_labels_on_package_id"
   end
@@ -101,8 +116,8 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
     t.string "name"
     t.string "description"
     t.integer "stars"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.datetime "updated"
     t.datetime "created"
     t.string "website"
@@ -111,22 +126,37 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
     t.string "slug"
     t.boolean "registered"
     t.bigint "user_id", null: false
+    t.uuid "uuid"
+    t.string "repository_url"
+    t.jsonb "catalog_metadata", default: {}, null: false
+    t.bigint "canonical_package_id"
+    t.boolean "fixture_excluded", default: false, null: false
+    t.index "((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint) DESC NULLS LAST, updated DESC, id", name: "index_packages_on_request_rank", where: "((catalog_metadata ->> 'downloads'::text) IS NOT NULL)"
+    t.index "(((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\")))", name: "index_packages_on_search_vector", using: :gin
+    t.index "lower((name)::text) gin_trgm_ops", name: "index_packages_on_name_trigrams", using: :gin
+    t.index "lower((name)::text)", name: "index_packages_on_lower_name"
+    t.index ["canonical_package_id"], name: "index_packages_on_canonical_package_id"
     t.index ["slug"], name: "index_packages_on_slug", unique: true
     t.index ["user_id"], name: "index_packages_on_user_id"
+    t.index ["uuid"], name: "index_packages_on_stdlib_uuid", where: "((uuid IS NOT NULL) AND ((catalog_metadata -> 'stdlib'::text) IS NOT NULL))"
+    t.index ["uuid"], name: "index_packages_on_uuid", unique: true
+    t.check_constraint "canonical_package_id IS NULL OR uuid IS NULL AND canonical_package_id <> id", name: "legacy_package_alias"
   end
 
   create_table "readmes", force: :cascade do |t|
     t.bigint "package_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.boolean "is_empty"
     t.text "html"
+    t.string "source_url"
+    t.string "revision"
     t.index ["package_id"], name: "index_readmes_on_package_id"
   end
 
   create_table "suggestions", force: :cascade do |t|
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.string "package_slug"
     t.string "category_slug"
     t.string "sub_category_slug"
@@ -134,8 +164,8 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
 
   create_table "users", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "packages_count"
     t.string "slug"
     t.index ["packages_count"], name: "index_users_on_packages_count"
@@ -146,6 +176,7 @@ ActiveRecord::Schema.define(version: 2020_04_18_214356) do
   add_foreign_key "dependencies", "packages", column: "depender_id"
   add_foreign_key "labels", "categories"
   add_foreign_key "labels", "packages"
+  add_foreign_key "packages", "packages", column: "canonical_package_id"
   add_foreign_key "packages", "users"
   add_foreign_key "readmes", "packages"
 end

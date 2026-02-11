@@ -6,8 +6,7 @@
       <div class="flex px-2 lg:px-0">
         <div class="flex-shrink-0 flex items-center">
           <%= link_to root_path do %>
-            <img class="block lg:hidden h-8 w-auto" src="/julia.svg" alt="Julia Packages" />
-            <img class="hidden lg:block h-8 w-auto" src="/julia.svg" alt="Julia Packages" />
+            <%= render "layouts/brand_mark" %>
           <% end %>
         </div>
       </div>
@@ -22,14 +21,16 @@
                 <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
               </svg>
             </div>
-            <%= text_field_tag :search, params[:search], autocomplete: :off, placeholder: "Search", class: "block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:border-blue-300 focus:shadow-outline-blue sm:text-sm transition duration-150 ease-in-out", tabindex: "1", "x-init" => "$el.focus()" %>
+            <%= text_field_tag :search, params[:search], autocomplete: :off, placeholder: "Search", class: "block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:placeholder-gray-400 focus:border-blue-300 sm:text-sm transition duration-150 ease-in-out" %>
           </div>
         <% end %>
 
       </div>
 
+      <%= link_to "Jump", packages_path, data: { package_jump: true },
+                  class: "my-auto rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700" %>
       <div class="flex items-center lg:hidden">
-        <button @click="open = !open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+        <button @click="open = !open" :aria-expanded="open" aria-label="Project links" class="inline-flex items-center justify-center rounded-md p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-500 focus:bg-gray-100 focus:text-gray-500">
           <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
             <path :class="{'hidden': open, 'inline-flex': !open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             <path :class="{'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -41,10 +42,9 @@
 
         <div @click.away="open = false" class="ml-4 relative flex-shrink-0" x-data="{ open: false }">
           <div>
-            <button @click="open = !open" class="flex text-sm border-2 border-transparent rounded-full focus:outline-none focus:border-gray-300 transition duration-150 ease-in-out">
-              <span class="inline-flex items-center justify-center h-8 w-8 rounded-full bg-gray-400">
-                <span class="text-sm font-medium leading-none text-white"><%= fa_icon "cog lg" %></span>
-              </span>
+            <button @click="open = !open" :aria-expanded="open" aria-label="Project links"
+                    class="rounded-md border border-panel-boundary px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
+              Links
             </button>
           </div>
 

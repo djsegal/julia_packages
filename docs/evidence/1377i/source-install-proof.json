@@ -1,0 +1,572 @@
+{
+  "eligible_mirror_overlap": 23,
+  "bounded_attempted": 23,
+  "verified": 20,
+  "results": [
+    {
+      "uuid": "4bccb7d9-5264-4f3d-857c-de7fe1766721",
+      "name": "Pyo3HostImport",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/Pyo3HostImport.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/Pyo3HostImport.jl/Project.toml",
+          "blob": "e891b3013ec9060542c3ab970a9a8e222815da61"
+        },
+        {
+          "path": "examples/Pyo3HostImport.jl/src/Pyo3HostImport.jl",
+          "blob": "63928c0ac6e8a06f606a6df691cf359434e36dc4"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "PythonCall": "6099a3de-0909-46bc-b1f4-468b9a2dfc0d",
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "PythonCall": "0.9",
+          "julia": "1.12",
+          "RustCall": "0.9, 0.10"
+        }
+      }
+    },
+    {
+      "uuid": "76d61242-8ec2-4c91-8455-3234246697a2",
+      "name": "PrecompileCI",
+      "repository": "https://github.com/CliMA/ClimaAtmos.jl",
+      "subdir": ".buildkite/PrecompileCI",
+      "catalog_commit": "9635988b0d7473d929bfc1317d9a4d3c32c71f4a",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": ".buildkite/PrecompileCI/Project.toml",
+          "blob": "fc6524e058223e90457926b52382985391abfd1e"
+        },
+        {
+          "path": ".buildkite/PrecompileCI/src/PrecompileCI.jl",
+          "blob": "79ec9be9d6645e4c570fdbe8504954300f494e2b"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "ClimaAtmos": "b2c96348-7fb7-4fe0-8da9-78d88439e717",
+          "ClimaComms": "3a4d1b5c-c61d-41fd-a00a-5873ba7a1b0d",
+          "ClimaCore": "d414da3d-4745-48bb-8d80-42e94e092884",
+          "ClimaParams": "5c42b081-d73a-476f-9059-fd94b934656c",
+          "Logging": "56ddb016-857b-54e1-b83d-db4d58db5568",
+          "PrecompileTools": "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+        },
+        "compat": {
+          "Logging": "1",
+          "PrecompileTools": "1.2.1"
+        }
+      }
+    },
+    {
+      "uuid": "4c00aa8a-5919-44f8-8099-5a10d6dc7940",
+      "name": "SampleCrate",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/SampleCrate.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/SampleCrate.jl/Project.toml",
+          "blob": "72b55d96ff2c2457721bf0e750e31890d428bb55"
+        },
+        {
+          "path": "examples/SampleCrate.jl/src/SampleCrate.jl",
+          "blob": "eafb03660b422bac2700940882280b1e1ff70b0d"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "Libdl": "8f399da3-3557-5675-b5ff-fb832c97cbdb",
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "julia": "1.12",
+          "RustCall": "0.9, 0.10"
+        }
+      }
+    },
+    {
+      "uuid": "a2875f4e-5319-4aab-a672-91848736cfc3",
+      "name": "HTMLStringsDocs",
+      "repository": "https://github.com/Dale-Black/HTMLStrings.jl",
+      "subdir": "docs",
+      "catalog_commit": "d466655a25a27206b0a798b9bffeffa80e29a695",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "docs/Project.toml",
+          "blob": "51bdfec2190d011b827089efda4743bba35c0059"
+        },
+        {
+          "path": "docs/src/HTMLStringsDocs.jl",
+          "blob": "2cedf2e8a40d407b55d245b53518e0fb63c606ae"
+        }
+      ],
+      "project": {
+        "deps": {
+          "HTMLStrings": "c47fe496-5789-4377-b1db-55e89f2ee0c6"
+        }
+      }
+    },
+    {
+      "uuid": "c705a088-e6fb-4dc7-9eb7-2981c2d8aed6",
+      "name": "SkeletonImage",
+      "repository": "https://github.com/GroupTherapyOrg/WasmTarget.jl",
+      "subdir": "dev/SkeletonImage",
+      "catalog_commit": "438b73bb8c728e55c8f35e05accf23b65a955ad5",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "dev/SkeletonImage/Project.toml",
+          "blob": "5e53e45ec297053889bcd8b6327a289170570279"
+        },
+        {
+          "path": "dev/SkeletonImage/src/SkeletonImage.jl",
+          "blob": "9f2bf039c62e35c6866ee32836b1c5cac9f4836d"
+        }
+      ],
+      "project": {
+        "version": "0.1.0"
+      }
+    },
+    {
+      "uuid": "76c9153f-aaf5-48a3-8ec2-3179e8df46cb",
+      "name": "abi_stress",
+      "repository": "https://github.com/JuliaInterop/JuliaLibWrapping.jl",
+      "subdir": "JuliaLibWrapping/examples/abi_stress",
+      "catalog_commit": "67e8b0b7de096efcc432b23de8af8339c61c9823",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "JuliaLibWrapping/examples/abi_stress/Project.toml",
+          "blob": "eda444b59a87671dedcd744e4e83202d46dba82b"
+        },
+        {
+          "path": "JuliaLibWrapping/examples/abi_stress/src/abi_stress.jl",
+          "blob": "fba61761a6a2d0883eba33806176ede4daa3420c"
+        }
+      ],
+      "project": {
+        "version": "0.0.1",
+        "compat": {
+          "julia": "1.13"
+        }
+      }
+    },
+    {
+      "uuid": "f943f3d7-887a-4ed5-b0c0-a1d6899aa8f5",
+      "name": "App",
+      "repository": "https://github.com/Gnimuc/Redux.jl",
+      "subdir": "examples/App",
+      "catalog_commit": "d3a656acb22b3913d8d93c088082f63cbb731f16",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/App/Project.toml",
+          "blob": "70b840ca4c9b3c0bd8e7e844685707b2fe9fbe67"
+        },
+        {
+          "path": "examples/App/src/App.jl",
+          "blob": "2700959f4e91cce0b244fdd7a9c2456a241cad87"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "CImGui": "5d785b6c-b76f-510e-a07c-3070796c7e87",
+          "Redux": "6d653af8-ad40-11e9-2720-9f1294ef7658"
+        }
+      }
+    },
+    {
+      "uuid": "954b05db-f9a7-4d81-a54e-6e67bd52548d",
+      "name": "SampleCratePyO3Only",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/SampleCratePyO3Only.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/SampleCratePyO3Only.jl/Project.toml",
+          "blob": "644a09eb420918a75119469b1fb712e2ccd2a901"
+        },
+        {
+          "path": "examples/SampleCratePyO3Only.jl/src/SampleCratePyO3Only.jl",
+          "blob": "3419c1835cf98fe52b32733417ae68a37e8ddbee"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "PythonCall": "6099a3de-0909-46bc-b1f4-468b9a2dfc0d",
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "PythonCall": "0.9",
+          "julia": "1.12",
+          "RustCall": "0.9, 0.10"
+        }
+      }
+    },
+    {
+      "uuid": "6ab9ee18-5361-4386-b895-e02fbb4a7364",
+      "name": "RustCrateMacro",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/RustCrateMacro.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/RustCrateMacro.jl/Project.toml",
+          "blob": "a03ca1417eeaa61d6e0f4afa19af3b0b64c6b2aa"
+        },
+        {
+          "path": "examples/RustCrateMacro.jl/src/RustCrateMacro.jl",
+          "blob": "b90afaff5a13dedbffbf8c71beb2d4a553789c48"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "RustCall": "0.9, 0.10",
+          "julia": "1.12"
+        }
+      }
+    },
+    {
+      "uuid": "21c3ea9e-623b-461f-ab48-92d8bebc77e9",
+      "name": "ArarForecast",
+      "repository": "https://github.com/Akai01/ArarForecast.jl",
+      "subdir": "",
+      "catalog_commit": "4d3c01152271f06c3d125ac8b5df53f551edda94",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "Project.toml",
+          "blob": "1c3c88b106b724541d04c4a59bbabfd09814676e"
+        },
+        {
+          "path": "src/ArarForecast.jl",
+          "blob": "37a1741a67537e48861f17688c770a94978839d9"
+        }
+      ],
+      "project": {
+        "version": "0.1.2",
+        "deps": {
+          "Dates": "ade2ca70-3891-5945-98fb-dc099432e06a",
+          "Distributions": "31c24e10-a181-5473-b8eb-7969acd0382f",
+          "Plots": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+          "Statistics": "10745b16-79ce-11e8-11f9-7d13ad32a3b2",
+          "TimeSeries": "9e3dc215-6440-5c97-bce1-76c03772f85e"
+        },
+        "compat": {
+          "julia": "1.2"
+        }
+      }
+    },
+    {
+      "uuid": "7f38581c-0e6f-4f3e-850c-56b8d7b45907",
+      "name": "GriddingMachineServer",
+      "repository": "https://github.com/CliMA/GriddingMachine.jl",
+      "subdir": "server",
+      "catalog_commit": "b5f8c9f6be30bf5218c1301f1f95aa9fdac04a64",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "server/Project.toml",
+          "blob": "96cfbb234c2893a29822dda4cf3a37f9fb23b0b7"
+        },
+        {
+          "path": "server/src/GriddingMachineServer.jl",
+          "blob": "b2f1abe3e122a374f1f66c31f3937d11aad52a10"
+        }
+      ],
+      "project": {
+        "version": "0.5.0",
+        "deps": {
+          "Genie": "c43c736e-a2d1-11e8-161f-af95117fbd1e",
+          "GriddingMachine": "f20cf718-bf4d-4727-bc8f-485b1f283ac6",
+          "OrderedCollections": "bac558e1-5e72-5ebc-8fee-abe8a469f55d",
+          "Test": "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+        },
+        "compat": {
+          "Genie": "5.33.18, 6.0.4",
+          "GriddingMachine": "0.5.0",
+          "OrderedCollections": "1.8.1, 2.0.1",
+          "julia": "1.12"
+        }
+      }
+    },
+    {
+      "uuid": "e48f3183-1b84-4d14-bccc-97d8b500ccaf",
+      "name": "SafeLedger",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/SafeLedger.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/SafeLedger.jl/Project.toml",
+          "blob": "fe977d26ec4356c5a0f06b4c825881624ad9e2db"
+        },
+        {
+          "path": "examples/SafeLedger.jl/src/SafeLedger.jl",
+          "blob": "6d195d117ad49a8b22efd25ad6793cdb4585d931"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "RustCall": "0.9, 0.10",
+          "julia": "1.12"
+        }
+      }
+    },
+    {
+      "uuid": "530aee93-9b5d-4423-8dbe-9bf7490b02fc",
+      "name": "Load",
+      "repository": "https://github.com/BubbleParticles/Planar.jl",
+      "subdir": "user/Load",
+      "catalog_commit": "7519460f05e680cf5d4db4a279bd95c3ab881c1a",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "user/Load/Project.toml",
+          "blob": "bad3818c654404a53a46ac4b7fb214d7d697e5a2"
+        },
+        {
+          "path": "user/Load/src/Load.jl",
+          "blob": "31aa0e70fa282bbbde478b39cfca6c6ca738f7ce"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "PlanarDownloadTool": "38b379f7-ca41-4278-b0dc-774ced1e32bb",
+          "PackageCompiler": "9b87118b-4619-50d2-8e1e-99f35a4d4d9d",
+          "Planar": "646fb1a4-6797-441d-ad18-3bdbde2eb86b",
+          "PlanarCore": "a475c859-e357-4be2-a5e3-43038ab4b158",
+          "PrecompileTools": "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+        },
+        "compat": {
+          "PackageCompiler": "2.2.2"
+        }
+      }
+    },
+    {
+      "uuid": "eaaf24f0-b2bd-11e8-22de-f3d7c5123087",
+      "name": "DevIL",
+      "repository": "https://github.com/JuliaGL/DevIL.jl",
+      "subdir": "",
+      "catalog_commit": "5645794611fe0069d7e0b42feac71284ac2e848c",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "Project.toml",
+          "blob": "2ff44919e5aa5cebf6e62f0ee74c8c1f42126cb7"
+        },
+        {
+          "path": "src/DevIL.jl",
+          "blob": "eba77bd4f19b54ffe0c92713f33e8ca3a1db3e88"
+        }
+      ],
+      "project": {
+        "version": "0.5.0",
+        "deps": {
+          "Libdl": "8f399da3-3557-5675-b5ff-fb832c97cbdb"
+        }
+      }
+    },
+    {
+      "uuid": "db8ab6d5-175e-4a5c-a717-f874d3edd58a",
+      "name": "OurInHouseProj",
+      "repository": "https://github.com/Eben60/GivEmXL.jl",
+      "subdir": "userproj_template/Template_ProjName/Template_ProjName.jl/included_packages/OurInHouseProj.jl",
+      "catalog_commit": "e090776244c293fd2989e273c960b4cb6f184a71",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "userproj_template/Template_ProjName/Template_ProjName.jl/included_packages/OurInHouseProj.jl/Project.toml",
+          "blob": "917c829ee48a548476e4c2af0bd3c92d28e046b3"
+        },
+        {
+          "path": "userproj_template/Template_ProjName/Template_ProjName.jl/included_packages/OurInHouseProj.jl/src/OurInHouseProj.jl",
+          "blob": "1b86956344e24ac113c5bf20f24b99eb4f4cfc30"
+        }
+      ],
+      "project": {
+        "version": "1.2.3"
+      }
+    },
+    {
+      "uuid": "3e61bd8f-7d61-45d3-9d29-0a756e08507d",
+      "name": "Parcel",
+      "repository": "https://github.com/CliMA/CloudMicrophysics.jl",
+      "subdir": "parcel",
+      "catalog_commit": "23eac9c06a129432bf768e21a48560a389afb334",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "parcel/Project.toml",
+          "blob": "e97c89f655d986e946b7408c0bfd9785c0502010"
+        },
+        {
+          "path": "parcel/src/Parcel.jl",
+          "blob": "1ad20388ae1f189fa8f6626745643bda566a311b"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "CloudMicrophysics": "6a9e3e04-43cd-43ba-94b9-e8782df3c71b",
+          "Distributions": "31c24e10-a181-5473-b8eb-7969acd0382f",
+          "Interpolations": "a98d9a8b-a2ab-59e6-89dd-64a1c18fca59",
+          "OrdinaryDiffEqLowOrderRK": "1344f307-1e59-4825-a18e-ace9aa3fa4c6",
+          "SpecialFunctions": "276daf66-3868-5448-9aa4-cd146d93841b"
+        }
+      }
+    },
+    {
+      "uuid": "8385b588-a281-11e8-1e14-5f920b86414f",
+      "name": "Grep",
+      "repository": "https://github.com/GlenHertz/Grep.jl",
+      "subdir": "",
+      "catalog_commit": "149b44cec9cbc71b608737cb9b466f022d3f0719",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "Project.toml",
+          "blob": "c9bef31cf035aa119908209ace5d736c3d4367e4"
+        },
+        {
+          "path": "src/Grep.jl",
+          "blob": "f0f062cbd1a9b1e114bcf3badf06473c448483d2"
+        }
+      ],
+      "project": {
+        "version": "0.2.0",
+        "deps": {
+          "Test": "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+        }
+      }
+    },
+    {
+      "uuid": "f8709027-8c38-4e8c-aaab-e8a45bd3ba7b",
+      "name": "SampleCratePyO3",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/SampleCratePyO3.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/SampleCratePyO3.jl/Project.toml",
+          "blob": "5426a1958c712a82d2032c1b1d09e1a3c280f844"
+        },
+        {
+          "path": "examples/SampleCratePyO3.jl/src/SampleCratePyO3.jl",
+          "blob": "531fa9f2848cb23aef92ca4f5f026f1ea247dfb0"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "Libdl": "8f399da3-3557-5675-b5ff-fb832c97cbdb",
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "julia": "1.12",
+          "RustCall": "0.9, 0.10"
+        }
+      }
+    },
+    {
+      "uuid": "40b02400-9c8c-11e8-3f7f-5b18777d1530",
+      "name": "REPLTetris",
+      "repository": "https://github.com/ChristianKurz/REPLTetris.jl",
+      "subdir": "",
+      "catalog_commit": "1442e3a5da9c5c026cea52251e6d9d720f981026",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "Project.toml",
+          "blob": "fe542ebe0041693b4d211f39bee9d1ec3fbfac21"
+        },
+        {
+          "path": "src/REPLTetris.jl",
+          "blob": "6a0e404fa1078da349ff9860c77eeca45e7973e3"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "Crayons": "a8cc5b0e-0ffa-5ad4-8c14-923d3ee1735f",
+          "REPLGamesBase": "061b77f0-9d53-11e8-11f4-7df760718934"
+        }
+      }
+    },
+    {
+      "uuid": "67bd2bd7-7627-4c3b-9f6a-27c9ebeddf09",
+      "name": "MyExample",
+      "repository": "https://github.com/AtelierArith/RustCall.jl",
+      "subdir": "examples/MyExample.jl",
+      "catalog_commit": "eda72b8e4fc9c621cf738653bfa5200cb970c19b",
+      "source_kind": "verified_bare_mirror",
+      "status": "confirmed_package_commit",
+      "files": [
+        {
+          "path": "examples/MyExample.jl/Project.toml",
+          "blob": "36be24eb7e32dda4036b60ca944c62cb94b571c1"
+        },
+        {
+          "path": "examples/MyExample.jl/src/MyExample.jl",
+          "blob": "a109eb582f4da17b2b2098447f8fe9208aa70847"
+        }
+      ],
+      "project": {
+        "version": "0.1.0",
+        "deps": {
+          "RustCall": "7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c"
+        },
+        "compat": {
+          "julia": "1.12",
+          "RustCall": "0.9, 0.10"
+        }
+      }
+    }
+  ]
+}

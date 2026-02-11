@@ -1,118 +1,61 @@
-<header>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="lg:flex lg:items-end lg:justify-between">
+<header class="border-b border-gray-200 bg-white">
+  <div class="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-gray-600">
+      <%= link_to "Packages", packages_path, class: "font-medium text-indigo-700 hover:underline" %>
+      <span aria-hidden="true">/</span>
+      <%= link_to @package.user.name, usr_path(@package.user), class: "min-w-0 truncate hover:underline", title: "Repository namespace" %>
+    </nav>
 
-      <div class="flex-1 min-w-0">
-
-        <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:leading-9 sm:truncate">
-          <%= @package.name %>.jl
-        </h2>
-
-        <% unless @package.description.blank? %>
-          <div class="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap">
-            <div class="mt-2 flex items-center text-sm leading-5 text-gray-500">
-              <%= @package.description %>
-            </div>
-          </div>
-        <% end %>
-
-        <div class="pt-1">
-
-          <%= link_to usr_path(@package.user) do %>
-            <div class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium leading-4 bg-indigo-100 mr-0.5 mt-1.5 border border-transparent">
-              <span class="text-indigo-800 border-r border-indigo-400 pr-1.5">Author</span>
-              <span class="text-indigo-900 pl-1.5" style="opacity: 0.75;"><%= @package.user.name %></span>
-            </div>
-          <% end %>
-
-          <%
-            has_no_categories = false
-
-            if @package.categories.empty?
-              has_no_categories = true
-            elsif @package.categories.length == 1
-              has_no_categories = (
-                @package.categories.first.name == "Trending"
-              )
-            end
-          %>
-
-          <% if has_no_categories %>
-
-            <button class="focus:outline-none inline-flex items-center px-2 py-0.5 rounded text-xs font-medium leading-4 mt-1.5 border-dashed border border-gray-400 js-suggest-category">
-              <span class="text-gray-900" style="opacity: 0.75;">Suggest Category</span>
-            </button>
-
-            <%= render partial: 'layouts/suggest_modal' %>
-
-          <% else %>
-            <%
-              category_scope = @package.categories.order("categories.labels_count desc")
-
-              package_category = category_scope.where(name: $category_map.keys).first
-
-              package_sub_category = category_scope.where(name: $sub_category_map.keys).first
-            %>
-
-            <% if package_sub_category.present? %>
-
-              <%= link_to cat_path(package_sub_category) do %>
-                <div class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium leading-4 bg-orange-100 mt-1.5 border border-transparent">
-                  <span class="text-orange-800 border-r border-orange-400 pr-1.5">Sub Category</span>
-                  <span class="text-orange-900 pl-1.5" style="opacity: 0.75;"><%= package_sub_category.name %></span>
-                </div>
-              <% end %>
-
-            <% end %>
-
-            <% if package_category.present? %>
-
-              <%= link_to cat_path(package_category) do %>
-                <div class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium leading-4 bg-red-100 mt-1.5 border border-transparent">
-                  <span class="text-red-800 border-r border-red-400 pr-1.5">Category</span>
-                  <span class="text-red-900 pl-1.5" style="opacity: 0.75;"><%= package_category.name %></span>
-                </div>
-              <% end %>
-
-            <% end %>
-
-          <% end %>
-
-        </div>
-
-      </div>
-
-      <div class="mt-4 flex lg:mt-0 lg:ml-4">
-
-        <div class="mt-4 flex-shrink-0 flex lg:mt-0 lg:ml-4">
-
-          <% if @package.website.present? %>
-
-            <%
-              used_website = @package.website
-              unless used_website[/\Ahttp:\/\//] || used_website[/\Ahttps:\/\//]
-                used_website = "http://#{used_website}"
-              end
-            %>
-
-            <span class="mr-3 shadow-sm rounded-md">
-              <a href="<%= used_website %>" class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm leading-5 font-medium rounded-md text-gray-700 bg-white hover:text-gray-500 focus:outline-none focus:shadow-outline-blue focus:border-blue-300 active:text-gray-800 active:bg-gray-50 transition duration-150 ease-in-out">
-                Website
-              </a>
-            </span>
-
-          <% end %>
-
-          <span class="shadow-sm rounded-md">
-            <a href="<%= @package.github_url %>" class="inline-flex items-center px-4 py-2 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:shadow-outline-indigo focus:border-indigo-700 active:bg-indigo-700 transition duration-150 ease-in-out">
-              Github
-            </a>
-          </span>
-
-        </div>
-
-      </div>
-
+    <div class="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+      <h1 class="break-all text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl"><%= @package.name %>.jl</h1>
+      <% if (stdlib = @package.stdlib) %>
+        <span class="rounded-md bg-indigo-50 px-2 py-1 text-sm font-semibold text-indigo-800">Standard library · Julia <%= stdlib["julia_version"] %></span>
+      <% elsif @package.uuid && @package.catalog_metadata["latest_version"].present? %>
+        <span class="rounded-md bg-indigo-50 px-2 py-1 font-mono text-sm text-indigo-800"><%= @package.catalog_metadata["latest_version"] %></span>
+      <% end %>
     </div>
+    <% if @package.description.present? %>
+      <p class="mt-3 max-w-3xl text-base text-gray-700"><%= @package.description %></p>
+    <% end %>
+    <%= render "show_stats" %>
+    <div class="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
+      <%= link_to "Repository", @package.repository_url, class: "font-medium text-indigo-700 underline" if @package.repository_url.present? && !stdlib %>
+      <% if stdlib %>
+        <%= link_to(stdlib["documentation"] == stdlib["source"] ? "Official source" : "Official manual",
+                    stdlib["documentation"], class: "font-medium text-indigo-700 underline") %>
+      <% else %>
+        <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 underline" if @package.website.present? %>
+        <% @package.catalog_metadata.fetch("documentation_evidence", []).each do |entry| %>
+          <%= link_to entry["role"] == "manual" ? "Documentation" : "Documentation example", entry["url"],
+                      class: "font-medium text-indigo-700 underline", title: entry["version_context"] %>
+        <% end %>
+      <% end %>
+      <% if package_labels.any? { |label| label.catalog_evidence.present? } %>
+        <%= link_to "Reviewed topics", "#topics", class: "font-medium text-indigo-700 underline" %>
+      <% end %>
+      <% legacy_categories = package_labels.reject { |label| label.catalog_evidence.present? }.filter_map(&:category) %>
+      <% if legacy_categories.any? %>
+        <details class="text-gray-700">
+          <summary class="cursor-pointer">Legacy categories</summary>
+          <ul class="mt-1 flex flex-wrap gap-2">
+            <% legacy_categories.each do |category| %>
+              <li><%= link_to category.name, cat_path(category), class: "text-indigo-700 underline" %></li>
+            <% end %>
+          </ul>
+        </details>
+      <% end %>
+    </div>
+
+    <% sections = [[stdlib ? "Usage" : "Install", "install"]] %>
+    <% sections << ["Versions", "versions"] if @package.catalog_metadata.fetch("registrations", []).any? %>
+    <% sections << ["Activity", "activity"] if visible_sections[:activity] %>
+    <% sections << ["Upstream tests", "pkgeval"] if @package.catalog_metadata["pkgeval"] %>
+    <% sections << ["README", "readme"] if visible_sections[:readme] %>
+    <% sections << ["Dependencies", "dependencies"] if visible_sections[:dependencies] %>
+    <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-x-5 gap-y-3 pb-4 text-sm">
+      <% sections.each do |label, id| %>
+        <%= link_to label, "##{id}", class: "font-medium text-indigo-700 hover:underline" %>
+      <% end %>
+    </nav>
   </div>
 </header>

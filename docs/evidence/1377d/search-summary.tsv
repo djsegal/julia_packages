@@ -1,0 +1,15 @@
+engine	intent	cases	top_one	useful_top_five	empty	p50_ms	p95_ms
+baseline	identity	10	10	10	0	1.1	17.4
+baseline	typo	6	6	6	0	105.8	1418.1
+baseline	task	14	3	7	0	271.6	803.6
+baseline	symbol	6	0	0	1	79.0	3099.8
+baseline	alternatives	4	0	0	0	185.6	556.1
+baseline	held-out task	6	2	2	0	49.5	213.7
+baseline	held-out symbol	4	1	1	2	1.5	1156.1
+passages	identity	10	10	10	0	1.0	3.4
+passages	typo	6	6	6	0	96.0	1399.8
+passages	task	14	4	9	0	247.6	939.2
+passages	symbol	6	5	5	0	66.6	123.0
+passages	alternatives	4	0	0	0	174.2	613.1
+passages	held-out task	6	2	2	0	43.0	231.4
+passages	held-out symbol	4	3	3	1	39.8	43.1

@@ -5,9 +5,9 @@ class PackagesController < ApplicationController
   # GET /packages.json
   def index
     if params[:depender].present?
-      package_scope = Package.friendly.find(params[:depender]).depending
+      package_scope = Package.find_permalink!(params[:depender]).depending
     elsif params[:dependee].present?
-      package_scope = Package.friendly.find(params[:dependee]).dependents
+      package_scope = Package.find_permalink!(params[:dependee]).dependents
     else
       package_scope = Package
     end
@@ -16,7 +16,7 @@ class PackagesController < ApplicationController
 
     is_single_search = !request.format.json?
     is_single_search &&= @packages.length == 1
-    is_single_search &&= ( params[:search] || params[:s] ).present?
+    is_single_search &&= ["UUID match", "Exact name", "Package permalink"].include?(@packages.first.try(:search_reason))
 
     redirect_to @packages.first if is_single_search
   end
@@ -24,6 +24,10 @@ class PackagesController < ApplicationController
   # GET /packages/1
   # GET /packages/1.json
   def show
+    if @alias_requested
+      redirect_to pkg_path(@package, format: params[:format], params: request.query_parameters),
+                  status: :moved_permanently
+    end
   end
 
   # GET /packages/new
@@ -78,7 +82,13 @@ class PackagesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_package
-      @package = Package.includes(:categories).friendly.find(params[:id].downcase.gsub(".jl", ""))
+      record = Package.permalink_record(params[:id])
+      if record&.catalog_metadata&.key?("fixture_exclusion")
+        return render plain: "This historical listing referred to a Julia test fixture.", status: :gone
+      end
+
+      @alias_requested = record&.canonical_package_id.present?
+      @package = record&.canonical_package || record || Package.friendly.find(params[:id].downcase.delete_suffix(".jl"))
     end
 
     # Only allow a list of trusted parameters through.

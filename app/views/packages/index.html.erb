@@ -2,7 +2,7 @@
 
 <%= render partial: 'layouts/index_javascript' %>
 
-<div class="h-screen flex overflow-hidden bg-gray-100" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
+<div class="cs-index-shell" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
 
   <%= render partial: 'layouts/index_sidebar' %>
 
@@ -19,16 +19,22 @@
         is_dependency = params[:depender].present? || params[:dependee].present?
 
         cur_header = "All"
-        ( cur_header = "Searched" ) if is_search
+        ( cur_header = "Matching" ) if is_search
         ( cur_header = "Dependency" ) if is_dependency
 
         local_dict = {
           is_unscoped: !is_search && !is_dependency,
           package_header: cur_header,
+          heading: :h1,
         }
       %>
 
       <%= render partial: 'layouts/index_list', locals: local_dict %>
+      <% if is_search %>
+        <p class="mx-auto max-w-7xl px-4 pb-4 text-sm sm:px-6 md:px-8">
+          <%= link_to "Search pinned release evidence", evidence_index_path(search: package_query), class: "text-indigo-700 underline" %>
+        </p>
+      <% end %>
 
       <div id="div_next_link">
         <%= render partial: 'layouts/next_link' %>
@@ -39,5 +45,3 @@
   </div>
 
 </div>
-
-<%= render partial: 'layouts/filter_modal', locals: { cur_path: :packages_path, cur_id: nil } %>

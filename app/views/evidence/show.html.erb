@@ -1,0 +1,6 @@
+<% content_for :page_title, "Pinned release evidence" %>
+<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+  <%= link_to "Search release evidence", evidence_index_path, class: "text-indigo-700 underline" %>
+  <h1 class="my-4 text-3xl font-semibold text-gray-900"><%= @passage.locator["name"] %> <%= @passage.locator["version"] %></h1>
+  <ul><%= render "passage", passage: @passage, show_title: false %></ul>
+</main>

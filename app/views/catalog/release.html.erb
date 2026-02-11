@@ -1,0 +1,142 @@
+<% content_for :page_title, "#{@package.name} #{@version}" %>
+<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+  <nav class="mb-5 flex flex-wrap gap-4 text-sm text-indigo-700">
+    <%= link_to @package.name, pkg_path(@package, anchor: "versions"), class: "underline" %>
+    <%= link_to "Release JSON", "/api/v1#{request.path}", class: "underline" %>
+  </nav>
+  <h1 class="text-3xl font-semibold text-gray-900"><%= @package.name %> <%= @version %></h1>
+  <p class="mt-2 text-gray-700"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
+  <% @registry_events.each do |event| %>
+    <p class="mt-2 text-sm text-gray-700">
+      <%= event["kind"] == "registry_yank" ? "Observed yank in General" : "Observed addition to General" %>
+      <time datetime="<%= event['observed_at'] %>"><%= event['observed_at'].first(10) %></time>.
+    </p>
+  <% end %>
+  <dl class="my-5 space-y-3">
+    <div><dt class="font-semibold">Package UUID</dt><dd class="break-all font-mono text-sm"><%= @package.uuid %></dd></div>
+    <div><dt class="font-semibold">Git tree</dt><dd class="break-all font-mono text-sm"><%= @tree %></dd></div>
+    <% if (subdir = @registration["subdir"]).present? %>
+      <div><dt class="font-semibold">Repository subdirectory</dt><dd class="break-words"><%= subdir %></dd></div>
+    <% end %>
+  </dl>
+  <% if @archive && @release_observations.none? { |observation| observation["source"] == @archive } %>
+    <%= link_to "Package-server archive", @archive, class: "text-indigo-700 underline" %>
+  <% end %>
+  <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations %>
+  <% julia_claims = @declarations.dig("compat", :entries, "julia") %>
+  <% if julia_claims.present? %>
+    <p class="mt-3 text-sm text-gray-700">Registry Julia compatibility <strong><%= julia_claims.flat_map { |claim| Array(claim[:value]) }.uniq.join(", ") %></strong></p>
+  <% end %>
+  <%= render "catalog/pkgeval", pkgeval: @pkgeval %>
+  <%= render "catalog/upstream_ci", observations: [@upstream_ci].compact %>
+  <% if @examples.any? %>
+    <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="release-examples">
+      <h2 id="release-examples" class="text-lg font-semibold">Documented examples</h2>
+      <% @examples.each do |example| %>
+        <div class="mt-3">
+          <%= link_to "#{example.locator['path']}:#{example.locator['first_line']}", evidence_path(example.id), class: "break-all text-sm text-indigo-700 underline" %>
+          <pre class="mt-1 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="example-<%= example.id %>"><%= example.excerpt %></code></pre>
+          <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="example-<%= example.id %>">Copy example from <%= example.locator['path'] %>, line <%= example.locator['first_line'] %></button>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+  <% if @local_build %>
+    <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="local-phases">
+      <h2 id="local-phases" class="text-lg font-semibold">Local build observation</h2>
+      <p class="mt-1 text-sm text-gray-700">
+        Julia <%= @local_build["julia"] %> · <%= @local_build["platform"] %> ·
+        <%= {"exact_tree_matched" => "Exact source tree matched", "version_only" => "Version-level observation",
+             "tree_conflict" => "Observation for a different source tree"}.fetch(@build_source_scope) %>
+        <%= @local_build["observed_at"] %>
+      </p>
+      <% if @build_source_scope == "tree_conflict" %>
+        <p class="mt-1 break-all text-sm text-gray-700">Measured tree <code><%= @local_build["source_tree"] %></code>.</p>
+      <% else %>
+      <dl class="mt-2 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+        <% %w[install precompile load test].each do |phase| %>
+          <div>
+            <dt class="font-semibold"><%= phase.humanize %></dt>
+            <dd><%= @local_build[phase] ? "Passed" : (@local_build["failure_phase"] == phase ? "Failed" : "Unmeasured") %></dd>
+          </div>
+        <% end %>
+      </dl>
+      <% end %>
+    </section>
+  <% end %>
+  <% if @release_fields %>
+    <section class="mt-7" aria-label="Files in the verified release archive">
+      <h2 class="text-xl font-semibold text-gray-900">Files in the verified release archive</h2>
+      <ul class="mt-3 list-inside list-disc break-all text-sm">
+        <% [@release_fields["project"], *@release_fields["documentation"], *@release_fields["citations"], *@release_fields["changelogs"]].compact.each do |file| %>
+          <li><%= link_to file["path"], @release_fields["source"] || @archive, class: "text-indigo-700 underline" %></li>
+        <% end %>
+      </ul>
+      <% if @release_fields["license_files"].present? || @release_fields["test_entry"] || @release_fields["ci_configs"].present? %>
+        <dl class="mt-3 space-y-3 break-words text-sm">
+          <% { "License files" => @release_fields["license_files"], "Test entry point" => [@release_fields["test_entry"]].compact,
+               "CI configuration files" => @release_fields["ci_configs"] }.each do |label, files| %>
+            <% if files.present? %>
+              <div><dt class="font-semibold"><%= label %></dt><dd><%= files.pluck("path").join(", ") %></dd></div>
+            <% end %>
+          <% end %>
+        </dl>
+      <% end %>
+      <% if (project = @release_fields["project"]) %>
+        <details class="mt-3 rounded-lg border border-list-divider p-3 text-sm">
+          <summary class="cursor-pointer font-medium">Project compatibility and extension declarations</summary>
+          <dl class="mt-2">
+          <% { "compat" => "Source compatibility", "weakdeps" => "Source weak dependencies",
+               "extensions" => "Source extension triggers" }.each do |key, label| %>
+            <% if (items = project[key]).present? %>
+              <div class="grid gap-1 border-b border-list-divider py-2 sm:grid-cols-2">
+                <dt class="font-medium"><%= label %></dt>
+                <dd class="break-words">
+                  <% items.sort.each do |name, value| %>
+                    <div><%= name %> · <%= Array(value).join(", ") %></div>
+                  <% end %>
+                </dd>
+              </div>
+            <% end %>
+          <% end %>
+          </dl>
+        </details>
+      <% end %>
+    </section>
+  <% end %>
+  <p class="mt-4"><%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 underline" %></p>
+  <% { "compat" => "Declared compatibility", "dependencies" => "Direct dependencies",
+       "weak_dependencies" => "Weak dependencies", "weak_compat" => "Weak dependency compatibility" }.each do |field, heading| %>
+    <% declarations = @declarations.fetch(field) %>
+    <details class="mt-4 rounded-lg border border-list-divider p-3">
+      <summary class="cursor-pointer font-semibold text-gray-900"><%= heading %> (<%= declarations[:entries].size %>)</summary>
+      <% if declarations[:entries].empty? %>
+        <p class="mt-2 text-sm text-gray-700">No matching declaration in this registry.</p>
+      <% end %>
+      <dl class="mt-2 text-sm">
+        <% declarations[:entries].each do |name, claims| %>
+          <div class="grid gap-1 border-b border-list-divider py-2 sm:grid-cols-2">
+            <dt class="break-words font-medium"><%= name %></dt>
+            <dd class="break-all">
+              <% claims.each do |claim| %>
+                <div>
+                  <% if %w[dependencies weak_dependencies].include?(field) && (path = @dependency_paths[claim[:value]]) %>
+                    <%= link_to claim[:value], path, class: "text-indigo-700 underline" %>
+                  <% else %>
+                    <%= Array(claim[:value]).join(", ") %>
+                  <% end %>
+                  <span class="text-gray-600">(release range <%= claim[:range] %>)</span>
+                </div>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+      <% if declarations[:unparsed_ranges].any? %>
+        <p class="mt-2 text-sm text-gray-700">Unparsed registry ranges <%= declarations[:unparsed_ranges].join(", ") %></p>
+      <% end %>
+    </details>
+  <% end %>
+  <%= render "advisories", observation: @advisories if @advisories %>
+  <%= render "citation_records", citations: @citations if @citations.present? %>
+</main>

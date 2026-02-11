@@ -1,0 +1,29 @@
+<% content_for :page_title, "Release and mirror observations" %>
+<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+  <nav class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
+    <%= link_to "Source releases", changes_path, class: "underline" %>
+    <%= link_to "Atom feed", observations_path(format: :atom), class: "underline" %>
+    <%= link_to "Observations JSON", observations_path(format: :json), class: "underline" %>
+  </nav>
+  <h1 class="text-3xl font-semibold">Release and mirror observations</h1>
+  <% if @observations.empty? %>
+    <p class="mt-4 text-gray-700">This snapshot has no published observations.</p>
+  <% end %>
+  <ul class="mt-4 divide-y divide-list-divider">
+    <% @observations.each do |event| %>
+      <li class="py-3 text-sm">
+        <time datetime="<%= event["observed_at"] %>" class="text-gray-700"><%= event["observed_at"].first(10) %></time>
+        <% if event["registry"] %>
+          · <%= link_to "#{event['name']} #{event['version']}",
+                        package_release_path(uuid: event["uuid"], registry: event["registry"], version: event["version"]),
+                        class: "font-medium text-indigo-700 underline" %>
+          · <%= {"release" => "Exact release source", "registry_addition" => "Added to General",
+                 "registry_yank" => "Yanked in General"}.fetch(event["kind"]) %>
+        <% else %>
+          · <%= link_to event["name"], event["source"], class: "font-medium text-indigo-700 underline" %> · Local mirror observation
+        <% end %>
+        <p class="mt-1 break-all font-mono text-xs"><%= event["tree"] || event["revision"] %></p>
+      </li>
+    <% end %>
+  </ul>
+</main>

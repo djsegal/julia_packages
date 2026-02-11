@@ -1,0 +1,819 @@
+{
+  "axeVersion": "4.14.1",
+  "finished": {
+    "dirty": "M app/assets/tailwind/application.css\n M app/controllers/catalog_controller.rb\n M app/controllers/evidence_controller.rb\n M app/models/evidence_passage.rb\n M app/services/catalog_import.rb\n M app/views/catalog/changes.html.erb\n M app/views/catalog/compare.html.erb\n M app/views/catalog/release.html.erb\n M app/views/categories/show.html.erb\n M app/views/evidence/index.html.erb\n M app/views/packages/_show_catalog.html.erb\n M app/views/packages/_show_dependencies.html.erb\n M app/views/packages/_show_dependencies_header.html.erb\n M app/views/packages/_show_dependencies_list.html.erb\n M bin/catalog_mcp.rb\n M config/routes.rb\n?? app/services/task_comparison.rb\n?? app/views/catalog/_release_provenance.html.erb\n?? app/views/catalog/observations.atom.builder\n?? app/views/catalog/observations.html.erb\n?? config/task_comparisons.json\n?? docs/evidence/1377g/browser.mjs\n?? docs/evidence/1377g/replay-search.py\n?? docs/evidence/1377g/search-holdout.tsv",
+    "rails": "a62edb043b0b9df867ac82d250303706d792bc04"
+  },
+  "results": [
+    {
+      "route": "/",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Heading levels should only increase by one",
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Heading order invalid",
+              "target": [
+                ".text-xl.leading-6"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 3,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                "label[for=\"search\"]"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 320
+    },
+    {
+      "route": "/packages?search=stiff+differential+equations",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Page should contain a level-one heading",
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Page must have a level-one heading",
+              "target": [
+                "html"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 3,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                "label[for=\"search\"]"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 320
+    },
+    {
+      "route": "/categories",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 320
+    },
+    {
+      "route": "/users",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Images must have alternative text",
+          "id": "image-alt",
+          "impact": "critical",
+          "nodeCount": 25,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "target": [
+                "a[href$=\"juliabinarywrappers\"] > .py-4.sm\\:px-6.px-4 > .min-w-0.flex-1.items-center > .flex-shrink-0 > img[src$=\"user.png\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 3,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                "label[for=\"search\"]"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 320
+    },
+    {
+      "route": "/p/example",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must have discernible text",
+          "id": "link-name",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "target": [
+                ".markdown > p:nth-child(2) > a:nth-child(1)"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 320
+    },
+    {
+      "route": "/p/tables",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must be distinguishable without relying on color",
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.2:1 with the surrounding text. (Minimum contrast is 3:1, link text: #c7d2fe, surrounding text: #e5e7eb)\n  The link has no styling (such as underline) to distinguish it from the surrounding text",
+              "target": [
+                "p:nth-child(5) > a"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 320
+    },
+    {
+      "route": "/p/crc32c",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 320
+    },
+    {
+      "route": "/coverage",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Scrollable region must have keyboard access",
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+              "target": [
+                ".overflow-x-auto"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 320
+    },
+    {
+      "route": "/compare?left=ordinarydiffeq&right=sundials&task=ODE+solvers+with+events",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 320
+    },
+    {
+      "route": "/",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Heading levels should only increase by one",
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Heading order invalid",
+              "target": [
+                ".text-xl.leading-6"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 3,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                "label[for=\"search\"]"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 390
+    },
+    {
+      "route": "/packages?search=stiff+differential+equations",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Page should contain a level-one heading",
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Page must have a level-one heading",
+              "target": [
+                "html"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 3,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                "label[for=\"search\"]"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 390
+    },
+    {
+      "route": "/categories",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 390
+    },
+    {
+      "route": "/users",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 9,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "target": [
+                "a[href$=\"juliabinarywrappers\"] > .py-4.sm\\:px-6.px-4 > .min-w-0.flex-1.items-center > .px-5.md\\:grid.md\\:grid-cols-1 > .px-0\\.5 > .text-indigo-600.font-medium.truncate > span"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "Images must have alternative text",
+          "id": "image-alt",
+          "impact": "critical",
+          "nodeCount": 25,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "target": [
+                "a[href$=\"juliabinarywrappers\"] > .py-4.sm\\:px-6.px-4 > .min-w-0.flex-1.items-center > .flex-shrink-0 > img[src$=\"user.png\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 3,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                "label[for=\"search\"]"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 390
+    },
+    {
+      "route": "/p/example",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must have discernible text",
+          "id": "link-name",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "target": [
+                ".markdown > p:nth-child(2) > a:nth-child(1)"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 390
+    },
+    {
+      "route": "/p/tables",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must be distinguishable without relying on color",
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.7:1 with the surrounding text. (Minimum contrast is 3:1, link text: #0366d6, surrounding text: #24292e)\n  The link has no styling (such as underline) to distinguish it from the surrounding text",
+              "target": [
+                "p:nth-child(5) > a"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 390
+    },
+    {
+      "route": "/p/crc32c",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 390
+    },
+    {
+      "route": "/coverage",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Scrollable region must have keyboard access",
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable",
+              "target": [
+                ".overflow-x-auto"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 390
+    },
+    {
+      "route": "/compare?left=ordinarydiffeq&right=sundials&task=ODE+solvers+with+events",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 390
+    },
+    {
+      "route": "/",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Heading levels should only increase by one",
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Heading order invalid",
+              "target": [
+                ".text-xl.leading-6"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 4,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                ".w-64 > .flex-shrink-0.items-center.px-4"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/packages?search=stiff+differential+equations",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Page should contain a level-one heading",
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Page must have a level-one heading",
+              "target": [
+                "html"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 4,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                ".w-64 > .flex-shrink-0.items-center.px-4"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/categories",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/users",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodeCount": 9,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #99a1af, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+              "target": [
+                "a[href$=\"juliabinarywrappers\"] > .py-4.sm\\:px-6.px-4 > .min-w-0.flex-1.items-center > .px-5.md\\:grid.md\\:grid-cols-1 > .px-0\\.5 > .text-indigo-600.font-medium.truncate > span"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "Images must have alternative text",
+          "id": "image-alt",
+          "impact": "critical",
+          "nodeCount": 25,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "target": [
+                "a[href$=\"juliabinarywrappers\"] > .py-4.sm\\:px-6.px-4 > .min-w-0.flex-1.items-center > .flex-shrink-0 > img[src$=\"user.png\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "Links must have discernible text",
+          "id": "link-name",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "target": [
+                ".rounded-l-md"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 4,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                ".w-64 > .flex-shrink-0.px-4.items-center"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/p/example",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must have discernible text",
+          "id": "link-name",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "target": [
+                ".markdown > p:nth-child(2) > a:nth-child(1)"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/p/tables",
+      "scheme": "light",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must be distinguishable without relying on color",
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 2.7:1 with the surrounding text. (Minimum contrast is 3:1, link text: #0366d6, surrounding text: #24292e)\n  The link has no styling (such as underline) to distinguish it from the surrounding text",
+              "target": [
+                "p:nth-child(5) > a"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/p/crc32c",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/coverage",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/compare?left=ordinarydiffeq&right=sundials&task=ODE+solvers+with+events",
+      "scheme": "light",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Heading levels should only increase by one",
+          "id": "heading-order",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Heading order invalid",
+              "target": [
+                ".text-xl.leading-6"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 4,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                ".w-64 > .flex-shrink-0.items-center.px-4"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/packages?search=stiff+differential+equations",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Page should contain a level-one heading",
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodeCount": 1,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Page must have a level-one heading",
+              "target": [
+                "html"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 4,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                ".w-64 > .flex-shrink-0.items-center.px-4"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/categories",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/users",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Images must have alternative text",
+          "id": "image-alt",
+          "impact": "critical",
+          "nodeCount": 25,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Element does not have an alt attribute\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\"",
+              "target": [
+                "a[href$=\"juliabinarywrappers\"] > .py-4.sm\\:px-6.px-4 > .min-w-0.flex-1.items-center > .flex-shrink-0 > img[src$=\"user.png\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "Links must have discernible text",
+          "id": "link-name",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "target": [
+                ".rounded-l-md"
+              ]
+            }
+          ]
+        },
+        {
+          "help": "All page content should be contained by landmarks",
+          "id": "region",
+          "impact": "moderate",
+          "nodeCount": 4,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  Some page content is not contained by landmarks",
+              "target": [
+                ".w-64 > .flex-shrink-0.px-4.items-center"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/p/example",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must have discernible text",
+          "id": "link-name",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute",
+              "target": [
+                ".markdown > p:nth-child(2) > a:nth-child(1)"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/p/tables",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [
+        {
+          "help": "Links must be distinguishable without relying on color",
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "nodeCount": 2,
+          "nodes": [
+            {
+              "summary": "Fix any of the following:\n  The link has insufficient color contrast of 1.2:1 with the surrounding text. (Minimum contrast is 3:1, link text: #c7d2fe, surrounding text: #e5e7eb)\n  The link has no styling (such as underline) to distinguish it from the surrounding text",
+              "target": [
+                "p:nth-child(5) > a"
+              ]
+            }
+          ]
+        }
+      ],
+      "width": 1280
+    },
+    {
+      "route": "/p/crc32c",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/coverage",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    },
+    {
+      "route": "/compare?left=ordinarydiffeq&right=sundials&task=ODE+solvers+with+events",
+      "scheme": "dark",
+      "status": 200,
+      "violations": [],
+      "width": 1280
+    }
+  ],
+  "started": {
+    "dirty": "M app/assets/tailwind/application.css\n M app/controllers/catalog_controller.rb\n M app/controllers/evidence_controller.rb\n M app/models/evidence_passage.rb\n M app/services/catalog_import.rb\n M app/views/catalog/changes.html.erb\n M app/views/catalog/compare.html.erb\n M app/views/catalog/release.html.erb\n M app/views/categories/show.html.erb\n M app/views/evidence/index.html.erb\n M app/views/packages/_show_catalog.html.erb\n M app/views/packages/_show_dependencies.html.erb\n M app/views/packages/_show_dependencies_header.html.erb\n M app/views/packages/_show_dependencies_list.html.erb\n M bin/catalog_mcp.rb\n M config/routes.rb\n?? app/services/task_comparison.rb\n?? app/views/catalog/_release_provenance.html.erb\n?? app/views/catalog/observations.atom.builder\n?? app/views/catalog/observations.html.erb\n?? config/task_comparisons.json\n?? docs/evidence/1377g/browser.mjs\n?? docs/evidence/1377g/replay-search.py\n?? docs/evidence/1377g/search-holdout.tsv",
+    "rails": "a62edb043b0b9df867ac82d250303706d792bc04"
+  }
+}

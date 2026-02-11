@@ -1,0 +1,483 @@
+{
+  "rows": [
+    {
+      "group": "registered_root",
+      "name": "OpenScienceFramework",
+      "pairs": [
+        [
+          "Data and I",
+          "O/Datasets"
+        ],
+        [
+          "Data and I",
+          "O/Filesystems"
+        ]
+      ],
+      "reason": "Julia filesystem-style access and management for research projects and files on OSF.",
+      "revision": "45e6862d2e9aab072a6392f8b01c119713fc608e",
+      "source": "https://github.com/JuliaAPlavin/OpenScienceFramework.jl/blob/0000000049b7835603cd946aa5a176a574d5baf8/README.md",
+      "state": "supported",
+      "uuid": "ca34efa3-7b06-4646-a985-ce0937c3739e"
+    },
+    {
+      "group": "registered_root",
+      "name": "IndexableBitVectors",
+      "pairs": [
+        [
+          "Algorithms and data structures",
+          "Data structures"
+        ]
+      ],
+      "reason": "Succinct bit-vector representations provide fast access, rank, and select.",
+      "revision": "fd93706fd6a1fcd0579c375ca5891e19cb52cc86",
+      "source": "https://github.com/BioJulia/IndexableBitVectors.jl/blob/5f3a69a85bf9db2e274ca0a470341547711fbdc6/README.md",
+      "state": "supported",
+      "uuid": "1cb3b9ac-1ffd-5777-9e6b-a3d42300664d"
+    },
+    {
+      "group": "registered_root",
+      "name": "BSTModelKit",
+      "pairs": [
+        [
+          "Life sciences",
+          "Biological data analysis"
+        ],
+        [
+          "Mathematics",
+          "Differential equations"
+        ],
+        [
+          "Mathematics",
+          "Dynamical systems"
+        ]
+      ],
+      "reason": "Constructs S-system models of biochemical reaction networks and integrates trajectories or solves steady states.",
+      "revision": "ae13feea984b9155d4406bed0953a65e4b3630d4",
+      "source": "https://github.com/varnerlab/BSTModelKit.jl/blob/35ee289fc8caf6c6d9c3529a9dede0e37178df16/README.md",
+      "state": "supported",
+      "uuid": "6cdf8678-8cf1-421e-91a2-79adcb74f780"
+    },
+    {
+      "group": "registered_root",
+      "name": "LatticeQCD",
+      "pairs": [
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "reason": "Native Julia code for lattice quantum chromodynamics with dynamical fermions.",
+      "revision": "9326f252613e12ac46f2f186945714bd29f76a0d",
+      "source": "https://github.com/akio-tomiya/LatticeQCD.jl/blob/7ed6ea4944f2d496039c28afba32d8b8c049d0e6/README.md",
+      "state": "supported",
+      "uuid": "8a12f9b3-8daf-4285-9aa6-f1d88d857ae8"
+    },
+    {
+      "group": "registered_root",
+      "name": "Servo",
+      "pairs": [
+        [
+          "Web and interoperability",
+          "Web frameworks"
+        ],
+        [
+          "Web and interoperability",
+          "HTTP clients and servers"
+        ],
+        [
+          "Security",
+          "Identity and access management"
+        ]
+      ],
+      "reason": "HTTP routing and application server with explicit endpoint authorization and reusable authentication schemes.",
+      "revision": "b99f4aec47b3bf6d5685416c54242aaadb22438f",
+      "source": "https://github.com/JuliaServices/Servo.jl/blob/dc19615eada41d4343d2ed0524af747a2e287713/README.md",
+      "state": "supported",
+      "uuid": "169596a4-850b-412e-9996-453439081821"
+    },
+    {
+      "group": "registered_root",
+      "name": "GetGene",
+      "pairs": [
+        [
+          "Life sciences",
+          "Biological data analysis"
+        ],
+        [
+          "Web and interoperability",
+          "HTTP clients and servers"
+        ]
+      ],
+      "reason": "Looks up the nearest gene locus for a RefSNP identifier through the NCBI dbSNP API.",
+      "revision": "00bd16f84262d022c3dd779f1ad7cbd0a44b478c",
+      "source": "https://github.com/chris-german/GetGene.jl/blob/9a8b7cbbb556e16bc87a0747a5812283182ed8f7/README.md",
+      "state": "supported",
+      "uuid": "fa12694a-6dff-11e9-3f23-c5fa6b69506f"
+    },
+    {
+      "group": "registered_root",
+      "name": "PDBToolsBase",
+      "pairs": [
+        [
+          "Algorithms and data structures",
+          "Data structures"
+        ],
+        [
+          "Data and I",
+          "O/Scientific file formats"
+        ],
+        [
+          "Life sciences",
+          "Biological data analysis"
+        ]
+      ],
+      "reason": "Defines molecular structure data types and I/O used by PDBTools, with a lightweight dependency set.",
+      "revision": "f2606e44cbf5a5e270d1377dbe99afb4f82f9992",
+      "source": "https://github.com/m3g/PDBToolsBase.jl/blob/897235e47482b208710325e39ef32fabcf8192d5/README.md",
+      "state": "supported",
+      "uuid": "c8914394-62c2-4233-bff1-d1ad7c5159d7"
+    },
+    {
+      "group": "registered_root",
+      "name": "CTParser",
+      "pairs": [],
+      "reason": "Forge description says it parses optimal control problems. The README describes its parent ecosystem. Need package module or linked manual for a full judgment.",
+      "revision": "038df8884644018980f5a9e4fffd27b96afb7dda",
+      "source": "https://github.com/control-toolbox/CTParser.jl/blob/b62e7b6d32e5529a97dc780a1038ed2a3b22a44e/README.md",
+      "state": "insufficient_evidence",
+      "uuid": "32681960-a1b1-40db-9bff-a1ca817385d1"
+    },
+    {
+      "group": "registered_root",
+      "name": "EHTImages",
+      "pairs": [
+        [
+          "Physical sciences",
+          "Astronomy"
+        ],
+        [
+          "Signals and imaging",
+          "Image processing"
+        ],
+        [
+          "Data and I",
+          "O/Scientific file formats"
+        ]
+      ],
+      "reason": "Handles high-dimensional radio interferometry image data, including FITS and operations on image cubes.",
+      "revision": "9ec9decd338ba2eb0d5d56c7eae2d93fb00b6ffd",
+      "source": "https://github.com/EHTJulia/EHTImages.jl/blob/86ad416fb606f9f9765bc192d82f26ba4a62374a/README.md",
+      "state": "supported",
+      "uuid": "a1be09f2-4a9d-4f8b-a1e3-812015e25e30"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "MetalKernels",
+      "pairs": [],
+      "reason": "No package-local pinned source in this pass. Parent heterogeneous-programming description is too broad.",
+      "revision": null,
+      "source": null,
+      "state": "insufficient_evidence",
+      "uuid": "fc3527f7-49a6-4297-80e3-91cc46c94af5"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "QuantumToolboxVisual",
+      "pairs": [
+        [
+          "Visualization",
+          "Scientific graphics"
+        ],
+        [
+          "Physical sciences",
+          "Quantum computing"
+        ]
+      ],
+      "reason": "Package module includes Bloch sphere, Fock distribution, Wigner and matrix plots for quantum systems.",
+      "revision": "7e015f07c0b04233c83a14fdef9af8c8658a7094",
+      "source": "https://github.com/qutip/QuantumToolbox.jl/blob/9a8e272255a176b52d16b45e03025eb6cb4c1e61/lib/QuantumToolboxVisual/src/QuantumToolboxVisual.jl",
+      "state": "supported",
+      "uuid": "f2591f1c-fdd7-47fd-9d44-967f3caec145"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "FMM3D",
+      "pairs": [
+        [
+          "Mathematics",
+          "Numerical linear algebra"
+        ],
+        [
+          "Web and interoperability",
+          "Language bindings"
+        ]
+      ],
+      "reason": "Julia interface to the Flatiron FMM3D library for fast evaluation of N-body interactions.",
+      "revision": "f47d2faa547a87a58e184243e4c7f5ce112bcb7f",
+      "source": "https://github.com/flatironinstitute/FMM3D/blob/6a1b76bd49e4f86dde0aa9e110bac7066bd15e5f/julia/README.md",
+      "state": "supported",
+      "uuid": "1e13804c-f9b7-11ea-0ef0-29f3b1745df8"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "which_jll",
+      "pairs": [
+        [
+          "Developer tools",
+          "Binary artifacts"
+        ],
+        [
+          "Developer tools",
+          "Command-line tools"
+        ]
+      ],
+      "reason": "Package-local generated README identifies GNU which binaries and available platform.",
+      "revision": "52ce413d2e4f7b189ceaa84d77747ee49ade6179",
+      "source": "https://github.com/ChronitonAI/ygglet-registry/blob/ac7fb1ae00f011d5dd344257470d145d20dee136/jll/which_jll/README.md",
+      "state": "supported",
+      "uuid": "f0ac80b2-57f4-5c01-bce7-1a80ee7a9f0e"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "Wren",
+      "pairs": [
+        [
+          "Statistics and machine learning",
+          "Probabilistic programming"
+        ],
+        [
+          "Statistics and machine learning",
+          "Monte Carlo methods"
+        ]
+      ],
+      "reason": "Provides high-level probabilistic programming and MCMC sampling.",
+      "revision": "192e03d1209ad8fb55271d096ad03018816ad653",
+      "source": "https://github.com/JuliaBayes/Wren.jl/blob/6d9c09d22efafbff3cbc4c7f6e905ab9fb3ad2ea/Wren/README.md",
+      "state": "supported",
+      "uuid": "bcabdda7-19af-429b-97ac-a6b557ca0f6c"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "NQCBase",
+      "pairs": [
+        [
+          "Physical sciences",
+          "Physical units"
+        ],
+        [
+          "Algorithms and data structures",
+          "Data structures"
+        ]
+      ],
+      "reason": "Defines atom and simulation cell types and unit conversions for NQCD packages.",
+      "revision": "2373da543d3a38e8d5b1b7e415d97bd43cecadc8",
+      "source": "https://github.com/NQCD/NQCDynamics.jl/blob/6f67d1edb4ed70fe6749d1d26f3fc623d9369385/NQCBase.jl/README.md",
+      "state": "supported",
+      "uuid": "78c76ebc-5665-4934-b512-82d81b5cbfb7"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "VisualGeometryToolkitFeatures",
+      "pairs": [
+        [
+          "Signals and imaging",
+          "Computer vision"
+        ]
+      ],
+      "reason": "Detects, describes and matches image features using ASIFT, nearest-neighbor and learned descriptors.",
+      "revision": "4b32adb45b47b45b90e54fef6948cfa678d42103",
+      "source": "https://github.com/VisualGeometryToolkit/VisualGeometryToolkit.jl/blob/b2cdc8feb9cdcc8034d51d31ecaf607540151d2a/VisualGeometryToolkitFeatures/README.md",
+      "state": "supported",
+      "uuid": "9487290e-790c-4faa-aa87-bc3b5f18b9f7"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "RPRMakie",
+      "pairs": [
+        [
+          "Visualization",
+          "Graphics rendering"
+        ]
+      ],
+      "reason": "Official Makie manual identifies this as the RadeonProRender ray-tracing backend. README only contains its name.",
+      "revision": null,
+      "source": "https://docs.makie.org/stable/explanations/backends/rprmakie",
+      "state": "supported",
+      "uuid": "22d9f318-5e34-4b44-b769-6e3734a732a6"
+    },
+    {
+      "group": "registered_monorepo",
+      "name": "BenchmarkPlots",
+      "pairs": [
+        [
+          "Developer tools",
+          "Benchmarking"
+        ],
+        [
+          "Visualization",
+          "Scientific graphics"
+        ]
+      ],
+      "reason": "Plot recipes directly consume BenchmarkTools Trial and BenchmarkGroup objects.",
+      "revision": "048c0ca0b8cd05cc3127b60d4c121315862ae5a2",
+      "source": "https://github.com/JuliaCI/BenchmarkTools.jl/blob/ec430ac8c0c233c1c1422d9f488b24b54ff230e1/BenchmarkPlots/src/BenchmarkPlots.jl",
+      "state": "supported",
+      "uuid": "ab8c0f59-4072-4e0d-8f91-a91e1495eb26"
+    },
+    {
+      "group": "unregistered",
+      "name": "DW",
+      "pairs": [
+        [
+          "Data and I/O",
+          "Tabular formats"
+        ]
+      ],
+      "reason": "Notebook-language client moves tables through an exchange workspace backed by Parquet.",
+      "revision": "7ca347b1fe9e7276681f352420f75cb41390054f",
+      "source": "https://github.com/AlfieeLawrence/Datawibble-Expansion-packs/blob/2f87dc6598bf6d0d031d79e21a71474e764d971c/packs/julia/client/DW/src/DW.jl",
+      "state": "supported",
+      "uuid": "5e7b3c1a-2d4f-4b8e-9a61-7d0c4f2e8b31"
+    },
+    {
+      "group": "unregistered",
+      "name": "MyPkg80",
+      "pairs": [],
+      "reason": "Generated test package for a package generator with only a hello-world smoke workflow in the README. Exact content may still need examination before filtering.",
+      "revision": "06eb67c59a9b64a8bd174f84e777cccfd1533d6f",
+      "source": "https://github.com/ohno/MyPkg80.jl/blob/fc635ffaa985285afdecbbc679c978f19db1e674/README.md",
+      "state": "catalog_scope_review",
+      "uuid": "fdf0381d-ca04-46e1-a338-238ed0611e79"
+    },
+    {
+      "group": "unregistered",
+      "name": "Counts",
+      "pairs": [],
+      "reason": "Package-local module is an intentionally small dictionary-counter example in a meetup presentation. Preserve as a lead and check whether teaching examples meet catalog scope.",
+      "revision": "6265f42e635c0bb4e8591372e6db6761d39286fc",
+      "source": "https://github.com/c42f/JuliaBrisbaneMeetup/blob/505f48be85a5b71dc00756274afa567b53b0fa51/2021-04-21/how_i_use_julia_andy_f/library/Counts/src/Counts.jl",
+      "state": "catalog_scope_review",
+      "uuid": "9c4fe07c-5923-4eaa-bd6e-68c6079c99a6"
+    },
+    {
+      "group": "unregistered",
+      "name": "AutoBessel",
+      "pairs": [
+        [
+          "Mathematics",
+          "Special functions"
+        ]
+      ],
+      "reason": "Evaluates Bessel functions of the first kind for complex order or argument.",
+      "revision": "a0d2c1696e6734fd582c4901ad9cfb9f27c81cfc",
+      "source": "https://github.com/Beforerr/AutoBessel.jl/blob/fe412909293a0ca4ecb6c562bf5b1753a0a55ddf/README.md",
+      "state": "supported",
+      "uuid": "3a787369-39e1-4456-a790-d1d2406e5d7e"
+    },
+    {
+      "group": "unregistered",
+      "name": "SETIDatFiles",
+      "pairs": [
+        [
+          "Physical sciences",
+          "Astronomy"
+        ],
+        [
+          "Data and I",
+          "O/Scientific file formats"
+        ]
+      ],
+      "reason": "Reads and writes data from radio-telescope SETI searches.",
+      "revision": "99f17c6b705ab8afb1892a11b32b1620f095d037",
+      "source": "https://github.com/david-macmahon/SETIDatFiles.jl/blob/2d0392529777e6bbac4f1701f25550b62f8c9f86/README.md",
+      "state": "supported",
+      "uuid": "14f6aa9e-6b23-430a-a35a-75a1b621cf5b"
+    },
+    {
+      "group": "unregistered",
+      "name": "AlgebraCore",
+      "pairs": [
+        [
+          "Mathematics",
+          "Abstract algebra"
+        ],
+        [
+          "Mathematics",
+          "Numerical arithmetic"
+        ]
+      ],
+      "reason": "Defines typed algebraic scalars and arithmetic and comparison operations.",
+      "revision": "7d09c379c7d04575872272a22a71947056c4bf0c",
+      "source": "https://github.com/Cglezf/AlgebraCore.jl/blob/b50c95b61c82338a450c5cd88d243765a803e018/README.md",
+      "state": "supported",
+      "uuid": "f9ed88fa-5545-48e0-8749-6d81f08e84f1"
+    },
+    {
+      "group": "unregistered",
+      "name": "LinuxProc",
+      "pairs": [
+        [
+          "Developer tools",
+          "System administration"
+        ],
+        [
+          "Developer tools",
+          "Memory management"
+        ]
+      ],
+      "reason": "Reads Linux process memory maps and translates mapped and resident pages.",
+      "revision": "3c8a2ffac54cd98726d8476bda2ce23bcf8e596e",
+      "source": "https://github.com/atteson/LinuxProc.jl/blob/226027c3fe1116185813e4f35a1e872feb5854e9/src/LinuxProc.jl",
+      "state": "supported",
+      "uuid": "93cefcb4-a964-11e8-38e3-4dbe8a418af2"
+    },
+    {
+      "group": "unregistered",
+      "name": "LocalProjections",
+      "pairs": [
+        [
+          "Economics and society",
+          "Econometrics"
+        ],
+        [
+          "Statistics and machine learning",
+          "Regression models"
+        ],
+        [
+          "Statistics and machine learning",
+          "Time series"
+        ]
+      ],
+      "reason": "Estimates impulse responses with horizon-specific local projection regressions and HAC errors.",
+      "revision": "82c58b3a1145f6b7f1604f7a036e17dbf1310321",
+      "source": "https://github.com/gragusa/LocalProjections.jl/blob/5aedae817b25384cb5da5611879583f1e7ee42ba/README.md",
+      "state": "supported",
+      "uuid": "42571009-22de-48df-b2d5-611d176495e8"
+    },
+    {
+      "group": "unregistered",
+      "name": "VlasovTT",
+      "pairs": [
+        [
+          "Physical sciences",
+          "Physics"
+        ],
+        [
+          "Mathematics",
+          "Differential equations"
+        ],
+        [
+          "Mathematics",
+          "Tensor computations"
+        ]
+      ],
+      "reason": "Tensor-train simulation of the Vlasov–Poisson system with a dense solver for verification.",
+      "revision": "6da931cce05e8a904d1f722ba04d320d33170df6",
+      "source": "https://github.com/erikasgrim/VlasovTT.jl/blob/99aa077b6f5e4ae4dfc8330590e502267caf298b/README.md",
+      "state": "supported",
+      "uuid": "fd69607e-dff2-4fde-869b-4f0482a672e0"
+    }
+  ],
+  "seed": 13771377,
+  "snapshot": "e83c799e42b70a1e513dcc892d6634ed99acd74a473e464dba8e7bd98706a93e"
+}

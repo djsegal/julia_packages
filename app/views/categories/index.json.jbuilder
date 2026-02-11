@@ -1,1 +1,1 @@
-json.array! @categories, partial: "categories/category", as: :category
+json.array! @subjects.keys.map { |subject| @links.fetch(subject) }, partial: "categories/category", as: :category

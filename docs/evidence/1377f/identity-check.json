@@ -1,0 +1,36 @@
+{
+  "owner_ledger_sha256": "69003eb59af69921f035ab24c877919b9d09c103aa34d1817ee9b9a0735b2355",
+  "intake_catalog": "7ad1a6ffbf0a6faee5c25f2156149d43054ca1defb433c1e1d476ceae332a8d8",
+  "legacy_before": 1408,
+  "legacy_after": 1040,
+  "retained_alias_rows": 368,
+  "cross_repository_github_candidates_probed": 318,
+  "outcomes": {
+    "accepted_rename": 1,
+    "accepted_repository_transfer": 248,
+    "accepted_same_name_and_root": 119,
+    "forge_unconfirmed": 13,
+    "no_root_project": 1,
+    "no_shared_public_forge_id": 51,
+    "root_project_mismatch": 2,
+    "same_name_different_repository_requires_review": 48,
+    "shared_repository_needs_identity_disambiguation": 74,
+    "transferred_project_unconfirmed": 6,
+    "unconfirmed_rename": 61,
+    "unmatched_legacy": 784
+  },
+  "blocked_root_claims": [
+    {
+      "slug": "sdpcsolver",
+      "outcome": "root_project_mismatch"
+    },
+    {
+      "slug": "smoothinterpolation",
+      "outcome": "root_project_mismatch"
+    },
+    {
+      "slug": "symdict",
+      "outcome": "no_root_project"
+    }
+  ]
+}

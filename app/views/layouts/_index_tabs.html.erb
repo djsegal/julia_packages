@@ -1,100 +1,43 @@
-<div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+<%
+  filters = params.permit(:search, :s, :depender, :dependee, :min_stars, :since, :depth,
+                          :registered, :registration, :topic, :build, :view).to_h.compact_blank
+  sort_options = [["Stargazers", "stars"], ["Alphabetical", "name"], ["Updated", "updated"], ["Created", "created"]]
+  default_option = if package_query.present?
+    ["Relevance", ""]
+  elsif @package_header == "Most requested"
+    ["Most requested", ""]
+  elsif @trend
+    ["Request increase", ""]
+  end
+  sort_options.unshift(default_option) if default_option
+  default_sort = default_option ? "" : (@category&.name == "Trending" ? "updated" : "stars")
+  sort = params[:sort].presence_in(sort_options.map(&:last)) || default_sort
+  order = params[:order].presence_in(%w[asc desc]) || (sort == "name" ? "asc" : "desc")
+  route_params = filters.merge(id: cur_id).compact
+%>
 
-  <%
-    is_trending_path = @category.present? && @category.name == "Trending"
-
-    is_search_path = ( params[:search] || params[:s] ).present?
-
-    init_params = {
-      id: cur_id,
-      search: params[:search], s: params[:s],
-      depender: params[:depender], dependee: params[:dependee],
-      min_stars: params[:min_stars], since: params[:since],
-      depth: params[:depth], registered: params[:registered]
-    }
-
-    init_params.delete_if { |k, v| !v.present? }
-  %>
-
-  <div class="sm:hidden">
-
-    <%= form_tag public_send(cur_path, init_params[:id]), method: "get" do %>
-      <% init_params.each do |cur_key, cur_value| %>
-        <% next if cur_key == :id %>
-        <%= hidden_field_tag cur_key.to_s, cur_value %>
-      <% end %>
-
-      <%
-        cur_sort = params[:sort]
-        if is_trending_path && !cur_sort.present?
-          cur_sort = "updated"
-        end
-      %>
-      <span class="isolate inline-flex rounded-md shadow-sm w-full">
-        <% 
-          new_order = nil
-
-          if params[:order].present? 
-            new_order = ( params[:order] == "asc" ) ? "desc" : "asc"
-          else
-            new_order = ( params[:sort] == "name" ) ? "desc" : "asc"
-          end
-        %>
-
-        <%= link_to "Sort:", public_send(cur_path, init_params.merge({ sort: cur_sort, order: new_order })), class: "m-auto border-l border-t border-b block text-center relative items-center rounded-l bg-white px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 w-1/5" %>  
-
-        <%= select_tag(:sort, options_for_select([["Stargazers", "stars"],["Alphabetical", "name"], ["Updated", "updated"], ["Created", "created"]], cur_sort), class:"form-select block w-4/5 relative -ml-px inline-flex items-center rounded-r bg-white pl-4 pr-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10", onchange: 'this.form.submit()', style: "border-bottom-left-radius: 0; border-top-left-radius: 0;") %>
-      </span>      
-
+<div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+  <%= form_tag public_send(cur_path, cur_id), method: "get", class: "flex flex-wrap gap-2 sm:hidden" do %>
+    <% filters.each do |key, value| %>
+      <%= hidden_field_tag key, value %>
     <% end %>
+    <%= label_tag :sort, "Sort packages", class: "sr-only" %>
+    <%= select_tag :sort, options_for_select(sort_options, sort),
+                   class: "min-w-0 flex-1 rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
+    <%= label_tag :order, "Sort direction", class: "sr-only" %>
+    <%= select_tag :order, options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]),
+                   class: "max-w-32 rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
+    <%= submit_tag "Apply", name: nil, class: "rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm hover:bg-gray-50" %>
+  <% end %>
 
-  </div>
-
-  <div class="hidden sm:block">
-    <nav class="flex">
-
-      <a class="cs-tab">Sort by: &nbsp;</a>
-
-      <% if !params[:sort].present? && !is_trending_path && !is_search_path %>
-        <%= link_to "↓ Stargazers", public_send(cur_path, init_params.merge({ sort: "stars", order: "asc"})), class: "cs-tab cs-active" %>
-      <% elsif params[:sort] != "stars" %>
-        <%= link_to "Stargazers", public_send(cur_path, init_params.merge({ sort: "stars"})), class: "cs-tab" %>
-      <% elsif params[:order].present? %>
-        <%= link_to "↑ Stargazers", public_send(cur_path, init_params.merge({ sort: "stars"})), class: "cs-tab cs-active" %>
-      <% else %>
-        <%= link_to "↓ Stargazers", public_send(cur_path, init_params.merge({ sort: "stars", order: "asc"})), class: "cs-tab cs-active" %>
-      <% end %>
-
-      <% if params[:sort] != "name" %>
-        <%= link_to "Alphabetical", public_send(cur_path, init_params.merge({ sort: "name"})), class: "cs-tab ml-4" %>
-      <% elsif params[:order].present? %>
-        <%= link_to "↓ Alphabetical", public_send(cur_path, init_params.merge({ sort: "name"})), class: "cs-tab ml-4 cs-active" %>
-      <% else %>
-        <%= link_to "↑ Alphabetical", public_send(cur_path, init_params.merge({ sort: "name", order: "desc"})), class: "cs-tab ml-4 cs-active" %>
-      <% end %>
-
-      <% tab_name = "updated" %>
-
-      <% if !params[:sort].present? && is_trending_path %>
-        <%= link_to "↓ #{tab_name.titleize}", public_send(cur_path, init_params.merge({ sort: tab_name, order: "asc"})), class: "cs-tab ml-4 cs-active" %>
-      <% elsif params[:sort] != tab_name %>
-        <%= link_to tab_name.titleize, public_send(cur_path, init_params.merge({ sort: tab_name})), class: "cs-tab ml-4" %>
-      <% elsif params[:order].present? %>
-        <%= link_to "↑ #{tab_name.titleize}", public_send(cur_path, init_params.merge({ sort: tab_name})), class: "cs-tab ml-4 cs-active" %>
-      <% else %>
-        <%= link_to "↓ #{tab_name.titleize}", public_send(cur_path, init_params.merge({ sort: tab_name, order: "asc"})), class: "cs-tab ml-4 cs-active" %>
-      <% end %>
-
-      <% tab_name = "created" %>
-
-      <% if params[:sort] != tab_name %>
-        <%= link_to tab_name.titleize, public_send(cur_path, init_params.merge({ sort: tab_name})), class: "cs-tab ml-4" %>
-      <% elsif params[:order].present? %>
-        <%= link_to "↑ #{tab_name.titleize}", public_send(cur_path, init_params.merge({ sort: tab_name})), class: "cs-tab ml-4 cs-active" %>
-      <% else %>
-        <%= link_to "↓ #{tab_name.titleize}", public_send(cur_path, init_params.merge({ sort: tab_name, order: "asc"})), class: "cs-tab ml-4 cs-active" %>
-      <% end %>
-
-    </nav>
-  </div>
+  <nav aria-label="Sort packages" class="hidden flex-wrap gap-1 sm:flex">
+    <% sort_options.each do |label, value| %>
+      <% selected = value == sort %>
+      <% sort_params = value.present? ? { sort: value, order: selected ? (order == "asc" ? "desc" : "asc") : nil }.compact : {} %>
+      <% indicator = selected && value.present? ? (order == "asc" ? "↑ " : "↓ ") : "" %>
+      <%= link_to "#{indicator}#{label}", public_send(cur_path, route_params.merge(sort_params)),
+                  class: class_names("cs-tab", "cs-active" => selected), aria: { current: ("true" if selected) } %>
+    <% end %>
+  </nav>
+  <%= render "layouts/index_filters", cur_path: cur_path, cur_id: cur_id %>
 </div>

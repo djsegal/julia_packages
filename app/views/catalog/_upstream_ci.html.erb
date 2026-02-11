@@ -1,0 +1,27 @@
+<% if observations.any? %>
+  <section class="my-5 rounded-lg border border-list-divider p-4" aria-label="Upstream commit checks">
+    <h2 class="font-semibold text-gray-900">Upstream commit checks</h2>
+    <% observations.each do |observation| %>
+      <div class="mt-2 text-sm text-gray-700">
+        <p>Release <%= observation["version"] %> · checked <%= observation["observed_at"].to_s.first(10) %></p>
+        <% if observation["commit"] %>
+          <%= link_to "Commit #{observation["commit"].first(12)}", observation["source"], class: "text-indigo-700 underline" %>
+        <% end %>
+        <% if (rollup = observation["rollup"]) %>
+          <p>Repository check status <%= rollup["state"].to_s.humanize %></p>
+          <% contexts = rollup.fetch("contexts") %>
+          <details class="mt-2">
+            <summary><%= contexts.fetch("nodes").size %> of <%= contexts.fetch("totalCount") %> check records</summary>
+            <ul class="mt-1 list-inside list-disc break-words">
+              <% contexts.fetch("nodes").each do |check| %>
+                <li><%= check["name"] || check["context"] %> · <%= (check["conclusion"] || check["state"] || check["status"]).to_s.humanize %><%= " · #{(check["completedAt"] || check["createdAt"]).first(10)}" if check["completedAt"] || check["createdAt"] %></li>
+              <% end %>
+            </ul>
+          </details>
+        <% else %>
+          <p><%= observation["status"].to_s.humanize %>.</p>
+        <% end %>
+      </div>
+    <% end %>
+  </section>
+<% end %>

@@ -1,1 +1,5 @@
-<%== pagy_next_link(@pagy, '', 'id="next_link" style="display: none;"') %>
+<% if @pagy.next %>
+  <%= link_to "Next page", url_for(request.query_parameters.merge(page: @pagy.next)),
+      id: "next_link", data: { remote: true }, rel: "next",
+      class: "block px-4 py-3 text-center text-sm font-semibold text-indigo-700" %>
+<% end %>

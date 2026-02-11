@@ -4,32 +4,37 @@ class CategoriesController < ApplicationController
   # GET /categories
   # GET /categories.json
   def index
-    all_categories = Category.where.not(name: "Trending").order(labels_count: :desc).to_a
-
-    category_names = $category_map.keys
-    @categories = all_categories.select { |cur_category| category_names.include? cur_category.name }
-
-    sub_category_names = $category_map.values.flatten
-    @sub_categories = all_categories.select { |cur_category| sub_category_names.include? cur_category.name }
-
-    @categories.each do |cur_category|
-      cur_value = $category_map[cur_category.name]
-
-      cur_sub_categories = @sub_categories.select do |tmp_category|
-        cur_value.include? tmp_category.name
-      end
-
-      if ( cur_sub_categories.length < 2 )
-        @sub_categories.reject! { |sub_category| cur_sub_categories.include? sub_category }
-        cur_sub_categories = []
-      end
+    claims = Label.connection.select_all(<<~SQL).to_a
+      SELECT categories.name AS subject, claim->>'subcategory' AS topic,
+        COUNT(DISTINCT labels.package_id) AS package_count
+      FROM labels JOIN categories ON categories.id = labels.category_id
+      CROSS JOIN LATERAL jsonb_array_elements(
+        CASE jsonb_typeof(labels.catalog_evidence)
+          WHEN 'object' THEN jsonb_build_array(labels.catalog_evidence)
+          WHEN 'array' THEN labels.catalog_evidence
+          ELSE '[]'::jsonb
+        END
+      ) AS claim
+      WHERE claim->>'category' = categories.name AND claim->>'subcategory' IS NOT NULL
+      GROUP BY subject, topic
+      ORDER BY subject, package_count DESC, topic
+    SQL
+    @subjects = claims.group_by { |row| row.fetch("subject") }
+    @links = Category.where(name: (@subjects.keys + claims.pluck("topic")).uniq).index_by(&:name)
+    if params[:sub_category].is_a?(String)
+      selected = @links.values.find { |category| category.slug == params[:sub_category] }
+      @subjects = @subjects.slice(selected.name) if selected && @subjects.key?(selected.name)
     end
   end
 
   # GET /categories/1
   # GET /categories/1.json
   def show
-    set_packages @category.packages
+    scope = @category.packages
+    if @category.labels.where.not(catalog_evidence: nil).exists?
+      scope = scope.merge(Label.where.not(catalog_evidence: nil))
+    end
+    set_packages scope
   end
 
   # GET /categories/new

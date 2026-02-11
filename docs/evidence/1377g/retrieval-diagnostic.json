@@ -1,0 +1,654 @@
+{
+  "content_sha256": "698a46af2edd7dbc62c9c912cc98963070ded0730331bbc6bf769f784b34a6a1",
+  "coverage": {
+    "direct_description": 18429,
+    "intro": 21511,
+    "packages": 28467,
+    "with_body": 25211
+  },
+  "matrix_bytes": 57993216,
+  "model": "minishlab/potion-retrieval-32M",
+  "observed_at": "2026-12-10T20:23:46.955176+00:00",
+  "prep_seconds": 17.769,
+  "results": [
+    {
+      "candidates_in_snapshot": 3,
+      "first_five": {
+        "fusion": [
+          "ItemGraphs",
+          "ShortestPathMolecularGraphKernels",
+          "OptimShortestPaths",
+          "LongestPaths",
+          "TropicalDijkstra"
+        ],
+        "lexical": [],
+        "semantic": [
+          "ItemGraphs",
+          "ShortestPathMolecularGraphKernels",
+          "OptimShortestPaths",
+          "LongestPaths",
+          "TropicalDijkstra"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 72.9,
+        "offline_semantic_fusion": 6.9
+      },
+      "query": "efficient graph shortest paths with nonnegative edge weights",
+      "rank": {
+        "fusion": 14,
+        "lexical": null,
+        "semantic": 14
+      },
+      "useful_any_of": "Graphs,LightGraphs,SimpleWeightedGraphs"
+    },
+    {
+      "candidates_in_snapshot": 1,
+      "first_five": {
+        "fusion": [
+          "VisualStringDistances",
+          "Distances",
+          "PairwiseListMatrices",
+          "PiecewiseLinearApprox",
+          "PhyloDistances"
+        ],
+        "lexical": [],
+        "semantic": [
+          "VisualStringDistances",
+          "Distances",
+          "PairwiseListMatrices",
+          "PiecewiseLinearApprox",
+          "PhyloDistances"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 43.0,
+        "offline_semantic_fusion": 4.9
+      },
+      "query": "compute pairwise edit distance for noisy text strings",
+      "rank": {
+        "fusion": 11,
+        "lexical": null,
+        "semantic": 11
+      },
+      "useful_any_of": "StringDistances"
+    },
+    {
+      "candidates_in_snapshot": 4,
+      "first_five": {
+        "fusion": [
+          "NovaML",
+          "LogisticRegression",
+          "SelfConcordantSmoothOptimization",
+          "Effects",
+          "MacroEconometricModels"
+        ],
+        "lexical": [
+          "NovaML",
+          "SelfConcordantSmoothOptimization",
+          "MacroEconometricModels"
+        ],
+        "semantic": [
+          "LogisticRegression",
+          "Effects",
+          "RegressionTools",
+          "LARS",
+          "SVR"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 70.8,
+        "offline_semantic_fusion": 4.5
+      },
+      "query": "regularized logistic regression with sparse feature vectors",
+      "rank": {
+        "fusion": 36,
+        "lexical": null,
+        "semantic": 33
+      },
+      "useful_any_of": "GLMNet,Lasso,LIBLINEAR,MLJLinearModels"
+    },
+    {
+      "candidates_in_snapshot": 2,
+      "first_five": {
+        "fusion": [
+          "Bumper",
+          "ObjectStores",
+          "WrappedArrays",
+          "ArraysOfArrays",
+          "Arrays"
+        ],
+        "lexical": [
+          "Bumper"
+        ],
+        "semantic": [
+          "ObjectStores",
+          "WrappedArrays",
+          "ArraysOfArrays",
+          "Arrays",
+          "ScatteredArrays"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 42.5,
+        "offline_semantic_fusion": 6.8
+      },
+      "query": "store chunked multidimensional arrays in object storage",
+      "rank": {
+        "fusion": null,
+        "lexical": null,
+        "semantic": null
+      },
+      "useful_any_of": "Zarr,ZarrDatasets"
+    },
+    {
+      "candidates_in_snapshot": 4,
+      "first_five": {
+        "fusion": [
+          "AdvancedHMC",
+          "Odin",
+          "MonteCarloMarkovKernels",
+          "SCEMonteCarlo",
+          "MonteCarlo"
+        ],
+        "lexical": [
+          "Odin",
+          "SCEMonteCarlo",
+          "AdvancedHMC",
+          "SLCEMonteCarlo",
+          "HybridPlasmaPIC"
+        ],
+        "semantic": [
+          "MonteCarloMarkovKernels",
+          "MonteCarlo",
+          "MonteCarloX",
+          "ActionGradientMCTS",
+          "ParallelTemperingSamplers"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 63.5,
+        "offline_semantic_fusion": 4.6
+      },
+      "query": "run Hamiltonian Monte Carlo with gradient adaptation",
+      "rank": {
+        "fusion": 1,
+        "lexical": 3,
+        "semantic": 10
+      },
+      "useful_any_of": "AdvancedHMC,Turing,DynamicHMC,StanSample,HamiltonianMonteCarlo"
+    },
+    {
+      "candidates_in_snapshot": 5,
+      "first_five": {
+        "fusion": [
+          "RadialBasisFunctions",
+          "KernelInterpolation",
+          "RadialBasisFunctionModels",
+          "BasicInterpolators",
+          "RadialBasisFunctions"
+        ],
+        "lexical": [
+          "RadialBasisFunctions",
+          "BasicInterpolators",
+          "Interpolations",
+          "Macchiato",
+          "TrixiBottomTopography"
+        ],
+        "semantic": [
+          "RadialBasisFunctionModels",
+          "RadialBasisFunctions",
+          "RadialBasisFunctions",
+          "Curves",
+          "KernelInterpolation"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 77.1,
+        "offline_semantic_fusion": 5.4
+      },
+      "query": "interpolate scattered points using radial basis functions",
+      "rank": {
+        "fusion": 1,
+        "lexical": 1,
+        "semantic": 1
+      },
+      "useful_any_of": "RadialBasisFunctions,ScatteredInterpolation,Surrogates,RadialBasisFunctionModels"
+    },
+    {
+      "candidates_in_snapshot": 3,
+      "first_five": {
+        "fusion": [
+          "PhyloDistances",
+          "LocalInformation",
+          "ClusteringBenchmarks",
+          "PairwiseListMatrices",
+          "Copulas"
+        ],
+        "lexical": [
+          "PhyloDistances",
+          "ClusteringBenchmarks",
+          "Copulas",
+          "ERGMRank"
+        ],
+        "semantic": [
+          "LocalInformation",
+          "PairwiseListMatrices",
+          "Piecewise",
+          "Piecewise",
+          "MergePairwise"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 57.4,
+        "offline_semantic_fusion": 4.6
+      },
+      "query": "compute pairwise dependence with mutual information",
+      "rank": {
+        "fusion": 11,
+        "lexical": null,
+        "semantic": 7
+      },
+      "useful_any_of": "Associations,InformationMeasures,CausalityTools"
+    },
+    {
+      "candidates_in_snapshot": 2,
+      "first_five": {
+        "fusion": [
+          "SciMLWorkshop",
+          "NLS_Solver",
+          "Catalyst",
+          "SolverBenchmark",
+          "Odin"
+        ],
+        "lexical": [
+          "SciMLWorkshop",
+          "Catalyst",
+          "Odin",
+          "Spectra",
+          "MacroModelling"
+        ],
+        "semantic": [
+          "NLS_Solver",
+          "SolverBenchmark",
+          "Mehrotra",
+          "SolverTraces",
+          "Solvers"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 125.9,
+        "offline_semantic_fusion": 5.1
+      },
+      "query": "automatic equation solver for systems with delays",
+      "rank": {
+        "fusion": null,
+        "lexical": null,
+        "semantic": null
+      },
+      "useful_any_of": "DelayDiffEq,DifferentialEquations"
+    },
+    {
+      "candidates_in_snapshot": 3,
+      "first_five": {
+        "fusion": [
+          "ModalDecisionTrees",
+          "DecisionTree",
+          "LearningTrees",
+          "Ronin",
+          "DecisionTrees"
+        ],
+        "lexical": [
+          "DecisionTree",
+          "Ronin",
+          "ModalDecisionTrees",
+          "ChemometricsTools",
+          "Koala"
+        ],
+        "semantic": [
+          "LearningTrees",
+          "DecisionTrees",
+          "RandomProjectionTrees",
+          "ForestOOB",
+          "ForestEcology"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 71.7,
+        "offline_semantic_fusion": 5.8
+      },
+      "query": "train classification trees with a random forest",
+      "rank": {
+        "fusion": 2,
+        "lexical": 1,
+        "semantic": 17
+      },
+      "useful_any_of": "DecisionTree,BetaML,MLJDecisionTreeInterface"
+    },
+    {
+      "candidates_in_snapshot": 3,
+      "first_five": {
+        "fusion": [
+          "QueueLens",
+          "DiscreteEvents",
+          "SimilaritySearchEngine",
+          "DiscreteTransformers",
+          "Concourse"
+        ],
+        "lexical": [
+          "QueueLens",
+          "SimilaritySearchEngine"
+        ],
+        "semantic": [
+          "DiscreteEvents",
+          "DiscreteTransformers",
+          "Concourse",
+          "DiscreteChoiceModels",
+          "InventoryManagement"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 52.5,
+        "offline_semantic_fusion": 6.1
+      },
+      "query": "model discrete event queues and service times",
+      "rank": {
+        "fusion": 2,
+        "lexical": null,
+        "semantic": 1
+      },
+      "useful_any_of": "ConcurrentSim,SimJulia,DiscreteEvents"
+    },
+    {
+      "candidates_in_snapshot": 4,
+      "first_five": {
+        "fusion": [
+          "MolecularBoxes",
+          "MolecularConformation",
+          "MolecularMinimumDistances",
+          "MolecularTopologies",
+          "MolecularGraph"
+        ],
+        "lexical": [],
+        "semantic": [
+          "MolecularBoxes",
+          "MolecularConformation",
+          "MolecularMinimumDistances",
+          "MolecularTopologies",
+          "MolecularGraph"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 46.1,
+        "offline_semantic_fusion": 4.8
+      },
+      "query": "calculate molecular distances under periodic boundary conditions",
+      "rank": {
+        "fusion": 28,
+        "lexical": null,
+        "semantic": 28
+      },
+      "useful_any_of": "CellListMap,Molly,PeriodicTable,NearestNeighbors"
+    },
+    {
+      "candidates_in_snapshot": 4,
+      "first_five": {
+        "fusion": [
+          "CoordinateConverterGK",
+          "Geodesy",
+          "GeoGrids",
+          "BritishNationalGrid",
+          "TimeZoneFinder"
+        ],
+        "lexical": [
+          "Geodesy",
+          "CoordinateConverterGK",
+          "DeepOrbit",
+          "BMOPFTools",
+          "FITSWCS"
+        ],
+        "semantic": [
+          "BritishNationalGrid",
+          "TimeZoneFinder",
+          "CoordinateConverterGK",
+          "GMCN",
+          "Geodesy"
+        ]
+      },
+      "intent": "task",
+      "ms": {
+        "lexical": 47.7,
+        "offline_semantic_fusion": 4.7
+      },
+      "query": "convert latitude and longitude to a projected coordinate system",
+      "rank": {
+        "fusion": 2,
+        "lexical": 1,
+        "semantic": 5
+      },
+      "useful_any_of": "Proj,Proj4,Geodesy,CoordRefSystems"
+    },
+    {
+      "candidates_in_snapshot": 5,
+      "first_five": {
+        "fusion": [
+          "ParallelDataFrameOps",
+          "TermWin",
+          "FreqTables",
+          "FormulaCompiler",
+          "FlexiGroups"
+        ],
+        "lexical": [
+          "TermWin",
+          "FormulaCompiler",
+          "MissingPatterns",
+          "Alphalytics",
+          "ParallelDataFrameOps"
+        ],
+        "semantic": [
+          "FreqTables",
+          "FlexiGroups",
+          "BrowseTables",
+          "Tables",
+          "DataTables"
+        ]
+      },
+      "intent": "alternatives",
+      "ms": {
+        "lexical": 81.5,
+        "offline_semantic_fusion": 9.6
+      },
+      "query": "alternatives to DataFrames for grouping tables by a key",
+      "rank": {
+        "fusion": 10,
+        "lexical": null,
+        "semantic": 5
+      },
+      "useful_any_of": "InMemoryDatasets,DataTables,JuliaDB,TypedTables,Polars"
+    },
+    {
+      "candidates_in_snapshot": 4,
+      "first_five": {
+        "fusion": [
+          "TherMat",
+          "julia",
+          "ThermalESP32",
+          "julia",
+          "ExperimentLab"
+        ],
+        "lexical": [
+          "TherMat",
+          "ThermalESP32",
+          "ExperimentLab",
+          "Santiago",
+          "TOONFormat"
+        ],
+        "semantic": [
+          "julia",
+          "julia",
+          "julia",
+          "julia",
+          "julia"
+        ]
+      },
+      "intent": "alternatives",
+      "ms": {
+        "lexical": 178.4,
+        "offline_semantic_fusion": 8.0
+      },
+      "query": "alternatives to Serialization for saving Julia data structures",
+      "rank": {
+        "fusion": null,
+        "lexical": null,
+        "semantic": null
+      },
+      "useful_any_of": "JLD2,JLD,BSON,MsgPack"
+    },
+    {
+      "candidates_in_snapshot": 3,
+      "first_five": {
+        "fusion": [
+          "MonteCarloX",
+          "MonteCarloMarkovKernels",
+          "MonteCarlo",
+          "MonteCarloIntegration",
+          "Arianna"
+        ],
+        "lexical": [],
+        "semantic": [
+          "MonteCarloX",
+          "MonteCarloMarkovKernels",
+          "MonteCarlo",
+          "MonteCarloIntegration",
+          "Arianna"
+        ]
+      },
+      "intent": "alternatives",
+      "ms": {
+        "lexical": 62.6,
+        "offline_semantic_fusion": 7.7
+      },
+      "query": "alternatives to Turing for dynamic Hamiltonian Monte Carlo",
+      "rank": {
+        "fusion": 6,
+        "lexical": null,
+        "semantic": 6
+      },
+      "useful_any_of": "AdvancedHMC,DynamicHMC,StanSample"
+    },
+    {
+      "candidates_in_snapshot": 1,
+      "first_five": {
+        "fusion": [
+          "PlotGraphviz",
+          "Dijkstra",
+          "TropicalDijkstra",
+          "NotDijkstra",
+          "SeismicDijkstra"
+        ],
+        "lexical": [
+          "PlotGraphviz"
+        ],
+        "semantic": [
+          "Dijkstra",
+          "TropicalDijkstra",
+          "NotDijkstra",
+          "SeismicDijkstra",
+          "RobustShortestPath"
+        ]
+      },
+      "intent": "symbol",
+      "ms": {
+        "lexical": 498.7,
+        "offline_semantic_fusion": 5.1
+      },
+      "query": "Graphs.dijkstra_shortest_paths",
+      "rank": {
+        "fusion": 16,
+        "lexical": null,
+        "semantic": 15
+      },
+      "useful_any_of": "Graphs"
+    },
+    {
+      "candidates_in_snapshot": 1,
+      "first_five": {
+        "fusion": [
+          "TimeArrays",
+          "NamedArrays",
+          "GroupedArrays",
+          "SharedArrays",
+          "PooledArrays"
+        ],
+        "lexical": [],
+        "semantic": [
+          "TimeArrays",
+          "NamedArrays",
+          "GroupedArrays",
+          "SharedArrays",
+          "PooledArrays"
+        ]
+      },
+      "intent": "symbol",
+      "ms": {
+        "lexical": 347.0,
+        "offline_semantic_fusion": 5.2
+      },
+      "query": "SparseArrays.spzeros",
+      "rank": {
+        "fusion": null,
+        "lexical": null,
+        "semantic": null
+      },
+      "useful_any_of": "SparseArrays"
+    },
+    {
+      "candidates_in_snapshot": 1,
+      "first_five": {
+        "fusion": [
+          "UnitfulBuckinghamPi",
+          "MatrixAlgebraKit",
+          "FameSVD",
+          "LinearAlgebraX",
+          "LinearAlgebraicRepresentation"
+        ],
+        "lexical": [
+          "UnitfulBuckinghamPi",
+          "FameSVD"
+        ],
+        "semantic": [
+          "MatrixAlgebraKit",
+          "LinearAlgebraX",
+          "LinearAlgebraicRepresentation",
+          "SimpleAlgebra",
+          "SemialgebraicSets"
+        ]
+      },
+      "intent": "symbol",
+      "ms": {
+        "lexical": 360.9,
+        "offline_semantic_fusion": 6.4
+      },
+      "query": "LinearAlgebra.svd",
+      "rank": {
+        "fusion": 14,
+        "lexical": null,
+        "semantic": 12
+      },
+      "useful_any_of": "LinearAlgebra"
+    }
+  ],
+  "snapshot": "558a592af5c414bb22f75a69b6b9b92d6aef5177cdc84faeca1f47081212e574",
+  "unique_inputs": 28317
+}

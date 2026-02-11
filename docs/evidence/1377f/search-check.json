@@ -1,0 +1,126 @@
+{
+  "prior_identity_typo": {
+    "identity": {
+      "cases": 10,
+      "same_top_one": 10
+    },
+    "typo": {
+      "cases": 6,
+      "same_top_one": 6
+    }
+  },
+  "coverage": {
+    "before": {
+      "alternatives": {
+        "cases": 1,
+        "top_one": 0,
+        "top_five": 0,
+        "pinned_useful": 0,
+        "p95_http_ms": 56.4
+      },
+      "identity": {
+        "cases": 4,
+        "top_one": 3,
+        "top_five": 3,
+        "pinned_useful": 0,
+        "p95_http_ms": 9948.6
+      },
+      "symbol": {
+        "cases": 2,
+        "top_one": 0,
+        "top_five": 0,
+        "pinned_useful": 0,
+        "p95_http_ms": 199.8
+      },
+      "task": {
+        "cases": 7,
+        "top_one": 3,
+        "top_five": 5,
+        "pinned_useful": 1,
+        "p95_http_ms": 17347.9
+      },
+      "typo": {
+        "cases": 2,
+        "top_one": 2,
+        "top_five": 2,
+        "pinned_useful": 0,
+        "p95_http_ms": 11514.9
+      }
+    },
+    "after": {
+      "alternatives": {
+        "cases": 1,
+        "top_one": 0,
+        "top_five": 0,
+        "pinned_useful": 0,
+        "p95_http_ms": 77.5
+      },
+      "identity": {
+        "cases": 4,
+        "top_one": 4,
+        "top_five": 4,
+        "pinned_useful": 0,
+        "p95_http_ms": 60.9
+      },
+      "symbol": {
+        "cases": 2,
+        "top_one": 2,
+        "top_five": 2,
+        "pinned_useful": 2,
+        "p95_http_ms": 163.2
+      },
+      "task": {
+        "cases": 7,
+        "top_one": 6,
+        "top_five": 7,
+        "pinned_useful": 5,
+        "p95_http_ms": 82.4
+      },
+      "typo": {
+        "cases": 2,
+        "top_one": 2,
+        "top_five": 2,
+        "pinned_useful": 0,
+        "p95_http_ms": 76.1
+      }
+    }
+  },
+  "release_tasks": {
+    "before": {
+      "cases": 12,
+      "top_one": 2,
+      "top_five": 4,
+      "median_ms": 6233.849999999999,
+      "p95_ms": 16130.3,
+      "matching_with_pinned_evidence": 0
+    },
+    "after": {
+      "cases": 12,
+      "top_one": 6,
+      "top_five": 8,
+      "median_ms": 37.2,
+      "p95_ms": 77.3,
+      "matching_with_pinned_evidence": 4
+    }
+  },
+  "task_paraphrases": {
+    "before": {
+      "task": {
+        "cases": 3,
+        "top_one": 0,
+        "top_five": 0,
+        "pinned_useful": 0,
+        "p95_http_ms": 130.6
+      }
+    },
+    "after": {
+      "task": {
+        "cases": 3,
+        "top_one": 3,
+        "top_five": 3,
+        "pinned_useful": 3,
+        "p95_http_ms": 275.2
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+intent	query	useful_any_of
+task	reshape a wide table into long format	DataFrames,DataFramesMeta,InMemoryDatasets
+task	group decimal measurements into a histogram	StatsBase,OnlineStats,FHist,HistogramThresholding
+task	find connected components of a directed graph	Graphs,LightGraphs
+task	parse a TOML file into a key value dictionary	TOML,TOMLParser
+task	integrate a scalar function on a closed interval	QuadGK,Integrals,FastGaussQuadrature,Cubature
+task	read tagged image file format pixels	TiffImages,Images,FileIO,ImageIO
+task	extract a tar archive preserving file names	Tar,TarTools
+task	interpolate values on a regular multidimensional grid	Interpolations,GriddedInterpolations,DataInterpolations,GridInterpolations
+task	convert a date to a string with a specified format	Dates,TimeZones
+task	fit a logistic regression to a table	GLM,MLJLinearModels,BetaML,GLMNet
+symbol	CRC32c.crc32c	CRC32c
+symbol	Dates.DateFormat	Dates
+symbol	LinearAlgebra.svd	LinearAlgebra
+symbol	OrdinaryDiffEq.Tsit5	OrdinaryDiffEq,OrdinaryDiffEqTsit5
+alternatives	alternatives to DataFrames for an in-memory table with grouping	InMemoryDatasets,JuliaDB,Polars,TypedTables,DataTables
+alternatives	alternatives to JSON3 for parsing JSON into Julia dictionaries	JSON,JSON2,LazyJSON,JSONTables
+alternatives	alternatives to Optim for derivative-free minimization	BlackBoxOptim,NLopt,CMAEvolutionStrategy,Metaheuristics,OptimizationBBO,OptimizationNLopt

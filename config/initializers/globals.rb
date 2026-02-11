@@ -1,39 +1,31 @@
 # seeds.rb independent
 
-@julia_pkg_dir = File.join(Rails.root, 'tmp', 'JuliaPackages.jl')
+require "csv"
 
-unless Dir.exist? @julia_pkg_dir
-  system "git clone https://github.com/djsegal/JuliaPackages.jl.git #{@julia_pkg_dir}"
-end
+@julia_pkg_dir = ENV.fetch("JULIAPACKAGES_JULIA_ROOT") { Rails.root.join("../JuliaPackages.jl").expand_path.to_s }
 
 def refresh_category_maps
-  decibans_db = Daru::DataFrame.from_csv "#{@julia_pkg_dir}/data/decibans.csv"
-
-  category_names = decibans_db.category.to_a.uniq.sort
-  sub_category_names = decibans_db.sub_category.to_a.select(&:present?).uniq.sort
-
-  category_tables = category_names.map {
-    |cur_name| decibans_db.filter(:row) do |cur_row|
-      cur_row["category"] == cur_name
-    end
-  }
-
-  sub_category_tables = sub_category_names.map {
-    |cur_name| decibans_db.filter(:row) do |cur_row|
-      cur_row["sub_category"] == cur_name
-    end
-  }
-
-  category_package_names_list = category_tables.map(&:package).map(&:to_a)
-  sub_category_package_names_list = sub_category_tables.map(&:package).map(&:to_a)
-
-  $category_map = Hash[
-    category_names.zip category_tables.map(&:sub_category).map(&:to_a).map(&:uniq).map{ |cur_list| cur_list.select(&:present?) }.map(&:sort)
-  ]
-
-  $category_map.each do |cur_key, cur_values|
-    cur_values.reject! { |cur_value| cur_value == cur_key }
+  $category_map = {}
+  path = File.join(@julia_pkg_dir, "data", "decibans.csv")
+  $sub_category_map = {}
+  historical_rows = File.file?(path) ? CSV.read(path, headers: true) : []
+  historical_rows.each do |row|
+    category = row["category"]
+    subcategory = row["sub_category"]
+    ($category_map[category] ||= []) << subcategory if subcategory.present? && subcategory != category
+    $category_map[category] ||= []
   end
+  if ActiveRecord::Base.connected? && Label.table_exists? && Label.column_names.include?("catalog_evidence")
+    Label.where.not(catalog_evidence: nil).distinct.pluck(
+      Arel.sql("catalog_evidence->>'category'"), Arel.sql("catalog_evidence->>'subcategory'")
+    ).each do |category, subcategory|
+      next if category.blank?
+
+      children = ($category_map[category] ||= [])
+      children << subcategory if subcategory.present?
+    end
+  end
+  $category_map.transform_values! { |values| values.uniq.sort }
 
   $sub_category_map = {}
   $category_map.each do |cur_key, cur_values|
@@ -96,3 +88,7 @@ if is_migrated
   end
 
 end
+
+$sub_category_dict ||= {}
+$category_dict ||= {}
+@sub_categories ||= []

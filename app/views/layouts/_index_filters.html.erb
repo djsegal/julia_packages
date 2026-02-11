@@ -1,0 +1,46 @@
+<% keys = %i[registration registered depth min_stars since topic build] %>
+<% active = keys.any? { |key| params[key].present? && !%w[false deep].include?(params[key]) } %>
+<% controls = "w-full rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
+<% scope = params[:registered] == "true" ? "registered" : params[:registration] %>
+<details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 py-3" <%= "open" if active %>>
+  <summary class="cursor-pointer text-sm font-semibold">Filter packages</summary>
+  <%= form_with url: public_send(cur_path, cur_id), method: :get, class: "mt-3 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
+    <% params.permit(:search, :s, :sort, :order, :depender, :dependee, :view).to_h.compact_blank.each do |key, value| %>
+      <%= hidden_field_tag key, value, id: nil %>
+    <% end %>
+    <div>
+      <%= form.label :registration, "Package scope", class: "mb-1 block" %>
+      <%= form.select :registration, options_for_select([["All identities", ""], ["Registered", "registered"],
+        ["Standard library", "stdlib"], ["Verified unregistered", "unregistered"], ["Legacy", "legacy"]], scope), {}, class: controls %>
+    </div>
+    <div>
+      <%= form.label :depth, "Search depth", class: "mb-1 block" %>
+      <%= form.select :depth, options_for_select([["Deep", "deep"], ["Shallow", "shallow"]], params[:depth]), {}, class: controls %>
+    </div>
+    <div>
+      <%= form.label :min_stars, "More than this many stars", class: "mb-1 block" %>
+      <%= form.number_field :min_stars, value: params[:min_stars], min: 0, placeholder: "Any", class: controls %>
+    </div>
+    <div>
+      <%= form.label :since, "Updated since (MM-YYYY)", class: "mb-1 block" %>
+      <%= form.text_field :since, value: params[:since], pattern: "(0[1-9]|1[0-2])-[0-9]{4}", placeholder: "01-2012", class: controls %>
+    </div>
+    <div>
+      <%= form.label :topic, "Reviewed topic", class: "mb-1 block" %>
+      <%= form.select :topic, options_for_select(Category.where(id: Label.where.not(catalog_evidence: nil).select(:category_id)).order(:name).pluck(:name, :slug), params[:topic]),
+                      { include_blank: "All topics" }, class: controls %>
+    </div>
+    <div>
+      <%= form.label :build, "Local build", class: "mb-1 block" %>
+      <%= form.select :build, options_for_select([["Any result", ""], ["Load passed", "loaded"],
+        ["Failure recorded", "failed"], ["Awaiting observation", "pending"]], params[:build]), {}, class: controls %>
+    </div>
+    <div class="flex flex-wrap items-end gap-3 sm:col-span-2">
+      <%= form.submit "Apply filters", name: nil, class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
+      <% if active %>
+        <%= link_to "Clear filters", public_send(cur_path, request.query_parameters.except(*keys.map(&:to_s), "page").merge(id: cur_id).compact),
+                    class: "rounded-md px-2 py-2 text-indigo-700 underline" %>
+      <% end %>
+    </div>
+  <% end %>
+</details>

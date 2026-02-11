@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@source "../../views";
+
+@theme inline {
+  --color-panel-boundary: var(--panel-boundary);
+  --color-list-divider: var(--list-divider);
+}
+
+:root {
+  color-scheme: light;
+  --page-text: #1f2937;
+  --panel-background: #fff;
+  --focus-ring: #4338ca;
+  --panel-boundary: #6b7280;
+  --list-divider: #7b8799;
+}
+
+body {
+  color: var(--page-text);
+}
+
+.bg-white {
+  background-color: var(--panel-background);
+}
+
+html :is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.markdown-body {
+  overflow-wrap: anywhere;
+}
+
+.markdown-body p a {
+  text-decoration: underline;
+}
+
+.markdown-body pre,
+.markdown-body pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page-text: #e5e7eb;
+    --panel-background: #161d2e;
+    --focus-ring: #a5b4fc;
+    --panel-boundary: #64748b;
+    --list-divider: #5d708c;
+    --color-gray-50: #1e293b;
+    --color-gray-100: #111827;
+    --color-gray-200: #36445c;
+    --color-gray-300: #64748b;
+    --color-gray-400: #94a3b8;
+    --color-gray-500: #aebbd0;
+    --color-gray-600: #bac6d8;
+    --color-gray-700: #cbd5e1;
+    --color-gray-800: #dce5f2;
+    --color-gray-900: #f1f5f9;
+    --color-gray-950: #f8fafc;
+    --color-indigo-50: #29345e;
+    --color-indigo-100: #333d69;
+    --color-indigo-200: #414e81;
+    --color-indigo-600: #a5b4fc;
+    --color-indigo-700: #c7d2fe;
+    --color-indigo-800: #e0e7ff;
+  }
+
+  .bg-gray-950 {
+    background-color: #080e1a;
+    color: #e2e8f0;
+  }
+
+  .bg-indigo-600 {
+    background-color: #4338ca;
+  }
+
+  .markdown-body,
+  .markdown-body :is(blockquote, kbd, .highlight pre, .highlight pre span) {
+    color: var(--page-text);
+  }
+
+  .markdown-body :is(table tr, .highlight pre, pre, code, kbd) {
+    background-color: #111827;
+  }
+
+  .markdown-body table tr:nth-child(2n) {
+    background-color: #1e293b;
+  }
+
+  .markdown-body :is(td, th, tr, h1, h2, blockquote, kbd) {
+    border-color: var(--color-gray-200);
+  }
+
+  .markdown-body a {
+    color: var(--color-indigo-700);
+  }
+}
+
+@media (forced-colors: active) {
+  :root { --focus-ring: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+a.cs-tab:not(.cs-active) {
+  @apply px-3 py-2 font-medium text-sm leading-5 rounded-md text-gray-600;
+  &:hover {
+    @apply text-gray-800;
+  }
+  &:focus {
+    @apply outline-none text-gray-800 bg-gray-200;
+  }
+}
+
+a.cs-tab.cs-active {
+  @apply px-3 py-2 font-medium text-sm leading-5 rounded-md text-gray-800 bg-gray-200;
+  &:focus {
+    @apply outline-none bg-gray-300;
+  }
+}
+
+.markdown-body li {
+  list-style: initial;
+}
+
+.markdown-body img {
+  max-width: 90% !important;
+  display: initial;
+  padding-left: 2%;
+  padding-right: 2%;
+  @apply py-1.5;
+}
+
+.cs-index-main {
+  @apply flex-1 relative z-0 overflow-y-auto py-6;
+  &:focus {
+    @apply outline-none;
+  }
+}
+
+body:has(> .cs-index-shell) {
+  @apply flex h-dvh flex-col;
+}
+
+.cs-index-shell {
+  @apply flex min-h-0 flex-1 overflow-hidden bg-gray-100;
+}
+
+.autocomplete-suggestions {
+  position: fixed;
+}
+
+.cs-sidebar-nav__desktop .cs-sidebar-tab {
+  @apply text-sm leading-5;
+}
+
+
+.cs-sidebar-nav__mobile .cs-sidebar-tab {
+  @apply text-base leading-6;
+}
+
+.cs-sidebar-tab {
+  @apply mt-1 flex items-center px-2 py-2 font-medium rounded-md transition ease-in-out duration-150;
+  &:focus {
+    @apply outline-none;
+  }
+}
+
+.cs-sidebar-tab.active {
+  @apply text-gray-900 bg-gray-100;
+  &:hover {
+    @apply text-gray-900 bg-gray-100;
+  }
+  &:focus {
+    @apply bg-gray-200;
+  }
+}
+
+.cs-sidebar-tab:not(.active) {
+  @apply text-gray-600;
+  &:hover {
+    @apply text-gray-900 bg-gray-50;
+  }
+  &:focus {
+    @apply text-gray-900 bg-gray-100;
+  }
+}
+
+#cs-settings-dropdown svg path, .cs-sidebar svg path, .cs-modal svg path  {
+  fill: inherit;
+}
+
+.cs-modal {
+  z-index: 10;
+}
+
+.cs-category-tab {
+  @apply font-medium text-sm leading-5 w-1/2 pt-1.5 pb-4 px-1 text-center border-b-2;
+}
+
+.cs-category-tab.active {
+  @apply border-indigo-500 text-indigo-600;
+  &:focus {
+    @apply outline-none text-indigo-800 border-indigo-700;
+  }
+}
+
+.cs-category-tab:not(.active) {
+  @apply border-transparent text-gray-500;
+  &:hover {
+    @apply text-gray-700 border-gray-300;
+  }
+  &:focus {
+    @apply outline-none text-gray-700 border-gray-300;
+  }
+}
+
+.dependency-panel:not(:has(.transitive-toggle:checked)) .transitive-package,
+.dependency-panel:has(.transitive-toggle:checked) .direct-dependencies-empty {
+  @apply hidden;
+}
+
+.dependency-panel:has(.transitive-toggle:checked) ul li:not(:first-child),
+.dependency-panel:not(:has(.transitive-toggle:checked)) ul li:not(.cs-no-border) {
+  @apply border-t border-gray-200;
+}
+
+.month-picker {
+  @apply mt-0.5;
+}
+
+.month-picker-next .ui-icon, .month-picker-previous .ui-icon {
+  @apply my-1 ml-1.5 mr-1;
+}
+
+.month-picker-next .ui-button, .month-picker-previous .ui-button {
+  @apply transition duration-150 ease-in-out;
+}
+
+.month-picker-next .ui-button:not(.ui-state-disabled):hover, .month-picker-previous .ui-button:not(.ui-state-disabled):hover {
+  @apply bg-gray-50;
+}
+
+.month-picker-next .ui-button:not(.ui-state-disabled):focus, .month-picker-previous .ui-button:not(.ui-state-disabled):focus {
+  @apply outline-none bg-gray-50;
+}
+
+.month-picker .ui-button.ui-state-disabled {
+  pointer-events: none;
+}
+
+.tippy-box {
+  @apply bg-gray-600;
+}
+
+.tippy-box[data-placement^='left'] > .tippy-arrow::before {
+  border-left-color: #4b5563;
+}
+
+.cs-pagination-button {
+  @apply -ml-px relative items-center px-4 py-2 border border-gray-300 bg-white text-sm leading-5 font-medium text-gray-700 transition ease-in-out duration-150;
+}
+
+.cs-pagination-button:hover {
+  @apply text-gray-500;
+}
+
+.cs-pagination-button:focus {
+  @apply z-10 outline-none border-blue-300 ring-2 ring-blue-300;
+}
+
+.cs-pagination-button:active, .cs-pagination-button.active {
+  @apply bg-gray-100 text-gray-700;
+}
+
+.autocomplete-suggestions {
+  z-index: 100;
+}
+
+.cs-category-autocomplete {
+  overflow-y: scroll;
+}

@@ -1,0 +1,18 @@
+intent	query	useful_any_of
+task	detect change points in a sequence	Changepoints,ChangePointDetection,OnlineStats
+task	convert a spherical coordinate to a cartesian vector	CoordinateTransformations,Geodesy
+task	solve a sparse matrix eigenvalue problem	Arpack,KrylovKit,ArnoldiMethod
+task	read an HDF5 dataset with hierarchical groups	HDF5
+task	compute Fourier coefficients from a sampled waveform	FFTW,AbstractFFTs,DSP
+task	use automatic differentiation for a scalar derivative	ForwardDiff,DifferentiationInterface,ReverseDiff
+task	evaluate a polygon containment query	GeometryOps,LibGEOS,PolygonOps
+task	encode a Julia object as MessagePack	MsgPack,MessagePack
+task	run a Markov chain Monte Carlo sampler	Turing,AdvancedHMC,AbstractMCMC,MCMCChains
+task	query an SQLite database from Julia	SQLite
+symbol	LinearAlgebra.dot	LinearAlgebra
+symbol	FFTW.fft	FFTW,AbstractFFTs
+symbol	SQLite.DB	SQLite
+symbol	ForwardDiff.derivative	ForwardDiff
+alternatives	alternatives to DataFrames for zero copy table columns	TypedTables,StructArrays,Arrow
+alternatives	alternatives to Plots for publication quality vector graphics	Makie,CairoMakie,Gadfly,Luxor,PGFPlotsX
+alternatives	alternatives to CSV for storing typed columns	Arrow,Parquet,Parquet2

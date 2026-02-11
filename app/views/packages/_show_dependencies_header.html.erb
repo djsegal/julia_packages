@@ -1,16 +1,10 @@
-<div class="bg-white px-4 py-5 sm:px-6 border-b border-gray-200">
-  <div class="-ml-4 -mt-2 flex items-center justify-between flex-wrap sm:flex-no-wrap">
-    <div class="ml-4 mt-2">
-      <h3 class="text-lg leading-6 font-medium text-gray-900">
-        <%= cur_label %> Packages
-      </h3>
-    </div>
-    <div class="ml-4 mt-2 flex-shrink-0" style="<%= 'visibility: hidden;' if skip_toggle %>">
-      <span class="inline-flex rounded-md shadow-sm js-hover-text__dependencies" data-tippy-content="View Deep Dependencies">
-        <span x-data="{ value: false, toggle() { this.value = !this.value ; $('.<%= cur_class %>').trigger('toggleDependency', this.value) } }" :class="{ 'bg-gray-200': !value, 'bg-indigo-600': value }" class="relative inline-block flex-shrink-0 h-6 w-11 border-2 border-transparent rounded-full cursor-pointer transition-colors ease-in-out duration-200 focus:outline-none focus:shadow-outline js-toggle <%= cur_class %>" role="checkbox" tabindex="0" @click="toggle()" @keydown.space.prevent="toggle()" :aria-checked="value.toString()">
-        <span aria-hidden="true" :class="{ 'translate-x-5': value, 'translate-x-0': !value }" class="inline-block h-5 w-5 rounded-full bg-white shadow transform transition ease-in-out duration-200"></span>
-        </span>
-      </span>
-    </div>
-  </div>
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-4 sm:px-6">
+  <h3 id="<%= heading_id %>" class="text-lg font-medium text-gray-900"><%= label %></h3>
+  <% if has_transitive %>
+    <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-gray-700">
+      <input type="checkbox" class="transitive-toggle size-4 accent-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+             aria-controls="<%= list_id %>">
+      Include transitive packages
+    </label>
+  <% end %>
 </div>

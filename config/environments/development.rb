@@ -42,6 +42,8 @@ Rails.application.configure do
   # Raise an error on page load if there are pending migrations.
   config.active_record.migration_error = :page_load
 
+  config.log_level = ENV.fetch("JULIAPACKAGES_LOG_LEVEL", "info").to_sym
+
   # Highlight code that triggered database queries in logs.
   config.active_record.verbose_query_logs = true
 

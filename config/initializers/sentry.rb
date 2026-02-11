@@ -1,5 +1,5 @@
 Sentry.init do |config|
-  config.dsn = ENV['SENTRY_DSN'] # Add your DSN from Sentry here or as an environment variable
+  config.dsn = ENV['SENTRY_DSN']
   config.environment = Rails.env # Set the environment (development or production)
   config.release = ENV['HEROKU_RELEASE_VERSION'] || 'development' # Optionally track the release
   config.breadcrumbs_logger = [:active_support_logger, :http_logger]

@@ -4,7 +4,7 @@
 
 <%= render partial: 'layouts/index_javascript' %>
 
-<div class="h-screen flex overflow-hidden bg-gray-100" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
+<div class="cs-index-shell" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
 
   <%= render partial: 'layouts/index_sidebar' %>
 
@@ -15,6 +15,16 @@
     <main class="cs-index-main" x-data onscroll="loadNextPage()">
 
       <%= render partial: 'layouts/index_tabs', locals: { cur_path: :cat_path, cur_id: @category.slug } %>
+
+      <% if (guide = TaskComparison::GUIDES[@category.slug]) %>
+        <% left, right = guide.fetch("packages").keys %>
+        <% topic_filters = params.permit(:sort, :order, :search, :s, :since, :min_stars, :registration, :depth, :page).to_h %>
+        <section class="mx-4 my-4 rounded-lg border border-panel-boundary bg-white px-4 py-4 sm:mx-6" aria-label="Task comparison">
+          <%= link_to guide.fetch("title"), compare_path(**topic_filters.symbolize_keys, left: left, right: right, task: guide.fetch("task"), topic: @category.slug),
+                      class: "font-semibold text-indigo-700 underline" %>
+          <p class="mt-1 text-sm text-gray-700"><%= guide.fetch("packages").values.pluck("name").join(" and ") %></p>
+        </section>
+      <% end %>
 
       <%= render partial: 'layouts/index_list', locals: { package_header: @category.name } %>
 
@@ -27,5 +37,3 @@
   </div>
 
 </div>
-
-<%= render partial: 'layouts/filter_modal', locals: { cur_path: :cat_path, cur_id: @category.slug } %>

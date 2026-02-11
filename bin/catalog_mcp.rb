@@ -1,0 +1,128 @@
+#!/usr/bin/env ruby
+# Local read-only MCP tools backed by the same JSON endpoints as the catalog.
+require "json"
+require "net/http"
+require "uri"
+
+PROTOCOL = "2025-11-25"
+ORIGIN = "http://127.0.0.1:3777"
+UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
+TOOLS = {
+  "search" => ["Find packages, or search documentation, definitions, and downstream uses with an evidence scope.", %w[query], %w[scope version]],
+  "get_package" => ["Read release, registry, build, and evidence fields for a Julia package.", %w[uuid]],
+  "get_release" => ["Read an exact registry release, including dependency, citation, and advisory evidence.", %w[uuid registry version]],
+  "get_example" => ["Read the release-pinned usage example, if available.", %w[uuid]],
+  "compare" => ["Compare two packages by name, UUID, or /p/ path for an optional task.", %w[left right], %w[task topic]]
+}.freeze
+
+def tool_list
+  TOOLS.map do |name, (description, keys, optional)|
+    { name:, description:, inputSchema: { type: "object", properties: (keys + Array(optional)).to_h { |key|
+      [key, { type: "string", minLength: 1, maxLength: 200 }]
+    }, required: keys, additionalProperties: false } }
+  end
+end
+
+def read_catalog(path, query = {})
+  uri = URI(ORIGIN + path)
+  uri.query = URI.encode_www_form(query) unless query.empty?
+  # The preview uses local transport even when the caller has HTTP_PROXY configured.
+  Net::HTTP.start(uri.host, uri.port, nil, open_timeout: 2, read_timeout: 15) do |http|
+    http.request(Net::HTTP::Get.new(uri)) do |response|
+      raise IOError, "Catalog HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+
+      body = +""
+      response.read_body do |chunk|
+        body << chunk
+        raise IOError, "Catalog response exceeded 2 MiB" if body.bytesize > 2 * 1024 * 1024
+      end
+      return JSON.parse(body)
+    end
+  end
+end
+
+def call_tool(params)
+  name = params["name"]
+  _, keys, optional = TOOLS[name]
+  arguments = params["arguments"]
+  unless keys && arguments.is_a?(Hash) && (keys - arguments.keys).empty? &&
+      (arguments.keys - keys - Array(optional)).empty?
+    raise ArgumentError, "Unknown tool or invalid arguments"
+  end
+
+  unless arguments.values.all? { |value| value.is_a?(String) && value.strip.length.between?(1, 200) }
+    raise ArgumentError, "Arguments must be nonempty strings of up to 200 characters"
+  end
+  data = case name
+  when "search"
+    if arguments["scope"] || arguments["version"]
+      scope = arguments.fetch("scope", "all")
+      raise ArgumentError, "Expected scope all, documentation, definitions, or uses" unless %w[all documentation definitions uses].include?(scope)
+
+      read_catalog("/api/v1/evidence", { search: arguments.fetch("query"), scope: scope }.merge(arguments.slice("version")))
+    else
+      read_catalog("/api/v1/search", search: arguments.fetch("query"))
+    end
+  when "compare"
+    read_catalog("/api/v1/compare", arguments)
+  when "get_release"
+    uuid, registry, version = arguments.values_at("uuid", "registry", "version")
+    unless UUID.match?(uuid) && UUID.match?(registry) && version.match?(/\A[0-9][0-9A-Za-z.+-]*\z/)
+      raise ArgumentError, "Expected package and registry UUIDs and a release version"
+    end
+    read_catalog("/api/v1/releases/#{uuid.downcase}/#{registry.downcase}/#{version}")
+  when "get_package", "get_example"
+    uuid = arguments.fetch("uuid")
+    raise ArgumentError, "Expected a package UUID" unless UUID.match?(uuid)
+
+    package = read_catalog("/api/v1/packages/#{uuid}")
+    fields = %w[uuid name latest_version documented_example]
+    fields += %w[stdlib install] if package["stdlib"]
+    name == "get_example" ? package.slice(*fields) : package
+  end
+  { content: [{ type: "text", text: JSON.generate(data) }], structuredContent: data }
+rescue IOError, SystemCallError, Timeout::Error => error
+  { content: [{ type: "text", text: error.message }], isError: true }
+end
+
+def dispatch(request)
+  unless request.is_a?(Hash) && request["jsonrpc"] == "2.0" && request["method"].is_a?(String)
+    return { jsonrpc: "2.0", id: nil, error: { code: -32600, message: "Invalid Request" } }
+  end
+  return unless request.key?("id")
+
+  params = request.fetch("params", {})
+  raise ArgumentError, "Expected an object for params" unless params.is_a?(Hash)
+
+  response = { jsonrpc: "2.0", id: request["id"] }
+  response[:result] = case request["method"]
+  when "initialize"
+    { protocolVersion: PROTOCOL, serverInfo: { name: "JuliaPackages", version: "1.0" }, capabilities: { tools: {} } }
+  when "ping"
+    {}
+  when "tools/list"
+    { tools: tool_list }
+  when "tools/call"
+    call_tool(params)
+  else
+    return response.merge(error: { code: -32601, message: "Method not found" })
+  end
+  response
+rescue ArgumentError => error
+  { jsonrpc: "2.0", id: request["id"], error: { code: -32602, message: error.message } }
+end
+
+$stdout.sync = true
+while (line = $stdin.gets("\n", 65_537))
+  if line.bytesize > 65_536
+    line = $stdin.gets("\n", 65_537) while line && !line.end_with?("\n")
+    puts JSON.generate(jsonrpc: "2.0", id: nil, error: { code: -32600, message: "Request exceeded 64 KiB" })
+    next
+  end
+  begin
+    response = dispatch(JSON.parse(line))
+    puts JSON.generate(response) if response
+  rescue JSON::ParserError
+    puts JSON.generate(jsonrpc: "2.0", id: nil, error: { code: -32700, message: "Parse error" })
+  end
+end

@@ -1,11 +1,132 @@
-namespace :custom_seed do
-  desc "TODO"
-  task readmes: :environment do
-    ENV['SEED_TARGET'] = 'readmes'
+require "csv"
 
-    raise 'Custom Error: Has no Packages.' if Package.count == 0
-    raise 'Custom Error: Already has Readmes.' if Readme.count > 0
-    
-    Rake::Task['db:seed'].invoke    
+namespace :custom_seed do
+  desc "Refresh package rows and their rendered evidence in one transaction"
+  task catalog_refresh: :environment do
+    Package.transaction do
+      Rails.application.load_seed
+      Rake::Task["custom_seed:catalog_readmes"].invoke
+    end
+  end
+
+  desc "Import preserved README snapshots for matching package repositories"
+  task readmes: :environment do
+    root = Pathname.new(ENV.fetch("JULIAPACKAGES_JULIA_ROOT", Rails.root.join("../JuliaPackages.jl")))
+    normalize = ->(url) { url.to_s.downcase.delete_suffix("/").delete_suffix(".git") }
+    packages = Package.select(:id, :name, :repository_url, :github_url, :description)
+      .where.not(PackageSearch::STDLIB)
+      .group_by { |package| [package.name.downcase, normalize.call(package.repository_url.presence || package.github_url)] }
+    existing = Readme.pluck(:package_id).to_set
+    count = 0
+
+    CSV.foreach(root.join("data/packages.csv"), headers: true) do |row|
+      name = row["package"].to_s.downcase
+      next unless name.match?(/\A[a-z0-9_]+\z/)
+
+      matches = packages[[name, normalize.call(row["github_url"])]]
+      next unless matches&.one?
+
+      package = matches.first
+      next if existing.include?(package.id)
+
+      source = root.join("data/readme_html", "#{name}.txt")
+      text = root.join("data/readme_search", "#{name}.txt")
+      next unless source.file?
+
+      html = source.read.scrub.delete("\0")
+      search = text.file? ? text.read.scrub.delete("\0") : nil
+      Readme.transaction do
+        Readme.create!(package_id: package.id, html: html, is_empty: html.blank?)
+        package.update_columns(search: [package.name, package.description, search].compact.join(" "))
+      end
+      existing.add(package.id)
+      count += 1
+    end
+    puts "Imported #{count} preserved READMEs"
+  end
+end
+
+namespace :custom_seed do
+  desc "Load changed README blobs selected by the current catalog"
+  task catalog_readmes: :environment do
+    require "rdoc"
+
+    root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    current = Readme.pluck(:package_id, :revision, :source_url).to_h { |id, oid, source| [id, [oid, source]] }
+    targets = Hash.new { |hash, key| hash[key] = [] }
+    Package.where("catalog_metadata->'readme'->>'oid' IS NOT NULL")
+      .pluck(:id, :name, :description, Arel.sql("catalog_metadata->'readme'"),
+             Arel.sql("catalog_metadata->'label_review'->'readme_conflict'->>'revision'")).each do |id, name, description, evidence, disputed|
+        source, oid = evidence.values_at("source", "oid")
+        next unless (source&.end_with?("/README.md") || evidence["source_kind"] == "release_tree")
+        if [oid, source] == current[id]
+          Package.where(id: id).update_all(search: [name, description].compact.join(" ")) if oid == disputed
+          next
+        end
+
+        targets[oid] << [id, name, description, source, disputed]
+      end
+
+    count = 0
+    plain_text = 0
+    patterns = %w[github-readmes github-projects github-code-projects release-readmes].map do |directory|
+      File.join(root, "raw", directory, "*.json")
+    end
+    Dir.glob(patterns).each do |path|
+      break if targets.empty?
+
+      record = JSON.parse(File.read(path))
+      blob = record.dig("forge", "readme") || (record if record["status"] == "observed")
+      next unless blob && blob["text"] && targets.key?(blob["oid"])
+
+      oid = blob.fetch("oid")
+      text = blob.fetch("text").scrub.delete("\0").first(150_000)
+      html = begin
+        RDoc::Markdown.parse(text).accept(RDoc::Markup::ToHtml.new)
+      rescue RDoc::Markdown::ParseError
+        plain_text += 1
+        "<pre>#{ERB::Util.html_escape(text)}</pre>"
+      end
+      targets.delete(oid).each do |id, name, description, source, disputed|
+        Readme.transaction do
+          readme = Readme.find_or_initialize_by(package_id: id)
+          readme.update!(revision: oid, source_url: source, html: html, is_empty: text.blank?)
+          searchable_readme = text unless oid == disputed
+          Package.where(id: id).update_all(search: [name, description, searchable_readme].compact.join(" "))
+        end
+        count += 1
+      end
+    end
+    puts "Imported #{count} changed README blobs (#{plain_text} plain-text fallbacks)"
+  end
+
+  desc "Upsert rendered public README evidence for exact repository matches"
+  task current_readmes: :environment do
+    root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    package_ids = Package.where.not(repository_url: nil)
+      .where.not(PackageSearch::STDLIB)
+      .where("catalog_metadata->>'subdir' IS NULL")
+      .pluck(:id, :repository_url)
+      .group_by { |_, url| url.downcase.delete_suffix("/") }
+    count = 0
+
+    File.foreach(File.join(root, "rendered-readmes.jsonl")) do |line|
+      evidence = JSON.parse(line)
+      matches = package_ids[evidence.fetch("repository").downcase]
+      next unless matches&.one?
+
+      package = Package.find(matches.first.first)
+      readme = package.readme || package.build_readme
+      next if readme.revision == evidence.fetch("revision")
+
+      text = evidence.fetch("text").delete("\0")
+      Readme.transaction do
+        readme.update!(source_url: evidence.fetch("source_url"), revision: evidence.fetch("revision"),
+                       html: evidence.fetch("html").delete("\0"), is_empty: text.blank?)
+        package.update_columns(search: [package.name, package.description, text].compact.join(" "))
+      end
+      count += 1
+    end
+    puts "Imported #{count} current READMEs"
   end
 end

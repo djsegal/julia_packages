@@ -1,53 +1,97 @@
 class ApplicationController < ActionController::Base
   include Pagy::Backend
   after_action :track_action
+  helper_method :catalog_loaded_at
+  helper_method :package_query
+  helper_method :catalog_changes_available?
 
-  def set_packages package_scope
+  def catalog_changes_available?
+    root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    checksum = catalog_receipt["catalog_sha256"]
+    checksum&.match?(/\A[a-f0-9]{64}\z/) && File.file?(File.join(root, "snapshots", checksum, "changes.json"))
+  end
+
+  def catalog_loaded_at
+    stamp = catalog_receipt["loaded_at"]
+    Time.iso8601(stamp) if stamp
+  end
+
+  def package_query
     cur_search = params[:s] || params[:search]
+    cur_search.strip.first(200) if cur_search.is_a?(String)
+  end
 
-    if params[:sort].present? && params[:order].present?
-      package_scope = package_scope.order(params[:sort] => params[:order])
-    else
-      if params[:sort] == "name"
-        package_scope = package_scope.order(params[:sort] => :asc)
-      elsif params[:sort].present?
-        package_scope = package_scope.order(params[:sort] => :desc)
-      elsif !cur_search.present?
-        if @category.present? && @category.name == "Trending"
-          package_scope = package_scope.order(updated: :desc)
-        else
-          package_scope = package_scope.order(stars: :desc)
-        end
-      end
+  def set_packages(package_scope)
+    package_scope = filter_packages(package_scope.all)
+    cur_search = package_query
+    sort = params[:sort].presence_in(%w[name stars updated created])
+    if sort
+      order = params[:order].presence_in(%w[asc desc]) || (sort == "name" ? "asc" : "desc")
+      package_scope = package_scope.reorder(sort => order)
+    elsif cur_search.blank? && package_scope.order_values.empty?
+      package_scope = package_scope.order(@category&.name == "Trending" ? { updated: :desc } : { stars: :desc })
     end
 
     if cur_search.present?
-      if params[:depth] == "shallow"
-        package_scope = package_scope.shallow_search(cur_search)
-      else
-        package_scope = package_scope.deep_search(cur_search)
-      end
-    end
-
-    if params[:since].present?
-      since_date = Date.strptime(params[:since], "%m-%Y") - 1.day
-      package_scope = package_scope.where('updated > ?', since_date)
-    end
-
-    if params[:min_stars].present?
-      package_scope = package_scope.where('stars > ?', params[:min_stars])
-    end
-
-    if params[:registered] == "true"
-      package_scope = package_scope.where(registered: true)
+      package_scope = PackageSearch.call(package_scope, cur_search, shallow: params[:depth] == "shallow", sorted: sort.present?)
     end
 
     @pagy, @packages = pagy_countless(
       package_scope, link_extra: 'data-remote="true"'
     )
+    @search_passages = EvidencePassage.for_results(@packages) if cur_search.present?
   end
 
   protected
+
+  def filter_packages(package_scope)
+    if params[:since].is_a?(String) && params[:since].match?(/\A(?:0[1-9]|1[0-2])-\d{4}\z/)
+      since_date = Date.strptime(params[:since], "%m-%Y") - 1.day
+      package_scope = package_scope.where('updated > ?', since_date)
+    end
+
+    if (min_stars = Integer(params[:min_stars], exception: false))
+      package_scope = package_scope.where("stars > ?", min_stars)
+    end
+
+    if params[:registered] == "true" || params[:registration] == "registered"
+      package_scope = package_scope.where(registered: true)
+    elsif params[:registration] == "unregistered"
+      package_scope = package_scope.where(registered: false).where.not(uuid: nil).where.not(PackageSearch::STDLIB)
+    elsif params[:registration] == "stdlib"
+      package_scope = package_scope.where(PackageSearch::STDLIB)
+    elsif params[:registration] == "legacy"
+      package_scope = package_scope.where(uuid: nil)
+    end
+
+    if params[:topic].is_a?(String) && params[:topic].present?
+      topic = Category.find_by(slug: params[:topic].first(200))
+      package_scope = if topic
+        package_scope.where(id: topic.labels.where.not(catalog_evidence: nil).select(:package_id))
+      else
+        package_scope.none
+      end
+    end
+
+    case params[:build]
+    when "loaded"
+      package_scope = package_scope.where("packages.catalog_metadata->'build'->>'load' = 'true'")
+    when "failed"
+      package_scope = package_scope.where("packages.catalog_metadata->'build'->>'failure_class' IS NOT NULL")
+    when "pending"
+      package_scope = package_scope.where("packages.catalog_metadata->>'latest_version' IS NOT NULL")
+        .where("packages.catalog_metadata->>'build' IS NULL")
+    end
+    package_scope
+  end
+
+    def catalog_receipt
+      @catalog_receipt ||= begin
+        root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+        path = File.join(root, "maintenance", "catalog-refresh.json")
+        File.file?(path) ? JSON.parse(File.read(path)) : {}
+      end
+    end
 
     def track_action
       ahoy.track "view", request.path_parameters

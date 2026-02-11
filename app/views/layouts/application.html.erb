@@ -35,24 +35,16 @@
     <meta name="twitter:card" content="summary" />
     <meta property="og:type" content="website">
 
+    <% if content_for?(:canonical_url) %>
+      <link rel="canonical" href="<%= yield(:canonical_url) %>">
+    <% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= stylesheet_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
-
-    <!-- <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet"> -->
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-
-    <script src="https://unpkg.com/@popperjs/core@2"></script>
-    <script src="https://unpkg.com/tippy.js@6"></script>
-
+    <%= stylesheet_link_tag 'tailwind' %>
+    <%= javascript_include_tag 'catalog' %>
     <%= favicon_link_tag '/julia.ico' %>
-
-    <%= render partial: "layouts/google_analytics" %>
-
-    <%= javascript_include_tag "https://www.gstatic.com/charts/loader.js", async: true %>
 
   </head>
 
@@ -60,7 +52,29 @@
 
     <%= yield %>
 
+    <% if (loaded_at = catalog_loaded_at) %>
+      <footer class="shrink-0 border-t border-gray-200 bg-white px-4 py-2 text-center text-xs text-gray-700">
+        Catalog refreshed <time datetime="<%= loaded_at.iso8601 %>"><%= l(loaded_at.utc.to_date, format: :long) %></time>
+        · <%= link_to "Catalog coverage", coverage_path, class: "underline" %>
+      </footer>
+    <% end %>
+
     <%= render partial: "layouts/about_modal" %>
+    <dialog id="package-jump" class="fixed inset-x-0 top-[15vh] mx-auto w-[min(34rem,calc(100%_-_2rem))] rounded-xl border border-gray-200 bg-white p-5 text-gray-900 shadow-xl backdrop:bg-black/50" aria-labelledby="package-jump-title">
+      <div class="flex items-center justify-between gap-4">
+        <h2 id="package-jump-title" class="text-xl font-semibold">Jump to a package</h2>
+        <form method="dialog"><button class="rounded-md border border-gray-300 px-2 py-1 text-sm">Close</button></form>
+      </div>
+      <%= form_with url: packages_path, method: :get, role: "search", class: "mt-4" do |form| %>
+        <%= form.label :search, "Package name", for: "package-jump-query", class: "mb-1 block text-sm" %>
+        <%= form.search_field :search, id: "package-jump-query", autocomplete: "off", maxlength: 200,
+                              data: { category: (@category.slug if @category&.persisted?) },
+                              class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+        <p id="package-jump-status" class="sr-only" aria-live="polite"></p>
+        <div id="package-jump-results" class="my-2 max-h-60 overflow-y-auto"></div>
+        <%= form.submit "Search catalog", class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white" %>
+      <% end %>
+    </dialog>
 
   </body>
 

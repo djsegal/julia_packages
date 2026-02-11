@@ -1,0 +1,610 @@
+{
+  "counts": {
+    "test_fixture_in_vendored_julia_distribution": 46,
+    "unregistered_uuids": 17355,
+    "upstream_package_manager_test_fixture": 14
+  },
+  "records": [
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "61f8417a23251368d3e2be6074670eeff71dfe83",
+      "name": "CompilerLoadingTest",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/Compiler/test/CompilerLoadingTest",
+      "subdir": "portable_julia/share/julia/Compiler/test/CompilerLoadingTest",
+      "uuid": "95defb8a-f82d-44d7-b2c9-37d658f648c1"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "d349a880ba35f2bdcb6fc9d357779d27a936e699",
+      "name": "C",
+      "repository": "https://github.com/lrspeiser/Cedar-Notebook",
+      "revision": "597bbed7b65b7d3bef85dd23274c4f9813a05c69",
+      "source": "https://github.com/lrspeiser/Cedar-Notebook/tree/597bbed7b65b7d3bef85dd23274c4f9813a05c69/apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/monorepo/packages/C",
+      "subdir": "apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/monorepo/packages/C",
+      "uuid": "4ee78ca3-4e78-462f-a078-747ed543fa86"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "42504390677c992a548a52391ad7fc2df47e3f0b",
+      "name": "TestDepTrackingRepo",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/TestDepTrackingRepo",
+      "subdir": "test/test_packages/TestDepTrackingRepo",
+      "uuid": "1aa427b2-74ee-4d6b-bdb5-06afc43defa2"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "34957a7408fc1ab47f313e6cbfa6242d309f2015",
+      "name": "FailBuild",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/FailBuild",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/FailBuild",
+      "uuid": "74736554-676b-5064-6c69-75426c696146"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "9aeaa85585c642a833688b934eed2a5b48a0c979",
+      "name": "ArtifactOverrideLoading",
+      "repository": "https://github.com/lrspeiser/Cedar-Notebook",
+      "revision": "597bbed7b65b7d3bef85dd23274c4f9813a05c69",
+      "source": "https://github.com/lrspeiser/Cedar-Notebook/tree/597bbed7b65b7d3bef85dd23274c4f9813a05c69/apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/ArtifactOverrideLoading",
+      "subdir": "apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/ArtifactOverrideLoading",
+      "uuid": "7b879065-7f74-5fa4-bdd5-9b7a15df8941"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "915cfc430ae904ba4d9542a3bd2627ed6c0ade63",
+      "name": "D",
+      "repository": "https://github.com/nickgou-nuke/info-geometry-lean",
+      "revision": "e2aa23c786c63c8992e8936346ed5f7782e4e164",
+      "source": "https://github.com/nickgou-nuke/info-geometry-lean/tree/e2aa23c786c63c8992e8936346ed5f7782e4e164/sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/A/dev/D",
+      "subdir": "sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/A/dev/D",
+      "uuid": "bf733257-898a-45a0-b2f2-c1c188bdd879"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "0cd72d4280a968b32a9bc87f0aba36d7bdbf9c35",
+      "name": "Foo",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/Sandbox_PreservePreferences/dev/Foo",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/Sandbox_PreservePreferences/dev/Foo",
+      "uuid": "48898bec-3adb-11e9-02a6-a164ba74aeae"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "2d9e0e47f784bd81af2d267ca0c83ae72ae0d90b",
+      "name": "A",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/monorepo",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/monorepo",
+      "uuid": "0829fd7c-1e7e-4927-9afa-b8c61d5e0e42"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "760796b93221a88e142c879492570cf41fc98e3d",
+      "name": "FarPast",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/FarPast",
+      "subdir": "test/test_packages/FarPast",
+      "uuid": "501ba3b0-7baa-46f4-8e2b-5f7988aeaca0"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "75b64fdf0590d52dbcf92362fa1f784d0351eb07",
+      "name": "TestProject",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/TestProject",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/TestProject",
+      "uuid": "d011e552-8610-49dc-9318-1be639f4262e"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "b7ef5ad9738d7e681891ef28f8584762fbad2b8f",
+      "name": "BigProject",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BigProject",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BigProject",
+      "uuid": "da7e1942-2519-11e8-2822-f5508ce758f0"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "f6e68dba58ff892174744b621c5ed0d8b3af8e10",
+      "name": "Example",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/Example",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/Example",
+      "uuid": "d359f271-ef68-451f-b4fc-6b43e571086c"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "adf0e46c788c6990cea5fae97d12bd42cda662b7",
+      "name": "TestDepCompat",
+      "repository": "https://github.com/lrspeiser/Cedar-Notebook",
+      "revision": "597bbed7b65b7d3bef85dd23274c4f9813a05c69",
+      "source": "https://github.com/lrspeiser/Cedar-Notebook/tree/597bbed7b65b7d3bef85dd23274c4f9813a05c69/apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/TestDepCompat",
+      "subdir": "apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/TestDepCompat",
+      "uuid": "9cb9b0df-a8d1-4a6c-a371-7d2ae60a2f25"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "7f6ccbf2d5c4d2e8f6aed30f01102cf7cc626410",
+      "name": "BasicSandbox",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BasicSandbox",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BasicSandbox",
+      "uuid": "02250abe-2050-11e9-017e-b301a2b5bcc4"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "11bb0fa8e6f281b6f62bb55dace0015a2aa710be",
+      "name": "EmptyPackage",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/EmptyPackage",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/EmptyPackage",
+      "uuid": "26187899-7657-4a90-a2f6-e79e0214bedc"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "8637ece8aece06d1e90d55c5ab4e5b2a0f3f6696",
+      "name": "TestDepTrackingPath",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/TestDepTrackingPath",
+      "subdir": "test/test_packages/TestDepTrackingPath",
+      "uuid": "5f31aab8-7e14-4638-b1c2-0fd150d0896d"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "316d86379dfc779b6e5177e926dfdb394a973349",
+      "name": "TestSubgraphTrackingRepo",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/TestSubgraphTrackingRepo",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/TestSubgraphTrackingRepo",
+      "uuid": "d3372e38-1633-4b7b-8908-744ad371df6e"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "1f4d5790e192915dbfd2ff8cffde4cbdfc24fcc6",
+      "name": "HasDepWithExtensions",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/ExtensionExamples/HasDepWithExtensions.jl",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/ExtensionExamples/HasDepWithExtensions.jl",
+      "uuid": "d4ef3d4a-8e22-4710-85d8-c6cf2eb9efca"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "51886b2388781f6e8296d3962f1b06553b1048e5",
+      "name": "TestArguments",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/TestArguments",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/TestArguments",
+      "uuid": "265b0eca-b78c-42af-9929-ddebf847c026"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "50524f4b6b1a817c31fea0e69c2bf7152010fd9c",
+      "name": "Unpruned",
+      "repository": "https://github.com/nickgou-nuke/info-geometry-lean",
+      "revision": "e2aa23c786c63c8992e8936346ed5f7782e4e164",
+      "source": "https://github.com/nickgou-nuke/info-geometry-lean/tree/e2aa23c786c63c8992e8936346ed5f7782e4e164/sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/Unpruned",
+      "subdir": "sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/Unpruned",
+      "uuid": "7d0c4db8-792a-11e9-1d1f-db8edfd16f5c"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "1f8414693ebf77266a6634d0e7ad25c34f1b9f7d",
+      "name": "TOML",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/TOML",
+      "subdir": "test/test_packages/TOML",
+      "uuid": "4fbc28a8-0597-11e9-18ac-0d2e309904b0"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "46578ebe55dd6e76b71ada39e6642bd6d13b87ee",
+      "name": "SubModule2",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BigProject/SubModule2",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BigProject/SubModule2",
+      "uuid": "2d3cad7e-26b9-11e8-3e8d-a543003d541d"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "fbb4d9847dfa4ec55a995b61370ab00dc88bd014",
+      "name": "SubDir",
+      "repository": "https://github.com/nickgou-nuke/info-geometry-lean",
+      "revision": "e2aa23c786c63c8992e8936346ed5f7782e4e164",
+      "source": "https://github.com/nickgou-nuke/info-geometry-lean/tree/e2aa23c786c63c8992e8936346ed5f7782e4e164/sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/MainRepo/SubDir",
+      "subdir": "sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/MainRepo/SubDir",
+      "uuid": "6fe4e069-dcb0-448a-be67-3a8bf3404c58"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "c1e3f56285e82a6b2baad90a9d22f6feab670876",
+      "name": "B",
+      "repository": "https://github.com/lrspeiser/Cedar-Notebook",
+      "revision": "597bbed7b65b7d3bef85dd23274c4f9813a05c69",
+      "source": "https://github.com/lrspeiser/Cedar-Notebook/tree/597bbed7b65b7d3bef85dd23274c4f9813a05c69/apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/ActiveProjectInTestSubgraph/dev/B",
+      "subdir": "apps/cedar-bundle/resources/julia/share/julia/stdlib/v1.10/Pkg/test/test_packages/ActiveProjectInTestSubgraph/dev/B",
+      "uuid": "33b2f45a-93bc-4aa1-9430-15314c8e16ac"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "a4b05e8a03cbeee4ea36c69f6480f16626fc09b9",
+      "name": "PackageWithDependency",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/PackageWithDependency",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/PackageWithDependency",
+      "uuid": "ca77a699-ceab-465c-ac52-4ba475e477cb"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "82bd18f1833f469e1f380bcb2041ae4796f98e4e",
+      "name": "ArtifactSelectorDependency",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/ArtifactSelectorDependencyOld",
+      "subdir": "test/test_packages/ArtifactSelectorDependencyOld",
+      "uuid": "b8df255f-45df-4e3b-8d04-6a7f7496dbd4"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "6107721642a075cf5a06f79c8f2a8fd82a133696",
+      "name": "FarFuture",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/FarFuture",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/FarFuture",
+      "uuid": "501ba3b0-7baa-46f4-8e2b-5f7988aeacaf"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "11d357747f91fec6325882411b7ecde8831ad188",
+      "name": "TestThreads",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/TestThreads",
+      "subdir": "test/test_packages/TestThreads",
+      "uuid": "79df5fe7-ed23-44ca-b7b9-b3881e57664d"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "a244b6f829ae0f83824d7c1606798ea0add3e79a",
+      "name": "A",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/WorkspaceTestMemberSources/A",
+      "subdir": "test/test_packages/WorkspaceTestMemberSources/A",
+      "uuid": "7d3a1c52-5b8e-4f0a-9c61-2e4b8f1d6a01"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "04e06c625d6d09711ce970a1db6221825ac6a01d",
+      "name": "RecursiveDep",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/BigProject/RecursiveDep",
+      "subdir": "test/test_packages/BigProject/RecursiveDep",
+      "uuid": "f5db5478-804a-11e8-3275-3180cf89cd91"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "bf01b3896442fd8bec58937127ba0748590954c6",
+      "name": "ActiveProjectInTestSubgraph",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/ActiveProjectInTestSubgraph",
+      "subdir": "test/test_packages/ActiveProjectInTestSubgraph",
+      "uuid": "c86f0f68-174e-41db-bd5e-b032223de205"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "17987d4cbfae5075c25c9b85bd880dc712eb802f",
+      "name": "BuildProjectFixedDeps",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BuildProjectFixedDeps",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BuildProjectFixedDeps",
+      "uuid": "a9d53770-2f9b-11e9-234d-75f2cd7ebf28"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "eae5c5414f5e99aefcf403129915a42384379e8c",
+      "name": "Sandbox_PreservePreferences",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/Sandbox_PreservePreferences",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/Sandbox_PreservePreferences",
+      "uuid": "3872bf94-3adb-11e9-01dc-bf80c7641364"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "42feb00fa8a78092ebe20da9e33ed4ec0dd0d87f",
+      "name": "LocalPkg",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/WithSources/LocalPkg",
+      "subdir": "portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/WithSources/LocalPkg",
+      "uuid": "fcf55292-0d03-4e8a-9e0b-701580031fc3"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "28b4ff3b9d16c2dbe0191fe90498d929afba70db",
+      "name": "x3",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/x3",
+      "subdir": "portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/x3",
+      "uuid": "53501efc-96b1-11e8-0d90-e1a45c33f0f8"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "40a3faa30321469eea469b0079f5784c2dce5e20",
+      "name": "InnerPkg",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/WorkspaceNestedPrecompile/Inner",
+      "subdir": "test/test_packages/WorkspaceNestedPrecompile/Inner",
+      "uuid": "e1eab5ce-1f70-4f4b-a5e4-4e9ab3a2e3b4"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "c1e3f56285e82a6b2baad90a9d22f6feab670876",
+      "name": "B",
+      "repository": "https://github.com/nickgou-nuke/info-geometry-lean",
+      "revision": "e2aa23c786c63c8992e8936346ed5f7782e4e164",
+      "source": "https://github.com/nickgou-nuke/info-geometry-lean/tree/e2aa23c786c63c8992e8936346ed5f7782e4e164/sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/A/dev/B",
+      "subdir": "sandbox/swarm/oracle/julia-1.10.4/share/julia/stdlib/v1.10/Pkg/test/test_packages/A/dev/B",
+      "uuid": "dd0d8fba-d7c4-4f8e-a2bb-3a090b3e34f1"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "a7430ad552b2c257c3edaee0d436ad5132693384",
+      "name": "BasicTestTarget",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BasicTestTarget",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BasicTestTarget",
+      "uuid": "50adb811-5a1f-4be4-8146-2725c7f5d900"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "915cfc430ae904ba4d9542a3bd2627ed6c0ade63",
+      "name": "D",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/monorepo/packages/D",
+      "subdir": "portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/monorepo/packages/D",
+      "uuid": "bf733257-898a-45a0-b2f2-c1c188bdd870"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "61d85d63da27fb8f300f4632eb96c3a3cad72350",
+      "name": "x1",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/x1",
+      "subdir": "portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/x1",
+      "uuid": "52033f98-96b1-11e8-17f9-4d5b643961d8"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "bcc6d9eefdaaf290de7ef6581cf7dda86c233fb5",
+      "name": "BasicCompat",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/BasicCompat",
+      "subdir": "test/test_packages/BasicCompat",
+      "uuid": "02d2db24-ca84-11e9-2b8f-0dc1ce28a7da"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "e4530c034da0780e47c0a6a3549e22e0c224d81b",
+      "name": "x2",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/x2",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/x2",
+      "uuid": "52baf49e-96b1-11e8-23dd-2d073a3a6758"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "589732879dd815f59076cd4c3e17ea5d41b54e87",
+      "name": "SimplePackage",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/SimplePackage",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/SimplePackage",
+      "uuid": "fc6b7c0f-8a2f-4256-bbf4-8c72c30df5be"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "141e3a96ad613c2aa77f0316ed3b8e5340102342",
+      "name": "WorkspaceTestInstantiate",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/WorkspaceTestInstantiate",
+      "subdir": "portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/WorkspaceTestInstantiate",
+      "uuid": "96f64aaf-235f-491a-a76e-24269ac5efad"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "71c401e9f718338712e31f191ddc095d6e40ac1b",
+      "name": "NewOnly",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/force_latest_compatible_version/NewOnly",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/force_latest_compatible_version/NewOnly",
+      "uuid": "2c7b3c3b-62b6-437a-a36e-3d5963db0b1f"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "76d82fce8c8ef9064e7c0769ecc7edadc14880a6",
+      "name": "Example",
+      "repository": "https://github.com/mauriceling/sipy",
+      "revision": "34b1f5da471b617a3ea5cb78d83e676317fc2632",
+      "source": "https://github.com/mauriceling/sipy/tree/34b1f5da471b617a3ea5cb78d83e676317fc2632/portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/SameNameDifferentUUID/dev/Example",
+      "subdir": "portable_julia/share/julia/stdlib/v1.12/Pkg/test/test_packages/SameNameDifferentUUID/dev/Example",
+      "uuid": "6876af07-990d-54b4-ab0e-23690620f79a"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "44d01131a8b42828d741d3f210a04bb5c12f2dc6",
+      "name": "UnregisteredWithProject",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/UnregisteredWithProject",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/UnregisteredWithProject",
+      "uuid": "58262bb0-2073-11e8-3727-4fe182c12249"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "0b7f4ead8fb09cc67d85e709f99ed36c03c9b568",
+      "name": "ExtraDirectDep",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/ExtraDirectDep",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/ExtraDirectDep",
+      "uuid": "3df6871a-8032-11e9-14c7-ef1c42524041"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "dbe3efa7fc43236ba5deff192360ece4247ca94a",
+      "name": "OldOnly2",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/force_latest_compatible_version/OldOnly2",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/force_latest_compatible_version/OldOnly2",
+      "uuid": "abc047b9-6ad4-4533-a374-d50ae908e3e9"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "ba62d65c14f8d715b83bddd1d30c66158ac19751",
+      "name": "SubModule",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BigProject/SubModule",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/BigProject/SubModule",
+      "uuid": "0d404dc8-25d6-11e8-300e-11c8e584fb95"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "a5c70fabf09d7d374d44092d121a72a605999720",
+      "name": "DependsOnExample",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/DependsOnExample",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/DependsOnExample",
+      "uuid": "4284fd56-251b-11e9-0efe-1994e16c1e4d"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "075934719d15856b506e4dc28c1eea22f6984aed",
+      "name": "SiblingPkg",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/RecursiveSources/ChildPkg/SiblingPkg",
+      "subdir": "test/test_packages/RecursiveSources/ChildPkg/SiblingPkg",
+      "uuid": "44444444-4444-4444-4444-444444444444"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "e5ee4a6fc3140bb903e0835d4b07d7f0ce0d3fe4",
+      "name": "ArtifactInstallation",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/ArtifactInstallation",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/ArtifactInstallation",
+      "uuid": "02111abe-2050-1119-117e-b30112b5bdc4"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "bcae2a4c4491fad9e7be18d020df6e2e7c4f3445",
+      "name": "BothOldAndNew",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/force_latest_compatible_version/BothOldAndNew",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/force_latest_compatible_version/BothOldAndNew",
+      "uuid": "ebb7d249-15d2-4389-abff-d529bd2cf37c"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "b9df11cf32b239b3440dc46979d7461acdff23c9",
+      "name": "C",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/A/dev/C",
+      "subdir": "test/test_packages/A/dev/C",
+      "uuid": "4ee78ca3-4e78-462f-a078-747ed543fa85"
+    },
+    {
+      "disposition": "upstream_package_manager_test_fixture",
+      "module_blob": "63463012d5c6095d218f35019b65e35dd89c8583",
+      "name": "GrandchildPkg",
+      "repository": "https://github.com/JuliaLang/Pkg.jl",
+      "revision": "ef5d57849584afb4b3c858fd94ace55434212411",
+      "source": "https://github.com/JuliaLang/Pkg.jl/tree/ef5d57849584afb4b3c858fd94ace55434212411/test/test_packages/RecursiveSources/GrandchildPkg",
+      "subdir": "test/test_packages/RecursiveSources/GrandchildPkg",
+      "uuid": "33333333-3333-3333-3333-333333333333"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "a6d1d49f9457c81b1a27192723d7dbc8d1ab207e",
+      "name": "TestWithUnreg",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/TestWithUnreg",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/TestWithUnreg",
+      "uuid": "b22516cc-aa7b-4e1f-935d-71632a5f0028"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "e1de92b8a82e5c308c6851f0067b4dbb82a35d30",
+      "name": "URLSourceInDevvedPackage",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/URLSourceInDevvedPackage",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/URLSourceInDevvedPackage",
+      "uuid": "78d3b172-12ec-4a7f-9187-8bf78594552a"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "9a4aa4f8f72c7d6c4e65a310c2277bd30df25874",
+      "name": "TestMonorepo",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/TestMonorepo",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/WithSources/TestMonorepo",
+      "uuid": "864d8eef-2526-4817-933e-34008eadd182"
+    },
+    {
+      "disposition": "test_fixture_in_vendored_julia_distribution",
+      "module_blob": "e8875c1bfc66319041bc19fd965042edf8019466",
+      "name": "TestTargetCompat",
+      "repository": "https://github.com/caforneris/lily-pad-gh",
+      "revision": "e50b39d7f15dd4382286a0e2f61517c35380d4cb",
+      "source": "https://github.com/caforneris/lily-pad-gh/tree/e50b39d7f15dd4382286a0e2f61517c35380d4cb/Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/TestTargetCompat",
+      "subdir": "Installer/LilyPadGH/0.0.1/JuliaPackage/julia-1.11.7-win64/julia-1.11.7/share/julia/stdlib/v1.11/Pkg/test/test_packages/TestTargetCompat",
+      "uuid": "35eb4107-c6fc-4419-a960-db40ac6ea1fa"
+    }
+  ],
+  "snapshot": "94a1e3115c54a2be31bb78f8cc3885718967d6f7dab4bdcab758c63a3bf26b79"
+}

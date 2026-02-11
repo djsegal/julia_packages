@@ -76,9 +76,9 @@
     <%
       shown_sub_categories = 8
 
-      has_more_sub_categories = $category_dict[active_sidebar_category.slug].count > shown_sub_categories
+      has_more_sub_categories = Array($category_dict[active_sidebar_category.slug]).count > shown_sub_categories
 
-      sidebar_sub_categories = $category_dict[active_sidebar_category.slug].first(shown_sub_categories)
+      sidebar_sub_categories = Array($category_dict[active_sidebar_category.slug]).first(shown_sub_categories)
 
       if is_sub_category_select && !sidebar_sub_categories.map(&:slug).include?(@category.slug)
         sidebar_sub_categories.pop
