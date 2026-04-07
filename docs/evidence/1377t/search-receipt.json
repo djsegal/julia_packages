@@ -1,0 +1,344 @@
+{
+  "baseline_catalog": "176dc447972047b36e7a369cbdfc84512b58c271929afc577ef55ebba67fd4d6",
+  "live_catalog": "9f5a1fd79afdec4a24f995ea78d05d92f37d7c7f415664e1a8a61218de3c1141",
+  "method": "Three ordinary API requests per query. Graded a citation complete only if the excerpt supports the requested action and constraints. A compatible keyword does not earn credit.",
+  "rows": [
+    {
+      "query": "data frame",
+      "intent": "scoped positive",
+      "baseline_median_ms": 21.3,
+      "live_median_ms": 23.6,
+      "baseline_top5": [
+        "PlotlyJS",
+        "VegaLite"
+      ],
+      "live_top5": [
+        "PlotlyJS",
+        "VegaLite"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {
+        "VegaLite": "/evidence/11b4376b39a90447de65e7daa027eae058b60d0e235b1076fa212ce4adacfd9b"
+      },
+      "live_complete": {
+        "PlotlyJS": "/evidence/a2d4b50b5ccaf035efc181fa0996755a5d84e1344cea381b67017f6cf17360aa",
+        "VegaLite": "/evidence/11b4376b39a90447de65e7daa027eae058b60d0e235b1076fa212ce4adacfd9b"
+      }
+    },
+    {
+      "query": "read a WAV file and return the sampling rate",
+      "intent": "positive",
+      "baseline_median_ms": 1311.8,
+      "live_median_ms": 1284.0,
+      "baseline_top5": [
+        "SatelliteToolboxOrbitDataMessages",
+        "CSV",
+        "VideoIO",
+        "OpenDocumentSpreadsheets",
+        "ForceCouplingMethod"
+      ],
+      "live_top5": [
+        "SatelliteToolboxOrbitDataMessages",
+        "CSV",
+        "VideoIO",
+        "OpenDocumentSpreadsheets",
+        "ForceCouplingMethod"
+      ],
+      "top5_same": true,
+      "expected_name_top5": false,
+      "baseline_complete": {},
+      "live_complete": {}
+    },
+    {
+      "query": "compute shortest paths with negative edge weights",
+      "intent": "positive",
+      "baseline_median_ms": 48.3,
+      "live_median_ms": 47.0,
+      "baseline_top5": [
+        "OptimShortestPaths",
+        "DORASolvers",
+        "SimpleWeightedGraphs",
+        "LightGraphs",
+        "Graphs"
+      ],
+      "live_top5": [
+        "OptimShortestPaths",
+        "DORASolvers",
+        "SimpleWeightedGraphs",
+        "LightGraphs",
+        "Graphs"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {
+        "LightGraphs": "/evidence/133b48fb66233233b5f2813565d8078793216e7987329dc3e8ece4cf33f4ad63"
+      },
+      "live_complete": {
+        "LightGraphs": "/evidence/133b48fb66233233b5f2813565d8078793216e7987329dc3e8ece4cf33f4ad63"
+      }
+    },
+    {
+      "query": "differentiate a complex function using Wirtinger derivatives",
+      "intent": "positive",
+      "baseline_median_ms": 61.0,
+      "live_median_ms": 44.7,
+      "baseline_top5": [
+        "ChainRulesCore",
+        "Zygote",
+        "SNOW",
+        "FLOWMath",
+        "FinancialToolbox"
+      ],
+      "live_top5": [
+        "ChainRulesCore",
+        "Zygote",
+        "SNOW",
+        "FLOWMath",
+        "FinancialToolbox"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {},
+      "live_complete": {}
+    },
+    {
+      "query": "convert a sparse matrix to compressed sparse row storage",
+      "intent": "positive",
+      "baseline_median_ms": 50.3,
+      "live_median_ms": 39.9,
+      "baseline_top5": [
+        "SuiteSparseGraphBLAS",
+        "LazyAlgebra",
+        "Ferrite",
+        "GenericSparseArrays",
+        "NMarkov"
+      ],
+      "live_top5": [
+        "SuiteSparseGraphBLAS",
+        "LazyAlgebra",
+        "Ferrite",
+        "GenericSparseArrays",
+        "NMarkov"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {},
+      "live_complete": {}
+    },
+    {
+      "query": "extract raster values at geographic point coordinates",
+      "intent": "positive",
+      "baseline_median_ms": 39.1,
+      "live_median_ms": 30.5,
+      "baseline_top5": [
+        "MaterialPointGenerator",
+        "Rasters",
+        "PowerIO",
+        "Circuitscape",
+        "ItaBOLValidator"
+      ],
+      "live_top5": [
+        "MaterialPointGenerator",
+        "Rasters",
+        "PowerIO",
+        "Circuitscape",
+        "ItaBOLValidator"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {},
+      "live_complete": {}
+    },
+    {
+      "query": "fit a censored survival regression",
+      "intent": "positive",
+      "baseline_median_ms": 35.2,
+      "live_median_ms": 32.3,
+      "baseline_top5": [
+        "SnpArrays",
+        "EcologicalCausalInference",
+        "GLMNet",
+        "BayesianAdditiveRegressionTrees",
+        "Nbody6Dynamics"
+      ],
+      "live_top5": [
+        "SnpArrays",
+        "EcologicalCausalInference",
+        "GLMNet",
+        "BayesianAdditiveRegressionTrees",
+        "Nbody6Dynamics"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {},
+      "live_complete": {}
+    },
+    {
+      "query": "write a HDF5 dataset with gzip compression",
+      "intent": "positive",
+      "baseline_median_ms": 32.6,
+      "live_median_ms": 32.6,
+      "baseline_top5": [
+        "HDF5",
+        "JLD2",
+        "JLD2Bzip2",
+        "ITensors",
+        "JLD2Lz4"
+      ],
+      "live_top5": [
+        "HDF5",
+        "JLD2",
+        "JLD2Bzip2",
+        "ITensors",
+        "JLD2Lz4"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true,
+      "baseline_complete": {},
+      "live_complete": {}
+    },
+    {
+      "query": "sort the color of Tuesday using hexadecimal dreams",
+      "intent": "negative",
+      "baseline_median_ms": 23.7,
+      "live_median_ms": 27.0,
+      "baseline_top5": [],
+      "live_top5": [],
+      "top5_same": true,
+      "expected_name_top5": false,
+      "abstained": true
+    },
+    {
+      "query": "upload handwritten notes into a matrix eigenvalue",
+      "intent": "negative",
+      "baseline_median_ms": 23.1,
+      "live_median_ms": 29.4,
+      "baseline_top5": [],
+      "live_top5": [],
+      "top5_same": true,
+      "expected_name_top5": false,
+      "abstained": true
+    },
+    {
+      "query": "Example.jl",
+      "intent": "identity",
+      "baseline_median_ms": 11.6,
+      "live_median_ms": 14.7,
+      "baseline_top5": [
+        "Example",
+        "Example",
+        "Example",
+        "Example",
+        "Example"
+      ],
+      "live_top5": [
+        "Example",
+        "Example",
+        "Example",
+        "Example",
+        "Example"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true
+    },
+    {
+      "query": "FractalsExplorer",
+      "intent": "claim",
+      "baseline_median_ms": 35.6,
+      "live_median_ms": 92.7,
+      "baseline_top5": [
+        "FractalExplorers"
+      ],
+      "live_top5": [
+        "SOAD"
+      ],
+      "top5_same": false,
+      "expected_name_top5": true,
+      "claim": {
+        "feed": "github-projects",
+        "name": "FractalsExplorer",
+        "subdir": null,
+        "revision": "44e614a628a37beb113bfc57ce2543fbc1441cd8",
+        "repository": "https://github.com/Kip-opp/fractals.jl",
+        "module_blob": null,
+        "url": "/p/upjulialoader#source-claims"
+      }
+    },
+    {
+      "query": "HiTechCloudTools",
+      "intent": "claim",
+      "baseline_median_ms": 34.6,
+      "live_median_ms": 80.7,
+      "baseline_top5": [],
+      "live_top5": [
+        "SOAD"
+      ],
+      "top5_same": false,
+      "expected_name_top5": true,
+      "claim": {
+        "feed": "github-code-projects",
+        "name": "HiTechCloudTools",
+        "subdir": "sdk/julia",
+        "revision": "e1cea1ae484cc41d8790ffa8f22b9b2d67acd52c",
+        "repository": "https://github.com/hitechcloudvn/hitechcloud-tools-sdk",
+        "module_blob": "05496a5782de4dc39f5bfb3c9a372afe392d71e1",
+        "url": "/p/upjulialoader#source-claims"
+      }
+    },
+    {
+      "query": "Tables.rows",
+      "intent": "qualified",
+      "baseline_median_ms": 37.7,
+      "live_median_ms": 35.9,
+      "baseline_top5": [
+        "Tables",
+        "MacroEconometricModels",
+        "InMemoryDatasets",
+        "DataFrames",
+        "ScientificTypes"
+      ],
+      "live_top5": [
+        "Tables",
+        "MacroEconometricModels",
+        "InMemoryDatasets",
+        "DataFrames",
+        "ScientificTypes"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true
+    },
+    {
+      "query": "Dates.format",
+      "intent": "qualified",
+      "baseline_median_ms": 16.1,
+      "live_median_ms": 13.0,
+      "baseline_top5": [
+        "Dates",
+        "TimeZones",
+        "UnixTimes"
+      ],
+      "live_top5": [
+        "Dates",
+        "TimeZones",
+        "UnixTimes"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true
+    },
+    {
+      "query": "Base.:*",
+      "intent": "operator",
+      "baseline_median_ms": 159.6,
+      "live_median_ms": 153.8,
+      "baseline_top5": [
+        "LinearAlgebra"
+      ],
+      "live_top5": [
+        "LinearAlgebra"
+      ],
+      "top5_same": true,
+      "expected_name_top5": true
+    }
+  ]
+}

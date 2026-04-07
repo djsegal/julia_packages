@@ -54,12 +54,17 @@ class CatalogImport
     return unless path && File.file?(path)
 
     tombstones = JSON.parse(File.read(path))
-    Package.where(uuid: tombstones.keys, registered: false).find_each do |package|
+    Package.unscoped.where(uuid: tombstones.keys, canonical_package_id: nil).find_each do |package|
       next if package.stdlib
+      evidence = tombstones.fetch(package.uuid)
+      history = evidence.select { |row| row.key?("registry") }
+      next if package.registered && history.empty?
 
-      package.update!(fixture_excluded: true,
-                      catalog_metadata: package.catalog_metadata.merge("fixture_exclusion" => tombstones.fetch(package.uuid)))
-      User.update_counters(package.user_id, packages_count: -1)
+      active = !package.fixture_excluded?
+      metadata = package.catalog_metadata.except("registrations", "build", "latest_version", "documented_example")
+      metadata.merge!("fixture_exclusion" => evidence, "historical_registrations" => history)
+      package.update!(fixture_excluded: true, registered: false, catalog_metadata: metadata)
+      User.update_counters(package.user_id, packages_count: -1) if active
     end
   end
 
@@ -94,6 +99,10 @@ class CatalogImport
     end
     owner = @owners[owner_name] ||= User.find_or_create_by!(name: owner_name)
     recovered = record["description_evidence"]
+    if recovered && package.description.present? && same_origin && !package.catalog_metadata["description_evidence"] &&
+        recovered["supersedes"].to_s != package.description && package.description !~ /\A[-—]\z/
+      recovered = nil
+    end
     description = recovered&.fetch("excerpt")
     if record["subdir"].blank?
       previous_description = package.description if same_origin && !unresolved && !package.catalog_metadata["description_evidence"]
@@ -107,15 +116,15 @@ class CatalogImport
       uuid: uuid, name: name, user: owner, fixture_excluded: false, registered: record.fetch("registrations").any?,
       repository_url: record.fetch("registrations").any? || stdlib ? http_url(forge["url"]) || repository&.delete_suffix(".git") : repository,
       website: stdlib ? http_url(stdlib["documentation"]) : http_url(forge["homepageUrl"]) || http_url(old&.[]("homepage")) || (package.website if same_origin && !unresolved),
-      description: stdlib ? "Part of the Julia #{stdlib.fetch('julia_version')} standard library." : description,
+      description: description || ("Part of the Julia #{stdlib.fetch('julia_version')} standard library." if stdlib),
       stars: stdlib || unresolved ? nil : forge["stargazerCount"] || old&.[]("stars").presence || (package.stars if same_origin),
       created: stdlib || unresolved ? nil : forge["createdAt"] || old&.[]("created").presence || (package.created if same_origin),
       updated: stdlib || unresolved ? nil : forge["pushedAt"] || old&.[]("updated").presence || (package.updated if same_origin),
-      catalog_metadata: record.slice("registrations", "subdir", "project", "readme", "latest_version", "build", "upstream_ci", "release_fields",
+      catalog_metadata: record.slice("registrations", "historical_registrations", "subdir", "project", "readme", "latest_version", "build", "upstream_ci", "release_fields",
                                      "publications", "documented_example", "community_links", "downstream_references", "pkgeval",
                                      "stdlib", "registry_origin", "discovery_copies", "current_source_identity", "release_observations",
                                      "source_authority", "project_declarations", "documentation_evidence",
-                                     "citation_metadata", "advisory_pilot").merge(
+                                     "citation_metadata", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories").merge(
         "forge" => forge, "description_evidence" => recovered,
         "downloads" => record["downloads"] || download_observation(uuid) || package.catalog_metadata["downloads"]
       )

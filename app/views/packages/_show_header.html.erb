@@ -14,6 +14,9 @@
         <span class="rounded-md bg-indigo-50 px-2 py-1 font-mono text-sm text-indigo-800"><%= @package.catalog_metadata["latest_version"] %></span>
       <% end %>
     </div>
+    <% @package.registry_deprecations.each do |observation| %>
+      <%= render "catalog/registry_deprecation", observation: observation %>
+    <% end %>
     <% if @package.description.present? %>
       <p class="mt-3 max-w-3xl text-base text-gray-700"><%= @package.description %></p>
     <% end %>
@@ -26,7 +29,7 @@
       <% else %>
         <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 underline" if @package.website.present? %>
         <% @package.catalog_metadata.fetch("documentation_evidence", []).each do |entry| %>
-          <%= link_to entry["role"] == "manual" ? "Documentation" : "Documentation example", entry["url"],
+          <%= link_to entry["role"] == "manual" ? "Official manual" : "Documentation example", entry["url"],
                       class: "font-medium text-indigo-700 underline", title: entry["version_context"] %>
         <% end %>
       <% end %>
@@ -46,7 +49,7 @@
       <% end %>
     </div>
 
-    <% sections = [[stdlib ? "Usage" : "Install", "install"]] %>
+    <% sections = [[stdlib ? "Usage" : (@package.unresolved_source? ? "Source claims" : (source_only ? "Source" : "Install")), "install"]] %>
     <% sections << ["Versions", "versions"] if @package.catalog_metadata.fetch("registrations", []).any? %>
     <% sections << ["Activity", "activity"] if visible_sections[:activity] %>
     <% sections << ["Upstream tests", "pkgeval"] if @package.catalog_metadata["pkgeval"] %>

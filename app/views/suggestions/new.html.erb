@@ -1,5 +1,7 @@
-<h1>New Suggestion</h1>
-
-<%= render 'form', suggestion: @suggestion %>
-
-<%= link_to 'Back', suggestions_path %>
+<% content_for :page_title, "Suggest a category correction" %>
+<main class="mx-auto max-w-2xl px-4 py-8">
+  <%= link_to @package.name, pkg_path(@package), class: "text-indigo-700 underline" %>
+  <h1 class="mt-2 text-2xl font-bold text-gray-900">Suggest a category correction</h1>
+  <p class="mt-2 text-gray-700">Your submission goes to the review queue. Link to package documentation or source when available.</p>
+  <%= render "form", suggestion: @suggestion %>
+</main>

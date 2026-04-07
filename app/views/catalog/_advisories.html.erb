@@ -4,7 +4,9 @@
     General release <%= observation[:version] %> · <%= link_to "Julia OSV feed", observation[:source], class: "text-indigo-700 underline" %>
     · <time datetime="<%= observation[:observed_at] %>"><%= observation[:observed_at].first(10) %></time>
   </p>
-  <% if observation[:advisories].empty? %>
+  <% if observation[:match_status] == "incomplete_ranges" %>
+    <p class="mt-2 text-sm text-gray-700">Some published ranges could not be matched to this release.</p>
+  <% elsif observation[:advisories].empty? %>
     <p class="mt-2 text-sm text-gray-700">No published advisory in this feed snapshot matched this release.</p>
   <% else %>
     <ul class="mt-2 space-y-1 text-sm">
@@ -12,5 +14,18 @@
         <li><%= link_to advisory["id"], advisory["source"], class: "text-indigo-700 underline" %></li>
       <% end %>
     </ul>
+  <% end %>
+  <% { "Withdrawn records for this package" => observation[:withdrawn],
+       "Unsupported ranges for this package" => observation[:unsupported_ranges] }.each do |label, records| %>
+    <% if records.present? %>
+      <details class="mt-2 text-sm">
+        <summary class="cursor-pointer"><%= label %> (<%= records.length %>)</summary>
+        <ul class="mt-1 space-y-1">
+          <% records.each do |record| %>
+            <li><%= link_to record["id"], record["source"], class: "text-indigo-700 underline" %><%= " · #{record['withdrawn'].first(10)}" if record["withdrawn"] %></li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
   <% end %>
 </section>

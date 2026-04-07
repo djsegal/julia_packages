@@ -1,0 +1,552 @@
+{
+  "acquisition": {
+    "independent_recall": {
+      "catalog_scope_review": 2,
+      "exact": 1,
+      "expected": 46,
+      "extra": 0,
+      "graded": 23,
+      "insufficient_evidence": 2,
+      "recalled": 3
+    },
+    "rollover_archive_bytes": 10451987,
+    "rollover_count": 8,
+    "rollover_outcomes": {
+      "http_404": 3,
+      "verified_exact_tree": 5
+    },
+    "stage_counts": {
+      "jll_already_verified": 5,
+      "jll_new": 355,
+      "search_already_verified": 11,
+      "search_new": 3
+    }
+  },
+  "assets": {
+    "catalog": {
+      "bytes": 176459,
+      "file": "catalog-46312b8585862a247180e2b27ff2e24360402279eab87b830abda1c20194252e.js",
+      "gzip_bytes": 55339,
+      "sha256": "8cc17db8a6d37ccfc42de8feef21d11e34687489f32cdfd9a4adba2340b25fe5"
+    },
+    "tailwind": {
+      "bytes": 46973,
+      "file": "tailwind-9f9f6da00d34d27462f9d494b98aeed13be59635b13c48922b4cf7b7e672954c.css",
+      "gzip_bytes": 8790,
+      "sha256": "d6bb82786ebd7561f781242e65c7772bec7fb43304877f2012fedb74097015a9"
+    }
+  },
+  "browser": [
+    {
+      "accessibility": "axe passed",
+      "colorScheme": "light",
+      "comparisonBottom": 218,
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "colorScheme": "dark",
+      "comparisonBottom": 218,
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "colorScheme": "light",
+      "comparisonBottom": 288,
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 320
+    },
+    {
+      "accessibility": "native controls passed",
+      "colorScheme": "dark",
+      "comparisonBottom": 274,
+      "engine": "webkit",
+      "javaScriptEnabled": false,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 320
+    }
+  ],
+  "catalog_revision": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+  "catalog_uuids": 43082,
+  "operations": {
+    "census": {
+      "exact_tree_matched": 0,
+      "historical_target_superseded": 6,
+      "identity_mismatch": 0,
+      "incomplete_manifest": 0,
+      "observed": 1,
+      "outside_queue": 1,
+      "pending": 16417,
+      "production_classified": 0,
+      "production_eligible": 16411,
+      "production_pending": 16411,
+      "queued": 16417,
+      "resolver_rejected": 0,
+      "retry": 1,
+      "tree_conflict": 0,
+      "version_only": 1
+    },
+    "current_census": {
+      "exact_tree_matched": 0,
+      "historical_target_superseded": 0,
+      "identity_mismatch": 0,
+      "incomplete_manifest": 0,
+      "observed": 1,
+      "outside_queue": 1,
+      "pending": 16418,
+      "production_classified": 0,
+      "production_eligible": 16418,
+      "production_pending": 16418,
+      "queued": 16418,
+      "resolver_rejected": 0,
+      "retry": 1,
+      "tree_conflict": 0,
+      "version_only": 1
+    },
+    "registered_guard": {
+      "first_pass_finished": false,
+      "free_bytes": 649464090624,
+      "github_unavailable": 270,
+      "inventory": "registry-v3.jsonl",
+      "remaining_budget_bytes": 309349429248,
+      "reported_github_bytes": 237356992512,
+      "state": "eligible"
+    },
+    "registered_mirror": {
+      "eligible": 15954,
+      "sandia_floor_bytes": 50000000000,
+      "sandia_free_bytes": 650660876288,
+      "verified_bare": 9431,
+      "verified_releases": 987
+    },
+    "registry_rotation_outcomes": {
+      "head_unavailable": 2,
+      "unchanged": 141,
+      "verified_archive": 2
+    },
+    "unregistered_tranche": {
+      "allocated_bytes": 17240064,
+      "attempted": 12,
+      "observed_at": "2026-12-11T01:21:52.416422+00:00",
+      "registered_reserve_bytes": 313047257088,
+      "selected": 12,
+      "state": "finished",
+      "tranche_bytes": 34621440,
+      "verified": 12
+    },
+    "unresolved_source_uuids": 818
+  },
+  "preview": {
+    "after_catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+    "app": "1027d821ec626a736732132cf7f15c54eb7cc37a",
+    "before_catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+    "observed_at": "2026-12-11T01:35:06.591078+00:00",
+    "previous_app": "54328df7fddf84847bcfa7ea0d0be2ad493ea56f",
+    "puma_pid": 2862,
+    "seconds": 4.015,
+    "supervisor_pid": 2860
+  },
+  "release_platform": {
+    "for_glfw_and_xml2": [
+      {
+        "catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+        "filter": "aarch64-apple-darwin20",
+        "local_test": [
+          "unmeasured",
+          "unmeasured"
+        ],
+        "median_ms": 10.316854502889328,
+        "p95_ms": 33.05641699989792,
+        "package": "XML2_jll",
+        "status": [
+          "declared_entries",
+          "unknown"
+        ]
+      },
+      {
+        "catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+        "filter": "aarch64-apple-darwin",
+        "local_test": [
+          "unmeasured",
+          "unmeasured"
+        ],
+        "median_ms": 8.026125004107598,
+        "p95_ms": 16.538417010451667,
+        "package": "XML2_jll",
+        "status": [
+          "no_matching_indexed_entry",
+          "unknown"
+        ]
+      },
+      {
+        "catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+        "filter": "arch=aarch64,os=macos",
+        "local_test": [
+          "unmeasured",
+          "unmeasured"
+        ],
+        "median_ms": 3.7383965027402155,
+        "p95_ms": 5.71545900311321,
+        "package": "XML2_jll",
+        "status": [
+          "unknown",
+          "unknown"
+        ]
+      },
+      {
+        "catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+        "filter": "aarch64-apple-darwin20",
+        "local_test": [
+          "unmeasured",
+          "unmeasured"
+        ],
+        "median_ms": 4.182124997896608,
+        "p95_ms": 6.387959001585841,
+        "package": "GLFW_jll",
+        "status": [
+          "unknown",
+          "unknown"
+        ]
+      },
+      {
+        "catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+        "filter": "aarch64-apple-darwin",
+        "local_test": [
+          "unmeasured",
+          "unmeasured"
+        ],
+        "median_ms": 9.831854506046511,
+        "p95_ms": 19.024624998564832,
+        "package": "GLFW_jll",
+        "status": [
+          "unknown",
+          "unknown"
+        ]
+      },
+      {
+        "catalog": "77fb970fb891bb8e9c7a81515b9faad63bf04b9d47d352aa56ad04b5c32a042f",
+        "filter": "arch=aarch64,os=macos",
+        "local_test": [
+          "unmeasured",
+          "unmeasured"
+        ],
+        "median_ms": 4.948270499880891,
+        "p95_ms": 32.540542000788264,
+        "package": "GLFW_jll",
+        "status": [
+          "declared_entries",
+          "declared_entries"
+        ]
+      }
+    ],
+    "offline_pkg_rows": 20
+  },
+  "search": {
+    "independent_phrasing": {
+      "environment": {
+        "cited_top_five": 1,
+        "median_ms": 23.8,
+        "top_five": 1,
+        "total": 1
+      },
+      "identity": {
+        "cited_top_five": 0,
+        "median_ms": 11.0,
+        "top_five": 1,
+        "total": 1
+      },
+      "io": {
+        "cited_top_five": 2,
+        "median_ms": 52.1,
+        "top_five": 2,
+        "total": 2
+      },
+      "negative": {
+        "cited_top_five": 0,
+        "median_ms": 20.95,
+        "top_five": 0,
+        "total": 2
+      },
+      "numerics": {
+        "cited_top_five": 2,
+        "median_ms": 141.4,
+        "top_five": 2,
+        "total": 2
+      },
+      "punctuation": {
+        "cited_top_five": 3,
+        "median_ms": 84.8,
+        "top_five": 3,
+        "total": 3
+      },
+      "scientific": {
+        "cited_top_five": 0,
+        "median_ms": 19.8,
+        "top_five": 0,
+        "total": 1
+      },
+      "statistics": {
+        "cited_top_five": 3,
+        "median_ms": 27.8,
+        "top_five": 3,
+        "total": 3
+      }
+    },
+    "legacy_1377g": {
+      "alternatives": {
+        "cited_top_five": 0,
+        "median_ms": 140.9,
+        "top_five": 1,
+        "total": 3
+      },
+      "symbol": {
+        "cited_top_five": 4,
+        "median_ms": 85.3,
+        "top_five": 4,
+        "total": 4
+      },
+      "task": {
+        "cited_top_five": 4,
+        "median_ms": 48.650000000000006,
+        "top_five": 4,
+        "total": 10
+      }
+    },
+    "legacy_1377m": {
+      "task": {
+        "cited_top_five": 5,
+        "median_ms": 54.900000000000006,
+        "top_five": 5,
+        "total": 8
+      }
+    },
+    "owner_before": {
+      "median_ms": 40.12,
+      "n": 12,
+      "p95_ms": 569.48
+    },
+    "owner_live": {
+      "median_ms": 42.05,
+      "n": 12,
+      "p95_ms": 104.49
+    },
+    "owner_live_evidence": {
+      "median_ms": 15.67,
+      "n": 12,
+      "p95_ms": 58.93
+    },
+    "owner_replay": [
+      {
+        "grade": "complete",
+        "locators": [
+          {
+            "first_line": 53,
+            "last_line": 53,
+            "name": "Arrow",
+            "path": "docs/src/manual.md",
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01"
+          }
+        ],
+        "query": "avoid copying memory when opening Arrow data",
+        "rank": 2
+      },
+      {
+        "grade": "partial",
+        "locators": [
+          {
+            "first_line": 7,
+            "last_line": 22,
+            "name": "Tables",
+            "path": "docs/src/using-the-interface.md",
+            "tree": "a94d9bdda1b7bed0046cea645639ab3f62196fac"
+          }
+        ],
+        "query": "make a custom table source with row iteration",
+        "rank": 2
+      },
+      {
+        "grade": "partial",
+        "locators": [
+          {
+            "first_line": 69,
+            "last_line": 72,
+            "name": "ForwardDiff",
+            "path": "docs/src/dev/how_it_works.md",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10"
+          }
+        ],
+        "query": "differentiate a function that returns a vector with dual numbers",
+        "rank": 4
+      },
+      {
+        "grade": "complete",
+        "locators": [
+          {
+            "first_line": 88,
+            "last_line": 95,
+            "name": "DataFramesMeta",
+            "path": "docs/src/dplyr.md",
+            "tree": "b03a6319eae2e516ca2549befe6cf59443979a64"
+          },
+          {
+            "first_line": 34,
+            "last_line": 44,
+            "name": "DataFrames",
+            "path": "docs/src/man/split_apply_combine.md",
+            "tree": "fd798b61b03b15dda0715aac807885397e6ded88"
+          }
+        ],
+        "query": "aggregate records within groups keyed by columns",
+        "rank": 2
+      },
+      {
+        "grade": "partial",
+        "locators": [
+          {
+            "first_line": 479,
+            "last_line": 493,
+            "name": "StatsBase",
+            "path": "src/sampling.jl",
+            "tree": "85faad09701372d7cbd37f3d1acdc06986d495dc"
+          }
+        ],
+        "query": "sample items with unequal probabilities and prohibit duplicates",
+        "rank": 1
+      },
+      {
+        "grade": "partial",
+        "locators": [
+          {
+            "first_line": 197,
+            "last_line": 203,
+            "name": "CSV",
+            "path": "docs/src/reading.md",
+            "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7"
+          }
+        ],
+        "query": "read a delimiter separated file with column types specified up front",
+        "rank": 1
+      },
+      {
+        "grade": "complete",
+        "locators": [
+          {
+            "first_line": 7,
+            "last_line": 22,
+            "name": "QuadGK",
+            "path": "src/QuadGK.jl",
+            "tree": "5e8e8b0ab68215d7a2b14b9921a946fee794749e"
+          }
+        ],
+        "query": "integrate a function between two bounds with adaptive quadrature",
+        "rank": 1
+      },
+      {
+        "grade": "complete",
+        "locators": [
+          {
+            "first_line": 144,
+            "last_line": 158,
+            "name": "DecisionTree",
+            "path": "README.md",
+            "tree": "8dcbadecf4db7697222a456071b5adb321ca9a82"
+          },
+          {
+            "first_line": 8,
+            "last_line": 11,
+            "name": "BetaML",
+            "path": "docs/src/tutorials/Betaml_tutorial_getting_started.md",
+            "tree": "1a27dc397048fc22c39ffd38359694e7752865b6"
+          }
+        ],
+        "query": "train a decision tree ensemble to classify tabular rows",
+        "rank": 1
+      },
+      {
+        "grade": "partial",
+        "locators": [
+          {
+            "first_line": 17,
+            "last_line": 28,
+            "name": "Sundials",
+            "path": "README.md",
+            "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d"
+          },
+          {
+            "first_line": 7,
+            "last_line": 7,
+            "name": "OrdinaryDiffEq",
+            "path": "docs/src/imex/IMEXBDF.md",
+            "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8"
+          }
+        ],
+        "query": "solve a stiff ODE and stop at a root event",
+        "rank": 1
+      },
+      {
+        "grade": "complete",
+        "locators": [
+          {
+            "first_line": 64,
+            "last_line": 79,
+            "name": "StateSpaceModels",
+            "path": "README.md",
+            "tree": "d3ee362bdd8ee2fda9e41bcb5a9761ad28678088"
+          },
+          {
+            "first_line": 3,
+            "last_line": 14,
+            "name": "Forecast",
+            "path": "docs/src/man/methods.md",
+            "tree": "943b7cee68843c9505a40210127a5a6aa3722250"
+          }
+        ],
+        "query": "compute an autoregressive forecast with seasonal differencing",
+        "rank": 2
+      }
+    ],
+    "qualified_controls": {
+      "@enum": [
+        "JuMP",
+        "NCDatasets"
+      ],
+      "DataFrames.select!": [
+        "DataFrames"
+      ],
+      "DecisionTree.build_forest": [
+        "DecisionTree"
+      ],
+      "StateSpaceModels.SARIMA": [
+        "StateSpaceModels"
+      ],
+      "StatsBase.sample": [
+        "StatsBase",
+        "FHist"
+      ],
+      "Tables.rows": [
+        "Tables",
+        "MacroEconometricModels",
+        "InMemoryDatasets",
+        "DataFrames",
+        "ScientificTypes"
+      ]
+    },
+    "verified_utf8_spans": 15
+  }
+}

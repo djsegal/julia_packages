@@ -1,0 +1,186 @@
+{
+  "app_and_assets": {
+    "app": "3ef772f7a424e0c4b35d2a816fbf74387a456038",
+    "assets": {
+      "catalog": {
+        "bytes": 176459,
+        "gzip_bytes": 55339,
+        "path": "/assets/catalog-46312b8585862a247180e2b27ff2e24360402279eab87b830abda1c20194252e.js",
+        "sha256": "8cc17db8a6d37ccfc42de8feef21d11e34687489f32cdfd9a4adba2340b25fe5"
+      },
+      "tailwind": {
+        "bytes": 46973,
+        "gzip_bytes": 8790,
+        "path": "/assets/tailwind-9f9f6da00d34d27462f9d494b98aeed13be59635b13c48922b4cf7b7e672954c.css",
+        "sha256": "d6bb82786ebd7561f781242e65c7772bec7fb43304877f2012fedb74097015a9"
+      }
+    },
+    "puma_pid": 80929,
+    "smoke": {
+      "julia": "1.13.5",
+      "manifest_sha256": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a",
+      "name": "Example",
+      "platform": "arm64-apple-darwin27.2.0",
+      "project_sha256": "751ef3623cc8355baa33304b4396eb981375dc73ef7afd926cb9b3d0a5f4d043",
+      "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "test_seconds": 2.612,
+      "test_sha256": "6c3e9d02a57e51c1486b41a07f0b1dd5b4de86ee9553aaaaa1d35a9a13543624",
+      "version": "0.5.5"
+    }
+  },
+  "browser": [
+    {
+      "accessibility": "axe passed",
+      "colorScheme": "light",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "colorScheme": "dark",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "colorScheme": "light",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 320
+    },
+    {
+      "accessibility": "native controls passed",
+      "colorScheme": "dark",
+      "engine": "webkit",
+      "javaScriptEnabled": false,
+      "permalink": "passed",
+      "platformComparison": "passed",
+      "runtimeComparison": "passed",
+      "width": 320
+    }
+  ],
+  "catalog": "17ca39559d9377c5ee6ebe19752bf4b12c5c205fca426a47e5bb20e9832418f9",
+  "cutover": {
+    "after_catalog": "e680e46c9227997dd8289db63a77e7979a70a73e4af57958e9fb6c401ce1c05a",
+    "app": "3ef772f7a424e0c4b35d2a816fbf74387a456038",
+    "before_catalog": "e680e46c9227997dd8289db63a77e7979a70a73e4af57958e9fb6c401ce1c05a",
+    "observed_at": "2026-12-11T01:01:50.770764+00:00",
+    "previous_app": "ece2674f06ff39b09c926d9166c98d6abb39a6b3",
+    "puma_pid": 80929,
+    "seconds": 1.516,
+    "supervisor_pid": 80928
+  },
+  "dependents": {
+    "pages": {
+      "median_ms": 31.1,
+      "p95_ms": 195.15,
+      "requests": 29
+    },
+    "symbol_controls": 13,
+    "symbol_latency": {
+      "median_ms": 2.42,
+      "p95_ms": 3.0,
+      "requests": 13
+    },
+    "unique_tables_rows": 572,
+    "verified_static_locators": 8
+  },
+  "dependents_browser": [
+    {
+      "accessibility": "axe passed",
+      "clipboard": "verified",
+      "colorScheme": "light",
+      "deepLink": "passed",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "clipboard": "verified",
+      "colorScheme": "dark",
+      "deepLink": "passed",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "clipboard": "manual selection",
+      "colorScheme": "light",
+      "deepLink": "passed",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "width": 320
+    },
+    {
+      "accessibility": "browser controls",
+      "clipboard": "manual selection",
+      "colorScheme": "dark",
+      "deepLink": "passed",
+      "engine": "webkit",
+      "javaScriptEnabled": false,
+      "width": 320
+    }
+  ],
+  "legacy": {
+    "binary_formats": {
+      "generated_wrappers": 17,
+      "jll_manifest": 3
+    },
+    "feeds": 2,
+    "legacy_archive_links": 16,
+    "snapshot": "17ca39559d9377c5ee6ebe19752bf4b12c5c205fca426a47e5bb20e9832418f9"
+  },
+  "release": {
+    "catalog": "17ca39559d9377c5ee6ebe19752bf4b12c5c205fca426a47e5bb20e9832418f9",
+    "comparison_latency": {
+      "median_ms": 8.84,
+      "n": 20,
+      "p95_ms": 13.72
+    },
+    "platform_latency": {
+      "median_ms": 3.7,
+      "n": 20,
+      "p95_ms": 7.14
+    },
+    "platform_matches": [
+      1,
+      1
+    ],
+    "release_latency": {
+      "median_ms": 12.17,
+      "n": 20,
+      "p95_ms": 31.55
+    },
+    "runtime_reference": "Pkg.Versions.VersionRange",
+    "runtime_states": [
+      "declared_mismatch",
+      "declared_match"
+    ]
+  },
+  "search": {
+    "abstention": true,
+    "task_top_five": 0,
+    "tasks": 7
+  },
+  "tests": {
+    "julia_assertions": 8,
+    "python": 26,
+    "rails": {
+      "assertions": 211,
+      "tests": 26
+    }
+  }
+}

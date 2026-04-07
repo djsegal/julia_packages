@@ -3,7 +3,12 @@ class ApplicationController < ActionController::Base
   after_action :track_action
   helper_method :catalog_loaded_at
   helper_method :package_query
-  helper_method :catalog_changes_available?
+  helper_method :catalog_changes_available?, :package_navigation_params
+
+  def package_navigation_params
+    params.permit(:search, :s, :depender, :dependee, :min_stars, :since, :depth,
+                  :registered, :registration, :topic, :build, :view, :sort, :order).to_h.compact_blank
+  end
 
   def catalog_changes_available?
     root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
@@ -33,7 +38,12 @@ class ApplicationController < ActionController::Base
     end
 
     if cur_search.present?
-      package_scope = PackageSearch.call(package_scope, cur_search, shallow: params[:depth] == "shallow", sorted: sort.present?)
+      @runtime_manual_match = RuntimeManual.lookup(cur_search)
+      package_scope = if @runtime_manual_match && RuntimeManual.qualified?(cur_search)
+        package_scope.none
+      else
+        PackageSearch.call(package_scope, cur_search, shallow: params[:depth] == "shallow", sorted: sort.present?)
+      end
     end
 
     @pagy, @packages = pagy_countless(
@@ -74,6 +84,8 @@ class ApplicationController < ActionController::Base
     end
 
     case params[:build]
+    when "current_loaded", "current_attempted"
+      package_scope = package_scope.where("packages.catalog_metadata->>'current_runtime_status' = ?", params[:build].delete_prefix("current_"))
     when "loaded"
       package_scope = package_scope.where("packages.catalog_metadata->'build'->>'load' = 'true'")
     when "failed"
@@ -91,6 +103,12 @@ class ApplicationController < ActionController::Base
         path = File.join(root, "maintenance", "catalog-refresh.json")
         File.file?(path) ? JSON.parse(File.read(path)) : {}
       end
+    end
+
+    def revision
+      receipt = catalog_receipt
+      { schema_version: 1, catalog_revision: receipt["catalog_sha256"] || receipt["inputs_sha256"],
+        catalog_loaded_at: receipt["loaded_at"] }
     end
 
     def track_action

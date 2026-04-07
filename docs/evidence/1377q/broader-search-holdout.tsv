@@ -1,0 +1,19 @@
+intent	query	useful_any_of	claim
+network	find edges whose removal disconnects an undirected graph	Graphs,LightGraphs	Find bridge edges for an undirected graph.
+network	estimate the importance of nodes from incoming links	Graphs,LightGraphs,PageRank	Compute link-based ranking on a directed graph.
+linear algebra	find a handful of largest eigenvalues of a sparse matrix	Arpack,KrylovKit,ArnoldiMethod,IterativeSolvers	An iterative eigensolver accepts sparse input and selects several largest eigenvalues.
+signal	apply a Hann window before estimating spectral power	DSP,SignalAnalysis	The window is used in a spectral power estimation example or documented estimator option.
+optimization	find a minimum with box constraints and a gradient	Optim,Optimization,OptimizationOptimJL,LBFGSB	Gradient-based optimization under explicit lower and upper bounds.
+I/O	stream gzip data without decompressing the whole file at once	CodecZlib,TranscodingStreams	A streaming gzip reader over an I/O source.
+geometry	create an indexing tree to find the k closest points in Euclidean space	NearestNeighbors,Meshes,KDTree	Nearest neighbor search for a requested number of points.
+organizing	enumerate every subset of fixed size without reordering choices	Combinatorics,Combinat	Generate size-k combinations.
+time series	find the dominant time period in unevenly spaced observations	LombScargle,TimeseriesSurrogates	A periodogram suitable for irregular sample times.
+serialization	decode JSON into my own Julia struct	JSON3,StructTypes,JSON,Serde	Decode a JSON object into a user-defined Julia type.
+plotting	plot numerical data as a heatmap with a color scale	Plots,Makie,CairoMakie,UnicodePlots,Gadfly	A heatmap example with a corresponding color scale.
+concurrency	channel buffered collection between independent tasks	Distributed,Base,ConcurrentUtilities	A buffered channel used to communicate between tasks.
+identity	DSP.jl	DSP	Exact package identity.
+symbol	Graphs.bridges	Graphs	Official current definition or documentation.
+symbol	Base.invmod	Base,Julia	Base Julia manual or source definition.
+symbol	LinearAlgebra.mul!	LinearAlgebra	Official Julia method guidance or source definition.
+negative	predict tomorrow's lottery numbers exactly for all countries		Abstain on operational evidence.
+negative	compile a sandwich into a neutrino detector		Abstain on operational evidence.

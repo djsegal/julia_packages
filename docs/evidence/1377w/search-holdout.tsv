@@ -1,0 +1,11 @@
+query	scope	expected_package	judgment
+resample a raster to a sinusoidal coordinate reference system	all	Rasters	Sinusoidal CRS in a pinned example
+warp a raster to a different coordinate reference system	all	Rasters or ArchGDAL	CRS and a real raster warp interface
+impute missing values using the most frequent category	all	Impute	Mode of non-numeric data
+substitute missing values with the statistical mode	all	Impute	Mode of non-numeric data
+tar.gz round-trip	all	Tar	Executed gzip fixture with byte comparison
+create and extract tar.gz files	all	Tar	Executed gzip fixture with byte comparison
+tar.gz round-trip astronomical pixels	all		No support for astronomy-specific behavior
+generate a reversible triangle colored by nuclear calendar smells	all		Unrelated task
+Base.	definitions		Malformed qualification
+Base.:no_such!	definitions		Malformed operator symbol

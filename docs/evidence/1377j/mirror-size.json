@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-12-10T21:50:15.739395+00:00",
+  "free_bytes": 771889754112,
+  "packs_note": "Allocated blocks in bare objects/pack only. Loose objects, refs, and filesystem metadata require separate measured allowance. URL alignment only.",
+  "groups": {
+    "no_matching_local_url": {
+      "repos": 9098,
+      "reported_bytes": 166211606528,
+      "zero_or_unknown_size": 2
+    },
+    "complete_exact_url": {
+      "repos": 6056,
+      "reported_bytes": 71165621248,
+      "pack_files": 18168,
+      "pack_allocated_bytes": 71472238592,
+      "zero_or_unknown_size": 1
+    },
+    "complete_reported_ge_1MB": {
+      "repos": 1499,
+      "reported_bytes": 11904355328,
+      "pack_allocated_bytes": 12145840128
+    },
+    "complete_reported_ge_50MB": {
+      "repos": 242,
+      "reported_bytes": 58548776960,
+      "pack_allocated_bytes": 58541256704
+    },
+    "complete_reported_lt_1MB": {
+      "repos": 4315,
+      "reported_bytes": 712488960,
+      "pack_allocated_bytes": 785141760
+    }
+  }
+}

@@ -2,31 +2,69 @@
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav class="mb-5 flex flex-wrap gap-4 text-sm text-indigo-700">
     <%= link_to @package.name, pkg_path(@package, anchor: "versions"), class: "underline" %>
-    <%= link_to "Release JSON", "/api/v1#{request.path}", class: "underline" %>
+    <%= link_to "Release JSON", "/api/v1#{request.path}?#{request.query_parameters.merge('tree' => @tree, 'compare_tree' => @compare_tree).compact.to_query}", class: "underline" %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900"><%= @package.name %> <%= @version %></h1>
   <p class="mt-2 text-gray-700"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
+  <% if @registration["deprecation"] && !@historical_registry %>
+    <%= render "catalog/registry_deprecation", observation: @registration["deprecation"].merge("registry" => @registration["registry"]) %>
+  <% end %>
+  <% if @historical_registry %>
+    <p class="mt-2 text-sm text-gray-700">Historical fixture registry evidence.</p>
+  <% end %>
   <% @registry_events.each do |event| %>
     <p class="mt-2 text-sm text-gray-700">
-      <%= event["kind"] == "registry_yank" ? "Observed yank in General" : "Observed addition to General" %>
+      <%= event["kind"] == "registry_yank" ? "Observed yank in #{@registration.dig('registry', 'name')}" : "Observed addition to #{@registration.dig('registry', 'name')}" %>
       <time datetime="<%= event['observed_at'] %>"><%= event['observed_at'].first(10) %></time>.
     </p>
   <% end %>
-  <dl class="my-5 space-y-3">
-    <div><dt class="font-semibold">Package UUID</dt><dd class="break-all font-mono text-sm"><%= @package.uuid %></dd></div>
-    <div><dt class="font-semibold">Git tree</dt><dd class="break-all font-mono text-sm"><%= @tree %></dd></div>
-    <% if (subdir = @registration["subdir"]).present? %>
-      <div><dt class="font-semibold">Repository subdirectory</dt><dd class="break-words"><%= subdir %></dd></div>
+  <%= form_with url: request.path, method: :get, local: true, class: "my-4 flex flex-wrap items-end gap-3" do |form| %>
+    <%= form.hidden_field :tree, value: @tree %>
+    <div>
+      <%= form.label :julia_version, "Julia runtime version", class: "block text-sm font-medium" %>
+      <%= form.text_field :julia_version, value: @julia_version, placeholder: "1.10.8", pattern: '[0-9]+\.[0-9]+\.[0-9]+', class: "rounded-md border bg-white px-3 py-2" %>
+    </div>
+    <% if @registration.fetch("versions").size > 1 %>
+      <div>
+        <%= form.label :compare_version, "Compare with release", class: "block text-sm font-medium" %>
+        <%= form.select :compare_version, RegistryRelease.ordered_versions(@registration.fetch("versions").keys - [@version]),
+                        { include_blank: "Select a release", selected: @compare_version }, class: "rounded-md border bg-white px-3 py-2" %>
+      </div>
     <% end %>
-  </dl>
-  <% if @archive && @release_observations.none? { |observation| observation["source"] == @archive } %>
-    <%= link_to "Package-server archive", @archive, class: "text-indigo-700 underline" %>
+    <div>
+      <%= form.label :platform, "Artifact platform or selectors", class: "block text-sm font-medium" %>
+      <%= form.text_field :platform, value: @platform, placeholder: "arch=aarch64,os=macos", maxlength: 160,
+                          "aria-describedby": "platform-help", class: "w-full rounded-md border bg-white px-3 py-2" %>
+      <p id="platform-help" class="mt-1 text-xs text-gray-700">Filter indexed declarations by exact triplet or comma-separated tags.</p>
+    </div>
+    <%= form.submit "Check releases", class: "rounded-md bg-indigo-600 px-4 py-2 text-white" %>
   <% end %>
-  <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations %>
-  <% julia_claims = @declarations.dig("compat", :entries, "julia") %>
-  <% if julia_claims.present? %>
-    <p class="mt-3 text-sm text-gray-700">Registry Julia compatibility <strong><%= julia_claims.flat_map { |claim| Array(claim[:value]) }.uniq.join(", ") %></strong></p>
+  <% if @selection %>
+    <%= render "release_selection", selection: @selection %>
+    <% if @compare_tree %>
+      <%= link_to "Permalink to this comparison", package_release_path(uuid: @package.uuid,
+                  registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree,
+                  compare_version: @compare_version, compare_tree: @compare_tree, platform: @platform, julia_version: @julia_version),
+                  class: "mt-2 inline-block text-sm text-indigo-700 underline" %>
+    <% end %>
+  <% else %>
+    <%= render "julia_compatibility", checks: [@julia_compatibility] %>
   <% end %>
+  <p class="mt-2 text-sm text-gray-700">Registry declarations cover this release’s Julia version constraint. Resolver, install, and execution evidence appear separately.</p>
+  <details class="mt-5 rounded-lg border border-panel-boundary px-4 py-3">
+    <summary class="cursor-pointer font-semibold">Release provenance</summary>
+    <dl class="my-3 space-y-3">
+      <div><dt class="font-semibold">Package UUID</dt><dd class="break-all font-mono text-sm"><%= @package.uuid %></dd></div>
+      <div><dt class="font-semibold">Git tree</dt><dd class="break-all font-mono text-sm"><%= @tree %></dd></div>
+      <% if (subdir = @registration["subdir"]).present? %>
+        <div><dt class="font-semibold">Repository subdirectory</dt><dd class="break-words"><%= subdir %></dd></div>
+      <% end %>
+    </dl>
+    <% if @archive && @release_observations.none? { |observation| observation["source"] == @archive && observation["status"] == "verified_exact_tree" } %>
+      <%= link_to "Package-server archive", @archive, class: "text-indigo-700 underline" %>
+    <% end %>
+    <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations %>
+  </details>
   <%= render "catalog/pkgeval", pkgeval: @pkgeval %>
   <%= render "catalog/upstream_ci", observations: [@upstream_ci].compact %>
   <% if @examples.any? %>
@@ -41,6 +79,7 @@
       <% end %>
     </section>
   <% end %>
+  <%= render "catalog/runtime_observations", observations: @runtime_observations, release_links: false %>
   <% if @local_build %>
     <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="local-phases">
       <h2 id="local-phases" class="text-lg font-semibold">Local build observation</h2>
@@ -64,12 +103,72 @@
       <% end %>
     </section>
   <% end %>
+  <% if @pkg_apps %>
+    <section class="mt-7" aria-labelledby="pkg-apps">
+      <h2 id="pkg-apps" class="text-xl font-semibold text-gray-900">Declared Pkg apps</h2>
+      <p class="mt-2 text-sm"><%= link_to "Pkg app support", "https://pkgdocs.julialang.org/v1/apps/", class: "text-indigo-700 underline" %> is experimental. App installation and execution are unmeasured.</p>
+      <ul class="mt-2 list-inside list-disc break-all text-sm">
+        <% @pkg_apps.fetch("executables").each do |app| %>
+          <li><code><%= app.fetch("executable") %></code><% if app["submodule"] %> · <%= app["submodule"] %><% end %>
+            <% if app["julia_flags"].present? %> · <code><%= app["julia_flags"].join(" ") %></code><% end %></li>
+        <% end %>
+      </ul>
+      <p class="mt-2 text-sm">
+        <%= link_to @pkg_apps.fetch("path"), @pkg_apps.fetch("source"), class: "text-indigo-700 underline" %>
+        · Git blob <code class="break-all"><%= @pkg_apps.fetch("blob") %></code>
+        <% if @pkg_apps["julia_compat"] %> · Package Julia compatibility <code><%= @pkg_apps["julia_compat"] %></code><% end %>
+      </p>
+      <% if @pkg_apps["install_recipe"] %>
+        <details class="mt-3 text-sm text-gray-700">
+          <summary class="cursor-pointer font-medium">Install app from General at version <%= @version %></summary>
+          <pre class="mt-3 overflow-x-auto rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100 max-sm:whitespace-pre-wrap max-sm:wrap-anywhere"><code id="pkg-app-command"><%= @pkg_apps["install_recipe"] %></code></pre>
+          <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="pkg-app-command">Copy app install command</button>
+        </details>
+      <% end %>
+    </section>
+  <% end %>
   <% if @release_fields %>
-    <section class="mt-7" aria-label="Files in the verified release archive">
-      <h2 class="text-xl font-semibold text-gray-900">Files in the verified release archive</h2>
+    <% if (artifacts = @release_fields["binary_artifacts"]) %>
+      <section class="mt-7" aria-labelledby="binary-artifacts">
+        <h2 id="binary-artifacts" class="text-xl font-semibold text-gray-900">Declared binary artifacts</h2>
+        <p class="mt-2 text-sm"><%= artifacts["packaging"] == "jll_manifest" ? "LazyJLLWrappers manifest" : "JLLWrappers source files" %></p>
+        <% if artifacts["common_products"].any? %>
+          <h3 class="mt-3 font-semibold">Products shared across the indexed declarations</h3>
+          <ul class="mt-1 list-inside list-disc break-all text-sm">
+            <% artifacts["common_products"].each do |product| %>
+              <li><code><%= product["name"] %></code> · <%= product["kind"] %> ·
+                <%= link_to "#{product.dig('source', 'path')}:#{product.dig('source', 'line')}",
+                            @release_fields.fetch("source"), class: "text-indigo-700 underline" %></li>
+            <% end %>
+          </ul>
+        <% end %>
+        <% if (platforms = artifacts["declared_platforms"]).any? %>
+          <details class="mt-3 text-sm">
+            <summary class="cursor-pointer font-medium">Declared platform entries (<%= platforms.size %>)</summary>
+            <p class="mt-2"><%= link_to artifacts.dig("platform_source", "path"), @release_fields.fetch("source"),
+                                       class: "text-indigo-700 underline" %></p>
+            <ul class="mt-2 list-inside list-disc break-words">
+              <% platforms.each do |entry| %>
+                <li><%= entry["platform"] || [entry["artifact"], entry["selectors"].sort.map { |key, value| "#{key}=#{value}" }.join(", ").presence || "No platform selectors"].join(" · ") %></li>
+              <% end %>
+            </ul>
+          </details>
+        <% else %>
+          <p class="mt-2 text-sm">Declared platform availability is unknown.</p>
+        <% end %>
+      </section>
+    <% end %>
+    <% files_heading = @release_fields["verification"] == "exact_bare_git_tree" ?
+      "Files in the verified release tree" : "Files in the verified release archive" %>
+    <section class="mt-7" aria-label="<%= files_heading %>">
+      <h2 class="text-xl font-semibold text-gray-900"><%= files_heading %></h2>
+      <p class="mt-1 text-sm text-gray-700">These files document release contents. Build and CI results appear in their own sections.</p>
+      <% if @bare_release_fields %>
+        <%= link_to "Exact source commit", @bare_release_fields.fetch("source"), class: "mt-1 inline-block text-sm text-indigo-700 underline" %>
+      <% end %>
       <ul class="mt-3 list-inside list-disc break-all text-sm">
         <% [@release_fields["project"], *@release_fields["documentation"], *@release_fields["citations"], *@release_fields["changelogs"]].compact.each do |file| %>
-          <li><%= link_to file["path"], @release_fields["source"] || @archive, class: "text-indigo-700 underline" %></li>
+          <li><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive, class: "text-indigo-700 underline" %></li>
         <% end %>
       </ul>
       <% if @release_fields["license_files"].present? || @release_fields["test_entry"] || @release_fields["ci_configs"].present? %>
@@ -77,7 +176,24 @@
           <% { "License files" => @release_fields["license_files"], "Test entry point" => [@release_fields["test_entry"]].compact,
                "CI configuration files" => @release_fields["ci_configs"] }.each do |label, files| %>
             <% if files.present? %>
-              <div><dt class="font-semibold"><%= label %></dt><dd><%= files.pluck("path").join(", ") %></dd></div>
+              <div><dt class="font-semibold"><%= label %></dt><dd>
+                <% if label == "License files" %>
+                  <% files.each do |file| %>
+                    <p><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive, class: "text-indigo-700 underline" %>
+                      <% if (identifier = file.dig("declaration", "declared_identifier")) %>
+                        · <%= identifier %> package declaration
+                      <% end %>
+                    </p>
+                  <% end %>
+                <% else %>
+                  <ul>
+                    <% files.each do |file| %>
+                      <li><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive,
+                                      class: "text-indigo-700 underline" %></li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </dd></div>
             <% end %>
           <% end %>
         </dl>
@@ -86,7 +202,7 @@
         <details class="mt-3 rounded-lg border border-list-divider p-3 text-sm">
           <summary class="cursor-pointer font-medium">Project compatibility and extension declarations</summary>
           <dl class="mt-2">
-          <% { "compat" => "Source compatibility", "weakdeps" => "Source weak dependencies",
+          <% { "compat" => "Source compatibility", "deps" => "Source dependencies", "weakdeps" => "Source weak dependencies",
                "extensions" => "Source extension triggers" }.each do |key, label| %>
             <% if (items = project[key]).present? %>
               <div class="grid gap-1 border-b border-list-divider py-2 sm:grid-cols-2">
@@ -104,7 +220,13 @@
       <% end %>
     </section>
   <% end %>
-  <p class="mt-4"><%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 underline" %></p>
+  <nav aria-label="Dependents" class="mt-4 flex flex-wrap gap-4 text-sm">
+    <% unless @historical_registry %>
+      <%= link_to "Dependents for this release", release_dependents_path(uuid: @package.uuid,
+                  registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree), class: "text-indigo-700 underline" %>
+    <% end %>
+    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 underline" %>
+  </nav>
   <% { "compat" => "Declared compatibility", "dependencies" => "Direct dependencies",
        "weak_dependencies" => "Weak dependencies", "weak_compat" => "Weak dependency compatibility" }.each do |field, heading| %>
     <% declarations = @declarations.fetch(field) %>
@@ -137,6 +259,10 @@
       <% end %>
     </details>
   <% end %>
-  <%= render "advisories", observation: @advisories if @advisories %>
+  <% if (advisory = @official_advisories || @advisories) %>
+    <%= render "advisories", observation: advisory %>
+  <% elsif @registration.dig("registry", "name") == "General" %>
+    <p class="mt-4 text-sm text-gray-700">Official advisory matching has no recorded result for this exact release.</p>
+  <% end %>
   <%= render "citation_records", citations: @citations if @citations.present? %>
 </main>

@@ -1,0 +1,441 @@
+{
+  "preview": {
+    "previous_app_revision": "3e29fd1deb012187013ee554c24a9b7bda9f46f8",
+    "app_revision": "b630e320733fb5471be3fcc33cca390886dccfb0",
+    "catalog_revision": "d739ba16b4be9d06b4ec574c3e5ae84712ff42ed145a3457052f9f4dbad8df25",
+    "port": 3777,
+    "puma_pid_at_verification": 79428,
+    "seconds": 3.002,
+    "observed_at": "2026-12-11T03:58:52.025388+00:00"
+  },
+  "julia_private_main": "85179ce5e54a14aa4e3dab8f9b18de22a0a0293e",
+  "verification": {
+    "catalog_revision": "d739ba16b4be9d06b4ec574c3e5ae84712ff42ed145a3457052f9f4dbad8df25",
+    "bulk_sha256": "d739ba16b4be9d06b4ec574c3e5ae84712ff42ed145a3457052f9f4dbad8df25",
+    "mcp_cases": 8,
+    "manuals": {
+      "StaticArrays": "https://juliaarrays.github.io/StaticArrays.jl/stable/",
+      "JLD2": "https://juliaio.github.io/JLD2.jl/dev/",
+      "ForwardDiff": "https://juliadiff.org/ForwardDiff.jl/stable/",
+      "CairoMakie": "https://docs.makie.org/stable/explanations/backends/cairomakie",
+      "DiskCollections": "https://ahnlabb.github.io/DiskCollections.jl/dev/",
+      "BiPOLAR": null
+    },
+    "passage_corpus": {
+      "catalog_revision": "d739ba16b4be9d06b4ec574c3e5ae84712ff42ed145a3457052f9f4dbad8df25",
+      "current_exact_release_coordinates": 9014,
+      "current_kinds": {
+        "declaration": 175460,
+        "example": 113309,
+        "export": 26821,
+        "heading": 160234,
+        "paragraph": 416853
+      },
+      "current_ordinary_registry_uuids": 14431,
+      "current_ordinary_uuids": 8889,
+      "current_passages": 892677,
+      "current_pinned_github_passages": 620324,
+      "current_uuids": 9014,
+      "historical_non_yanked_passages": 1814,
+      "observed_at": "2026-12-11T03:58:27.415546+00:00",
+      "registered_non_yanked_passages": 894491,
+      "relation_bytes": 1000562688,
+      "stored_passages": 894491
+    },
+    "exact_passages": {
+      "Impute": {
+        "uuid": "f7bf1975-0170-51b9-8c5f-a992d46b9575",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.7.1",
+        "tree": "f5c8a65a680ba12bb11e653f58b1d3e58c5e6bb5",
+        "blob": "f97f0b98f33bf4532b541ab93b15d189ede52279",
+        "path": "src/imputors/substitute.jl",
+        "first_line": 113,
+        "last_line": 123,
+        "sha256": "96af96775d28293dd8a6ff724756266933180f5d443f4733e9bd69c944bf2c6c",
+        "url": "/evidence/0c405522c186d3dc45b37b4dc28c54c0d7864f20be1bd708a155021fa1bd86ff",
+        "source_scope": "verified_public_archive"
+      },
+      "Rasters": {
+        "uuid": "a3a2b9e3-a471-40c9-b274-f788e487c689",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.15.0",
+        "tree": "8e300b3139f30c7dafc085f10c1fa8c13efc5673",
+        "blob": "a7964e80c6b1a451c43416efb4f281336f1e89b7",
+        "path": "docs/src/tutorials/resample.md",
+        "first_line": 171,
+        "last_line": 171,
+        "sha256": "4183d32c08ba84e67a7cb533c1c62d15b107fff02de9d625572322897ff10b9a",
+        "url": "/evidence/8a525608704696e2de072051dbd75df3f41d24943de0355c0d7cf37cde6a66e4",
+        "source_scope": "exact_local_archive"
+      }
+    },
+    "release_source_statuses": {
+      "verified_exact_tree": {
+        "route": "/releases/2ae464b0-21de-4247-9233-e7c17725eb53/23338594-aafe-5451-b93e-139f81909106/0.2.5",
+        "source": {
+          "tree": "a46058b4f4395c9b2282af8a5a6b928a051a1f01",
+          "source": "https://storage.julialang.net/package/2ae464b0-21de-4247-9233-e7c17725eb53/a46058b4f4395c9b2282af8a5a6b928a051a1f01",
+          "status": "verified_exact_tree",
+          "version": "0.2.5",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "acquisition": "verified_public_archive",
+          "observed_at": "2026-12-11T03:11:47.205283+00:00",
+          "archive_bytes": 5269,
+          "archive_sha256": "06a795508a61c14a556079db2ebd6871a60866e726ebbcd51a149272fb14a976",
+          "mirror_outcome": "anonymous_access_failed"
+        }
+      },
+      "http_404": {
+        "route": "/releases/5bb1f5ca-697a-4fde-89ee-72199e5306be/47e5c925-5c02-4bfc-b219-526c43ce37a2/0.1.0",
+        "source": {
+          "tree": "31d8bed28fe9a97f46c592c59b7a3716feb21077",
+          "source": "https://storage.julialang.net/package/5bb1f5ca-697a-4fde-89ee-72199e5306be/31d8bed28fe9a97f46c592c59b7a3716feb21077",
+          "status": "http_404",
+          "version": "0.1.0",
+          "registry": "47e5c925-5c02-4bfc-b219-526c43ce37a2",
+          "observed_at": "2026-12-11T03:36:24.199204+00:00",
+          "mirror_error": "anonymous_access_failed",
+          "next_retry_at": 1799552184.1992042,
+          "source_observed_at": "2026-12-11T03:05:46.080775+00:00"
+        }
+      },
+      "compressed_size_limit": {
+        "route": "/releases/72171760-8bdd-11e9-0dbf-b3b512e82515/23338594-aafe-5451-b93e-139f81909106/4.0.3",
+        "source": {
+          "tree": "56e9064bb2269ba018d1df2e8a54aca853f37cae",
+          "source": "https://storage.julialang.net/package/72171760-8bdd-11e9-0dbf-b3b512e82515/56e9064bb2269ba018d1df2e8a54aca853f37cae",
+          "status": "compressed_size_limit",
+          "version": "4.0.3",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "observed_at": "2026-12-11T03:36:23.825164+00:00",
+          "mirror_error": "anonymous_access_failed",
+          "next_retry_at": 1799552183.825164,
+          "source_observed_at": "2026-12-11T03:05:46.080775+00:00"
+        }
+      }
+    },
+    "legacy_routes": {
+      "/p/aam": "3741c41d8dcef768d6b524b47a571765ececfc3b",
+      "/packages/aam": "3741c41d8dcef768d6b524b47a571765ececfc3b",
+      "/p/accelereval": "321ad7f3a332e4a3f3e626fc3c661028fde9593d"
+    },
+    "observed_at": "2026-12-11T03:59:12.241670+00:00"
+  },
+  "browser_contexts": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 320,
+      "dark": false,
+      "border": "rgb(107, 114, 128)",
+      "borderWidth": "1px",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 320,
+      "dark": false,
+      "border": "rgb(107, 114, 128)",
+      "borderWidth": "1px",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "engine": "firefox",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 320,
+      "dark": false,
+      "border": "rgb(107, 114, 128)",
+      "borderWidth": "1px",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "engine": "chromium",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 320,
+      "dark": true,
+      "border": "rgb(100, 116, 139)",
+      "borderWidth": "1px",
+      "background": "rgb(22, 29, 46)"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 320,
+      "dark": true,
+      "border": "rgb(100, 116, 139)",
+      "borderWidth": "1px",
+      "background": "rgb(22, 29, 46)"
+    },
+    {
+      "engine": "webkit",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 1280,
+      "dark": false,
+      "border": "rgb(107, 114, 128)",
+      "borderWidth": "1px",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "engine": "firefox",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 320,
+      "dark": true,
+      "border": "rgb(100, 116, 139)",
+      "borderWidth": "1px",
+      "background": "rgb(22, 29, 46)"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 1280,
+      "dark": false,
+      "border": "rgb(107, 114, 128)",
+      "borderWidth": "1px",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "engine": "webkit",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 1280,
+      "dark": true,
+      "border": "rgb(100, 116, 139)",
+      "borderWidth": "1px",
+      "background": "rgb(22, 29, 46)"
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 1280,
+      "dark": true,
+      "border": "rgb(100, 116, 139)",
+      "borderWidth": "1px",
+      "background": "rgb(22, 29, 46)"
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 1280,
+      "dark": false,
+      "border": "rgb(107, 114, 128)",
+      "borderWidth": "1px",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "claim": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims",
+      "scroll": 1280,
+      "dark": true,
+      "border": "rgb(100, 116, 139)",
+      "borderWidth": "1px",
+      "background": "rgb(22, 29, 46)"
+    }
+  ],
+  "inspected_screenshots": [
+    {
+      "file": "3777-webkit-320-dark-claim.png",
+      "sha256": "8109ea493449887cc2ca0a262f339e936bef9117aa7f4b023837ff88dcdd52bb"
+    },
+    {
+      "file": "3777-chromium-1280-light-manual.png",
+      "sha256": "534fddfab5c36cc94e378fb6b17d6b370fdd968fe2cf80ee3d1c0ca6be0c9276"
+    },
+    {
+      "file": "3777-webkit-320-light-tar.png",
+      "sha256": "0d6fa33fcadf77f36d7dd1908dacc6a5782aa9747f5575be082194e0621deb13"
+    }
+  ],
+  "tests": {
+    "rails": 34,
+    "rails_assertions": 356,
+    "python": 33,
+    "julia_assertions": 8
+  },
+  "coverage": {
+    "verified_bare": 12712,
+    "eligible": 15954,
+    "distinct_recovered_trees": 1107,
+    "unregistered_verified_bare": 146,
+    "sandia_free_bytes": 587483926528
+  },
+  "manual_tuples": {
+    "readme_blob_checks": 121,
+    "channels": {
+      "dev": 27,
+      "stable": 91,
+      "root": 1,
+      "latest": 2
+    },
+    "attribution_line_normalization_review": []
+  },
+  "manual_observations": {
+    "identity_observed": 35,
+    "redirect_requires_review": 11,
+    "needs_identity_review": 2
+  },
+  "manual_review": [
+    {
+      "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+      "name": "LogExpFunctions",
+      "url": "https://juliastats.github.io/LogExpFunctions.jl/stable",
+      "channel": "stable",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:42:27.284366+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliastats.org/LogExpFunctions.jl/stable"
+    },
+    {
+      "uuid": "1914dd2f-81c6-5fcd-8719-6d5c9610ff09",
+      "name": "MacroTools",
+      "url": "https://fluxml.github.io/MacroTools.jl/stable",
+      "channel": "stable",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:42:28.105016+00:00",
+      "detail": "redirect_outside_package_scope: 301 http://fluxml.ai/MacroTools.jl/stable"
+    },
+    {
+      "uuid": "bd369af6-aec1-5ad0-b16a-f7cc5008161c",
+      "name": "Tables",
+      "url": "https://juliadata.github.io/Tables.jl/stable",
+      "channel": "stable",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:42:33.588879+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://tables.juliadata.org/stable"
+    },
+    {
+      "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+      "name": "Missings",
+      "url": "https://JuliaData.github.io/Missings.jl/stable",
+      "channel": "stable",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:42:34.463565+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliadata.org/Missings.jl/stable"
+    },
+    {
+      "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+      "name": "PrettyTables",
+      "url": "https://ronisbr.github.io/PrettyTables.jl/stable",
+      "channel": "stable",
+      "status": "needs_identity_review",
+      "observed_at": "2026-12-11T03:42:42.025659+00:00",
+      "title": "Home \u00b7 Pretty Tables",
+      "resolved_url": "https://ronisbr.github.io/PrettyTables.jl/stable/"
+    },
+    {
+      "uuid": "91c51154-3ec4-41a3-a24f-3f23e20d615c",
+      "name": "SentinelArrays",
+      "url": "https://JuliaData.github.io/SentinelArrays.jl/stable",
+      "channel": "stable",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:42:46.258173+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliadata.org/SentinelArrays.jl/stable"
+    },
+    {
+      "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+      "name": "LogExpFunctions",
+      "url": "https://juliastats.github.io/LogExpFunctions.jl/dev",
+      "channel": "dev",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:55:40.637185+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliastats.org/LogExpFunctions.jl/dev"
+    },
+    {
+      "uuid": "1914dd2f-81c6-5fcd-8719-6d5c9610ff09",
+      "name": "MacroTools",
+      "url": "https://fluxml.github.io/MacroTools.jl/",
+      "channel": "root",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:55:41.522001+00:00",
+      "detail": "redirect_outside_package_scope: 301 http://fluxml.ai/MacroTools.jl/"
+    },
+    {
+      "uuid": "bd369af6-aec1-5ad0-b16a-f7cc5008161c",
+      "name": "Tables",
+      "url": "https://juliadata.github.io/Tables.jl/dev",
+      "channel": "dev",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:55:46.942184+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://tables.juliadata.org/dev"
+    },
+    {
+      "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+      "name": "Missings",
+      "url": "https://JuliaData.github.io/Missings.jl/latest",
+      "channel": "latest",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:55:47.890242+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliadata.org/Missings.jl/latest"
+    },
+    {
+      "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+      "name": "PrettyTables",
+      "url": "https://ronisbr.github.io/PrettyTables.jl/dev",
+      "channel": "dev",
+      "status": "needs_identity_review",
+      "observed_at": "2026-12-11T03:55:55.652541+00:00",
+      "title": "Home \u00b7 Pretty Tables",
+      "resolved_url": "https://ronisbr.github.io/PrettyTables.jl/dev/"
+    },
+    {
+      "uuid": "91c51154-3ec4-41a3-a24f-3f23e20d615c",
+      "name": "SentinelArrays",
+      "url": "https://JuliaData.github.io/SentinelArrays.jl/latest",
+      "channel": "latest",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:56:00.155025+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliadata.org/SentinelArrays.jl/latest"
+    },
+    {
+      "uuid": "31c24e10-a181-5473-b8eb-7969acd0382f",
+      "name": "Distributions",
+      "url": "https://JuliaStats.github.io/Distributions.jl/stable/",
+      "channel": "stable",
+      "status": "redirect_requires_review",
+      "observed_at": "2026-12-11T03:56:02.353189+00:00",
+      "detail": "redirect_outside_package_scope: 301 https://juliastats.org/Distributions.jl/stable/"
+    }
+  ],
+  "prior_exit": {
+    "wrapper_pid": 37642,
+    "code": 0,
+    "rails": "e0d015b48c68dc1e27f60a79a3ac16ba17d0a200",
+    "julia": "631730d0e5c63fb1231fd67f13d369d9c73d63ea"
+  },
+  "lane_wrapper_pid": 62947
+}

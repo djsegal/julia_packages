@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_222000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_023700) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -133,6 +133,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_222000) do
     t.boolean "fixture_excluded", default: false, null: false
     t.index "((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint) DESC NULLS LAST, updated DESC, id", name: "index_packages_on_request_rank", where: "((catalog_metadata ->> 'downloads'::text) IS NOT NULL)"
     t.index "(((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\")))", name: "index_packages_on_search_vector", using: :gin
+    t.index "((jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"dependencies\".*.*'::jsonpath) || jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"weak_dependencies\".*.*'::jsonpath)))", name: "index_packages_on_release_dependency_uuids", where: "registered", using: :gin
     t.index "lower((name)::text) gin_trgm_ops", name: "index_packages_on_name_trigrams", using: :gin
     t.index "lower((name)::text)", name: "index_packages_on_lower_name"
     t.index ["canonical_package_id"], name: "index_packages_on_canonical_package_id"
@@ -160,6 +161,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_222000) do
     t.string "package_slug"
     t.string "category_slug"
     t.string "sub_category_slug"
+    t.jsonb "correction_evidence"
+    t.index "((correction_evidence ->> 'uuid'::text)), category_slug, COALESCE(sub_category_slug, ''::character varying)", name: "index_suggestions_on_correction_identity", unique: true, where: "(correction_evidence IS NOT NULL)"
   end
 
   create_table "users", force: :cascade do |t|

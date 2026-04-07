@@ -12,20 +12,27 @@ Rails.application.routes.draw do
   get "api/v1/evidence", to: "evidence#index", defaults: { format: :json }
   get "api/v1/compare", to: "catalog#compare", defaults: { format: :json }
   get "api/v1/packages/:uuid", to: "catalog#show"
+  get "api/v1/releases/:uuid/:registry/:version/dependents", to: "catalog#release_dependents",
+      as: :api_release_dependents, defaults: { format: :json }, constraints: { version: /[^\/]+/ }, format: false
   get "api/v1/releases/:uuid/:registry/:version", to: "catalog#release", defaults: { format: :json },
       constraints: { version: /[^\/]+/ }, format: false
   get "sitemap.xml", to: "catalog#sitemap"
+  get "robots.txt", to: "catalog#robots", format: false
   get "sitemap.xml.gz", to: redirect("/sitemap.xml"), format: false
   get "llms.txt", to: "catalog#llms"
   get "coverage", to: "catalog#coverage"
   get "compare", to: "catalog#compare"
   get "changes", to: "catalog#changes"
   get "observations", to: "catalog#observations"
+  get "releases/:uuid/:registry/:version/dependents", to: "catalog#release_dependents",
+      as: :release_dependents, constraints: { version: /[^\/]+/ }, format: false
   get "releases/:uuid/:registry/:version", to: "catalog#release", as: :package_release,
       constraints: { version: /[^\/]+/ }, format: false
   resources :evidence, only: [:index, :show], controller: "evidence"
   get "api/v1/coverage", to: "catalog#coverage", defaults: { format: :json }
 
+  get "p/:package_slug/correction", to: "suggestions#new", as: :package_correction
+  get "p/xmlstructtools", to: "packages#xml_workspace"
   resources :suggestions, only: [:index, :create]
   resources :analytics, only: [:index]
 

@@ -73,6 +73,14 @@ class Package < ApplicationRecord
     record&.canonical_package || record
   end
 
+  def excluded_project_status
+    exclusions = catalog_metadata["fixture_exclusion"]
+    return if exclusions.blank?
+
+    exclusions.all? { |record| record["disposition"] == "repository_benchmark_environment" } ?
+      "historical_application_environment" : "historical_fixture"
+  end
+
   def self.find_permalink!(value)
     find_permalink(value) || friendly.find(value.downcase.delete_suffix(".jl"))
   end
@@ -87,6 +95,13 @@ class Package < ApplicationRecord
       return JSON.parse(File.read(path)) if File.file?(path)
     end
     nil
+  end
+
+  def registry_deprecations
+    catalog_metadata.fetch("registrations", []).filter_map do |registration|
+      observation = registration["deprecation"]
+      observation.merge("registry" => registration.fetch("registry")) if observation
+    end
   end
 
   def catalog_build(version = catalog_metadata["latest_version"])
@@ -107,6 +122,18 @@ class Package < ApplicationRecord
     nil
   end
 
+  def runtime_observations(version = catalog_metadata["latest_version"], registry: nil, tree: nil)
+    return [] unless version
+
+    catalog_metadata.fetch("runtime_observations", []).select do |row|
+      row.values_at("uuid", "name", "version") == [uuid, name, version] &&
+        (!registry || row.values_at("registry", "tree") == [registry, tree]) &&
+        build_registrations(version).any? { |entry|
+          row.values_at("registry", "tree") == [entry.dig("registry", "uuid"), entry.dig("versions", version, "git-tree-sha1")]
+        }
+    end
+  end
+
   def verified_install_command(build = catalog_build)
     return if stdlib
     return unless build&.fetch("install", false) && build["version"] == catalog_metadata["latest_version"]
@@ -117,13 +144,54 @@ class Package < ApplicationRecord
     return if build_source_scope(build) == "tree_conflict" || trees.many?
 
     arguments = ["name=" + julia_literal(name), "uuid=" + julia_literal(uuid),
-                 "version=" + julia_literal(build.fetch("version"))]
+                 "version=v" + julia_literal(build.fetch("version"))]
     add = "Pkg.add(" + arguments.join(", ") + ")"
     return add if registrations.any? { |record| record.dig("registry", "name") == "General" }
 
     if (url = registrations.first&.dig("registry", "url")).present?
       "Pkg.Registry.add(url=" + julia_literal(url) + ")\n" + add
     end
+  end
+
+  def unresolved_source?
+    catalog_metadata.dig("source_authority", "status") == "unresolved"
+  end
+
+  def matched_source_claim(query)
+    return unless try(:search_reason) == "Exact disputed source claim"
+
+    name = query.to_s.strip.downcase.delete_suffix(".jl")
+    catalog_metadata.dig("source_authority", "claims").find do |claim|
+      claim["name"].to_s.downcase == name && claim["revision"].to_s.match?(/\A[a-f0-9]{40}\z/)
+    end
+  end
+
+  def verification_scope
+    return "legacy" unless uuid
+    return "registry" if registered?
+    return "shipped_runtime" if stdlib
+    return "observed_uuid" if unresolved_source? || repository_url.blank?
+
+    "source_location"
+  end
+
+  def license_evidence
+    version = catalog_metadata["latest_version"]
+    registrations = build_registrations(version)
+    releases = catalog_metadata.fetch("release_fields", []).select do |row|
+      row["license_files"].present? && row["version"] == version && registrations.any? do |entry|
+        row.values_at("registry", "tree") == [entry.dig("registry", "uuid"), entry.dig("versions", version, "git-tree-sha1")]
+      end
+    end
+    declarations = releases.flat_map { |row| row.fetch("license_files").filter_map { |file|
+      file["declaration"]&.merge(row.slice("registry", "version", "tree", "source"), file.slice("path", "blob"))
+    } }
+    identifiers = declarations.pluck("declared_identifier").uniq
+    {
+      forge: catalog_metadata.dig("forge", "licenseInfo"),
+      releases: releases.map { |row| row.slice("registry", "version", "tree", "source", "license_files") },
+      declaration: (declarations.first if identifiers.one?)
+    }
   end
 
   def build_registrations(version)
@@ -168,9 +236,37 @@ class Package < ApplicationRecord
     "Pkg.add(Pkg.PackageSpec(" + arguments.join(", ") + "))"
   end
 
+  def release_apps(fields, registration)
+    declaration = fields&.fetch("pkg_apps", nil)
+    return unless declaration.present?
+
+    registry, version, tree = fields.values_at("registry", "version", "tree")
+    release = registration.fetch("versions").fetch(version)
+    trees = build_registrations(version).map { |entry| entry.dig("versions", version, "git-tree-sha1") }.uniq
+    recipe = if registry == "23338594-aafe-5451-b93e-139f81909106" && !release["yanked"] && trees == [tree]
+      "import Pkg\nPkg.Apps.add(uuid=#{julia_literal(uuid)}, version=VersionNumber(#{julia_literal(version)}))"
+    end
+    declaration.merge("registry" => registry, "version" => version, "tree" => tree,
+      "source" => fields.fetch("source"), "install_recipe" => recipe, "execution" => "unmeasured")
+  end
+
+  def current_apps
+    version = catalog_metadata["latest_version"]
+    catalog_metadata.fetch("release_fields", []).filter_map do |fields|
+      next unless fields["version"] == version && fields["pkg_apps"]
+
+      registration = catalog_metadata.fetch("registrations", []).find do |entry|
+        release = entry.dig("versions", version)
+        entry.dig("registry", "uuid") == fields["registry"] &&
+          release&.fetch("git-tree-sha1") == fields["tree"] && !release["yanked"]
+      end
+      release_apps(fields, registration) if registration
+    end
+  end
+
   def source_install_recipe
     return if registered? || stdlib || fixture_excluded? || catalog_metadata.key?("fixture_exclusion")
-    return if catalog_metadata.dig("source_authority", "status") == "unresolved"
+    return if unresolved_source? || catalog_metadata.dig("project_declarations", "scope") == "verified_workspace_commit"
     origin = repository_url.to_s.match(%r{\Ahttps://([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/([a-zA-Z0-9_~./-]+)\z})
     return if !origin || origin[1].downcase.end_with?(".local", ".internal", ".localhost") ||
       origin[2].split("/", -1).any? { |part| ["", ".", "..", ".git"].include?(part.downcase) }
@@ -197,6 +293,37 @@ class Package < ApplicationRecord
     catalog_metadata.fetch("documentation_evidence", []).find { |entry| entry["role"] == "manual" }&.fetch("url")
   end
 
+  def official_advisory_status(registry, version, tree)
+    feed = catalog_metadata["official_advisories"]
+    release = feed&.dig("releases", version)
+    return unless tree && release && release["tree"] == tree && registry == feed["registry"]
+
+    {
+      version: version, tree: tree, registry: registry, source: feed["source"], observed_at: feed["observed_at"],
+      registry_generation: feed["registry_generation"], source_revision: feed["source_revision"],
+      feed_sha256: feed["feed_sha256"],
+      match_status: if release["advisory_ids"].present?
+        "matched"
+      elsif feed["unclassified"].present?
+        "incomplete_ranges"
+      else
+        "no_matching_advisory"
+      end,
+      advisories: release["advisory_ids"].map { |id| feed.fetch("advisories").fetch(id).merge("id" => id) },
+      withdrawn: feed.fetch("withdrawn").map { |id, value| value.merge("id" => id) },
+      unsupported_ranges: feed.fetch("unclassified").map { |id, value| value.merge("id" => id) }
+    }
+  end
+
+  def latest_official_advisory_status
+    registry = catalog_metadata.dig("official_advisories", "registry")
+    return unless registry
+
+    version = catalog_metadata["latest_version"]
+    entry = catalog_metadata.fetch("registrations").find { |item| item.dig("registry", "uuid") == registry }
+    official_advisory_status(registry, version, entry&.dig("versions", version, "git-tree-sha1"))
+  end
+
   def advisory_status(registry, version, tree)
     pilot = catalog_metadata["advisory_pilot"]
     release = pilot&.dig("releases", version)
@@ -219,7 +346,41 @@ class Package < ApplicationRecord
   def stdlib_match
     return unless has_attribute?(:stdlib_symbol_key) && stdlib_symbol_key
 
-    stdlib.fetch("symbols").fetch(stdlib_symbol_key).merge("uuid" => uuid)
+    stdlib_symbol(stdlib_symbol_key)
+  end
+
+  def self.with_stdlib_symbol(query)
+    return none unless query.match?(/\A[\p{L}_][\p{L}\p{N}_]*\.(?:@?[\p{L}_][\p{L}\p{N}_]*!?|:[^\s]+?)(?:-tuple\{.*\})?\z/i)
+
+    binding = query.downcase.split("-tuple{", 2).first
+    records = where("packages.catalog_metadata->'stdlib'->'symbols'->? IS NOT NULL", binding)
+    namespace = binding.split(".", 2).first
+    records = records.where("lower(packages.name) = ?", namespace) unless %w[base core].include?(namespace)
+    if binding != query.downcase
+      records = records.where(<<~SQL.squish, binding, binding, query.downcase)
+        EXISTS (SELECT 1 FROM jsonb_array_elements(
+          COALESCE(packages.catalog_metadata->'stdlib'->'symbols'->?->'overloads', '[]'::jsonb) ||
+          jsonb_path_query_array(packages.catalog_metadata->'stdlib'->'symbols'->?, '$.case_variants[*].overloads[*]')
+        ) AS overload
+                WHERE lower(overload->>'anchor') = ?)
+      SQL
+    end
+    records
+  end
+
+  def stdlib_symbol(query)
+    binding = query.sub(/-tuple\{.*\}\z/i, "")
+    record = stdlib&.dig("symbols", binding.downcase)
+    return unless record
+
+    record = record.fetch("case_variants", []).find { |variant| variant["symbol"] == binding } || record
+    if binding != query
+      selected = record.fetch("overloads", []).find { |overload| overload["anchor"].casecmp?(query) }
+      return unless selected
+
+      record = record.merge("source" => selected["url"], "signature" => selected["signature"])
+    end
+    record.merge("uuid" => uuid, "name" => name, "url" => record["source"])
   end
 
   private

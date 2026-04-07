@@ -1,80 +1,39 @@
-<table class="min-w-full">
-  <thead>
-    <tr>
-      <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-        <% if params[:sort].present? %>
-          <% if params[:sort] == "date" %>
-            <% if params[:order] == "asc" %>
-              <%= link_to "Date ↑", suggestions_path(sort: "date", page: @pagy.page) %>
-            <% else %>
-              <%= link_to "Date ↓", suggestions_path(sort: "date", page: @pagy.page, order: "asc") %>
-            <% end %>
-          <% else %>
-            <%= link_to "Date", suggestions_path(sort: "date", page: @pagy.page) %>
-          <% end %>
-        <% else %>
-          <%= link_to "Date ↓", suggestions_path(sort: "date", page: @pagy.page, order: "asc") %>
+<div class="mt-5 overflow-x-auto rounded-xl border border-panel-boundary bg-white" tabindex="0" role="region" aria-label="Category suggestions table">
+  <table class="w-full text-left text-sm text-gray-900">
+    <thead class="border-b border-panel-boundary bg-gray-50">
+      <tr>
+        <% {"date" => "Date", "package" => "Package", "category" => "Category", "sub_category" => "Subcategory"}.each do |sort, title| %>
+          <% selected = @sort == sort %>
+          <% order = selected ? (@order == "asc" ? "desc" : "asc") : (sort == "date" ? "desc" : "asc") %>
+          <th scope="col" class="px-3 py-2" aria-sort="<%= selected ? (@order == 'asc' ? 'ascending' : 'descending') : 'none' %>">
+            <%= link_to title, suggestions_path(sort: sort, order: order), class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
+          </th>
         <% end %>
-      </th>
-      <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-        <% if params[:sort] == "package" %>
-          <% if params[:order] == "desc" %>
-            <%= link_to "Package ↓", suggestions_path(sort: "package", page: @pagy.page) %>
-          <% else %>
-            <%= link_to "Package ↑", suggestions_path(sort: "package", page: @pagy.page, order: "desc") %>
-          <% end %>
-        <% else %>
-          <%= link_to "Package", suggestions_path(sort: "package", page: @pagy.page) %>
-        <% end %>
-      </th>
-      <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-        <% if params[:sort] == "category" %>
-          <% if params[:order] == "desc" %>
-            <%= link_to "Category ↓", suggestions_path(sort: "category", page: @pagy.page) %>
-          <% else %>
-            <%= link_to "Category ↑", suggestions_path(sort: "category", page: @pagy.page, order: "desc") %>
-          <% end %>
-        <% else %>
-          <%= link_to "Category", suggestions_path(sort: "category", page: @pagy.page) %>
-        <% end %>
-      </th>
-      <th class="px-6 py-3 border-b border-gray-200 bg-gray-50 text-left text-xs leading-4 font-medium text-gray-500 uppercase tracking-wider">
-        <% if params[:sort] == "sub_category" %>
-          <% if params[:order] == "desc" %>
-            <%= link_to "Sub Category ↓", suggestions_path(sort: "sub_category", page: @pagy.page) %>
-          <% else %>
-            <%= link_to "Sub Category ↑", suggestions_path(sort: "sub_category", page: @pagy.page, order: "desc") %>
-          <% end %>
-        <% else %>
-          <%= link_to "Sub Category", suggestions_path(sort: "sub_category", page: @pagy.page) %>
-        <% end %>
-      </th>
-    </tr>
-  </thead>
-
-  <tbody>
-
-    <% @suggestions.each_with_index do |suggestion, cur_index| %>
-      <tr class="<%= cur_index.even? ? 'bg-white' : 'bg-gray-50' %>">
-        <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 font-medium text-gray-900">
-          <%= suggestion.created_at.in_time_zone("Central Time (US & Canada)").strftime "%m/%d/%y" %>
-        </td>
-        <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 font-medium text-gray-900">
-          <%= link_to Package.find_permalink!(suggestion.package_slug).name, pkg_path(suggestion.package_slug) %>
-        </td>
-        <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500">
-          <%= link_to Category.friendly.find(suggestion.category_slug).name, cat_path(suggestion.category_slug) %>
-        </td>
-        <td class="px-6 py-4 whitespace-no-wrap text-sm leading-5 text-gray-500">
-          <% if suggestion.sub_category_slug.present? %>
-            <%= link_to Category.friendly.find(suggestion.sub_category_slug).name, cat_path(suggestion.sub_category_slug) %>
-          <% else %>
-            -
-          <% end %>
-        </td>
       </tr>
-    <% end %>
-
-  </tbody>
-
-</table>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      <% @suggestions.each do |row| %>
+        <tr>
+          <td class="whitespace-nowrap px-3 py-3">
+            <time datetime="<%= row.fetch('date') %>"><%= row.fetch("date") %></time>
+            <% if (source = row["observation_source"]) %>
+              <%= link_to "Public record", source, class: "block text-indigo-700 underline" %>
+            <% end %>
+          </td>
+          <% %w[package category sub_category].each do |key| %>
+            <td class="px-3 py-3">
+              <% if (path = row["#{key}_path"]).present? %>
+                <%= link_to row[key], path, class: "text-indigo-700 underline" %>
+              <% else %>
+                <%= row[key].presence || "–" %>
+              <% end %>
+              <% if key == "package" && row["scope"] == "repository_workspace" %>
+                <span class="block text-gray-700">Repository workspace</span>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

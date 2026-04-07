@@ -1,4 +1,6 @@
 class PackagesController < ApplicationController
+  LEGACY_ARCHIVES = JSON.parse(Rails.root.join("db/legacy_source_archives.json").read).freeze
+
   before_action :set_package, only: [:show, :edit, :update, :destroy]
 
   # GET /packages
@@ -28,6 +30,12 @@ class PackagesController < ApplicationController
       redirect_to pkg_path(@package, format: params[:format], params: request.query_parameters),
                   status: :moved_permanently
     end
+  end
+
+  def xml_workspace
+    @workspace = JSON.parse(Rails.root.join("db/repository_workspaces.json").read).fetch("xmlstructtools")
+    @members = Package.where(uuid: @workspace.fetch("members").pluck("uuid")).index_by(&:uuid)
+    render :workspace
   end
 
   # GET /packages/new
@@ -83,12 +91,20 @@ class PackagesController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_package
       record = Package.permalink_record(params[:id])
-      if record&.catalog_metadata&.key?("fixture_exclusion")
-        return render plain: "This historical listing referred to a Julia test fixture.", status: :gone
+      if (status = record&.excluded_project_status)
+        message = status == "historical_application_environment" ?
+          "This historical listing referred to a repository benchmark environment." :
+          "This historical listing referred to a Julia test fixture."
+        return render plain: message, status: :gone
       end
 
       @alias_requested = record&.canonical_package_id.present?
       @package = record&.canonical_package || record || Package.friendly.find(params[:id].downcase.delete_suffix(".jl"))
+    if @package.uuid.nil? && (archive = LEGACY_ARCHIVES[@package.slug])
+      normalize = ->(url) { url.to_s.downcase.delete_suffix("/").delete_suffix(".git") }
+      origin = @package.repository_url.presence || @package.github_url
+      @legacy_archive = archive if normalize.call(archive["repository"]) == normalize.call(origin)
+    end
     end
 
     # Only allow a list of trusted parameters through.

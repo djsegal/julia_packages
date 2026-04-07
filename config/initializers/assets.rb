@@ -13,4 +13,5 @@ Rails.application.config.assets.paths << Rails.root.join('node_modules')
 # folder are already added.
 # Rails.application.config.assets.precompile += %w( admin.js admin.css )
 
-Rails.configuration.x.catalog_origin = ENV.fetch("JULIAPACKAGES_ORIGIN", "https://juliapackages.com").chomp("/")
+default_catalog_origin = Rails.env.production? ? "https://juliapackages.com" : "http://127.0.0.1:3777"
+Rails.configuration.x.catalog_origin = ENV.fetch("JULIAPACKAGES_ORIGIN", default_catalog_origin).chomp("/")

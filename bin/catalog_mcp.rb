@@ -8,17 +8,20 @@ PROTOCOL = "2025-11-25"
 ORIGIN = "http://127.0.0.1:3777"
 UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
 TOOLS = {
-  "search" => ["Find packages, or search documentation, definitions, and downstream uses with an evidence scope.", %w[query], %w[scope version]],
+  "search" => ["Find packages or declared Pkg apps, with optional topic and registration filters. Use an evidence scope for release passages or shipped manual anchors. Narrow evidence by package name or UUID.", %w[query], %w[scope version package topic registration depth]],
   "get_package" => ["Read release, registry, build, and evidence fields for a Julia package.", %w[uuid]],
-  "get_release" => ["Read an exact registry release, including dependency, citation, and advisory evidence.", %w[uuid registry version]],
+  "get_release" => ["Read an exact registry release, including declared Pkg apps, and optionally compare runtime and artifact evidence.", %w[uuid registry version], %w[tree julia_version platform compare_version compare_tree]],
+  "get_release_dependents" => ["Read same-registry dependent releases whose declared bounds include this version, optionally with exact downstream static use evidence.", %w[uuid registry version], %w[tree symbol after snapshot]],
   "get_example" => ["Read the release-pinned usage example, if available.", %w[uuid]],
-  "compare" => ["Compare two packages by name, UUID, or /p/ path for an optional task.", %w[left right], %w[task topic]]
+  "list_comparisons" => ["Read the available evidence-backed comparison guides.", []],
+  "compare" => ["Compare two packages by name, UUID, or /p/ path for an optional task or Julia runtime version.", %w[left right], %w[task topic julia_version]],
+  "coverage" => ["Read dated discovery, mirror, and local build census counts.", []]
 }.freeze
 
 def tool_list
   TOOLS.map do |name, (description, keys, optional)|
     { name:, description:, inputSchema: { type: "object", properties: (keys + Array(optional)).to_h { |key|
-      [key, { type: "string", minLength: 1, maxLength: 200 }]
+      [key, { type: "string", minLength: 1, maxLength: (key == "after" ? 1024 : 200) }]
     }, required: keys, additionalProperties: false } }
   end
 end
@@ -29,7 +32,7 @@ def read_catalog(path, query = {})
   # The preview uses local transport even when the caller has HTTP_PROXY configured.
   Net::HTTP.start(uri.host, uri.port, nil, open_timeout: 2, read_timeout: 15) do |http|
     http.request(Net::HTTP::Get.new(uri)) do |response|
-      raise IOError, "Catalog HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+      raise IOError, "Catalog HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess) || response.code == "410"
 
       body = +""
       response.read_body do |chunk|
@@ -44,33 +47,44 @@ end
 def call_tool(params)
   name = params["name"]
   _, keys, optional = TOOLS[name]
-  arguments = params["arguments"]
+  arguments = params.fetch("arguments", {})
   unless keys && arguments.is_a?(Hash) && (keys - arguments.keys).empty? &&
       (arguments.keys - keys - Array(optional)).empty?
     raise ArgumentError, "Unknown tool or invalid arguments"
   end
 
-  unless arguments.values.all? { |value| value.is_a?(String) && value.strip.length.between?(1, 200) }
-    raise ArgumentError, "Arguments must be nonempty strings of up to 200 characters"
+  unless arguments.all? { |key, value| value.is_a?(String) && value.strip.length.between?(1, key == "after" ? 1024 : 200) }
+    raise ArgumentError, "Arguments must be nonempty strings within their schema limits"
   end
   data = case name
   when "search"
-    if arguments["scope"] || arguments["version"]
+    if arguments["scope"] || arguments["version"] || arguments["package"]
       scope = arguments.fetch("scope", "all")
       raise ArgumentError, "Expected scope all, documentation, definitions, or uses" unless %w[all documentation definitions uses].include?(scope)
+      raise ArgumentError, "Topic, registration, and depth filter package search" if arguments.key?("topic") ||
+        arguments.key?("registration") || arguments.key?("depth")
 
-      read_catalog("/api/v1/evidence", { search: arguments.fetch("query"), scope: scope }.merge(arguments.slice("version")))
+      read_catalog("/api/v1/evidence", { search: arguments.fetch("query"), scope: scope }.merge(arguments.slice("version", "package")))
     else
-      read_catalog("/api/v1/search", search: arguments.fetch("query"))
+      read_catalog("/api/v1/search", { search: arguments.fetch("query") }.merge(arguments.slice("topic", "registration", "depth")))
     end
   when "compare"
     read_catalog("/api/v1/compare", arguments)
-  when "get_release"
+  when "list_comparisons"
+    read_catalog("/api/v1/compare").slice("catalog_revision", "guides")
+  when "coverage"
+    read_catalog("/api/v1/coverage")
+  when "get_release", "get_release_dependents"
     uuid, registry, version = arguments.values_at("uuid", "registry", "version")
     unless UUID.match?(uuid) && UUID.match?(registry) && version.match?(/\A[0-9][0-9A-Za-z.+-]*\z/)
       raise ArgumentError, "Expected package and registry UUIDs and a release version"
     end
-    read_catalog("/api/v1/releases/#{uuid.downcase}/#{registry.downcase}/#{version}")
+    path = "/api/v1/releases/#{uuid.downcase}/#{registry.downcase}/#{version}"
+    if name == "get_release_dependents"
+      read_catalog("#{path}/dependents", arguments.slice("tree", "symbol", "after", "snapshot"))
+    else
+      read_catalog(path, arguments.slice("tree", "julia_version", "platform", "compare_version", "compare_tree"))
+    end
   when "get_package", "get_example"
     uuid = arguments.fetch("uuid")
     raise ArgumentError, "Expected a package UUID" unless UUID.match?(uuid)
@@ -78,7 +92,7 @@ def call_tool(params)
     package = read_catalog("/api/v1/packages/#{uuid}")
     fields = %w[uuid name latest_version documented_example]
     fields += %w[stdlib install] if package["stdlib"]
-    name == "get_example" ? package.slice(*fields) : package
+    name == "get_example" && !package["status"] ? package.slice(*fields) : package
   end
   { content: [{ type: "text", text: JSON.generate(data) }], structuredContent: data }
 rescue IOError, SystemCallError, Timeout::Error => error

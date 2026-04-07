@@ -1,0 +1,136 @@
+{
+  "catalog_before": "cc8ced3c2bd01247df863b095d035fb1b312a0dc7cdf02a8e45de9e37f4ff812",
+  "catalog_after": "cc8ced3c2bd01247df863b095d035fb1b312a0dc7cdf02a8e45de9e37f4ff812",
+  "routes": {
+    "home": {
+      "path": "/",
+      "first_ms": 85.61,
+      "warm_median_ms": 23.025,
+      "warm_max_ms": 31.87,
+      "status": [
+        200
+      ],
+      "body_bytes": 82607
+    },
+    "browse": {
+      "path": "/packages",
+      "first_ms": 134.05,
+      "warm_median_ms": 36.685,
+      "warm_max_ms": 60.29,
+      "status": [
+        200
+      ],
+      "body_bytes": 68800
+    },
+    "category": {
+      "path": "/c/mathematics",
+      "first_ms": 196.63,
+      "warm_median_ms": 25.924999999999997,
+      "warm_max_ms": 43.43,
+      "status": [
+        200
+      ],
+      "body_bytes": 78406
+    },
+    "namespaces": {
+      "path": "/users",
+      "first_ms": 120.66,
+      "warm_median_ms": 23.675,
+      "warm_max_ms": 41.19,
+      "status": [
+        200
+      ],
+      "body_bytes": 80298
+    },
+    "package": {
+      "path": "/p/forwarddiff",
+      "first_ms": 297.55,
+      "warm_median_ms": 39.55,
+      "warm_max_ms": 48.3,
+      "status": [
+        200
+      ],
+      "body_bytes": 148583
+    },
+    "coverage": {
+      "path": "/coverage",
+      "first_ms": 35.56,
+      "warm_median_ms": 6.145,
+      "warm_max_ms": 9.98,
+      "status": [
+        200
+      ],
+      "body_bytes": 19206
+    },
+    "analytics": {
+      "path": "/analytics",
+      "first_ms": 87.9,
+      "warm_median_ms": 9.775,
+      "warm_max_ms": 17.71,
+      "status": [
+        200
+      ],
+      "body_bytes": 24113
+    },
+    "exact_package": {
+      "path": "/api/v1/search?search=ForwardDiff.jl",
+      "first_ms": 16.12,
+      "warm_median_ms": 4.985,
+      "warm_max_ms": 12.14,
+      "status": [
+        200
+      ],
+      "body_bytes": 1845
+    },
+    "task": {
+      "path": "/api/v1/search?search=write+compressed+video+frames+to+an+MP4+file",
+      "first_ms": 78.68,
+      "warm_median_ms": 18.22,
+      "warm_max_ms": 26.09,
+      "status": [
+        200
+      ],
+      "body_bytes": 3510
+    },
+    "qualified_symbol": {
+      "path": "/api/v1/evidence?search=ForwardDiff.jacobian&scope=definitions",
+      "first_ms": 39.92,
+      "warm_median_ms": 32.595,
+      "warm_max_ms": 47.91,
+      "status": [
+        200
+      ],
+      "body_bytes": 2709
+    },
+    "unresolved_uuid": {
+      "path": "/api/v1/packages/00000000-0000-0000-0000-000000000001",
+      "first_ms": 11.03,
+      "warm_median_ms": 4.04,
+      "warm_max_ms": 11.02,
+      "status": [
+        200
+      ],
+      "body_bytes": 2687
+    },
+    "release": {
+      "path": "/api/v1/releases/f6369f11-7733-5829-9624-2563aa707210/23338594-aafe-5451-b93e-139f81909106/1.5.1?julia_version=1.13.5",
+      "first_ms": 22.36,
+      "warm_median_ms": 4.65,
+      "warm_max_ms": 12.5,
+      "status": [
+        200
+      ],
+      "body_bytes": 12729
+    },
+    "comparison": {
+      "path": "/api/v1/compare?left=Turing&right=OutMacro&julia_version=1.10.8",
+      "first_ms": 20.4,
+      "warm_median_ms": 5.015000000000001,
+      "warm_max_ms": 13.71,
+      "status": [
+        200
+      ],
+      "body_bytes": 4681
+    }
+  }
+}

@@ -7,7 +7,7 @@
     <% if @subjects.empty? %>
       <p class="mt-4 text-gray-700">Topic assignments appear here when the catalog has label evidence.</p>
     <% end %>
-    <% filters = request.query_parameters.slice("order", "sort", "min_stars", "since", "depth", "registered") %>
+    <% filters = package_navigation_params.except("topic", "depender", "dependee") %>
     <div class="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       <% @subjects.each do |subject, rows| %>
         <section class="rounded-xl border border-gray-200 bg-white p-5">

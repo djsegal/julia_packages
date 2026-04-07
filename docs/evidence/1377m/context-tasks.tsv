@@ -1,0 +1,9 @@
+query	useful_any_of	required_claim
+group tabular rows by keys and calculate a summary per group	DataFrames	grouping and subsequent aggregation
+read a delimited table with a caller-provided explicit column type	CSV	input column types can be specified by the caller
+evaluate a one-dimensional definite integral using adaptive Gauss–Kronrod quadrature	QuadGK	adaptive Gauss–Kronrod integration
+calculate vector-valued derivatives as a Jacobian using dual numbers	ForwardDiff	Jacobian of a vector-valued function using forward differentiation
+perform weighted sampling without replacement from a collection	StatsBase	weights and sampling without replacement in the same API
+read Apache Arrow columns without copying the backing bytes	Arrow	zero-copy reading or a named condition on it
+define a custom table that exposes rows to Julia consumers	Tables	row iteration interface for custom table sources
+find a catalog API that verifies quantum teleportation on a toaster		intentional abstention

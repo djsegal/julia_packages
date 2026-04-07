@@ -1,0 +1,54 @@
+<section aria-labelledby="release-selection" class="mt-4">
+  <h2 id="release-selection" class="text-xl font-semibold text-gray-900">Release evidence</h2>
+  <div class="mt-2 grid gap-3 sm:grid-cols-2">
+    <% selection.each do |row| %>
+      <article class="min-w-0 break-words rounded-lg border border-panel-boundary p-4 text-sm">
+        <h3 class="font-semibold"><%= row[:version] %><%= " · Yanked" if row[:yanked] %></h3>
+        <%= render "julia_compatibility", checks: [row[:julia_compatibility]] %>
+        <dl class="mt-2 space-y-2">
+          <% artifacts = row.fetch(:artifacts) %>
+          <div>
+            <dt class="font-semibold">Artifact declarations</dt>
+            <dd>
+              <%= { "unknown" => "Unknown for this selection", "indexed" => "Indexed platform entries",
+                    "declared_entries" => "Matching declared entries", "no_matching_indexed_entry" => "No matching indexed entry" }.fetch(artifacts[:status]) %>
+              <% if artifacts[:source] %>
+                · <%= link_to artifacts.dig(:locator, "path"), artifacts[:source], class: "text-indigo-700 underline" %>
+              <% end %>
+              <% if artifacts[:matches].present? %>
+                <ul class="mt-1 list-inside list-disc">
+                  <% artifacts[:matches].each do |entry| %>
+                    <li>
+                      <%= entry["platform"] || [entry["artifact"], entry["selectors"].sort.map { |key, value| "#{key}=#{value}" }.join(", ")].join(" · ") %>
+                      <% if entry["tree"].present? || entry["downloads"].present? %>
+                        <details class="ml-4">
+                          <summary class="cursor-pointer">Artifact hashes</summary>
+                          <% if entry["tree"].present? %>
+                            <p>Git tree <code class="break-all"><%= entry["tree"] %></code></p>
+                          <% end %>
+                          <% Array(entry["downloads"]).each do |download| %>
+                            <% if download.is_a?(Hash) && download["sha256"].present? %>
+                              <p>Download SHA-256 <code class="break-all"><%= download["sha256"] %></code></p>
+                            <% end %>
+                          <% end %>
+                        </details>
+                      <% end %>
+                    </li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </dd>
+          </div>
+          <div><dt class="font-semibold">Local resolver</dt><dd><%= row[:resolver].humanize %></dd></div>
+          <% row[:build].each do |phase, status| %>
+            <div><dt class="font-semibold">Local <%= phase %></dt><dd><%= status.humanize %></dd></div>
+          <% end %>
+          <div><dt class="font-semibold">Local test</dt><dd><%= row[:test].humanize %></dd></div>
+        </dl>
+        <% if (environment = row[:environment]) %>
+          <p class="mt-2">Julia <%= environment["julia"] %> · <%= environment["platform"] %> · <%= environment["observed_at"] %></p>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+</section>

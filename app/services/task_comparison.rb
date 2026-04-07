@@ -6,6 +6,10 @@ class TaskComparison
 
     if (passage = claim["passage"])
       row = EvidencePassage.find_by(id: passage, package_uuid: package.uuid)
+      if guide["current_release"]
+        version = package.catalog_metadata["latest_version"]
+        return unless row && row.locator["version"] == version && row.tree == package.selected_build_tree(version)
+      end
       return unless row && package.catalog_metadata.fetch("registrations", []).any? { |registration|
         registration.dig("registry", "uuid") == row.locator["registry"] &&
           registration.dig("versions", row.locator["version"], "git-tree-sha1") == row.tree &&
@@ -15,15 +19,34 @@ class TaskComparison
       proof = claim["proof_lines"]
       if proof
         return unless row.tree == claim["tree"] &&
+          (!claim["blob"] || claim["blob"] == row.locator["blob"]) &&
           row.locator.values_at("path", "version", "registry", "source") == claim.values_at("path", "version", "registry", "source") &&
           proof.first <= row.locator["first_line"] && proof.last >= row.locator["last_line"]
       end
-      proof_source = proof && row.locator["source"].sub(/#L\d+-L\d+\z/, "#L#{proof.first}-L#{proof.last}")
+      proof_source = proof && row.public_source&.sub(/#L\d+-L\d+\z/, "#L#{proof.first}-L#{proof.last}")
       row.evidence.merge("url" => Rails.application.routes.url_helpers.evidence_path(row.id),
                          "proof_lines" => proof, "proof_source" => proof_source)
     elsif (stdlib = package.stdlib) && stdlib["julia_version"] == claim["julia_version"]
       stdlib.slice("julia_version", "repo_revision", "source")
         .merge("kind" => "official_manual", "url" => "#{stdlib.fetch('documentation')}##{claim.fetch('anchor')}")
     end&.merge("role" => claim["role"], "reviewed_on" => guide["reviewed_on"])
+  end
+
+  def self.available
+    packages = Package.where(uuid: GUIDES.values.flat_map { |guide| guide.fetch("packages").keys }).index_by(&:uuid)
+    GUIDES.filter_map do |slug, guide|
+      members = guide.fetch("packages").filter_map do |uuid, claim|
+        proof = evidence(packages[uuid], guide) if packages[uuid]
+        { uuid: uuid, name: claim["name"], evidence: proof } if proof
+      end
+      next unless members.size >= 2 && members.size == guide.fetch("packages").size
+
+      pairs = members.combination(2).map do |left, right|
+        path = Rails.application.routes.url_helpers.compare_path(left: left[:uuid], right: right[:uuid], topic: slug, task: guide["task"])
+        { names: [left[:name], right[:name]], url: path }
+      end
+      { id: slug, title: guide["title"], task: guide["task"], packages: members, url: pairs.first[:url],
+        pairs: (pairs if pairs.many?) }.compact
+    end
   end
 end

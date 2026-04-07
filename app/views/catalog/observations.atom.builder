@@ -8,7 +8,8 @@ xml.feed xmlns: "http://www.w3.org/2005/Atom" do
   @observations.each do |event|
     xml.entry do
       xml.id "urn:juliapackages:#{event.values_at('kind', 'uuid', 'registry', 'version', 'tree', 'revision', 'method', 'registry_before', 'registry_after').compact.join(':')}"
-      label = {"registry_addition" => "Added to General", "registry_yank" => "Yanked in General"}.fetch(event["kind"], event["kind"].capitalize)
+      registry = event.fetch("registry_name", "General")
+      label = {"registry_addition" => "Added to #{registry}", "registry_yank" => "Yanked in #{registry}"}.fetch(event["kind"], event["kind"].capitalize)
       xml.title [event.fetch("name"), event["version"], label].compact.join(" · ")
       xml.link href: event["registry_after"] ? package_release_url(uuid: event["uuid"], registry: event["registry"], version: event["version"]) : event.fetch("source")
       xml.updated event.fetch("observed_at")

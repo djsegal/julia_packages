@@ -1,0 +1,13 @@
+intent	query	scope	expected	minimum evidence
+task	implement row iteration for a custom table source	all	Tables,TypedTables	A supported custom row interface or extension plus the source coordinate.
+task	reinterpret raw bytes as typed values without copying	all	Arrow,Base	A typed view backed by the input bytes without copying.
+task	write an Arrow IPC stream and append record batches	all	Arrow	A writer with repeated writes to one Arrow IPC stream.
+task	compute a sparse Jacobian using automatic differentiation	all	SparseDiffTools,DifferentiationInterface	A sparse Jacobian and an automatic differentiation route.
+task	read a CSV file with explicit column types	all	CSV	A CSV read that supplies explicit column types.
+negative	generate a reversible triangle colored by nuclear calendar smells	all		Abstain.
+exact	Impute.defaultstats	documentation	Impute	Identify the documented nonnumeric mode rule.
+exact	Tables.rows	definitions	Tables	Preserve the genuine declaration and omit both misclassified docstring coordinates.
+exact	Tables.rows	uses	TypedTables	Return a pinned static extension and exact downstream release.
+exact	Adapt.adapt_structure	uses	TypedTables,OrthogonalSphericalShellGrids	Return pinned static extensions with dependency evidence.
+exact	Makie.convert_arguments	uses	SciMLBase	Return a pinned static extension and explicit weak dependency.
+negative	Base.:(??)	definitions		Abstain for an unsupported qualified operator.

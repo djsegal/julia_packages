@@ -1,3 +1,7 @@
+<% content_for :head do %>
+  <%= javascript_include_tag "analytics" %>
+<% end %>
+
 <p id="notice"><%= notice %></p>
 
 <div class="min-h-screen bg-gray-100">
@@ -12,28 +16,36 @@
 
         <div class="bg-white overflow-hidden shadow sm:rounded-lg mb-7">
           <div class="border-b border-gray-200 px-4 py-5 sm:px-6">
-            <span class="float-right text-sm text-gray-500">
-              <%
-                visits_with_country = Ahoy::Visit.where.not(country: [nil, ""])
-              %>
-              <%= custom_int_to_text visits_with_country.count %> total
-            </span>
-            <h3>Users Map</h3>
+            <span class="float-right text-sm text-gray-500"><%= custom_int_to_text @visits_by_country.sum(&:last) %> total</span>
+            <h2 class="font-semibold">Visits by country</h2>
           </div>
           <div class="px-4 py-5 sm:p-6">
-            <%= geo_chart Ahoy::Visit.group(:country).count %>
+            <% if @visits_by_country.any? %>
+              <table class="w-full text-left text-sm" aria-label="Visits by country">
+                <thead>
+                  <tr><th scope="col">Country code</th><th scope="col">Visits</th></tr>
+                </thead>
+                <tbody class="divide-y divide-list-divider">
+                  <% @visits_by_country.each do |country, count| %>
+                    <tr><th scope="row" class="py-2 font-medium"><%= country %></th><td><%= number_with_delimiter(count) %></td></tr>
+                  <% end %>
+                </tbody>
+              </table>
+            <% else %>
+              <p class="text-gray-700">No visits have a recorded country.</p>
+            <% end %>
           </div>
         </div>
 
         <div class="bg-white overflow-hidden shadow sm:rounded-lg mb-7">
           <div class="border-b border-gray-200 px-4 py-5 sm:px-6">
             <span class="float-right text-sm text-gray-500">
-              <%= custom_int_to_text Ahoy::Event.count %> total
+              <%= custom_int_to_text @page_view_count %> total
             </span>
-            <h3>Page Views</h3>
+            <h2 class="font-semibold">Page Views</h2>
           </div>
           <div class="px-4 py-5 sm:p-6">
-            <%= area_chart Ahoy::Event.group_by_day(:time).count %>
+            <%= area_chart @page_views_by_day %>
           </div>
         </div>
 

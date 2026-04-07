@@ -11,13 +11,15 @@
 <% downstream = @package.catalog_metadata["downstream_references"] %>
 <% dependencies_available = downstream.present? || @package.depending.exists? || @package.dependents.exists? %>
 <% package_labels = @package.labels.includes(:category).to_a %>
+<% install_command = @package.install_command %>
+<% source_only = @legacy_archive && install_command.blank? && @package.verified_install_command.blank? %>
 <div class="min-h-screen bg-gray-100">
 
   <%= render partial: 'layouts/show_navbar' %>
 
   <div class="pb-5">
 
-    <%= render "show_header", package_labels: package_labels,
+    <%= render "show_header", package_labels: package_labels, source_only: source_only,
                visible_sections: { readme: readme_available, dependencies: dependencies_available, activity: activity } %>
 
     <main>
@@ -28,11 +30,16 @@
 
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
-        <%= render "show_catalog", package_labels: package_labels %>
+        <%= render "show_catalog", package_labels: package_labels, source_only: source_only, install_command: install_command %>
+        <% if @package.uuid %>
+          <div class="px-4 pb-4 sm:px-0">
+            <%= link_to "Suggest a category correction", package_correction_path(@package.slug), class: "inline-flex min-h-11 items-center rounded-md px-2 font-medium text-indigo-700 underline focus-visible:outline-2" %>
+          </div>
+        <% end %>
         <% if (declarations = @package.catalog_metadata["project_declarations"]) %>
           <%= render "project_declarations", declaration: declarations %>
         <% end %>
-        <% if (advisories = @package.latest_advisory_status) %>
+        <% if (advisories = @package.latest_official_advisory_status || @package.latest_advisory_status) %>
           <%= render "catalog/advisories", observation: advisories %>
         <% end %>
         <% if (citations = @package.catalog_metadata["citation_metadata"]).present? %>

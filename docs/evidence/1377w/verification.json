@@ -1,0 +1,464 @@
+{
+  "catalog_revision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+  "registry_generation": "f4927485ffd58a07bdf0f8cfef94eb73c430706cd41dc8032cc70d5d64c2efd7",
+  "deprecations": 14,
+  "same_registry_replacements": 11,
+  "guides": 10,
+  "scope_corrections": 24,
+  "public_origins": [
+    "SPOD",
+    "VKCComputing",
+    "IFE",
+    "GlacioTeaching",
+    "TheGraphData",
+    "jED",
+    "Plaice",
+    "Recamans",
+    "GradientDescent",
+    "ROOT_julia_jll",
+    "CorePTMC",
+    "CxxPDELib",
+    "SpiketrainGeneration"
+  ],
+  "primary_origins": [
+    "VKCComputing",
+    "IFE",
+    "GlacioTeaching",
+    "TheGraphData",
+    "jED",
+    "Recamans",
+    "GradientDescent",
+    "CorePTMC",
+    "CxxPDELib",
+    "SpiketrainGeneration"
+  ],
+  "mcp_cases": 6,
+  "holdout": [
+    {
+      "query": "resample a raster to a sinusoidal coordinate reference system",
+      "scope": "all",
+      "expected_package": "Rasters",
+      "judgment": "Sinusoidal CRS in a pinned example",
+      "passed": true,
+      "wall_ms": 602.186,
+      "top5": [
+        {
+          "name": "Rasters",
+          "kind": "example",
+          "url": "/evidence/8a525608704696e2de072051dbd75df3f41d24943de0355c0d7cf37cde6a66e4",
+          "path": "docs/src/tutorials/resample.md"
+        },
+        {
+          "name": "Rasters",
+          "kind": "paragraph",
+          "url": "/evidence/228825aed45ccd7638fbc7073ef2119acfcd19f3d4a17c2e186b8026726fbee7",
+          "path": "src/methods/reproject.jl"
+        },
+        {
+          "name": "Rasters",
+          "kind": "example",
+          "url": "/evidence/e253986965aa92507d935f95bbf3163e08488876de10974dd6b6891e0232ccb1",
+          "path": "docs/src/tutorials/resample.md"
+        },
+        {
+          "name": "Tomograms",
+          "kind": "paragraph",
+          "url": "/evidence/e6fcdba58777cad2bf7d6b7327737d76a33b1058bdc0ebdfc7f547936ec465a3",
+          "path": "docs/src/related.md"
+        },
+        {
+          "name": "Rasters",
+          "kind": "example",
+          "url": "/evidence/ef2066d1e68d6c27c6dbdc57cb132e38c3748da80145358e1e75e48c331bf562",
+          "path": "docs/src/tutorials/resample.md"
+        }
+      ]
+    },
+    {
+      "query": "warp a raster to a different coordinate reference system",
+      "scope": "all",
+      "expected_package": "Rasters or ArchGDAL",
+      "judgment": "CRS and a real raster warp interface",
+      "passed": false,
+      "wall_ms": 343.641,
+      "top5": [
+        {
+          "name": "GeometryOps",
+          "kind": "paragraph",
+          "url": "/evidence/ae963cee7f9575eb3f922f9901403fbd7fc27723c3124219095c0581c6bcb47c",
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "query": "impute missing values using the most frequent category",
+      "scope": "all",
+      "expected_package": "Impute",
+      "judgment": "Mode of non-numeric data",
+      "passed": true,
+      "wall_ms": 537.193,
+      "top5": [
+        {
+          "name": "Impute",
+          "kind": "paragraph",
+          "url": "/evidence/0c405522c186d3dc45b37b4dc28c54c0d7864f20be1bd708a155021fa1bd86ff",
+          "path": "src/imputors/substitute.jl"
+        }
+      ]
+    },
+    {
+      "query": "substitute missing values with the statistical mode",
+      "scope": "all",
+      "expected_package": "Impute",
+      "judgment": "Mode of non-numeric data",
+      "passed": true,
+      "wall_ms": 77.266,
+      "top5": [
+        {
+          "name": "Impute",
+          "kind": "paragraph",
+          "url": "/evidence/0c405522c186d3dc45b37b4dc28c54c0d7864f20be1bd708a155021fa1bd86ff",
+          "path": "src/imputors/substitute.jl"
+        }
+      ]
+    },
+    {
+      "query": "tar.gz round-trip",
+      "scope": "all",
+      "expected_package": "Tar",
+      "judgment": "Executed gzip fixture with byte comparison",
+      "passed": true,
+      "wall_ms": 27.758,
+      "top5": [
+        {
+          "name": "Tar",
+          "kind": "shipped_runtime_example",
+          "url": "/p/tar#usage-example",
+          "path": null
+        }
+      ]
+    },
+    {
+      "query": "create and extract tar.gz files",
+      "scope": "all",
+      "expected_package": "Tar",
+      "judgment": "Executed gzip fixture with byte comparison",
+      "passed": true,
+      "wall_ms": 372.265,
+      "top5": [
+        {
+          "name": "Tar",
+          "kind": "shipped_runtime_example",
+          "url": "/p/tar#usage-example",
+          "path": null
+        },
+        {
+          "name": "PiCraft",
+          "kind": "paragraph",
+          "url": "/evidence/81a444a16a9fbf6399d119262302814fdfbcfc8d4f0d7376700bdd6baee76e9d",
+          "path": "docs/src/installation.md"
+        }
+      ]
+    },
+    {
+      "query": "tar.gz round-trip astronomical pixels",
+      "scope": "all",
+      "expected_package": "",
+      "judgment": "No support for astronomy-specific behavior",
+      "passed": true,
+      "wall_ms": 98.237,
+      "top5": []
+    },
+    {
+      "query": "generate a reversible triangle colored by nuclear calendar smells",
+      "scope": "all",
+      "expected_package": "",
+      "judgment": "Unrelated task",
+      "passed": true,
+      "wall_ms": 414.807,
+      "top5": []
+    },
+    {
+      "query": "Base.",
+      "scope": "definitions",
+      "expected_package": "",
+      "judgment": "Malformed qualification",
+      "passed": true,
+      "wall_ms": 16.632,
+      "top5": []
+    },
+    {
+      "query": "Base.:no_such!",
+      "scope": "definitions",
+      "expected_package": "",
+      "judgment": "Malformed operator symbol",
+      "passed": true,
+      "wall_ms": 37.953,
+      "top5": []
+    }
+  ],
+  "rails_app_revision": "7cb0bd39d8f5026f3ef43bbead3eb2a12a970097",
+  "julia_code_revision": "be26d767abe11272bee475cc10ccf58f9a030317",
+  "browser": [
+    {
+      "engineName": "chromium",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "chromium",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    },
+    {
+      "engineName": "webkit",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "catalogRevision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+      "routes": 7
+    }
+  ],
+  "screenshots_sha256": {
+    "3777-chromium-1280-dark-comparison.png": "b252228036c739dfa77356db1c63cd5c232cfb73ec2db5fe7e3117cfc206e4b4",
+    "3777-chromium-1280-dark-deprecation.png": "a3e190752cbdf2380b806af3cbf090166003a83987ea95cf4c143e73db137c14",
+    "3777-chromium-1280-light-comparison.png": "cd456e0c81e5533ddf46931929247982af87e06cdf78173facf6a7063054043b",
+    "3777-chromium-1280-light-deprecation.png": "c4a2b1d2a0c076a41037491aa099def6ccb902621302a2c404d3ec590e743f94",
+    "3777-webkit-320-dark-comparison.png": "7cf44cce3ed92a9c5bf3d2b5532433e81299704b3a80afe3cef057476dfff814",
+    "3777-webkit-320-dark-deprecation.png": "aed93e0edd919a6754ba96eddce91ec5f4ce6b329728083a567460a957728903",
+    "3777-webkit-320-light-comparison.png": "a353d0f4c334b858aa93588d2f3dc1015c14443ac119799de1bf2897e1f20877",
+    "3777-webkit-320-light-deprecation.png": "5eacf65eff6c1924ce083b75a8601acc1aa833b952fee714f483cf0d577abebe"
+  },
+  "staged_tar_http_seconds": [
+    0.377857,
+    0.009249,
+    0.008756
+  ],
+  "suites": {
+    "rails": {
+      "tests": 35,
+      "assertions": 362
+    },
+    "python": {
+      "tests": 38
+    },
+    "julia": {
+      "tests": 8
+    }
+  },
+  "published_current_passages": 900273,
+  "passage_observation": {
+    "catalog_revision": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0",
+    "current_exact_release_coordinates": 9016,
+    "current_kinds": {
+      "declaration": 180276,
+      "example": 113508,
+      "export": 26919,
+      "heading": 160291,
+      "paragraph": 419279
+    },
+    "current_ordinary_registry_uuids": 14542,
+    "current_ordinary_uuids": 8891,
+    "current_passages": 900273,
+    "current_pinned_github_passages": 624027,
+    "current_uuids": 9016,
+    "historical_non_yanked_passages": 1835,
+    "observed_at": "2026-12-11T05:00:03.749783+00:00",
+    "registered_non_yanked_passages": 902108,
+    "relation_bytes": 1008107520,
+    "stored_passages": 902108,
+    "refresh_status": "retained_after_measurement_failure"
+  },
+  "catalog_counts": {
+    "published_topic_pairs": 45,
+    "catalog_uuids": 44266,
+    "labeled_uuids": 4320,
+    "description_evidence_uuids": 1153,
+    "registered_uuids": 16538,
+    "labeled_registered_uuids": 4194,
+    "syntax_downstream_observations": 4,
+    "published_summaries": 31,
+    "exact_tagged_release_summaries": 6,
+    "recovered_public_origins": 13,
+    "new_uuids_over_1377v": 13,
+    "removed_uuids_over_1377v": 0,
+    "new_uuids_from_reviewed_registries": 13,
+    "unlabeled_uuids": 39946,
+    "unlabeled_registered_uuids": 12344
+  },
+  "full_registry_current_pending": 16536
+}

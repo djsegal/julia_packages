@@ -4,7 +4,10 @@ class AnalyticsController < ApplicationController
   # GET /analytics
   # GET /analytics.json
   def index
-    # @analytics = Analytic.all
+    counts = Ahoy::Visit.where.not(country: [nil, ""]).group(:country).count
+    @visits_by_country = counts.sort_by { |country, count| [-count, country] }
+    @page_views_by_day = Ahoy::Event.group_by_day(:time).count
+    @page_view_count = @page_views_by_day.values.sum
   end
 
   # GET /analytics/1

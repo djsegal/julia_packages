@@ -9,18 +9,28 @@
     <% end %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900">Compare packages</h1>
-  <% if @comparison_topic && @comparison.all? %>
+  <% if @guide_pairs %>
+    <nav aria-label="Pairs in this guide" class="mt-4 flex flex-wrap gap-3 text-sm text-indigo-700">
+      <% @guide_pairs.each do |pair| %>
+        <% url = @julia_version ? "#{pair[:url]}&#{{ julia_version: @julia_version }.to_query}" : pair[:url] %>
+        <%= link_to pair[:names].join(" and "), url, class: "underline" %>
+      <% end %>
+    </nav>
+  <% end %>
+  <% if @comparison_guide && @comparison.all? %>
     <details class="mt-4">
       <summary class="cursor-pointer text-sm font-medium text-indigo-700">Compare a different pair</summary>
   <% else %>
     <p class="mt-2 text-gray-700">Enter a package name, UUID, or path like /p/example.</p>
   <% end %>
-  <%= form_with url: compare_path, method: :get, class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
-    <%= form.hidden_field :topic, value: @comparison_topic.slug if @comparison_topic %>
+  <%= form_with url: compare_path, method: :get, local: true, class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
+    <%= form.hidden_field :topic, value: @comparison_guide if @comparison_guide %>
     <% %i[left right].each_with_index do |side, index| %>
+      <% selected = @comparison[index] %>
       <div class="min-w-0 flex-1 basis-52">
         <%= form.label side, "Package #{index + 1}", class: "mb-1 block text-sm font-medium" %>
-        <%= form.text_field side, value: @requested[index], required: true, maxlength: 200,
+        <%= form.hidden_field "#{side}_uuid", value: selected[:uuid] if selected && selected[:uuid] %>
+        <%= form.text_field side, value: selected&.fetch(:name) || @requested[index], required: true, maxlength: 200,
                             class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
       </div>
     <% end %>
@@ -29,10 +39,25 @@
       <%= form.text_field :task, value: @task, maxlength: 200,
                           class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
+    <div class="min-w-0 flex-1 basis-52">
+      <%= form.label :julia_version, "Julia runtime version (optional)", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :julia_version, value: @julia_version, placeholder: "1.10.8", pattern: '[0-9]+\.[0-9]+\.[0-9]+',
+                          class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+    </div>
     <%= form.submit "Compare", class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
   <% end %>
-  <% if @comparison_topic && @comparison.all? %>
+  <% if @comparison_guide && @comparison.all? %>
     </details>
+  <% end %>
+  <% if @comparison_guides.present? %>
+    <section class="mt-6" aria-labelledby="guided-comparisons">
+      <h2 id="guided-comparisons" class="text-xl font-semibold text-gray-900">Guided comparisons</h2>
+      <ul class="mt-2 space-y-2 text-sm text-indigo-700">
+        <% @comparison_guides.each do |guide| %>
+          <li><%= link_to guide.fetch(:title), guide.fetch(:url), class: "underline" %></li>
+        <% end %>
+      </ul>
+    </section>
   <% end %>
   <% @comparison.each_with_index do |package, index| %>
     <% if (choices = @comparison_choices[index]) %>
@@ -42,7 +67,7 @@
           <% values = @requested.dup %>
           <% values[index] = choice["uuid"] || "/p/#{choice['slug']}" %>
           <li><%= link_to [choice["name"], choice["repository_url"], choice["uuid"]].compact.join(" · "),
-                          compare_path(left: values[0], right: values[1], task: @task, topic: @comparison_topic&.slug),
+                          compare_path(left: values[0], right: values[1], task: @task, topic: @comparison_guide, julia_version: @julia_version),
                           class: "text-indigo-700 underline" %></li>
         <% end %>
       </ul>
@@ -78,7 +103,7 @@
                       <% end %>
                       <%= link_to "#{evidence["version"]} · #{evidence["path"]}:#{evidence["first_line"]}", evidence["url"],
                                   class: "mt-2 block break-all text-indigo-700 underline" %>
-                      <% if (proof = evidence["proof_lines"]) %>
+                      <% if (proof = evidence["proof_lines"]) && evidence["proof_source"] %>
                         <%= link_to "Release source, lines #{proof.join('–')}", evidence["proof_source"], class: "mt-1 block text-indigo-700 underline" %>
                       <% end %>
                     <% end %>
@@ -98,7 +123,8 @@
             "Shipped with Julia" => ->(p) { p.dig(:stdlib, "julia_version") || ("Separate installation" if @comparison.any? { |entry| entry[:stdlib] }) },
             "Selected registry version" => ->(p) { p[:latest_version] },
             "Repository subdirectory" => ->(p) { p[:subdir] },
-            "License declaration" => ->(p) { p[:license] unless p[:license] == "NOASSERTION" },
+            "Registry Julia compatibility" => ->(p) { render("catalog/julia_compatibility", checks: p[:julia_compatibility]) if @julia_version },
+            "License evidence" => ->(p) { render("catalog/license_evidence", license: p[:license_evidence]) },
             "Documentation" => ->(p) { link_to("Manual", p[:documentation], class: "text-indigo-700 underline") if p[:documentation] },
             "Homepage" => ->(p) { link_to("Project homepage", p[:homepage], class: "text-indigo-700 underline") if p[:homepage] },
             "Local build observation" => ->(p) { p[:build]&.then { |b| [b["version"], "Julia #{b["julia"]}", b["platform"],
@@ -120,7 +146,7 @@
         </tbody>
       </table>
     </div>
-    <%= link_to "Comparison JSON", "/api/v1/compare?#{request.query_parameters.slice('left', 'right', 'task', 'topic').to_query}",
+    <%= link_to "Comparison JSON", "/api/v1/compare?#{request.query_parameters.slice('left', 'right', 'left_uuid', 'right_uuid', 'task', 'topic', 'julia_version').to_query}",
                 class: "mt-4 inline-block text-sm text-indigo-700 underline" %>
   <% end %>
 </main>

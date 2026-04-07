@@ -1,0 +1,175 @@
+{
+  "after": {
+    "independent": {
+      "catalog_revision": "788be84f0623e44b867a28c0d16e7df5d6d69e599cad27c1ed14afff907a381c",
+      "holdout_sha256": "6c91551c1301204a170b38d66a9e792cf33c3bedd4363fbb2045482e17ce18aa",
+      "identity_controls": 3,
+      "identity_controls_passed": 3,
+      "max_ms": 1379.05,
+      "median_ms": 54.52,
+      "negative_controls": 2,
+      "negative_returns": 0,
+      "task_name_hits_top_five": 4,
+      "tasks": 8
+    },
+    "owner": {
+      "catalog_revision": "788be84f0623e44b867a28c0d16e7df5d6d69e599cad27c1ed14afff907a381c",
+      "holdout_sha256": "10191bcb54fc0d787398bd8bf400d8dbfe660f07f227fe9149ed6123f50a76ef",
+      "identity_controls": 4,
+      "identity_controls_passed": 4,
+      "max_ms": 1111.94,
+      "median_ms": 59.92,
+      "negative_controls": 2,
+      "negative_returns": 0,
+      "task_name_hits_top_five": 2,
+      "tasks": 12
+    }
+  },
+  "archive_passages": {
+    "inserted": 55422,
+    "observed": 158584,
+    "packages": 315
+  },
+  "before": {
+    "independent": {
+      "catalog_revision": "a3597e23798b3881bb82e0112dbb2188a4de17e3fe6a44b38ce66d684d37e00c",
+      "holdout_sha256": "6c91551c1301204a170b38d66a9e792cf33c3bedd4363fbb2045482e17ce18aa",
+      "identity_controls": 3,
+      "identity_controls_passed": 3,
+      "max_ms": 539.84,
+      "median_ms": 168.9,
+      "negative_controls": 2,
+      "negative_returns": 0,
+      "task_name_hits_top_five": 2,
+      "tasks": 8
+    },
+    "owner": {
+      "catalog_revision": "a3597e23798b3881bb82e0112dbb2188a4de17e3fe6a44b38ce66d684d37e00c",
+      "holdout_sha256": "10191bcb54fc0d787398bd8bf400d8dbfe660f07f227fe9149ed6123f50a76ef",
+      "identity_controls": 4,
+      "identity_controls_passed": 4,
+      "max_ms": 281.44,
+      "median_ms": 98.56,
+      "negative_controls": 2,
+      "negative_returns": 0,
+      "task_name_hits_top_five": 1,
+      "tasks": 12
+    }
+  },
+  "calibrations": {
+    "ranking-calibration.json": {
+      "baseline": {
+        "broader-search-holdout.tsv": {
+          "median_ms": 70.96,
+          "negative_returns": 0,
+          "task_name_hits_top_five": 2
+        },
+        "search-holdout.tsv": {
+          "median_ms": 39.64,
+          "negative_returns": 0,
+          "task_name_hits_top_five": 3
+        }
+      },
+      "wider_lexical": {
+        "broader-search-holdout.tsv": {
+          "median_ms": 56.91,
+          "negative_returns": 1,
+          "task_name_hits_top_five": 5
+        },
+        "search-holdout.tsv": {
+          "median_ms": 41.43,
+          "negative_returns": 2,
+          "task_name_hits_top_five": 3
+        }
+      }
+    },
+    "ranking-tightened.json": {
+      "baseline": {
+        "broader-search-holdout.tsv": {
+          "median_ms": 23.04,
+          "negative_returns": 0,
+          "task_name_hits_top_five": 2
+        },
+        "search-holdout.tsv": {
+          "median_ms": 24.42,
+          "negative_returns": 1,
+          "task_name_hits_top_five": 4
+        }
+      },
+      "tightened_lexical": {
+        "broader-search-holdout.tsv": {
+          "median_ms": 17.78,
+          "negative_returns": 0,
+          "task_name_hits_top_five": 2
+        },
+        "search-holdout.tsv": {
+          "median_ms": 17.06,
+          "negative_returns": 0,
+          "task_name_hits_top_five": 4
+        }
+      }
+    }
+  },
+  "initial_mirror_passages": {
+    "eligible": 8554,
+    "inserted": 58143,
+    "passages": 61762,
+    "selected": 750,
+    "states": {
+      "indexed": 749,
+      "no_passages": 1
+    },
+    "wall_seconds": 33.87146287500218
+  },
+  "julia_passage_locators_inserted": 722048,
+  "pinned_excerpt_checks": {
+    "GeometryOps": {
+      "blob": "ea075f426c7fc3938f978e1ff85d0845843d4285",
+      "first_line": 26,
+      "last_line": 34,
+      "path": "README.md",
+      "source": "https://github.com/JuliaGeo/GeometryOps.jl/blob/ecaa0d71cb9eb8a6cdfc17a6a21dc03270b232b3/README.md#L26-L34",
+      "tree": "b0d208d68332d90d632d9bb4303e0b55ca8fb13c",
+      "uuid": "3251bfac-6a57-4b6d-aa61-ac1fef2975ab"
+    },
+    "Hungarian": {
+      "blob": "5f172a3d65e55811d07f7fe7731f8edb27d9a3de",
+      "first_line": 27,
+      "last_line": 44,
+      "path": "README.md",
+      "source": "https://github.com/Gnimuc/Hungarian.jl/blob/76b232629869d10ab8b75ee58a1db57c8a61fdc9/README.md#L27-L44",
+      "tree": "4f84db415ccb0ea750b10738bfecdd55388fd1b6",
+      "uuid": "e91730f6-4275-51fb-a7a0-7064cfbd3b39"
+    },
+    "JSON": {
+      "blob": "67e5654f24157bab05970f1de7cfbac4fd1f9045",
+      "first_line": 150,
+      "last_line": 166,
+      "path": "docs/src/reading.md",
+      "source": "https://storage.julialang.net/package/682c06a0-de6a-54ab-a142-c8b1cf79cde6/06d90f699285d055e34f0b014636a75a17ff2252",
+      "tree": "06d90f699285d055e34f0b014636a75a17ff2252",
+      "uuid": "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+    },
+    "LombScargle": {
+      "blob": "837e96b8dd248750955260d5795d3403e6cc499b",
+      "first_line": 134,
+      "last_line": 162,
+      "path": "README.md",
+      "source": "https://github.com/JuliaAstro/LombScargle.jl/blob/5d93ed93233972bd9bcfb3558abb916cf2a7f2ad/README.md#L134-L162",
+      "tree": "d64a0ce7539181136a85fd8fe4f42626387f0f26",
+      "uuid": "fc60dff9-86e7-5f2f-a8a0-edeadbb75bd9"
+    }
+  },
+  "remaining_mirror_passages": {
+    "eligible": 7829,
+    "inserted": 608483,
+    "passages": 626727,
+    "selected": 7829,
+    "states": {
+      "indexed": 7780,
+      "missing_tree_object": 23,
+      "no_passages": 26
+    },
+    "wall_seconds": 461.4718422090082
+  }
+}

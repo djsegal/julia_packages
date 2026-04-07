@@ -1,0 +1,16 @@
+intent	query	useful_any_of	claim
+io	read Arrow IPC via a memory-mapped buffer with no data copies	Arrow	Opening the input reuses the bytes, with no separate data allocation.
+io	parse semicolon-delimited input with caller-supplied element types	CSV,CSVFiles	The read accepts an explicit per-column type and delimiter.
+statistics	assign categories with a bagged forest classifier	DecisionTree,BetaML,MLJDecisionTreeInterface	Train a classification forest and apply it to a point.
+statistics	predict monthly passenger counts after seasonal ARIMA filtering	StateSpaceModels,Forecast	Fit seasonal ARIMA with distinct orders and obtain a forecast.
+statistics	draw a weighted random subset without reusing an element	StatsBase	Use weighted sampling without replacement in the same API.
+numerics	compute an adaptive Gauss–Kronrod definite integral	QuadGK	Integrate an integrand between finite endpoints using adaptive quadrature.
+numerics	derive the matrix of first derivatives for a vector-valued function	ForwardDiff	Jacobian examples use vector-valued functions.
+environment	compute seawater density from temperature and salinity using TEOS-10	GibbsSeaWater,OceanRasterConversions,PhysOcean	Use the required inputs with the thermodynamic convention.
+scientific	parse XML VOTable records from an astronomy catalog	VOTables	Deserialize the XML table representation.
+negative	measure redshift with a stack of dryer sheets		Abstain on operational evidence.
+negative	decrypt granite density using a cappuccino stencil		Abstain on operational evidence.
+identity	DecisionTree.jl	DecisionTree	Resolve exact package identity.
+punctuation	DecisionTree.build_forest	DecisionTree	Lead with current upstream definition or docs.
+punctuation	ForwardDiff.jacobian	ForwardDiff	Lead with current upstream definition or docs.
+punctuation	DataFrames.select!	DataFrames	Preserve the mutating symbol.

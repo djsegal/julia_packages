@@ -1,0 +1,17 @@
+intent	query	topic	expected	claim
+scoped positive	data frame	interactive-plotting	PlotlyJS,VegaLite	A documented plot receives a DataFrame as its input.
+diagnostic	resample raster to a sinusoidal coordinate reference system		Rasters	Resample with an explicit sinusoidal CRS.
+diagnostic	fill missing non-numeric array values with the most frequent category		Impute	Replace missing nonnumeric values with their mode.
+positive	construct a sparse block diagonal matrix from matrix blocks		BlockDiagonals	Construct from blocks and retain block diagonal structure and sparsity.
+positive	calculate a kernel density estimate with a fixed bandwidth		KernelDensity	Estimate density with a user-specified bandwidth.
+positive	compute Gaussian quadrature nodes and weights on the unit interval		FastGaussQuadrature,QuadGK	Produce Gaussian nodes and weights on the unit interval or show its explicit rescaling.
+positive	build a regular interpolation over a grid and extrapolate flat outside the domain		Interpolations	Build a grid interpolation and choose flat extrapolation.
+positive	read a compressed MAT file and return a named variable		MAT	Read a named variable from a compressed MATLAB file.
+positive	solve a least squares problem with nonnegative coefficients		NonNegLeastSquares,NNLS,JuMP	Solve least squares with a nonnegativity constraint.
+negative	render a Julia plot by converting the smell of rain into irrational privileges			Abstain on operational evidence.
+negative	reverse quantum zip codes in a square root of Tuesday			Abstain on operational evidence.
+qualified	Impute.defaultstats		Impute	Exact package named documentation and corroborating mode rule.
+qualified	Rasters.resample		Rasters	Exact package symbol with registered release evidence.
+operator	Base.:*		LinearAlgebra	Manual extension attribution retains the Base operator.
+claim	FractalsExplorer		SOAD	Exact disputed identity and direct claim navigation.
+manual	CairoMakie.jl		CairoMakie	Exact registered subproject and a scoped official manual.

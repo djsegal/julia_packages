@@ -44,6 +44,7 @@
     <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
     <%= stylesheet_link_tag 'tailwind' %>
     <%= javascript_include_tag 'catalog' %>
+    <%= yield :head %>
     <%= favicon_link_tag '/julia.ico' %>
 
   </head>

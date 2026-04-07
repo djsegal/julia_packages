@@ -3,13 +3,30 @@
   <% if show_title %>
     <h2 class="font-semibold"><%= link_to "#{locator['name']} #{locator['version']}", evidence_path(passage.id), class: "text-indigo-700 underline" %></h2>
   <% end %>
-  <% if %w[heading paragraph].include?(passage.kind) %>
+  <p class="mt-1 text-sm text-gray-700"><%= passage.evidence_role.humanize %></p>
+  <% if %w[heading paragraph].include?(passage.evidence_kind) %>
     <p class="my-3 break-words whitespace-pre-wrap"><%= passage.excerpt %></p>
   <% else %>
-    <pre class="my-3 overflow-x-auto rounded-lg bg-gray-950 p-3 text-sm text-gray-100"><code><%= passage.excerpt %></code></pre>
+    <pre class="my-3 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 p-3 text-sm text-gray-100"><code><%= passage.excerpt %></code></pre>
   <% end %>
   <p class="break-words text-sm text-gray-700">
-    <%= link_to locator["commit"] ? "Pinned file" : "Package-server tree", locator["source"], class: "text-indigo-700 underline" %>
+    <% if (source = passage.public_source) %>
+      <%= link_to passage.source_scope == "pinned_forge_file" ? "Pinned file" : "Verified release archive",
+                  source, class: "text-indigo-700 underline" %>
+    <% else %>
+      <span>Exact release locator</span>
+    <% end %>
     · <code><%= locator["path"] %></code> · lines <%= locator["first_line"] %>–<%= locator["last_line"] %>
+    <% unless source %>
+      · Tree <code class="break-all"><%= passage.tree %></code>
+      · Blob <code class="break-all"><%= locator["blob"] %></code>
+    <% end %>
+    <% if locator.key?("start_byte") %>
+      · UTF-8 byte span [<%= locator["start_byte"] %>, <%= locator["end_byte"] %>)
+    <% end %>
+    <% if locator["registry"] && locator["version"] %>
+      · <%= link_to "Release details", package_release_path(uuid: passage.package_uuid, registry: locator["registry"],
+                     version: locator["version"], tree: passage.tree), class: "text-indigo-700 underline" %>
+    <% end %>
   </p>
 </li>

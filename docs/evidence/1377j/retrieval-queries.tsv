@@ -1,0 +1,25 @@
+intent	query	useful_any_of	cohort
+task	assemble an unstructured-grid finite element method for a Poisson equation	Gridap,Ferrite	intake-replay
+task	read parquet files partitioned into directories	Parquet,Parquet2	intake-replay
+task	solve a convex optimization problem using disciplined convex programming	Convex	intake-replay
+task	build and optimize a phylogenetic network with hybridization	PhyloNetworks	intake-replay
+task	interpolate a gridded field at irregular coordinates	Interpolations	intake-replay
+task	write compressed video frames to an MP4 file	VideoIO,FFMPEG	intake-replay
+symbol	LinearAlgebra.cholesky	LinearAlgebra	intake-replay
+symbol	SparseArrays.sparse	SparseArrays	intake-replay
+symbol	TOML.parse	TOML	intake-replay
+symbol	Dates.DateTime	Dates	intake-replay
+symbol	ForwardDiff.jacobian	ForwardDiff	intake-replay
+symbol	NCDatasets.defVar	NCDatasets	intake-replay
+abstention	SparseArrays.unproved_symbol_1377j_probe		intake-replay
+task	estimate effective sample size for correlated MCMC chains	MCMCDiagnosticTools	held-out
+task	compute weighted betweenness centrality of nodes in a graph	Graphs	held-out
+task	map a point from latitude and longitude to a projected coordinate reference system	Proj	held-out
+task	extract an isosurface from a scalar volume using marching cubes	MarchingCubes,Meshing	held-out
+task	compute eigenvalues of a large sparse nonsymmetric matrix	Arpack,KrylovKit,ArnoldiMethod	held-out
+symbol	JuMP.@variable	JuMP	held-out
+symbol	LinearAlgebra.factorize	LinearAlgebra	held-out
+symbol	Makie.scatter	Makie	held-out
+symbol	Tables.rows	Tables	held-out
+symbol	Dates.format	Dates	held-out
+symbol	CRC32c.crc32c	CRC32c	held-out

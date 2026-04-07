@@ -1,0 +1,60 @@
+<% content_for :page_title, "#{@package.name} #{@version} dependents" %>
+<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+  <nav aria-label="Release navigation" class="mb-5 flex flex-wrap gap-4 text-sm">
+    <%= link_to "Back to release", package_release_path(@release_params), class: "text-indigo-700 underline" %>
+    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 underline" %>
+    <%= link_to "Dependent JSON", api_release_dependents_path(@release_params.merge(request.query_parameters.symbolize_keys.slice(:symbol, :after, :snapshot))),
+                class: "text-indigo-700 underline" %>
+  </nav>
+  <h1 class="text-3xl font-semibold text-gray-900"><%= @package.name %> <%= @version %> dependents</h1>
+  <p class="mt-2 text-sm text-gray-700"><%= @registration.dig("registry", "name") %> registry · Git tree
+    <code class="break-all"><%= @tree %></code>
+  </p>
+  <p class="mt-3 text-gray-700">One non-yanked release per package in this registry. The selected version falls within its recorded dependency bounds. Resolver and downstream test results are unmeasured.</p>
+
+  <%= form_with url: release_dependents_path(@release_params.except(:tree)), method: :get, local: true,
+                class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
+    <%= form.hidden_field :tree, value: @tree %>
+    <div class="min-w-0 max-w-full">
+      <%= form.label :symbol, "Qualified symbol (optional)", class: "block text-sm font-medium" %>
+      <%= form.text_field :symbol, value: @symbol, placeholder: "#{@package.name}.method", maxlength: 200, size: 24,
+                          class: "max-w-full rounded-md border bg-white px-3 py-2" %>
+    </div>
+    <%= form.submit "Find dependents", class: "rounded-md bg-indigo-600 px-4 py-2 text-white" %>
+  <% end %>
+
+  <section aria-labelledby="dependent-results">
+    <h2 id="dependent-results" class="text-xl font-semibold text-gray-900"><%= @symbol ? "Recorded static uses" : "Recorded dependency declarations" %></h2>
+    <% if @page[:rows].empty? %>
+      <p class="mt-3 text-gray-700"><%= @symbol ? "No indexed static uses matched this symbol and release context." : "No recorded dependency bounds matched this release context." %></p>
+    <% else %>
+      <% if @symbol %>
+        <p class="mt-2 text-gray-700">These excerpts show code in the named downstream tree. The registry bounds allow the selected dependency version.</p>
+      <% end %>
+      <ul class="mt-3 divide-y divide-list-divider rounded-lg border border-panel-boundary">
+        <% @page[:rows].each do |row| %>
+          <li class="p-4">
+            <h3 class="font-semibold"><%= link_to "#{row[:name]} #{row[:version]}",
+                  package_release_path(row.slice(:uuid, :registry, :version, :tree)), class: "text-indigo-700 underline" %></h3>
+            <% row[:declarations].each do |claim| %>
+              <p class="mt-1 break-words text-sm text-gray-700"><%= claim[:kind].capitalize %> dependency ·
+                <%= claim[:name] %> <%= claim[:compatibility].flat_map { |bound| Array(bound[:value]) }.uniq.join(", ") %></p>
+            <% end %>
+            <% row[:static_uses].each_with_index do |use, index| %>
+              <% id = "static-use-#{row[:uuid]}-#{index}" %>
+              <div class="mt-3">
+                <p class="break-all text-sm"><%= use["observation"].humanize %> ·
+                  <%= link_to "#{use['path']}:#{use['line']}", use["source"], class: "text-indigo-700 underline" %></p>
+                <pre class="mt-1 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="<%= id %>"><%= use["excerpt"] %></code></pre>
+                <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="<%= id %>">Copy excerpt from <%= use["path"] %>, line <%= use["line"] %></button>
+              </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <% if @next_params %>
+      <%= link_to "Next dependents", release_dependents_path(@next_params), rel: "next", class: "mt-4 inline-block text-indigo-700 underline" %>
+    <% end %>
+  </section>
+</main>

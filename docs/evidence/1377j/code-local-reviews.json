@@ -1,0 +1,66 @@
+[
+  {
+    "repository": "https://github.com/AlgebraicJulia/Decapodes.jl",
+    "subdir": "benchmarks",
+    "commit": "13c6d4525d61e07c30f54fa9d954268f725280bf",
+    "name": "benchmarks",
+    "uuid": "b465d61d-1350-4ef5-9abc-112f9dc9b757",
+    "project_blob": "ff6d9d4672bc0d7afe1c0ec56b4f19178347ddb7",
+    "project_file": "Project.toml",
+    "module_file": "src/benchmarks.jl",
+    "module_blob": "a998789c0b1fcda1bc8fee95e68f656cd69e07d0",
+    "status": "new_uuid_scope_review",
+    "disposition": "repository_benchmark_environment",
+    "evidence": [
+      {
+        "path": "benchmarks/README.md",
+        "blob": "03d0baff19873213da96a430f2168d35af4f8f2e",
+        "lines": [
+          3,
+          10
+        ]
+      },
+      {
+        "path": "benchmarks/src/benchmarks.jl",
+        "blob": "a998789c0b1fcda1bc8fee95e68f656cd69e07d0",
+        "lines": [
+          1,
+          9
+        ]
+      }
+    ],
+    "rationale": "The package-local instructions describe reproducing the repository benchmark workload. The module supplies benchmark script helpers."
+  },
+  {
+    "repository": "https://github.com/JuliaConcurrent/Historic.jl",
+    "subdir": "lib/HistoricAnalysis",
+    "commit": "e212319016f145bbd9fc136fac21a5a18ce4ffa4",
+    "name": "HistoricAnalysis",
+    "uuid": "6d5d2b36-a120-4599-9422-7151c3bea3cf",
+    "project_blob": "eb527dcfb1f0368667b5316972b1727477f71d78",
+    "project_file": "Project.toml",
+    "module_file": "src/HistoricAnalysis.jl",
+    "module_blob": "7502abfdb654d71c6ce3e6f40a1eac61b92fdde1",
+    "status": "new_uuid_scope_review",
+    "disposition": "portable_unregistered_package",
+    "evidence": [
+      {
+        "path": "lib/HistoricAnalysis/Project.toml",
+        "blob": "eb527dcfb1f0368667b5316972b1727477f71d78",
+        "lines": [
+          1,
+          12
+        ]
+      },
+      {
+        "path": "lib/HistoricAnalysis/src/HistoricAnalysis.jl",
+        "blob": "7502abfdb654d71c6ce3e6f40a1eac61b92fdde1",
+        "lines": [
+          1,
+          18
+        ]
+      }
+    ],
+    "rationale": "A separate library subdirectory declares dependencies and Julia compatibility. Its module supplies analysis of Historic event records."
+  }
+]

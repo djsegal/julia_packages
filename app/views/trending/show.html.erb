@@ -36,7 +36,7 @@
 
       <section class="mx-auto max-w-7xl px-4 pb-4 sm:px-6 md:px-8" aria-label="Request rankings">
         <nav class="flex flex-wrap gap-2" aria-label="Request ranking">
-          <% ranking_filters = request.query_parameters.except("view", "sort", "order", "page") %>
+          <% ranking_filters = package_navigation_params.except("view", "sort", "order") %>
           <% rising = request.path != root_path && params[:view] != "requests" %>
           <%= link_to "Trending", trending_path(ranking_filters), class: class_names("cs-tab", "cs-active" => rising), aria: { current: ("page" if rising) } %>
           <%= link_to "Most requested", trending_path(ranking_filters.merge("view" => "requests")), class: class_names("cs-tab", "cs-active" => !rising), aria: { current: ("page" unless rising) } %>

@@ -2,14 +2,7 @@ require "uri"
 
 module PackagesHelper
   def ordered_registry_versions(versions)
-    versions.sort_by do |version|
-      base, build = version.split("+", 2)
-      components = build.to_s.split(".").map do |component|
-        number = Integer(component, exception: false)
-        number ? [0, number] : [1, component]
-      end
-      [Gem::Version.new(base), components]
-    end.reverse
+    RegistryRelease.ordered_versions(versions)
   end
 
   def package_readme(package)

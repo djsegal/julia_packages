@@ -1,0 +1,42 @@
+{
+  "julia": "1.13.5",
+  "julia_runtime_commit": "f7631d187504626452bee31f4609bbd0ffbcad16",
+  "platform": "arm64-apple-darwin27.2.0",
+  "load_path": [
+    "@stdlib"
+  ],
+  "julia_threads": 1,
+  "openblas_threads": 1,
+  "script_sha256": "d23d61aa508a6f48072c6b8b425497fcf6a978e6d9fd8762b1c071ed0826d20a",
+  "output_sha256": "06c0ce0a813dc24ce2663d5241f412b53fe0672cf16d20ba19379b0b3f59bfd5",
+  "examples": [
+    {
+      "package": "LinearAlgebra",
+      "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+      "module_blob": "aa96ce5659e9b531668df9ac326581dd8ff1f25b",
+      "manual": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/",
+      "name": "Solve a symmetric linear system",
+      "observed_result": 0.0
+    },
+    {
+      "package": "SparseArrays",
+      "uuid": "2f01184e-e22b-5df5-ae63-d93ebab69eaf",
+      "module_blob": "4ed461c2fdc4fe8cceae481a6be3f898956d42d9",
+      "manual": "https://docs.julialang.org/en/v1.13/stdlib/SparseArrays/",
+      "name": "Multiply a sparse adjacency matrix",
+      "observed_result": [
+        12,
+        52,
+        0
+      ]
+    },
+    {
+      "package": "TOML",
+      "uuid": "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+      "module_blob": "3220236d895405a7823a086070b4e0c51ebc3bb5",
+      "manual": "https://docs.julialang.org/en/v1.13/stdlib/TOML/",
+      "name": "Round-trip a TOML document",
+      "observed_result": 8
+    }
+  ]
+}

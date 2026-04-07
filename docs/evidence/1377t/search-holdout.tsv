@@ -1,0 +1,17 @@
+intent	query	topic	expected	claim
+scoped positive	data frame	interactive-plotting	PlotlyJS,VegaLite	A documented plot with a DataFrame passed as data.
+positive	read a WAV file and return the sampling rate		WAV	Load the audio file and return its sample rate.
+positive	compute shortest paths with negative edge weights		Graphs	A shortest-path algorithm that permits negative edge weights.
+positive	differentiate a complex function using Wirtinger derivatives		ChainRulesCore,Zygote	Complex differentiation with both Wirtinger components or equivalent real partials.
+positive	convert a sparse matrix to compressed sparse row storage		SparseMatricesCSR,SuiteSparseGraphBLAS	Conversion of an existing sparse matrix to CSR.
+positive	extract raster values at geographic point coordinates		Rasters,ArchGDAL	Sample raster values at supplied geographic coordinates.
+positive	fit a censored survival regression		Survival,CoxModels,SnpArrays	Fit a regression model on censored survival observations.
+positive	write a HDF5 dataset with gzip compression		HDF5	Write the dataset and set gzip, deflate, or the equivalent HDF5 compression filter.
+negative	sort the color of Tuesday using hexadecimal dreams			Abstain on operational evidence.
+negative	upload handwritten notes into a matrix eigenvalue			Abstain on operational evidence.
+identity	Example.jl		Example	Exact canonical identity.
+claim	FractalsExplorer		SOAD	Exact claimed spelling and a stable source-claims link for its disputed UUID.
+claim	HiTechCloudTools		SOAD	Exact claimed spelling for the same disputed UUID.
+qualified	Tables.rows		Tables	Exact release documentation or declaration.
+qualified	Dates.format		Dates	Official Julia namespace with overloads.
+operator	Base.:*		LinearAlgebra	Manual extension attribution retains the Base operator.

@@ -1,28 +1,16 @@
 require("@rails/ujs").start()
 
 require("turbolinks").start()
-require("@rails/activestorage").start()
-require("../channels")
 
 import $ from 'jquery';
 window.jQuery = $;
 window.$ = $;
 
 require("alpinejs")
-require("jquery-ui-dist/jquery-ui")
 
-require("./monthpicker")
-
-import tippy from "tippy.js";
-window.tippy = tippy;
-
-require("chartkick/chart.js")
-
-import { autocompleteCategorySearch } from '../javascripts/autocomplete_categories.js';
 import './package_jump.js';
 
 $(document).on("turbolinks:load", function () {
-  autocompleteCategorySearch();
   if (navigator.clipboard) {
     document.querySelectorAll("[data-copy-command]").forEach(button => { button.hidden = false; });
   }

@@ -1,0 +1,137 @@
+{
+  "browser": [
+    {
+      "accessibility": "axe passed",
+      "clipboard": "verified",
+      "colorScheme": "light",
+      "deepLink": "passed",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "clipboard": "verified",
+      "colorScheme": "dark",
+      "deepLink": "passed",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "width": 1280
+    },
+    {
+      "accessibility": "axe passed",
+      "clipboard": "manual selection",
+      "colorScheme": "light",
+      "deepLink": "passed",
+      "engine": "chromium",
+      "javaScriptEnabled": true,
+      "width": 320
+    },
+    {
+      "accessibility": "browser controls",
+      "clipboard": "manual selection",
+      "colorScheme": "dark",
+      "deepLink": "passed",
+      "engine": "webkit",
+      "javaScriptEnabled": false,
+      "width": 320
+    }
+  ],
+  "catalog": "eb85c2a7297145e385bd2de9ae3decd7531e2f91bb93bad6e8e75e6f5fb7864a",
+  "catalog_bundle_gzip_bytes": 55339,
+  "dependents": {
+    "pages": {
+      "median_ms": 25.35,
+      "p95_ms": 174.29,
+      "requests": 29
+    },
+    "symbol_controls": 13,
+    "symbol_latency": {
+      "median_ms": 2.24,
+      "p95_ms": 3.79,
+      "requests": 13
+    },
+    "unique_tables_rows": 572,
+    "verified_static_locators": 8
+  },
+  "label_holdout": {
+    "all_reference_pairs": 46,
+    "extra_pairs": 0,
+    "matched_packaging_pairs": 1,
+    "matched_pairs": 1,
+    "supported_packages": 23,
+    "unresolved_evidence_or_scope": 4
+  },
+  "preview_cutover": {
+    "after_catalog": "5ae53760d512799291d4363de305727ae364b01b31655f69f795bd9c47ea31b9",
+    "app": "ece2674f06ff39b09c926d9166c98d6abb39a6b3",
+    "before_catalog": "5ae53760d512799291d4363de305727ae364b01b31655f69f795bd9c47ea31b9",
+    "pid": 70449,
+    "prior_app": "39760259739bc2a4653cc68d0d7d677d3f4803f3",
+    "prior_pid": 63362,
+    "seconds": 4.357
+  },
+  "search": {
+    "abstention": true,
+    "responses": [
+      {
+        "query": "group tabular rows by keys and calculate a summary per group",
+        "top_five": [
+          "OptiMode"
+        ]
+      },
+      {
+        "query": "read a delimited table with a caller-provided explicit column type",
+        "top_five": []
+      },
+      {
+        "query": "evaluate a one-dimensional definite integral using adaptive Gauss\u2013Kronrod quadrature",
+        "top_five": []
+      },
+      {
+        "query": "calculate vector-valued derivatives as a Jacobian using dual numbers",
+        "top_five": []
+      },
+      {
+        "query": "perform weighted sampling without replacement from a collection",
+        "top_five": [
+          "TextSearch",
+          "FeatureScreening",
+          "Cascade",
+          "KernelLux",
+          "ChebyshevHelmoltzSolvers"
+        ]
+      },
+      {
+        "query": "read Apache Arrow columns without copying the backing bytes",
+        "top_five": [
+          "DataStrings",
+          "EpiDataKit"
+        ]
+      },
+      {
+        "query": "define a custom table that exposes rows to Julia consumers",
+        "top_five": [
+          "ChunkedCSV",
+          "Stonks",
+          "OptiMode",
+          "PotentialFrameWork"
+        ]
+      },
+      {
+        "query": "find a catalog API that verifies quantum teleportation on a toaster",
+        "top_five": []
+      }
+    ],
+    "task_top_five": 0,
+    "tasks": 7
+  },
+  "tests": {
+    "julia_assertions": 8,
+    "python": 25,
+    "rails": {
+      "assertions": 191,
+      "runs": 24
+    }
+  }
+}

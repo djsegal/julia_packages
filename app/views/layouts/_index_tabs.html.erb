@@ -1,6 +1,5 @@
 <%
-  filters = params.permit(:search, :s, :depender, :dependee, :min_stars, :since, :depth,
-                          :registered, :registration, :topic, :build, :view).to_h.compact_blank
+  filters = package_navigation_params.except("sort", "order")
   sort_options = [["Stargazers", "stars"], ["Alphabetical", "name"], ["Updated", "updated"], ["Created", "created"]]
   default_option = if package_query.present?
     ["Relevance", ""]

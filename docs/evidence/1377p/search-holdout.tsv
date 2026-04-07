@@ -1,0 +1,18 @@
+intent	query	useful_any_of	claim
+io	memory map an Arrow file and get views over its bytes	Arrow	Read using memory mapped storage without allocating a separate data copy.
+io	load delimited columns using an explicit schema	CSV,CSVFiles	Set column types while reading delimited input.
+statistics	draw weighted observations without replacement	StatsBase	Unequal weights and no replacement in the same sampling operation.
+statistics	forecast a seasonal series with ordinary and seasonal differencing orders	StateSpaceModels,Forecast	Both differencing orders appear in a seasonal forecasting example.
+statistics	classify feature vectors using a forest of randomized trees	DecisionTree,MLJDecisionTreeInterface,MLJ,BetaML	Use an ensemble for classification.
+numerics	automatic differentiation to get the Jacobian of a vector-valued map	ForwardDiff	Return a Jacobian for a vector-valued function.
+numerics	adaptive quadrature on a finite interval	QuadGK,HCubature,Integrals	Adaptive integration over finite endpoints.
+scientific	finite element Poisson solve on a mesh	Gridap,FinEtools,Ferrite	A mesh and finite element Poisson formulation in one example.
+scientific	encode sequential images into a compressed video stream	VideoIO,FFMPEG,Makie	Encode the supplied frames to a video.
+identity	Arrow.jl	Arrow	Exact canonical identity.
+identity	DataFrames	DataFrames	Exact canonical identity.
+punctuation	Tables.rows	Tables	Current upstream definition or docs before downstream methods.
+punctuation	StatsBase.sample	StatsBase	Current upstream definition or docs before downstream methods.
+punctuation	CSV.File	CSV	Current namespace definition.
+punctuation	@enum	Base	Macro punctuation remains meaningful.
+negative	measure neutrino flavor in a sourdough starter		Abstain on operational evidence.
+negative	calibrate a stuffed llama as an atomic clock		Abstain on operational evidence.

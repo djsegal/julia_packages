@@ -1,0 +1,129 @@
+{
+  "registry_inventory": "registry-current/02d6cda8ccc781a36f6b0274510d43371af96c31/registry.jsonl",
+  "proved_fixture_registry_uuids": [
+    "86ba33be-7049-4085-81d3-e6c7c1095232",
+    "ab055220-d7a8-4af6-9225-0ac239db595f",
+    "d01b86c3-3268-4937-b47e-17f00b7a64c1",
+    "f4feee08-f972-4f20-bf02-2b154da61742",
+    "f7454266-67da-11ea-294d-95bb4ec108e3",
+    "f74acf88-67da-11ea-1887-1f281e176337"
+  ],
+  "raw": {
+    "identity": 16422,
+    "claims": 22672,
+    "multi_registry": 6180
+  },
+  "exclude_fixture_claims": {
+    "identity": 16416,
+    "claims": 16598,
+    "multi_registry": 174
+  },
+  "sole_fixture_registry_identities": [
+    {
+      "name": "Foo",
+      "uuid": "ac29586c-a683-11e9-2825-255c508e5462"
+    },
+    {
+      "name": "Bar",
+      "uuid": "f73876a8-a683-11e9-3353-27bcedd920b0"
+    },
+    {
+      "name": "HelloWorld",
+      "uuid": "52523ca6-5629-4d1c-9198-fa6f7fce26dd"
+    },
+    {
+      "name": "PkgDebugPkgB",
+      "uuid": "0964fe9f-8940-4aac-95dd-e092a7137023"
+    },
+    {
+      "name": "PkgDebugPkgA",
+      "uuid": "621084bb-f1a1-45e5-9057-22828cfd6aaa"
+    },
+    {
+      "name": "TestPackage",
+      "uuid": "f96ef79c-9624-42ef-94ca-9c037a44f2be"
+    }
+  ],
+  "authority": [
+    {
+      "registry_uuid": "ab055220-d7a8-4af6-9225-0ac239db595f",
+      "archive": "barche--TestRegistry-6ed0fd099012f0de55bbb6903d6737f3e9084968.tar.gz",
+      "sha256": "e66d157f587d455b561542f2dd85c9f72f0c21a982597565b819ef3bfac398c8",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 6067,
+      "disposition": "confirmed_fixture_authority",
+      "rationale": "Registry.toml declares the testing purpose and the inventory is largely shared with General."
+    },
+    {
+      "registry_uuid": "e552e162-ce81-4602-898c-f3edd3480370",
+      "archive": "barche--CxxWrapTestRegistry-0cf11c81ad6a2ce5160ebd18974ae05c9aac4520.tar.gz",
+      "sha256": "e634b1bea89b5f76fae438c12a74d1c708987be7799d1143ff69da2acde641be",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 4,
+      "disposition": "review_experimental",
+      "rationale": "Registry.toml describes experimental CxxWrap artifact packages. Preserve until package scope is reviewed."
+    },
+    {
+      "registry_uuid": "86ba33be-7049-4085-81d3-e6c7c1095232",
+      "archive": "GunnarFarneback--TestRegistry-1d959883680ff5f29e9df1aca17511ed78093f3c.tar.gz",
+      "sha256": "8376f20ed2d917612d8146a76d3d106d07e4e4f803285aad6ef7e17b083ccb38",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 2,
+      "disposition": "confirmed_fixture_authority",
+      "rationale": "Registry.toml declares testing-only scope, and the archive README uses Foo and Bar as examples."
+    },
+    {
+      "registry_uuid": "ec6f4f83-44bb-4add-9140-81b2ea6879fc",
+      "archive": "SimeonEhrig--GitLabCIRegistry-1a205e29bae62a6402825397ed310f50e11c4c00.tar.gz",
+      "sha256": "85e4d0cced78d7aabdc2a076706494e0ddc68309fddc25a77114d533e8f33ba3",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 4,
+      "disposition": "review_ci_scope",
+      "rationale": "Registry name indicates GitLab CI. Establish package scope from the package roots."
+    },
+    {
+      "registry_uuid": "f4feee08-f972-4f20-bf02-2b154da61742",
+      "archive": "dustpancake--test-registry-c451839f4dd7693c49f508b48fb89b554be7c2fc.tar.gz",
+      "sha256": "03487b19dc00951e2cd6a853035161db563a3a8d835ae94c014452bc6fce03e9",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 1,
+      "disposition": "confirmed_fixture_authority",
+      "rationale": "Registry.toml declares test scope and its sole package points to the test-target repository."
+    },
+    {
+      "registry_uuid": "d01b86c3-3268-4937-b47e-17f00b7a64c1",
+      "archive": "goerz-testing--TestingRegistry-972e5d34def86b94141ef1bdcda9f65ad27d65e7.tar.gz",
+      "sha256": "68325657e3665d8cdcc1bb9ae361a09bf9564116494a760fa42f19e962e79621",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 2,
+      "disposition": "confirmed_fixture_authority",
+      "rationale": "Registry.toml documents testing and the two identities are the PkgDebug sample packages."
+    },
+    {
+      "registry_uuid": "f7454266-67da-11ea-294d-95bb4ec108e3",
+      "archive": "j-fu--TestRegistryA-c2b6f7478bef4486ccc8ef14ea7304dd2505863d.tar.gz",
+      "sha256": "5130dd642c4477deddcd842ff227b1f32e3ab1af8a3ae9ae53928a27e71d3f6e",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 1,
+      "disposition": "confirmed_fixture_authority",
+      "rationale": "Registry.toml identifies the first multiregistry test fixture and its only package is TestPackage."
+    },
+    {
+      "registry_uuid": "f74acf88-67da-11ea-1887-1f281e176337",
+      "archive": "j-fu--TestRegistryB-ddced3ed16fd7a215b6408af2c524dc57346e7f1.tar.gz",
+      "sha256": "6479816121c8435ba0c8e48085065f8a73917db793c1949e5462f2261d6b500c",
+      "archive_verified": true,
+      "locator": "Registry.toml",
+      "observed_package_claims": 1,
+      "disposition": "confirmed_fixture_authority",
+      "rationale": "Registry.toml identifies the second multiregistry test fixture and its only package is TestPackage."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+intent	query	useful_any_of
+task	read CSV rows with quoted delimiters	CSV,DelimitedFiles
+task	write an HTTP request with custom headers and body	HTTP,Downloads
+task	look up ranges in an interval tree	IntervalTrees,DataStructures
+task	find an approximate minimum of a noisy black box function	BlackBoxOptim,Optim,NLopt
+task	estimate a probability density using kernel smoothing	KernelDensity,KernelDensityEstimate
+task	convert a physical quantity between compatible measurement units	Unitful,DynamicQuantities
+task	compute the Fourier transform of a sampled time signal	FFTW,DSP,AbstractFFTs
+task	write a dataframe to an Arrow IPC stream	Arrow
+symbol	CSV.File	CSV
+symbol	Graphs.connected_components	Graphs,LightGraphs
+symbol	HTTP.request	HTTP
+abstention	Graphs.unproved_symbol_1377l_probe	

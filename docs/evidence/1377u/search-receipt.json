@@ -1,0 +1,890 @@
+{
+  "snapshot": "d739ba16b4be9d06b4ec574c3e5ae84712ff42ed145a3457052f9f4dbad8df25",
+  "results": [
+    {
+      "intent": "scoped positive",
+      "query": "data frame",
+      "topic": "interactive-plotting",
+      "expected": "PlotlyJS,VegaLite",
+      "claim": "A documented plot receives a DataFrame as its input.",
+      "median_ms": 37.3,
+      "ms": [
+        48.9,
+        30.5,
+        37.3
+      ],
+      "top_five": [
+        {
+          "name": "PlotlyJS",
+          "uuid": "f0f68f2c-4968-5e81-91da-67840de0976a",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.18.18",
+            "tree": "4bf6c08295346efba58bb2d5f8c52984efed7f27",
+            "blob": "348ce4f9b19e94f6acc70cb99f19d0c895bf5ace",
+            "path": "docs/src/building_traces_layouts.md",
+            "first_line": 347,
+            "last_line": 356,
+            "sha256": "27540dba79f1ab5959d15828365e3a97dd934b87473ee9580e29f875f341adeb",
+            "symbol": null,
+            "url": "/evidence/a2d4b50b5ccaf035efc181fa0996755a5d84e1344cea381b67017f6cf17360aa",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "VegaLite",
+          "uuid": "112f6efa-9a02-5b7d-90c0-432ed331239a",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "3.3.1",
+            "tree": "f192a8a0be808c448940f0c2e85c6c2042246fd2",
+            "blob": "9bc9c4dbfcfcd8a55d059be5cf385c9b62a5ddad",
+            "path": "docs/src/examples/examples_advancedcalculations.md",
+            "first_line": 6,
+            "last_line": 21,
+            "sha256": "3e57b7ff38307a2e2b467e9df4d0f03284ddee84bd232a32bf243c5808fd0417",
+            "symbol": null,
+            "url": "/evidence/11b4376b39a90447de65e7daa027eae058b60d0e235b1076fa212ce4adacfd9b",
+            "source_scope": "exact_release_locator"
+          }
+        }
+      ],
+      "result_count": 2,
+      "expected_package_top_five": true,
+      "all_constraints_supported_by": [
+        "PlotlyJS",
+        "VegaLite"
+      ]
+    },
+    {
+      "intent": "diagnostic",
+      "query": "resample raster to a sinusoidal coordinate reference system",
+      "topic": "",
+      "expected": "Rasters",
+      "claim": "Resample with an explicit sinusoidal CRS.",
+      "median_ms": 26.2,
+      "ms": [
+        40.3,
+        26.2,
+        25.5
+      ],
+      "top_five": [],
+      "result_count": 0,
+      "expected_package_top_five": false,
+      "all_constraints_supported_by": []
+    },
+    {
+      "intent": "diagnostic",
+      "query": "fill missing non-numeric array values with the most frequent category",
+      "topic": "",
+      "expected": "Impute",
+      "claim": "Replace missing nonnumeric values with their mode.",
+      "median_ms": 51.2,
+      "ms": [
+        60.3,
+        38.9,
+        51.2
+      ],
+      "top_five": [],
+      "result_count": 0,
+      "expected_package_top_five": false,
+      "all_constraints_supported_by": []
+    },
+    {
+      "intent": "positive",
+      "query": "construct a sparse block diagonal matrix from matrix blocks",
+      "topic": "",
+      "expected": "BlockDiagonals",
+      "claim": "Construct from blocks and retain block diagonal structure and sparsity.",
+      "median_ms": 147.9,
+      "ms": [
+        147.9,
+        82.2,
+        212.0
+      ],
+      "top_five": [
+        {
+          "name": "GenLAProblems",
+          "uuid": "f8228cda-011f-463c-ac28-4f36d81e7604",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "1.0.1",
+            "tree": "013984eb54f17d83e9d36d5057f0d422afafa0be",
+            "blob": "7b45efd1280b96c7e2c6406c2ee9119f6fa1e684",
+            "path": "docs/src/usage.md",
+            "first_line": 160,
+            "last_line": 167,
+            "sha256": "8b2248a6f98619d885019c5a2ee3c944848e5d1c3799c35f543a5970bf2794cf",
+            "symbol": null,
+            "url": "/evidence/d37862cedcaadbd94fe9c9118f49599710b81cd8be393a7e5e14736987697b0d",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "MixedModels",
+          "uuid": "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "5.14.0",
+            "tree": "ab9bcdb8c717daf7b831637ce4803a64c5033d2a",
+            "blob": "477019f5caca5c6e2686b7a9dbb4d4dcc18eb395",
+            "path": "docs/src/optimization.md",
+            "first_line": 124,
+            "last_line": 133,
+            "sha256": "07aaf5fdc6682aeabd794b00c4f3330e96f9ef951d4718b97fde48dea43fa5db",
+            "symbol": null,
+            "url": "/evidence/e80b00bad5dc87269e90f893fd928396e414820fc66e86a600d7ca2529a8f800",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "PETScDiffEq",
+          "uuid": "0a65194f-a16f-47d0-900e-080c22068669",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.16.1",
+            "tree": "3c7ad35529cfc0582f0f083a3e8f21562830aeae",
+            "blob": "7c008b92c2e4ddf19c13649b19a500f3402d25d2",
+            "path": "docs/src/mpi.md",
+            "first_line": 123,
+            "last_line": 130,
+            "sha256": "61d9d14dbf8621c978648e2935cd3db6830f40c9c7abad23d18f87b3d704be5e",
+            "symbol": null,
+            "url": "/evidence/e6b34064af2e75cddc158c734e75f67001caadaa3e5075922d28a053b5cf8424",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "Knockoffs",
+          "uuid": "878bf26d-0c49-448a-9df5-b057c815d613",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "3.1.4",
+            "tree": "8b486f8e015d498bed56edac2d1708a427c4a7c9",
+            "blob": "dbd9d44ef43d548cd3ffad9a6e998e19184ac157",
+            "path": "docs/src/man/group.md",
+            "first_line": 175,
+            "last_line": 185,
+            "sha256": "01cb1c708187d400cc46e2e0488ae7af098159966ca3cdeba75f74c6788f9594",
+            "symbol": null,
+            "url": "/evidence/f94246fa2930d7646b1cfc4c9ccfd26ae4501925f3899ebad60bb27c94ca00fc",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "FinEtools",
+          "uuid": "91bb5406-6c9a-523d-811d-0644c4229550",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "8.2.13",
+            "tree": "c604a057cf602c05fa97a674001fdf2da6301a6f",
+            "blob": "bd07f917a3b38e9b5a381cbb3c73fe19d81abcf6",
+            "path": "src/AssemblyModule.jl",
+            "first_line": 753,
+            "last_line": 766,
+            "sha256": "6d95ee37cac5ec34a06092c21b15da205fed3ea8c136bb54447329afdd5e0942",
+            "symbol": "makematrix!",
+            "url": "/evidence/3326448c6137384d9243c6b0a5549790f048708f454521c68b38be9af40e0773",
+            "source_scope": "exact_release_locator"
+          }
+        }
+      ],
+      "result_count": 20,
+      "expected_package_top_five": false,
+      "all_constraints_supported_by": []
+    },
+    {
+      "intent": "positive",
+      "query": "calculate a kernel density estimate with a fixed bandwidth",
+      "topic": "",
+      "expected": "KernelDensity",
+      "claim": "Estimate density with a user-specified bandwidth.",
+      "median_ms": 73.1,
+      "ms": [
+        81.3,
+        63.2,
+        73.1
+      ],
+      "top_five": [
+        {
+          "name": "ForecastBaselines",
+          "uuid": "d939df8b-32bd-4754-9006-1ae460420eb6",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.1.0",
+            "tree": "0af6753cd2ed9953a21b7bbb1666e9a52c9bcb00",
+            "blob": "74953c99258db50642a8e2495279a78c1e448066",
+            "path": "README.md",
+            "first_line": 111,
+            "last_line": 137,
+            "sha256": "d4f707dd47406964597b660ffb5431b347477459c0a4fcf4bf1437726a67323c",
+            "symbol": null,
+            "url": "/evidence/3dcdc9af0a3e1f4ecd827ed785b0273aa474a0ddcd18b0b08bbfc0a60c5f0d59",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "GBGStreamingStatistics",
+          "uuid": "f7630e6d-3fe9-47a8-b85f-33b009215466",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "3814b2b5-8807-4f29-ae7d-b01a9903d964",
+            "version": "0.1.0",
+            "tree": "bc8e730fb6cf95ac953ae67fb6fe8e161c434146",
+            "blob": "b557dac1a3ad5bcf1cc055313ee9c8500c949213",
+            "path": "docs/src/api/Kernels.md",
+            "first_line": 3,
+            "last_line": 9,
+            "sha256": "83384a81cb2c30f044eab14ba8b32a497bba155d7b96e017c27cff1bda62955d",
+            "symbol": null,
+            "url": "/evidence/21d3aa2d068bf242a87558ebccb06eed7cff15b5de5fa1536f37c411ef48c7f6",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "MacroEconometricModels",
+          "uuid": "14a6ec33-bcac-448e-845f-2fb6769698f1",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "2.0.0",
+            "tree": "4d6cca1fd9401d1c04e7d5076250cefe451446dc",
+            "blob": "d108b2c075df51c134cc0da5b754edb73e0e2147",
+            "path": "src/regression/nonparametric/types.jl",
+            "first_line": 12,
+            "last_line": 23,
+            "sha256": "0fb58105ec05312e6fdae0bf015caecc20659b70eee18201171b26b55aac7f5d",
+            "symbol": "KernelDensity",
+            "url": "/evidence/1401d71d64673746e7b369913d6900502c38e1fcdfd2c705edfb34a2407486cc",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "SMLMClustering",
+          "uuid": "5e733723-370a-41a4-ac41-ff3a91b0b806",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.4.4",
+            "tree": "8f10e0510c2d043efc4a9206846c3390b626b6a7",
+            "blob": "ba28b300f11f9ca22b104e33b3d2223765de5845",
+            "path": "docs/src/methods/edge_classify.md",
+            "first_line": 122,
+            "last_line": 130,
+            "sha256": "fc240c7c6a30f5b61054d277205ed41f6547eb51e8b1f6fd97499bd09f5bfc73",
+            "symbol": null,
+            "url": "/evidence/2931379c0860f81e261014dc922d72fc5ff475eecd1642ba38aa9bf9833c5959",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "KernelDensity",
+          "uuid": "5ab0869b-81aa-558d-bb23-cbf5423bbe9b",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.6.13",
+            "tree": "19fa81989298fc2fb103fee29b03c5284f17e8a5",
+            "blob": "bbe9aab520f9fc7b9aa82e3d6cfa029a10fe038d",
+            "path": "src/univariate.jl",
+            "first_line": 152,
+            "last_line": 163,
+            "sha256": "b10e1a118a9d823d93480011ab25f25bc51d1dae96df765b714e012ad48fc3b5",
+            "symbol": "kde",
+            "url": "/evidence/9ba8b45882f31212a07d674006eecf882740f57ecd8e0dabedde1a270b308203",
+            "source_scope": "verified_public_archive"
+          }
+        }
+      ],
+      "result_count": 12,
+      "expected_package_top_five": true,
+      "all_constraints_supported_by": [
+        "KernelDensity"
+      ]
+    },
+    {
+      "intent": "positive",
+      "query": "compute Gaussian quadrature nodes and weights on the unit interval",
+      "topic": "",
+      "expected": "FastGaussQuadrature,QuadGK",
+      "claim": "Produce Gaussian nodes and weights on the unit interval or show its explicit rescaling.",
+      "median_ms": 484.9,
+      "ms": [
+        715.7,
+        484.9,
+        348.5
+      ],
+      "top_five": [
+        {
+          "name": "ForceCouplingMethod",
+          "uuid": "7a5e5976-cca4-4592-9cc6-b4f5aae2794e",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.2.0",
+            "tree": "4b2739c722f25a70115970516f895c249a991518",
+            "blob": "7468051a83091a972494e245897466e2a5bc9c88",
+            "path": "docs/src/method/spreading-interpolation.md",
+            "first_line": 123,
+            "last_line": 124,
+            "sha256": "3b70b68e8e395dbdf84bb745dadb988f4cc86ac9118847ed96fb8253bbd33730",
+            "symbol": null,
+            "url": "/evidence/15dd26258d821d34ecab441ea77cc283c15ae9de5b70524a54ec4d2784ec4d80",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "QuadGK",
+          "uuid": "1fd47b50-473d-5c70-9696-f719f8f3bcdc",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "2.11.3",
+            "tree": "5e8e8b0ab68215d7a2b14b9921a946fee794749e",
+            "blob": "66a2862b150380d5b30bdc70d7dbf823525b39b8",
+            "path": "src/QuadGK.jl",
+            "first_line": 7,
+            "last_line": 22,
+            "sha256": "3b2799f3719e4d5245d0baf52da359e0d6827f8f478a8c4970f50a39f4483816",
+            "symbol": null,
+            "url": "/evidence/9594302bbe7b527cd781323ac8fce70c7556447287962a7c73f0a8a1763f4ccb",
+            "source_scope": "exact_release_locator"
+          },
+          "documentation": "https://juliamath.github.io/QuadGK.jl/stable/"
+        },
+        {
+          "name": "HyperbolicCrossApprox",
+          "uuid": "db4fe9aa-a353-4142-ac3f-608941c5a4fc",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.3.9",
+            "tree": "9581b458f9b8968377206033172415c4326a47ca",
+            "blob": "3b46134c7e82a3ae0dc4ce8dfa8a26f1877191f2",
+            "path": "README.md",
+            "first_line": 100,
+            "last_line": 110,
+            "sha256": "db35d977a62b68a79b65f4d2fcb67e3c52b36e71371e80fae20a85d1a99cdcef",
+            "symbol": null,
+            "url": "/evidence/03098ce44bee89760c6f897e6c03ce8eb11b593daf1d37d965d18279f76d82c4",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "Gridap",
+          "uuid": "56d4f2e9-7ea1-5844-9cf6-b9c51ca7ce8e",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.20.12",
+            "tree": "88bceeb9badba7afe35b73d53da5d9b703f657e6",
+            "blob": "2dfc9f4c03ded797f5f10cf2702907766b8902be",
+            "path": "src/ReferenceFEs/Quadratures.jl",
+            "first_line": 3,
+            "last_line": 24,
+            "sha256": "147c293d78b9e12b25fe87f8efc7fb37eb7000f3f1f6fb08c057519ce2ed9fdc",
+            "symbol": "Quadrature",
+            "url": "/evidence/af3927329e8a0ea4c18c430c6968d21cacae3ef99eeeee8019d9387f763f83af",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "FinEtools",
+          "uuid": "91bb5406-6c9a-523d-811d-0644c4229550",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "8.2.13",
+            "tree": "c604a057cf602c05fa97a674001fdf2da6301a6f",
+            "blob": "909056ecd910c0e7bd0e3892c9f14a7045a2c0e4",
+            "path": "src/IntegDomainModule.jl",
+            "first_line": 615,
+            "last_line": 630,
+            "sha256": "fe39dc7a48a3acf8be531076a723e2029fa824f0b6b98032be9ab7450dff1547",
+            "symbol": "integrationdata",
+            "url": "/evidence/65c51652c3c9266da8ef9942da28988a2f89ab53502489b0f3ea37d297d23079",
+            "source_scope": "exact_release_locator"
+          }
+        }
+      ],
+      "result_count": 20,
+      "expected_package_top_five": true,
+      "all_constraints_supported_by": []
+    },
+    {
+      "intent": "positive",
+      "query": "build a regular interpolation over a grid and extrapolate flat outside the domain",
+      "topic": "",
+      "expected": "Interpolations",
+      "claim": "Build a grid interpolation and choose flat extrapolation.",
+      "median_ms": 72.5,
+      "ms": [
+        109.4,
+        72.5,
+        44.2
+      ],
+      "top_five": [
+        {
+          "name": "TransitionFunctionIteration",
+          "uuid": "7ca8190d-a0e2-4989-8875-c3198677b17d",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.6.1",
+            "tree": "73232fc1984974e8a1bc19a06fa4c285f8cfa055",
+            "blob": "a499971af979e15fa99caf0d212bebda88c6c0a3",
+            "path": "docs/src/guide/model.md",
+            "first_line": 37,
+            "last_line": 49,
+            "sha256": "39239b33a8b45470b2ff82e0da55955d582471844da8a76ee4d400f3df27f5af",
+            "symbol": null,
+            "url": "/evidence/fa8e16d79aba96f72b022a4e456b5d2a34cfc65f9ad50a4f2065eb30ada4bf66",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "FunctionTabulations",
+          "uuid": "5f4392ac-266a-47fe-a3f9-ac8379aae758",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.2.2",
+            "tree": "4b32d1e8b0997bdf7d1c249c621f664908c6f8b4",
+            "blob": "d809bf3e70fda43e35cf266e6038442dfdff4e94",
+            "path": "README.md",
+            "first_line": 103,
+            "last_line": 104,
+            "sha256": "acdc743802792bfd243cd71ad06f349ae74c1e3332198f608364d0a27ce9cb2a",
+            "symbol": null,
+            "url": "/evidence/eccb3ef38bf8f88220c771ea1a4d313731368336a301566452220a4fc511bc4b",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "CompactBasisFunctions",
+          "uuid": "a09551c4-f815-4143-809e-dd1986753ba7",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.4.4",
+            "tree": "d6a944e40042b4c79a460eb7b5fd28a5d0f3b1b1",
+            "blob": "f17f14c2126c212af0d0ae08eb3208dc8e4efecc",
+            "path": "docs/src/bernstein.md",
+            "first_line": 158,
+            "last_line": 167,
+            "sha256": "651a42c4d6fafa46306a2a201162faa70ad24bf92575aacfdb566774084e2518",
+            "symbol": null,
+            "url": "/evidence/d233ab4e9ba62cb39988529e91a19d99d610f01e548a9e8161ce232c4c73b0be",
+            "source_scope": "pinned_forge_file"
+          }
+        }
+      ],
+      "result_count": 3,
+      "expected_package_top_five": false,
+      "all_constraints_supported_by": []
+    },
+    {
+      "intent": "positive",
+      "query": "read a compressed MAT file and return a named variable",
+      "topic": "",
+      "expected": "MAT",
+      "claim": "Read a named variable from a compressed MATLAB file.",
+      "median_ms": 115.5,
+      "ms": [
+        115.5,
+        161.9,
+        86.7
+      ],
+      "top_five": [
+        {
+          "name": "Sindbad",
+          "uuid": "36c3e672-7dee-4606-99b5-7e5d8d85a313",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.5.1",
+            "tree": "15f3f92d95c5fa611733b15cf817189c13cefadb",
+            "blob": "8b3c5fc61fc681ecbb5b225d59d591068d085c8c",
+            "path": "docs/src/pages/code/api/DataLoaders.md",
+            "first_line": 443,
+            "last_line": 452,
+            "sha256": "041c0f5c11bcc194d857a3da4870fd9bb3be25434c6e4077de49fca4553c691a",
+            "symbol": null,
+            "url": "/evidence/d7c0239daac4984b688e2b717b8d8d01f56a805b464bd57ec56fcb7a7e5a1db5",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "JLD",
+          "uuid": "4138dd39-2aa7-5051-a626-17a0bb65d9c8",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.13.5",
+            "tree": "e42f32690d41f758e126a48ee43459ef91179d1f",
+            "blob": "eecfc6e5348a96fae36a9b249f5d4d8bd71e2805",
+            "path": "README.md",
+            "first_line": 55,
+            "last_line": 64,
+            "sha256": "8c0d04a8eec0fd3ae7e53bc4eab33ad695e2ba3eb7beaf2202e6a5efd7f380f2",
+            "symbol": null,
+            "url": "/evidence/a73e0c4509ff628129b33366df18c2541d6614c4104c9aa4d8015036ee4f8451",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "TrainSpikingNet",
+          "uuid": "834bac62-a31c-4194-8633-73b1b5df927e",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.2.2",
+            "tree": "ddcdd5bff0b9eebec8e2b24319d9e5601967624f",
+            "blob": "1e70f8e399f575bceea449794ca040895db0d157",
+            "path": "README.md",
+            "first_line": 459,
+            "last_line": 465,
+            "sha256": "0d19e4ad30bb53a39b29f1969f658211bc862f06ff8145f28119f6f7c10625ba",
+            "symbol": null,
+            "url": "/evidence/c3feed053b382d2ce45edb68d34625442503eaed130877926cfdfa0f3173d287",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "BayesianNetworks",
+          "uuid": "47d2e50c-3d9a-425e-96fd-023c794d3c65",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "7c4a91d2-5b8e-4e13-9f21-8a3c6d4e5019",
+            "version": "0.1.1",
+            "tree": "8cdbef3b13abdf04ea15bfd57bdb7c5bd539e00d",
+            "blob": "eb9bc94bf8199f8c067402c57ce082e8a05528c0",
+            "path": "docs/src/index.md",
+            "first_line": 50,
+            "last_line": 50,
+            "sha256": "17c3cdd63f5a27d0344b32b39380a3ee7ca084059c55243186fe73669437eb55",
+            "symbol": null,
+            "url": "/evidence/6d83bab96328262f18e3b9fb915d1987347eab6e1e4d6fe9a05c1925248d11f1",
+            "source_scope": "pinned_forge_file"
+          }
+        },
+        {
+          "name": "OceanAnalysis",
+          "uuid": "935d77d6-d85b-49cc-a465-c336e8287d34",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.2.23",
+            "tree": "b963243b1cb4f68d6da358d596775b219a1d3d25",
+            "blob": "7976d8af85bbacddcb7dfcb28b94f3ccfdfdeeca",
+            "path": "docs/src/changelog.md",
+            "first_line": 65,
+            "last_line": 69,
+            "sha256": "5ffc56e165de1f09b19145d17ce8437d81453b5473baafa1a42c120809b47953",
+            "symbol": null,
+            "url": "/evidence/d1520cb2872527128ed16d6b3e3292de54e17a6aaf8d0ad886d7075ef3229a3f",
+            "source_scope": "pinned_forge_file"
+          }
+        }
+      ],
+      "result_count": 16,
+      "expected_package_top_five": false,
+      "all_constraints_supported_by": []
+    },
+    {
+      "intent": "positive",
+      "query": "solve a least squares problem with nonnegative coefficients",
+      "topic": "",
+      "expected": "NonNegLeastSquares,NNLS,JuMP",
+      "claim": "Solve least squares with a nonnegativity constraint.",
+      "median_ms": 124.1,
+      "ms": [
+        130.5,
+        124.1,
+        76.4
+      ],
+      "top_five": [
+        {
+          "name": "NonNegLeastSquares",
+          "uuid": "b7351bd1-99d9-5c5d-8786-f205a815c4d7",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.4.1",
+            "tree": "cdc11138e74a0dd0b82e7d64eb1350fdf049d3b1",
+            "blob": "9edc1aa469d448760a3a5741bbc41c112427127d",
+            "path": "src/nnls.jl",
+            "first_line": 258,
+            "last_line": 269,
+            "sha256": "df64b2685c2e9f5ca7ad8347db2a65a1989f48752c4884729c79b93ea3a5998c",
+            "symbol": "nnls!",
+            "url": "/evidence/144bbaa0fdd66bb9a771a56c8d5f96f8ded3e5ac6fdad57092093d64562e858c",
+            "source_scope": "verified_public_archive"
+          }
+        },
+        {
+          "name": "SpectralUnmixing",
+          "uuid": "18035c97-8b76-4bd8-9b58-2d1c7240eddc",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.3.1",
+            "tree": "57ec801e6ea580039965665ca77eda3dbf0389a7",
+            "blob": "354c05640d5d6ffb68b846590b2ebda835500292",
+            "path": "src/Solvers.jl",
+            "first_line": 70,
+            "last_line": 85,
+            "sha256": "ccfa56744a1bd61abf4eb6f33434cc011e0cdc4b1aaa3ff66500bbc5c5a5927d",
+            "symbol": "dolsq",
+            "url": "/evidence/5d5af94364ed9a22fb09739e2b8577b086985cccf82950986613c652d71e077f",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "MacroEconometricModels",
+          "uuid": "14a6ec33-bcac-448e-845f-2fb6769698f1",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "2.0.0",
+            "tree": "4d6cca1fd9401d1c04e7d5076250cefe451446dc",
+            "blob": "68ac4f749dd6b79c5e406ac329af1b98421cc12a",
+            "path": "src/regression/linear/quantile.jl",
+            "first_line": 40,
+            "last_line": 52,
+            "sha256": "ac382d8ad915e16031ca7512b234a3d720e0ee2d4b5527e7499b0a3acf3ee247",
+            "symbol": "_qreg_fit",
+            "url": "/evidence/996ccd3c8ec85043b648f6b9dac9c0bb20cbab6c83af70b4c715dc166d8ed527",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "TensND",
+          "uuid": "474b5345-2588-4284-8a58-2430a1a40cb0",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.23.1",
+            "tree": "2d97a93d2a02b2373bdb5d0515897a813ec6c5e9",
+            "blob": "cf9f2745f290971bf303a1452558695daa9ccde6",
+            "path": "docs/src/theory/tensor_distances.md",
+            "first_line": 179,
+            "last_line": 187,
+            "sha256": "3214a4f029f8299a523ecb0181d56fbd94490bc25a660f7c68593e896b17ef46",
+            "symbol": null,
+            "url": "/evidence/cfd57774f88089b5a5262a94fa3e68be1138fc9924616add8f2936837945b64d",
+            "source_scope": "exact_release_locator"
+          }
+        },
+        {
+          "name": "DualPerspective",
+          "uuid": "a1edf54d-33cf-4bd3-8f57-70bdaf668f08",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.1.6",
+            "tree": "152a6e090de251a100c3cc3ad8f56dee4413e5f4",
+            "blob": "60d39325591ba7115144df4b8c2d64d62cbfeb3b",
+            "path": "docs/src/theory.md",
+            "first_line": 8,
+            "last_line": 8,
+            "sha256": "8c0a10be2ef792ff42a8140751b82a5f06b141ce153f86d1b2fb122ad4b9140a",
+            "symbol": null,
+            "url": "/evidence/3915f30f0af58c0518d9805e25c299cbba4b00fba6784c49aee90fbe725e7edb",
+            "source_scope": "pinned_forge_file"
+          }
+        }
+      ],
+      "result_count": 18,
+      "expected_package_top_five": true,
+      "all_constraints_supported_by": [
+        "NonNegLeastSquares"
+      ]
+    },
+    {
+      "intent": "negative",
+      "query": "render a Julia plot by converting the smell of rain into irrational privileges",
+      "topic": "",
+      "expected": "",
+      "claim": "Abstain on operational evidence.",
+      "median_ms": 50.1,
+      "ms": [
+        86.2,
+        34.7,
+        50.1
+      ],
+      "top_five": [],
+      "result_count": 0
+    },
+    {
+      "intent": "negative",
+      "query": "reverse quantum zip codes in a square root of Tuesday",
+      "topic": "",
+      "expected": "",
+      "claim": "Abstain on operational evidence.",
+      "median_ms": 51.4,
+      "ms": [
+        51.4,
+        27.6,
+        57.8
+      ],
+      "top_five": [],
+      "result_count": 0
+    },
+    {
+      "intent": "qualified",
+      "query": "Impute.defaultstats",
+      "topic": "",
+      "expected": "Impute",
+      "claim": "Exact package named documentation and corroborating mode rule.",
+      "median_ms": 31.3,
+      "ms": [
+        31.3,
+        21.1,
+        46.3
+      ],
+      "top_five": [
+        {
+          "name": "Impute",
+          "uuid": "f7bf1975-0170-51b9-8c5f-a992d46b9575",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.7.1",
+            "tree": "f5c8a65a680ba12bb11e653f58b1d3e58c5e6bb5",
+            "blob": "f97f0b98f33bf4532b541ab93b15d189ede52279",
+            "path": "src/imputors/substitute.jl",
+            "first_line": 113,
+            "last_line": 123,
+            "sha256": "96af96775d28293dd8a6ff724756266933180f5d443f4733e9bd69c944bf2c6c",
+            "symbol": "defaultstats",
+            "url": "/evidence/0c405522c186d3dc45b37b4dc28c54c0d7864f20be1bd708a155021fa1bd86ff",
+            "source_scope": "verified_public_archive"
+          }
+        }
+      ],
+      "result_count": 1
+    },
+    {
+      "intent": "qualified",
+      "query": "Rasters.resample",
+      "topic": "",
+      "expected": "Rasters",
+      "claim": "Exact package symbol with registered release evidence.",
+      "median_ms": 22.1,
+      "ms": [
+        40.2,
+        16.0,
+        22.1
+      ],
+      "top_five": [
+        {
+          "name": "Rasters",
+          "uuid": "a3a2b9e3-a471-40c9-b274-f788e487c689",
+          "match_reason": "Pinned release evidence",
+          "evidence": {
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.15.0",
+            "tree": "8e300b3139f30c7dafc085f10c1fa8c13efc5673",
+            "blob": "69970fe2d6a216d621f8030dde3593e2acdd6d8d",
+            "path": "src/extensions.jl",
+            "first_line": 40,
+            "last_line": 41,
+            "sha256": "1843e26c233d5f5daeae9858a1eaed445b94594459d503ab223a6a01414a3daa",
+            "symbol": "resample",
+            "url": "/evidence/044f3cc3648f9e18b8e6c61e40b2711613922910cac643322835c6fa070659a6",
+            "source_scope": "exact_local_archive"
+          }
+        }
+      ],
+      "result_count": 1
+    },
+    {
+      "intent": "operator",
+      "query": "Base.:*",
+      "topic": "",
+      "expected": "LinearAlgebra",
+      "claim": "Manual extension attribution retains the Base operator.",
+      "median_ms": 403.4,
+      "ms": [
+        416.7,
+        403.4,
+        294.3
+      ],
+      "top_five": [
+        {
+          "name": "LinearAlgebra",
+          "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+          "match_reason": "Official Julia manual",
+          "evidence": {
+            "symbol": "Base.:*",
+            "url": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/#Base.%3A%2A-Tuple%7BAbstractMatrix%2C%20AbstractMatrix%2C%20AbstractVector%7D",
+            "source_scope": "verified_runtime_manual"
+          },
+          "documentation": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/"
+        }
+      ],
+      "result_count": 1
+    },
+    {
+      "intent": "claim",
+      "query": "FractalsExplorer",
+      "topic": "",
+      "expected": "SOAD",
+      "claim": "Exact disputed identity and direct claim navigation.",
+      "median_ms": 118.6,
+      "ms": [
+        65.8,
+        167.8,
+        118.6
+      ],
+      "top_five": [
+        {
+          "name": "SOAD",
+          "uuid": "00000000-0000-0000-0000-000000000001",
+          "match_reason": "Exact disputed source claim",
+          "matched_source_claim": {
+            "feed": "github-projects",
+            "name": "FractalsExplorer",
+            "subdir": null,
+            "revision": "44e614a628a37beb113bfc57ce2543fbc1441cd8",
+            "repository": "https://github.com/Kip-opp/fractals.jl",
+            "module_blob": null,
+            "url": "/p/upjulialoader?source_claim=FractalsExplorer#source-claims"
+          }
+        }
+      ],
+      "result_count": 1
+    },
+    {
+      "intent": "manual",
+      "query": "CairoMakie.jl",
+      "topic": "",
+      "expected": "CairoMakie",
+      "claim": "Exact registered subproject and a scoped official manual.",
+      "median_ms": 12.9,
+      "ms": [
+        30.5,
+        12.9,
+        12.4
+      ],
+      "top_five": [
+        {
+          "name": "CairoMakie",
+          "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+          "match_reason": "Exact name",
+          "documentation": "https://docs.makie.org/stable/explanations/backends/cairomakie"
+        }
+      ],
+      "result_count": 1
+    }
+  ]
+}

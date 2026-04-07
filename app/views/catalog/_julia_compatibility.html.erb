@@ -1,0 +1,18 @@
+<% if checks.empty? %>
+  <p>No selected registry release.</p>
+<% end %>
+<% if (%w[declared_match declared_mismatch] - checks.pluck(:status)).empty? %>
+  <p class="text-sm font-medium">Registry declarations disagree for this Julia version.</p>
+<% end %>
+<% checks.each do |check| %>
+  <p class="break-words text-sm">
+    <%= link_to "#{check.dig(:registry, 'name')} #{check[:release]}", check[:url], class: "text-indigo-700 underline" %>
+    · <%= { "declared_match" => "Declares support for Julia #{check[:julia_version]}",
+            "declared_mismatch" => "Excludes Julia #{check[:julia_version]}",
+            "conflicting" => "Conflicting Julia declarations", "unparsed" => "Unparsed Julia declaration",
+            "unknown" => "No Julia declaration", "declared" => "Julia declaration" }.fetch(check[:status]) %>
+    <% if (claims = check[:claims]).present? %>
+      · <%= claims.map { |claim| Array(claim[:value]).join(", ") }.join(" / ") %>
+    <% end %>
+  </p>
+<% end %>

@@ -1,0 +1,80 @@
+{
+  "registry_uuid": "c4d53e37-7e0e-4be9-ba6f-c27e01f48020",
+  "previous_head": "565f7d3c967ad35aa222dcfaf681fb14b740f7e7",
+  "observed_head": "069e118f627502e2961da60c922eccfcd002166c",
+  "archive_sha256": "8ded4b2f34b65dca2b1760d5d8b3e337dd1350d9ad1917d5018dda0e1cec9252",
+  "source": "https://codeload.github.com/ITensor/ITensorRegistry/tar.gz/069e118f627502e2961da60c922eccfcd002166c",
+  "before": 47,
+  "after": 47,
+  "added_identities": [],
+  "removed_identities": [],
+  "changed_identities": [
+    {
+      "uuid": "302f2e75-49f0-4526-aef7-d8ba550cb06c",
+      "name": "ITensorNetworksNext",
+      "added_releases": {
+        "0.11.3": {
+          "git-tree-sha1": "30b8f69c4c13d273219f4f2ed1bc0a9366710927"
+        }
+      },
+      "removed_release_versions": [],
+      "changed_release_versions": [],
+      "other_changes": [
+        "compat",
+        "dependencies",
+        "weak_compat",
+        "weak_dependencies"
+      ]
+    },
+    {
+      "uuid": "4795dd04-0d67-49bb-8f44-b89c448a1dc7",
+      "name": "ITensorBase",
+      "added_releases": {
+        "0.16.11": {
+          "git-tree-sha1": "424d4d51bcdfbfdc0aa9bea626dae3a892b52d17"
+        }
+      },
+      "removed_release_versions": [],
+      "changed_release_versions": [],
+      "other_changes": [
+        "compat",
+        "weak_compat"
+      ]
+    },
+    {
+      "uuid": "68bd88dc-f39d-4e12-b2ca-f046b68fcc6a",
+      "name": "TensorAlgebra",
+      "added_releases": {
+        "0.23.21": {
+          "git-tree-sha1": "d96f5cef226f6bbd94c3acbe643d645237ffb8f6"
+        },
+        "0.23.22": {
+          "git-tree-sha1": "e42538e2362506fc83b0568d26367123f3c00574"
+        },
+        "0.23.23": {
+          "git-tree-sha1": "4c71b7fa3b867de4b4444dff1beee6441f014b2a"
+        },
+        "0.23.24": {
+          "git-tree-sha1": "c0e7340a9f47fd548bceab8bad5e74ace6b51c7b"
+        }
+      },
+      "removed_release_versions": [],
+      "changed_release_versions": [],
+      "other_changes": []
+    },
+    {
+      "uuid": "bc96ca6e-b7c8-4bb6-888e-c93f838762c2",
+      "name": "GradedArrays",
+      "added_releases": {
+        "0.17.27": {
+          "git-tree-sha1": "da6c14c092f89148e937eaadc4eae799c6929e31"
+        }
+      },
+      "removed_release_versions": [],
+      "changed_release_versions": [],
+      "other_changes": [
+        "compat"
+      ]
+    }
+  ]
+}

@@ -1,52 +1,13 @@
-<p id="notice"><%= notice %></p>
-
-<div class="cs-index-shell" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
-
-  <%= render partial: 'layouts/index_sidebar' %>
-
-  <div class="flex flex-col w-0 flex-1 overflow-hidden">
-
-    <%= render partial: 'layouts/index_navbar' %>
-
-    <main class="cs-index-main">
-
-      <div class="max-w-6xl mx-auto px-8">
-        <div class="pt-5 mt-0.5 pb-4 mb-2">
-
-          <div class="md:flex md:items-center md:justify-between mb-6">
-            <div class="flex-1 min-w-0">
-              <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl sm:leading-9 sm:truncate">
-                User Suggestions (<%= custom_int_to_text Suggestion.count %>)
-              </h2>
-            </div>
-            <div class="mt-4 flex md:mt-0 md:ml-4">
-              <span class="shadow-sm rounded-md">
-                <%= link_to "Download CSV", suggestions_path(format: "csv", sort: params[:sort], order: params[:order]), class: "inline-flex items-center px-4 py-2 border border-gray-300 text-sm leading-5 font-medium rounded-md text-gray-700 bg-white hover:text-gray-500 focus:outline-none focus:shadow-outline-blue focus:border-blue-300 active:text-gray-800 active:bg-gray-50 transition duration-150 ease-in-out" %>
-              </span>
-              <span class="ml-3 shadow-sm rounded-md">
-                <a href="https://github.com/djsegal/julia_packages/issues/new?title=New%20Category%20Suggestion&body=Category%20Name%3A%0A%3E%20%7B%7B%20category_name%20%7D%7D%0A%0APackages%20Include%3A%0A%2B%20%60%7B%7B%20Package%201%20%7D%7D%60%0A%2B%20%60%7B%7B%20Package%202%20%7D%7D%60%0A%2B%20%60%7B%7B%20Package%203%20%7D%7D%60" class="inline-flex items-center px-4 py-2 border border-transparent text-sm leading-5 font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:shadow-outline-indigo focus:border-indigo-700 active:bg-indigo-700 transition duration-150 ease-in-out">
-                  Suggest Category
-                </a>
-              </span>
-            </div>
-          </div>
-
-          <div class="flex flex-col">
-            <div class="-my-2 py-2 overflow-x-auto sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-              <div class="align-middle inline-block min-w-full shadow overflow-hidden sm:rounded-lg border-b border-gray-200">
-
-                <%= render partial: 'suggestions_list' %>
-                <%= render partial: 'suggestions_pagination' %>
-
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </main>
-
+<% content_for :page_title, "Category suggestions" %>
+<main class="mx-auto max-w-6xl px-4 py-8" data-turbolinks="false">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h1 class="text-2xl font-bold text-gray-900">Category suggestions (<%= @pagy.count %>)</h1>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to "Download CSV", suggestions_path(format: :csv, sort: @sort, order: @order), class: "text-indigo-700 underline" %>
+      <%= link_to "CSV with dates and sources", suggestions_path(format: :csv, sort: @sort, order: @order, provenance: true), class: "text-indigo-700 underline" %>
+    </div>
   </div>
-
-</div>
+  <p class="mt-2 text-gray-700">Community submissions may use historical categories. Verified package labels have their own source evidence.</p>
+  <%= render "suggestions_list" %>
+  <%= render "suggestions_pagination" %>
+</main>

@@ -1,0 +1,15 @@
+intent	query	useful_any_of	claim
+task	form a sparse matrix with block diagonal structure	BlockDiagonals,SparseArrays,BlockArrays	Explicit construction of a sparse block diagonal matrix.
+task	calculate edit distance between Unicode strings	StringDistances	Levenshtein or equivalent edit distance on strings with Unicode semantics.
+task	convert a geospatial raster between coordinate reference systems	Rasters,ArchGDAL	Reproject a raster to a different CRS.
+task	find changepoints in a piecewise constant time series	Changepoints,ChangePointDetection	Detect or infer changes in the level of a time series.
+task	replace a missing entry with the most frequent category	Impute,ImputeMLJ	Mode imputation of categorical missing values.
+task	compute the nonnegative least squares solution to a matrix problem	NonNegLeastSquares,NNLS,LeastSquaresOptim	Explicit least squares with nonnegativity constraints.
+task	estimate a density from histogram bin counts	StatsBase,KernelDensity	A density estimate or normalization from histogram counts.
+task	write a compressed tar archive from a folder	Tar,CodecZlib,Tar_jll	Build a tar stream from a directory and compress it.
+negative	measure the square root of the color of prime integers		Abstain on operational evidence.
+negative	teleport a dry ocean using a dictionary key		Abstain on operational evidence.
+negative	return a file before it was ever created on disk		Abstain on operational evidence.
+identity	Example.jl	Example	Exact package identity.
+identity	Tables.rows	Tables	Exact qualified release documentation or definition.
+identity	Printf.@printf	Printf	Official shipped macro reference.

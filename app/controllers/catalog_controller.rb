@@ -17,18 +17,28 @@ class CatalogController < ApplicationController
   def show
     key = params[:uuid].downcase
     package = if PackageSearch::UUID.match?(key)
-      Package.find_by!(uuid: key)
+      record = Package.unscoped.find_by!(uuid: key, canonical_package_id: nil)
+      if record.fixture_excluded?
+        return render json: revision.merge(uuid: key, status: record.excluded_project_status,
+          historical_registrations: record.catalog_metadata["historical_registrations"],
+          historical_source_locations: record.catalog_metadata["fixture_exclusion"]), status: :gone
+      end
+      record
     else
       Package.where.not(uuid: nil).find(Package.find_permalink(key)&.id)
     end
     build = package.catalog_build
     render json: summary(package).merge(revision).merge(
       build: build, build_source_scope: package.build_source_scope(build),
+      runtime_observations: package.runtime_observations,
+      license_evidence: package.license_evidence,
       verified_install: package.verified_install_command(build),
       pkgeval: package.catalog_metadata["pkgeval"],
       documented_example: package.catalog_metadata["documented_example"],
       registrations: package.catalog_metadata["registrations"],
+      historical_registrations: package.catalog_metadata["historical_registrations"],
       release_fields: package.catalog_metadata["release_fields"],
+      bare_release_fields: package.catalog_metadata["bare_release_fields"],
       subdir: package.catalog_metadata["subdir"],
       forge: package.catalog_metadata["forge"],
       readme: package.catalog_metadata["readme"],
@@ -38,6 +48,7 @@ class CatalogController < ApplicationController
       project_declarations: package.catalog_metadata["project_declarations"],
       citation_metadata: package.catalog_metadata["citation_metadata"],
       advisories: package.latest_advisory_status,
+      official_advisories: package.latest_official_advisory_status,
       release_observations: package.catalog_metadata["release_observations"],
       repository_activity: package.repository_activity,
       publications: package.catalog_metadata["publications"],
@@ -52,11 +63,22 @@ class CatalogController < ApplicationController
     query = package_query
     return head :bad_request if query.blank?
 
-    scope = filter_packages(Package.where.not(uuid: nil))
-    packages = PackageSearch.call(scope, query, shallow: params[:depth] == "shallow", sorted: false).limit(20).to_a
+    runtime = RuntimeManual.lookup(query)
+    packages = if runtime && RuntimeManual.qualified?(query)
+      []
+    else
+      scope = filter_packages(Package.where.not(uuid: nil))
+      PackageSearch.call(scope, query, shallow: params[:depth] == "shallow", sorted: false).limit(20).to_a
+    end
     passages = EvidencePassage.for_results(packages)
-    render json: revision.merge(query: query, packages: packages.map { |package| summary(package).merge(
-      match_reason: package.search_reason, match_evidence: package.stdlib_match || passages[package.try(:search_passage_id)]&.evidence) })
+    render json: revision.merge(query: query, runtime_evidence: runtime, packages: packages.map { |package|
+      result = summary(package).merge(match_reason: package.search_reason,
+        match_evidence: package.stdlib_match || passages[package.try(:search_passage_id)]&.evidence)
+      if (claim = package.matched_source_claim(query))
+        result[:matched_source_claim] = claim.merge("url" => pkg_path(package, source_claim: claim["name"], anchor: "source-claims"))
+      end
+      result
+    })
   end
 
   def jump
@@ -81,13 +103,22 @@ class CatalogController < ApplicationController
   end
 
   def compare
+    return head :bad_request unless read_julia_version
+
     @requested = %i[left right].map { |key| params[key].is_a?(String) ? params[key].strip.first(200) : "" }
-    @task = params[:task].strip.first(200).presence if params[:task].is_a?(String)
-    if params[:topic].is_a?(String) && (guide = TaskComparison::GUIDES[params[:topic]]) && guide["task"] == @task
-      @comparison_topic = Category.find_by(slug: params[:topic])
+    @requested.map!.with_index do |value, index|
+      original = params[index.zero? ? :left_uuid : :right_uuid]
+      if original.is_a?(String) && PackageSearch::UUID.match?(original) &&
+          Package.find_by(uuid: original)&.name == value
+        original
+      else
+        value
+      end
     end
+    @task = params[:task].strip.first(200).presence if params[:task].is_a?(String)
+    @comparison_guides = TaskComparison.available if @requested.all?(&:blank?)
     @comparison_choices = {}
-    @comparison = @requested.map.with_index do |value, index|
+    selected = @requested.map.with_index do |value, index|
       candidates = value.present? ? PackageSearch.identity(Package.all, value).limit(12).to_a : []
       package = candidates.first
       next unless package
@@ -99,16 +130,32 @@ class CatalogController < ApplicationController
           next
         end
       end
+      package
+    end
 
-      task_evidence = TaskComparison.evidence(package, guide) if @comparison_topic
-      if @task && !task_evidence && !@comparison_topic
-        task_passage = EvidencePassage.search(@task).where(package_uuid: package.uuid).first
+    if params[:topic].is_a?(String) && (guide = TaskComparison::GUIDES[params[:topic]]) &&
+        guide["task"] == @task && selected.all? { |package| package && guide.fetch("packages").key?(package.uuid) }
+      @comparison_topic = Category.find_by(slug: params[:topic])
+      @comparison_guide = params[:topic]
+      if guide.fetch("packages").size > 2
+        @guide_pairs = TaskComparison.available.find { |entry| entry[:id] == @comparison_guide }&.fetch(:pairs, nil)
+      end
+    end
+    @comparison = selected.map do |package|
+      next unless package
+
+      task_evidence = TaskComparison.evidence(package, guide) if @comparison_guide
+      if @task && !task_evidence && !@comparison_guide
+        task_passage = EvidencePassage.search(@task, packages: Package.where(id: package.id)).first
         task_evidence = task_passage&.evidence&.merge("url" => evidence_path(task_passage.id))
       end
       build = package.catalog_build
+      license = package.license_evidence
       summary(package).merge(
         build: build, build_source_scope: package.build_source_scope(build),
-        license: package.catalog_metadata.dig("forge", "licenseInfo", "spdxId"),
+        license: license.dig(:declaration, "declared_identifier"),
+        license_evidence: license,
+        julia_compatibility: (selected_julia_compatibility(package) if @julia_version),
         registry_names: package.catalog_metadata.fetch("registrations", []).filter_map { |row| row.dig("registry", "name") }.uniq,
         example: package.catalog_metadata["documented_example"],
         subdir: package.catalog_metadata["subdir"], direct_dependents: package.dependents.count,
@@ -117,13 +164,60 @@ class CatalogController < ApplicationController
     end
     respond_to do |format|
       format.html
-      format.json { render json: revision.merge(task: @task, packages: @comparison, choices: @comparison_choices) }
+      format.json { render json: revision.merge(task: @task, julia_version: @julia_version, packages: @comparison, choices: @comparison_choices,
+                                               guides: @comparison_guides) }
+    end
+  end
+
+  def release_dependents
+    return head :not_found unless PackageSearch::UUID.match?(params[:uuid]) && PackageSearch::UUID.match?(params[:registry])
+
+    @symbol = params[:symbol].presence
+    after = params[:after].presence
+    return head :bad_request if @symbol && (!@symbol.is_a?(String) || @symbol.size > 200 ||
+      !@symbol.match?(/\A[\p{L}_][\p{L}\p{N}_]*\.@?[\p{L}_][\p{L}\p{N}_]*!?\z/))
+    return head :bad_request if after && (!after.is_a?(String) || after.bytesize > 1024)
+    if params[:snapshot].present? && params[:snapshot] != revision[:catalog_revision]
+      return render plain: "The catalog refreshed. Reopen the release to start a new result page.", status: :conflict
+    end
+
+    @package = Package.find_by!(uuid: params[:uuid].downcase, registered: true)
+    @registry = params[:registry].downcase
+    @version = params[:version]
+    @registration = @package.catalog_metadata.fetch("registrations", []).find { |entry| entry.dig("registry", "uuid") == @registry }
+    @tree = @registration&.dig("versions", @version, "git-tree-sha1")
+    return head :not_found unless @tree&.match?(/\A[a-f0-9]{40}\z/) && (params[:tree].nil? || params[:tree] == @tree)
+
+    @release_params = { uuid: @package.uuid, registry: @registry, version: @version, tree: @tree }
+    cursor_scope = [*@release_params.values, @symbol, revision[:catalog_revision]]
+    verifier = Rails.application.message_verifier(:release_dependents)
+    if after
+      position, scope = verifier.verified(after)
+      return head :bad_request unless scope == cursor_scope && PackageSearch::UUID.match?(position)
+    end
+    @page = ReleaseDependents.new(@package, @registry, @version).page(after: position, symbol: @symbol)
+    if @page[:next_cursor]
+      @page[:next_cursor] = verifier.generate([@page[:next_cursor], cursor_scope])
+      @next_params = @release_params.merge(symbol: @symbol, after: @page[:next_cursor], snapshot: revision[:catalog_revision])
+    end
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: revision.merge(@page, dependency: @release_params, registry: @registration["registry"],
+          symbol: @symbol, executed_tests: "unmeasured", next_url: (api_release_dependents_path(@next_params) if @next_params))
+      end
     end
   end
 
   def release
-    @package = Package.find_by!(uuid: params[:uuid])
+    return head :bad_request unless read_julia_version
+
+    @package = Package.unscoped.find_by!(uuid: params[:uuid], canonical_package_id: nil)
     @registration = @package.catalog_metadata.fetch("registrations", []).find do |entry|
+      entry.dig("registry", "uuid") == params[:registry]
+    end
+    @historical_registry = @registration.nil?
+    @registration ||= @package.catalog_metadata.fetch("historical_registrations", []).find do |entry|
       entry.dig("registry", "uuid") == params[:registry]
     end
     @version = params[:version]
@@ -131,6 +225,17 @@ class CatalogController < ApplicationController
     return head :not_found unless @release
 
     @tree = @release["git-tree-sha1"]
+    return head :not_found if params[:tree] && params[:tree] != @tree
+    @compare_version = params[:compare_version].presence
+    @platform = params[:platform].presence
+    return head :bad_request if @compare_version && !@compare_version.is_a?(String)
+    return head :bad_request if @platform && (!@platform.is_a?(String) || @platform.bytesize > 160 || !ReleaseSelection::PLATFORM.match?(@platform))
+    if @compare_version
+      @compare_tree = @registration.dig("versions", @compare_version, "git-tree-sha1")
+      return head :not_found unless @compare_tree && (params[:compare_tree].nil? || params[:compare_tree] == @compare_tree)
+    elsif params[:compare_tree]
+      return head :bad_request
+    end
     observation_path = snapshot_file(revision[:catalog_revision], "observations.json")
     @registry_events = observation_path ? JSON.parse(File.read(observation_path)).select do |event|
       event["registry_after"] && event.values_at("uuid", "registry", "version", "tree") == [@package.uuid, params[:registry], @version, @tree]
@@ -139,7 +244,9 @@ class CatalogController < ApplicationController
       .where("locator->>'registry' = ? AND locator->>'version' = ?", params[:registry], @version)
       .order(Arel.sql("locator->>'path', (locator->>'first_line')::integer, id")).limit(3)
     @advisories = @package.advisory_status(params[:registry], @version, @tree)
+    @official_advisories = @package.official_advisory_status(params[:registry], @version, @tree) unless @historical_registry
     @declarations = RegistryRelease.declarations(@registration, @version)
+    @julia_compatibility = julia_compatibility(@package, @registration, @version)
     observation = @package.catalog_metadata["pkgeval"]
     @pkgeval = observation if observation && observation.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
     @upstream_ci = @package.catalog_metadata.fetch("upstream_ci", []).find do |entry|
@@ -148,31 +255,51 @@ class CatalogController < ApplicationController
     @release_fields = @package.catalog_metadata.fetch("release_fields", []).find do |entry|
       entry.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
     end
+    @bare_release_fields = @package.catalog_metadata.fetch("bare_release_fields", []).find do |entry|
+      entry.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
+    end
+    @pkg_apps = @package.release_apps(@release_fields, @registration) unless @historical_registry
     @citations = @package.catalog_metadata.fetch("citation_metadata", []).select do |entry|
       entry.values_at("version", "tree") == [@version, @tree] && @release_fields
     end
     @release_observations = @package.catalog_metadata.fetch("release_observations", []).select do |entry|
       entry.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
     end
-    build = @package.catalog_build(@version)
+    build = @package.catalog_build(@version) unless @historical_registry
     @build_source_scope = @package.build_source_scope(build, tree: @tree)
     @local_build = build&.merge("source_scope" => @build_source_scope)
+    @runtime_observations = @package.runtime_observations(@version, registry: params[:registry], tree: @tree) unless @historical_registry
+    if @compare_version || @platform
+      selection = ReleaseSelection.new(@package, @registration, runtime: @julia_version, platform: @platform)
+      @selection = [selection.evidence(@version, compatibility: @julia_compatibility, build: build)]
+      if @compare_version && @compare_version != @version
+        other_build = @package.catalog_build(@compare_version) unless @historical_registry
+        @selection << selection.evidence(@compare_version,
+          compatibility: julia_compatibility(@package, @registration, @compare_version), build: other_build)
+      end
+    end
     dependency_uuids = @declarations.values_at("dependencies", "weak_dependencies").flat_map do |declarations|
       declarations[:entries].values.flatten.map { |claim| claim[:value] }
     end.grep(PackageSearch::UUID)
     @dependency_paths = Package.where(uuid: dependency_uuids).pluck(:uuid, :slug)
       .to_h { |uuid, slug| [uuid, pkg_path(slug)] }
-    @archive = "https://storage.julialang.net/package/#{@package.uuid}/#{@tree}" if @tree&.match?(/\A[a-f0-9]{40}\z/)
+    unavailable_archive = @release_observations.any? { |entry| entry.values_at("status", "package_server_outcome").include?("http_404") }
+    if @tree&.match?(/\A[a-f0-9]{40}\z/) && !unavailable_archive
+      @archive = "https://storage.julialang.net/package/#{@package.uuid}/#{@tree}"
+    end
     respond_to do |format|
       format.html
       format.json { render json: revision.merge(uuid: @package.uuid, version: @version, source_tree: @tree,
         yanked: @release["yanked"] == true, archive: @archive, registry: @registration["registry"],
+        registry_authority: @historical_registry ? "historical_fixture" : "production",
+        deprecation: @registration["deprecation"],
+        julia_compatibility: @julia_compatibility, release_selection: @selection,
         pkgeval: @pkgeval, upstream_ci: @upstream_ci,
         subdir: @registration["subdir"], compatibility_ranges: @registration["compat"],
         dependency_ranges: @registration["dependencies"], weak_dependency_ranges: @registration["weak_dependencies"],
         weak_compatibility_ranges: @registration["weak_compat"], declarations: @declarations,
-        release_fields: @release_fields, citation_metadata: @citations, advisories: @advisories, local_build: @local_build,
-        build_source_scope: @build_source_scope,
+        release_fields: @release_fields, bare_release_fields: @bare_release_fields, pkg_apps: @pkg_apps, citation_metadata: @citations, advisories: @advisories, official_advisories: @official_advisories, local_build: @local_build,
+        build_source_scope: @build_source_scope, runtime_observations: @runtime_observations || [],
         source_observations: @release_observations, registry_events: @registry_events, dependency_paths: @dependency_paths,
         examples: @examples.map { |example| example.evidence.merge("url" => evidence_path(example.id)) }) }
     end
@@ -231,6 +358,15 @@ class CatalogController < ApplicationController
 
     @coverage = JSON.parse(File.read(path))
     @coverage["legacy_web_rows"] = Package.where(uuid: nil).count
+    corpus = Rails.root.join("docs/evidence/1377s/corpus.json")
+    if @coverage.dig("passage_corpus", "catalog_revision") != @coverage["catalog_revision"]
+      @coverage["historical_passage_corpus"] = @coverage.delete("passage_corpus")
+    end
+    if !@coverage["passage_corpus"] && corpus.file?
+      fallback = JSON.parse(corpus.read)
+      field = fallback["catalog_revision"] == @coverage["catalog_revision"] ? "passage_corpus" : "historical_passage_corpus"
+      @coverage[field] ||= fallback
+    end
     respond_to do |format|
       format.html
       format.json { render json: @coverage }
@@ -276,7 +412,26 @@ class CatalogController < ApplicationController
 
   def llms
     origin = Rails.configuration.x.catalog_origin
-    snapshot_link = "- [Current snapshot manifest](#{origin}/api/v1/snapshots/#{revision[:catalog_revision]})" if current_archive
+    snapshot_id = revision[:catalog_revision]
+    snapshot_links = []
+    if (path = snapshot_file(snapshot_id, "manifest.json"))
+      manifest = JSON.parse(File.read(path))
+      snapshot_links << "- [Current snapshot manifest](#{origin}/api/v1/snapshots/#{snapshot_id})"
+      if snapshot_file(snapshot_id, "observations.json")
+        snapshot_links << "- [Snapshot observations](#{origin}/api/v1/snapshots/#{snapshot_id}/observations.json)"
+      end
+      prior = manifest.dig("delta", "from")
+      if snapshot_file(prior, "manifest.json")
+        snapshot_links << "- [Previous snapshot manifest](#{origin}/api/v1/snapshots/#{prior})"
+      end
+    end
+    bulk_links = []
+    if current_archive || File.file?(File.join(catalog_data, "catalog.jsonl.gz"))
+      bulk_links << "- [Bulk catalog](#{origin}/api/v1/catalog.jsonl.gz)"
+    end
+    if current_archive || File.file?(File.join(catalog_data, "catalog.sha256"))
+      bulk_links << "- [Bulk catalog checksum](#{origin}/api/v1/catalog.sha256)"
+    end
     render plain: <<~TEXT
       # JuliaPackages
 
@@ -287,12 +442,23 @@ class CatalogController < ApplicationController
       - [Package sitemap](#{origin}/sitemap.xml)
       - [Catalog API](#{origin}/api/v1/packages)
       - [Package search API](#{origin}/api/v1/search?search=Example)
+      - [Declared Pkg app executable search](#{origin}/api/v1/search?search=app%3Agit-runic)
       - [Compare packages](#{origin}/compare)
+      - [Comparison API](#{origin}/api/v1/compare?left=Example&right=LinearAlgebra)
+      - [Verified comparison guides API](#{origin}/api/v1/compare)
+      - [Source evidence API](#{origin}/api/v1/evidence?search=SparseArrays.sparse&scope=definitions)
       - [Catalog coverage](#{origin}/coverage)
-      - [Bulk catalog](#{origin}/api/v1/catalog.jsonl.gz)
-      - [Bulk catalog checksum](#{origin}/api/v1/catalog.sha256)
-      #{snapshot_link}
+      - [Dated coverage API](#{origin}/api/v1/coverage)
+      - [Observed registry changes](#{origin}/observations.json)
+      - [Upstream release feed](#{origin}/changes.atom)
+      #{(bulk_links + snapshot_links).join("\n")}
+
+      #{'Local read-only MCP uses stdio. From the Rails checkout, run ruby bin/catalog_mcp.rb.' if Rails.env.development?}
     TEXT
+  end
+
+  def robots
+    render plain: "Sitemap: #{Rails.configuration.x.catalog_origin}/sitemap.xml\n"
   end
 
   private
@@ -312,27 +478,46 @@ class CatalogController < ApplicationController
     path if File.file?(path)
   end
 
-  def revision
-    receipt = catalog_receipt
-    { schema_version: 1, catalog_revision: receipt["catalog_sha256"] || receipt["inputs_sha256"],
-      catalog_loaded_at: receipt["loaded_at"] }
-  end
-
   def summary(package)
+    scope = package.verification_scope
     {
       uuid: package.uuid, name: package.name, description: package.description,
       description_evidence: package.catalog_metadata["description_evidence"],
       registered: package.registered, stdlib: package.stdlib, repository: package.repository_url,
+      registry_deprecations: package.registry_deprecations,
       homepage: (package.website unless package.stdlib), documentation: package.documentation_url,
       documentation_evidence: package.catalog_metadata["documentation_evidence"],
       source_authority: package.catalog_metadata["source_authority"], stars: package.stars, pushed_at: package.updated,
-      verification: package.uuid ? "verified" : "legacy",
+      verification: { "observed_uuid" => "unresolved", "legacy" => "legacy" }.fetch(scope, "verified"),
+      verification_scope: scope,
       downloads: package.catalog_metadata["downloads"],
       latest_version: package.catalog_metadata["latest_version"],
+      pkg_apps: package.current_apps,
       build: package.catalog_metadata["build"],
       build_source_scope: package.build_source_scope(package.catalog_metadata["build"]),
       upstream_ci: package.catalog_metadata["upstream_ci"],
       install: package.install_command, source_install_recipe: package.source_install_recipe, url: pkg_path(package)
     }
+  end
+
+  def read_julia_version
+    return true if params[:julia_version].nil? || params[:julia_version] == ""
+    return false unless RegistryRelease.runtime?(params[:julia_version])
+
+    @julia_version = params[:julia_version]
+  end
+
+  def julia_compatibility(package, registration, version)
+    registry = registration.fetch("registry")
+    tree = registration.dig("versions", version, "git-tree-sha1")
+    RegistryRelease.julia_compatibility(registration, version, @julia_version).merge(
+      uuid: package.uuid, registry: registry, release: version, tree: tree, julia_version: @julia_version,
+      url: package_release_path(uuid: package.uuid, registry: registry.fetch("uuid"), version: version, tree: tree,
+                                julia_version: @julia_version))
+  end
+
+  def selected_julia_compatibility(package)
+    version = package.catalog_metadata["latest_version"]
+    package.build_registrations(version).map { |entry| julia_compatibility(package, entry, version) }
   end
 end

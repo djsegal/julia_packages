@@ -17,8 +17,8 @@
           · <%= link_to "#{event['name']} #{event['version']}",
                         package_release_path(uuid: event["uuid"], registry: event["registry"], version: event["version"]),
                         class: "font-medium text-indigo-700 underline" %>
-          · <%= {"release" => "Exact release source", "registry_addition" => "Added to General",
-                 "registry_yank" => "Yanked in General"}.fetch(event["kind"]) %>
+          · <%= {"release" => "Exact release source", "registry_addition" => "Added to #{event.fetch('registry_name', 'General')}",
+                 "registry_yank" => "Yanked in #{event.fetch('registry_name', 'General')}"}.fetch(event["kind"]) %>
         <% else %>
           · <%= link_to event["name"], event["source"], class: "font-medium text-indigo-700 underline" %> · Local mirror observation
         <% end %>

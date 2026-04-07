@@ -5,7 +5,7 @@
 <details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 py-3" <%= "open" if active %>>
   <summary class="cursor-pointer text-sm font-semibold">Filter packages</summary>
   <%= form_with url: public_send(cur_path, cur_id), method: :get, class: "mt-3 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
-    <% params.permit(:search, :s, :sort, :order, :depender, :dependee, :view).to_h.compact_blank.each do |key, value| %>
+    <% package_navigation_params.except(*keys.map(&:to_s)).each do |key, value| %>
       <%= hidden_field_tag key, value, id: nil %>
     <% end %>
     <div>
@@ -32,8 +32,9 @@
     </div>
     <div>
       <%= form.label :build, "Local build", class: "mb-1 block" %>
-      <%= form.select :build, options_for_select([["Any result", ""], ["Load passed", "loaded"],
-        ["Failure recorded", "failed"], ["Awaiting observation", "pending"]], params[:build]), {}, class: controls %>
+      <%= form.select :build, options_for_select([["Any result", ""], ["Current census load verified", "current_loaded"],
+        ["Current census attempted", "current_attempted"], ["Earlier load passed", "loaded"],
+        ["Earlier failure recorded", "failed"], ["Awaiting earlier check", "pending"]], params[:build]), {}, class: controls %>
     </div>
     <div class="flex flex-wrap items-end gap-3 sm:col-span-2">
       <%= form.submit "Apply filters", name: nil, class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>

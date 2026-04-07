@@ -2,16 +2,11 @@
   "name": "julia_packages",
   "private": true,
   "dependencies": {
-    "@rails/actioncable": "^6.0.0",
-    "@rails/activestorage": "^6.0.0",
     "@rails/ujs": "^6.0.0",
     "alpinejs": "^2.2.1",
     "chartkick": "^5.0.0",
     "jquery": "^3.7.1",
-    "jquery-ui-dist": "^1.12.1",
-    "js-autocomplete": "^1.0.4",
     "turbolinks": "^5.2.0",
-    "tippy.js": "^6.3.7",
     "chart.js": "^4.5.0"
   },
   "version": "0.1.0",
@@ -19,6 +14,6 @@
     "esbuild": "^0.28.0"
   },
   "scripts": {
-    "build": "esbuild app/javascript/packs/application.js --bundle --minify --outfile=app/assets/builds/catalog.js"
+    "build": "esbuild app/javascript/packs/application.js --bundle --minify --outfile=app/assets/builds/catalog.js && esbuild app/javascript/packs/analytics.js --bundle --minify --outfile=app/assets/builds/analytics.js"
   }
 }

@@ -15,14 +15,20 @@
   <dl class="my-6 grid grid-cols-2 gap-3 sm:gap-4">
     <% {
       "Registered UUIDs" => counts.fetch("registered").values.sum,
-      "Verified unregistered UUIDs" => counts.fetch("unregistered").values.sum,
+      "Observed unregistered UUIDs" => counts.fetch("unregistered").values.sum,
+      "Unregistered UUIDs with unresolved source" => @coverage.dig("evidence_coverage", "unresolved_source_uuids"),
+      "UUIDs awaiting a first reviewed purpose" => @coverage.dig("evidence_coverage", "uuids_awaiting_first_reviewed_purpose"),
+      "Packages with official manuals" => @coverage.dig("evidence_coverage", "official_package_manuals"),
       "Standard library UUIDs" => @coverage.dig("evidence_coverage", "standard_library"),
       "Shipped without a registry entry" => counts.fetch("stdlib_only", {}).values.sum,
       "Registry identities" => @coverage.fetch("registry_identities"),
       "Legacy web listings awaiting UUID verification" => @coverage.fetch("legacy_web_rows"),
-      "Verified bare histories" => (number_with_delimiter(mirror["verified_bare"]) + " of " + number_with_delimiter(mirror["eligible"]) if mirror["eligible"]),
-      "Exact releases recovered from package storage" => mirror["verified_releases"],
-      "Queued release observations" => (number_with_delimiter(build.fetch("observed", 0)) + " of " + number_with_delimiter(build["queued"]) if build["queued"])
+      "Verified registered histories" => (number_with_delimiter(mirror["verified_bare"]) + " of " + number_with_delimiter(mirror["eligible"]) if mirror["eligible"]),
+      "Verified unregistered histories" => mirror["unregistered_verified_bare"],
+      "Exact release trees recovered" => mirror["distinct_recovered_trees"],
+      "Unregistered UUIDs with pinned module proof" => @coverage.dig("evidence_coverage", "unregistered_pinned_module"),
+      "Registered UUIDs with exact Pkg app evidence" => @coverage.dig("evidence_coverage", "registered_archive_pkg_apps"),
+      "Initial queue observations" => (number_with_delimiter(build.fetch("observed", 0)) + " of " + number_with_delimiter(build["queued"]) if build["queued"])
     }.compact.each do |label, value| %>
       <div class="rounded-lg border border-panel-boundary p-3 sm:p-4">
         <dt class="text-gray-700"><%= label %></dt>
@@ -30,6 +36,19 @@
       </div>
     <% end %>
   </dl>
+  <% if mirror["sandia_free_bytes"] && mirror["sandia_floor_bytes"] %>
+    <p class="mb-3 text-sm text-gray-700">
+      Sandia had <%= number_to_human_size(mirror["sandia_free_bytes"]) %> free at the coverage observation.
+      The disk floor is <%= mirror["sandia_floor_bytes"] / 1_000_000_000 %> GB.
+    </p>
+  <% end %>
+  <% if (tranche = mirror["unregistered_tranche"]).present? %>
+    <p class="mb-4 text-sm text-gray-700">
+      Latest unregistered mirror tranche verified <%= tranche["verified"] %> of <%= tranche["selected"] %> selected origins.
+      The tranche allocated <%= number_to_human_size(tranche["allocated_bytes"]) %> and held
+      <%= number_to_human_size(tranche["registered_reserve_bytes"]) %> for the registered pass.
+    </p>
+  <% end %>
   <h2 class="text-xl font-semibold text-gray-900">Packages by host</h2>
   <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Coverage table">
     <table class="w-full border-collapse text-sm">
@@ -62,15 +81,139 @@
       </ul>
     </section>
   <% end %>
+  <% if (code = @coverage.dig("discovery", "github-code")).present? %>
+    <section class="mt-6" aria-labelledby="github-project-coverage">
+      <h2 id="github-project-coverage" class="text-xl font-semibold text-gray-900">GitHub project-file coverage</h2>
+      <p class="mt-2 text-sm text-gray-700">
+        Last checked <time datetime="<%= code.fetch('last_observed_at') %>"><%= code.fetch('last_observed_at').first(10) %></time>.
+        Counts describe search partitions. Repositories can appear in more than one partition.
+      </p>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+        <% code.fetch("partitions").sort.each do |status, count| %>
+          <li><%= status.humanize %> · <%= number_with_delimiter(count) %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+  <% if (sources = @coverage.fetch("discovery", {}).except("github", "github-code")).present? %>
+    <section class="mt-6" aria-labelledby="forge-coverage">
+      <h2 id="forge-coverage" class="text-xl font-semibold text-gray-900">Other discovery sources</h2>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+        <% sources.sort.each do |source, entry| %>
+          <li><%= source.humanize %> · <time datetime="<%= entry.fetch('last_observed_at') %>"><%= entry.fetch('last_observed_at').first(10) %></time>
+            · <%= entry.fetch("partitions").map { |status, count| "#{status.humanize} #{count}" }.join(", ") %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+  <% if (corpus = @coverage["passage_corpus"] || @coverage["historical_passage_corpus"]) %>
+    <section class="mt-6" aria-labelledby="passage-coverage">
+      <h2 id="passage-coverage" class="text-xl font-semibold text-gray-900">Exact release search coverage</h2>
+      <% unless @coverage["passage_corpus"] %>
+        <p class="mt-2 text-gray-700">A current measurement is pending. The dated counts below describe an earlier catalog.</p>
+      <% end %>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(corpus["current_ordinary_uuids"]) %> of
+        <%= number_with_delimiter(corpus["current_ordinary_registry_uuids"]) %> current ordinary registered packages had indexed passages on
+        <time datetime="<%= corpus.fetch("observed_at") %>"><%= corpus.fetch("observed_at").first(10) %></time>.
+        The index held <%= number_with_delimiter(corpus["current_passages"]) %> current passages and
+        <%= number_with_delimiter(corpus["historical_non_yanked_passages"]) %> passages from earlier non-yanked releases.
+        <%= link_to "Search release evidence", evidence_index_path, class: "text-indigo-700 underline" %>.
+      </p>
+    </section>
+  <% end %>
   <% if build.present? %>
     <h2 class="mt-6 text-xl font-semibold text-gray-900">Build census on Julia <%= @coverage.dig("build", "julia") %></h2>
+    <p class="mt-2 text-sm text-gray-700">Production runtime admission requires verified offline inputs and isolated execution. Reviewed scratch pilots have separate receipts.</p>
     <p class="mt-2 text-gray-700"><%= number_with_delimiter(build.fetch("pending")) %> pending.
       <%= number_with_delimiter(build.fetch("exact_tree_matched", 0)) %> exact-tree receipts.
       <%= number_with_delimiter(build.fetch("retry", 0)) %> pending with an earlier observation.</p>
     <p class="mt-2 text-gray-700">Exact-tree phases passed.
       <%= number_with_delimiter(build.fetch("install_passed", 0)) %> installed,
       <%= number_with_delimiter(build.fetch("precompile_passed", 0)) %> precompiled,
-      <%= number_with_delimiter(build.fetch("load_passed", 0)) %> loaded.</p>
+      <%= number_with_delimiter(build.fetch("load_passed", 0)) %> loaded,
+      <%= number_with_delimiter(build.fetch("test_passed", 0)) %> tested.</p>
+    <p class="mt-2 text-gray-700">Queue <code><%= @coverage.dig("build", "queue") %></code>.
+      <%= number_with_delimiter(build.fetch("version_only", 0)) %> version-level receipts.
+      <% if (tranche = @coverage.dig("build", "first_tranche")) %>
+        First tranche <%= tranche.fetch("attempts").size %> attempts.
+      <% else %>
+        First tranche pending.
+      <% end %>
+    </p>
+    <% if build.key?("production_pending") %>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(build["production_pending"]) %> targets pending in the full registry set.
+        <%= number_with_delimiter(build.fetch("resolver_rejected", 0)) %> pinned resolver rejections.
+        <%= number_with_delimiter(build["historical_target_superseded"]) %> historical targets superseded.
+      </p>
+    <% end %>
+    <% @coverage.dig("build", "offline_general").to_h.each do |scope, observation| %>
+      <h3 class="mt-4 font-semibold"><%= scope.capitalize %> General-only census</h3>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(observation.fetch("pending_after")) %> of
+        <%= number_with_delimiter(observation.dig("targets", "general")) %> General targets pending.
+        <%= number_with_delimiter(observation.dig("targets", "other_registry_deferred")) %> targets require another registry scope.
+        <% if observation["observed_at"] %>
+          Observed <time datetime="<%= observation["observed_at"] %>"><%= observation["observed_at"] %></time>.
+        <% end %>
+      </p>
+      <p class="mt-2 text-gray-700">
+        <% if (phases = observation["phase_totals"]) %>
+          <%= number_with_delimiter(phases.dig("install", "verified") || 0) %> installed,
+          <%= number_with_delimiter(phases.dig("precompile", "verified") || 0) %> precompiled,
+          <%= number_with_delimiter(phases.dig("load", "verified") || 0) %> loaded.
+        <% end %>
+        Registry set <code class="break-all"><%= observation["registry_set_sha256"] %></code>.
+        <% if observation["runtime_reused"].to_i.positive? %>
+          <%= number_with_delimiter(observation["runtime_reused"]) %> runtime observations reused after current resolution and install.
+        <% end %>
+      </p>
+      <% if observation["historically_verified_exact_releases"].to_i.positive? %>
+        <p class="mt-2 text-sm text-gray-700">
+          <%= number_with_delimiter(observation["historically_verified_exact_releases"]) %> exact releases also have verified runtime observations in earlier or other registry sets.
+          These observations use the registry sets recorded at execution.
+        </p>
+        <ul class="mt-1 list-disc ps-6 text-sm text-gray-700">
+          <% observation["historical_environment_counts"].each do |registry_set, count| %>
+            <li><%= count %> · <code class="break-all"><%= registry_set %></code></li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+    <% @coverage.dig("build", "alternate_admission").to_a.each do |observation| %>
+      <h3 class="mt-4 font-semibold">General and <%= observation["registry_name"] %> admission</h3>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(observation.dig("outcomes", "verified") || 0) %> of <%= number_with_delimiter(observation["selected"]) %>
+        selected roots verified through load. Observed <time datetime="<%= observation["observed_at"] %>"><%= observation["observed_at"] %></time>.
+        Registry set <code class="break-all"><%= observation["registry_set_sha256"] %></code>.
+      </p>
+    <% end %>
+    <% if (generation = @coverage.dig("build", "current_generation")) %>
+      <h3 class="mt-4 font-semibold">Current registry generation</h3>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(generation.dig("counts", "production_classified")) %> of
+        <%= number_with_delimiter(generation.dig("counts", "production_eligible")) %> production targets classified.
+        <%= { "waiting_for_initial_classification" => "Waiting for the initial production pass.",
+               "waiting_for_generation_mirror" => "Waiting for the current registry mirror pass.",
+               "waiting_for_verified_offline_inputs" => "Waiting for verified offline execution inputs.",
+               "eligible" => "Eligible for the scheduled census." }.fetch(generation["admission"]) %>
+      </p>
+    <% end %>
+    <% if (smoke = @coverage.dig("build", "sandbox_smoke", 0)) %>
+      <h3 class="mt-4 font-semibold">Local sandbox smoke check</h3>
+      <p class="mt-2 text-gray-700">
+        <%= smoke["name"] %> <%= smoke["version"] %> · Julia <%= smoke["julia"] %> ·
+        <time datetime="<%= smoke['observed_at'] %>"><%= smoke["observed_at"] %></time>.
+        <%= smoke["platform"] %>.
+        Install <%= smoke["install"] ? "passed" : "unmeasured" %>,
+        precompile <%= smoke["precompile"] ? "passed" : "unmeasured" %>,
+        load <%= smoke["load"] ? "passed" : "unmeasured" %>.
+        <% if smoke["test"] %>
+          The upstream test entry also passed in the same pinned environment.
+        <% end %>
+      </p>
+    <% end %>
   <% end %>
   <% Array(@coverage["pkgeval"]).each do |report| %>
     <section class="mt-6 rounded-lg border border-panel-boundary p-4" aria-label="Upstream PkgEval coverage">

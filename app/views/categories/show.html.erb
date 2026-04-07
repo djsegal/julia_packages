@@ -18,7 +18,7 @@
 
       <% if (guide = TaskComparison::GUIDES[@category.slug]) %>
         <% left, right = guide.fetch("packages").keys %>
-        <% topic_filters = params.permit(:sort, :order, :search, :s, :since, :min_stars, :registration, :depth, :page).to_h %>
+        <% topic_filters = package_navigation_params.except("topic", "depender", "dependee") %>
         <section class="mx-4 my-4 rounded-lg border border-panel-boundary bg-white px-4 py-4 sm:mx-6" aria-label="Task comparison">
           <%= link_to guide.fetch("title"), compare_path(**topic_filters.symbolize_keys, left: left, right: right, task: guide.fetch("task"), topic: @category.slug),
                       class: "font-semibold text-indigo-700 underline" %>

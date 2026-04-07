@@ -1,0 +1,745 @@
+{
+  "broad-before": {
+    "cohort_sha256": "10191bcb54fc0d787398bd8bf400d8dbfe660f07f227fe9149ed6123f50a76ef",
+    "catalog_revision": "4da91991d3f0e992061e9e128fc29bedcbb1ca61f91ba86b53d950eb069fddd4",
+    "median_ms": 136.76,
+    "results": [
+      {
+        "query": "find edges whose removal disconnects an undirected graph",
+        "intent": "network",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "estimate the importance of nodes from incoming links",
+        "intent": "network",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "find a handful of largest eigenvalues of a sparse matrix",
+        "intent": "linear algebra",
+        "rank": null,
+        "top_five": [
+          "MultipleShooting",
+          "QuantumEmulator"
+        ]
+      },
+      {
+        "query": "apply a Hann window before estimating spectral power",
+        "intent": "signal",
+        "rank": null,
+        "top_five": [
+          "Aural"
+        ]
+      },
+      {
+        "query": "find a minimum with box constraints and a gradient",
+        "intent": "optimization",
+        "rank": null,
+        "top_five": [
+          "Compromise",
+          "AsapOptim",
+          "SVGDADMMSampler",
+          "Implicit2TetMesh",
+          "DifferentialEvolution"
+        ]
+      },
+      {
+        "query": "stream gzip data without decompressing the whole file at once",
+        "intent": "I/O",
+        "rank": null,
+        "top_five": [
+          "TarFS",
+          "MRITestData",
+          "WasmHost"
+        ]
+      },
+      {
+        "query": "create an indexing tree to find the k closest points in Euclidean space",
+        "intent": "geometry",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "enumerate every subset of fixed size without reordering choices",
+        "intent": "organizing",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "find the dominant time period in unevenly spaced observations",
+        "intent": "time series",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "decode JSON into my own Julia struct",
+        "intent": "serialization",
+        "rank": null,
+        "top_five": [
+          "RepeRPC",
+          "StaticJSON",
+          "KclLib",
+          "Guatiao",
+          "TypeAgnosticSerialisation"
+        ]
+      },
+      {
+        "query": "plot numerical data as a heatmap with a color scale",
+        "intent": "plotting",
+        "rank": null,
+        "top_five": [
+          "VegaLite",
+          "ColorScales",
+          "DataVisualisation",
+          "ITensorSchmidtPlots",
+          "TikzMakie"
+        ]
+      },
+      {
+        "query": "channel buffered collection between independent tasks",
+        "intent": "concurrency",
+        "rank": null,
+        "top_five": [
+          "ProfileAlignments",
+          "DynamicalCorrelators",
+          "WasmCodegen",
+          "SpatialRender",
+          "NeurodynamicalSystems"
+        ]
+      },
+      {
+        "query": "DSP.jl",
+        "intent": "identity",
+        "rank": 1,
+        "top_five": [
+          "DSP",
+          "DSP"
+        ]
+      },
+      {
+        "query": "Graphs.bridges",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "Graphs"
+        ]
+      },
+      {
+        "query": "Base.invmod",
+        "intent": "symbol",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "LinearAlgebra.mul!",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "LinearAlgebra",
+          "ChainRulesCore",
+          "Gridap",
+          "LinearSolve",
+          "MixedModels"
+        ]
+      },
+      {
+        "query": "predict tomorrow's lottery numbers exactly for all countries",
+        "intent": "negative",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "compile a sandwich into a neutrino detector",
+        "intent": "negative",
+        "rank": null,
+        "top_five": []
+      }
+    ]
+  },
+  "broad-live-final": {
+    "cohort_sha256": "10191bcb54fc0d787398bd8bf400d8dbfe660f07f227fe9149ed6123f50a76ef",
+    "catalog_revision": "dcecd0a14d7d4b91c1d59c51e82b01b8b5068e77496bfdb9c57847fdb958f423",
+    "median_ms": 68.62,
+    "results": [
+      {
+        "query": "find edges whose removal disconnects an undirected graph",
+        "intent": "network",
+        "rank": null,
+        "top_five": [
+          "AlgorithmsCollection"
+        ]
+      },
+      {
+        "query": "estimate the importance of nodes from incoming links",
+        "intent": "network",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "find a handful of largest eigenvalues of a sparse matrix",
+        "intent": "linear algebra",
+        "rank": null,
+        "top_five": [
+          "MultipleShooting",
+          "QuantumEmulator"
+        ]
+      },
+      {
+        "query": "apply a Hann window before estimating spectral power",
+        "intent": "signal",
+        "rank": null,
+        "top_five": [
+          "MacroEconometricModels",
+          "Aural"
+        ]
+      },
+      {
+        "query": "find a minimum with box constraints and a gradient",
+        "intent": "optimization",
+        "rank": null,
+        "top_five": [
+          "Compromise",
+          "AsapOptim",
+          "SVGDADMMSampler",
+          "Implicit2TetMesh",
+          "DifferentialEvolution"
+        ]
+      },
+      {
+        "query": "stream gzip data without decompressing the whole file at once",
+        "intent": "I/O",
+        "rank": null,
+        "top_five": [
+          "CSV",
+          "TarFS",
+          "MRITestData",
+          "WasmHost"
+        ]
+      },
+      {
+        "query": "create an indexing tree to find the k closest points in Euclidean space",
+        "intent": "geometry",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "enumerate every subset of fixed size without reordering choices",
+        "intent": "organizing",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "find the dominant time period in unevenly spaced observations",
+        "intent": "time series",
+        "rank": null,
+        "top_five": [
+          "MacroEconometricModels"
+        ]
+      },
+      {
+        "query": "decode JSON into my own Julia struct",
+        "intent": "serialization",
+        "rank": 1,
+        "top_five": [
+          "JSON",
+          "JSON2",
+          "StructUtils",
+          "PowerOpenAPIModels",
+          "RepeRPC"
+        ],
+        "verified_context": {
+          "tree": "06d90f699285d055e34f0b014636a75a17ff2252",
+          "blob": "67e5654f24157bab05970f1de7cfbac4fd1f9045",
+          "path": "docs/src/reading.md",
+          "version": "1.13.4",
+          "first_line": 150,
+          "last_line": 166,
+          "sha256": "33644cb5a89ab6792edcb9be5f7f4958024f6a75be11efffcc31f4a49d4eaf6e"
+        }
+      },
+      {
+        "query": "plot numerical data as a heatmap with a color scale",
+        "intent": "plotting",
+        "rank": null,
+        "top_five": [
+          "VegaLite",
+          "ColorScales",
+          "DataVisualisation",
+          "ITensorSchmidtPlots",
+          "TikzMakie"
+        ]
+      },
+      {
+        "query": "channel buffered collection between independent tasks",
+        "intent": "concurrency",
+        "rank": null,
+        "top_five": [
+          "ProfileAlignments",
+          "DynamicalCorrelators",
+          "WasmCodegen",
+          "SpatialRender",
+          "NeurodynamicalSystems"
+        ]
+      },
+      {
+        "query": "DSP.jl",
+        "intent": "identity",
+        "rank": 1,
+        "top_five": [
+          "DSP",
+          "DSP"
+        ]
+      },
+      {
+        "query": "Graphs.bridges",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "Graphs"
+        ]
+      },
+      {
+        "query": "Base.invmod",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [],
+        "runtime_binding": "Base.invmod"
+      },
+      {
+        "query": "LinearAlgebra.mul!",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "LinearAlgebra",
+          "ChainRulesCore",
+          "Gridap",
+          "LinearSolve",
+          "MixedModels"
+        ]
+      },
+      {
+        "query": "predict tomorrow's lottery numbers exactly for all countries",
+        "intent": "negative",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "compile a sandwich into a neutrino detector",
+        "intent": "negative",
+        "rank": null,
+        "top_five": []
+      }
+    ]
+  },
+  "1377g-final": {
+    "cohort_sha256": "5e7d5fb96c05ce677d2034b2be7152278f948902823aecc313b45557575892a0",
+    "catalog_revision": "dcecd0a14d7d4b91c1d59c51e82b01b8b5068e77496bfdb9c57847fdb958f423",
+    "median_ms": 181.53,
+    "results": [
+      {
+        "query": "reshape a wide table into long format",
+        "intent": "task",
+        "rank": 3,
+        "top_five": [
+          "IndexedTables",
+          "MacroEconometricModels",
+          "DataFrames",
+          "PowerAnalytics",
+          "Arrow"
+        ]
+      },
+      {
+        "query": "group decimal measurements into a histogram",
+        "intent": "task",
+        "rank": null,
+        "top_five": [
+          "BayesianRegressionReports",
+          "Charts"
+        ]
+      },
+      {
+        "query": "find connected components of a directed graph",
+        "intent": "task",
+        "rank": 4,
+        "top_five": [
+          "AlgorithmsCollection",
+          "SMLMClustering",
+          "MacroEconometricModels",
+          "LightGraphs",
+          "DataStructures"
+        ]
+      },
+      {
+        "query": "parse a TOML file into a key value dictionary",
+        "intent": "task",
+        "rank": null,
+        "top_five": [
+          "ConfigEnv",
+          "PowerModelsWildfire",
+          "PowerDynData",
+          "WOML",
+          "LocalDataWriters"
+        ]
+      },
+      {
+        "query": "integrate a scalar function on a closed interval",
+        "intent": "task",
+        "rank": null,
+        "top_five": [
+          "DataInterpolations",
+          "IntervalMatrices",
+          "QuadraticKalman",
+          "Arrow",
+          "Roots"
+        ]
+      },
+      {
+        "query": "read tagged image file format pixels",
+        "intent": "task",
+        "rank": 3,
+        "top_five": [
+          "PlotPhyloTree",
+          "WorldCoordinates",
+          "TiffImages",
+          "ImageTally",
+          "DngExplorer"
+        ]
+      },
+      {
+        "query": "extract a tar archive preserving file names",
+        "intent": "task",
+        "rank": null,
+        "top_five": [
+          "RandomGraphs",
+          "MatlabRuntime_jll"
+        ]
+      },
+      {
+        "query": "interpolate values on a regular multidimensional grid",
+        "intent": "task",
+        "rank": 1,
+        "top_five": [
+          "Interpolations",
+          "QuadGK",
+          "MacroEconometricModels",
+          "NormalHermiteSplines",
+          "PanelAuto"
+        ]
+      },
+      {
+        "query": "convert a date to a string with a specified format",
+        "intent": "task",
+        "rank": null,
+        "top_five": [
+          "Parsers",
+          "CSV",
+          "JSON",
+          "StructUtils",
+          "VegaLite"
+        ]
+      },
+      {
+        "query": "fit a logistic regression to a table",
+        "intent": "task",
+        "rank": null,
+        "top_five": [
+          "EcologicalCausalInference",
+          "DoubleML",
+          "MilliHertzQML",
+          "BayesianAdditiveRegressionTrees",
+          "BioinfoTools2"
+        ]
+      },
+      {
+        "query": "CRC32c.crc32c",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "CRC32c"
+        ]
+      },
+      {
+        "query": "Dates.DateFormat",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "Dates"
+        ]
+      },
+      {
+        "query": "LinearAlgebra.svd",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "LinearAlgebra"
+        ]
+      },
+      {
+        "query": "OrdinaryDiffEq.Tsit5",
+        "intent": "symbol",
+        "rank": 1,
+        "top_five": [
+          "OrdinaryDiffEq"
+        ]
+      },
+      {
+        "query": "alternatives to DataFrames for an in-memory table with grouping",
+        "intent": "alternatives",
+        "rank": null,
+        "top_five": [
+          "SiCell",
+          "ChDB",
+          "DashReactgrid"
+        ]
+      },
+      {
+        "query": "alternatives to JSON3 for parsing JSON into Julia dictionaries",
+        "intent": "alternatives",
+        "rank": null,
+        "top_five": [
+          "Oxygen",
+          "Kitten",
+          "BayesianRegressionReports"
+        ]
+      },
+      {
+        "query": "alternatives to Optim for derivative-free minimization",
+        "intent": "alternatives",
+        "rank": 1,
+        "top_five": [
+          "NLopt",
+          "TikTak",
+          "Morbit"
+        ]
+      }
+    ]
+  },
+  "1377m-final": {
+    "cohort_sha256": "6a13f9804fc84bac2f73afa25a0e115d78c98bfc80d148fe239d41c77996334d",
+    "catalog_revision": "dcecd0a14d7d4b91c1d59c51e82b01b8b5068e77496bfdb9c57847fdb958f423",
+    "median_ms": 161.75,
+    "results": [
+      {
+        "query": "group tabular rows by keys and calculate a summary per group",
+        "rank": 1,
+        "top_five": [
+          "DataFrames",
+          "Juliora",
+          "OptiMode"
+        ]
+      },
+      {
+        "query": "read a delimited table with a caller-provided explicit column type",
+        "rank": 1,
+        "top_five": [
+          "CSV",
+          "ParSitter",
+          "Arrow",
+          "ArchGDAL",
+          "TypedTables"
+        ]
+      },
+      {
+        "query": "evaluate a one-dimensional definite integral using adaptive Gauss–Kronrod quadrature",
+        "rank": 1,
+        "top_five": [
+          "QuadGK",
+          "Cubature",
+          "TransitionMatrices",
+          "SciMLBase",
+          "OrdinaryDiffEq"
+        ]
+      },
+      {
+        "query": "calculate vector-valued derivatives as a Jacobian using dual numbers",
+        "rank": 4,
+        "top_five": [
+          "SciMLBase",
+          "JuMP",
+          "Krylov",
+          "ForwardDiff",
+          "Nonconvex"
+        ]
+      },
+      {
+        "query": "perform weighted sampling without replacement from a collection",
+        "rank": 1,
+        "top_five": [
+          "StatsBase",
+          "LlingLlang",
+          "TextSearch",
+          "FeatureScreening",
+          "Cascade"
+        ]
+      },
+      {
+        "query": "read Apache Arrow columns without copying the backing bytes",
+        "rank": 2,
+        "top_five": [
+          "Parquet2",
+          "Arrow",
+          "Strata",
+          "ChainRulesCore",
+          "DataStrings"
+        ]
+      },
+      {
+        "query": "define a custom table that exposes rows to Julia consumers",
+        "rank": null,
+        "top_five": [
+          "ChunkedCSV",
+          "Stonks",
+          "OptiMode",
+          "Liblevenshtein",
+          "PotentialFrameWork"
+        ]
+      },
+      {
+        "query": "find a catalog API that verifies quantum teleportation on a toaster",
+        "rank": null,
+        "top_five": []
+      }
+    ]
+  },
+  "1377p-final": {
+    "cohort_sha256": "8e3de936d1c3af5da91f5179901dbb7fbb14f321b98a38ff02b67d159cda7a7c",
+    "catalog_revision": "dcecd0a14d7d4b91c1d59c51e82b01b8b5068e77496bfdb9c57847fdb958f423",
+    "median_ms": 176.18,
+    "results": [
+      {
+        "query": "read Arrow IPC via a memory-mapped buffer with no data copies",
+        "intent": "io",
+        "rank": 1,
+        "top_five": [
+          "Arrow"
+        ]
+      },
+      {
+        "query": "parse semicolon-delimited input with caller-supplied element types",
+        "intent": "io",
+        "rank": 1,
+        "top_five": [
+          "CSV",
+          "Arrow",
+          "MacroEconometricModels",
+          "Strata",
+          "Parsers"
+        ]
+      },
+      {
+        "query": "assign categories with a bagged forest classifier",
+        "intent": "statistics",
+        "rank": 1,
+        "top_five": [
+          "DecisionTree",
+          "BetaML"
+        ]
+      },
+      {
+        "query": "predict monthly passenger counts after seasonal ARIMA filtering",
+        "intent": "statistics",
+        "rank": 2,
+        "top_five": [
+          "MacroEconometricModels",
+          "StateSpaceModels",
+          "Forecast"
+        ]
+      },
+      {
+        "query": "draw a weighted random subset without reusing an element",
+        "intent": "statistics",
+        "rank": 2,
+        "top_five": [
+          "MacroEconometricModels",
+          "StatsBase",
+          "WeightVectors",
+          "Strata",
+          "DecisionTree"
+        ]
+      },
+      {
+        "query": "compute an adaptive Gauss–Kronrod definite integral",
+        "intent": "numerics",
+        "rank": 1,
+        "top_five": [
+          "QuadGK",
+          "Cubature"
+        ]
+      },
+      {
+        "query": "derive the matrix of first derivatives for a vector-valued function",
+        "intent": "numerics",
+        "rank": 1,
+        "top_five": [
+          "ForwardDiff",
+          "ChainRulesCore",
+          "NonconvexCore",
+          "MacroEconometricModels",
+          "SciMLBase"
+        ]
+      },
+      {
+        "query": "compute seawater density from temperature and salinity using TEOS-10",
+        "intent": "environment",
+        "rank": 1,
+        "top_five": [
+          "OceanRasterConversions",
+          "GSW",
+          "SeawaterPolynomials"
+        ]
+      },
+      {
+        "query": "parse XML VOTable records from an astronomy catalog",
+        "intent": "scientific",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "measure redshift with a stack of dryer sheets",
+        "intent": "negative",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "decrypt granite density using a cappuccino stencil",
+        "intent": "negative",
+        "rank": null,
+        "top_five": []
+      },
+      {
+        "query": "DecisionTree.jl",
+        "intent": "identity",
+        "rank": 1,
+        "top_five": [
+          "DecisionTree"
+        ]
+      },
+      {
+        "query": "DecisionTree.build_forest",
+        "intent": "punctuation",
+        "rank": 1,
+        "top_five": [
+          "DecisionTree"
+        ]
+      },
+      {
+        "query": "ForwardDiff.jacobian",
+        "intent": "punctuation",
+        "rank": 1,
+        "top_five": [
+          "ForwardDiff"
+        ]
+      },
+      {
+        "query": "DataFrames.select!",
+        "intent": "punctuation",
+        "rank": 1,
+        "top_five": [
+          "DataFrames"
+        ]
+      }
+    ]
+  }
+}

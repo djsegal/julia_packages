@@ -5,8 +5,9 @@
     <%= link_to "Search packages", packages_path(search: @query), class: "underline" %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900">Search release evidence</h1>
-  <p class="mt-2 text-gray-700">Search headings, documented examples, and Julia declarations in the indexed release pilot.</p>
-  <%= form_with url: evidence_index_path, method: :get, role: "search", class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
+  <p class="mt-2 text-gray-700">Search pinned release text, Julia declarations, and versioned Julia manuals.</p>
+  <%= form_with url: evidence_index_path, method: :get, local: true, html: { role: "search" },
+                class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
     <div class="min-w-0 flex-1 basis-52">
       <%= form.label :search, "Task or Julia symbol", class: "mb-1 block text-sm font-medium" %>
       <%= form.search_field :search, value: @query, maxlength: 200, required: true,
@@ -17,24 +18,61 @@
       <%= form.select :scope, options_for_select(EvidenceController::SCOPES.to_a, @scope), {},
                       class: "rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
+    <div class="min-w-0 flex-1 basis-44">
+      <%= form.label :package, "Package name or UUID", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :package, value: @package_scope, maxlength: 200,
+                          class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+    </div>
     <div class="w-36">
-      <%= form.label :version, "Release version", class: "mb-1 block text-sm font-medium" %>
-      <%= form.text_field :version, value: @version, maxlength: 63,
+      <%= form.label :version, @scope == "uses" ? "Downstream release version" : "Release version", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :version, value: @version, maxlength: 63, aria: { describedby: "evidence-version-scope" },
                           class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
     <%= form.submit "Search evidence", class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
   <% end %>
+  <p id="evidence-version-scope" class="mb-5 text-sm text-gray-700">For downstream references, the version selects the release containing the reference.</p>
   <% if @query.present? && @passages.empty? && @linked_evidence.empty? %>
     <p class="text-gray-700">No indexed evidence matched this query.</p>
   <% elsif @query.present? %>
     <ul class="space-y-4">
       <% @linked_evidence.each do |evidence| %>
         <li class="rounded-lg border border-panel-boundary bg-white px-4 py-3 text-sm">
-          <% if evidence["kind"] == "official_manual" %>
+          <% if %w[official_manual runtime_manual].include?(evidence["kind"]) %>
             <%= link_to evidence["symbol"], evidence["url"], class: "font-medium text-indigo-700 underline" %>
             <p class="mt-1 text-gray-700">Official Julia <%= evidence["julia_version"] %> manual</p>
+            <% if evidence["documented_extension"] %>
+              <p class="text-gray-700">Extension documented by <%= evidence["name"] %>.</p>
+            <% end %>
+            <% if evidence["overloads"].present? %>
+              <ul class="mt-2 space-y-1">
+                <% evidence["overloads"].each do |overload| %>
+                  <% if overload["signature"] %>
+                    <li><%= link_to overload["signature"], overload["url"], class: "break-all text-indigo-700 underline" %></li>
+                  <% end %>
+                <% end %>
+              </ul>
+            <% end %>
+            <% if evidence["sources"].present? %>
+              <ul class="mt-2 space-y-1">
+                <% evidence["sources"].each do |source| %>
+                  <li><%= link_to source.split("/").last, source, class: "break-all text-indigo-700 underline" %></li>
+                <% end %>
+              </ul>
+            <% end %>
+          <% elsif evidence["kind"] == "shipped_runtime_example" %>
+            <%= link_to evidence["title"], evidence["url"], class: "font-medium text-indigo-700 underline" %>
+            <p class="mt-1 text-gray-700"><%= evidence["name"] %> · Verified Julia <%= evidence["julia_version"] %> example</p>
+            <p class="mt-1 break-words"><%= evidence["expected"] %></p>
+            <%= link_to "Julia manual", evidence["source"], class: "text-indigo-700 underline" %>
           <% else %>
             <%= link_to "#{evidence['name']} #{evidence['version']}", evidence["url"], class: "font-medium text-indigo-700 underline" %>
+            <p class="text-gray-700"><%= evidence["kind"] == "static_method_extension" ? "Downstream method extension" : "Static downstream reference" %></p>
+            <% if evidence["kind"] == "static_method_extension" %>
+              <p class="text-gray-700">Observed in this release’s source. Execution and other dependency versions remain unverified.</p>
+            <% end %>
+            <% if evidence["deprecation_source"] %>
+              <p class="text-sm text-gray-700">Declaration in a deprecation file.</p>
+            <% end %>
             <p class="mt-1 break-words"><code><%= evidence["excerpt"] %></code></p>
             <%= link_to "#{evidence['path']}:#{evidence['line']}", evidence["source"], class: "break-all text-indigo-700 underline" %>
           <% end %>

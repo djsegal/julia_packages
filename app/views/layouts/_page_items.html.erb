@@ -26,9 +26,15 @@
         <% end %>
         <% if (reason = package.try(:search_reason)) %>
           <p class="mt-1 text-xs text-gray-600">
-            <%= reason %><% if package.registered? %> · Registered<% elsif !package.stdlib %> · <%= package.uuid ? "Verified unregistered" : "Legacy" %><% end %>
+            <%= reason %>
+            <% if (claim = package.matched_source_claim(params[:s] || params[:search])) %>
+              · <%= link_to claim["name"], pkg_path(package, source_claim: claim["name"], anchor: "source-claims"), class: "text-indigo-700 underline" %>
+            <% elsif package.registered? %> · Registered<% elsif !package.stdlib && !package.unresolved_source? %> · <%= package.uuid ? "Verified unregistered" : "Legacy" %><% end %>
             <% if reason == "Exact name" && package.uuid %> · <%= package.uuid %><% end %>
           </p>
+        <% end %>
+        <% if package.registry_deprecations.any? %>
+          <p class="mt-1 text-xs font-medium text-gray-700">Deprecated in <%= package.registry_deprecations.map { |row| row.dig("registry", "name") }.uniq.join(", ") %></p>
         <% end %>
         <% if package.description.present? %>
           <p class="mt-2 break-words text-sm leading-5 text-gray-600" data-package-description>
@@ -46,7 +52,7 @@
         <p class="break-words whitespace-pre-wrap text-gray-700"><%= passage.excerpt %></p>
         <p class="mt-2 break-words text-xs text-gray-600">
           <%= link_to "Version #{passage.locator["version"]} source", evidence_path(passage.id), class: "font-medium text-indigo-700 underline" %>
-          · <%= passage.locator["path"] %> · lines <%= passage.locator.values_at("first_line", "last_line").join("–") %>
+          · <%= passage.evidence_role.humanize %> · <%= passage.locator["path"] %> · lines <%= passage.locator.values_at("first_line", "last_line").join("–") %>
         </p>
       </div>
     <% end %>

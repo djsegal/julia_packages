@@ -1,0 +1,84 @@
+{
+  "snapshot": "cc8ced3c2bd01247df863b095d035fb1b312a0dc7cdf02a8e45de9e37f4ff812",
+  "registry_generation": "756e430841c811ebab5d573c00e1d6c41604f2a521f3a293c7863f4fd0778a49",
+  "packages": 40345,
+  "snapshot_delta": {
+    "changed": 15041,
+    "added": 32
+  },
+  "alternate_declarations": 16,
+  "new_registry_uuids": [
+    "bd5eff7c-ac4b-439b-9a20-ee82cdbfd3d4",
+    "cb0c1bae-a641-4582-85ee-c9086e096c1b",
+    "e0f0ccce-b71f-4aa2-813c-7b03f6beb6e8",
+    "f70f86da-aae1-4976-8723-c6a049878ee8"
+  ],
+  "nanovg_alias": "c6e2bc90-135b-40df-be1e-4d6eac081f64",
+  "webio_trees": {
+    "23338594-aafe-5451-b93e-139f81909106": "0eef0765186f7452e52236fa42ca8c9b3c11c6e3",
+    "5c5438a7-e96d-4f54-a047-e8238603ddbd": "8a196b1c9745ec147dc934d8e906d24e59e2b536"
+  },
+  "poweranalytics_tree": "dcbff37dcfc2a5d2c798f0d1c47170fe963cfa99",
+  "jacobian": {
+    "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+    "registry": "23338594-aafe-5451-b93e-139f81909106",
+    "version": "1.5.1",
+    "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+    "path": "src/jacobian.jl",
+    "blob": "f14a6a7b8bed90a2a56e79c12b65ba846d83428e",
+    "first_line": 36,
+    "last_line": 36,
+    "line": null,
+    "deprecation_source": false
+  },
+  "forward_context": {
+    "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+    "execution": "unmeasured",
+    "quotes": [
+      {
+        "path": "src/jacobian.jl",
+        "lines": [
+          8,
+          10
+        ],
+        "excerpt": "Return `J(f)` evaluated at `x`, assuming `f` is called as `f(x)`.\nMultidimensional arrays are flattened in iteration order: the array\n`J(f)` has shape `length(f(x)) \u00d7 length(x)`, and its elements are",
+        "blob": "f14a6a7b8bed90a2a56e79c12b65ba846d83428e"
+      },
+      {
+        "path": "docs/src/user/limitations.md",
+        "lines": [
+          12,
+          12
+        ],
+        "excerpt": "- **The target function must be unary (i.e., only accept a single argument).** [`ForwardDiff.jacobian`](@ref) is an exception to this rule.",
+        "blob": "f90de7877d35ea21cb704edd7e15bf1813f6eac3"
+      }
+    ]
+  },
+  "binary": {
+    "archives": 320,
+    "packages": 319,
+    "formats": {
+      "generated_wrappers": 314,
+      "jll_manifest": 6
+    },
+    "common_products": 315,
+    "current_releases": 319,
+    "current_summaries": 314
+  },
+  "historic_source_anchors": 16,
+  "lexical_parity": {
+    "J:intake-replay": {
+      "queries": 6,
+      "top_five": 5
+    },
+    "J:held-out": {
+      "queries": 5,
+      "top_five": 0
+    },
+    "G:held-out": {
+      "queries": 12,
+      "top_five": 5
+    }
+  }
+}

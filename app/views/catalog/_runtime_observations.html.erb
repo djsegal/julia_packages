@@ -1,0 +1,38 @@
+<% if observations.present? %>
+  <section class="my-4 rounded-lg border border-panel-boundary bg-white p-4 text-sm">
+    <h2 class="text-lg font-semibold">Local runtime observations</h2>
+    <% observations.group_by { |row| row.values_at("registry", "version", "tree") }.each_value do |rows| %>
+      <% rows.each_with_index do |row, index| %>
+        <details class="mt-2" <%= "open" if index.zero? %>>
+          <summary class="cursor-pointer font-medium">
+            <%= row["version"] %> · <%= row["registry_name"] %> · <%= row["runtime_status"].humanize %> ·
+            <%= row["environment_current"] ? "Current registry environment" : "Earlier registry environment" %> ·
+            <%= Time.iso8601(row["observed_at"]).utc.to_date %>
+          </summary>
+          <p class="mt-1">Julia <%= row["julia"] %> · <%= row["platform"] %></p>
+          <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            <% %w[install precompile load test].each do |phase| %>
+              <li><%= phase.humanize %> <%= row.dig("phases", phase, "status")&.humanize || "unmeasured" %><%= " (reused)" if row.dig("phases", phase, "evidence") == "reused" %></li>
+            <% end %>
+          </ul>
+          <% if release_links %>
+            <%= link_to "Exact release", package_release_path(uuid: row["uuid"], registry: row["registry"],
+                        version: row["version"], tree: row["tree"]), class: "mt-1 inline-block text-indigo-700 underline" %>
+          <% end %>
+          <details class="mt-1">
+            <summary class="cursor-pointer">Build provenance</summary>
+            <dl class="mt-1 space-y-1">
+              <% { "Source tree" => "tree", "Julia revision" => "julia_revision", "Registry set SHA-256" => "registry_set_sha256",
+                   "Registry archive SHA-256" => "registry_archive_sha256", "Registry generation" => "registry_generation",
+                   "Sandbox profile SHA-256" => "profile_sha256", "Final manifest SHA-256" => "final_manifest_sha256",
+                   "Receipt SHA-256" => "receipt_sha256", "Observed at" => "observed_at" }.each do |label, key| %>
+                <dt class="font-medium"><%= label %></dt>
+                <dd class="break-all"><code><%= row[key] || "Unrecorded" %></code></dd>
+              <% end %>
+            </dl>
+          </details>
+        </details>
+      <% end %>
+    <% end %>
+  </section>
+<% end %>

@@ -6,6 +6,7 @@ namespace :custom_seed do
     Package.transaction do
       Rails.application.load_seed
       Rake::Task["custom_seed:catalog_readmes"].invoke
+      Rake::Task["catalog:passages"].invoke
     end
   end
 
