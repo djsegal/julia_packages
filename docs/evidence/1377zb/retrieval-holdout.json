@@ -1,0 +1,12 @@
+[
+  {"id":"weighted-directed-path","query":"Find shortest routes from one vertex when the arcs have unequal costs and direction matters","expected":["Graphs", "SimpleWeightedGraphs"],"required":["shortest routes from one vertex", "edge weights", "directed scope"]},
+  {"id":"sparse-static-jacobian","query":"Reduce the number of function evaluations for a sparse Jacobian using the sparsity pattern and graph coloring","expected":["SparseDiffTools", "SparseMatrixColorings"],"required":["sparse Jacobian", "color-based compression or grouping"]},
+  {"id":"restartable-checkpoint","query":"Persist a trained model together with its optimizer state to a Julia file so training can resume after restarting","expected":["Flux", "JLD2", "BSON"],"required":["model parameters or state", "optimizer state", "reload for resumption"]},
+  {"id":"streaming-aggregation","query":"Summarize a stream with running mean and variance without retaining all past observations","expected":["OnlineStats", "OnlineStatsBase"],"required":["online mean", "online variance", "incremental or bounded state"]},
+  {"id":"crs-transform","query":"Transform a longitude latitude point from EPSG 4326 to EPSG 3857 while retaining longitude first input order","expected":["Proj", "ArchGDAL"],"required":["source and target coordinate systems", "axis order control"]},
+  {"id":"colorblind-palette","query":"Choose distinct colors that are still distinguishable for a viewer with red green color deficiency","expected":["Colors", "ColorSchemes", "ColorTypes"],"required":["distinguishable color palette", "explicit color vision deficiency adjustment"]},
+  {"id":"statsmodels-term","query":"StatsModels.term","expected":["StatsModels"],"required":["exact symbol"]},
+  {"id":"invalid-graphs-method","query":"Graphs.visibleTimePortal!","expected":[],"required":[]},
+  {"id":"unsupported-audio-qualifier","query":"Can I recover room geometry from a monaural recording with exact certified wall distances and no calibration","expected":[],"required":["certified exact distances", "one recording", "no calibration"]},
+  {"id":"unsupported-epsg-qualifier","query":"Perform a coordinate conversion from EPSG 4326 to EPSG 3857 that guarantees reversible centimeter-level accuracy at the poles","expected":[],"required":["pole coverage", "reversible centimeter-level guarantee"]}
+]

@@ -10,7 +10,8 @@ class ReleaseSelection
     tree = release["git-tree-sha1"]
     registry = @registration.dig("registry", "uuid")
     fields = @package.catalog_metadata.fetch("release_fields", []).find do |entry|
-      entry.values_at("registry", "version", "tree") == [registry, version, tree]
+      entry.values_at("registry", "version", "tree") == [registry, version, tree] &&
+        !@package.release_identity_conflict(registry, version, tree)
     end
     observation = if build && build["julia"].present? && build["platform"].present? &&
         (!@runtime || build["julia"] == @runtime) && (!@platform || build["platform"] == @platform)
@@ -49,20 +50,19 @@ class ReleaseSelection
     entries = evidence&.fetch("declared_platforms", nil)
     return { status: "unknown" } if entries.blank? || evidence["platform_source"].blank? || source.blank?
 
-    matched = if @platform&.include?("=")
-      selectors = @platform.split(",").map { |pair| pair.split("=", 2) }
-      entries.select { |entry| selectors.all? { |key, value| entry.dig("selectors", key) == value } }
-    elsif @platform
-      entries.select { |entry| entry["platform"] == @platform }
+    candidates = if @platform
+      lookup = ArtifactPlatform.new(@platform)
+      entries.group_by { |entry| lookup.match(entry) }
     else
-      []
+      {}
     end
+    matched = candidates.fetch(:match, [])
     status =
       if @platform.nil?
         "indexed"
       elsif matched.any?
         "declared_entries"
-      elsif entries.any? { |entry| @platform.include?("=") ? entry.key?("selectors") : entry.key?("platform") }
+      elsif !candidates.key?(:unknown)
         "no_matching_indexed_entry"
       else
         "unknown"

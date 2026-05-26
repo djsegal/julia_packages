@@ -1,6 +1,7 @@
 <% @packages.each do |package| %>
 
   <li class="border-t border-list-divider">
+    <% claim = package.matched_source_claim(params[:s] || params[:search]) %>
     <%= link_to pkg_path(package), class: "block transition hover:bg-gray-50 focus:bg-gray-50 focus-visible:-outline-offset-2" do %>
       <div class="px-4 py-4 sm:px-6">
         <div class="flex items-center justify-between">
@@ -27,9 +28,7 @@
         <% if (reason = package.try(:search_reason)) %>
           <p class="mt-1 text-xs text-gray-600">
             <%= reason %>
-            <% if (claim = package.matched_source_claim(params[:s] || params[:search])) %>
-              · <%= link_to claim["name"], pkg_path(package, source_claim: claim["name"], anchor: "source-claims"), class: "text-indigo-700 underline" %>
-            <% elsif package.registered? %> · Registered<% elsif !package.stdlib && !package.unresolved_source? %> · <%= package.uuid ? "Verified unregistered" : "Legacy" %><% end %>
+            <% if !claim && package.registered? %> · Registered<% elsif !claim && !package.stdlib && !package.unresolved_source? %> · <%= package.uuid ? "Verified unregistered" : "Legacy" %><% end %>
             <% if reason == "Exact name" && package.uuid %> · <%= package.uuid %><% end %>
           </p>
         <% end %>
@@ -43,6 +42,12 @@
         <% end %>
       </div>
     <% end %>
+    <% if claim %>
+      <div class="px-4 pb-4 text-sm sm:px-6">
+        <%= link_to claim["name"], pkg_path(package, source_claim: claim["name"], anchor: "source-claims"),
+                    class: "inline-flex min-h-6 items-center text-indigo-700 underline" %>
+      </div>
+    <% end %>
     <% if (manual = package.stdlib_match) %>
       <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
         <%= link_to manual["symbol"], manual["source"], class: "break-words font-medium text-indigo-700 underline" %>
@@ -51,8 +56,12 @@
       <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
         <p class="break-words whitespace-pre-wrap text-gray-700"><%= passage.excerpt %></p>
         <p class="mt-2 break-words text-xs text-gray-600">
-          <%= link_to "Version #{passage.locator["version"]} source", evidence_path(passage.id), class: "font-medium text-indigo-700 underline" %>
+          <%= link_to "Version #{passage.locator["version"]} source", evidence_path(passage.id, julia_version: @package_julia_version), class: "font-medium text-indigo-700 underline" %>
           · <%= passage.evidence_role.humanize %> · <%= passage.locator["path"] %> · lines <%= passage.locator.values_at("first_line", "last_line").join("–") %>
+          <% if @reviewed_search_passage_ids&.include?(passage.id) %>
+            · <%= link_to "Workflow evidence", evidence_index_path(**evidence_filter_params, search: package_query, package: package.uuid),
+                           class: "font-medium text-indigo-700 underline" %>
+          <% end %>
         </p>
       </div>
     <% end %>

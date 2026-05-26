@@ -1,0 +1,116 @@
+{
+  "entry": {
+    "rails": "5a928cd5f9b8fc168928811e2f67fd54097ce9e9",
+    "rails_prior_exit": "56d72ea408bd977e8cfd04370f5084f9d56b59e6",
+    "julia": "4eaca2e8a5399563f8205927f23d22db69185ddb",
+    "prior_wrapper": 73635,
+    "prior_exit": 0,
+    "writer_wrapper": 92482
+  },
+  "source_refresh": {
+    "catalog_before_topic": "3a3c3ec1555f6eb6880b7d34271fbf9343a32b7ca7c775abdc4962b8c28a14f6",
+    "source_publish_wall_seconds": 123,
+    "topic_publish_wall_seconds": 53
+  },
+  "publication": {
+    "catalog": "10879215d84dcc2a136a8689e24d279cde171836f9c21ec292ff042ea00c9958",
+    "topic_scopes": 52,
+    "reviewed_topic_pairs": 75,
+    "topic_sources_in_html": 10,
+    "topic_filter_paths": 10,
+    "summaries_html_api": 11,
+    "zstd_release_archives": [
+      "IntensityScans",
+      "BlueNoise"
+    ],
+    "named_archives": [
+      "TuringCallbacks"
+    ],
+    "reviewed_workflow_passages": 3,
+    "ranked_html_rows": [
+      40,
+      40,
+      40
+    ],
+    "cursor_api_rows": 200,
+    "mcp_matches": 68
+  },
+  "continuity": {
+    "app": "63a378c5f17c927a734ff07d59777ee40ed502e1",
+    "catalog": "10879215d84dcc2a136a8689e24d279cde171836f9c21ec292ff042ea00c9958",
+    "checks": {
+      "stata_comparison_pairs": 3,
+      "evidence_paths": 3,
+      "unsupported_stata_fallback_passages": 0,
+      "support_profiles": 2,
+      "continuity_paths": 10,
+      "linked_topic_controls": 4,
+      "verified_alternate_history": 1
+    },
+    "mcp_matches": 7,
+    "time": {
+      "/api/v1/search": {
+        "ms": [
+          433.75,
+          378.424,
+          382.898
+        ],
+        "median_ms": 382.898
+      },
+      "/packages": {
+        "ms": [
+          389.025,
+          378.336,
+          388.222
+        ],
+        "median_ms": 388.222
+      }
+    }
+  },
+  "description_projection": {
+    "blank_current_descriptions": 17252,
+    "active_uuid_rows": 44231
+  },
+  "runtime": {
+    "catalog": "10879215d84dcc2a136a8689e24d279cde171836f9c21ec292ff042ea00c9958",
+    "counts": {
+      "original:unsupported": 2,
+      "original:verified": 2,
+      "current:unsupported": 2,
+      "current:verified": 2,
+      "alternate:unsupported": 2,
+      "alternate:verified": 8,
+      "original:source_or_manifest_proof_failed": 1,
+      "current:source_or_manifest_proof_failed": 1
+    },
+    "mcp_matches": 20,
+    "reuses": 3
+  },
+  "browser": {
+    "configurations": 8,
+    "receipt": "browser-results.jsonl"
+  },
+  "suites": {
+    "rails": {
+      "tests": 38,
+      "assertions": 394
+    },
+    "system": {
+      "tests": 1,
+      "assertions": 4
+    },
+    "python": {
+      "tests": 50
+    },
+    "julia": {
+      "assertions": 8
+    }
+  },
+  "operations": {
+    "launcher": "org.juliapackages.sandia-preview",
+    "supervisor": 98526,
+    "puma_pid": 98527,
+    "port": 3777,
+    "verified_sandia_free_bytes": 494252572672
+  }
+}

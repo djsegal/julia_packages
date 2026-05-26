@@ -1,0 +1,26 @@
+id	query	expected	claim_pattern
+wide-table	Turn repeated measurements into a table with one column per measurement name	DataFrames	unstack
+graph-components	List groups of mutually reachable vertices in a directed network	Graphs	strongly.connected.component
+fft-plan	Reuse a transform plan across many arrays of the same size	FFTW,AbstractFFTs	plan_fft|FFT plan
+ode-stopping	Stop numerical integration as soon as the solution hits a threshold	DifferentialEquations,OrdinaryDiffEq,SciMLBase	(terminate!|termination).*(callback|condition)|(callback|condition).*(terminate!|termination)
+reflect-padding	Pad a grayscale image by mirroring pixels beyond its edge	ImageFiltering,ImageCore	reflect
+centrality	Score the importance of vertices using incoming link structure	Graphs	pagerank
+archive-list	List paths inside a tape archive without extracting files	Tar	Tar\.list|list\(.*tar
+eeg-format	Open a recording stored as a BrainVision header, event markers and samples	BrainVisionDataFormat	vhdr.*vmrk.*eeg
+linear-integer	Require several decision variables to take only whole numbers in a linear optimization model	JuMP	@variable.*(?:Int|integer)|set_integer
+sequence-gap	Align two biological sequences with different costs for opening and extending a gap	BioAlignments	affinegap|gap.open.*gap.exten
+svg-path	Construct vector outlines and save them in an SVG file	Luxor,Compose	(?:svg.*(?:path|drawing)|(?:path|drawing).*svg)
+symbolic-sub	Replace a variable with an expression inside another symbolic expression	Symbolics,SymbolicUtils	substitut
+netcdf-time	Read a NetCDF time coordinate into dates with a non-Gregorian calendar	CFTime,NCDatasets	(?:cftime|360.day|noleap)
+csv-lines	Process a large delimited file row by row with bounded memory	CSV	CSV\.Rows
+html-select	Find elements nested inside a document using CSS selectors	Gumbo,Cascadia	(?:CSS.*select|Selector\()
+audio-decode	Read PCM frames out of a WAV file	WAV	wavread|pcm
+socket-serial	Read bytes from a serial port with a specified baud rate	LibSerialPort	baud
+mmap-arrays	Map a disk file to a numeric array without reading the whole file first	Mmap	Mmap\.mmap|mmap\(
+spanish-stem	Reduce Spanish words to stems before building a search index	Languages,TextAnalysis,Snowball	spanish
+archive-encryption	Create a password-protected Tar stream with built-in AES encryption	-	-
+nonexistent-symbol	StatsModels.imaginaryNoSuchTerm	-	-
+wrong-binding	Turn a NumPy GPU array into CPU memory with guaranteed zero copy	-	-
+unsupported-fft	Use an FFT plan on arbitrarily shaped arrays without replanning or padding	-	-
+unsupported-dta	Read an encrypted Stata .dta file with a password	-	-
+wrong-transit	Run a complete PostGIS SQL server inside pure Julia without external dependencies	-	-

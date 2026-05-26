@@ -1,0 +1,521 @@
+{
+  "catalog": "7006f39857ddd465138f21060bd7f7a5b03dfae5fd8c007aa05a82ecdd151c60",
+  "coordinates": {
+    "coordinates": 16588,
+    "missing": 0,
+    "extra": 0
+  },
+  "trials": [
+    {
+      "query": "compute",
+      "scope": "SELECT \"packages\".* FROM \"packages\" WHERE \"packages\".\"canonical_package_id\" IS NULL AND \"packages\".\"fixture_excluded\" = FALSE AND \"packages\".\"uuid\" IS NOT NULL",
+      "ids": [
+        "3ffe8041dea8b86e2bca3da7f6f6152eb0b58766b2628dedc25184e56e51ac1a",
+        "62fac92509f47db56cbacadd910641a3ed0314de41c4232c0cc16b3e3620f3d0",
+        "78149cbd8751fe07cc71912ba2101f3c8a6922cb3b7226a23cf63f97ae7ad23b",
+        "a31a5cf0851a589b61a11ccf5645abbf778b5b6bb752b5b2721e7a16cbb2c3cb",
+        "c0318da5d71566fd618e020c72689c43430382dcbf4e7c4ea107151904d1d24a",
+        "157b516be336d098fbda6ca62c2729c7715cf74ba1222b30b0a66cb673f2484e",
+        "5c25f124ab784b2094f923e4df8f6d3887a06d4c68d9546a72b76ca15709c47e",
+        "8376fdea7f10a636f1dd92c7c03e6b0181b23a7d4453409c633a0c2228fbd85a",
+        "a747c681909bebf74e617a05efda64c9191e8f1cc4b57b11213d9665c67767cf",
+        "1e696da6df3d9aac28230d6fb846d709b086e0db51b8dc3af28773854f44961c",
+        "36d91493d2a3f0ccf53312b3351b0059b2af1969f4d530af3add4db95cee4e24",
+        "69523953d7f2b9dff446a57fa7952fc403ea33cc9b191731b047842bf5869615",
+        "7f8f3be315001b19cf68fccce977efa262bf80743d52c3ef6d8e260bc9063753",
+        "af9eb591a648a9e0776f6fe2d8d61e96dcdb3914e123c9022279c9e657d8a7f9",
+        "bd812581381e1c621a84d2992e644cae726b1e904db67a3ace26910a222d0135",
+        "d5795f281d166bb09fb4f923a2716e4633e2f837986c85b8386518099d7000e9",
+        "ec49425355cda31ff7693f4edeb75d7fa8682c00355c6bde3a8f3d684c8d59d8",
+        "f4c336a9ae1f9af2b9177e55695f916c372335387717dc7b64bad639f1a26076",
+        "71a34402272ff4417bf56fb215caf6546bdd833e78fa40ce16679fd580f35bd1",
+        "82ee0aae0867850fe3e38ea972e0eb5f710895c3fc188666b75f108321d63b1f"
+      ],
+      "old_ms": [
+        {
+          "planning_ms": 1.196,
+          "execution_ms": 2192.093,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 371.343,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 717
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.351,
+          "execution_ms": 1880.116,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 268.332,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 717
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.348,
+          "execution_ms": 1944.68,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 288.667,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 717
+            }
+          ]
+        }
+      ],
+      "projected_ms": [
+        {
+          "planning_ms": 0.627,
+          "execution_ms": 414.201,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 6.453,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.722,
+          "execution_ms": 415.48,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 6.179,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.437,
+          "execution_ms": 487.003,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 8.073,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "dependency",
+      "scope": "SELECT \"packages\".* FROM \"packages\" WHERE \"packages\".\"canonical_package_id\" IS NULL AND \"packages\".\"fixture_excluded\" = FALSE AND \"packages\".\"uuid\" IS NOT NULL",
+      "ids": [
+        "8ba1cb61bfe1a171fbc1a2cd0a2ce2d604daed3a47db434206a81f7966623df6",
+        "167b2a1263b904a615a54b78b076be878afa682626f7826f3e44d5487a3fe834",
+        "e2293ceddb278fd95135d1a71a781d677ae06b5b887c52b7524eb1b1f2a0358b",
+        "4f1b4a2f73f10ac4a3107bfb7a53d86a676dae2c98bcfb6933226a177d7431be",
+        "a8814fdc730060c7b116331f7f4a75201e7c780282c37f0cbcc86e71afd253ca",
+        "aeba1f4babe1d235a03553d38b38bfff11ec2403279b31e9485f7ec6957feaef",
+        "b173e3a3d2b67b04af0e2f481107136ab67e27233cabdae028183d73497c0b14",
+        "0ae52e15c45939e33ee470398443997484e695047dea0d6d16e28d151ca9e0e5",
+        "1eaf2996824bd9c8137351467e34536980eb9f8f81fa86e52c91974f94d9ad35",
+        "4180738f7d7e3e8d3f3177d0a95b662e07fa73a0239fbf93cbcdf4c8a4a89155",
+        "e156d8f3d6d39e9e454658e58d0a930b9f1a4eda620ecaaa75cf163b99677642",
+        "fd173ef21f9750d6565ceb7a203c07952e0d7ff6242892a5c22ef6768859f49a",
+        "2c99652195e7c94925b9d68ce2d8ae9f422418433c2403b165e50da67275a8a4",
+        "7f1ca4b5e6a1ad012431e1f627e0fb583f5c53b2671b6f6107773904d343aad9",
+        "9c4b2b9e569a5a8829c547494520e2f4bb472537314c8090633e7da6c22faf8e",
+        "ce9a772c70c277cf843461f1f0ce360fb804359310fbe5eae02cde9b5b2e9f68",
+        "069930b744dcc3a80a8e00ae14799ad17a5872780de990023ad8d7348477e41a",
+        "68be40404b2a6619f8b7a33a6d4fa39debcbb60eefe0d73f0fefbfd4db6d33cf",
+        "6a13e5778a054948b6cff27eb731a85f38bb946f46b8a3adedea7f4e1195acca",
+        "83f5d73146802ae63e33abc1e5a34d6fb2817e6cfe49c43e5bde27d2684f2e91"
+      ],
+      "old_ms": [
+        {
+          "planning_ms": 0.708,
+          "execution_ms": 2367.4,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 1267.583,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 717
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.441,
+          "execution_ms": 1470.287,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 443.689,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 717
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.623,
+          "execution_ms": 1862.084,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 617.687,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 717
+            }
+          ]
+        }
+      ],
+      "projected_ms": [
+        {
+          "planning_ms": 0.506,
+          "execution_ms": 255.048,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 8.105,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.4,
+          "execution_ms": 258.463,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 5.435,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.424,
+          "execution_ms": 161.256,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 4.705,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "stats",
+      "scope": "SELECT \"packages\".* FROM \"packages\" WHERE \"packages\".\"canonical_package_id\" IS NULL AND \"packages\".\"fixture_excluded\" = FALSE AND \"packages\".\"uuid\" IS NOT NULL",
+      "ids": [
+        "a049872e4ef037ee5bac745a1f2619f8a662af6034c96ac0a78c5ca334fbea5b",
+        "a3fa4a9c38c49176e2a450057410bad757ef950bd40a2eb3aa0a8c347bc0cc40",
+        "0201896d87564c9cf179c5aa0e7145246ddbdcf642b680060f6159d3ed55108b",
+        "397b5cfb68eb58a86ce35e7afecb80c886c12eaa3eb7f489bf10f92e432eeac4",
+        "9deb34c5006acce358757671705c616c24d18c671faabd07b0eb16290a738a5e",
+        "f6d1ba5c03b6e11a39cc938bb85b2953a8e50a441fcfe7807c3660494ff49863",
+        "0c74d093ba4cd28d307004f6eab91c9c636e96ef19303220aea28c4bc0820bb1",
+        "6393e25f7d4145216b88dfdcc834a03bb5cd7ede432196a5d3e2cd882edf29d8",
+        "0643ef05d76c490fda10f3084be070859da4d3ca4477802953b3e2c8bf548806",
+        "f9f956947ce684c08d2584d211f2c9610e708cdfc024e6c692797efb7e8a74f7",
+        "37b79da5caba5c6a9a638b409db18f15804fd6cbe8ab8731fde62a58b535ac42",
+        "74f1a2a05dfdab13fae1793c820085c370930b2a35f6369d25f5b881dc12749c",
+        "82b1fe15a4f8c8324eb6e017ef7277f231744a4d9dc7af29ff33fce21cfc024f",
+        "05001ad2efa66ece2db74aef3a411cd70e26bcd7eb48834ddf8cb49783a24ce1",
+        "1d7d264db1d94762c99ffdd9e9e9fa3655071cdbb3242e6016d457916eab5910",
+        "86bf8d4d386ddb92bd3313a2431d75f4f4acbecffec65548761e11112123b162",
+        "904fd236b31cf1ee75685f68732a0d78433ba63606354913a3be49f11e908fea",
+        "9c354ceddb897b02fdcef3723d701c42251c890fb55307fa21cb408cb3939016",
+        "b960f5e59ac6c8e4d2ce833c04b2833a8f703507428aa9e42b568d3dd23022b4",
+        "d1199822e63aa76a0c2cdfc9b889d5f63027f28f9bad5ac05d7a071369fecb69"
+      ],
+      "old_ms": [
+        {
+          "planning_ms": 0.317,
+          "execution_ms": 87.201,
+          "hash_nodes": []
+        },
+        {
+          "planning_ms": 0.313,
+          "execution_ms": 86.977,
+          "hash_nodes": []
+        },
+        {
+          "planning_ms": 0.344,
+          "execution_ms": 90.727,
+          "hash_nodes": []
+        }
+      ],
+      "projected_ms": [
+        {
+          "planning_ms": 0.345,
+          "execution_ms": 49.793,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 3.806,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.384,
+          "execution_ms": 50.593,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 3.73,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.361,
+          "execution_ms": 50.332,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 3.987,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "stiff differential equations",
+      "scope": "SELECT \"packages\".* FROM \"packages\" WHERE \"packages\".\"canonical_package_id\" IS NULL AND \"packages\".\"fixture_excluded\" = FALSE AND \"packages\".\"uuid\" IS NOT NULL",
+      "ids": [
+        "49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d",
+        "2d9fadd81fb8bd87fd78cf2f51c965ec13882b1d0ec7ea359d5c5a54ed79e71e",
+        "93c4ebac9e5a0190135f30cd80fe3c23b0e5fbaf05758014c502de4200370f0c",
+        "c1acd20848670feb9f0a1aded61f95a33bccef4464868d2866140ece4e1084e8",
+        "0c9d9699bf5e9e8d6701e88f57661de97a394bf091bd16c62c632b7458599c76",
+        "1496526dcf07c3324c58b3697fa4c576418955dff7ad6d39b4ce0a071dfc4f1a",
+        "67396ec71a9dfa15e97bdb79195603f376a5004bdae6b93b1effa5794d0628f0",
+        "f6d49e6ada62b97bd619bf4402f014876c1b49c17e16be042e1bc634aad24d9a",
+        "244d66f992d57cd97094560a019566346f86ae0d99f3ebd61126133dc7345bdc",
+        "38ebc172b05a9bcc0d3a5fc151e4e233c4b9697ca9e9c6f48316c360d491704f",
+        "d00fbe8d9c7036f10016f07f58d89944374d5bd6669153a8ef0a2cabf364c8d4",
+        "0a74731d67ce453089bd915054de14eea8d8eb43f32d3b1262f69e1cf0fe0130",
+        "2df6f4135ec9e10454b15d2aae5490352b0a97e0b86879c11b5856c64e2322af",
+        "5ab06840021345257977bce895d96e788f350bb9962a09af11d665de1330f9d8",
+        "7e496f6b91968c6b3e3e60ef55d635fba05e207142615850654d36d4bc0eec99",
+        "8ae7792a00abbf4b98ae56b821cc92f38b5c7fab0cadcf7624a1b41ba66184b4",
+        "9e995af3ffac38cc1bc69e8f3c02793d7e9be1e835da6ff828366e1a9515e7c4",
+        "a7150d8b09345d6901396140bcf715ddde51c07efb96f49a79540838622a0b53",
+        "a71b394c836cceaaceaadeacca7831ee98cbc90f35074e1896fcd8a66a1eac81",
+        "c42d429ecfd112f5d52dda9030932754ee17124350fe56198be6dfdf9e5a2599"
+      ],
+      "old_ms": [
+        {
+          "planning_ms": 0.436,
+          "execution_ms": 38.813,
+          "hash_nodes": []
+        },
+        {
+          "planning_ms": 0.592,
+          "execution_ms": 49.424,
+          "hash_nodes": []
+        },
+        {
+          "planning_ms": 0.435,
+          "execution_ms": 40.232,
+          "hash_nodes": []
+        }
+      ],
+      "projected_ms": [
+        {
+          "planning_ms": 0.449,
+          "execution_ms": 34.571,
+          "hash_nodes": []
+        },
+        {
+          "planning_ms": 0.468,
+          "execution_ms": 33.25,
+          "hash_nodes": []
+        },
+        {
+          "planning_ms": 0.45,
+          "execution_ms": 32.779,
+          "hash_nodes": []
+        }
+      ]
+    },
+    {
+      "query": "compute",
+      "scope": "SELECT \"packages\".* FROM \"packages\" WHERE \"packages\".\"canonical_package_id\" IS NULL AND \"packages\".\"fixture_excluded\" = FALSE AND \"packages\".\"uuid\" IS NOT NULL AND \"packages\".\"registered\" = TRUE",
+      "ids": [
+        "3ffe8041dea8b86e2bca3da7f6f6152eb0b58766b2628dedc25184e56e51ac1a",
+        "62fac92509f47db56cbacadd910641a3ed0314de41c4232c0cc16b3e3620f3d0",
+        "78149cbd8751fe07cc71912ba2101f3c8a6922cb3b7226a23cf63f97ae7ad23b",
+        "a31a5cf0851a589b61a11ccf5645abbf778b5b6bb752b5b2721e7a16cbb2c3cb",
+        "c0318da5d71566fd618e020c72689c43430382dcbf4e7c4ea107151904d1d24a",
+        "157b516be336d098fbda6ca62c2729c7715cf74ba1222b30b0a66cb673f2484e",
+        "5c25f124ab784b2094f923e4df8f6d3887a06d4c68d9546a72b76ca15709c47e",
+        "8376fdea7f10a636f1dd92c7c03e6b0181b23a7d4453409c633a0c2228fbd85a",
+        "a747c681909bebf74e617a05efda64c9191e8f1cc4b57b11213d9665c67767cf",
+        "1e696da6df3d9aac28230d6fb846d709b086e0db51b8dc3af28773854f44961c",
+        "36d91493d2a3f0ccf53312b3351b0059b2af1969f4d530af3add4db95cee4e24",
+        "69523953d7f2b9dff446a57fa7952fc403ea33cc9b191731b047842bf5869615",
+        "7f8f3be315001b19cf68fccce977efa262bf80743d52c3ef6d8e260bc9063753",
+        "af9eb591a648a9e0776f6fe2d8d61e96dcdb3914e123c9022279c9e657d8a7f9",
+        "bd812581381e1c621a84d2992e644cae726b1e904db67a3ace26910a222d0135",
+        "d5795f281d166bb09fb4f923a2716e4633e2f837986c85b8386518099d7000e9",
+        "ec49425355cda31ff7693f4edeb75d7fa8682c00355c6bde3a8f3d684c8d59d8",
+        "f4c336a9ae1f9af2b9177e55695f916c372335387717dc7b64bad639f1a26076",
+        "71a34402272ff4417bf56fb215caf6546bdd833e78fa40ce16679fd580f35bd1",
+        "82ee0aae0867850fe3e38ea972e0eb5f710895c3fc188666b75f108321d63b1f"
+      ],
+      "old_ms": [
+        {
+          "planning_ms": 0.408,
+          "execution_ms": 1694.731,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 276.551,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 2054
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.371,
+          "execution_ms": 1701.245,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 309.087,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 2054
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.661,
+          "execution_ms": 1654.709,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 228.987,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 2054
+            }
+          ]
+        }
+      ],
+      "projected_ms": [
+        {
+          "planning_ms": 0.431,
+          "execution_ms": 311.48,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 4.673,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.452,
+          "execution_ms": 346.098,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 4.781,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.428,
+          "execution_ms": 386.945,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 5.485,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "query": "dependency",
+      "scope": "SELECT \"packages\".* FROM \"packages\" WHERE \"packages\".\"canonical_package_id\" IS NULL AND \"packages\".\"fixture_excluded\" = FALSE AND \"packages\".\"uuid\" IS NOT NULL AND (packages.catalog_metadata->'stdlib' IS NOT NULL)",
+      "ids": [
+        "4f9293168d49c7bc350bbb18a2561262f01f64f46ed0c2ade2cbfa07faa37e32",
+        "6dbb576ac4944dd1638d9d2ec70e8b43e3a373a967dbfb26c7c8cc491336eca8",
+        "8ff54b1cda35560c5ee52e6ea3b1c0ce45c13d69aed4b2adaffb54429ddbd2e1",
+        "93ed7cc0c5a2b22e33732d7efd81d952f8a4b497e6d9dd79bc41cac9761d2068",
+        "d9b05ddd02b3da0c9e09e0c9f6d9ce38c011ef5fc38ee2adbbd64e1a50d67341",
+        "e3369c28dbfa9f3608bc1b321bb196fed7ef1d9a894de0de3e79e5a843fac675",
+        "e5f419086e05b769c7b2654ac4320022757b0ea913eb276d39a6bbdc91fa8c5a",
+        "e9926376e8c490035f5b45fbf38132733c99ad469779fbab6db5cecb1848db6e",
+        "f80b207bc619571743fca4309decfd89307780414d10a75bcb53c40be71a40dc"
+      ],
+      "old_ms": [
+        {
+          "planning_ms": 0.402,
+          "execution_ms": 357.615,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 253.767,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 257
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.385,
+          "execution_ms": 327.831,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 257.187,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 257
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.428,
+          "execution_ms": 355.671,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 257.86,
+              "Actual Loops": 1,
+              "Peak Memory Usage": 257
+            }
+          ]
+        }
+      ],
+      "projected_ms": [
+        {
+          "planning_ms": 0.425,
+          "execution_ms": 122.226,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 4.84,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.446,
+          "execution_ms": 115.361,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 4.897,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        },
+        {
+          "planning_ms": 0.455,
+          "execution_ms": 116.147,
+          "hash_nodes": [
+            {
+              "Actual Total Time": 4.767,
+              "Actual Loops": 3,
+              "Peak Memory Usage": 2591
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

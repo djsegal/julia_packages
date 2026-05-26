@@ -63,6 +63,7 @@ class ReleaseDependents
       RegistryRelease.ordered_versions(by_version.keys).lazy.filter_map do |version|
         row = match(package, registration, version)
         next unless row
+        next if package.release_identity_conflict(@registry, version, row[:tree])
 
         uses = by_version.fetch(version).select do |entry|
           entry["tree"] == row[:tree] && row[:declarations].any? do |declaration|

@@ -29,7 +29,7 @@ class CatalogImport
   def call
     Package.transaction do
       Package.connection.execute("SELECT pg_advisory_xact_lock(#{LOCK_ID})")
-      @readme_ids = Readme.pluck(:package_id).to_set
+      @readme_locations = Readme.pluck(:package_id, :revision, :source_url).to_h { |id, oid, source| [id, [oid, source]] }
       @labeled_ids = Label.where.not(catalog_evidence: nil).distinct.pluck(:package_id).to_set
       Category.find_or_create_by!(name: "Trending")
       File.foreach(@registry_path) do |line|
@@ -61,7 +61,7 @@ class CatalogImport
       next if package.registered && history.empty?
 
       active = !package.fixture_excluded?
-      metadata = package.catalog_metadata.except("registrations", "build", "latest_version", "documented_example")
+      metadata = package.catalog_metadata.except("registrations", "build", "latest_version", "documented_example", "historical_documented_examples")
       metadata.merge!("fixture_exclusion" => evidence, "historical_registrations" => history)
       package.update!(fixture_excluded: true, registered: false, catalog_metadata: metadata)
       User.update_counters(package.user_id, packages_count: -1) if active
@@ -85,13 +85,16 @@ class CatalogImport
     repository = http_url(record["repository"])
     normalized = key(repository)
     old = @legacy.fetch(normalized, []).find { |row| row["package"]&.casecmp?(name) } if record["subdir"].blank?
-    forge = stdlib ? {} : record["forge"] || @forge[normalized.delete_prefix("https://github.com/")] || {}
+    readme_conflict = record["readme_source_conflict"]
+    forge = stdlib || readme_conflict ? {} : record["forge"] || @forge[normalized.delete_prefix("https://github.com/")] || {}
     package = Package.unscoped.find_or_initialize_by(uuid: uuid)
     if package.catalog_metadata.key?("fixture_exclusion")
       User.update_counters(package.user_id, packages_count: 1)
     end
     unresolved = record.dig("source_authority", "status") == "unresolved"
     same_origin = key(package.repository_url) == normalized && package.catalog_metadata["subdir"] == record["subdir"]
+    previous_readme = package.catalog_metadata["readme"]
+    same_subdir = package.catalog_metadata["subdir"] == record["subdir"]
     owner_path = URI.parse(repository.to_s).path.to_s.split("/").reject(&:empty?)[0...-1].join("/")
     owner_name = forge["nameWithOwner"]&.rpartition("/")&.first.presence || owner_path.presence || "Unknown"
     unless forge["url"].to_s.start_with?("https://github.com") || normalized.start_with?("https://github.com/")
@@ -99,12 +102,12 @@ class CatalogImport
     end
     owner = @owners[owner_name] ||= User.find_or_create_by!(name: owner_name)
     recovered = record["description_evidence"]
-    if recovered && package.description.present? && same_origin && !package.catalog_metadata["description_evidence"] &&
+    if recovered && !readme_conflict && package.description.present? && same_origin && !package.catalog_metadata["description_evidence"] &&
         recovered["supersedes"].to_s != package.description && package.description !~ /\A[-—]\z/
       recovered = nil
     end
     description = recovered&.fetch("excerpt")
-    if record["subdir"].blank?
+    if record["subdir"].blank? && !readme_conflict
       previous_description = package.description if same_origin && !unresolved && !package.catalog_metadata["description_evidence"]
       description ||= forge["description"].presence || old&.[]("description").presence || previous_description
     end
@@ -115,15 +118,16 @@ class CatalogImport
     package.assign_attributes(
       uuid: uuid, name: name, user: owner, fixture_excluded: false, registered: record.fetch("registrations").any?,
       repository_url: record.fetch("registrations").any? || stdlib ? http_url(forge["url"]) || repository&.delete_suffix(".git") : repository,
-      website: stdlib ? http_url(stdlib["documentation"]) : http_url(forge["homepageUrl"]) || http_url(old&.[]("homepage")) || (package.website if same_origin && !unresolved),
-      description: description || ("Part of the Julia #{stdlib.fetch('julia_version')} standard library." if stdlib),
-      stars: stdlib || unresolved ? nil : forge["stargazerCount"] || old&.[]("stars").presence || (package.stars if same_origin),
-      created: stdlib || unresolved ? nil : forge["createdAt"] || old&.[]("created").presence || (package.created if same_origin),
-      updated: stdlib || unresolved ? nil : forge["pushedAt"] || old&.[]("updated").presence || (package.updated if same_origin),
-      catalog_metadata: record.slice("registrations", "historical_registrations", "subdir", "project", "readme", "latest_version", "build", "upstream_ci", "release_fields",
-                                     "publications", "documented_example", "community_links", "downstream_references", "pkgeval",
+      website: stdlib ? http_url(stdlib["documentation"]) : (http_url(forge["homepageUrl"]) || http_url(old&.[]("homepage")) || (package.website if same_origin && !unresolved) unless readme_conflict),
+      description: (description unless description.to_s.strip.match?(/\A[-—]\z/)) || ("Part of the Julia #{stdlib.fetch('julia_version')} standard library." if stdlib),
+      stars: stdlib || unresolved || readme_conflict ? nil : forge["stargazerCount"] || old&.[]("stars").presence || (package.stars if same_origin),
+      created: stdlib || unresolved || readme_conflict ? nil : forge["createdAt"] || old&.[]("created").presence || (package.created if same_origin),
+      updated: stdlib || unresolved || readme_conflict ? nil : forge["pushedAt"] || old&.[]("updated").presence || (package.updated if same_origin),
+      catalog_metadata: record.slice("registrations", "historical_registrations", "subdir", "project", "readme", "readme_source_conflict", "latest_version", "build", "upstream_ci", "release_fields",
+                                     "publications", "documented_example", "historical_documented_examples", "community_links", "downstream_references", "pkgeval",
                                      "stdlib", "registry_origin", "discovery_copies", "current_source_identity", "release_observations",
-                                     "source_authority", "project_declarations", "documentation_evidence",
+                                     "release_identity_conflicts", "publisher_alias",
+                                     "source_authority", "source_history", "project_declarations", "documentation_evidence",
                                      "citation_metadata", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories").merge(
         "forge" => forge, "description_evidence" => recovered,
         "downloads" => record["downloads"] || download_observation(uuid) || package.catalog_metadata["downloads"]
@@ -132,10 +136,20 @@ class CatalogImport
     if stdlib
       package.catalog_metadata["historical_stdlib_labels"] = legacy_labels || []
     end
-    if stdlib || unresolved || !same_origin || !@readme_ids.include?(package.id) || (record["subdir"].present? && !record["readme"])
+    cached_readme = @readme_locations[package.id]
+    pinned_readme = record["readme"]&.values_at("oid", "source")
+    same_pinned_readme = same_subdir && pinned_readme&.all?(&:present?) && pinned_readme == cached_readme
+    legacy_readme = !readme_conflict && !previous_readme && !pinned_readme && record["subdir"].blank? &&
+      same_origin && cached_readme && cached_readme.none?(&:present?)
+    same_readme = legacy_readme || (same_pinned_readme && !package.name_changed? && !package.description_changed?)
+    unless same_readme && !stdlib && !unresolved
       package.search = [name, package.description].compact.join(" ")
     end
     package.save!
+    if readme_conflict && cached_readme && !same_pinned_readme
+      # Keep the public raw blob evidence. Retire the rendered cache for the wrong UUID.
+      Readme.where(package_id: package.id).update_all(html: nil, is_empty: true, revision: nil, source_url: nil)
+    end
     package.labels.where(catalog_evidence: nil).each(&:destroy!) if stdlib && legacy_labels.present?
     package
   end

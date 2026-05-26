@@ -1,0 +1,1571 @@
+{
+  "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+  "model": "minishlab/potion-retrieval-32M",
+  "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+  "description_rows": 26842,
+  "description_index_sha256": "274e7d1efabd71cc9a8b5b87610480e2e6f1ac19881864f751899a068d6e5d54",
+  "current_source_rows": 552856,
+  "stale_source_rows": 922,
+  "source_sha256": "b96f50c1ed52c0036f6061f76c92008311f6b6542b2ac1bc6c6dcdb91310b1f7",
+  "positive_tasks": 19,
+  "negative_tasks": 5,
+  "median_ms": {
+    "embed_ms": 0.16510400018887594,
+    "passage_ms": 37.10812499775784,
+    "description_ms": 1.2006245015072636
+  },
+  "metrics": {
+    "passages": {
+      "candidate_hits": 9,
+      "emitted": 5,
+      "claim_screen_passes": 0,
+      "negative_abstentions": 4,
+      "median_rerank_ms": 2.9195624956628308
+    },
+    "expanded": {
+      "candidate_hits": 11,
+      "emitted": 5,
+      "claim_screen_passes": 0,
+      "negative_abstentions": 4,
+      "median_rerank_ms": 2.76612499874318
+    }
+  },
+  "results": [
+    {
+      "id": "wide-table",
+      "query": "Turn repeated measurements into a table with one column per measurement name",
+      "expected": "DataFrames",
+      "claim_pattern": "unstack",
+      "route": "offline_text",
+      "embed_ms": 7.794791003107093,
+      "passage_ms": 4742.713416999322,
+      "description_ms": 298.75308299961034,
+      "candidates": {
+        "passages": [
+          "TypedTables",
+          "Tables",
+          "E4ST",
+          "TulipaClustering",
+          "OpenDocumentSpreadsheets",
+          "Mera",
+          "Parquet",
+          "SummaryTables",
+          "Casacore",
+          "LearnAPI"
+        ],
+        "expanded": [
+          "TypedTables",
+          "Tables",
+          "E4ST",
+          "TulipaClustering",
+          "OpenDocumentSpreadsheets",
+          "Mera",
+          "Parquet",
+          "SummaryTables",
+          "Casacore",
+          "LearnAPI",
+          "ColumnSelectors",
+          "TableView",
+          "TableLogger",
+          "TableOperations",
+          "ApproxLogFunction",
+          "DataMimic",
+          "Selections",
+          "TableOne",
+          "Measures",
+          "SDMTables"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 6.244000003789552
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.9251249943627045
+        }
+      }
+    },
+    {
+      "id": "graph-components",
+      "query": "List groups of mutually reachable vertices in a directed network",
+      "expected": "Graphs",
+      "claim_pattern": "strongly.connected.component",
+      "route": "offline_text",
+      "embed_ms": 0.2067500026896596,
+      "passage_ms": 36.702583005535416,
+      "description_ms": 1.196042008814402,
+      "candidates": {
+        "passages": [
+          "Networks",
+          "Karnak",
+          "AlgebraicSolving",
+          "MultilayerGraphs",
+          "PeriodicGraphs",
+          "MFAOA",
+          "ArcheoGra",
+          "Tangles",
+          "NestedGraphs",
+          "OptimalBranching"
+        ],
+        "expanded": [
+          "Networks",
+          "Karnak",
+          "AlgebraicSolving",
+          "MultilayerGraphs",
+          "PeriodicGraphs",
+          "MFAOA",
+          "ArcheoGra",
+          "Tangles",
+          "NestedGraphs",
+          "OptimalBranching",
+          "VertexStaticGraphs",
+          "GridGraphs",
+          "LabelledGraphs",
+          "ValueGraphs",
+          "VertexFinder",
+          "DataGraphs",
+          "WordGraphs",
+          "AlgebraicDistance",
+          "NamedGraphs",
+          "SimpleLazyGraphs"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 3.165542002534494
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.76566699903924
+        }
+      }
+    },
+    {
+      "id": "fft-plan",
+      "query": "Reuse a transform plan across many arrays of the same size",
+      "expected": "FFTW,AbstractFFTs",
+      "claim_pattern": "plan_fft|FFT plan",
+      "route": "offline_text",
+      "embed_ms": 0.24500000290572643,
+      "passage_ms": 36.95933301059995,
+      "description_ms": 1.211292008520104,
+      "candidates": {
+        "passages": [
+          "Metal",
+          "FastHartleyTransform",
+          "StaticArrays",
+          "ITensorDocs",
+          "LightBSON",
+          "LCMCore",
+          "Muscade",
+          "DistributedArrays",
+          "UnalignedVectors",
+          "SplitApplyCombine"
+        ],
+        "expanded": [
+          "Metal",
+          "FastHartleyTransform",
+          "StaticArrays",
+          "ITensorDocs",
+          "LightBSON",
+          "LCMCore",
+          "Muscade",
+          "DistributedArrays",
+          "UnalignedVectors",
+          "SplitApplyCombine",
+          "ScatteredArrays",
+          "AlternateVectors",
+          "Normalization",
+          "CircularArrays",
+          "Destruct",
+          "ArraySynthesis",
+          "ArrayIteration",
+          "NamedDims",
+          "MPIArrays",
+          "ArrayRadiation"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": {
+            "id": "66d969b4174e4a743bd9ad3d801216dc63660cb2969fbbf5e79a444d95f457ae",
+            "name": "Metal",
+            "uuid": "dde4c033-4e86-420c-a63e-0dd931031962",
+            "tree": "3521516f0dd9035f66f20579585c6497d472d876",
+            "locator": {
+              "blob": "fc55d26d452fadbf8d9504f1b9fd74defdbd92fa",
+              "name": "Metal",
+              "path": "docs/src/usage/numerical.md",
+              "commit": null,
+              "sha256": "dc34c4d7b1b76d26ac29cf5a304c2b34f9f4923c88163660a3173a53924afcd3",
+              "source": "https://storage.julialang.net/package/dde4c033-4e86-420c-a63e-0dd931031962/3521516f0dd9035f66f20579585c6497d472d876",
+              "version": "1.13.0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 185,
+              "first_line": 184
+            },
+            "excerpt": "To transform many arrays of the same shape, create a plan once and apply it. A plan's\n`\\` applies the inverse:",
+            "score": 0.6377514004707336,
+            "claim_screen": false
+          },
+          "rerank_ms": 3.0485000024782494
+        },
+        "expanded": {
+          "chosen": {
+            "id": "66d969b4174e4a743bd9ad3d801216dc63660cb2969fbbf5e79a444d95f457ae",
+            "name": "Metal",
+            "uuid": "dde4c033-4e86-420c-a63e-0dd931031962",
+            "tree": "3521516f0dd9035f66f20579585c6497d472d876",
+            "locator": {
+              "blob": "fc55d26d452fadbf8d9504f1b9fd74defdbd92fa",
+              "name": "Metal",
+              "path": "docs/src/usage/numerical.md",
+              "commit": null,
+              "sha256": "dc34c4d7b1b76d26ac29cf5a304c2b34f9f4923c88163660a3173a53924afcd3",
+              "source": "https://storage.julialang.net/package/dde4c033-4e86-420c-a63e-0dd931031962/3521516f0dd9035f66f20579585c6497d472d876",
+              "version": "1.13.0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 185,
+              "first_line": 184
+            },
+            "excerpt": "To transform many arrays of the same shape, create a plan once and apply it. A plan's\n`\\` applies the inverse:",
+            "score": 0.6377514004707336,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.7702920051524416
+        }
+      }
+    },
+    {
+      "id": "ode-stopping",
+      "query": "Stop numerical integration as soon as the solution hits a threshold",
+      "expected": "DifferentialEquations,OrdinaryDiffEq,SciMLBase",
+      "claim_pattern": "(terminate!|termination).*(callback|condition)|(callback|condition).*(terminate!|termination)",
+      "route": "offline_text",
+      "embed_ms": 0.18437500693835318,
+      "passage_ms": 36.571208998793736,
+      "description_ms": 1.2834590015700087,
+      "candidates": {
+        "passages": [
+          "NumericalAnalysis",
+          "NeatEvolution",
+          "PhaseTypeInference",
+          "Inti",
+          "Acquisition",
+          "FinEtools",
+          "SparseRationalLearning",
+          "QuadGK",
+          "StateSpaceLearning",
+          "CompSense"
+        ],
+        "expanded": [
+          "NumericalAnalysis",
+          "NeatEvolution",
+          "PhaseTypeInference",
+          "Inti",
+          "Acquisition",
+          "FinEtools",
+          "SparseRationalLearning",
+          "QuadGK",
+          "StateSpaceLearning",
+          "CompSense",
+          "NumericalIntegration",
+          "IntegrationToolbox",
+          "NumericalTraining",
+          "NSDE",
+          "NumericalAlgorithms",
+          "DESDD_Validated_Integration",
+          "NumericalRange",
+          "NumericalContinuation",
+          "FRGn",
+          "NumericalContinuation"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.8378749993862584
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.5623340043239295
+        }
+      }
+    },
+    {
+      "id": "reflect-padding",
+      "query": "Pad a grayscale image by mirroring pixels beyond its edge",
+      "expected": "ImageFiltering,ImageCore",
+      "claim_pattern": "reflect",
+      "route": "offline_text",
+      "embed_ms": 0.18983300833497196,
+      "passage_ms": 37.39099999074824,
+      "description_ms": 1.3129169965395704,
+      "candidates": {
+        "passages": [
+          "RegisterDeformation",
+          "ImageFiltering",
+          "ImageHashes",
+          "SMLMSim",
+          "RHEOS",
+          "ImageTally",
+          "SMLMCore",
+          "IceFloeTracker",
+          "RadiometricCamera",
+          "Healpix"
+        ],
+        "expanded": [
+          "RegisterDeformation",
+          "ImageFiltering",
+          "ImageHashes",
+          "SMLMSim",
+          "RHEOS",
+          "ImageTally",
+          "SMLMCore",
+          "IceFloeTracker",
+          "RadiometricCamera",
+          "Healpix",
+          "EdgeCameras",
+          "ImageEdgeDetection",
+          "AlongCurve",
+          "Pixell",
+          "MiniFB",
+          "PixelsGT",
+          "CineFiles",
+          "SimpleCanvas",
+          "ImageView",
+          "SimpleImageMetadata"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 3.755915997317061
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 3.0322090024128556
+        }
+      }
+    },
+    {
+      "id": "centrality",
+      "query": "Score the importance of vertices using incoming link structure",
+      "expected": "Graphs",
+      "claim_pattern": "pagerank",
+      "route": "offline_text",
+      "embed_ms": 0.15529200027231127,
+      "passage_ms": 37.6789580041077,
+      "description_ms": 1.1744590010493994,
+      "candidates": {
+        "passages": [
+          "Fastnet",
+          "MultilayerGraphs",
+          "Networks",
+          "MessagePassingRulesBase",
+          "PeriodicGraphs",
+          "Karnak",
+          "NestedGraphs",
+          "Tangles",
+          "NaiveNASlib",
+          "PlanarOptim"
+        ],
+        "expanded": [
+          "Fastnet",
+          "MultilayerGraphs",
+          "Networks",
+          "MessagePassingRulesBase",
+          "PeriodicGraphs",
+          "Karnak",
+          "NestedGraphs",
+          "Tangles",
+          "NaiveNASlib",
+          "PlanarOptim",
+          "VertexStaticGraphs",
+          "SimpleLazyGraphs",
+          "WordGraphs",
+          "LabelledGraphs",
+          "NeighborGraphs",
+          "DataGraphs",
+          "SimSpread",
+          "ValueGraphs",
+          "NamedGraphs",
+          "GridGraphs"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.944040999864228
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.7928750059800223
+        }
+      }
+    },
+    {
+      "id": "archive-list",
+      "query": "List paths inside a tape archive without extracting files",
+      "expected": "Tar",
+      "claim_pattern": "Tar\\.list|list\\(.*tar",
+      "route": "offline_text",
+      "embed_ms": 0.15720799274276942,
+      "passage_ms": 37.17616699577775,
+      "description_ms": 1.1204589973203838,
+      "candidates": {
+        "passages": [
+          "TarFS",
+          "TimeZones",
+          "ZipArchives",
+          "LibZip",
+          "CanadianClimateData",
+          "Tar",
+          "SigMF",
+          "SpeciesDistributionToolkit",
+          "Arborist",
+          "TidierFiles"
+        ],
+        "expanded": [
+          "TarFS",
+          "TimeZones",
+          "ZipArchives",
+          "LibZip",
+          "CanadianClimateData",
+          "Tar",
+          "SigMF",
+          "SpeciesDistributionToolkit",
+          "Arborist",
+          "TidierFiles",
+          "UnZipHTTP",
+          "TimestampedPaths",
+          "FileExplorer",
+          "FileUtils",
+          "ExforFissionData",
+          "RecursiveFiles",
+          "ZipStreams",
+          "Shapefile",
+          "TarIterators"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 3.060041999560781
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.951250004116446
+        }
+      }
+    },
+    {
+      "id": "eeg-format",
+      "query": "Open a recording stored as a BrainVision header, event markers and samples",
+      "expected": "BrainVisionDataFormat",
+      "claim_pattern": "vhdr.*vmrk.*eeg",
+      "route": "offline_text",
+      "embed_ms": 0.21579199528787285,
+      "passage_ms": 40.094500000122935,
+      "description_ms": 1.3726670003961772,
+      "candidates": {
+        "passages": [
+          "EEGPlot",
+          "FortranFiles",
+          "GigaSOM",
+          "VCFTools",
+          "Stheno",
+          "HyperSignal",
+          "Eegle",
+          "NeuroFormats",
+          "Onda",
+          "PracticalBayesianGenomics"
+        ],
+        "expanded": [
+          "EEGPlot",
+          "FortranFiles",
+          "GigaSOM",
+          "VCFTools",
+          "Stheno",
+          "HyperSignal",
+          "Eegle",
+          "NeuroFormats",
+          "Onda",
+          "PracticalBayesianGenomics",
+          "brainvisionloader",
+          "Mmap",
+          "OndaVision",
+          "Patchwork",
+          "BrainPlots",
+          "Npy",
+          "MicroscopyLabels",
+          "Hippocampus",
+          "CitationGraphs"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 3.1176659977063537
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 3.080249996855855
+        }
+      }
+    },
+    {
+      "id": "linear-integer",
+      "query": "Require several decision variables to take only whole numbers in a linear optimization model",
+      "expected": "JuMP",
+      "claim_pattern": "@variable.*(?:Int|integer)|set_integer",
+      "route": "offline_text",
+      "embed_ms": 0.266583010670729,
+      "passage_ms": 41.11449999618344,
+      "description_ms": 1.3672499917447567,
+      "candidates": {
+        "passages": [
+          "OOESAlgorithm",
+          "ParameterJuMP",
+          "JuMP",
+          "Margins",
+          "TensorInference",
+          "EnergyModelsBase",
+          "SupplyChainOptimization",
+          "COSMO",
+          "OptimalControl",
+          "L2ODLL"
+        ],
+        "expanded": [
+          "OOESAlgorithm",
+          "ParameterJuMP",
+          "JuMP",
+          "Margins",
+          "TensorInference",
+          "EnergyModelsBase",
+          "SupplyChainOptimization",
+          "COSMO",
+          "OptimalControl",
+          "L2ODLL",
+          "ModelObjectTools",
+          "Optimization",
+          "DecisionProgramming",
+          "LinearEcon",
+          "TuringGLM",
+          "Linear_Algebra",
+          "LinearMaps",
+          "GLFixedEffectModels",
+          "SNOW"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.9324169881874695
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.9382920038187876
+        }
+      }
+    },
+    {
+      "id": "sequence-gap",
+      "query": "Align two biological sequences with different costs for opening and extending a gap",
+      "expected": "BioAlignments",
+      "claim_pattern": "affinegap|gap.open.*gap.exten",
+      "route": "offline_text",
+      "embed_ms": 0.18629099940881133,
+      "passage_ms": 40.629292008816265,
+      "description_ms": 1.1859590013045818,
+      "candidates": {
+        "passages": [
+          "BioAlignments",
+          "ArithmeticVoronoi",
+          "ConvolvedDistributions",
+          "DataSplits",
+          "ModelProvenance",
+          "QuantumClusterTheories",
+          "FindFirstFunctions",
+          "BioSequenceMappings",
+          "IntervalMDP",
+          "SwarmMakie"
+        ],
+        "expanded": [
+          "BioAlignments",
+          "ArithmeticVoronoi",
+          "ConvolvedDistributions",
+          "DataSplits",
+          "ModelProvenance",
+          "QuantumClusterTheories",
+          "FindFirstFunctions",
+          "BioSequenceMappings",
+          "IntervalMDP",
+          "SwarmMakie",
+          "GAP",
+          "GAP_pkg_gapdoc",
+          "GAP_pkg_example",
+          "GAP_pkg_singular",
+          "GAP_pkg_openmath",
+          "GAP_pkg_design",
+          "GAP_pkg_help",
+          "GAP_pkg_images",
+          "GAP_jll",
+          "GAP_pkg_forms"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.9922089888714254
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.70641699898988
+        }
+      }
+    },
+    {
+      "id": "svg-path",
+      "query": "Construct vector outlines and save them in an SVG file",
+      "expected": "Luxor,Compose",
+      "claim_pattern": "(?:svg.*(?:path|drawing)|(?:path|drawing).*svg)",
+      "route": "offline_text",
+      "embed_ms": 0.1560420059831813,
+      "passage_ms": 36.94066700700205,
+      "description_ms": 1.1991659994237125,
+      "candidates": {
+        "passages": [
+          "DeviceLayout",
+          "PowerPlots",
+          "VegaLite",
+          "CasualPlots",
+          "Mongoc",
+          "MAGEMin_C",
+          "SixDOF",
+          "LatexSVG",
+          "CircleFit",
+          "ManifoldMeshes"
+        ],
+        "expanded": [
+          "DeviceLayout",
+          "PowerPlots",
+          "VegaLite",
+          "CasualPlots",
+          "Mongoc",
+          "MAGEMin_C",
+          "SixDOF",
+          "LatexSVG",
+          "CircleFit",
+          "ManifoldMeshes",
+          "SVG",
+          "VectorContexts",
+          "GraphiC",
+          "SvgDirect",
+          "SVGDraw",
+          "SVGDirect",
+          "Compose",
+          "SVGMakie",
+          "VectorPSFs",
+          "VectorLogging"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": {
+            "id": "a18456bb0011fbf205e8ff41d9e4dfd2bf5d4dcc358394edbebbacb9a0121cfd",
+            "name": "DeviceLayout",
+            "uuid": "ebf59a4a-04ec-49d7-8cd4-c9382ceb8e85",
+            "tree": "690abca7834706e59fdcdd194fa7aa1a5a60a6c7",
+            "locator": {
+              "blob": "205a97a773101329ffeffefe80953a525310f031",
+              "name": "DeviceLayout",
+              "path": "docs/src/concepts/render.md",
+              "commit": "8f45399ed94fd6007d097c62515c56fe442fef55",
+              "sha256": "7b9efe3d6c9bd214495b4376c8a4bce2ac4bfb949091f76a115795d7a1d7456c",
+              "source": "https://github.com/aws-cqc/DeviceLayout.jl/blob/8f45399ed94fd6007d097c62515c56fe442fef55/docs/src/concepts/render.md#L90-L93",
+              "version": "1.24.0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 93,
+              "first_line": 90
+            },
+            "excerpt": "Using the [Cairo graphics library](https://cairographics.org), it is possible to save\ncells into SVG, PDF, and EPS vector graphics formats, or into the PNG raster graphic\nformat. This enables patterns to be displayed in web browsers, publications, presentations,\nand so on. You can save a cell to a graphics file by, e.g. `save(\"/path/to/file.svg\", mycell)`. Possible keyword arguments include:",
+            "score": 0.6404883861541748,
+            "claim_screen": false
+          },
+          "rerank_ms": 3.067124998779036
+        },
+        "expanded": {
+          "chosen": {
+            "id": "a18456bb0011fbf205e8ff41d9e4dfd2bf5d4dcc358394edbebbacb9a0121cfd",
+            "name": "DeviceLayout",
+            "uuid": "ebf59a4a-04ec-49d7-8cd4-c9382ceb8e85",
+            "tree": "690abca7834706e59fdcdd194fa7aa1a5a60a6c7",
+            "locator": {
+              "blob": "205a97a773101329ffeffefe80953a525310f031",
+              "name": "DeviceLayout",
+              "path": "docs/src/concepts/render.md",
+              "commit": "8f45399ed94fd6007d097c62515c56fe442fef55",
+              "sha256": "7b9efe3d6c9bd214495b4376c8a4bce2ac4bfb949091f76a115795d7a1d7456c",
+              "source": "https://github.com/aws-cqc/DeviceLayout.jl/blob/8f45399ed94fd6007d097c62515c56fe442fef55/docs/src/concepts/render.md#L90-L93",
+              "version": "1.24.0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 93,
+              "first_line": 90
+            },
+            "excerpt": "Using the [Cairo graphics library](https://cairographics.org), it is possible to save\ncells into SVG, PDF, and EPS vector graphics formats, or into the PNG raster graphic\nformat. This enables patterns to be displayed in web browsers, publications, presentations,\nand so on. You can save a cell to a graphics file by, e.g. `save(\"/path/to/file.svg\", mycell)`. Possible keyword arguments include:",
+            "score": 0.6404883861541748,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.7944580069743097
+        }
+      }
+    },
+    {
+      "id": "symbolic-sub",
+      "query": "Replace a variable with an expression inside another symbolic expression",
+      "expected": "Symbolics,SymbolicUtils",
+      "claim_pattern": "substitut",
+      "route": "offline_text",
+      "embed_ms": 0.14395899779628962,
+      "passage_ms": 36.681457990198396,
+      "description_ms": 1.2020830035908148,
+      "candidates": {
+        "passages": [
+          "SymDoME",
+          "Symbolics",
+          "Reduce",
+          "AlgorithmAnalysis",
+          "ConceptualClimateModels",
+          "SymbolicUtils",
+          "SymbolicIntegration",
+          "QuantumSymbolics",
+          "SymbolicSMT",
+          "Modia"
+        ],
+        "expanded": [
+          "SymDoME",
+          "Symbolics",
+          "Reduce",
+          "AlgorithmAnalysis",
+          "ConceptualClimateModels",
+          "SymbolicUtils",
+          "SymbolicIntegration",
+          "QuantumSymbolics",
+          "SymbolicSMT",
+          "Modia",
+          "ExpressionExplorer",
+          "Replace",
+          "SymbolContexts",
+          "GeneExpressionProgramming",
+          "Espresso",
+          "SymbolicInference",
+          "Impero"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": {
+            "id": "6166d1c8054b87ce67d415bc96c1050e16f552f39a57283552078c295a68219c",
+            "name": "SymDoME",
+            "uuid": "b4f4f0b4-37e5-4265-8ded-9d4e2df27f01",
+            "tree": "80d7aa227c73fa1b292f14aa45b0908f52b10dd8",
+            "locator": {
+              "blob": "6c45bc152129bd0f0f9c6af17b56a2c6cfbd40c5",
+              "name": "SymDoME",
+              "path": "README.md",
+              "commit": "ca0c93993226e3ae063feda3a85b56a4711f77df",
+              "sha256": "5c6e4be2196289d82451a0e96aab9a479952b2db3f8894c667753377cfe9e580",
+              "source": "https://github.com/danielriveroc/SymDoME.jl/blob/ca0c93993226e3ae063feda3a85b56a4711f77df/README.md#L40-L49",
+              "version": "1.0.4",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 49,
+              "first_line": 40
+            },
+            "excerpt": "\t# If you want to rename the variable names, one of the easiest way is to do something like:\n\texpression = string(bestTree);\n\texpression = replace(expression, \"X1\" => \"vendor\");\n\texpression = replace(expression, \"X2\" => \"MYCT\");\n\texpression = replace(expression, \"X3\" => \"MMIN\");\n\texpression = replace(expression, \"X4\" => \"MMAX\");\n\texpression = replace(expression, \"X5\" => \"CACH\");\n\texpression = replace(expression, \"X6\" => \"CHMIN\");\n\texpression = replace(expression, \"X7\" => \"CHMAX\");\n\tprintln(\"Best expression found (with the real names of the variables): \", expression);",
+            "score": 0.6997146606445312,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.832958009094
+        },
+        "expanded": {
+          "chosen": {
+            "id": "6166d1c8054b87ce67d415bc96c1050e16f552f39a57283552078c295a68219c",
+            "name": "SymDoME",
+            "uuid": "b4f4f0b4-37e5-4265-8ded-9d4e2df27f01",
+            "tree": "80d7aa227c73fa1b292f14aa45b0908f52b10dd8",
+            "locator": {
+              "blob": "6c45bc152129bd0f0f9c6af17b56a2c6cfbd40c5",
+              "name": "SymDoME",
+              "path": "README.md",
+              "commit": "ca0c93993226e3ae063feda3a85b56a4711f77df",
+              "sha256": "5c6e4be2196289d82451a0e96aab9a479952b2db3f8894c667753377cfe9e580",
+              "source": "https://github.com/danielriveroc/SymDoME.jl/blob/ca0c93993226e3ae063feda3a85b56a4711f77df/README.md#L40-L49",
+              "version": "1.0.4",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 49,
+              "first_line": 40
+            },
+            "excerpt": "\t# If you want to rename the variable names, one of the easiest way is to do something like:\n\texpression = string(bestTree);\n\texpression = replace(expression, \"X1\" => \"vendor\");\n\texpression = replace(expression, \"X2\" => \"MYCT\");\n\texpression = replace(expression, \"X3\" => \"MMIN\");\n\texpression = replace(expression, \"X4\" => \"MMAX\");\n\texpression = replace(expression, \"X5\" => \"CACH\");\n\texpression = replace(expression, \"X6\" => \"CHMIN\");\n\texpression = replace(expression, \"X7\" => \"CHMAX\");\n\tprintln(\"Best expression found (with the real names of the variables): \", expression);",
+            "score": 0.6997146606445312,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.6626670005498454
+        }
+      }
+    },
+    {
+      "id": "netcdf-time",
+      "query": "Read a NetCDF time coordinate into dates with a non-Gregorian calendar",
+      "expected": "CFTime,NCDatasets",
+      "claim_pattern": "(?:cftime|360.day|noleap)",
+      "route": "offline_text",
+      "embed_ms": 0.1883329969132319,
+      "passage_ms": 36.36608300439548,
+      "description_ms": 1.280291995499283,
+      "candidates": {
+        "passages": [
+          "NCDatasets",
+          "Calendars",
+          "CFTime",
+          "NetCDF",
+          "Orbits",
+          "TimeZones",
+          "ClimaUtilities",
+          "TimeFrames",
+          "ClimaAnalysis",
+          "Cropbox"
+        ],
+        "expanded": [
+          "NCDatasets",
+          "Calendars",
+          "CFTime",
+          "NetCDF",
+          "Orbits",
+          "TimeZones",
+          "ClimaUtilities",
+          "TimeFrames",
+          "ClimaAnalysis",
+          "Cropbox",
+          "Lectionary",
+          "Dates",
+          "UTCDateTimes",
+          "FiscalDates",
+          "TimesDates",
+          "NetcdfIO",
+          "NCDataFrame"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": {
+            "id": "80680e980af8c56bd11373ff20c033e1e4206511563a482b429032bf4ed7c96e",
+            "name": "NCDatasets",
+            "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+            "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+            "locator": {
+              "blob": "beff3cbf6bf3d9133df68038830c3e58dc341ab1",
+              "name": "NCDatasets",
+              "path": "docs/src/issues.md",
+              "commit": null,
+              "sha256": "291c68bf90ccc2f8bb869a8c946915a40508a3b0ba28ce8db681ac99e44fcd67",
+              "source": "https://storage.julialang.net/package/85f8d34a-cbdd-5861-8df4-14fed0d494ab/ffef6cf90302171ab0dc7204a5582830435f167f",
+              "version": "0.14.16",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 203,
+              "first_line": 203
+            },
+            "excerpt": "* While reading a NetCDF time variable, the dates are converted using the Julia's `DateTime` (based on the proleptic Gregorian calendar following the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard) when possible. When data is written to a NetCDF file (without specifying the calendar), the dates are saved using the default calendar of the NetCDF CF convention (the mixed Julian/Gregorian calendar, called `\"standard\"`) when possible. It is recommended that the time origin specified by the units is after 15 October 1582 in which case the mixed Julian/Gregorian calendar is identical to the proleptic Gregorian calendar.",
+            "score": 0.7501187324523926,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.906708003138192
+        },
+        "expanded": {
+          "chosen": {
+            "id": "80680e980af8c56bd11373ff20c033e1e4206511563a482b429032bf4ed7c96e",
+            "name": "NCDatasets",
+            "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+            "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+            "locator": {
+              "blob": "beff3cbf6bf3d9133df68038830c3e58dc341ab1",
+              "name": "NCDatasets",
+              "path": "docs/src/issues.md",
+              "commit": null,
+              "sha256": "291c68bf90ccc2f8bb869a8c946915a40508a3b0ba28ce8db681ac99e44fcd67",
+              "source": "https://storage.julialang.net/package/85f8d34a-cbdd-5861-8df4-14fed0d494ab/ffef6cf90302171ab0dc7204a5582830435f167f",
+              "version": "0.14.16",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 203,
+              "first_line": 203
+            },
+            "excerpt": "* While reading a NetCDF time variable, the dates are converted using the Julia's `DateTime` (based on the proleptic Gregorian calendar following the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard) when possible. When data is written to a NetCDF file (without specifying the calendar), the dates are saved using the default calendar of the NetCDF CF convention (the mixed Julian/Gregorian calendar, called `\"standard\"`) when possible. It is recommended that the time origin specified by the units is after 15 October 1582 in which case the mixed Julian/Gregorian calendar is identical to the proleptic Gregorian calendar.",
+            "score": 0.7501187324523926,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.6951659965561703
+        }
+      }
+    },
+    {
+      "id": "csv-lines",
+      "query": "Process a large delimited file row by row with bounded memory",
+      "expected": "CSV",
+      "claim_pattern": "CSV\\.Rows",
+      "route": "offline_text",
+      "embed_ms": 0.16704099834896624,
+      "passage_ms": 37.04008299973793,
+      "description_ms": 1.1362499935785308,
+      "candidates": {
+        "passages": [
+          "CSV",
+          "MySQL",
+          "Bonito",
+          "JDBC",
+          "DynamicsMetrics",
+          "FormulaCompiler",
+          "Parquet",
+          "FunSQL",
+          "Tables",
+          "MendelIHT"
+        ],
+        "expanded": [
+          "CSV",
+          "MySQL",
+          "Bonito",
+          "JDBC",
+          "DynamicsMetrics",
+          "FormulaCompiler",
+          "Parquet",
+          "FunSQL",
+          "Tables",
+          "MendelIHT",
+          "RowTables",
+          "DataRows",
+          "MPISharedMemLUs",
+          "DelimitedFiles",
+          "Unzip",
+          "DataLoaders",
+          "MemoizedArrays",
+          "MemoryLayouts",
+          "RowMajorArrays",
+          "DataReader"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.823749993694946
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.800292000756599
+        }
+      }
+    },
+    {
+      "id": "html-select",
+      "query": "Find elements nested inside a document using CSS selectors",
+      "expected": "Gumbo,Cascadia",
+      "claim_pattern": "(?:CSS.*select|Selector\\()",
+      "route": "offline_text",
+      "embed_ms": 0.14108300092630088,
+      "passage_ms": 35.772166011156514,
+      "description_ms": 1.1122909927507862,
+      "candidates": {
+        "passages": [
+          "Hyperscript",
+          "WebDriver",
+          "DocumenterLandingPage",
+          "DocumenterCitations",
+          "Lexbor",
+          "ANSIColoredPrinters",
+          "DoctreePages",
+          "StringCases",
+          "Cobweb",
+          "Documenter"
+        ],
+        "expanded": [
+          "Hyperscript",
+          "WebDriver",
+          "DocumenterLandingPage",
+          "DocumenterCitations",
+          "Lexbor",
+          "ANSIColoredPrinters",
+          "DoctreePages",
+          "StringCases",
+          "Cobweb",
+          "Documenter",
+          "ReferenceImplementations",
+          "Cascadia",
+          "HTMLStrings",
+          "NestedTerms",
+          "XSLT",
+          "DocumenterLaTeX",
+          "DocumentFunction",
+          "Codify",
+          "DocumenterDescriptions",
+          "UnifyJustTheDocs"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.8096659953007475
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.6340830081608146
+        }
+      }
+    },
+    {
+      "id": "audio-decode",
+      "query": "Read PCM frames out of a WAV file",
+      "expected": "WAV",
+      "claim_pattern": "wavread|pcm",
+      "route": "offline_text",
+      "embed_ms": 0.12945799971930683,
+      "passage_ms": 35.785374988336116,
+      "description_ms": 1.1378329945728183,
+      "candidates": {
+        "passages": [
+          "WAV",
+          "FileIO",
+          "ACME",
+          "AIFF",
+          "MFCC",
+          "AudioReader",
+          "UniLM",
+          "VideoIO",
+          "TableReader",
+          "LazyWAVFiles"
+        ],
+        "expanded": [
+          "WAV",
+          "FileIO",
+          "ACME",
+          "AIFF",
+          "MFCC",
+          "AudioReader",
+          "UniLM",
+          "VideoIO",
+          "TableReader",
+          "LazyWAVFiles",
+          "PCM",
+          "PCXFiles",
+          "CDFDatasets",
+          "PFM",
+          "WAVIConstructor",
+          "WavNative",
+          "NCDataFrame",
+          "PatchbaySynth"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.8302499995334074
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.7642499917419627
+        }
+      }
+    },
+    {
+      "id": "socket-serial",
+      "query": "Read bytes from a serial port with a specified baud rate",
+      "expected": "LibSerialPort",
+      "claim_pattern": "baud",
+      "route": "offline_text",
+      "embed_ms": 0.1548750005895272,
+      "passage_ms": 37.30724999331869,
+      "description_ms": 1.1493749916553497,
+      "candidates": {
+        "passages": [
+          "LibSerialPort",
+          "LibIIO",
+          "SerialPorts",
+          "RTLSDR",
+          "AudioPlugins",
+          "HTTP",
+          "TDMSReader",
+          "MethodOfLines",
+          "Harbor",
+          "PowerImpedance"
+        ],
+        "expanded": [
+          "LibSerialPort",
+          "LibIIO",
+          "SerialPorts",
+          "RTLSDR",
+          "AudioPlugins",
+          "HTTP",
+          "TDMSReader",
+          "MethodOfLines",
+          "Harbor",
+          "PowerImpedance",
+          "TurnTable",
+          "BitInformation",
+          "BSON",
+          "SerializeTables",
+          "FileCmp",
+          "COBS",
+          "WinEncoding",
+          "BitSAD",
+          "TerminalSize"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.821582995238714
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.7375420031603426
+        }
+      }
+    },
+    {
+      "id": "mmap-arrays",
+      "query": "Map a disk file to a numeric array without reading the whole file first",
+      "expected": "Mmap",
+      "claim_pattern": "Mmap\\.mmap|mmap\\(",
+      "route": "offline_text",
+      "embed_ms": 0.134292000439018,
+      "passage_ms": 35.658708002301864,
+      "description_ms": 1.1110000050393865,
+      "candidates": {
+        "passages": [
+          "LibMseed",
+          "LeCroyTRC",
+          "HDF5",
+          "TypedTables",
+          "Rasters",
+          "ConvertU",
+          "PowerPlots",
+          "BipartiteNull",
+          "FortranFiles",
+          "CSV"
+        ],
+        "expanded": [
+          "LibMseed",
+          "LeCroyTRC",
+          "HDF5",
+          "TypedTables",
+          "Rasters",
+          "ConvertU",
+          "PowerPlots",
+          "BipartiteNull",
+          "FortranFiles",
+          "CSV",
+          "SlideDiskArrays",
+          "CDFDatasets",
+          "RawArray",
+          "ReadGmsh",
+          "H5Sparse",
+          "ScatteredArrays",
+          "ReadWriteDlm2",
+          "ASCIIrasters",
+          "FileIO2",
+          "DataReader"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.8392090025590733
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.76658299844712
+        }
+      }
+    },
+    {
+      "id": "spanish-stem",
+      "query": "Reduce Spanish words to stems before building a search index",
+      "expected": "Languages,TextAnalysis,Snowball",
+      "claim_pattern": "spanish",
+      "route": "offline_text",
+      "embed_ms": 0.1356249995296821,
+      "passage_ms": 35.47508300107438,
+      "description_ms": 1.13441699068062,
+      "candidates": {
+        "passages": [
+          "ColBERT",
+          "KiteUtils",
+          "Documenter",
+          "IVFADC",
+          "Dictionaries",
+          "TurboQuant",
+          "DataFrames",
+          "LowerTriangularArrays",
+          "LearnAPI",
+          "AcceleratedArrays"
+        ],
+        "expanded": [
+          "ColBERT",
+          "KiteUtils",
+          "Documenter",
+          "IVFADC",
+          "Dictionaries",
+          "TurboQuant",
+          "DataFrames",
+          "LowerTriangularArrays",
+          "LearnAPI",
+          "AcceleratedArrays",
+          "InvertedFiles",
+          "Indexing",
+          "IndexableBitVectors",
+          "OrdinalIndexing",
+          "IndexableIterators",
+          "FMIndexes",
+          "SSIMLoss",
+          "KeywordSearch",
+          "StopWords",
+          "LabeledArrays"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.6531250041443855
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.569666990893893
+        }
+      }
+    },
+    {
+      "id": "archive-encryption",
+      "query": "Create a password-protected Tar stream with built-in AES encryption",
+      "expected": "-",
+      "claim_pattern": "-",
+      "route": "offline_text",
+      "embed_ms": 0.13595800555776805,
+      "passage_ms": 36.083166996832006,
+      "description_ms": 1.3469580007949844,
+      "candidates": {
+        "passages": [
+          "Nettle",
+          "Rembus",
+          "ChaoticEncryption",
+          "OrionAuth",
+          "XLSXDecrypt",
+          "Figgy",
+          "PassStores",
+          "CookieMonster",
+          "ChannelBuffers",
+          "Tar"
+        ],
+        "expanded": [
+          "Nettle",
+          "Rembus",
+          "ChaoticEncryption",
+          "OrionAuth",
+          "XLSXDecrypt",
+          "Figgy",
+          "PassStores",
+          "CookieMonster",
+          "ChannelBuffers",
+          "Tar",
+          "AESNI",
+          "AES",
+          "AesKeywrap",
+          "AESGCM",
+          "AES",
+          "AES",
+          "AesKeywrapNettle",
+          "AESInternals"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.767833007965237
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.6731669931905344
+        }
+      }
+    },
+    {
+      "id": "nonexistent-symbol",
+      "query": "StatsModels.imaginaryNoSuchTerm",
+      "expected": "-",
+      "claim_pattern": "-",
+      "route": "qualified_symbol",
+      "candidates": {},
+      "outcomes": {}
+    },
+    {
+      "id": "wrong-binding",
+      "query": "Turn a NumPy GPU array into CPU memory with guaranteed zero copy",
+      "expected": "-",
+      "claim_pattern": "-",
+      "route": "offline_text",
+      "embed_ms": 0.1428340037818998,
+      "passage_ms": 40.62299999350216,
+      "description_ms": 1.3712090003537014,
+      "candidates": {
+        "passages": [
+          "JustPIC",
+          "SimpleNNs",
+          "Metal",
+          "Tesserae",
+          "SMLMBoxer",
+          "Krylov",
+          "LIKWID",
+          "FDGrids",
+          "DiffEqGPU",
+          "CUDSS"
+        ],
+        "expanded": [
+          "JustPIC",
+          "SimpleNNs",
+          "Metal",
+          "Tesserae",
+          "SMLMBoxer",
+          "Krylov",
+          "LIKWID",
+          "FDGrids",
+          "DiffEqGPU",
+          "CUDSS",
+          "NumPy",
+          "AcceleratedKernels",
+          "MathOptScaling",
+          "NumpyArrayInterface",
+          "numpy",
+          "RejectionSamplers",
+          "BeamTracking",
+          "NumPyArrays",
+          "Ether",
+          "MultiFloats"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": {
+            "id": "17b78d9e24d3e5c72e1ddfc90655ba762e4461f2ae2f7c6f47419e717abad6be",
+            "name": "Metal",
+            "uuid": "dde4c033-4e86-420c-a63e-0dd931031962",
+            "tree": "3521516f0dd9035f66f20579585c6497d472d876",
+            "locator": {
+              "blob": "0c5fae329f97b28a70a08af14e5c5194936653f1",
+              "name": "Metal",
+              "path": "docs/src/usage/memory.md",
+              "commit": null,
+              "sha256": "b09ea9bc48e9f59a24ee9cb5ca5d3c7618682e6b0ec6d730582948afea3494ed",
+              "source": "https://storage.julialang.net/package/dde4c033-4e86-420c-a63e-0dd931031962/3521516f0dd9035f66f20579585c6497d472d876",
+              "version": "1.13.0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 57,
+              "first_line": 54
+            },
+            "excerpt": "!!! warning\n    Access through the CPU `Array` does not wait for GPU work on the shared memory. Call\n    [`synchronize`](@ref) before reading or writing that memory from the CPU; otherwise you\n    may read stale values or overwrite data the GPU is still using.",
+            "score": 0.6065229177474976,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.969083987409249
+        },
+        "expanded": {
+          "chosen": {
+            "id": "17b78d9e24d3e5c72e1ddfc90655ba762e4461f2ae2f7c6f47419e717abad6be",
+            "name": "Metal",
+            "uuid": "dde4c033-4e86-420c-a63e-0dd931031962",
+            "tree": "3521516f0dd9035f66f20579585c6497d472d876",
+            "locator": {
+              "blob": "0c5fae329f97b28a70a08af14e5c5194936653f1",
+              "name": "Metal",
+              "path": "docs/src/usage/memory.md",
+              "commit": null,
+              "sha256": "b09ea9bc48e9f59a24ee9cb5ca5d3c7618682e6b0ec6d730582948afea3494ed",
+              "source": "https://storage.julialang.net/package/dde4c033-4e86-420c-a63e-0dd931031962/3521516f0dd9035f66f20579585c6497d472d876",
+              "version": "1.13.0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "last_line": 57,
+              "first_line": 54
+            },
+            "excerpt": "!!! warning\n    Access through the CPU `Array` does not wait for GPU work on the shared memory. Call\n    [`synchronize`](@ref) before reading or writing that memory from the CPU; otherwise you\n    may read stale values or overwrite data the GPU is still using.",
+            "score": 0.6065229177474976,
+            "claim_screen": false
+          },
+          "rerank_ms": 2.8314590017544106
+        }
+      }
+    },
+    {
+      "id": "unsupported-fft",
+      "query": "Use an FFT plan on arbitrarily shaped arrays without replanning or padding",
+      "expected": "-",
+      "claim_pattern": "-",
+      "route": "offline_text",
+      "embed_ms": 0.19945799431297928,
+      "passage_ms": 39.27395799837541,
+      "description_ms": 1.391499987221323,
+      "candidates": {
+        "passages": [
+          "ToeplitzMatrices",
+          "RealFFTs",
+          "FastHartleyTransform",
+          "AppleAccelerate",
+          "FFTL",
+          "ForceCouplingMethod",
+          "Acquisition",
+          "ParticleHolography",
+          "Metal",
+          "VkFFT"
+        ],
+        "expanded": [
+          "ToeplitzMatrices",
+          "RealFFTs",
+          "FastHartleyTransform",
+          "AppleAccelerate",
+          "FFTL",
+          "ForceCouplingMethod",
+          "Acquisition",
+          "ParticleHolography",
+          "Metal",
+          "VkFFT",
+          "FFTResampling",
+          "FFTInterpolations",
+          "GenericFFT",
+          "AlternateVectors",
+          "MemoizedArrays",
+          "MixedPrecisionArrays",
+          "ScatteredArrays",
+          "ArraySynthesis",
+          "FFTKit",
+          "ArrayRadiation"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.9424999956972897
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 3.013374996953644
+        }
+      }
+    },
+    {
+      "id": "unsupported-dta",
+      "query": "Read an encrypted Stata .dta file with a password",
+      "expected": "-",
+      "claim_pattern": "-",
+      "route": "offline_text",
+      "embed_ms": 0.16316700202878565,
+      "passage_ms": 41.16695800621528,
+      "description_ms": 1.4530420012306422,
+      "candidates": {
+        "passages": [
+          "XLSXDecrypt",
+          "Nettle",
+          "TableReader",
+          "Figgy",
+          "RegressionAndOtherStories",
+          "Rembus",
+          "Margins",
+          "EasyRSA",
+          "DataFrames",
+          "OrionAuth"
+        ],
+        "expanded": [
+          "XLSXDecrypt",
+          "Nettle",
+          "TableReader",
+          "Figgy",
+          "RegressionAndOtherStories",
+          "Rembus",
+          "Margins",
+          "EasyRSA",
+          "DataFrames",
+          "OrionAuth",
+          "StataDTAFiles",
+          "StataIO",
+          "ReadStat",
+          "ReadStatTables",
+          "RData",
+          "StataCall",
+          "StatEcon",
+          "StatFiles",
+          "SecureVault"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.7682079962687567
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.592791002825834
+        }
+      }
+    },
+    {
+      "id": "wrong-transit",
+      "query": "Run a complete PostGIS SQL server inside pure Julia without external dependencies",
+      "expected": "-",
+      "claim_pattern": "-",
+      "route": "offline_text",
+      "embed_ms": 0.18241700308863074,
+      "passage_ms": 39.36316698673181,
+      "description_ms": 0.9914590045809746,
+      "candidates": {
+        "passages": [
+          "BoreholeResistance",
+          "JuliaHub",
+          "julia",
+          "Postgres",
+          "JuliaDB",
+          "SpectralMM",
+          "SimulationLogging",
+          "Horus",
+          "JuliaLibWrapping",
+          "JuliaIR"
+        ],
+        "expanded": [
+          "BoreholeResistance",
+          "JuliaHub",
+          "julia",
+          "Postgres",
+          "JuliaDB",
+          "SpectralMM",
+          "SimulationLogging",
+          "Horus",
+          "JuliaLibWrapping",
+          "JuliaIR",
+          "DependenciesParser",
+          "Liquid",
+          "SQL",
+          "PostgresQoL",
+          "JuliaSandbox",
+          "Julia2CSharp",
+          "Build",
+          "MapProjections"
+        ]
+      },
+      "outcomes": {
+        "passages": {
+          "chosen": null,
+          "rerank_ms": 2.8091249987483025
+        },
+        "expanded": {
+          "chosen": null,
+          "rerank_ms": 2.6190000062342733
+        }
+      }
+    }
+  ]
+}

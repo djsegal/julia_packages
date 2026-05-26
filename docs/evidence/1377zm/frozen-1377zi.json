@@ -1,0 +1,842 @@
+{
+  "catalog": "5547cc26b9fe7fdabac880c630a796b1fd149a6028c325f44eb7d9ccb3213d06",
+  "case_count": 36,
+  "positive_count": 24,
+  "package_recall_count": 24,
+  "evidence_recall_count": 24,
+  "complete_reviewed_packets": 24,
+  "supported_passage_appearances": 57,
+  "supported_prior_workflow_appearances": 4,
+  "reviewed_passage_appearances": 61,
+  "positive_package_html": 24,
+  "positive_evidence_html": 24,
+  "unsupported_abstained": 8,
+  "identity_top_one": 4,
+  "identity_package_html": 4,
+  "defined_symbols": 2,
+  "mcp_agreement": 74,
+  "failed_requests": [],
+  "median_search_ms": 29.835,
+  "median_evidence_ms": 11.870000000000001,
+  "queries": [
+    {
+      "id": "unit-intent",
+      "task": "convert_affine_temperature",
+      "expected": "Unitful",
+      "query": "Convert a measured temperature from Fahrenheit to Celsius while preserving units",
+      "package_top10": [
+        "Unitful",
+        "PromptingTools"
+      ],
+      "evidence_top10": [
+        "Unitful",
+        "Unitful"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 28.71,
+      "evidence_ms": 15.2
+    },
+    {
+      "id": "unit-formula",
+      "task": "convert_affine_temperature",
+      "expected": "Unitful",
+      "query": "Apply an affine temperature conversion with a scale and offset in Julia",
+      "package_top10": [
+        "Unitful"
+      ],
+      "evidence_top10": [
+        "Unitful",
+        "Unitful"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 25.1,
+      "evidence_ms": 11.9
+    },
+    {
+      "id": "unit-example",
+      "task": "convert_affine_temperature",
+      "expected": "Unitful",
+      "query": "Convert 32 degrees Fahrenheit into degrees Celsius with a units library",
+      "package_top10": [
+        "Unitful"
+      ],
+      "evidence_top10": [
+        "Unitful",
+        "Unitful"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 27.0,
+      "evidence_ms": 8.33
+    },
+    {
+      "id": "unit-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Add two absolute Celsius temperatures directly without triggering an affine units error",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 43.96,
+      "evidence_ms": 22.06,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "join-intent",
+      "task": "join_tables_with_duplicate_keys",
+      "expected": "DataFrames",
+      "query": "Join tables by key and keep all combinations when keys appear more than once",
+      "package_top10": [
+        "DataFrames",
+        "WormWeaver",
+        "Ties",
+        "ObjectSim",
+        "UncertainIntervals",
+        "SatelliteSim"
+      ],
+      "evidence_top10": [
+        "DataFrames",
+        "DataFrames"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 41.98,
+      "evidence_ms": 10.94
+    },
+    {
+      "id": "join-method",
+      "task": "join_tables_with_duplicate_keys",
+      "expected": "DataFrames",
+      "query": "Join rows on differently named columns where both DataFrames contain duplicate values",
+      "package_top10": [
+        "DataFrames",
+        "AminoASV",
+        "WormWeaver"
+      ],
+      "evidence_top10": [
+        "DataFrames",
+        "DataFrames"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 30.96,
+      "evidence_ms": 11.84
+    },
+    {
+      "id": "join-validation",
+      "task": "join_tables_with_duplicate_keys",
+      "expected": "DataFrames",
+      "query": "Reject duplicate merge keys when doing an inner join of two DataFrames",
+      "package_top10": [
+        "DataFrames"
+      ],
+      "evidence_top10": [
+        "DataFrames",
+        "DataFrames"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 41.29,
+      "evidence_ms": 16.29
+    },
+    {
+      "id": "join-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Perform an innerjoin that silently retains only the first matching DataFrames row for each duplicate key by default",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 66.16,
+      "evidence_ms": 14.52,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "time-intent",
+      "task": "resolve_repeated_dst_hour",
+      "expected": "TimeZones",
+      "query": "Pick which clock time is meant when daylight saving time ends and an hour repeats",
+      "package_top10": [
+        "TimeZones"
+      ],
+      "evidence_top10": [
+        "TimeZones",
+        "TimeZones",
+        "TimeZones"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 72.03,
+      "evidence_ms": 49.07
+    },
+    {
+      "id": "time-method",
+      "task": "resolve_repeated_dst_hour",
+      "expected": "TimeZones",
+      "query": "Build a ZonedDateTime for the second occurrence of an ambiguous local time",
+      "package_top10": [
+        "TimeZones"
+      ],
+      "evidence_top10": [
+        "TimeZones",
+        "TimeZones",
+        "TimeZones"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 24.9,
+      "evidence_ms": 9.71
+    },
+    {
+      "id": "time-control",
+      "task": "resolve_repeated_dst_hour",
+      "expected": "TimeZones",
+      "query": "Resolve Julia timezone ambiguity during the fall back daylight savings transition",
+      "package_top10": [
+        "TimeZones"
+      ],
+      "evidence_top10": [
+        "TimeZones",
+        "TimeZones",
+        "TimeZones"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 20.99,
+      "evidence_ms": 10.69
+    },
+    {
+      "id": "time-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Make a nonexistent spring-forward local time valid just by passing the first occurrence to ZonedDateTime",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 47.5,
+      "evidence_ms": 16.56,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "distance-intent",
+      "task": "pairwise_matrix_column_distance",
+      "expected": "Distances",
+      "query": "Calculate the distance between every pair of feature vectors stored as columns",
+      "package_top10": [
+        "Distances",
+        "PmSpectrum",
+        "BitmapMaps"
+      ],
+      "evidence_top10": [
+        "Distances",
+        "Distances"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 33.3,
+      "evidence_ms": 10.75
+    },
+    {
+      "id": "distance-method",
+      "task": "pairwise_matrix_column_distance",
+      "expected": "Distances",
+      "query": "Fill a preallocated output matrix with pairwise Euclidean distances across both matrices' columns",
+      "package_top10": [
+        "Distances"
+      ],
+      "evidence_top10": [
+        "Distances",
+        "Distances"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 38.24,
+      "evidence_ms": 11.16
+    },
+    {
+      "id": "distance-controls",
+      "task": "pairwise_matrix_column_distance",
+      "expected": "Distances",
+      "query": "Compute a pairwise distance matrix on columns with dims equal to two",
+      "package_top10": [
+        "Distances",
+        "StatPlots",
+        "StatsPlots"
+      ],
+      "evidence_top10": [
+        "Distances",
+        "Distances"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 51.29,
+      "evidence_ms": 16.32
+    },
+    {
+      "id": "distance-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use pairwise! with dims=2 on matrices with different numbers of rows without padding or transforming them",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 118.57,
+      "evidence_ms": 22.84,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "nearest-intent",
+      "task": "query_nearest_points",
+      "expected": "NearestNeighbors",
+      "query": "Find the indices and distances of the nearest points to a new sample in a coordinate dataset",
+      "package_top10": [
+        "NearestNeighbors",
+        "SmartRegions"
+      ],
+      "evidence_top10": [
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 35.93,
+      "evidence_ms": 18.04
+    },
+    {
+      "id": "nearest-method",
+      "task": "query_nearest_points",
+      "expected": "NearestNeighbors",
+      "query": "Build a KDTree from a matrix of column points and look up k nearest neighbors",
+      "package_top10": [
+        "NearestNeighbors"
+      ],
+      "evidence_top10": [
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors"
+      ],
+      "identity_top_one": true,
+      "reviewed": 5,
+      "supported": 3,
+      "supported_prior_workflow": 2,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 33.4,
+      "evidence_ms": 13.83
+    },
+    {
+      "id": "nearest-control",
+      "task": "query_nearest_points",
+      "expected": "NearestNeighbors",
+      "query": "Query the three nearest neighbors from a Julia KDTree and get their original indices",
+      "package_top10": [
+        "NearestNeighbors"
+      ],
+      "evidence_top10": [
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors"
+      ],
+      "identity_top_one": true,
+      "reviewed": 5,
+      "supported": 3,
+      "supported_prior_workflow": 2,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 24.31,
+      "evidence_ms": 9.95
+    },
+    {
+      "id": "nearest-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Guarantee arbitrary user-defined distance metrics work with the NearestNeighbors KDTree",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 115.31,
+      "evidence_ms": 80.56,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "static-intent",
+      "task": "mutable_fixed_length_vector",
+      "expected": "StaticArrays",
+      "query": "Create a vector with the length encoded in its type and elements I can update",
+      "package_top10": [
+        "StaticArrays",
+        "FHMDDM",
+        "MLJTuning",
+        "OpticLobe",
+        "SigmaProofs",
+        "solver",
+        "AminoASV",
+        "PromptingTools",
+        "ParserCombinator",
+        "FrontPane"
+      ],
+      "evidence_top10": [
+        "StaticArrays",
+        "StaticArrays"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 37.51,
+      "evidence_ms": 9.97
+    },
+    {
+      "id": "static-method",
+      "task": "mutable_fixed_length_vector",
+      "expected": "StaticArrays",
+      "query": "Use a mutable three-component Julia vector of fixed size",
+      "package_top10": [
+        "StaticArrays",
+        "PotentialFrameWork",
+        "LatticeMatrices"
+      ],
+      "evidence_top10": [
+        "StaticArrays",
+        "StaticArrays"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 17.27,
+      "evidence_ms": 6.56
+    },
+    {
+      "id": "static-control",
+      "task": "mutable_fixed_length_vector",
+      "expected": "StaticArrays",
+      "query": "Change elements of a fixed-length static vector in place with MVector",
+      "package_top10": [
+        "StaticArrays"
+      ],
+      "evidence_top10": [
+        "StaticArrays",
+        "StaticArrays"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 34.18,
+      "evidence_ms": 22.76
+    },
+    {
+      "id": "static-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Dynamically resize an MVector while preserving its type-level length",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 58.44,
+      "evidence_ms": 50.41,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "svg-intent",
+      "task": "export_static_plot_svg",
+      "expected": "CairoMakie",
+      "query": "Save a Julia scientific plot as scalable vector graphics for a paper",
+      "package_top10": [
+        "CairoMakie"
+      ],
+      "evidence_top10": [
+        "CairoMakie",
+        "CairoMakie",
+        "CairoMakie"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 18.37,
+      "evidence_ms": 9.42
+    },
+    {
+      "id": "svg-method",
+      "task": "export_static_plot_svg",
+      "expected": "CairoMakie",
+      "query": "Export a Makie figure to an SVG file with the Cairo backend",
+      "package_top10": [
+        "CairoMakie",
+        "GlobtimPlots"
+      ],
+      "evidence_top10": [
+        "CairoMakie",
+        "CairoMakie",
+        "CairoMakie"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 23.82,
+      "evidence_ms": 17.61
+    },
+    {
+      "id": "svg-control",
+      "task": "export_static_plot_svg",
+      "expected": "CairoMakie",
+      "query": "Set the output dimensions when saving a CairoMakie plot to SVG without changing the source scene",
+      "package_top10": [
+        "CairoMakie"
+      ],
+      "evidence_top10": [
+        "CairoMakie",
+        "CairoMakie",
+        "CairoMakie"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 22.5,
+      "evidence_ms": 10.39
+    },
+    {
+      "id": "svg-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Guarantee that saving any CairoMakie plot to SVG leaves every object as vector graphics even for gradients and raster images",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 36.78,
+      "evidence_ms": 23.0,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "ad-intent",
+      "task": "distinguish_no_tangent_zero_tangent",
+      "expected": "ChainRulesCore",
+      "query": "Represent a zero derivative differently from a function argument with no tangent space",
+      "package_top10": [
+        "ChainRulesCore",
+        "GrowthModels",
+        "HybridPlasmaPIC",
+        "SatelliteSim"
+      ],
+      "evidence_top10": [
+        "ChainRulesCore",
+        "ChainRulesCore"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 28.6,
+      "evidence_ms": 15.51
+    },
+    {
+      "id": "ad-method",
+      "task": "distinguish_no_tangent_zero_tangent",
+      "expected": "ChainRulesCore",
+      "query": "Choose ZeroTangent or NoTangent when returning gradients from a custom reverse rule",
+      "package_top10": [
+        "ChainRulesCore"
+      ],
+      "evidence_top10": [
+        "ChainRulesCore",
+        "ChainRulesCore"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 19.12,
+      "evidence_ms": 8.82
+    },
+    {
+      "id": "ad-control",
+      "task": "distinguish_no_tangent_zero_tangent",
+      "expected": "ChainRulesCore",
+      "query": "Choose the ChainRulesCore tangent type for a discrete index versus a zero derivative",
+      "package_top10": [
+        "ChainRulesCore"
+      ],
+      "evidence_top10": [
+        "ChainRulesCore",
+        "ChainRulesCore"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 16.79,
+      "evidence_ms": 6.55
+    },
+    {
+      "id": "ad-invalid",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use NoTangent and ZeroTangent interchangeably as first-class numeric tangents in every differentiation rule",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 22.26,
+      "evidence_ms": 15.48,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "identity-time",
+      "task": "identity",
+      "expected": "TimeZones",
+      "query": "TimeZones.jl",
+      "package_top10": [
+        "TimeZones"
+      ],
+      "evidence_top10": [
+        "TimeZones",
+        "TimeZones",
+        "TimeZones",
+        "TimeZones",
+        "TimeZones",
+        "TimeZones",
+        "TimeZones",
+        "TimeZones"
+      ],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 6.11,
+      "evidence_ms": 5.45
+    },
+    {
+      "id": "identity-nearest",
+      "task": "identity",
+      "expected": "NearestNeighbors",
+      "query": "NearestNeighbors.jl",
+      "package_top10": [
+        "NearestNeighbors"
+      ],
+      "evidence_top10": [
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors",
+        "NearestNeighbors"
+      ],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 4.48,
+      "evidence_ms": 9.65
+    },
+    {
+      "id": "symbol-static",
+      "task": "identity",
+      "expected": "StaticArrays",
+      "query": "StaticArrays.MVector",
+      "package_top10": [
+        "StaticArrays"
+      ],
+      "evidence_top10": [],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 9.92,
+      "evidence_ms": 8.26,
+      "symbol": "StaticArrays.MVector"
+    },
+    {
+      "id": "symbol-distance",
+      "task": "identity",
+      "expected": "Distances",
+      "query": "Distances.pairwise!",
+      "package_top10": [
+        "Distances",
+        "NetworkDistances"
+      ],
+      "evidence_top10": [
+        "Distances",
+        "Distances",
+        "NetworkDistances",
+        "NetworkDistances"
+      ],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 12.85,
+      "evidence_ms": 6.19,
+      "symbol": "pairwise!"
+    }
+  ]
+}

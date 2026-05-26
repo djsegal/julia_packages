@@ -1,0 +1,407 @@
+{
+  "prior_wrapper": {
+    "pid": 97318,
+    "exit": 0
+  },
+  "suite": {
+    "ruby_tests": 37,
+    "ruby_assertions": 375,
+    "python_tests": 41,
+    "julia_assertions": 8
+  },
+  "prior_private_tips": {
+    "rails": "a72582c5e577fb0b115cb230759bfd928d382b7a",
+    "julia": "b4ff8305e2090fe69b27d857d1a9e0e2b3402ee7"
+  },
+  "initial_preview": {
+    "app": "7cb0bd39d8f5026f3ef43bbead3eb2a12a970097",
+    "catalog": "b9b9ce9d7feadf7c1d33948800c644cdecf16de128b49a1ad31cf539bb9c56e0"
+  },
+  "before_refresh": {
+    "app": "c06705467e452a7dcb2dee1f396908761b1223c6",
+    "catalog": "16e9319e05cd13bd8430cd0d37cbecae3249a3dd38c5a5618586a37582f3d201",
+    "arrow_ms": {
+      "inferred": 24.96,
+      "Arrow": 19.83,
+      "69666777-d1a9-59fb-9406-91d4454c9d45": 18.18
+    },
+    "mcp_parity": 14
+  },
+  "after_refresh": {
+    "app": "c06705467e452a7dcb2dee1f396908761b1223c6",
+    "catalog": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+    "arrow_ms": {
+      "inferred": 20.08,
+      "Arrow": 19.7,
+      "69666777-d1a9-59fb-9406-91d4454c9d45": 22.17
+    },
+    "mcp_parity": 14
+  },
+  "closing": {
+    "catalog": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+    "app": "197a7331a4dd2a308c7c6b390ae3e381412b1503",
+    "scope": {
+      "catalog_uuids": 44266,
+      "runtime_roots": 27,
+      "current_loaded_roots": 10,
+      "bare_git_releases": 10775,
+      "license_files": 10660,
+      "project": 10615,
+      "test_entry": 10310,
+      "ci_configs": 8886,
+      "documentation": 6096,
+      "changelogs": 1653,
+      "advisory_packages": 225,
+      "advisory_release_tuples": 2950,
+      "advisory_matched_tuples": 2171,
+      "reviewed_publisher_topic_with_readme": 17,
+      "citations": 1052,
+      "runtime:original:resolver_job_error": 4,
+      "runtime:original:source_or_manifest_proof_failed": 2,
+      "runtime:current:verified": 21,
+      "runtime:original:verified": 12,
+      "reviewed_readme_declaration": 19,
+      "runtime:original:unsupported": 5,
+      "runtime:current:unsupported": 8,
+      "runtime:original:artifact_metadata_failed": 2,
+      "runtime:current:artifact_metadata_failed": 1,
+      "runtime:current:source_or_manifest_proof_failed": 1,
+      "runtime:alternate:verified": 8,
+      "runtime:alternate:resolver_job_error": 2
+    },
+    "runtime": [
+      {
+        "name": "ADRIAIndicators",
+        "release": "0.4.0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "observations": 5,
+        "verified": 5,
+        "current_verified": 1
+      },
+      {
+        "name": "ALPS_jll",
+        "release": "100.500.1200+0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "observations": 7,
+        "verified": 7,
+        "current_verified": 1
+      },
+      {
+        "name": "ASL_jll",
+        "release": "0.1.5+0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "observations": 3,
+        "verified": 3,
+        "current_verified": 1
+      },
+      {
+        "name": "Example",
+        "release": "0.5.5",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "observations": 1,
+        "verified": 1,
+        "current_verified": 0
+      },
+      {
+        "name": "FilesTreeTools",
+        "release": "0.7.0",
+        "registry": "4ce79c9b-a6c3-4293-a589-1456a01f7d8e",
+        "observations": 5,
+        "verified": 4,
+        "current_verified": 1
+      },
+      {
+        "name": "INOAssistant",
+        "release": "0.1.0",
+        "registry": "4ce79c9b-a6c3-4293-a589-1456a01f7d8e",
+        "observations": 5,
+        "verified": 4,
+        "current_verified": 1
+      },
+      {
+        "name": "KernelArrays",
+        "release": "0.1.0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "observations": 7,
+        "verified": 7,
+        "current_verified": 1
+      }
+    ],
+    "exact_lookups": 14,
+    "pilot_advisory_tuples": 218,
+    "arrow_ms": {
+      "inferred": 21.08,
+      "Arrow": 19.77,
+      "69666777-d1a9-59fb-9406-91d4454c9d45": 17.11
+    },
+    "mcp_parity": 15,
+    "search": {
+      "results": [
+        {
+          "id": "netcdf-concatenation",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 15.02,
+          "rows": 0,
+          "evidence": []
+        },
+        {
+          "id": "missing-key-join",
+          "names": [
+            "DataFrames"
+          ],
+          "expected_name": true,
+          "wall_ms": 68.94,
+          "rows": 1,
+          "evidence": [
+            {
+              "name": "DataFrames",
+              "url": "/evidence/0c2006fd4921727d43c405c143f50c978acd2479f6948ebe10aecd99ad8a650e",
+              "path": "docs/src/man/joins.md",
+              "first_line": 320
+            }
+          ]
+        },
+        {
+          "id": "monotone-samples",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 136.04,
+          "rows": 0,
+          "evidence": []
+        },
+        {
+          "id": "nearest-kd",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 22.68,
+          "rows": 0,
+          "evidence": []
+        },
+        {
+          "id": "lm-weights",
+          "names": [
+            "GLM"
+          ],
+          "expected_name": true,
+          "wall_ms": 182.35,
+          "rows": 2,
+          "evidence": [
+            {
+              "name": "GLM",
+              "url": "/evidence/88a80d9c11b452b90c0a50e6cf7b790e982e9886a84d7a2ab8d2626f11139ba6",
+              "path": "docs/src/index.md",
+              "first_line": 202
+            },
+            {
+              "name": "GLM",
+              "url": "/evidence/fd0a8b7847c3315977557218f3bdfb5b11e6dec7119717c384b0677559f01801",
+              "path": "src/lm.jl",
+              "first_line": 2
+            }
+          ]
+        },
+        {
+          "id": "linux-archive-stream",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 25.57,
+          "rows": 0,
+          "evidence": []
+        },
+        {
+          "id": "column-buffer",
+          "names": [
+            "Arrow"
+          ],
+          "expected_name": true,
+          "wall_ms": 21.0,
+          "rows": 19,
+          "evidence": [
+            {
+              "name": "Arrow",
+              "url": "/evidence/ae98bf7456ff3926cabfc54f5e6c5bbe6da23cabab894ae1579fd1d5edda6e85",
+              "path": "docs/src/manual.md",
+              "first_line": 53
+            },
+            {
+              "name": "Arrow",
+              "url": "/evidence/c5087a7f07efabc9ce9d9677b7cb7304dea4450bc761566bf861ef4b08eb5fc2",
+              "path": "docs/src/manual.md",
+              "first_line": 53
+            },
+            {
+              "name": "Arrow",
+              "url": "/evidence/12b24d6b5d29c0cbbbfff44b636cdcf237c17a8e6aa3dc5c466ff5d60d0d6161",
+              "path": "docs/src/manual.md",
+              "first_line": 53
+            },
+            {
+              "name": "Arrow",
+              "url": "/evidence/457a46ff03092f0071dbdabefe604430eb7a7277408c09222f0a5a15bcf5e408",
+              "path": "docs/src/manual.md",
+              "first_line": 64
+            },
+            {
+              "name": "Arrow",
+              "url": "/evidence/c6101d5e2e7232a0fbc3b4b2dfd0db08a85efaa5650d4d51f3f228d5e06d464a",
+              "path": "docs/src/manual.md",
+              "first_line": 53
+            }
+          ]
+        },
+        {
+          "id": "priority-buffers",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 59.9,
+          "rows": 0,
+          "evidence": []
+        },
+        {
+          "id": "nonsense",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 39.86,
+          "rows": 0,
+          "evidence": []
+        },
+        {
+          "id": "fake-qualified",
+          "names": [],
+          "expected_name": false,
+          "wall_ms": 5.99,
+          "rows": 0,
+          "evidence": []
+        }
+      ],
+      "median_ms": 32.715,
+      "positive_name_matches": 3
+    },
+    "passage_corpus": {
+      "catalog_revision": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+      "current_exact_release_coordinates": 9031,
+      "current_kinds": {
+        "declaration": 183093,
+        "example": 113753,
+        "export": 26974,
+        "heading": 160386,
+        "paragraph": 420604
+      },
+      "current_ordinary_registry_uuids": 14542,
+      "current_ordinary_uuids": 8906,
+      "current_passages": 904810,
+      "current_pinned_github_passages": 626614,
+      "current_uuids": 9031,
+      "historical_non_yanked_passages": 1835,
+      "observed_at": "2026-12-11T05:31:53.154884+00:00",
+      "registered_non_yanked_passages": 906645,
+      "relation_bytes": 1012563968,
+      "stored_passages": 906645
+    }
+  },
+  "browser_before": {
+    "count": 24,
+    "catalog": "16e9319e05cd13bd8430cd0d37cbecae3249a3dd38c5a5618586a37582f3d201",
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      1280
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "javascript": [
+      false,
+      true
+    ]
+  },
+  "browser_after": {
+    "count": 24,
+    "catalog": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      1280
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "javascript": [
+      false,
+      true
+    ]
+  },
+  "browser_closing": {
+    "count": 24,
+    "catalog": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "widths": [
+      320,
+      1280
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "javascript": [
+      false,
+      true
+    ]
+  },
+  "release_sample": {
+    "catalog": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+    "releases": 24,
+    "files": 121,
+    "fields": {
+      "license_files": 23,
+      "project": 23,
+      "test_entry": 21,
+      "documentation": 14,
+      "ci_configs": 40
+    }
+  },
+  "arrow_explain": {
+    "execution_ms": 11.338,
+    "planning_ms": 0.73,
+    "indexes": [
+      "index_packages_on_uuid",
+      "index_evidence_passages_on_package_uuid_and_tree"
+    ]
+  },
+  "search_judgment": {
+    "fully_supported": [
+      "missing-key-join",
+      "column-buffer"
+    ],
+    "partial": [
+      "lm-weights"
+    ],
+    "negative_controls": 2,
+    "positive_denominator": 8,
+    "original_full_support": 1,
+    "original_names": 2
+  },
+  "continuity": {
+    "w_expected_names": 5,
+    "w_positive_tasks": 6,
+    "w_abstentions": 4,
+    "w_negative_tasks": 4,
+    "w_mcp": 6,
+    "v_mcp": 3
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {"id":"running","query":"Keep a running average and variance as observations come in","expected":"OnlineStats","task":"streaming_mean_variance"},
+  {"id":"incremental","query":"Can I update the mean and variance incrementally each time a reading arrives?","expected":"OnlineStats","task":"streaming_mean_variance","search":{"registration":"registered"}},
+  {"id":"pass","query":"Calculate mean and variance in a single pass through the measurements","expected":"OnlineStats","task":"streaming_mean_variance","evidence":{"scope":"documentation"}},
+  {"id":"constant","query":"Compute the mean and variance of readings using constant memory","expected":"OnlineStats","task":"streaming_mean_variance","evidence":{"package":"OnlineStats","version":"1.7.4"}},
+  {"id":"phrasing-gap","query":"Track first and second central moments as sensor values trickle in","expected":"OnlineStats","task":"streaming_mean_variance"},
+  {"id":"window","query":"Update a running mean and variance for the last 100 samples using a sliding window","unsupported":true},
+  {"id":"deletion","query":"Update a streaming mean and variance and remove individual samples later","unsupported":true},
+  {"id":"weight","query":"Compute the running mean and variance for exponentially weighted observations","unsupported":true},
+  {"id":"registry-filter","query":"Compute a streaming mean and variance in constant memory","search":{"registration":"unregistered"},"exclude":"OnlineStats"},
+  {"id":"topic-filter","query":"Compute a streaming mean and variance in constant memory","search":{"topic":"control-systems"},"exclude":"OnlineStats"},
+  {"id":"package-filter","query":"Compute a streaming mean and variance in constant memory","evidence":{"package":"StatsModels"},"exclude":"OnlineStats"},
+  {"id":"wrong-version","query":"Compute a streaming mean and variance in constant memory","evidence":{"package":"OnlineStats","version":"0.0.1"},"exclude":"OnlineStats"},
+  {"id":"graph-combination","query":"Run weighted Dijkstra on directed edges with SimpleWeightedGraphs","expected":"SimpleWeightedGraphs","unsupported_combination":true},
+  {"id":"projection-target","query":"Transform longitude-first EPSG:4326 coordinates to EPSG:3857 with certified polar accuracy","expected":"Proj","unsupported_combination":true},
+  {"id":"color-target","query":"Generate a distinguishable palette guaranteed for both deuteranopia and tritanopia at once","expected":"Colors","unsupported_combination":true},
+  {"id":"qualified-control","query":"StatsModels.term","expected":"StatsModels","evidence":{"scope":"definitions"}},
+  {"id":"name-control","query":"OnlineStats.jl","expected":"OnlineStats"},
+  {"id":"stata-control","query":"Read a Stata .dta file","expected":"DTALib","task":"stata_import"}
+]

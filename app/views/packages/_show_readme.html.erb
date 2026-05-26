@@ -6,7 +6,14 @@
       Relative references are available in the archive.
     </p>
   <% elsif @package.readme.source_url.present? %>
-    <p class="mt-1 text-sm text-gray-600"><%= link_to "View this README revision", @package.readme.source_url %></p>
+    <p class="mt-1 text-sm text-gray-600">
+      <% if @package.catalog_metadata.dig("readme", "source_scope") == "exact_local_archive" %>
+        Checked local release <%= @package.catalog_metadata.dig("readme", "version") %>
+        · tree <code class="break-all"><%= @package.catalog_metadata.dig("readme", "tree") %></code>
+      <% else %>
+        <%= link_to "View this README revision", @package.readme.source_url %>
+      <% end %>
+    </p>
   <% else %>
     <p class="mt-1 text-sm text-gray-600">Archived README snapshot</p>
   <% end %>

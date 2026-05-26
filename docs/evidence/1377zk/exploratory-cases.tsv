@@ -1,0 +1,24 @@
+columnar-io	Apache Arrow cross language columnar interchange	Arrow
+columnar-io	read a file produced by Python pyarrow	Arrow
+compressed-parquet	read parquet datasets from a directory	Parquet,Parquet2,DuckDB
+hdf	read HDF5 scientific array files	HDF5
+nifti	load a NIfTI MRI volume	NIfTI
+spectral	welch estimate power spectrum for a signal	DSP
+spectral	power density of a sampled time signal with overlapping windows	DSP
+coordinates	convert geographic coordinates between projections	Proj,ArchGDAL
+georaster	read georeferenced raster GeoTIFF	Rasters,ArchGDAL,GeoTIFF
+symbolic	algebraically simplify an expression before compilation	Symbolics,SymbolicUtils,SymPy,SymbolicRegression
+symbolic	build and simplify symbolic derivative expressions	Symbolics,SymbolicUtils,SymPy
+mass-eigen	largest eigenvalues of a sparse matrix without materializing dense arrays	Arpack,KrylovKit,ArnoldiMethod,IterativeSolvers
+mass-eigen	matrix free eigensolver with a linear operator	KrylovKit,ArnoldiMethod,LinearMaps,Arpack
+struct-options	configure a simulation from TOML with type defaults	Configurations,TOML,ConfigEnv
+measurements	propagate uncertainties through arithmetic with correlated values	Measurements
+measurements	error bar propagation for calculations with shared inputs	Measurements
+locks	coordinate concurrent tasks with a semaphore	Base
+units	convert physical dimensions between units	Unitful,DynamicQuantities
+structured-dates	parse time strings matching a date format	Dates
+zotero	read bibliographic references from a BibTeX file	Bibliography,BibParser
+missing-graph	shortest routes in an undirected weighted graph	Graphs,SimpleWeightedGraphs,GraphPlot
+missing-graph	find a shortest path using Dijkstra weights	Graphs,SimpleWeightedGraphs
+nonexistent	package that exactly predicts tomorrow's lottery numbers	-
+nonexistent	arbitrary proof that every compiled package is always memory safe	-

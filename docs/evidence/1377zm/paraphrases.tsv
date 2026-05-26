@@ -1,0 +1,22 @@
+arrow	Read columnar IPC files written in another language	Arrow
+arrow	Load pyarrow output into a Julia DataFrame without reading CSV	Arrow
+welch	Average overlapping periodograms for a noisy sampled series	DSP
+welch	Estimate PSD from signal segments with a Hann window	DSP
+nifti	Memory map a brain scan in .nii format	NIfTI
+nifti	Open an MRI image stored as a compressed NIfTI volume	NIfTI
+raster	Load a projection aware .tif grid and preserve its axes	Rasters,ArchGDAL
+raster	Open a raster TIFF with spatial reference and named dimensions	Rasters,ArchGDAL
+symbolics	Differentiate a symbolic expression and simplify the resulting terms	Symbolics
+symbolics	Get an explicit formula from an unevaluated symbolic derivative	Symbolics
+uncertainty	Show uncertainty cancellation when the same measured variable appears twice	Measurements
+uncertainty	Treat two errors as correlated because they depend on a shared measurement	Measurements
+dijkstra	Get path length with a separate nonnegative edge cost table	Graphs,SimpleWeightedGraphs
+dijkstra	Route between vertices with edge weights and recover the vertex sequence	Graphs,SimpleWeightedGraphs
+bibtex	Convert a BibTeX text buffer into structured bibliography records	Bibliography,BibParser
+bibtex	Read LaTeX bibliography entries and write them back unchanged	Bibliography,BibParser
+krylov	Get the biggest magnitude eigenvalues when I only supply operator vector products	KrylovKit,Arpack,ArnoldiMethod
+krylov	Which eigenvalues are largest for an operator implemented as a callable function	KrylovKit,Arpack
+unsupported	Infer the spatial reference of every TIFF image with no map metadata	-
+unsupported	Find all exact sparse matrix eigenvalues from one operator product	-
+unsupported	Find a Dijkstra path for arbitrary negative weights without computing a negative cycle	-
+unsupported	Recover a hidden shared uncertainty without specifying measurements or errors	-

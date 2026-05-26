@@ -1,0 +1,3328 @@
+{
+  "phase": "first",
+  "counts": {
+    "false": {
+      "suppressed": 22,
+      "checked_release": 37
+    },
+    "true": {
+      "unchanged_exact": 265,
+      "checked_release": 86,
+      "suppressed": 3
+    }
+  },
+  "catalog_uuids": 44248,
+  "coverage": {
+    "exact_cache": 37916,
+    "nonempty": 37866,
+    "lexical": 37865,
+    "conflict": 1
+  },
+  "coverage_sha256": "b37b5f5a08c07ae1dddf4e1efcac3b7384d31fc94c0d0378821e9a3a8618045b",
+  "rows": [
+    {
+      "uuid": "6cc8125e-a04b-5e90-9cbf-894ba9b8047f",
+      "name": "AdjacentFloats",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "b59baba2-a6e1-4dc4-834b-5ad32cf651f6",
+      "name": "ALaguerre",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/colehickey29/ALaguerre.jl/blob/a3bae2c67de1ba0bb85e1d8c590e0275df287ff7/README.md",
+      "blob": "2083874e63fbd8b3d58a675dcf47136ac84a2f09"
+    },
+    {
+      "uuid": "4f58c5ef-8bf7-4cec-85cb-5f877db67c0d",
+      "name": "ArarForecast",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/Akai01/ArarForecast.jl/blob/954cb278e26c783e4382e7e574afea47956ef4f7/README.md",
+      "blob": "c6eb5098bfb40dae7ee0a1dd8be2df9ca892feb3"
+    },
+    {
+      "uuid": "1629540a-9a93-50e9-aec3-2a5ae159dca9",
+      "name": "Batched",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/Roger-luo/Batched.jl/blob/a282229d075a34d59edcd76a6e01daa856df1097/README.md",
+      "blob": "4a8163e21534c5d1135e6eacf067fed0a63fad93"
+    },
+    {
+      "uuid": "196d93e9-2b0a-59bc-85dd-07b4a30d24dc",
+      "name": "BayesianTools",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/gragusa/BayesianTools.jl/blob/f9a9a6336f4fb53474b1c3115e51532e865543a5/README.md",
+      "blob": "32b15e0fa55468b27addc7ded62be9505202d243"
+    },
+    {
+      "uuid": "f6782734-9c9f-4136-a5cf-b2677328accc",
+      "name": "BenchmarkFunctions",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rbalexander1/BenchmarkFunctions.jl/blob/9648215a28661ca8629b854d8edeb1ac6e1aa212/README.md",
+      "blob": "c4c7a283c456a4b2f54b5c48f9e268eb4fc74262"
+    },
+    {
+      "uuid": "f861b655-cb5f-42ce-b66a-341b542d4f2c",
+      "name": "BioMarkovChains",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/BioJulia/BioMarkovChains.jl/blob/d91876682167426ad39f72d1b44540ef8137bcd6/README.md",
+      "blob": "716425c9ef315e455f569c980baa81cbc97b136f"
+    },
+    {
+      "uuid": "63f0b19f-427a-5b2a-b609-1f7cb59889f7",
+      "name": "BKTrees",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "20179301-8dfd-43f5-a10b-08fddd2c788a",
+      "name": "BoltzmannCollisionIntegral",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/cneverett/BoltzmannCollisionIntegral.jl/blob/224ec7ac89a380ab8e11cf344e7015e790e4d687/README.md",
+      "blob": "6ff47e97cd3046d5a656e3a9a5b19f50a2348224"
+    },
+    {
+      "uuid": "0edc300c-2ee6-41ce-b883-757e1a513d2d",
+      "name": "BoundaryCrossingProbabilities",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/vincent-liang-math/BoundaryCrossingProbabilities.jl/blob/932702f55ed1b357b5f29fe5df246f49fe24b6a4/README.md",
+      "blob": "2405196a5f2b3999f41b6fab55fb1e59182b490f"
+    },
+    {
+      "uuid": "5fa4ca3b-1c55-51a6-87f0-d5811ecf545c",
+      "name": "BulkSMS",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/s-celles/BulkSMS.jl/blob/44ecd8cee6416ab9d307478b133ee8b7485ea590/README.md",
+      "blob": "c66bb60b4ce161ee7f3a9eca7bb2fd07594b540f"
+    },
+    {
+      "uuid": "a923fed4-9a3e-4356-92ad-9324328df929",
+      "name": "Coefplots",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ye-sun-econ/Coefplots.jl/blob/3820c59bc7591a34561e36fca1ab746f36286297/README.md",
+      "blob": "3fdbad5de904a7c981008e3789db8913031c5d10"
+    },
+    {
+      "uuid": "31d8bc61-a8a5-4aaa-ae43-a3b73cb73fef",
+      "name": "CommonLicenses",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jdc-pub/CommonLicenses.jl/blob/806fe7c69e8037cee9456e5d1d312b0f22b24eb0/README.md",
+      "blob": "32eacd13939d87fbeb50cc7a5ba6585c1d5d4154"
+    },
+    {
+      "uuid": "c00ed354-b9be-54b8-8a23-c5ac771bc43a",
+      "name": "CoordinateDescent",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/mlakolar/CoordinateDescent.jl/blob/59c778ac4ed34184b27b7693ab8942abc646742c/README.md",
+      "blob": "f2ec7d0802ebc6556e20b128fe4c908e5998e35c"
+    },
+    {
+      "uuid": "26fcc630-e5d3-11e9-1f2e-33567d4860bc",
+      "name": "CorrectMatch",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/imperial-aisp/CorrectMatch.jl/blob/ff2aca9cf9a0b998b0a0b8c3407c28865bd13f06/README.md",
+      "blob": "6e44634c95bd3143d0ff2166ecedec7c5dd0421a"
+    },
+    {
+      "uuid": "f3c9a48b-9994-415a-a861-0bea7d656b27",
+      "name": "CoupledElectricMagneticDipoles",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/froufel/CoupledElectricMagneticDipoles.jl/blob/87a229d3e24633e7858fe64308e4b2794296018a/README.md",
+      "blob": "a500eeaeb71ce0f403427b182d62d6868bf9ddc8"
+    },
+    {
+      "uuid": "adafc99b-e345-5852-983c-f28acb93d879",
+      "name": "CpuId",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaSIMD/CpuId.jl/blob/bd94bd01058fe578388950a8389b898267703d91/README.md",
+      "blob": "3ccc8dcee0a7520d2559fecf3c7bdd3fdc8c42dc"
+    },
+    {
+      "uuid": "60aac331-f4ad-4f7f-9ae1-33a16d2a93d1",
+      "name": "DDR2import",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rjdverbeek/DDR2import.jl/blob/ac81fe1a65c4f7522b953df410b8bcca102e72de/README.md",
+      "blob": "17ddacd64a592d31c0094de940468b9ba78bc95c"
+    },
+    {
+      "uuid": "2c753b72-1c91-42c0-bffb-8fcc0131c994",
+      "name": "DelayedEvaluation",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/felippe-alves/DelayedEvaluation.jl/blob/358bdf8436d8019517a3b239dbe037e3435310df/README.md",
+      "blob": "ac1d99c3b1c2cb5a57c8a9ad9b1db5af85cfdd64"
+    },
+    {
+      "uuid": "01638602-6071-5c9b-be9d-28079212bf65",
+      "name": "DevIL",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "0dc4ae03-94be-5b30-bb99-4e20affbc5f0",
+      "name": "DFOLS",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "f7876f94-e99c-4755-b0c6-59dc4ff4934d",
+      "name": "DifferentiableFactorizations",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/mohdibntarek/DifferentiableFactorizations.jl/blob/3df0cf01c91e882e387c36c3a665a0ecbadebe00/README.md",
+      "blob": "42ed1c3ab28015c00cb6f852b2e41e7375dea6e1"
+    },
+    {
+      "uuid": "ced4e74d-a319-5a8a-b0ac-84af2272839c",
+      "name": "DistributionsAD",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaDiff/DistributionsAD.jl/blob/34eaa3d210e719cdf0e005d1128dfd7b0e2da947/README.md",
+      "blob": "3f7da89a47efd4d0676084c63ef5080d4abfb778"
+    },
+    {
+      "uuid": "53c2dc0f-f7d5-43fd-8906-6c0220547083",
+      "name": "DLPack",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/p-zubieta/DLPack.jl/blob/eceda807d6c4711a6026816259c7d3d7ce0e3d71/README.md",
+      "blob": "8d6ec37143639f0fad901fd0fed017556c0f7cb3"
+    },
+    {
+      "uuid": "c2cb89bc-8ac9-4fc1-90b0-361a3529c1c9",
+      "name": "DoNOF",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/DoNOF/DoNOF.jl/blob/6c7ce67c3bae35bfad9f912c0a4e703aa39170ac/README.md",
+      "blob": "39ab40e9e81e9dd491c0bd692737e020c86e7ceb"
+    },
+    {
+      "uuid": "dc5eaf77-5719-4a86-9393-27bd7a74eb3e",
+      "name": "DynamicLinearModels",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/victhorio/DynamicLinearModels.jl/blob/75147bcf3716747c3ca9abdf3f007ce18f45b750/README.md",
+      "blob": "920cb1a4618d0f5abf2a5b29214c2ad6503ad17f"
+    },
+    {
+      "uuid": "5fcdbb90-de43-509e-b9a6-c4d43f29cf26",
+      "name": "DynamicSumTypes",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/LightSumTypes.jl/blob/794e93029bbfdbcc86e1100f3b896a83a7bbc3ca/README.md",
+      "blob": "dd90ac8e7a1daea44dc37b2c7ec0130d65b84912"
+    },
+    {
+      "uuid": "acab07b0-f158-46d4-8913-50acef6d41fe",
+      "name": "EasyConfig",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaPlots/EasyConfig.jl/blob/f8154fd9017e62fbd9390276a2c78fbd2d2f78b2/README.md",
+      "blob": "7259472ff98831ccd05a272758da6519c50a280f"
+    },
+    {
+      "uuid": "60d25398-4b8b-433c-a8d4-4fe867135cfd",
+      "name": "EEGToolkit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dualaspect/EEGToolkit.jl/blob/a9ff2bc57db2f1741c02c874489cf87460c1d851/README.md",
+      "blob": "f1d3da123ed227d19b00a8e34a1d6064df28c6b7"
+    },
+    {
+      "uuid": "9c0f25c4-2ca1-5870-89f6-52640788da1d",
+      "name": "Eirene",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/henselman-petrusek/Eirene.jl/blob/16622d0aa1d7237895919e7fbdc1e8a6196425ab/README.md",
+      "blob": "31d65c0344ae85cd6064d90419d6ed7a194a24e2"
+    },
+    {
+      "uuid": "05abb99a-2616-4a0f-b7a8-7cbd3e8a9a5b",
+      "name": "ElementSymbols",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hx-guo/ElementSymbols.jl/blob/3bfb045cd73153b548dddd4ecc34296af4fb5fb4/README.md",
+      "blob": "f1cfea10a192ed211540be017ac6839f3fd7e025"
+    },
+    {
+      "uuid": "31190161-dc2b-4b0d-b10a-53550de1824a",
+      "name": "EMISAgentSimulation",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/EMISAgentSimulation.jl/blob/08996ff6788626eb72676731c053436aa2c415d2/README.md",
+      "blob": "cd1ba417a20125522782b3465cdb4ef3da9428dc"
+    },
+    {
+      "uuid": "6837a093-145e-5c9b-b5ad-3b557e31aa31",
+      "name": "ExtensibleScheduler",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/s-celles/ExtensibleScheduler.jl/blob/f326ee247de2ed0a3c97ae47e2c33091c2c1b6d3/README.md",
+      "blob": "f22612fccd2f47170c66017feabedaa3ceadf1bd"
+    },
+    {
+      "uuid": "7c26793b-8990-4dde-b963-55489d0b7d45",
+      "name": "FastDMTransform",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/activexray/FastDMTransform.jl/blob/35a138a5e0d4b49978babdbde5a9dcc0fc8c0a47/README.md",
+      "blob": "e1e73d667903739d8b0cac973478c0ad2ae503f8"
+    },
+    {
+      "uuid": "8509a5d2-ae42-11e8-0b46-5d0ace601ee4",
+      "name": "FastJet",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaHEP/FastJet.jl/blob/ba5a1521430fbfecf3cfec977d450ae169063ee5/README.md",
+      "blob": "57479c90f328014d22fc22d685aa0f96b05fa758"
+    },
+    {
+      "uuid": "3b47aaff-9524-5d9d-a292-eeb6a187c032",
+      "name": "FocusedBlindDecon",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "88497964-e39a-11e9-0fb5-b1bf0ffe80fe",
+      "name": "FresnelIntegrals",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/activexray/FresnelIntegrals.jl/blob/b0d7e5c192b84c0ecb897a4c74e67c55ea3e54f0/README.md",
+      "blob": "76dcdf1c7ba19f318f977dbb5dc6ea05c3bd1f8f"
+    },
+    {
+      "uuid": "3f13813c-b3c5-46a6-9f94-8bb23878de35",
+      "name": "FuzzyEmbeddingMatch",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/just-cameron/FuzzyEmbeddingMatch.jl/blob/6d3c49270b68a1182e318d0146dbfc5081ae199c/README.md",
+      "blob": "715ea62fe90ca4f074b535fc8cb697ffc9feca1f"
+    },
+    {
+      "uuid": "761e15e1-915f-4e6a-be22-a19e6141b375",
+      "name": "GalacticPotentials",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jdc-pub/GalacticPotentials.jl/blob/671fed04dd9a7d4696dda78f0f9f04b81b835c8a/README.md",
+      "blob": "267f072a601e3bf95082977785fe3ec7d5fe090d"
+    },
+    {
+      "uuid": "dbf15181-0796-4f0c-80cc-db9023881340",
+      "name": "Garamon",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Mirage-Interactive-Fr/Garamon.jl/blob/13f66fcdb9f800143371333bf752ae689b46075a/README.md",
+      "blob": "b66aeaf706e9b092fef3c6b7ab589686cb38ee61"
+    },
+    {
+      "uuid": "d04f5788-f3bf-50c4-8044-9206750af6c9",
+      "name": "Glowe",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "b6ac9c74-f072-5636-adac-bd17907ec0b6",
+      "name": "GoogleMaps",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "cadd898e-fd86-5def-96da-d3badf016279",
+      "name": "GoogleSheetsCSVExporter",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "e1397348-e965-55d8-8fb3-3dd9faf6e4f1",
+      "name": "GradDescent",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "775960c6-9b90-5df0-b405-1e337feb71e5",
+      "name": "Grep",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "30e9bc9d-95c1-474a-9a40-60ab4bafb5d2",
+      "name": "H5PLEXOS",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/H5PLEXOS.jl/blob/2becd3b01943beb07c5d12cb64b29d3fca1a61d1/README.md",
+      "blob": "605640c1cec3da08767a8eff1d7c329acc0a6d9e"
+    },
+    {
+      "uuid": "b8464e9a-ae38-46a4-977b-86f00930f698",
+      "name": "HealthSampleData",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaHealth/HealthSampleData.jl/blob/1f0c729c7ae0af139297a0871fc93407e6c43874/README.md",
+      "blob": "9174f2f891701c950eb48e30761100290460a155"
+    },
+    {
+      "uuid": "b2b3ca75-8444-5ffa-85e6-af70e2b64fe7",
+      "name": "HMMBase",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/junekiwi/HMMBase.jl/blob/1ce62a9ecdd60210c54a744bb1be32ba853b1bad/README.md",
+      "blob": "5f5e2df8290cad601168ffcd14e1d5ff4c2da0c8"
+    },
+    {
+      "uuid": "25fe7709-2684-556e-993c-fe1845b19d72",
+      "name": "Hose",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/FNj/Hose.jl/blob/251d6ac0703fcfd74a297d0882d7e7ad1e327fa9/README.md",
+      "blob": "fab696790a62e7d34e37e66999a089f08ed8855c"
+    },
+    {
+      "uuid": "dfa09964-7899-4f24-b5ee-10dc563fda7c",
+      "name": "HumanReadableSExpressions",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/tiffanybemish/HumanReadableSExpressions.jl/blob/08f304ed2747525263aa53405aa60efbac110db5/README.md",
+      "blob": "47a8ac4bf31f0296d09bacf996b1cb931c212bda"
+    },
+    {
+      "uuid": "55ecb840-b828-11e9-1645-43f4a9f9ace7",
+      "name": "ImplicitPlots",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaHomotopyContinuation/ImplicitPlots.jl/blob/88ad963a218654354ab817600a79f3db9fe38bfe/README.md",
+      "blob": "243fd008ed9b8766bda29e5279057d86a65c12c5"
+    },
+    {
+      "uuid": "70c4c096-89a6-5ec6-8236-da8aa3bd86fd",
+      "name": "Indicators",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JTAmos/Indicators.jl/blob/addf1847a2014d1a5935167773457652a1621e4f/README.md",
+      "blob": "810438cf7b8b5a42a659156f6470f25a19513f45"
+    },
+    {
+      "uuid": "341b8389-5eed-42ab-a01e-622c6bedf032",
+      "name": "Inherit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/mind6-fifthwave/Inherit.jl/blob/7c771f4bc11c419825aa650a75e95db51e97163b/README.md",
+      "blob": "4ad6bcd4dca72dcf1cd4519d2d95dc8c976154c9"
+    },
+    {
+      "uuid": "9ee9e592-2d2d-57f4-9c4b-95048a1bc2c4",
+      "name": "IOLogging",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "2079e98e-b9a5-4add-91d8-8d7b7bc8f821",
+      "name": "ISAtmosphere",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rjdverbeek/ISAtmosphere.jl/blob/15424d24d6d75121b01f4fd6e9c19c4721bd0c9f/README.md",
+      "blob": "85930fa9ff29bce1f2263e22464d186f3e270148"
+    },
+    {
+      "uuid": "6872b481-e419-48a0-81d2-be4ee5684529",
+      "name": "Jello",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/paulxshen/meowy/blob/4bfaf9de0598f889468ecde60c4a35aaf6561ac9/README.md",
+      "blob": "fe533bb3a712efa190dc10bd8cb9ddbfa060c7bf"
+    },
+    {
+      "uuid": "9601d21a-7b1e-4fc7-9dab-5c3f545997d5",
+      "name": "KnetNLPModels",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JSO-Boneyard/KnetNLPModels.jl/blob/b141574cba206b8c0895bd18859798ade2a2b1c7/README.md",
+      "blob": "634500e93f9c5766d874ce722e31303e749d4d52"
+    },
+    {
+      "uuid": "b5ef6335-26be-4d6f-85a4-8b5df3cbaa06",
+      "name": "LabVIEW0",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dionysos-dev/LabVIEW0.jl/blob/dd2bb631afc26150eb08beec7a720ab8b933719a/README.md",
+      "blob": "f9ba76b9fbbe60f787cdae7f9fbe74e61bf1b2d9"
+    },
+    {
+      "uuid": "6248df61-47b1-58fa-9b7c-c0f1183480ca",
+      "name": "LevelDB",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jerryztsai/LevelDB.jl/blob/e2b0816788d47ae2039ba0850f5d38c9aad5e714/README.md",
+      "blob": "1ce9c71329e961e13d1bd4748eca3ff73f92d856"
+    },
+    {
+      "uuid": "893b89ae-d513-59bf-bb22-7f8468641907",
+      "name": "LibYAML",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaData/LibYAML.jl/blob/995601dd7ddb0e9a348b56776838350c16b3d1b6/README.md",
+      "blob": "292c74e0c04a32ccc2a69dd4fb295a2d46c8d3d4"
+    },
+    {
+      "uuid": "bc5bb2de-b642-450c-9ee6-9b330b2022e0",
+      "name": "LocalFennelPartitioning",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/bray-solo-tsaina/LocalFennelPartitioning.jl/blob/2c37e30bf8c2c04b81e4ba4ecb5e635dc72468f5/README.md",
+      "blob": "ef4b2bd3902390c9f930a4bce96b39cb95e1da9f"
+    },
+    {
+      "uuid": "b45899a3-f603-4de6-8657-71d649cef297",
+      "name": "LVServer",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dionysos-dev/LVServer.jl/blob/f97d4c0bb389bb5945945bc351e4ca836b574180/README.md",
+      "blob": "b139960b95dc17f365b09e3897f2847704ae38d4"
+    },
+    {
+      "uuid": "bbe32c30-8a1d-11e9-18de-655e918680e9",
+      "name": "Marconi",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/activexray/Marconi.jl/blob/99a274a8a6e46cfbb3af2d1e826946e98fae991e/README.md",
+      "blob": "9526ac8ea31548054b142677e7c3cd70e96610db"
+    },
+    {
+      "uuid": "759d13a6-b709-4069-9c04-8ab7b9f0e06f",
+      "name": "Markets",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/forestmod/Markets.jl/blob/bdc5617674f90eb1b23ec3658254f7f10ee5c022/README.md",
+      "blob": "3075329424781b49128df8f1b4f17bb08baedbc4"
+    },
+    {
+      "uuid": "cccf0e64-bc08-11e9-3692-c1021c9b9532",
+      "name": "MatrixOptim",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jiedxu/MatrixOptim.jl/blob/e522b0475a4e6b018438b64db6a377b3f0139d87/README.md",
+      "blob": "714609282f9e0e557eb351c5d071ec022e0e6e4e"
+    },
+    {
+      "uuid": "6d524b87-5f90-4494-b601-374a5b87a94b",
+      "name": "MCMCDebugging",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/chalk-lab/MCMCDebugging.jl/blob/f2d29388fd51d7fce8958676e3144a6893c1ebef/README.md",
+      "blob": "089eb21e10367a0bf83d6e813881173a1a803a25"
+    },
+    {
+      "uuid": "ce233488-44ea-4441-b732-192676ce2298",
+      "name": "MCMCTempering",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/chalk-lab/MCMCTempering.jl/blob/48668f6710f3eadaeba53565c191306158031110/README.md",
+      "blob": "c67bab22be63b23b49ea29fc5c06b2165102ec66"
+    },
+    {
+      "uuid": "55da9f78-c647-4a46-be5d-0de490449a34",
+      "name": "MDLovoFit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/m3g-attic/MDLovoFit.jl/blob/087ca4e12ab4ac775cac36345488093a6881add8/README.md",
+      "blob": "bf408b740a5cae7cc6f8d53e56fe06abb5607103"
+    },
+    {
+      "uuid": "5f8afd5a-bb66-5d20-9595-63d13a19fd2b",
+      "name": "MemoryArena",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "c10a2893-4f73-4179-bc1e-881bcc6b6c0c",
+      "name": "MeshBridge",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hx-guo/MeshBridge.jl/blob/539b5bc0e215d0f3e45b3ccc33e515ebea01c8a7/README.md",
+      "blob": "d86e8e53087d64c8b55ea90c759e32c670e841db"
+    },
+    {
+      "uuid": "36161bb8-d084-4d22-844f-8ce7d076efe9",
+      "name": "Microstates",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JorgeMalosti/Microstates.jl/blob/494f386479713324ec49c882b5f0f6f86d02f0c9/README.md",
+      "blob": "a6bee58e1e9e51559e2961396a69f7477e43dd51"
+    },
+    {
+      "uuid": "46954fcc-1dd7-4352-b01d-a39240e91dc8",
+      "name": "MolecularMinimumDistances",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/m3g-attic/MolecularMinimumDistances.jl/blob/1d79058cef7eef68e109f91590dd0c63b403e4f6/README.md",
+      "blob": "169b9fea204064001c70db3296721b187ce5ab81"
+    },
+    {
+      "uuid": "cc87a3b2-3706-4f35-b5b4-b2c85061916d",
+      "name": "Navigation",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rjdverbeek/Navigation.jl/blob/7f27ab75cf8f0f34140e1ce838e33a488643b7aa/README.md",
+      "blob": "64218810179d6dfb8395fe9396ee0151df766084"
+    },
+    {
+      "uuid": "e2554591-2d5a-5553-bb4c-ff0ef3342964",
+      "name": "NetworkLearning",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "6dcfc07b-8fa8-55f0-94e3-d46e2fec2cdb",
+      "name": "NMEA",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/RobBlackwell/NMEA.jl/blob/e25e108e97d25cba2710a4dea0df2c36ca57c8a5/README.md",
+      "blob": "02f00dc7de88d03c008f53a63c2cbfe2db5c0402"
+    },
+    {
+      "uuid": "8a6dfff7-c70d-5acc-95c4-5c1b1ecb2469",
+      "name": "NonPromoting",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "cc9befaf-0110-443e-845a-60a17f3568dd",
+      "name": "Nuclides",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hx-guo/Nuclides.jl/blob/cac3e7a7f4b21a64e40e6ed22fbbdb9f2b0291c4/README.md",
+      "blob": "9de9ae85d5b607c4b5164cf84862d6255e32e2e9"
+    },
+    {
+      "uuid": "2c1f4335-9aeb-47fb-ad11-94d99429346c",
+      "name": "OmicsProfiles",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jhlabtw/OmicsProfiles.jl/blob/5ca0e3c4ae2a41f44a095dd98e7f75dc58fd5ea2/README.md",
+      "blob": "535ef06d447253dd13fab89d228345a19353238b"
+    },
+    {
+      "uuid": "90484964-6d6a-4979-af09-8657dbed84ff",
+      "name": "OneRule",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaAI/OneRule.jl/blob/9fe43283461c1084a922eb14d5589b42bd08bd47/README.md",
+      "blob": "690fb69fb784eb85ed9f2f1bcf6cc01d5b108f39"
+    },
+    {
+      "uuid": "426fd8f4-da10-4833-b320-d1e833f8a26f",
+      "name": "OPFLearn",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/OPFLearn.jl/blob/a480a6ec68c80b58df6e5873adb28dc716c07a9b/README.md",
+      "blob": "37e06d2033a99bcdf81e6d6827c14a687eed375f"
+    },
+    {
+      "uuid": "ca7969ec-10b3-423e-8d99-40f33abb42bf",
+      "name": "PlotlyLight",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaPlots/PlotlyLight.jl/blob/3d86dc84bc1e66f9682eda974fcc9fc8b16880fb/README.md",
+      "blob": "ee507be2343c731161aff1adf3bc3370532b44a6"
+    },
+    {
+      "uuid": "044a62f1-e260-4c1b-b41b-507424d69d9a",
+      "name": "PlotPWM",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/chaolinzhanglab/PlotPWM.jl/blob/aa49796e51e447d7e9881ff8a804b3d19c2a82b9/README.md",
+      "blob": "54097739561bbcccce1bdfaa75f71056c4b0dcac"
+    },
+    {
+      "uuid": "a1b829d7-2a44-59aa-80d3-9ddd83901c9b",
+      "name": "PolaronMobility",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Frost-group/PolaronMobility.jl/blob/dc0a1419e06a110d917e88d4603d234d0cb54f69/README.md",
+      "blob": "9a423a335c23b2e38a68b6783046f16517029e12"
+    },
+    {
+      "uuid": "d0486fca-abc3-4e94-983c-1d27790b80a4",
+      "name": "PolynomialGTM",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jdc-pub/PolynomialGTM.jl/blob/a3bd8075a064d1bb631ae4af30e0dda7f9065121/README.md",
+      "blob": "09943f99ca6f3eb2f19ae72d0ca573eab8565423"
+    },
+    {
+      "uuid": "806f51fd-16a3-4f55-bd44-f0d72f9cf926",
+      "name": "ProblemSet",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/kagalenko-m-b/ProblemSet.jl/blob/73ca303039902fd385f51bd81488d8faea8c3561/README.md",
+      "blob": "8950861aa3638d1bbdcb7b3d1731a5584f5e7436"
+    },
+    {
+      "uuid": "070f1c60-6b5b-11e9-29fc-595e701b384d",
+      "name": "ProgressiveHedging",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/ProgressiveHedging.jl/blob/c2fcecd674ac239329a34a6a40ea7c26155702da/README.md",
+      "blob": "5c26d9524172be1a2f1a8a6b619abb3abb6946b6"
+    },
+    {
+      "uuid": "9a7e659c-8ee8-5706-894e-f68f43bc57ea",
+      "name": "Proj4",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaGeo/Proj.jl/blob/9a63d757cf77a839bee336f398efd21928a4975f/README.md",
+      "blob": "0a525b84555ac44e4172032bf8c490fa34d82a09"
+    },
+    {
+      "uuid": "1d40253f-d7d5-5bc2-be73-07f0f24a3532",
+      "name": "Pushover",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/scls19fr/Pushover.jl/blob/02a64802ade303f99b655b3fdab5ab0f41c863f5/README.md",
+      "blob": "e279d30218d0011b9fb5e3ed2d415232c73b4902"
+    },
+    {
+      "uuid": "62e6779b-560f-53ed-829f-06ad43eb5710",
+      "name": "Quante",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/jarvist/Quante.jl/blob/ac444dc595ef620560d8ad0478ddada3a9db5037/README.md",
+      "blob": "6302c0b77313d643d294260fe7458fd4ea2e5233"
+    },
+    {
+      "uuid": "81691e93-b409-492d-a237-cd8ca34c3e3f",
+      "name": "QuantumMeasurements",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/pasqal-io/QuantumMeasurements.jl/blob/41280f63d67c3a57b477a577d7136bee43f4d510/README.md",
+      "blob": "a484ba3f2dc39f2512a7eea57948b797c96344de"
+    },
+    {
+      "uuid": "c47b6ae2-b804-4668-9957-eb588c99ffbc",
+      "name": "QuasiCopula",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/OpenMendel/ApproxCopula.jl/blob/5c133814ca3cebe1da4b3d6cc25cb4f8ddc0c052/README.md",
+      "blob": "d952b6eda1f56824fedb00c3b8198f5252a88b05"
+    },
+    {
+      "uuid": "3639840a-3b65-599e-a5e5-6439523e890e",
+      "name": "RandomV06",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "3f97089f-1c6f-4fad-8772-aee14d889bd8",
+      "name": "RDMREopt",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/RDMREopt.jl/blob/20268bc356175a203f4c95dba6b35acd6512e103/README.md",
+      "blob": "08bbd359e8ec21fd76283203217a3c514c3fb5aa"
+    },
+    {
+      "uuid": "4a4311fe-81ff-4bcc-86a3-5026a4bf5b9f",
+      "name": "RecursiveTupleMath",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaSIMD/RecursiveTupleMath.jl/blob/4486acf58ff8b590f9041b8407509bab00ad98f2/README.md",
+      "blob": "edbd9a12974db5e3e65732cd68594fa80bbfe84f"
+    },
+    {
+      "uuid": "189a3867-3050-52da-a836-e630ba90ab69",
+      "name": "Reexport",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaLang/Reexport.jl/blob/9f6e7b2c1dd264d0b389a008a3c5f2d1065569a9/README.md",
+      "blob": "b8e86eb5b079ad42ac916dbef59ad5e8e5225f32"
+    },
+    {
+      "uuid": "1d72914e-1fed-50e5-8d1f-642a1f6dcbc8",
+      "name": "ReinforcementLearningEnvironmentAtari",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "a2afcdf7-cf04-4913-85f9-c0d81ddf2008",
+      "name": "RELOG",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/ANL-CEEESA/RELOG/blob/de27a6202dd412bc6ec6fcae89bfba04d61d460f/README.md",
+      "blob": "5a4d6f2717b6005295b86978287ad3c91cc86838"
+    },
+    {
+      "uuid": "81d7bfe7-808b-4a8e-bf67-c3577adb378e",
+      "name": "REoptPlots",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/REoptPlots.jl/blob/33c204956aa856d2e708d41c4ed37f9667b69df6/README.md",
+      "blob": "9dc2107a851b5f4879419f78acc2666e45f495ac"
+    },
+    {
+      "uuid": "6af34c43-eb40-584a-ba44-023879b5265e",
+      "name": "REPLTetris",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/ChristianKurz/REPLTetris.jl/blob/4addc826497ee9b6b713ef25e5636ffa2d525811/README.md",
+      "blob": "689607c68f19c2c90c0689c64585dab0e29baf6b"
+    },
+    {
+      "uuid": "f566df43-e85a-5b37-8f32-e64a053ee570",
+      "name": "RobotOSData",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "ad0bff4b-71b6-4e12-8247-dbf9ae5b697f",
+      "name": "RobustBlindVerification",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Elphikaus/RobustBlindVerification.jl/blob/b5fa63f279c9bf8556658a38535935b57ccc4513/README.md",
+      "blob": "5c7d81551d802c57b3c59f4494081631c026c3cf"
+    },
+    {
+      "uuid": "16f6c422-f222-508b-b0da-15025777bca7",
+      "name": "RobustShortestPath",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/kaist-comet/RobustShortestPath.jl/blob/13ac83e771331cd67e440d4cdd6739311eaaa63f/README.md",
+      "blob": "fb376bc6e2a195995f87d099e939afc9286356ee"
+    },
+    {
+      "uuid": "1fb05d12-6c47-528b-bee1-deadc63ff0b4",
+      "name": "Sched",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/s-celles/Sched.jl/blob/58f04bd4fea1bc3bd66160781ebe26f70c883baf/README.md",
+      "blob": "6dc07ca02c296eeb7a787f4b7317f8f444f9eb29"
+    },
+    {
+      "uuid": "428bdadb-6287-5aa5-874b-9969638295fd",
+      "name": "SimJulia",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/ConcurrentSim.jl/blob/ffbcd5d832a1bde0ef9156585b81634b84ae9ea9/README.md",
+      "blob": "2ea57a441edc18d45bbd4a0bda5e8708cc01d139"
+    },
+    {
+      "uuid": "5df890a3-b392-4cf8-8041-9ea1620d5364",
+      "name": "SimsOptim",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hotzsauce/SimsOptim.jl/blob/3d88f5f2be3d4a7a40b884dd15240510b64d9116/README.md",
+      "blob": "610571e994677ccdf8a7f94a5c7a1fdbb89042fa"
+    },
+    {
+      "uuid": "991a0c71-be35-46d8-9952-fa18ace04789",
+      "name": "SmoothLocalProjections",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/justinjjlee/LocalProjection/blob/084f2a240fe855e5b804be8c09d3c5b640f59cd9/README.md",
+      "blob": "23d62addbfb6a6f3362d73a0e1290efeb46e01d2"
+    },
+    {
+      "uuid": "c5d12a1c-ebca-44e1-aaa9-03f0dbaa929f",
+      "name": "SnowyOwl",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jhlabtw/SnowyOwl.jl/blob/c80187cf0d734b14f410c99604d63f2f66501feb/README.md",
+      "blob": "635322412da54d9bd3b775c67c52b40a5377c99d"
+    },
+    {
+      "uuid": "b58e7a8d-b3e8-4a5d-bea9-e6440cab77fd",
+      "name": "SphericalGeometry",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rjdverbeek/SphericalGeometry.jl/blob/30ef7252264d438b33e78ccfdab61520114e5d60/README.md",
+      "blob": "6dbed0445dc3f60f8312fc6830bf49e8ff8ec7d0"
+    },
+    {
+      "uuid": "e12e0822-0612-48d4-a4bb-92984dd6b6ec",
+      "name": "SPICEApplications",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jdc-pub/SPICEApplications.jl/blob/e323f4fad208abef68e019f6da22c718d46f22f3/README.md",
+      "blob": "ed48b1f93ae767da7aac07265aecb80d5806e6fb"
+    },
+    {
+      "uuid": "782ece98-c869-49e9-9e53-16c5dacb9be9",
+      "name": "SquareSymmetries",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/eliaskempf/SquareSymmetries.jl/blob/d9e08fb97594270420dd8a5c7398d45d062343fd/README.md",
+      "blob": "effd5a233404e5c2d4528e8bb350b0c8b20ee1cd"
+    },
+    {
+      "uuid": "4db0a0c5-418a-4e1d-8806-cb305fe13294",
+      "name": "StaticStrings",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaStrings/StaticStrings.jl/blob/3be63a7d1432680ec71b1e7f8404c842b15580c3/README.md",
+      "blob": "daab698354aa5ce58974fc54b1077b3e0438c2a0"
+    },
+    {
+      "uuid": "60ddc479-9b66-56df-82fc-76a74619b69c",
+      "name": "StatPlots",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaPlots/StatsPlots.jl/blob/c024ff08cdaca40c091754f6f1700c318d4e86e0/README.md",
+      "blob": "d1aa3a488af9d12e5e1a86b4e8b20c3f9cac614c"
+    },
+    {
+      "uuid": "054b7d4e-9922-5ad3-8b46-7dbe695a681f",
+      "name": "Strategems",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JTAmos/Strategems.jl/blob/d7126264c7639a611162f98fcf33f69e464dcb8c/README.md",
+      "blob": "10e57205e08641c82b4309f444a92a87ec8da113"
+    },
+    {
+      "uuid": "e5cc3859-2e89-4a16-aeca-5b21eb6ba5f1",
+      "name": "SubglobalSensitivityAnalysis",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/EarthyScience/SubglobalSensitivityAnalysis.jl/blob/443e332b1cc5ee604ffd4cecd0f3c0a1494e88ad/README.md",
+      "blob": "b9cc408489c6ba5b29c339cb1b523626fd89dfea"
+    },
+    {
+      "uuid": "2b7f82d5-8785-4f63-971e-f18ddbeb808e",
+      "name": "Subscripts",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hx-guo/Subscripts.jl/blob/dbb054281882b71ac4f098fc0bdbfc3a6466ae05/README.md",
+      "blob": "b1e1541cf61148dde3a71d33bd1c5e0f181c0ebf"
+    },
+    {
+      "uuid": "5c958174-e7d9-5990-9618-4567de4ba542",
+      "name": "SuperEnum",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/kineticz/SuperEnum.jl/blob/2a93457645ca3b51a93a8ac9ea716ee38bc8e678/README.md",
+      "blob": "fc34f914e14db9e1c497e8642a5c331f4a4330b5"
+    },
+    {
+      "uuid": "ffdd8e40-dc34-5919-9e87-c8f182d9ad02",
+      "name": "TableSchema",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "a110ec8f-48c8-5d59-8f7e-f91bc4cc0c3d",
+      "name": "Temporal",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JTAmos/Temporal.jl/blob/0a3d7407b0f5fc3798ae9534f59e3b73a3b0ce5a/README.md",
+      "blob": "c1d7dc3b162fdb0689d65c1bb218c52da0502ac4"
+    },
+    {
+      "uuid": "e4811b68-74da-5b95-800f-4c79be0f9694",
+      "name": "TraceEstimators",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/mohdibntarek/TraceEstimators.jl/blob/2069586223a676fcadd4eb557ccec288cbf3338d/README.md",
+      "blob": "9fc80968d951c82570df1978a9ff55c61edc70d8"
+    },
+    {
+      "uuid": "a6faba0b-26a4-479a-8301-f768699ecb7c",
+      "name": "ValueAtRisk",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/cpmxs/ValueAtRisk.jl/blob/eaae896da7b58e421e4309d9135779a4355b2372/README.md",
+      "blob": "ba9965eb461de1b57154c0528b8ea4c7ab55fd01"
+    },
+    {
+      "uuid": "8c544392-5fd9-4640-bea4-e12b3d59d9d1",
+      "name": "VectorModesolver",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ianmatthewhammond/VectorModesolver.jl/blob/5bd4f66a0b3e32f9682d482c756763ec4c8a4d18/README.md",
+      "blob": "cd31d64e8e6fdc8b7f47f64761ffa212ea952b5f"
+    },
+    {
+      "uuid": "3aa2c528-5caf-4a2e-b044-409d1cbc6a28",
+      "name": "VeriQuEST",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Elphikaus/VeriQuEST.jl/blob/df26f5e3f0cc8627aa60fa12a87ae01f464d25f2/README.md",
+      "blob": "7aee688f8cdd17002234dea83f09f811a41c1c15"
+    },
+    {
+      "uuid": "13bb3beb-38fe-5ca7-9a46-050a216300b1",
+      "name": "ViZDoom",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "7f495793-cad1-50ff-b494-a17fbecc6ac4",
+      "name": "Why",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "7f19f2dd-709d-51a0-a533-ded4a1c488a6",
+      "name": "YAAD",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/Roger-luo/YAAD.jl/blob/28f3585c2323106533dbad04e05b4e36bc7ddcb0/README.md",
+      "blob": "f71dc4833b54cd32eb30ab54889e297989b4930f"
+    },
+    {
+      "uuid": "f91f2aa8-3cb3-52ab-b009-b9f47c1c1b27",
+      "name": "Zomato",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "00fc1a24-2ccf-42b7-af30-c6381044c15f",
+      "name": "DistributedObjects",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/SelimChraibi/DistributedObjects.jl/blob/f6a43bf16d6dfa369e1c687d3004cc85bbc735e0/README.md",
+      "blob": "77a08c72a99dbf0eb27d8865f04b5dce3c933132"
+    },
+    {
+      "uuid": "01453d9d-ee7c-5054-8395-0335cb756afa",
+      "name": "DiffEqDiffTools",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDiff/FiniteDiff.jl/blob/1463abb221440cf87819820e26f50d21757bb294/README.md",
+      "blob": "8ff8b9c98f62833ce53a28b421cd8f9fa296ba93"
+    },
+    {
+      "uuid": "0448d7d9-159c-5637-8537-fd72090fea46",
+      "name": "RandomizedLinAlg",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/haampie/RandomizedLinAlg.jl/blob/13cfee1ebaaed67ae2bceaf004de9d554ae28288/README.md",
+      "blob": "41398cbff11cc5cc25b64d691d5fbc340ac74b4b"
+    },
+    {
+      "uuid": "0460cc1c-04d8-4f02-b57d-511136c80085",
+      "name": "MoistThermodynamics",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/CliMA/MoistThermodynamics.jl/blob/c5cdfc95f65f40047d690eafcadb08626b090166/README.md",
+      "blob": "10475c63def197231a845f0daeaeb23a9058f040"
+    },
+    {
+      "uuid": "04ab0f59-5120-4bbe-b8b6-b34cf3f2b56a",
+      "name": "ComoniconGUI",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/comonicon/ComoniconGUI.jl/blob/8c74fd21ea2435a010f93a2681709d4c4e8f5954/README.md",
+      "blob": "c33c38054944796d168b3115bc8250eec60bb6ff"
+    },
+    {
+      "uuid": "04d71284-fb40-11e9-15e5-dbbde6a47ab4",
+      "name": "TSAnalysis",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/fipelle/TSAnalysis.jl/blob/c9f753651d71fb8a5a2f8cd92fd4637f30911452/README.md",
+      "blob": "bf4aaa26487b7a601d5d9823a9d97c532dd98b57"
+    },
+    {
+      "uuid": "05405587-d2ae-42af-a06c-0e4c5bc87667",
+      "name": "Blosc2",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaIO/Blosc2.jl/blob/768d00231acc401261f642fc304b1214d0e0b9a0/README.md",
+      "blob": "de5c5149100586a2294f8c59bb6b236069f9952d"
+    },
+    {
+      "uuid": "06cd568a-3b38-413c-b3c7-59344d89f60e",
+      "name": "PlutoArgs",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/linusheck/PlutoArgs.jl/blob/7f9bf722b19b19a7116db023584a587d42899550/README.md",
+      "blob": "74404f59142c2b0eb1ebc10b4a3188f8c0bd8364"
+    },
+    {
+      "uuid": "07d77754-e150-4737-8c94-cd238a1fb45b",
+      "name": "Tapir",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/compintell/Mooncake.jl/blob/eb4f54c228370326856dbb3582409f6186dd99ee/README.md",
+      "blob": "50e4d1c0451629d44aeadbcacbc8793b556f7d56"
+    },
+    {
+      "uuid": "07fe485e-7252-451c-a484-d20a4cdbbf79",
+      "name": "MedEval3D",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaHealth/MedEval3D.jl/blob/760bd7edd5bd77fa1937ba49c1c3e335e22639b9/README.md",
+      "blob": "a4343ac24b5019bc8ca7d792ca51533d3a59cc6b"
+    },
+    {
+      "uuid": "0827807b-44c9-51d0-af97-efe667fe6b2a",
+      "name": "StableDQMC",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/carstenbauer/StableDQMC.jl/blob/9ebc94358004e5d440060731b6726a6f09474d4d/README.md",
+      "blob": "ebc9666039fcfd1224e562620e34212fe94620d2"
+    },
+    {
+      "uuid": "0d51003c-419e-4b70-b590-68fae1e54ab3",
+      "name": "DigiPopData",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hetalang/DigiPopData.jl/blob/f835761c224b4f27aeacc47a28ff09ede8c2375a/README.md",
+      "blob": "8c3d1cab4c594db526a14b420b7fd94c696d79f9"
+    },
+    {
+      "uuid": "0e52221f-e550-4e6d-bdf1-4c59b98d8cd5",
+      "name": "Gemini",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/roryl23/Gemini.jl/blob/d881ed3e3f4232308f9fb25be9bbe599ab916e9d/README.md",
+      "blob": "92cc11c81a43f62cb90fd14eaba02de35accdecd"
+    },
+    {
+      "uuid": "0e61fee8-20a4-4374-8233-5198f28d9d66",
+      "name": "DiffieHellman",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/DiffieHellman.jl/blob/4097adaff8fc81d593955504914c03abf2f47367/README.md",
+      "blob": "72ab092ea74efb6c1b8221ca7a3a39e883e37e58"
+    },
+    {
+      "uuid": "0f7cfa37-7abf-4834-b969-a8aa512401c2",
+      "name": "UTCDateTimes",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/iamed2/UTCDateTimes.jl/blob/5af86aab59ef00511c56c6c1c8850e24f920814b/README.md",
+      "blob": "9eef3b6aedbd7724668bc6d1d3c98403e772fb99"
+    },
+    {
+      "uuid": "110f5901-8789-45df-852c-04e9fda0ddd7",
+      "name": "KIMPortableModels",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/ipcamit/KIMPortableModels.jl/blob/7340b3de96b743f9013335a79c9d387f1b5c219b/README.md",
+      "blob": "8805085b93b2d1faea7ebb87dabc590d6a9bf0b7"
+    },
+    {
+      "uuid": "127e53a7-d08a-4bd9-afb0-daf0d2b65a85",
+      "name": "DiscreteEvents",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaDynamics/DiscreteEvents.jl/blob/150c8fb24edf088ded06b0ead58afce3bb2e3dd7/README.md",
+      "blob": "cb4a75b841de4926969c3a1ed4f9889eeef001df"
+    },
+    {
+      "uuid": "13c27e9b-5f68-43dc-97e8-482e821abd98",
+      "name": "QRacahSymbols",
+      "restored_1377zm": true,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "1671dc4f-43c8-512c-ab25-e1704a74065e",
+      "name": "MCMCChain",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/TuringLang/MCMCChain.jl/blob/c422398d12831afb00df50aab24487b2bfef74fc/README.md",
+      "blob": "c57d198ca91477441417f1a99da50e548c3dc516"
+    },
+    {
+      "uuid": "16787047-0d73-522e-b8c7-4a818d739b35",
+      "name": "ResourcePools",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/stemann/ResourcePools.jl/blob/58278b6e5b521026acad5b6f40de909b846a021e/README.md",
+      "blob": "ef7f0cebd98bae129535bdc33cccbad0552477d4"
+    },
+    {
+      "uuid": "1722352a-da05-4a89-9ace-0f2f7ef630bb",
+      "name": "FloatTracker",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/utahplt/FloatTracker.jl/blob/b99d5aa886be7d560c9ae8f802d9641cf92db454/README.md",
+      "blob": "81c051fb2af387568da7dfc7eaecbf0c25d42428"
+    },
+    {
+      "uuid": "17faa8b8-622d-400d-9fe8-1e507a5fe3e9",
+      "name": "Polymath",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ldilley/Polymath.jl/blob/276615227cd444caadba10ce465f83ce662b6baf/README.md",
+      "blob": "d1b1e0776d79832b9ef1c65178c4b961cc2d6451"
+    },
+    {
+      "uuid": "1833fadb-d4a3-4bdc-92b3-7dbe365d2b7d",
+      "name": "YisyAIFramework",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SkyWorld117/YisyAIFramework.jl/blob/28cc0599699c0d7bb7fc2743ea65810810178abd/README.md",
+      "blob": "d94da5992ad465d060530fb87a36925d0c6aedb0"
+    },
+    {
+      "uuid": "1a5903ec-9658-4297-bb6d-314c615f2e02",
+      "name": "DataRegistryUtils",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/FAIRDataPipeline/DataPipeline.jl/blob/75c3f9e6e2a024287d54edee734072b9e7eff5b0/README.md",
+      "blob": "36d98467aa0a5df3cacba91e816ca322d65cc33f"
+    },
+    {
+      "uuid": "1b08a953-4be3-4667-9a23-fa6d05876a1e",
+      "name": "DashBootstrapComponents",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dbc-team/dash-bootstrap-components/blob/4f5bdc13ad557b14230b647d4906d11c467a112e/README.md",
+      "blob": "5064b2fe47cd91230cec6943172f23d64b807840"
+    },
+    {
+      "uuid": "1b9d0af0-2e90-4fb0-9eae-4a2e2cdf5320",
+      "name": "SHTnsKit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/SpectralFluid/SHTnsKit.jl/blob/da6df8ac49365678940d66a9c7d7a2818494ba4c/README.md",
+      "blob": "d1b477386dc89596a259114f49642c62c5d460e3"
+    },
+    {
+      "uuid": "1d5e0e55-7d74-4714-b8d8-efa80e938cf7",
+      "name": "SnoopCompileBot",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/timholy/SnoopCompile.jl.git",
+      "blob": "5ce705711adff8ad49a6d65b6156a5c6fe8209fc"
+    },
+    {
+      "uuid": "1db0cb78-5717-11e9-0361-01e0964942ce",
+      "name": "SurfaceTopology",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/SurfaceTopology.jl/blob/c0f000abb129315ffa9b7b25a3c87cd050da28cf/README.md",
+      "blob": "18367e2ef150ce94ff3ba7261f50baf6c61fc227"
+    },
+    {
+      "uuid": "1e2eedd4-8c36-44ca-9a66-8045cdbbfc08",
+      "name": "ODEFilters",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/nathanaelbosch/ODEFilters.jl/blob/5c1c6346cfbc5d9ceec4e9eec2da7ac27c71b57a/README.md",
+      "blob": "7867e1d3f013b1298534354297897c7aa35a2caa"
+    },
+    {
+      "uuid": "1eb2ecf7-7547-4427-9254-f8e5a5c22f1d",
+      "name": "SymmetricDispatch",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/lcnbr/SymmetricDispatch.jl/blob/ab95232226647666d8021b17049c83a8fee656e2/README.md",
+      "blob": "3109a66c9b9a1d78d5f4357f01cce3b9ed519073"
+    },
+    {
+      "uuid": "1fdb7cc3-d4bb-4c12-99d4-180ef071b60a",
+      "name": "RoundAndSwap",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/this-josh/RoundAndSwap.jl.git",
+      "blob": "79d36528a6bfff604eea8ca0d6e05da2220e024f"
+    },
+    {
+      "uuid": "2083aeaf-6258-5d07-89fc-32cf5060c837",
+      "name": "DynamicSampling",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ameligrana/DynamicSampling.jl/blob/d64721a187a4581a9285c7a3037dc00739d7b2a0/README.md",
+      "blob": "bd03bfc985efdfc7478913ccf08cb3daea6c728c"
+    },
+    {
+      "uuid": "21c1a3e3-8543-4069-a1c4-5ed3e2bf6e2f",
+      "name": "FiberNlse",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/brian-sinquin/FiberNlse.jl/blob/2e67bbe90921a13058395bea2da9dd6dbca1d36a/README.md",
+      "blob": "3d15e117cb0c702a788a7ba2d564efebbd38a7a9"
+    },
+    {
+      "uuid": "24c2b838-1c8b-4567-aca0-d45e60436bb9",
+      "name": "JSONLines",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dwinkler1/JSONLines.jl/blob/bee6be4a83edf5836c09ea780ceca9631d1a28c2/README.md",
+      "blob": "776e1fe39e102c396a10e6371f0e2cf3f2eea079"
+    },
+    {
+      "uuid": "24e2f6b0-dc6e-48a5-a23f-118d347caa96",
+      "name": "Gershgorin",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/eigenvivek/Gershgorin.jl/blob/a7cd022b385e6c32e1ada29a9cc815a98d138e17/README.md",
+      "blob": "14db6905451ed88a20de30921f6764c4dcc5b524"
+    },
+    {
+      "uuid": "25b41d81-8c24-4365-b92c-8a77f3140560",
+      "name": "GPI2",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hpsc-lab/GPI2.jl/blob/ecd66371fbe01f65dbfa4ce28ef54aa6b3c4ea2c/README.md",
+      "blob": "04867d525fe1837b7517043af209e86676f57211"
+    },
+    {
+      "uuid": "25f206ee-5729-11e9-3bb3-7baf6634b443",
+      "name": "LaplaceBIE",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/LaplaceBIE.jl/blob/7a84ad913d60f29b585c15496a8e4a90e7a67b7a/README.md",
+      "blob": "a36a5aa9f2d373c879bada2cafc2dff5fe06cbe4"
+    },
+    {
+      "uuid": "272ec1bc-a4ae-432f-97b3-2d7012153326",
+      "name": "Tardigrade",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Cthonios/Tardigrade.jl/blob/e344103f69aacc02f0126d77ce25890062bcbef0/README.md",
+      "blob": "d495f699b207b39c5d93cba8ee743229083e2629"
+    },
+    {
+      "uuid": "27c6c700-beb4-11e9-0d5d-570238037c5a",
+      "name": "Reddit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/RossBerry/Reddit.jl/blob/a32f0a629f63575cbf58aa5311704504f3e6f516/README.md",
+      "blob": "1bc6b44a7aa218651ee2da4a0386a6146accc3e6"
+    },
+    {
+      "uuid": "27e0793c-dcf3-4b51-9682-e1c9838db8f8",
+      "name": "ItuRPropagations",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/HillaryKchao/ItuRPropagations.jl/blob/4cfe0e025eaffaea8f8999d57196ec94c4e2c30d/README.md",
+      "blob": "08d712389caea2cc36916a86233f5bdac6a06991"
+    },
+    {
+      "uuid": "285369d7-3617-4bce-982e-acda657aee64",
+      "name": "IonicEfus",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ken-morel/Efus.jl/blob/e60635cef6d2bd5d798af0c002ea3f33cd25bee4/README.md",
+      "blob": "e4059ea9a3f98142b14eb4dbda476138d6de9fc6"
+    },
+    {
+      "uuid": "29bf0bfc-420f-4fa5-b441-811fd9e6e11d",
+      "name": "SpaceLiDAR",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/evetion/SpaceAltimetry.jl/blob/e79235638a9f09aa4578705333ec8e0b385f6f4c/README.md",
+      "blob": "9709b8f7dfa1adcc006a71f2e0bd5aa9623a1ed4"
+    },
+    {
+      "uuid": "2a4d4a8f-c57f-4bed-b307-c16a2225f1ea",
+      "name": "MotifRecognition",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/MotifRecognition.jl/blob/4ca0002271ecfdd02cac968c26d65e7045d5c7bc/README.md",
+      "blob": "b5a09621418739c67757741f78b9a09d8dcff3e8"
+    },
+    {
+      "uuid": "2a98de0d-ca3b-5770-8d1d-3c2c55f12676",
+      "name": "TakagiFactorization",
+      "restored_1377zm": true,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "2bd2a319-f9c6-417c-a4f9-7b097fc62840",
+      "name": "MathepiaModels",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaEpi/MathepiaModels.jl/blob/18ef4814be86029f144ae5e484280d53db77ff10/README.md",
+      "blob": "aed76003ff3157f41842e37331d44d4ff95e9b8d"
+    },
+    {
+      "uuid": "2c06ca41-a429-545c-b8f0-5ca7dd64ba19",
+      "name": "JuliaDBMeta",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaData/JuliaDBMeta.jl/blob/5adaf11d3a98db5fa11e6fc7f62995c32f226fea/README.md",
+      "blob": "12fab803a3a47055cb21b63e98325bafd6c829fb"
+    },
+    {
+      "uuid": "2da68c74-98d7-5633-99d6-8493888d7b1e",
+      "name": "SymDict",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaCloud/SymDict.jl/blob/077f1a8d8c67c851cf2b4be7300fe2ed1de3dcbe/README.md",
+      "blob": "fe6d4bcc28a7631f601dd70b9080f98def6788af"
+    },
+    {
+      "uuid": "2ef45bd6-4c2b-43d8-88b3-40597287359a",
+      "name": "VectorizedKmers",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/AntonOresten/VectorizedKmers.jl/blob/ade97ae93c62264dedc0b9987b29720f85fafcf7/README.md",
+      "blob": "f8f58029b6f6646bc93861d755c69fb8ec92a4d3"
+    },
+    {
+      "uuid": "2f14bf60-09e4-11e9-2b32-676fc1c2075a",
+      "name": "TaskMaster",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/TaskMaster.jl/blob/c2e0a96c5965c319635b64a57bcc9149b4979217/README.md",
+      "blob": "607d32e2a5775fda003b99251399e79a4b894c80"
+    },
+    {
+      "uuid": "2f3a4f60-c16e-4e75-8ff0-658cff9aee65",
+      "name": "Juice",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Tractables/Juice.jl/blob/2c684264491565a1462c87dd3b03df3bb1291446/README.md",
+      "blob": "4434ceca0618d711dcceb460ea272ad7ecd2ce52"
+    },
+    {
+      "uuid": "2f97d39f-9754-482a-91aa-b40596fbfbc8",
+      "name": "DynamicsPlots",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dsryu0822/DynamicsPlots.jl/blob/acce2eb0b34c049d9bec64d2c0d2b8f502c246f5/README.md",
+      "blob": "72ef9276acf0aa6f1d70be8cf7b29364cc2f46b6"
+    },
+    {
+      "uuid": "301134cd-0795-4287-8b73-e567f40fdffd",
+      "name": "GNCTestServer",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/PyCubed-Mini/GNCTestServer.jl/blob/d24f2dc6e4b4f33c5235fda31df84d7f7bd9d1ed/README.md",
+      "blob": "860dbe4d6dca085ab1397c2b4cff3bea1dc0ec9b"
+    },
+    {
+      "uuid": "31d768e5-ae28-4338-b319-fc9871ebca58",
+      "name": "ApproximatingMapsBetweenLinearSpaces",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/sjacobsson/ApproximatingMapsBetweenLinearSpaces.jl/blob/6f5b4d460dc35835ff62e372370bbd4ce7376fec/README.md",
+      "blob": "3cd8e4717929dc4acb248d4237f0a51ecfa7796f"
+    },
+    {
+      "uuid": "325db55a-9c6c-5b90-b1a2-ec87e7a38c44",
+      "name": "WrappedUnions",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ameligrana/WrappedUnions.jl/blob/e399d21ea5b9bf939a64515100f2d4d1b1dc67f4/README.md",
+      "blob": "28a85196708417222d007b10ab40eb64decd6709"
+    },
+    {
+      "uuid": "329f2bf2-1773-4f40-9abf-1830ae341a86",
+      "name": "AsynchronousIterativeAlgorithms",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/SelimChraibi/AsynchronousIterativeAlgorithms.jl/blob/2a5d2b03fff1be8d2f7c5b9c762c27367391d376/README.md",
+      "blob": "850f0bc8b93d29707775abcce33b065434216a28"
+    },
+    {
+      "uuid": "33081891-0f5e-47f5-81c7-76d5d1fed490",
+      "name": "KnetMetrics",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/KnetML/KnetMetrics.jl/blob/ad6aec57a9323de86b9851f1be23668f368b4a86/README.md",
+      "blob": "9a2d12f51d972cb08bd88c6e2b6bb4e2084627e1"
+    },
+    {
+      "uuid": "3547b4d8-3bdb-4c10-a099-d01a31e852e0",
+      "name": "CoherentNoise",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/lazarusA/CoherentNoise.jl/blob/d5963cf566c608d7a69d3238ec4ea59a80231989/README.md",
+      "blob": "698f5fcc7564e61d7a9125c314f8f0937b041887"
+    },
+    {
+      "uuid": "37c0dfa8-367e-4f81-95ac-b6bdb4b61673",
+      "name": "SimpleIMGUI",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaImGui/SimpleIMGUI.jl/blob/3f0daf9fcb28c2667c6d355dfc5a82321a8d7a29/README.md",
+      "blob": "9ef62c830433cc1e9d4b5ad6b7e4b2d750ef7560"
+    },
+    {
+      "uuid": "383780d8-6555-4e9d-ab4b-56ed78d9a773",
+      "name": "SegmentAnalytics",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/LarsWl/SegmentAnalytics.jl/blob/1a357c3a4a01235994cdc2dbce074a32fe602ba3/README.md",
+      "blob": "d32884c10ec876ee1cb88dbf9cbaceadee27ff83"
+    },
+    {
+      "uuid": "38d8eb38-e7b1-11e9-0012-376b6c802672",
+      "name": "Lathe",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/emmaccode/Lathe.jl/blob/524d3ef15326e6ca356ca2d1152b64578fe5b95e/README.md",
+      "blob": "d9d734318363473cc7004095119890c0ce0fc201"
+    },
+    {
+      "uuid": "3ba4a88b-5b67-4a96-bb04-131d22fbab27",
+      "name": "ThArrays",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/cambridge-mlg/THArrays.jl/blob/e86aedabd2363b4cacf2ce0a72e56fa4446d0f0f/README.md",
+      "blob": "c4e2d168235217a515a6ea6a22b8a6c946e9745f"
+    },
+    {
+      "uuid": "3c307872-14e4-494b-abb3-fed68641e9b4",
+      "name": "PolyBranch",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Tractables/PolyBranch.jl/blob/08a1a202e81064b59c9cd13ea7d98222d52a5549/README.md",
+      "blob": "5cd657e58cc82715ab3537d0469a944c54c18817"
+    },
+    {
+      "uuid": "3d69f371-6fa5-5add-b11c-3293622cad62",
+      "name": "MixedStructTypes",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/DynamicSumTypes.jl/blob/b6da6f2b388f7ea442e0fce76711608cf963e798/README.md",
+      "blob": "dc30e8a79e7c8fc64f84514f3d1af23a217cf0e1"
+    },
+    {
+      "uuid": "415736d3-e371-4b8a-9ed5-2a314a4b3aac",
+      "name": "Sabermetrics",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/prs-watch/Sabermetrics.jl/blob/3cf79f1fc868f2517a3bc54da8a4437390743333/README.md",
+      "blob": "ac715930267c668dcb58c2589d4a7eebd3ff16d6"
+    },
+    {
+      "uuid": "41bf760c-e81c-5289-8e54-58b1f1f8abe2",
+      "name": "DiffEqSensitivity",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/DiffEqSensitivity.jl/blob/9f7d78d103729127b746c3be5aa50ca8720d9162/README.md",
+      "blob": "9d4260f951791fcedc7f53c8a24281d08ad3b4a4"
+    },
+    {
+      "uuid": "42b16160-194f-40b3-8419-7a13c10fa643",
+      "name": "PortMidi",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaMusic/PortMidi.jl/blob/632a42b4a6044aafd7562af1f16eac4e7b51dace/README.md",
+      "blob": "cdeb802c050c9f2a6795fc9c111ee3fc62faf18e"
+    },
+    {
+      "uuid": "4412c578-8aba-4b04-8c8c-6ae573ccb792",
+      "name": "SmoothInterpolation",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/SouthEndMusic/CachedInterpolations.jl/blob/b43ee49a1d281a5b9f339afb8b70a0cef5174a99/README.md",
+      "blob": "2b3c4919dcb2febe5559b964ba4720cbc91e0573"
+    },
+    {
+      "uuid": "4896a6fa-884d-11e9-35a0-9763e69c01ff",
+      "name": "GymSpaces",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/kraftpunk97-zz/GymSpaces.jl/blob/30505d661af34d828b0f915c87032d6d819d6e10/README.md",
+      "blob": "9eb04f5c63a0dd7d007d52c96606421ec7dfedb8"
+    },
+    {
+      "uuid": "49057fa9-d513-5ef6-ae80-2dc68a70a2bd",
+      "name": "HybridStructs",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaDynamics/HybridStructs.jl/blob/a208c1144db54ca1e215f163429209b774456d4d/README.md",
+      "blob": "e49b35aea36b32dae02f9f8f5a67efd94bff80b5"
+    },
+    {
+      "uuid": "4ae1174a-2808-43b3-975e-65e36c59b120",
+      "name": "LFUDACache",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/LarsWl/LFUDACache.jl/blob/f0ca7eced781b85486d3c296556267d5a089a299/README.md",
+      "blob": "1c843773f9cd344c97c2cb892ebaca52ee32a299"
+    },
+    {
+      "uuid": "4c422213-1242-4325-9ff2-ab065d5354a7",
+      "name": "YAActL",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaActors/YAActL.jl/blob/f47c929f1e66f3dba58a85eac5adc50c200d8cdb/README.md",
+      "blob": "a707ef55deb0b114c39eea59b1ad7968cd17f5ec"
+    },
+    {
+      "uuid": "4ca9428c-4c75-11e9-2efb-bf5cb6c1e8f8",
+      "name": "JuDoc",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/tlienart/JuDoc.jl/blob/df121c73489761016b48192c6f1918909d4a885b/README.md",
+      "blob": "83e0918f2c9517d48fac37620626d1d802cc9a64"
+    },
+    {
+      "uuid": "511708b7-8d90-5a63-9f8b-8993ab87fa77",
+      "name": "ActuarialScience",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/alecloudenback/ActuarialScience.jl/blob/e72577d11dd00626775aec1918c142c2c504a5d3/README.md",
+      "blob": "0bf91bc240da2bed3defdfee13b14db3780f54e1"
+    },
+    {
+      "uuid": "5520caf5-2dd7-5c5d-bfcb-a00e56ac49f7",
+      "name": "CausalityTools",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/CausalityTools.jl/blob/2face07826e73b1c33a7ab81ef27472f8748ef2c/README.md",
+      "blob": "00641d835c2f9ad6d0f39ed1a33cec247bd3ee14"
+    },
+    {
+      "uuid": "564e61e1-4667-41b2-a4a2-754a0240c775",
+      "name": "MusicTheory",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaMusic/MusicTheory.jl/blob/13b02aeaab7c47e86f869f6232a5892d7498ab23/README.md",
+      "blob": "bef89ce487aa7bdf8fc13b16c68ffc98243aff52"
+    },
+    {
+      "uuid": "58ad84e6-b92d-4139-8d7e-462257ec6cf0",
+      "name": "ThermoCycleGlides",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/ClapeyronThermo/ThermoCycleGlides.jl/blob/850e6c05981024fe9f7b7a01687c2c15fe7eadfd/README.md",
+      "blob": "7e1bf3a41dc1fd0d607dbe6f969dbd226d4f6b00"
+    },
+    {
+      "uuid": "5bdd2be4-ae34-42ef-8b36-f4c85d48f377",
+      "name": "LinearAlgebraMPI",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/sloisel/LinearAlgebraMPI.jl/blob/249a4557164bfe3db2e0abbf734b07e8651589ff/README.md",
+      "blob": "5ba95066536cbd1305af5a97489565b27221c77e"
+    },
+    {
+      "uuid": "5be0b35e-b7aa-4f8f-be3c-193ee1a845a6",
+      "name": "MonthlyDates",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/matthieugomez/PeriodicalDates.jl/blob/435c409735a28a7b0963cd47c57a68ef874bb224/README.md",
+      "blob": "b1433d5d721119fb83e808c45f8bd6a89d6d2cc8"
+    },
+    {
+      "uuid": "5c0200ba-f6cc-4d9c-a80b-82aea8bba5d6",
+      "name": "CoverageCore",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaCI/CoverageCore.jl/blob/c8e548e629aeea01ec3a5f1d3e5f2127f9be5578/README.md",
+      "blob": "ef3e1e46f79ccad9d37c715ce5c3029fc131ddde"
+    },
+    {
+      "uuid": "5fb878b0-68d2-11e9-223c-0f99f93215f8",
+      "name": "Jusdl",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/zekeriyasari/Causal.jl/blob/c5170cf116e3eb0211e4abfc2932fb6ea7bc35c2/README.md",
+      "blob": "633420e5bcda4b039cf36c66195e326bca938b32"
+    },
+    {
+      "uuid": "60101457-b834-54f3-bc3b-04499cd57c3b",
+      "name": "ICOADSDict",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaAtmosOceanHydro/ICOADSDict.jl/blob/f2228ae005362e5f1a362615a2fe67754a10e0b6/README.md",
+      "blob": "d1d1fd7568703a155b254f227c246d014bd18d80"
+    },
+    {
+      "uuid": "62286e6e-1779-56f1-888a-1c0056788ce0",
+      "name": "MinCostFlows",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/MinCostFlows.jl/blob/3e0168ff93c0d95cae96b5a1a42ca03c7576efc4/README.md",
+      "blob": "082d0c9737998018db29e6873e809aa03b32a999"
+    },
+    {
+      "uuid": "622b4643-1e26-4658-857c-37e2e088d33f",
+      "name": "LongPort",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/rzhli/LongPort.jl/blob/6df9189c1277c43d23d3740b7334d1ef9e3877f9/README.md",
+      "blob": "6b84e8692ea4bc6332b9df9c73e7366599e314c5"
+    },
+    {
+      "uuid": "62371590-58c0-453a-97c0-b8b10383e1ee",
+      "name": "LearningHorse",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/MommaWatasu/LearningHorse.jl/blob/f7cd74a3c2a1b09bd736844e30970b19cd3ae1d0/README.md",
+      "blob": "b50e6ecc7f628255be18dd9f240f860b050df515"
+    },
+    {
+      "uuid": "62725fbc-3a66-4df3-9000-e33e85b3a198",
+      "name": "MITgcmTools",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/gaelforget/MITgcm.jl/blob/aae8fb2c91f697a4ca129cc6f1b34a061915fcaa/README.md",
+      "blob": "9863bd5bb4c1c0d07900121d1ed57f12f12546c5"
+    },
+    {
+      "uuid": "6356fb03-8c35-4dfb-8dca-145006c345e7",
+      "name": "TrajectoryBundles",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/RoboticExplorationLab/TrajectoryBundles.jl/blob/fb255135f677c84eb76fe3f6f2abf39b25186755/README.md",
+      "blob": "12cb4e158eba1997c828500a6a1ecb01fdf747df"
+    },
+    {
+      "uuid": "6410b9bd-72f2-532f-9386-433801972073",
+      "name": "Cameras",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/stemann/Cameras.jl/blob/4874c17fe0e0413f8e35e7504f7707ecf8c8c7c5/README.md",
+      "blob": "7d85e96ac69c02d29c2c872d0a2016bb127f8838"
+    },
+    {
+      "uuid": "644c2d91-53c3-4334-b351-920c96c0b266",
+      "name": "ManiFactor",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/sjacobsson/ManiFactor.jl/blob/06d8ff2409698dd0530a4eb224cca8be72fa9dcd/README.md",
+      "blob": "00256e83dd2fa89cd2243c0dd67a527b10fe4c33"
+    },
+    {
+      "uuid": "6503ae40-fab4-4b0f-9ca5-b3ead672bc37",
+      "name": "IntegerIB",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/IntegerIB.jl/blob/ea48302371cce04efc1f08ead130c903f639093c/README.md",
+      "blob": "0197f1f74894989d59dcc9bdfe249ebada3e19a0"
+    },
+    {
+      "uuid": "6542ec78-ee1b-4af1-b08f-242328baa654",
+      "name": "Stretto",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/harmoniqs/Stretto.jl/blob/321ff57c034bbd86010fef3813cd65e8b4b63ef2/README.md",
+      "blob": "7516a76574137a932c172cdfc570e701b247c3ab"
+    },
+    {
+      "uuid": "66db9d55-30c0-4569-8b51-7e840670fc0c",
+      "name": "SnoopPrecompile",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/timholy/SnoopCompile.jl.git",
+      "blob": "4ba135d0c0da3860367031b0a9974654ba3ec2fc"
+    },
+    {
+      "uuid": "673e7d9c-15b0-48d3-bce0-fab551f3a174",
+      "name": "UnitfulAstrodynamics",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/cadojo/UnitfulAstrodynamics.jl/blob/4408eabef484455149545512b8183cc8a16fa119/README.md",
+      "blob": "d3c21506eaad26db8e6ebf4e57cea2184b031206"
+    },
+    {
+      "uuid": "67601950-bd08-11e9-3c89-fd23fb4432d2",
+      "name": "Quadrature",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/Integrals.jl/blob/c42a7f32f7f78bc0ab927b3a824d26c8195d52c1/README.md",
+      "blob": "a592d7181e0d4b49d7286f53f81bbe6545fe39c3"
+    },
+    {
+      "uuid": "6793090a-55ae-11e9-0511-73b91164f4ea",
+      "name": "JuDocTemplates",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/tlienart/JuDocTemplates.jl/blob/30f3b346209e667ad5832e9be312dec36d5a51e8/README.md",
+      "blob": "b12d4d6632e9a721da489cfdda977380d7a007d9"
+    },
+    {
+      "uuid": "68f453bf-a161-50e8-aafe-8ad75c8d6944",
+      "name": "ChangePointDetection",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/ChangePointDetection.jl/blob/774ee235f80e360b348c4cd3dfb9fcf53d850d5b/README.md",
+      "blob": "ea3388096697873c3034cafb3d7f2d5ed6453c3b"
+    },
+    {
+      "uuid": "6c3c8c82-ef46-460a-9a5a-30cbd93ae9ab",
+      "name": "TypedFASTX",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/AntonOresten/TypedFASTX.jl/blob/4549ba4ce7a981b0b5757a0f79f1f827c0743e5e/README.md",
+      "blob": "dad764838556c005d92bdc279858e97b9cf80a9c"
+    },
+    {
+      "uuid": "6d1b261a-3be8-11e9-3f2f-0b112a9a8436",
+      "name": "DiffEqTutorials",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/DiffEqTutorials.jl/blob/6030e4a266516407c0a0a7772c89717b87205f81/README.md",
+      "blob": "8217f58db9f33e14f55a8103f2d3f45a62430266"
+    },
+    {
+      "uuid": "6db11e41-c221-4ba5-a210-07bd69f9cc83",
+      "name": "UnitfulSystems",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/chakravala/UnitfulSystems.jl/blob/1db0621e7097c781c34fac813164c5663d3a1cb0/README.md",
+      "blob": "3a7434c08177f1e892ca13944b7e5117a5de6415"
+    },
+    {
+      "uuid": "6eacf6c3-8458-43b9-ae03-caf5306d3d53",
+      "name": "CLIMAParameters",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/CliMA/CLIMAParameters.jl/blob/a782e3796d0684236d93180ba85d4e21459ecb93/README.md",
+      "blob": "b1e5c60419eb1d2a745a64298ad667255534df8f"
+    },
+    {
+      "uuid": "7200193e-83a8-5a55-b20d-5d36d44a0795",
+      "name": "Twiddle",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/TransGirlCodes/Twiddle.jl/blob/bf8ea0f5913c02792e3fc126d771ac49e12ca53f/README.md",
+      "blob": "ac064e36cdae276ad0e87bbfa817f04237fbe061"
+    },
+    {
+      "uuid": "72e9ff3b-fbb7-4ec3-b65d-9c3416869820",
+      "name": "MixedAnova",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/yufongpeng/AnovaBase.jl/blob/76bd679360f32ba410cc8e3352ef1a346fc1bf8e/README.md",
+      "blob": "26dffd93fce854602e54a56f07bf31593b1c21cb"
+    },
+    {
+      "uuid": "73f83fcb-c367-40db-89b6-8fd94701aaf2",
+      "name": "DocumenterQuarto",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jdc-pub/DocumenterQuarto.jl/blob/2f3300db16534a0f8b8846ff7cf6334aa1e69f6f/README.md",
+      "blob": "e20c3321c2cf1b9a7a9dfb2a558c97d6d6fe45b9"
+    },
+    {
+      "uuid": "76a96b56-f16f-11e8-3761-3967fdcf98d3",
+      "name": "ImageAnnotations",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/stemann/ImageAnnotations.jl/blob/4606a8f721d01c8c28e53137aad253aa1e2e12fe/README.md",
+      "blob": "cdc6a54b8839d09a65b375dcf3503e0cd229e98a"
+    },
+    {
+      "uuid": "76eceee3-57b5-4d4a-8e66-0e911cebbf60",
+      "name": "WorkerUtilities",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaServices/WorkerUtilities.jl/blob/3068b00d4fc0209b1836381673f625d1a4dda7f2/README.md",
+      "blob": "09d1f32446e6ee82f6b419836c43ab7e1fc9bb53"
+    },
+    {
+      "uuid": "773a18e9-432f-47dd-82a7-1a805cf6f851",
+      "name": "PerformanceProfilingHttpEndpoints",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaPerf/PerformanceProfilingHttpEndpoints.jl/blob/bf5a0838494298cf0cf90a1fa3655005811561f3/README.md",
+      "blob": "298fe2b30e9b75a3d77d148c1f46ffaec324be05"
+    },
+    {
+      "uuid": "77543b7f-bd95-4024-91c1-46775346e0e7",
+      "name": "MultiKDE",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/pizhn/MultiKDE.jl/blob/7a6117570a711191547267cf61b5959234c83366/README.md",
+      "blob": "051d6f9469218f4304956a2435fb6f8ba70c29b3"
+    },
+    {
+      "uuid": "77962e87-5f16-4699-9e7e-ba81324b26cc",
+      "name": "Jinja",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/QGMW22/Jinja.jl/blob/4ff666ff232db4ca73147a5607e0944c5dc27cb4/README.md",
+      "blob": "4ac088788e031f9915614f1d797e6d17c702b295"
+    },
+    {
+      "uuid": "77ba1a33-2bad-462b-8444-1926d7830738",
+      "name": "CoherentTransformations",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaWTF/CoherentTransformations.jl/blob/93da6e148d74b2f0463af11a71b1586d8ef57ddc/README.md",
+      "blob": "91403c36828b267e5d70abb101d6bacd07968ccc"
+    },
+    {
+      "uuid": "7884a58f-fab6-4fd0-82bb-ecfedb2d8430",
+      "name": "ClimaLSM",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/CliMA/ClimaLSM.jl/blob/ab2ee9b20879694ea9c6310a43edfbbe57739179/README.md",
+      "blob": "8c0be80e5db1fb0998cfef49639816f3fb041d89"
+    },
+    {
+      "uuid": "7a994e6b-35c0-41b3-a964-b7f62fc12992",
+      "name": "ItPropFit",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/vankesteren/ProportionalFitting.jl/blob/e14c2461be54b3e3c931f5f0c69a9623d3b7312e/README.md",
+      "blob": "503a37342e6cadab642bd2ea7c24d0a2b5e7c31d"
+    },
+    {
+      "uuid": "7ba42312-65e6-11eb-2a40-f37f14131e13",
+      "name": "DeferredAcceptance",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/maxkapur/DeferredAcceptance.jl/blob/c9dbcf65915195d11d4eb51815bfb66fc749c05e/README.md",
+      "blob": "d6f83ab6dd3d541cd7b94de7a2fe6b7e66761973"
+    },
+    {
+      "uuid": "7bbed249-721d-42ac-b1f6-7cf884be0fbe",
+      "name": "HashCode2014",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/gdalle/HashCode2014.jl/blob/8ffd15a865c7dd70a8420d3f792a476f9864c5e8/README.md",
+      "blob": "06a81400ae96c64b6223c9069c1a41d00770e56c"
+    },
+    {
+      "uuid": "7bd9edc1-4fdc-40a1-a0f6-da58fb4f45eb",
+      "name": "Snowflake",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/anyonlabs/Snowflake.jl/blob/4030c82cb2241e48aaf4c53979b74dbc0d55e5fe/README.md",
+      "blob": "6bb25c3271b559a540e499671ff42a49b94a3905"
+    },
+    {
+      "uuid": "7ccfa7fd-a424-414a-8759-eb68cf5c9821",
+      "name": "Damask",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/damask-multiphysics/Damask.jl/blob/370fbffc9531437bc92750d8071d889bfc82e27a/README.md",
+      "blob": "e8551f87aa766bb7f712defa40ef8956be207139"
+    },
+    {
+      "uuid": "7d1cd4b3-4447-4d54-bfa7-38e21a341f12",
+      "name": "ProjectFlow",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/MrDataPsycho/ProjectFlow.jl/blob/3a281dbe896066e8638db7c15bc783eaf1580bd7/README.md",
+      "blob": "c990ac275843e30819fd58707d1e99da89f4e703"
+    },
+    {
+      "uuid": "7e9f8bf2-99af-4218-abca-a9d13ed0f79b",
+      "name": "GaussBP",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/mcosovic/GaussBP.jl/blob/8ea32aae4420ce6a304b30a7abcf19d0e0bb82b5/README.md",
+      "blob": "e6290852639e456d030eb651705f8ed1db22e226"
+    },
+    {
+      "uuid": "7fe0908f-881e-4672-99a3-35ccdc95dcfc",
+      "name": "Simulate",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/pbayer/Simulate.jl/blob/a2e6b332a3bd23d3cda856ef3b5a95221a7dc8f8/README.md",
+      "blob": "14afeb22605bf3fc53d0ac2888664ee20c94cb5b"
+    },
+    {
+      "uuid": "7fe238d6-d31e-4646-aa16-9d8429fd6da8",
+      "name": "BifurcationInference",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/bifurcationkit/BifurcationInference.jl/blob/534ee7c23af16d542a248f181f5e6be7056e30b6/README.md",
+      "blob": "084d2b51bf22bf5b1d719be7e060fe3e0a56424a"
+    },
+    {
+      "uuid": "8047a082-0763-4c4f-a23b-a4a948721f1d",
+      "name": "SparseBase",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rayegun/SparseBase.jl/blob/955c6b7364533addf2106cce583fb42e10fe35f5/README.md",
+      "blob": "cb6bdd7a492828a4d790b80d7127ad4a23e1b16d"
+    },
+    {
+      "uuid": "80492ae4-ba08-4770-a16e-2cec06b8739e",
+      "name": "MedPipe3D",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaHealth/MedPipe3D.jl/blob/008748d69586475b8116bfc182758f2faaf57121/README.md",
+      "blob": "515b9a69e1ee51bd071fedbfbe9d74483b30b270"
+    },
+    {
+      "uuid": "804faec8-72f5-11ea-307d-47b816e9b733",
+      "name": "Skyler",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/yossibokorbleile/Skyler.jl/blob/8680f279c6a037dd443b60e10d4559d94c9a62c4/README.md",
+      "blob": "f326dd58d59e4f345e452a4af57efc91e5aa04f8"
+    },
+    {
+      "uuid": "807e6dab-69e6-5de1-b50c-dbd9513c50df",
+      "name": "SerialDependence",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/SerialDependence.jl/blob/ec16897c2b810aba75f3e64eb8eab6946ced9c8b/README.md",
+      "blob": "c0b4b234a01379888a060a461abb81db8aea7b5f"
+    },
+    {
+      "uuid": "81380758-35f1-456b-ad34-99baebce6e41",
+      "name": "JLD2Manager",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dsryu0822/JLD2Manager.jl/blob/4921dc92733d8e1ecfaee8c0ca11faaad9a21d5b/README.md",
+      "blob": "5a66343ba99c611145c29921d10f3afacee1a255"
+    },
+    {
+      "uuid": "81850811-659e-51ab-a7c2-5dd848ff4aa4",
+      "name": "InteractiveChaos",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/InteractiveChaos.jl/blob/c3748cbb2db9e9a54e718f66704f392d6db2210e/README.md",
+      "blob": "5c2b84c4614965df02426f491ed89218970f9dbf"
+    },
+    {
+      "uuid": "81dfefd7-55b0-40c6-a251-db853704e186",
+      "name": "Float8s",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaMath/Float8s.jl/blob/61daa31baa8f8cf8b9fb4b1a29a57cc285833302/README.md",
+      "blob": "28267a05a96d2acf50bbc897175c98a21ac280d0"
+    },
+    {
+      "uuid": "823845fe-9a97-4ead-ad7d-52628efea333",
+      "name": "ConjugateGradientMethod",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/s-valent/ConjugateGradientMethod.git",
+      "blob": "b02f02962798627cf8177b81341234b727f12059"
+    },
+    {
+      "uuid": "824d6782-a2ef-11e9-3a09-e5662e0c26f9",
+      "name": "JSServe",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/SimonDanisch/Bonito.jl/blob/badb7988b535e12ff9a213caba090cad81170856/README.md",
+      "blob": "eb7f2454e5955e7fa14396704909b3c7029142a7"
+    },
+    {
+      "uuid": "842347fd-0767-4ff8-b652-76aad5eb0a37",
+      "name": "ContactImplicitMPC",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/dojo-sim/ContactImplicitMPC.jl/blob/989c8e6d9675a00c1e342d80707007e82fbcb109/README.md",
+      "blob": "f34335181267f0afd77e6a87541fa46c58a49a0a"
+    },
+    {
+      "uuid": "8611b07d-f603-454a-913b-9db0632d0769",
+      "name": "StatsOrdinalPatterns",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaDynamics/StatsOrdinalPatterns.jl/blob/d42cb764fbb9fc79905128be2746134afd3194be/README.md",
+      "blob": "acddcae95ff8616c759996dc7ccc5e128369fa36"
+    },
+    {
+      "uuid": "86e2b4fd-d9c8-44dc-a03f-e0a387f3b4e6",
+      "name": "TensorFields",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/chakravala/TensorFields.jl/blob/309579e97c81afefbc57a37d036dab8220f5d9a3/README.md",
+      "blob": "77e9f3578dec32333e274dcb391d0aa6f7699f3b"
+    },
+    {
+      "uuid": "880e31e2-b695-45be-a28d-96ac068cb1ee",
+      "name": "PromClient",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/DeloitteOptimalReality/PromClient.jl/blob/4a384088ea017a824d2bbc63646558e98bb08921/README.md",
+      "blob": "853af45343573c40dd6daff0e95a25ffb0fc92a1"
+    },
+    {
+      "uuid": "88b3b2ed-56ea-4eac-b1de-e42ac45953c8",
+      "name": "Hephaestus",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/AkchurinDA/Hephaestus.jl/blob/0bcf9b3944e840ed3462aa82d73af769221222ac/README.md",
+      "blob": "cee3bb053d567b9f09425aba66aac15f68d84d5b"
+    },
+    {
+      "uuid": "891f6deb-a4f5-4bc5-a2e3-1e8f649cdd2c",
+      "name": "OceanStateEstimation",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaOcean/OceanStateEstimation.jl/blob/c91396295310ff7feed01009edb17b446bb0f646/README.md",
+      "blob": "2ea43a0fe8dcb7357d79037b211eb604da210f9e"
+    },
+    {
+      "uuid": "897b6980-f191-5a31-bcb0-bf3c4585e0c1",
+      "name": "WeakValueDicts",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/twavv/WeakValueDicts.jl/blob/5eee2b6efea1e82ddbbce7bea35ca92c32ba265f/README.md",
+      "blob": "65d6c429047682838ab2f4db25aeb2fdc36bf271"
+    },
+    {
+      "uuid": "8a5e4057-03e0-4a42-ba57-0eb88ce604f5",
+      "name": "PsychometricsBazzarBase",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaPsychometricsBazzar/PsychometricsBazzarBase.jl/blob/36818a42081b64435fc9049f1298a1a57e15a2ae/README.md",
+      "blob": "576e3a8774f3130a00fc49f6554ebe77f04e574c"
+    },
+    {
+      "uuid": "8a675f2c-1eea-59ef-99a5-5eebc71d1519",
+      "name": "MonteCarloObservable",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/carstenbauer/MonteCarloObservable.jl/blob/749a94869a4d8dfd516799a38bde7ccac3608a7f/README.md",
+      "blob": "7b2ae4dd730775fb029ddb46f99feb65ea49efb4"
+    },
+    {
+      "uuid": "8a925c4c-1422-4188-830c-6473f2312671",
+      "name": "Sinaica",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/lethanix/Sinaica.jl/blob/9ae6e89c8d6ba39316f51ed1d90d0b56dde0989d/README.md",
+      "blob": "0aaf2faee63a11c9a78e8f484ede75cf3962a3e1"
+    },
+    {
+      "uuid": "8b8f1234-5678-9012-3456-789012345678",
+      "name": "LiveLayoutUnicodePlots",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/zsoerenm/LiveLayoutUnicodePlots.jl/blob/78466c32200589a7cdc0d0099d5b383c7eab5cd7/README.md",
+      "blob": "9a3d50e52a843f5aa7e8194fb3b5dfa016019e56"
+    },
+    {
+      "uuid": "8bb8d9d3-c57e-5130-a7c9-cb214ef560ae",
+      "name": "PowerImpedanceACDC",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/Electa-Git/PowerImpedanceACDC.jl/blob/faf938ab89de749259ded1eb71502b070285380b/README.md",
+      "blob": "2d3001c298e2af09b769ebfb3c8355372c658df0"
+    },
+    {
+      "uuid": "8cc7c3c0-6b5d-11e9-39fe-c9cd0236e08b",
+      "name": "SeisNoise",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaSeismo/SeisNoise.jl/blob/a8c5aa1b8d86f738fd13c0591ef15e660e23bdb0/README.md",
+      "blob": "a35f51b6d557416b1894d40a1982ab2c7655f37c"
+    },
+    {
+      "uuid": "8ddd578f-0c94-4c64-8c65-f083f291b266",
+      "name": "ElectronCall",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaWeb/ElectronCall.jl/blob/6a6d7ac81b2face9751ba11e6c42a72cecb659e7/README.md",
+      "blob": "5545c5406ad91c5afba68c9d0ff40929b8cbcf8a"
+    },
+    {
+      "uuid": "8e4506b2-5217-11ea-25a3-13470ffdf3d0",
+      "name": "PersistentHomologyTransfer",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/yossibokorbleile/PersistentHomologyTransfer.jl/blob/eb4bc71c1b454a1892fd401ed5188269904b72d4/README.md",
+      "blob": "ba3a3a111d1d4878feb1534ae6641d8d00671141"
+    },
+    {
+      "uuid": "8e8fbaf7-7f59-4fc2-a79e-38659cf7ebfe",
+      "name": "VLFeat",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/stemann/VLFeat.jl/blob/cf994d18ec66900de1027c46fbcd11c33a2bd004/README.md",
+      "blob": "0c1e044fc761ac07c080e32d5fa03cc0bf65b954"
+    },
+    {
+      "uuid": "8fa9ba82-4654-4ff3-8d17-47720d346ae3",
+      "name": "ForestMensuration",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaForests/ForestMensuration.jl/blob/f232420d4e0f9d74261cf82338df2c5dae6ed228/README.md",
+      "blob": "ddc81f143924efc17b33cc28cda7e8e234fc8822"
+    },
+    {
+      "uuid": "8faf48c0-8b73-11e9-0e63-2155955bfa4d",
+      "name": "NeuralNetDiffEq",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/NeuralNetDiffEq.jl/blob/c4f35b0c5e462a30e40af7305500aa8ecba7e1b8/README.md",
+      "blob": "3e0efa7a84245e2ec30e8b780439914230a58e62"
+    },
+    {
+      "uuid": "90b98b31-c194-4d1e-bfb5-0d4cb7418088",
+      "name": "QiskitIBMRuntimeC",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/Qiskit/QiskitIBMRuntime.jl/blob/18f98bcfa4b3da49542a8588455170588b75e391/README.md",
+      "blob": "27f01f27c6515217e5da18d8577b8ee30fa60178"
+    },
+    {
+      "uuid": "9279c0cf-0ddb-4a8a-93c9-19d312620a08",
+      "name": "Synchronizers",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/Synchronizers.jl/blob/eceefb9c66962e183de96d3978ed4d6eef9d9395/README.md",
+      "blob": "fe0cfe916016fc5b91fe5fa780ec4d91c237f168"
+    },
+    {
+      "uuid": "93b76a03-7250-4dc4-8ed3-ac920c1aa6e5",
+      "name": "MixFit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/euclaise/MixFit.jl/blob/aa3698b5c97e5a21641c76b2084c5aeb31cfe9b1/README.md",
+      "blob": "1f60d287bf39202bb88f7b4b4690cb9bed4adbe9"
+    },
+    {
+      "uuid": "943997de-97ed-46fb-843d-45d8ceac30b4",
+      "name": "IndexedStructVectors",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/Tortar/IndexedStructVectors.jl/blob/9a9062c7b41088f438782aa1eaef614aa7208c54/README.md",
+      "blob": "03bdf2882874a495fbd094f30fbd9a270c1e82db"
+    },
+    {
+      "uuid": "9598d6b2-89d7-11ea-0bed-b1104e2053b2",
+      "name": "DiscretePersistentHomologyTransform",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/yossibokorbleile/DiscretePersistentHomologyTransform.jl/blob/252da6e587e316e26ff265aedde83b77c98ce6f0/README.md",
+      "blob": "88016e20178cc7700842e92cd81c9494ec0ee822"
+    },
+    {
+      "uuid": "969b4477-8239-4824-a7ce-fb2a72cbc115",
+      "name": "Lints",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/FermiQC/Lints.jl/blob/5c8311780d77406708fa91eae16d905726280c43/README.md",
+      "blob": "a4db94512d7043568d454d55e38c17cadb29c121"
+    },
+    {
+      "uuid": "98ad42d3-8ce6-553d-ae41-509bd26b5557",
+      "name": "VisualDL",
+      "restored_1377zm": true,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "9c8d5c2c-3c1a-4b4e-9c0d-6c2b9d6b9e1f",
+      "name": "DFOTrustRegion",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/open-dfo/DFOTrustRegion.jl/blob/66d886290008f46b38516383625c771738f00c35/README.md",
+      "blob": "1f6c161b774861c7f8bdaa0f22ca152adb9a5bbd"
+    },
+    {
+      "uuid": "9ea4277c-da97-4c3a-afb0-537c066769de",
+      "name": "SnoopCompileAnalysis",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/timholy/SnoopCompile.jl.git",
+      "blob": "4da2bba11c854893d17f865597ad3a81bb8b228c"
+    },
+    {
+      "uuid": "9f7a259d-73a7-556d-a7a2-3eb122d3865b",
+      "name": "EcologicalNetworksPlots",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/PoisotLab/EcologicalNetworksPlots.jl/blob/19a99fed1eaee8ca3bf6e6d5fabeb411092e3708/README.md",
+      "blob": "e30ce9d1c0ea68e5c3036ff19fc1c3b2bac03e72"
+    },
+    {
+      "uuid": "a00f948b-584f-4068-8192-b9768bfe7837",
+      "name": "FiftyOneImageAnnotations",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/stemann/FiftyOneImageAnnotations.jl/blob/a4b9a8fa500832516baa1bad13687f7ea1b01fa7/README.md",
+      "blob": "72937df155293680c2401c1c360a6bdac8dafb62"
+    },
+    {
+      "uuid": "a05b3ec9-34a1-438a-b0a1-c0adb433119f",
+      "name": "SciMLVerbosity",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/SciMLLogging.jl/blob/a0c8a90c11c6158d410166891e8d8f2ecbf9255f/README.md",
+      "blob": "64aa031c000fae581f82f55279ef9ebbf68dcc02"
+    },
+    {
+      "uuid": "a108434f-6647-5a5d-ae94-d05b8175566d",
+      "name": "GradientBoosting",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/jayzuccarelli/GradientBoosting.jl/blob/0e870948e2cf647de1376d3735ec2ec94cd999d3/README.md",
+      "blob": "f629c77f5f075fb61423d4cdfcb2c9bde781d1f8"
+    },
+    {
+      "uuid": "a235858a-7fde-4a43-9af5-95134240a088",
+      "name": "ImpedanceSpectroscopy",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ValentinCordonnier/ImpedanceSpectroscopy.jl/blob/b9a120d7b052a56e3d060d71fc561261aa370e4f/README.md",
+      "blob": "d6a146dcc699732a9998da29d26f22ef67f7ab16"
+    },
+    {
+      "uuid": "a23dbe5c-0729-48bd-99f5-ede0f658dfcb",
+      "name": "ImageAnnotationsIO",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/stemann/ImageAnnotationsIO.jl/blob/41f4243cdc850d73b6b667b4dddbe9b2c2a88984/README.md",
+      "blob": "dfd81eb57c5a4b5046b1a9d72977e26056d4bc10"
+    },
+    {
+      "uuid": "a68b5a21-f429-434e-8bfa-46b447300aac",
+      "name": "ParetoSmooth",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/TuringLang/ParetoSmooth.jl/blob/f6d55f782a0b19ea8d0d74e328a2f4f1fd796b74/README.md",
+      "blob": "03cb60f6b6a084a30052616bf82fc3762941c198"
+    },
+    {
+      "uuid": "a75be94c-b780-496d-a8a9-0878b188d577",
+      "name": "GalacticOptim",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/GalacticOptim.jl/blob/525316094d1b088a19e1ff813432e3f6718d7c39/README.md",
+      "blob": "e82444aea5fb864ba4e208a91623b532a4441e7a"
+    },
+    {
+      "uuid": "a7647aa2-9cec-401b-a794-defb9118933d",
+      "name": "DiscriminativeCircuits",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Tractables/DiscriminativeCircuits.jl/blob/0bc379e6a22d66d09d57cafa322d2921df1acad3/README.md",
+      "blob": "d58cd813c36907eec8b93cbd95976f207ae2934d"
+    },
+    {
+      "uuid": "a7a66f33-e7b8-47af-b618-f9b5bea05f3d",
+      "name": "FiniteDifferenceMatrices",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaFewBody/FiniteDifferenceMatrices.jl/blob/6e5148f8e055d01346d0e8bdd083d229e2e3a318/README.md",
+      "blob": "ca33929f112dea720ad0f1a2028d147f521232d6"
+    },
+    {
+      "uuid": "a8a3bb05-6cc5-4342-abf6-5cc636bd2b35",
+      "name": "Kinematic1D",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/CliMA/Kinematic1D.jl/blob/eaa117c294b752b06771a668511f415c49251915/README.md",
+      "blob": "3c27353c4887165a1128e30f70874ca4d79dc4ab"
+    },
+    {
+      "uuid": "a9056882-1c2f-47b4-848d-dcb4a04f1994",
+      "name": "MRIsim",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/cncastillo/MRIsim.jl/blob/ef7a00eef5c13eb1a564601bd968f64388298dd8/README.md",
+      "blob": "cafe11e6703817ebf104d4696e6dddf99941c348"
+    },
+    {
+      "uuid": "aafdbc67-5cd5-409a-82a0-ebc47ac8091e",
+      "name": "ExplicitFluxLayers",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "urn:git:tree:6f46e437e15aa01da5db2bec9d2d85eb5142b9f8",
+      "blob": "c53f24a80d01ed365cbae599b8be83c15ceeedb7"
+    },
+    {
+      "uuid": "ab51a4a6-c8c3-4b1f-af31-4b52a21037df",
+      "name": "Flux2Lux",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/avik-pal/Lux.jl.git",
+      "blob": "30013a245cbfe354d9c81c074c8a4d7ac1eb2af6"
+    },
+    {
+      "uuid": "ac3229fe-d5a1-408c-bb3e-eb2e823c8c44",
+      "name": "CountableMagma",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/chakravala/CountableMagma.jl/blob/b542ee29ea585357a06b57e1c77046dc88c8d62d/README.md",
+      "blob": "2e85e3241bb53a9f5ca4fa6c64f5e5b6092fadde"
+    },
+    {
+      "uuid": "ace8185b-fa20-42f5-912d-1e850dbe6a09",
+      "name": "RadiativeTransfer",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/RadiativeTransfer/RadiativeTransfer.jl/blob/be4759d77a879d8efa70126f044db617e4fdc6a3/README.md",
+      "blob": "c7abe2f8d667a482e9f473b5adb033cfc8e0a872"
+    },
+    {
+      "uuid": "ad5dd64e-dea8-4d37-96e4-0049a8e21092",
+      "name": "DictionaryIndexing",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/kool7d/DictionaryIndexing.jl/blob/a8c4800aa9de0826862abaee92a7ba0a45377f6f/README.md",
+      "blob": "88aade98029326404520efc6e34487f3b05b1340"
+    },
+    {
+      "uuid": "adeb47b7-70bf-415a-bb24-c358563e873a",
+      "name": "BlockTriangularForm",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rayegun/BlockTriangularForm.jl/blob/348c145f62e9492f94b0d8c42ade92e15ba60f14/README.md",
+      "blob": "3028fc04fd4dd1712079e0ef95e2c01d1bf189c0"
+    },
+    {
+      "uuid": "ae1513eb-aba2-415b-9b88-80f66c7c7c76",
+      "name": "AeroMDAO",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/GodotMisogi/AeroMDAO.jl/blob/0ca9aa924f088cac59d04958eb5c6704b50feb18/README.md",
+      "blob": "25e5417aeaa97d2446912099919343e41067ba26"
+    },
+    {
+      "uuid": "b0860ef3-f78d-49a5-98b3-8176f82dbb49",
+      "name": "SignedDistanceFunction",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Jabelic-Works/SignedDistanceFunction.jl/blob/d56790f3f34cd362714b2d6c9ff24a9a1e486318/README.md",
+      "blob": "a9abe0dea534278fe9a65b7f6fd9f0c739cc4d33"
+    },
+    {
+      "uuid": "b0e84e9e-02e5-475e-ba3d-15d5a275d7bc",
+      "name": "ProgressMeterLogging",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/tkf/ProgressMeterLogging.jl/blob/307007b834461377caa2c83506bcac6c14c7c81b/README.md",
+      "blob": "2b22efd5e63c467e6b8d399d909bb6413869348a"
+    },
+    {
+      "uuid": "b3480ff6-a2af-506e-a6b8-61d160ca6532",
+      "name": "ShapesOfVariables",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/oschulz/ShapesOfVariables.jl/blob/edf92b966ff9e44000f865f7ede5d0937b94266f/README.md",
+      "blob": "01a97bb8b201f61d89e291345d1768c4af4d7a2c"
+    },
+    {
+      "uuid": "b4af267d-4eba-4511-994c-824ea3f473a1",
+      "name": "FresnelOptics",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/brianyjtai1994/FresnelOptics.jl/blob/20ce2ddf0160d1c2acdae72838bba1d530b27f0a/README.md",
+      "blob": "2d13e8c0726fd89ae595d08a9d0de82e35c5d20a"
+    },
+    {
+      "uuid": "b4be18c8-5d09-4dc7-9320-34e8e308bc8c",
+      "name": "WamIPEDensity",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Space-FALCON-Lab/WamIPEDensity.jl/blob/4a675a9ff0c85b1d893ef2b48a7c676ef4e7ce4f/README.md",
+      "blob": "306021875f421ea5ba05bf086cb68934c5560dc2"
+    },
+    {
+      "uuid": "b4be8cd2-ef9b-406c-8da0-f1f18fb2b05e",
+      "name": "DEMetropolis",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/GBarnsley/DEMetropolis.jl/blob/5300866500144cd2350d4ec8b4cd20f42d1a2f17/README.md",
+      "blob": "676f9f569bc59b38bfed44b1b2bdc86cd2f8c56b"
+    },
+    {
+      "uuid": "b54418be-38bf-423c-8dbb-66731efe0690",
+      "name": "SimpleHMM",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/yuja-liu/SimpleHMM.jl/blob/04b77fa64926f2ac6e90455f2d91c1d80e4ffb19/README.md",
+      "blob": "5f34b591a31f48ac77b49c885790a81781a4b1ec"
+    },
+    {
+      "uuid": "b6189060-daf9-4c28-845a-cc0984b81781",
+      "name": "AVSfldIO",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JeffFessler/AVSfldIO.jl.git",
+      "blob": "9a229602c011bc3387e98f8f1525c014be01be59"
+    },
+    {
+      "uuid": "b630d9fa-e28e-4980-896d-83ce5e2106b2",
+      "name": "CheapThreads",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaSIMD/CheapThreads.jl/blob/427f7ecdd37230091b698747683832dabbdfa302/README.md",
+      "blob": "12cdfdcfc0c3ebbc7d3e2b0b52fb8e3374547963"
+    },
+    {
+      "uuid": "b795de74-0e0b-491f-a34a-f5524d7c246d",
+      "name": "PhyloTools",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/shaul-pollak/PhyloTools.jl/blob/ee7311e066d69b7987df0fb23da56349ee3499a7/README.md",
+      "blob": "dc0a4ea9c7824af066db8ffa1ab8c92d50a7fe08"
+    },
+    {
+      "uuid": "b85f4697-e234-5449-a836-ec8e2f98b302",
+      "name": "SoftGlobalScope",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaLang/SoftGlobalScope.jl/blob/90bfe6f9a4cdf599cfdf135400ec60a5562e9be1/README.md",
+      "blob": "8e8f279d01e71320ad95f969ae89f4e718799e09"
+    },
+    {
+      "uuid": "b8ce4b42-e81b-4a39-a84a-67f74a9a16dd",
+      "name": "LinearMixingModels",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaGaussianProcesses/LinearMixingModels.jl/blob/51c8bf72e12bf8582fbad814d0cce3debf67f7a8/README.md",
+      "blob": "3bce11b17a75fe2d194b6a55c8ed43a360a69b15"
+    },
+    {
+      "uuid": "b8d349fb-717b-4aac-a9b1-e1da4219c631",
+      "name": "SimpleContainerGenerator",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaContainerization/SimpleContainerGenerator.jl/blob/bf7c13beafd950943144489771437370eeceb0a6/README.md",
+      "blob": "31a382a64bfe679c7b4b032f6f5053b6a649438b"
+    },
+    {
+      "uuid": "b92f0c32-5b7e-11e9-1d7b-238b2da8b0e6",
+      "name": "IndividualDisplacements",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaClimate/Drifters.jl/blob/411bb543f6d2e880fe0ce3213dd5ebfc3f493ca7/README.md",
+      "blob": "34fa9a451265bb3db7daad3794b5ccf62b921b62"
+    },
+    {
+      "uuid": "bcec86f5-ca56-4bff-b104-0763dbc0fc1b",
+      "name": "SemifieldAlgebra",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/lucasondel/SemifieldAlgebra.jl/blob/7296eb778d40dc752ba14b8dd58a457ad8d07748/README.md",
+      "blob": "660d6a3b7600b4027256264d5a028cd6a8296a97"
+    },
+    {
+      "uuid": "bdde6022-96f5-457e-ae5c-df64ce731513",
+      "name": "MallocArrays",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/LilithHafner/MallocArrays.jl/blob/0b6dbdc012e1058b2b64d0f94863eff4120def85/README.md",
+      "blob": "4d73e17e0f8ac14726efb90a7e0f08e46aeb97c1"
+    },
+    {
+      "uuid": "be429156-0856-4333-aa6d-b771e9de2f69",
+      "name": "CircuitModelZoo",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Tractables/CircuitModelZoo.jl/blob/ca172ef534652c84f6bb06e749dd18407f45d7ef/README.md",
+      "blob": "9ee10cab1673b7ee1bb0c20b86baa34e48974760"
+    },
+    {
+      "uuid": "be6fae49-30d2-4092-b236-0bef8b98bcec",
+      "name": "TimeParallel",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/giancarloantonucci/TimeParallel.jl/blob/34dcfc1a78e877521d1c26c2471a77b38fa5d0d9/README.md",
+      "blob": "082fb43e5971b58c45655cb9de1043dc07c17cb6"
+    },
+    {
+      "uuid": "bede0ec3-65cc-49cf-9d47-682ba1bc832a",
+      "name": "FluxTikz",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ldeso/FluxTikz.jl/blob/b9243f40de5ef8b596cddd09933b8ce8f2ffa7ad/README.md",
+      "blob": "ae3c3c205a10721b5b69008abc5a1705e1b22fb8"
+    },
+    {
+      "uuid": "bf80db26-2df5-4c23-a907-3a9ed30ce870",
+      "name": "GenFlux",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/probcomp/GenFlux.jl/blob/bf66d55d962d947271ad99a70346a38363c4992f/README.md",
+      "blob": "6733cd09683c72a574cfd16d8b57f16bfa4e124e"
+    },
+    {
+      "uuid": "bfc457fd-c171-5ab7-bd9e-d5dbfc242d63",
+      "name": "QDLDL",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/oxfordcontrol/QDLDL.jl/blob/9f5ed76cf88a117bd124a0c723d2fb992b766ba0/README.md",
+      "blob": "126d780e8bfc0cd24220b8d1626bbd0fa21b871b"
+    },
+    {
+      "uuid": "bfd54a76-f566-4979-8478-f7e03b9d19fb",
+      "name": "NCTSSoS",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/QuantumSOS/NCTSSoS.jl/blob/ddef615086b1bc49f2b8a90104a16f1fb308dde0/README.md",
+      "blob": "e07f10c381c40577690723527ac1172b12c3e337"
+    },
+    {
+      "uuid": "c37147bc-d8ce-4575-897d-76a03a2493f7",
+      "name": "GBPirate",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rayegun/GBPirate.jl/blob/08053a31141ccab1d603cc0872233e445eac4d61/README.md",
+      "blob": "62a9f460ccff62ed199a410bf9997d0920808442"
+    },
+    {
+      "uuid": "c4fd2470-c9f5-491f-b4e2-53b9059945a5",
+      "name": "SynchronicBallot",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/SynchronicBallot.jl/blob/fc1f10c33fa7719258650d52cabf40cd89ee9893/README.md",
+      "blob": "cec26cc45571b433ccdcbf7634dea860c012c972"
+    },
+    {
+      "uuid": "c5259379-ab45-534c-93f7-303bbb2cc12b",
+      "name": "DCCA",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/DCCA.jl/blob/d4556fdfb284cb491b04962fd8d6248688bfe0e0/README.md",
+      "blob": "7e572523725d773a209e5bb4d21c1e70b66c22cc"
+    },
+    {
+      "uuid": "c7efdb1c-7caa-4c7d-9b5e-9093f9323c7c",
+      "name": "HyperSparseMatrices",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rayegun/HyperSparseMatrices.jl/blob/d14ef8b26d0ae2cff49ef453aa485adab7bfc04d/README.md",
+      "blob": "f0423678334a2fdafe019185f235eb2d760c2725"
+    },
+    {
+      "uuid": "c894b116-72e5-5b58-be3c-e6d8d4ac2b12",
+      "name": "DiffEqJump",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/DiffEqJump.jl/blob/3e736d243e29458d5ba1266b67e57b87a275b61f/README.md",
+      "blob": "fd112f73ff4262e928e343df8f52f94dc300b24a"
+    },
+    {
+      "uuid": "cb937e20-20f2-4cea-8a28-54eef8bab285",
+      "name": "MLJJLBoost",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/xiaodaigh/MLJJLBoost.jl/blob/b265bc51dfb515c665a620571c6f0e5393eb018a/README.md",
+      "blob": "0c5a5036252a52bb1ed16a0da083cc6f5b7ff496"
+    },
+    {
+      "uuid": "cbb28e16-2113-4377-92c1-bba511c54513",
+      "name": "FreeSurfer",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/lincbrain/Fibers.jl/blob/d9afd1c735ce1e8715594938859fa604eba51890/README.md",
+      "blob": "719f8cbc40036b0cd3c7ae1558469f7664b20d64"
+    },
+    {
+      "uuid": "cd722a4f-8d55-446b-8550-a4aabc9151ab",
+      "name": "ExplainabilityMethods",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/adrhill/ExplainableAI.jl/blob/715c5a8cd704ff56c6452ab2bb7349a6732cde87/README.md",
+      "blob": "e361cb32f4723dd68da6fea50664be9f7f2d146c"
+    },
+    {
+      "uuid": "ce5ad29b-8b1a-4d19-a814-cc15ce7eccd1",
+      "name": "GeometryToolkit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/mirajcs/ParametricCurves.jl/blob/83a44492a790688a0378a26d7c5d02b85fb1234b/README.md",
+      "blob": "9315e490994c37c9e800a6eac1bbfb3e46d683dd"
+    },
+    {
+      "uuid": "ce82053c-fa70-4f37-af49-87ab44846bd9",
+      "name": "Timestream",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/klangner/Timestream.jl/blob/32fd5834101b946c96c9d1757ff031ee13dec379/README.md",
+      "blob": "4b40ce54fb126dca5c059fbf6ee7ae3781057039"
+    },
+    {
+      "uuid": "d0429bee-8297-4627-994a-9d0f4cf943a8",
+      "name": "CyScat",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rajraomichigan/CyScat.jl/blob/1ecdd8b827b7d494381242c0fcda50ae7a241e66/README.md",
+      "blob": "a523d9355512d261a73a6fdc4be11a6095944cfe"
+    },
+    {
+      "uuid": "d122d8d1-e425-46db-8770-26312790ade9",
+      "name": "PyBayesianInference",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/BGN-for-ASNA/PyBayesianInference.jl/blob/42cc038907c6277bc1d3ccb5137d3e73a403dc4c/README.md",
+      "blob": "b38e6e77616578546127b986b34086591fc97003"
+    },
+    {
+      "uuid": "d1dd7d07-e5c2-418a-8652-e20add45d312",
+      "name": "SurvivalAnalysis",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/vollmersj/SurvivalAnalysis.jl/blob/a0332d5b12542acb6a7d0ea3ee1d26701316e3bb/README.md",
+      "blob": "d25ce17dad153d25aa7b3700ff4af0bf1f2f974d"
+    },
+    {
+      "uuid": "d3690ab3-6367-44d6-ab08-b07ed981380e",
+      "name": "BZMeshes",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/numericalEFT/BZMeshes.jl/blob/14c1481b02c049eeb36147dc572bdfeb06a70e97/README.md",
+      "blob": "2bdc9a51fe5da6f179acec39ce65802ed1ec0b32"
+    },
+    {
+      "uuid": "d3f0555b-2bad-4562-9b77-2c235c75f977",
+      "name": "AhoCorasick",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/wparedes17/AhoCorasick.jl/blob/5cb7492e372307f2d87377174d24ccf653366b77/README.md",
+      "blob": "425c55d33ea60022cc7a8eebbc4767bad609ee42"
+    },
+    {
+      "uuid": "d4083892-cce6-48ab-a9ff-eaff78e11314",
+      "name": "Hadleyverse",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/xiaodaigh/Hadleyverse.jl/blob/d1bf6e9b526e4a6841343d21affbf7189e940b3a/README.md",
+      "blob": "99db1a5ffdce1f7fd64814ef3ccf484daa0c580f"
+    },
+    {
+      "uuid": "d7e99b2f-e7f3-4d9e-9f01-2338fc023ad3",
+      "name": "Yields",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaActuary/Yields.jl/blob/e9b32dd52b7cf9ec77edbe0bb7993e71c56132d7/README.md",
+      "blob": "51aec07a1591370e72d04a2ca260e4191eabd9fe"
+    },
+    {
+      "uuid": "d871067b-d151-416a-b662-b20fedbe94b9",
+      "name": "MultiOrbitalTightBinding",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/keyuzeng1/MultiOrbitalTightBinding.jl/blob/053bc378ba9cf01e48c6c4ce5c7baac934260b14/README.md",
+      "blob": "1a8345de2662dd8a63e15542e841bb4c9d59ea00"
+    },
+    {
+      "uuid": "d8f48be2-8af9-45f0-b400-11a6372d221d",
+      "name": "Multiplexers",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/Multiplexers.jl/blob/b9f687033252bc255853cf1cba35676a2179a936/README.md",
+      "blob": "1271552ec296c879f9d7dd4bf327f2f68e5c529d"
+    },
+    {
+      "uuid": "d939df8b-32bd-4754-9006-1ae460420eb6",
+      "name": "ForecastBaselines",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/epiforecasts/ForecastBaselines.jl/blob/d09b942647367c7f0e5de0295fc657ab6d9498ea/README.md",
+      "blob": "a91950a93ba0e516653c33d5f67b58db2ab6cffa"
+    },
+    {
+      "uuid": "d9585174-0cde-43e1-8c7d-10e3f89dfe41",
+      "name": "GeoDynamo",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/SpectralFluid/GeoDynamo.jl/blob/d701cceaf25106b9db4c7f8a0d417161a243387b/README.md",
+      "blob": "86be40290f10a0e411a1b55e892ee77169bed274"
+    },
+    {
+      "uuid": "db474457-f03d-4fd7-b196-5f323c96c803",
+      "name": "AbstractPDEInterfaces",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/vpuri3/AbstractPDEInterfaces.jl/blob/b84e88b125127555990963a2730923880789740c/README.md",
+      "blob": "eff98ca524232fbe7917bf08907171fccc292b49"
+    },
+    {
+      "uuid": "df9aafbb-e545-4464-854d-5d08b36f846c",
+      "name": "Tractography",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/cronos-inria/Tractography.jl/blob/084d6298dbedf32fc4bfd374b6eaf4dac5937211/README.md",
+      "blob": "896e5cc41343f3af27b55aedab08b5529afeb421"
+    },
+    {
+      "uuid": "e07ba8b4-499e-4f54-a885-af58260c741f",
+      "name": "MacroEnergySystemsScaling",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/macroenergy/MacroEnergySystemsScaling.jl/blob/98aded7ea110bbac72f25a25beeface3c5fda07a/README.md",
+      "blob": "5c2264315703b73d7291c5c7733f99e73a50b813"
+    },
+    {
+      "uuid": "e1d8bfa7-c465-446a-84b9-451470f6e76c",
+      "name": "LearningToOptimize",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/LearningToOptimize/LearningToOptimize.jl/blob/3187e789cab8f83d65c45c4ef5f55fa762afc780/README.md",
+      "blob": "4600c381a6aefec444c7c92e4b4ca627808ab11d"
+    },
+    {
+      "uuid": "e1fe445b-aa65-4df4-81c1-2041507f0fd4",
+      "name": "NativeFileDialog",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaGraphics/NativeFileDialog.jl/blob/e67c696ea012b13473b2fcb69220c8adaac3c07d/README.md",
+      "blob": "750d3f5b8cdd109fb94592042c10925e05542147"
+    },
+    {
+      "uuid": "e24f45a5-4790-5a38-8b2c-33d770a4e70f",
+      "name": "InverseLaplace",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaMath/InverseLaplace.jl/blob/7811acf15e0d3e412d7efd17bb817697c91cb2fd/README.md",
+      "blob": "122d82298a4044cf8209cdfc76b0b29fd06b96eb"
+    },
+    {
+      "uuid": "e25cca7e-83ef-51fa-be6c-dfe2a3123128",
+      "name": "FDM",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/invenia/FDM.jl/blob/574136a76fbc9182fe8e5195b4a17acd686732b0/README.md",
+      "blob": "b5b4ac1a35f008baad19558120d82b10b86cb725"
+    },
+    {
+      "uuid": "e4421f97-9838-4fd0-9fa5-94f11373bf78",
+      "name": "Giac",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaGiac/Giac.jl/blob/2cf27d6d357657b6c1de52cecf3cd9c757cd6c4d/README.md",
+      "blob": "0c790538b108d634dce80e79ca8848c21bdba720"
+    },
+    {
+      "uuid": "e586a49d-aa29-4ce5-8f91-fa4f824367bd",
+      "name": "ElasticsearchClient",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/LarsWl/ElasticsearchClient.jl/blob/c7ca1b777d4a857f31dbc7300673914c35597eb5/README.md",
+      "blob": "c9a78929e97ae0fb89a7b5d7073ee7cf68ac8bf3"
+    },
+    {
+      "uuid": "e5870fb4-0785-4c2b-93f1-21089c9623d1",
+      "name": "PoliSpectralTools",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/avilarenan/PoliSpectralTools.jl/blob/706eb2e812a8e39a5a6ad346a4b81f9917ac3917/README.md",
+      "blob": "2ae300cfd8ad73a69864738714f28e898667d364"
+    },
+    {
+      "uuid": "e6005643-8f00-58df-85c5-7d93a3520d70",
+      "name": "GeoArrayOps",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/Deltares/Geomorphometry.jl/blob/2f516cb14943e575d25abf09745ce159cfcb6c28/README.md",
+      "blob": "929756c6067dd5ffedc89854c9d1222306b42bc1"
+    },
+    {
+      "uuid": "e67a2193-b68a-469d-be77-24baf3975c82",
+      "name": "ApproximateVI",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/ngiann/GaussianVariationalInference.jl/blob/204c04f1e7f5c44765fda3f512df437c7bb95b17/README.md",
+      "blob": "34e9adb2eae03c6fec38425c55a0c407acc6440d"
+    },
+    {
+      "uuid": "e804a123-63fa-4b55-87b9-d771b4a5c602",
+      "name": "SDPCSolver",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/FishboneChiang/SDPJSolver.jl/blob/51f363b5103a9b89ed1f341f157ef12a97f89e1c/README.md",
+      "blob": "3f87f98b635fea12e2224a2462b44785628fd595"
+    },
+    {
+      "uuid": "e840c479-728b-4aa1-8e51-d6f149480f58",
+      "name": "TwiliteTimeline",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/MrDataPsycho/TwiliteTimeline.jl/blob/36d04619ffac0c4b1afe8f2f4a47691c092b0fd5/README.md",
+      "blob": "e5ac2d902722185e9ac4f86a919f59e9dafcd7dc"
+    },
+    {
+      "uuid": "e9177fbf-8fde-426c-9425-4eed0f22262a",
+      "name": "StorageOrders",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/rayegun/StorageOrders.jl/blob/6b9a4ff3d4e6c357462605f615891f6a00d028f9/README.md",
+      "blob": "81675161165dbd356ed40a1917260965b46eda57"
+    },
+    {
+      "uuid": "e990187e-78db-4ef6-b01c-c671a8d7225b",
+      "name": "ThinFilmsTools",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaPhysics/ThinFilmsTools.jl/blob/5f18a5f71f7848f8b36edf706a27cc4b4b23930f/README.md",
+      "blob": "bc1a6f41e18b9f83f6e601fcedd8272e2b3eaba1"
+    },
+    {
+      "uuid": "e9c4abe8-3893-4664-acb8-58f49d1e9fc0",
+      "name": "FFTInterpolations",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/roflmaostc/FFTInterpolations.jl/blob/aa7b17e2efd9fa66ea1f7d80774c1b4d2ec40386/README.md",
+      "blob": "29db7782a73f0d0ba74b4cb9b3a4f35a4cac9d28"
+    },
+    {
+      "uuid": "eb300fae-53e8-50a0-950c-e21f52c2b7e0",
+      "name": "DiffEqBiological",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/DiffEqBiological.jl/blob/cdd9606070250a0e571d0a80f26d5458ba4d460d/README.md",
+      "blob": "906e0c04eee9cad6554dfb569279a7ca89148d8f"
+    },
+    {
+      "uuid": "ec3bce20-3e4b-4d8a-a801-89defc82be1c",
+      "name": "GeometricMultigrid",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/WaterLily-jl/GeometricMultigrid.jl/blob/ca65979762babfb705491545f599efa69dcf925d/README.md",
+      "blob": "6433a03de4bb974431cb298432eebbb447880e21"
+    },
+    {
+      "uuid": "ed01d8cd-4d21-5b2a-85b4-cc3bdc58bad4",
+      "name": "Sobol",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaMath/Sobol.jl/blob/c108557e9c14cae2f99e7e045ffeee16037dcab8/README.md",
+      "blob": "fe9c3daaac297446f372014825a50f336743d60c"
+    },
+    {
+      "uuid": "ed8b4348-a40e-11e9-0eb8-b76d3f7c2c42",
+      "name": "MatrixCompletion",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/bethandtownes/MatrixCompletion.jl/blob/2be189f78c7230bd8984b4bb196ea353cd6250c7/README.md",
+      "blob": "11d87ec5dbe241f57efd111ff027d1fedf5fb2f1"
+    },
+    {
+      "uuid": "ed8fcbec-b94c-44b6-89df-898894ad9591",
+      "name": "Entropies",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/ComplexityMeasures.jl/blob/02fbdcc9be549464fff2c080ce3f1ee547b61939/README.md",
+      "blob": "a57581ce42c64523b32e34168ca76b6bd3721d51"
+    },
+    {
+      "uuid": "ee77041e-65ec-469d-b516-892ca52996d6",
+      "name": "SecureIO",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JanisErdmanis/SecureIO.jl/blob/68cdf641a6da0f4ef39301f880c3fbbe89a4369b/README.md",
+      "blob": "9983cffce0bb5aa3f2eadac71e83715b468077b2"
+    },
+    {
+      "uuid": "ef61062a-5684-51dc-bb67-a0fcdec5c97d",
+      "name": "DiffEqUncertainty",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/SciML/DiffEqUncertainty.jl/blob/4afa2d6933fba628440f80ec7c07a2d7f103813b/README.md",
+      "blob": "a4e9a6a064c76bf333d41f0bddf30117009b307e"
+    },
+    {
+      "uuid": "ef79a3d2-ae9f-5cd2-ab61-e13847810a6e",
+      "name": "IteratorSampling",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/JuliaDynamics/StreamSampling.jl/blob/7c63f6a7eb2143afa3a39c4e608f3d6bcb8bfd6a/README.md",
+      "blob": "90e35dbe2092a203d4dd7e3a5d3e6f7b7deb6b85"
+    },
+    {
+      "uuid": "f03a62fe-f8ab-5b77-a061-bb599b765229",
+      "name": "EcologicalNetworks",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/PoisotLab/EcologicalNetworks.jl/blob/7cfed0afc65111e6a616b98157ddf897483c4095/README.md",
+      "blob": "4de73f215457196c18cfa03a5b63e9dadac8222a"
+    },
+    {
+      "uuid": "f34a0dec-cdff-52ca-a698-8a683c311173",
+      "name": "ClustForOpt",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/holgerteichgraeber/ClustForOpt.jl/blob/ed180c092485ef11fa0ebb589926e52e5af3d44f/README.md",
+      "blob": "37ba08dcfc0a9afb63eb36e68d2a82c1228eb0cd"
+    },
+    {
+      "uuid": "f39326b1-4895-4d66-8554-3d921b72def4",
+      "name": "Indicomb",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/JuliaHEP/Indicomb.jl/blob/375eb4f743519f14d0839a641d0c6264a3a4857f/README.md",
+      "blob": "bcdaf4168ee4837234c4f48873e429d4a2ff0e64"
+    },
+    {
+      "uuid": "f4798e02-a7e0-47f5-a571-12dd775704d3",
+      "name": "MRFingerprintingRecon",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/MagneticResonanceImaging/MRISubspaceRecon.jl/blob/17e2a44d19e94e4c3783fbb603892839234e7cd6/README.md",
+      "blob": "8764f6cf48dc7c65529bb4ee6666b5c6d3dd2dea"
+    },
+    {
+      "uuid": "f5116226-a574-5b1a-a4a4-91edc520f498",
+      "name": "CategoricalTimeSeries",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/CategoricalTimeSeries.jl/blob/1425bb49f93fac98c75fd27e34e0a4596a4256a7/README.md",
+      "blob": "96106fff4b96f0a9b25a242f87d66054893d15ca"
+    },
+    {
+      "uuid": "fb18ad0a-c577-441c-b4b0-b42a431f6d4f",
+      "name": "NumericalAnalysis",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ZhouZhuofei/NumericalAnalysis.jl/blob/1e4926d6968fa72cc6ba102ad04052a77044351a/README.md",
+      "blob": "d5a16c9e316cc8513ffe513c638ac1a4b73b0ad2"
+    },
+    {
+      "uuid": "fb59780d-f43e-4e99-95bf-76de9f0a287a",
+      "name": "Osnaps",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/brianyjtai1994/Osnaps.jl/blob/85f82b9c80d5acd0a2d3af07e5786ebc2dbad4d9/README.md",
+      "blob": "1e0337aa6d3fe901838291c0065020272c0eb773"
+    },
+    {
+      "uuid": "fe99531a-0285-52ab-9c44-55b4da1c0c9c",
+      "name": "UnsteadyFlowSolvers",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/KiranUofG/UnsteadyFlowSolvers.jl/blob/11b8381a513b93fec24e83a5272020f96a03f53b/README.md",
+      "blob": "63ba454ee7a54dddfde74eae474f44241ca61f9b"
+    },
+    {
+      "uuid": "ff710082-a9bc-57f3-81b5-980fc0acaaef",
+      "name": "SpectralEnvelope",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/CNelias/SpectralEnvelope.jl/blob/5f2c9d4107d555af551aa27bed85e4b422482930/README.md",
+      "blob": "b015bfdcbb89935249f16ca048892385d31da5d4"
+    },
+    {
+      "uuid": "ff88e13d-0366-4369-baeb-7c3fb86ee06b",
+      "name": "OceanLight",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/haoboatlab/OceanLight.jl/blob/4e99228d33b03d6643795c1f753652eebb56002d/README.md",
+      "blob": "e2fecf1722e3048b2c121812646b03a57cb0196f"
+    },
+    {
+      "uuid": "b681f84e-bd48-4deb-8595-d3e0ff1e4a55",
+      "name": "KuMo",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/iijlab/KuMo.jl/blob/39f6bfd3fae21279c33ae1b5d61754d660ec2a34/README.md",
+      "blob": "52183c17729045f512dd83f03a0274f19fe9b177"
+    },
+    {
+      "uuid": "fd9b415b-e710-4e2a-b407-cba023081494",
+      "name": "ITensorQuantumOperatorDefinitions",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/ITensor/ITensorQuantumOperatorDefinitions.jl/blob/c04f2fc7fb26d60e04cf8dd33ae145a5b9ee6667/README.md",
+      "blob": "88b3f11301146fcf719981980543bd77a170fdc8"
+    },
+    {
+      "uuid": "f9835f47-1a1b-453b-a349-634eab6395af",
+      "name": "Blip",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/spm/Scope.jl/blob/4df05574ddf1ebc8aa2cc0d14d78e54000d6f5fb/README.md",
+      "blob": "02ada7ac80870749415fa527123136c76ebbbc69"
+    },
+    {
+      "uuid": "ec50b518-6c18-4c34-be22-4983b883f12d",
+      "name": "DocumenterResolveXRefInMainPrototype",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/goerz-testing/DocumenterResolveXRefInMainPrototype.jl/blob/9284e3b50be83fdf89caa648b71e45dd0e3fae0a/README.md",
+      "blob": "e497e2520ae42e7806af33958797b40378797a68"
+    },
+    {
+      "uuid": "f583effd-a810-4e6b-b1e2-2b4349a685d7",
+      "name": "Pyrometers",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/Manarom/Pyrometers.jl/blob/a306ebb06d57e66596ee35dddcc5eb2dc8388af2/README.md",
+      "blob": "2c1bdaa33ba119406623c5292934711c95477a0b"
+    },
+    {
+      "uuid": "021020d5-7125-488f-a684-9e3366e41e56",
+      "name": "ONIONop",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/MurrellGroup/ONIONop.jl/blob/d3005f9bce9c398cfc5f211c68edb799a63fd71a/README.md",
+      "blob": "59fec8b42826b4a7753d093a658cc866552d2812"
+    },
+    {
+      "uuid": "23000632-8e99-4af6-adcc-f1f915ea3706",
+      "name": "PLEXOS2PRAS",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/PLEXOS2PRAS.jl/blob/403f6259469775854f03c5e08776cc7fbeb88416/README.md",
+      "blob": "e68b96a48868aeac9907133a31cef1bf1b7f0fda"
+    },
+    {
+      "uuid": "6efe0701-2f91-426f-b5bc-775d0f65f0c7",
+      "name": "EMISCompetitiveEquilibrium",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/EMISCompetitiveEquilibrium.jl/blob/25e59e33f0159f67bbc915268c7cace939b3a2df/README.md",
+      "blob": "ebd53a97d9d51cea8710bfb63e8e53e54a837186"
+    },
+    {
+      "uuid": "b5ddb534-8618-11e9-23a2-3523bd004218",
+      "name": "PRASBase",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/PRASBase.jl/blob/7e892bc39f1043b13fe78e15dd6f9d83274bed1f/README.md",
+      "blob": "58dede6741e524ca49ed0d46abbbb023e00ad872"
+    },
+    {
+      "uuid": "b97c8023-bc39-41d0-bb4b-e7a449f58af0",
+      "name": "EMISApproximateEquilibrium",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/EMISApproximateEquilibrium.jl/blob/a94ec58e812496cec3cb40bdb84b14229c1b6440/README.md",
+      "blob": "e2853aca6f62605fdb746a9902c1ce32f7dabb03"
+    },
+    {
+      "uuid": "e9572c70-259d-42a9-812a-bf29f717e3f1",
+      "name": "CapacityCredit",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/CapacityCredit.jl/blob/91da64ebb97381ece252a29507a0acde2408bc08/README.md",
+      "blob": "a464d01e5990f43e1f71439522e2b35ec0916453"
+    },
+    {
+      "uuid": "f1bff6d7-bd5f-4f25-88ac-02781f2d51b7",
+      "name": "ResourceAdequacy",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/NatLabRockies/ResourceAdequacy.jl/blob/36dea781cf11a2e37e58b6ce6f274887642c967e/README.md",
+      "blob": "61e2bb742a2a81129dd5327183fc64a7fb3a56a4"
+    },
+    {
+      "uuid": "001e48cb-5a1e-4e3c-a5d4-cdc3aa14f3de",
+      "name": "BalanceOfPlantSurrogate",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ProjectTorreyPines/BalanceOfPlantSurrogate.jl/blob/aa5c47e40c36b99e0831139f3ebfc62b9268a039/README.md",
+      "blob": "600ec0def2a9a7afc37963076c5722e644fc85d9"
+    },
+    {
+      "uuid": "081d0416-0f87-42c0-8034-5895805e76d8",
+      "name": "NEO",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ProjectTorreyPines/archived__NEO.jl/blob/55a21e1f800e3604e591da929a70f21bc5c1e190/README.md",
+      "blob": "81df1b1003bc1b7d08bd6f46d82f830fb11e3a64"
+    },
+    {
+      "uuid": "c8e4ee58-0bec-4a6a-b552-9dd24d6374ac",
+      "name": "FuseUtils",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ProjectTorreyPines/archived__FuseUtils.jl/blob/24b181d50dfe6bb2a4e28b97eca7af550b15ce27/README.md",
+      "blob": "beac822d7960dd2da36105df4e87b30119a86622"
+    },
+    {
+      "uuid": "d40c7a0e-b328-4954-9d8e-c203ade7593f",
+      "name": "XSteamTP",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/ProjectTorreyPines/archived__XSteamTP.jl/blob/f7b99d187c7e08b60650e51120bbcb2c7d748204/README.md",
+      "blob": "b427615e046da3c0891690578f670b18ff9a5e68"
+    },
+    {
+      "uuid": "d8db6f1b-e564-4c04-bba3-ef399f78c070",
+      "name": "SD4SOLPS",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/ProjectTorreyPines/SD4SOLPS.jl/blob/76b4e8c606559f1cfe6ff77716baf9e3b0c7be23/README.md",
+      "blob": "acc9dc92da2de2aca5786fb92703ab581feeb1ef"
+    },
+    {
+      "uuid": "e356478e-5a30-45f6-9775-70cc66e4fbd4",
+      "name": "FXP",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/ProjectTorreyPines/FXP.jl/blob/12b8a5b99590380181fcb367d4888bb5fb045c42/README.md",
+      "blob": "71037266b956d5576810a916dc548523c19b6b5a"
+    },
+    {
+      "uuid": "c0255960-7260-4633-99d4-7bed684710f8",
+      "name": "PollisExcel",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/Trumpingtons/PollisExcel.jl/blob/acb66b73490999662f8cf80dafd8b3c6ac87f679/README.md",
+      "blob": "24a9d6620f2f25091c9b74e635d99c81a62f1b42"
+    },
+    {
+      "uuid": "02d326e5-d3c8-4335-9f2f-3aadd41f742a",
+      "name": "TestPackage",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/carstenbauer/TestPackage.jl/blob/87fddf746c442412969583211638ac0cd3625499/README.md",
+      "blob": "2f5e72873e58814c3b159b0eb796ae49572f7033"
+    },
+    {
+      "uuid": "6d5420a0-b2b7-11e9-1bca-bb37ee9b6c2a",
+      "name": "LatPhysPlottingPlots",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/carstenbauer/LatPhysPlottingPlots.jl/blob/119e1779e96860c430beb81243e58d97075b02ab/README.md",
+      "blob": "ee3fc4d32de7189ad21f5b62bc0fbe4267ecfe12"
+    },
+    {
+      "uuid": "15489a28-470a-4c47-be98-4174d0f03947",
+      "name": "GriddedFunctions",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/joschakrug/GriddedFunctions.jl/blob/e57fdc887237cae1640eb1a48aa4cb82830b9d8b/README.md",
+      "blob": "4eee88c33fd09ed3c36495c4fddaa17d5cb6da36"
+    },
+    {
+      "uuid": "31c4d4ac-5a00-4604-9840-19cb78338d47",
+      "name": "ValueFunctions",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/joschakrug/ValueFunctions.jl/blob/d9c833bcd696f3da4539865d6548dbabd915ea75/README.md",
+      "blob": "2f9dca90b8982b32a5fe1ae11dafb8ecf6dbc6f2"
+    },
+    {
+      "uuid": "4ea64cfa-c44d-4300-a3f2-26305d84e88b",
+      "name": "OnlineResamplers",
+      "restored_1377zm": false,
+      "disposition": "suppressed",
+      "source": null,
+      "blob": null
+    },
+    {
+      "uuid": "13b54a02-2f9f-4836-8d63-2896159f488f",
+      "name": "ImportMacros",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/fredrikekre/ImportMacros.jl/blob/112908f3fc0d27ef93c4e3ef5f06d181aa891f38/README.md",
+      "blob": "ae307b76e79cc4efa5eaaead6d676da620137481"
+    },
+    {
+      "uuid": "bfa31696-7586-4689-9387-6c23d6d4ad35",
+      "name": "HMMRBM",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/gfayebedrin/HMMRBM.jl/blob/327c10d931e348f94d830ca18d27e759913a2c59/README.md",
+      "blob": "22a5856bcfe0f1de6173f8cb5f575569fed7235f"
+    },
+    {
+      "uuid": "07025e9e-5a27-4179-b043-88080b1ee239",
+      "name": "RouteSlopeDistance",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/hustf/RouteSlopeDistance.jl/blob/38dfe57d55ce9323e993ce90252494161e6988ee/README.md",
+      "blob": "d41ea452ad9acb5e699944cec3c179998923d766"
+    },
+    {
+      "uuid": "7642852e-7f09-11e9-134e-0940411082b6",
+      "name": "Legendre",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/jmert/Legendre.jl/blob/74d2d37de5ab92074504a0a10de6e8a212fa9094/README.md",
+      "blob": "e5d270d8ddb21a15ba878ccfcb6e7fb3c1df5222"
+    },
+    {
+      "uuid": "8e77ad14-ffa2-4383-ba63-9109f971d658",
+      "name": "PlautBeamFiniteElement",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/RunToSolve/PlautBeamFiniteElement.jl/blob/5134cfb07e986f7d836f7e0f4f193a94341adf60/README.md",
+      "blob": "d1a9057df37dccbae9c53eb0b60dfb3f6dde3dfe"
+    },
+    {
+      "uuid": "a0750c5e-ed94-4724-bdb6-51a58ed81540",
+      "name": "MarkoJIT",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/runtosolve/MarkoJIT.jl/blob/0117237e8928fd67448663bdf4df33080d3a4ac5/README.md",
+      "blob": "8119d0c3eb6c8a02c887e47e1b10ba3937844187"
+    },
+    {
+      "uuid": "d0ffc639-4e6f-47d5-8eab-0368fa958583",
+      "name": "DirectImages",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/sefffal/DirectImages.jl/blob/b0620d3b2db5ad4978bad13dee29ca92cd207bad/README.md",
+      "blob": "f0f54c141c9db88c7e16c21e078805c2a18ef034"
+    },
+    {
+      "uuid": "163584a9-52e1-4a4e-9262-a8c2d5456af4",
+      "name": "SpinePeriods",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/spine-tools/SpinePeriods.jl/blob/71e142843dcbbaffe3680ba0b8c604455c06c504/README.md",
+      "blob": "a8b1865b0628d484b88af3c20e26c891244ddaee"
+    },
+    {
+      "uuid": "4f49dcd8-3c92-4c49-9c92-5589c1fd49ac",
+      "name": "XtallographyUtils",
+      "restored_1377zm": false,
+      "disposition": "checked_release",
+      "source": "https://github.com/velexi-research/Xtallography.jl/blob/ddf9937a7ee7cf30ae6e7422372fab9548017871/README.md",
+      "blob": "a297443c9b131f546f94ef1907c26f8bb72cb15a"
+    },
+    {
+      "uuid": "1e0c10db-9dfd-41b5-960d-8ba3bcdd4521",
+      "name": "NRG",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/angkunwu/NRG.jl/blob/270286f30acc746d3437d871b280a31df8f1d86a/README.md",
+      "blob": "1e4d57523c16a5b76f296db4abadf59ef4f42a79"
+    },
+    {
+      "uuid": "fb9f5a76-33a9-4170-a29d-c7447c215bd7",
+      "name": "FrequencyDriftRateTransforms",
+      "restored_1377zm": true,
+      "disposition": "unchanged_exact",
+      "source": "https://github.com/david-macmahon/FrequencyDriftRateTransforms.jl/blob/f939ffc8040e61684f8d9ae315af281accebd66a/README.md",
+      "blob": "f9c78bcefe29233b2fb91d8fad3c1fb418006072"
+    },
+    {
+      "uuid": "dce9cb67-2d69-4dbd-b3f2-02d6a32bde18",
+      "name": "DopplerDriftSearchPipelineOutputs",
+      "restored_1377zm": true,
+      "disposition": "checked_release",
+      "source": "https://github.com/david-macmahon/DopplerDriftSearchPipelineOutputs.jl/blob/684348f0fb67a1cce55b980acf9d14bde9185559/README.md",
+      "blob": "3b40c14bfea273bebd791b662a9de65ca2ba653c"
+    }
+  ]
+}

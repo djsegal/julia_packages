@@ -1,6 +1,6 @@
 <p id="notice"><%= notice %></p>
 
-<% content_for :page_title, @user.name %>
+<% content_for :page_title, @user.display_name %>
 
 <%= render partial: 'layouts/index_javascript' %>
 
@@ -20,10 +20,10 @@
       <div class="flex items-center gap-4">
         <%= render "avatar", user: @user, namespace: @namespace_url, size: "h-16 w-16" %>
         <div class="min-w-0">
-          <h1 class="break-words text-xl font-medium text-gray-900"><%= @user.name %></h1>
+          <h1 class="break-words text-xl font-medium text-gray-900"><%= @user.display_name %></h1>
           <p class="mt-1 text-sm text-gray-700">
             <% year = @user.packages.minimum(:created)&.year %>
-            <%= pluralize(@verified_package_count, "verified package") %><%= " · first repository in #{year}" if year %>
+            <%= pluralize(@verified_package_count, "verified package") %><%= " · first repository in #{year}" if year && !@user.unattributed? %>
           </p>
           <%= link_to "Forge namespace", @namespace_url, class: "mt-1 inline-block text-sm text-indigo-700 underline" if @namespace_url %>
         </div>
@@ -34,7 +34,7 @@
 
       <%= render partial: 'layouts/index_tabs', locals: { cur_path: :usr_path, cur_id: @user.slug } %>
 
-      <%= render partial: 'layouts/index_list', locals: { package_header: "Namespace" } %>
+      <%= render partial: 'layouts/index_list', locals: { package_header: ("Namespace" unless @user.unattributed?) } %>
 
       <div id="div_next_link">
         <%= render partial: 'layouts/next_link' %>

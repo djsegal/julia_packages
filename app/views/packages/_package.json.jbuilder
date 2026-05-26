@@ -8,5 +8,5 @@ end
 if (manual = package.stdlib_match)
   json.match_evidence manual
 elsif (passage = @search_passages&.[](package.try(:search_passage_id)))
-  json.match_evidence passage.evidence
+  json.match_evidence passage.evidence(reviewed_task_ids: @reviewed_search_passage_ids)
 end

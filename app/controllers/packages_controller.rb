@@ -29,6 +29,8 @@ class PackagesController < ApplicationController
     if @alias_requested
       redirect_to pkg_path(@package, format: params[:format], params: request.query_parameters),
                   status: :moved_permanently
+    elsif request.format.html?
+      @package_feeds = PackageFeeds.read(catalog_receipt["catalog_sha256"], @package.uuid)
     end
   end
 

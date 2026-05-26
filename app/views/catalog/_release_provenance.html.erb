@@ -5,7 +5,7 @@
   <% end %>
   <% observations.each do |observation| %>
     <div class="mt-3 border-t border-list-divider pt-3 text-sm">
-      <% stamp = Time.iso8601(observation.fetch("observed_at")).utc %>
+      <% stamp = Time.iso8601(observation["source_observed_at"] || observation.fetch("observed_at")).utc %>
       <% if observation["status"] == "verified_exact_tree" %>
         <% label = { "verified_bare_mirror" => "Verified local mirror tree",
                      "verified_public_archive" => "Verified package-server archive" }.fetch(observation["acquisition"], "Verified cached source archive") %>
@@ -13,12 +13,21 @@
                        observation["source"], class: "text-indigo-700 underline" %> ·
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
         <p class="mt-1 break-all">Source archive SHA-256 <code><%= observation["archive_sha256"] %></code></p>
+        <% if observation["archive_codec"] == "zstd" %>
+          <p class="mt-1">Zstandard archive · <%= number_with_delimiter(observation["archive_bytes"]) %> wire bytes ·
+            <%= number_with_delimiter(observation["archive_tar_bytes"]) %> expanded tar bytes</p>
+        <% end %>
         <% if observation["package_server_outcome"] == "http_404" %>
           <p class="mt-1">Package-server observation returned HTTP 404.</p>
         <% end %>
-      <% elsif %w[http_404 compressed_size_limit].include?(observation["status"]) %>
-        <p><%= observation["status"] == "http_404" ? "Package-server observation returned HTTP 404." : "Package-server response exceeded the compressed archive limit." %>
-          <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
+      <% elsif (failure = { "http_404" => "Package-server observation returned HTTP 404.",
+                           "compressed_size_limit" => "Package-server response exceeded the compressed archive limit.",
+                           "uncompressed_size_limit" => "Archive exceeded the expanded size limit.",
+                           "member_limit" => "Archive exceeded the file count limit.",
+                           "unsupported_member" => "Archive contains an unsupported file type." }[observation["status"]]) %>
+        <p><%= failure %>
+          <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time>
+          · <%= time_ago_in_words(stamp) %> ago</p>
       <% elsif observation["status"] == "exact_tree_uuid_matched" %>
         <p><%= link_to "Verified tagged Project.toml", observation["project"], class: "text-indigo-700 underline" %> ·
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>

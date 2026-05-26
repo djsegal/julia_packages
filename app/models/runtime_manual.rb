@@ -33,6 +33,16 @@ class RuntimeManual
     end
   end
 
+  def self.task_symbol(query)
+    return if query.blank? || query.match?(/\b(?:without|guarantee\w*|distributed|timeouts?|gpu|locale|timezone)\b/i)
+
+    if query.match?(/\b(?:concurrent tasks?|task concurrency)\b/i) && query.match?(/\bsemaphores?\b/i)
+      "Base.Semaphore"
+    elsif query.match?(/\Aparse\b.*\b(?:dates?|time) strings?\b.*\b(?:date|time) formats?\b/i)
+      "Dates.DateFormat"
+    end
+  end
+
   def self.lookup(query, version: nil)
     return if query.blank?
 
@@ -45,7 +55,8 @@ class RuntimeManual
 
     @symbols ||= @inventory.fetch("symbols").index_by { |entry| entry.fetch("binding") }
     aliases = @inventory.fetch("verified_aliases")
-    binding = operator_spellings(query).map { |form| aliases.fetch(form, form) }.find { |form| @symbols.key?(form) }
+    binding = operator_spellings(task_symbol(query) || query).map { |form| aliases.fetch(form, form) }
+      .find { |form| @symbols.key?(form) }
     record = @symbols[binding]
     return unless record
 

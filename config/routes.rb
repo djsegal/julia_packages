@@ -7,11 +7,14 @@ Rails.application.routes.draw do
   get "api/v1/snapshots/:id/delta.jsonl.gz", to: "catalog#snapshot_delta", format: false
   get "api/v1/snapshots/:id/observations.json", to: "catalog#snapshot_observations", format: false
   get "api/v1/packages", to: "catalog#index"
+  get "api/v1/topics", to: "categories#topics", defaults: { format: :json }
   get "api/v1/search", to: "catalog#search", defaults: { format: :json }
   get "api/v1/jump", to: "catalog#jump", defaults: { format: :json }
   get "api/v1/evidence", to: "evidence#index", defaults: { format: :json }
   get "api/v1/compare", to: "catalog#compare", defaults: { format: :json }
   get "api/v1/packages/:uuid", to: "catalog#show"
+  get "packages/:uuid/example/:tree/:filename", to: "catalog#example_file", as: :package_example_file,
+      constraints: { tree: /[a-f0-9]{40}/, filename: /Project\.toml|Manifest\.toml|example\.jl/ }, format: false
   get "api/v1/releases/:uuid/:registry/:version/dependents", to: "catalog#release_dependents",
       as: :api_release_dependents, defaults: { format: :json }, constraints: { version: /[^\/]+/ }, format: false
   get "api/v1/releases/:uuid/:registry/:version", to: "catalog#release", defaults: { format: :json },

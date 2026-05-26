@@ -7,6 +7,8 @@
                       @package.readme && !@package.readme.is_empty? %>
 <% if readme_available && (pinned_readme = @package.catalog_metadata["readme"]) %>
   <% readme_available = @package.readme.revision == pinned_readme["oid"] && @package.readme.source_url == pinned_readme["source"] %>
+<% elsif @package.catalog_metadata["readme_source_conflict"] %>
+  <% readme_available = false %>
 <% end %>
 <% downstream = @package.catalog_metadata["downstream_references"] %>
 <% dependencies_available = downstream.present? || @package.depending.exists? || @package.dependents.exists? %>

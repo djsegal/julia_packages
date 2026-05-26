@@ -1,17 +1,18 @@
-<header class="relative z-10 flex-shrink-0 flex h-16 bg-white shadow">
-  <button @click.stop="sidebarOpen = true" aria-label="Open navigation" class="border-r border-list-divider px-4 text-gray-500 focus:bg-gray-100 focus:text-gray-600 md:hidden">
+<header class="relative z-10 flex shrink-0 min-h-16 bg-white shadow sm:h-16">
+  <button @click.stop="sidebarOpen = true" aria-label="Open navigation" class="h-12 self-start border-r border-list-divider px-3 text-gray-500 focus:bg-gray-100 focus:text-gray-600 sm:h-auto sm:self-stretch sm:px-4 md:hidden">
     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
     </svg>
   </button>
-  <div class="flex min-w-0 flex-1 justify-between gap-2 px-4">
-    <div class="flex min-w-0 flex-1">
+  <div class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 px-2 py-2 sm:flex-nowrap sm:justify-between sm:px-4 sm:py-0">
+    <div class="flex min-h-11 min-w-0 flex-1 basis-full sm:basis-auto sm:self-stretch">
 
       <%
         init_params = {
           min_stars: params[:min_stars], since: params[:since],
           depth: params[:depth], registered: params[:registered],
-          registration: params[:registration], topic: params[:topic], build: params[:build]
+          registration: params[:registration], topic: params[:topic], build: params[:build],
+          julia_version: params[:julia_version]
         }
 
         init_params.delete_if { |k, v| !v.present? }
@@ -57,6 +58,6 @@
     <%= link_to "Packages", packages_path, class: "underline" %>
     <%= link_to "Trending", trending_path, class: "underline" %>
     <%= link_to "Topics", categories_path, class: "underline" %>
-    <%= link_to "Developers", users_path, class: "underline" %>
+    <%= link_to "Publishers", users_path, class: "underline" %>
   </nav>
 </noscript>

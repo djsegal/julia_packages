@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_023700) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_115300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -65,6 +65,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_023700) do
     t.integer "labels_count"
     t.index ["labels_count"], name: "index_categories_on_labels_count"
     t.index ["slug"], name: "index_categories_on_slug", unique: true
+  end
+
+  create_table "current_evidence_releases", id: false, force: :cascade do |t|
+    t.bigint "package_id", null: false
+    t.uuid "package_uuid", null: false
+    t.text "registry", null: false
+    t.text "version", null: false
+    t.text "tree", null: false
+    t.jsonb "julia_bounds", default: [], null: false
+    t.index ["package_id"], name: "index_current_evidence_releases_on_package_id"
+    t.index ["package_uuid", "registry", "version", "tree"], name: "idx_on_package_uuid_registry_version_tree_8492af59a3", unique: true
   end
 
   create_table "dependencies", force: :cascade do |t|
@@ -131,11 +142,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_023700) do
     t.jsonb "catalog_metadata", default: {}, null: false
     t.bigint "canonical_package_id"
     t.boolean "fixture_excluded", default: false, null: false
+    t.virtual "catalog_rank_vector", type: :tsvector, as: "((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\"))", stored: true
     t.index "((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint) DESC NULLS LAST, updated DESC, id", name: "index_packages_on_request_rank", where: "((catalog_metadata ->> 'downloads'::text) IS NOT NULL)"
     t.index "(((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\")))", name: "index_packages_on_search_vector", using: :gin
     t.index "((jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"dependencies\".*.*'::jsonpath) || jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"weak_dependencies\".*.*'::jsonpath)))", name: "index_packages_on_release_dependency_uuids", where: "registered", using: :gin
     t.index "lower((name)::text) gin_trgm_ops", name: "index_packages_on_name_trigrams", using: :gin
     t.index "lower((name)::text)", name: "index_packages_on_lower_name"
+    t.index "regexp_split_to_array(lower(regexp_replace(regexp_replace((name)::text, '([[:upper:]])([[:upper:]][[:lower:]])'::text, '\\1 \\2'::text, 'g'::text), '([[:lower:][:digit:]])([[:upper:]])'::text, '\\1 \\2'::text, 'g'::text)), '[^[:alnum:]]+'::text)", name: "index_packages_on_name_components", using: :gin
     t.index ["canonical_package_id"], name: "index_packages_on_canonical_package_id"
     t.index ["slug"], name: "index_packages_on_slug", unique: true
     t.index ["user_id"], name: "index_packages_on_user_id"
@@ -175,6 +188,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_023700) do
     t.index ["slug"], name: "index_users_on_slug", unique: true
   end
 
+  add_foreign_key "current_evidence_releases", "packages", on_delete: :cascade
   add_foreign_key "dependencies", "packages", column: "dependee_id"
   add_foreign_key "dependencies", "packages", column: "depender_id"
   add_foreign_key "labels", "categories"

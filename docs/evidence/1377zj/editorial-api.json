@@ -1,0 +1,192 @@
+{
+  "catalog": "07b9e9f0b797ce4a09ce62b8ab43ea17aded63184e81de78626a1209ba0d3d6f",
+  "editorial": [
+    {
+      "uuid": "267f34df-16a8-4a72-a26d-fb880b511394",
+      "name": "SpatiallySymmetricTensors",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "269dd85f-649c-4475-a373-cd87bf6afec3",
+      "name": "Kraken",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "4bb2c6fa-c716-443c-bd78-f2a2f3c4e880",
+      "name": "CooperativeGames",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "84d23798-d00f-4e9b-a82e-be69778c030a",
+      "name": "OmegaCore",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "ada6cbde-b013-4edf-aa94-f6abe8bd6e6b",
+      "name": "Bravais",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "bba4e509-098c-4c3e-9e4f-ff6e34834d9e",
+      "name": "LabMaze",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "d77d25b0-90d3-4a16-b10a-412a9d48f625",
+      "name": "LiterateTest",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "ee5590a8-faa9-47ff-a03b-b69c10a769fd",
+      "name": "DocumenterPlantUML",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "f119f125-4b25-46d8-b5f3-95ec5c404bfa",
+      "name": "AtomicFileWrite",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "fd22d563-a49f-4a45-896b-231dbcd7c5a0",
+      "name": "DocumentationOverview",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "a07dfc7f-7d04-4eb5-84cc-a97f051f655a",
+      "name": "Derive",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "4cc252c1-db3c-4032-95a0-4e0e44ea42a7",
+      "name": "PeriodicGARCH",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "2532746b-52b5-4539-9431-8bb183ab067f",
+      "name": "MechGlueDiffEqBase",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "0d968d4c-e8d6-48b2-bf35-e636991e1b44",
+      "name": "ProjecturedMarkdown",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "80f7b254-0441-42e3-ab4d-62a480615fad",
+      "name": "ProjecturedMath",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "b1d9ff6e-938d-43f9-b327-c16571782863",
+      "name": "ProjecturedDBCatalog",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "942aeb66-1abd-4b3e-88de-97d1762fce18",
+      "name": "RtcFramework",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "c106db08-dda1-4489-a87d-67900c2fbde0",
+      "name": "SpatialGSP",
+      "topic_pairs": 2
+    },
+    {
+      "uuid": "ea31d579-0397-4ae1-bf59-a5e8720874f9",
+      "name": "Tsys",
+      "topic_pairs": 1
+    },
+    {
+      "uuid": "fb54281b-2328-43f0-88b5-aa616f75139e",
+      "name": "BLRemoteDataClient",
+      "topic_pairs": 2
+    }
+  ],
+  "strict_runtime": [
+    {
+      "name": "ImageFiltering",
+      "tree": "52116260a234af5f69969c5286e6a5f8dc3feab8",
+      "uuid": "6a3955dd-da59-5b1f-98d4-e7296123deb5",
+      "julia": "1.13.5",
+      "phases": {
+        "load": {
+          "status": "verified",
+          "cache_mode": "pkg_strict_cache_generated",
+          "wall_seconds": 1.599,
+          "manifest_after": "027bf531ca68f878efa56aa7b632f51b0fe79426567d12c238592855b5373609"
+        },
+        "install": {
+          "status": "verified",
+          "wall_seconds": 1.059,
+          "manifest_after": "027bf531ca68f878efa56aa7b632f51b0fe79426567d12c238592855b5373609"
+        },
+        "precompile": {
+          "mode": "pkg_strict_single_worker",
+          "status": "verified",
+          "wall_seconds": 32.521,
+          "manifest_after": "027bf531ca68f878efa56aa7b632f51b0fe79426567d12c238592855b5373609"
+        }
+      },
+      "version": "0.7.12",
+      "platform": "arm64 macOS laptop",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "observed_at": "2026-12-11T11:53:43.930328+00:00",
+      "queue_scope": "current",
+      "registry_name": "General",
+      "julia_revision": "f7631d187504626452bee31f4609bbd0ffbcad16",
+      "profile_sha256": "4cee741fe0e5ac8ceacc4b5ef75e861174a74e5c43f20089f165b3638761c120",
+      "receipt_sha256": "5def74c7c30d26c596bea6c9fffa313ddf86c7d47121f58c9008d6c79acdb6a9",
+      "runtime_status": "verified",
+      "release_current": true,
+      "environment_current": true,
+      "registry_generation": "42507d4c30e2b1ee13dcb65c78fcd72e424fb51d12ed7db8a2766508da1e0b11",
+      "registry_set_sha256": "8ada49c2d95059f2708f73f8ae251f05d4488a66d0206fd3e7af4fa2bca81e7d",
+      "final_manifest_sha256": "027bf531ca68f878efa56aa7b632f51b0fe79426567d12c238592855b5373609",
+      "registry_archive_sha256": "43196795e52c66e6907bc758192274bdd95a7c84bd1b80aac5c5797a1acc034f",
+      "resolved_manifest_sha256": "8a592d672cf038aa13ee8b04a40838e964cb21c8e4b488151e381a6c40de236b"
+    },
+    {
+      "name": "Example",
+      "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+      "julia": "1.13.5",
+      "phases": {
+        "load": {
+          "status": "verified",
+          "cache_mode": "pkg_strict_cache_generated",
+          "wall_seconds": 0.535,
+          "manifest_after": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a"
+        },
+        "install": {
+          "status": "verified",
+          "wall_seconds": 1.073,
+          "manifest_after": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a"
+        },
+        "precompile": {
+          "mode": "pkg_strict_single_worker",
+          "status": "verified",
+          "wall_seconds": 1.065,
+          "manifest_after": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a"
+        }
+      },
+      "version": "0.5.5",
+      "platform": "arm64 macOS laptop",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "observed_at": "2026-12-11T11:53:43.930328+00:00",
+      "queue_scope": "current",
+      "registry_name": "General",
+      "julia_revision": "f7631d187504626452bee31f4609bbd0ffbcad16",
+      "profile_sha256": "4cee741fe0e5ac8ceacc4b5ef75e861174a74e5c43f20089f165b3638761c120",
+      "receipt_sha256": "5def74c7c30d26c596bea6c9fffa313ddf86c7d47121f58c9008d6c79acdb6a9",
+      "runtime_status": "verified",
+      "release_current": true,
+      "environment_current": true,
+      "registry_generation": "42507d4c30e2b1ee13dcb65c78fcd72e424fb51d12ed7db8a2766508da1e0b11",
+      "registry_set_sha256": "8ada49c2d95059f2708f73f8ae251f05d4488a66d0206fd3e7af4fa2bca81e7d",
+      "final_manifest_sha256": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a",
+      "registry_archive_sha256": "43196795e52c66e6907bc758192274bdd95a7c84bd1b80aac5c5797a1acc034f",
+      "resolved_manifest_sha256": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a"
+    }
+  ],
+  "mcp_agreement": 22
+}

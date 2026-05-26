@@ -57,6 +57,20 @@ class Package < ApplicationRecord
 
   has_many :suggestions
 
+  after_save :sync_current_evidence_releases, if: -> { saved_change_to_catalog_metadata? || saved_change_to_uuid? }
+
+  def sync_current_evidence_releases
+    previous_metadata = saved_change_to_catalog_metadata&.first || catalog_metadata
+    previous_uuid = saved_change_to_uuid? ? uuid_before_last_save : uuid
+    previous = CurrentEvidenceRelease.coordinates(previous_uuid, previous_metadata)
+    current = CurrentEvidenceRelease.coordinates(uuid, catalog_metadata)
+    return if previous == current
+
+    CurrentEvidenceRelease.where(package_id: id).delete_all
+    CurrentEvidenceRelease.insert_all!(current.map { |row| row.merge(package_id: id) }) if current.any?
+  end
+  private :sync_current_evidence_releases
+
   def self.aliases
     unscoped.where.not(canonical_package_id: nil)
   end
@@ -135,7 +149,7 @@ class Package < ApplicationRecord
   end
 
   def verified_install_command(build = catalog_build)
-    return if stdlib
+    return if stdlib || reviewed_release_blocks_install?
     return unless build&.fetch("install", false) && build["version"] == catalog_metadata["latest_version"]
     return unless registered? && uuid
 
@@ -175,11 +189,22 @@ class Package < ApplicationRecord
     "source_location"
   end
 
+  def support_scope
+    paths = build_registrations(catalog_metadata["latest_version"]).pluck("subdir").uniq
+    return unless paths.one?
+
+    case paths.first.to_s.split("/").first
+    when "example", "examples" then "Registered example project"
+    when "test", "tests" then "Registered test project"
+    end
+  end
+
   def license_evidence
     version = catalog_metadata["latest_version"]
     registrations = build_registrations(version)
     releases = catalog_metadata.fetch("release_fields", []).select do |row|
-      row["license_files"].present? && row["version"] == version && registrations.any? do |entry|
+      row["license_files"].present? && row["version"] == version &&
+        !release_identity_conflict(*row.values_at("registry", "version", "tree")) && registrations.any? do |entry|
         row.values_at("registry", "tree") == [entry.dig("registry", "uuid"), entry.dig("versions", version, "git-tree-sha1")]
       end
     end
@@ -215,7 +240,56 @@ class Package < ApplicationRecord
     build["source_tree"] == tree ? "exact_tree_matched" : "tree_conflict"
   end
 
+  def reviewed_release_blocks_install?
+    version = catalog_metadata["latest_version"]
+    return catalog_metadata["readme_source_conflict"].present? if version.blank?
+
+    selected_release_identity_conflict.present?
+  end
+
+  def selected_release_identity_conflict
+    version = catalog_metadata["latest_version"]
+    registrations = build_registrations(version)
+    selected = registrations.find { |entry| entry.dig("registry", "name") == "General" } || registrations.first
+    selected && release_identity_conflict(selected.dig("registry", "uuid"), version,
+                                          selected.dig("versions", version, "git-tree-sha1"))
+  end
+
+  def release_identity_conflict(registry, version, tree)
+    return unless registry.present? && version.present? && tree.present?
+
+    catalog_metadata.fetch("release_identity_conflicts", []).find do |entry|
+      entry.values_at("registry", "version", "tree") == [registry, version, tree]
+    end || begin
+      legacy = catalog_metadata.dig("readme_source_conflict", "release_project_conflict")
+      if legacy&.values_at("registry", "release", "tree") == [registry, version, tree]
+        legacy.merge("version" => version, "declared_uuid" => legacy["project_uuid"], "declared_name" => legacy["project_name"])
+      end
+    end
+  end
+
+  def self.release_identity_conflict_sql(owner, registry, version, tree)
+    metadata = "#{owner}.catalog_metadata"
+    <<~SQL.squish
+      (#{metadata}->'release_identity_conflicts' @> jsonb_build_array(
+        jsonb_build_object('registry', #{registry}, 'version', #{version}, 'tree', #{tree}))
+       OR ARRAY[#{metadata} #>> '{readme_source_conflict,release_project_conflict,registry}',
+                #{metadata} #>> '{readme_source_conflict,release_project_conflict,release}',
+                #{metadata} #>> '{readme_source_conflict,release_project_conflict,tree}'] = ARRAY[#{registry}, #{version}, #{tree}])
+    SQL
+  end
+
+  def documented_examples(include_history: false)
+    current = catalog_metadata["documented_example"]
+    history = catalog_metadata["historical_documented_examples"] if include_history
+    [current, *history].compact.reject do |entry|
+      release_identity_conflict(*entry.values_at("registry", "version", "tree"))
+    end
+  end
+
   def install_command
+    return if reviewed_release_blocks_install?
+
     if (shipped = stdlib)
       return "julia --startup-file=no -e '@assert VERSION == v\"#{shipped.fetch('julia_version')}\"; empty!(LOAD_PATH); push!(LOAD_PATH, \"@stdlib\"); using #{name}'"
     end
@@ -241,6 +315,7 @@ class Package < ApplicationRecord
     return unless declaration.present?
 
     registry, version, tree = fields.values_at("registry", "version", "tree")
+    return if release_identity_conflict(registry, version, tree)
     release = registration.fetch("versions").fetch(version)
     trees = build_registrations(version).map { |entry| entry.dig("versions", version, "git-tree-sha1") }.uniq
     recipe = if registry == "23338594-aafe-5451-b93e-139f81909106" && !release["yanked"] && trees == [tree]

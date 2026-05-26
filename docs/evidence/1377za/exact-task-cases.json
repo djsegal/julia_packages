@@ -1,0 +1,8 @@
+[
+  {"id":"flags-and-help", "query":"How do I parse CLI options and automatically generate help?", "expected":{"ArgParse":"automatically\ngenerates help","Comonicon":"This will give a help message"}},
+  {"id":"command-line-help", "query":"Parse command-line flags and generate usage messages automatically", "expected":{"ArgParse":"automatically\ngenerates help","Comonicon":"This will give a help message"}},
+  {"id":"infinite-quadrature", "query":"Compute an integral on a semi-infinite interval and return the error estimate", "expected":{"QuadGK":["infinite and semi-infinite intervals","estimated error"]}},
+  {"id":"improper-integral", "query":"What Julia package integrates over infinite endpoints and reports the estimated error?", "expected":{"QuadGK":["infinite and semi-infinite intervals","estimated error"]}},
+  {"id":"unsupported-cli-qualifier", "query":"Automatically generate help while parsing CLI flags with no runtime dependencies", "expected":{}},
+  {"id":"unsupported-integral-qualifier", "query":"Estimate integration error for an infinite interval with certified error bounds on the GPU", "expected":{}}
+]

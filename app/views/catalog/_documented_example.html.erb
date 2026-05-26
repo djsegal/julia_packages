@@ -1,0 +1,36 @@
+<div class="mt-4 border-t border-gray-200 pt-4" aria-labelledby="usage-example">
+  <h3 id="usage-example" class="font-semibold text-gray-900"><%= example["name"] || "Example for version #{example['version']}" %></h3>
+  <% if example["prerequisite"].present? %>
+    <p class="mt-2 text-sm text-gray-700"><%= example["prerequisite"] %></p>
+  <% end %>
+  <% if example["files"].present? %>
+    <ul class="mt-2 flex flex-wrap gap-3 text-sm text-indigo-700">
+      <% example["files"].each_key do |filename| %>
+        <li><%= link_to filename, package_example_file_path(uuid: package.uuid, tree: example["tree"],
+                                                           filename: filename), class: "underline" %></li>
+      <% end %>
+      <% unless on_release %>
+        <li><%= link_to "Pinned release #{example['version']}",
+                        package_release_path(uuid: package.uuid, registry: example["registry"],
+                                             version: example["version"], tree: example["tree"]), class: "underline" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <pre class="mt-2 overflow-x-auto rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="usage-command"><%= example["code"] %></code></pre>
+  <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="usage-command">Copy example</button>
+  <p class="mt-2 text-sm text-gray-700">
+    Output <code><%= example["expected"] %></code>.
+    <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Upstream release source", example["source"], class: "text-indigo-700 underline") %>
+    <% if example["scope"] != "shipped_runtime" %>
+      <code><%= example["path"] %></code>, lines <%= example["lines"].join("–") %>.
+    <% end %>
+  </p>
+  <% if (observation = example["observation"]) %>
+    <p class="mt-1 text-sm text-gray-700">Ran on Julia <%= observation["julia"] %> · <%= observation["platform"] %>.</p>
+    <% if observation["registry_generation"] %>
+      <p class="mt-1 break-all text-sm text-gray-700">Observed registry generation <code><%= observation["registry_generation"] %></code>.</p>
+    <% end %>
+  <% else %>
+    <p class="mt-1 text-sm text-gray-700">Documented output.</p>
+  <% end %>
+</div>

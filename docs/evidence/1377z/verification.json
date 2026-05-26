@@ -1,0 +1,523 @@
+{
+  "prior_wrapper": {
+    "pid": 32660,
+    "exit": 0,
+    "rails": "2cf0e7eaa21284d567f3de19666c003296f5846d",
+    "julia": "498c9bd85e705972e51fce7382f8796b774df69e"
+  },
+  "lane_wrapper_pid": 12670,
+  "observed_at": "2026-12-11T07:08:34.523883+00:00",
+  "registry_generation": "92ba105986a5be75fd67c7367c2fca5a56ac118c31f731fd22e6a64232468986",
+  "preview": {
+    "origin": "http://127.0.0.1:3777",
+    "before_normal": {
+      "app": "023160cee0e995622aa1d04f6b102502bd13abca",
+      "catalog": "d0083f54705901fdb3f09e6797b14e5089b13fd3aea74b9e992eafebbd0f180f",
+      "pid": "21931",
+      "mcp_comparisons": 16
+    },
+    "after_normal": {
+      "app": "023160cee0e995622aa1d04f6b102502bd13abca",
+      "catalog": "d1f4d0c272f3c3bcbd9a40b78dc429186e95cbcb1303df7aaae0931e46853107",
+      "pid": "21931",
+      "mcp_comparisons": 16
+    },
+    "closing": {
+      "app": "023160cee0e995622aa1d04f6b102502bd13abca",
+      "catalog": "2b1c2f5047ade83b1e28d73e07567b78edcab72157105e2934c434ad3bbec1ac",
+      "pid": "21931",
+      "mcp_comparisons": 56,
+      "reviewed": {
+        "description_evidence": 12,
+        "documentation_evidence": 4,
+        "community_links": 2,
+        "typed_tables": 13,
+        "alternate_registries": 9
+      }
+    },
+    "continuity_mcp_comparisons": 67,
+    "closing_browsers": [
+      {
+        "engineName": "chromium",
+        "width": 1280,
+        "catalog": "2b1c2f5047ade83b1e28d73e07567b78edcab72157105e2934c434ad3bbec1ac",
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(22, 29, 46)",
+          "rgb(255, 255, 255)"
+        ],
+        "links": [
+          [
+            "SOAD\n          \n        \n          \n            Exact disputed source claim",
+            "/p/upjulialoader"
+          ],
+          [
+            "FractalsExplorer",
+            "/p/upjulialoader?source_claim=FractalsExplorer#source-claims"
+          ]
+        ],
+        "keyboard": true,
+        "touch": false,
+        "javaScript": false
+      },
+      {
+        "engineName": "webkit",
+        "width": 320,
+        "catalog": "2b1c2f5047ade83b1e28d73e07567b78edcab72157105e2934c434ad3bbec1ac",
+        "colors": [
+          "rgb(255, 255, 255)",
+          "rgb(22, 29, 46)",
+          "rgb(255, 255, 255)"
+        ],
+        "links": [
+          [
+            "SOAD\n          \n        \n          \n            Exact disputed source claim",
+            "/p/upjulialoader"
+          ],
+          [
+            "FractalsExplorer",
+            "/p/upjulialoader?source_claim=FractalsExplorer#source-claims"
+          ]
+        ],
+        "keyboard": false,
+        "touch": true,
+        "javaScript": false
+      }
+    ],
+    "during_census_timings": {
+      "catalogs": [
+        "21af6ebab41a083d1e3fe30aa0fb64526e1a33c530cb01407d6fb3494375930a",
+        "d1f4d0c272f3c3bcbd9a40b78dc429186e95cbcb1303df7aaae0931e46853107"
+      ],
+      "samples": 30,
+      "endpoints": {
+        "/packages/fftw": {
+          "median_ms": 10.864,
+          "max_ms": 69.755
+        },
+        "/evidence?search=Tables.rows&scope=definitions": {
+          "median_ms": 14.219999999999999,
+          "max_ms": 19.4
+        },
+        "/coverage": {
+          "median_ms": 9.2015,
+          "max_ms": 44.918
+        }
+      }
+    }
+  },
+  "search": {
+    "original_app": {
+      "catalog": "e4465235485fd3dd5b5f8e370b26f131f5922908ab29f0bd66be4bf476598058",
+      "supported_positives": 0,
+      "negative_abstentions": 2,
+      "median_ms": 45.15,
+      "receipt": {
+        "path": "maintenance/1377z/search-before.jsonl",
+        "sha256": "a0a94e417f138c114f1af2e0263f15bdb7cc87097f2fab1e39d2548f95519b20"
+      }
+    },
+    "before_normal": {
+      "catalog": "d0083f54705901fdb3f09e6797b14e5089b13fd3aea74b9e992eafebbd0f180f",
+      "supported_positives": 6,
+      "negative_abstentions": 2,
+      "median_ms": 10.16,
+      "receipt": {
+        "path": "maintenance/1377z/search-new-before-refresh.jsonl",
+        "sha256": "594e9df309081811b8ae75d7de0414859095c02ba273854b430c4c4b2c7b614e"
+      }
+    },
+    "after_normal": {
+      "catalog": "d1f4d0c272f3c3bcbd9a40b78dc429186e95cbcb1303df7aaae0931e46853107",
+      "supported_positives": 6,
+      "negative_abstentions": 2,
+      "median_ms": 12.295,
+      "receipt": {
+        "path": "maintenance/1377z/search-after-normal.jsonl",
+        "sha256": "a72b4d4d01275928602285fdb5ba39b988dc6c064ef83a41ae92c54c688e518e"
+      }
+    },
+    "closing": {
+      "catalog": "2b1c2f5047ade83b1e28d73e07567b78edcab72157105e2934c434ad3bbec1ac",
+      "supported_positives": 6,
+      "negative_abstentions": 2,
+      "median_ms": 11.137,
+      "receipt": {
+        "path": "maintenance/1377z/search-final.jsonl",
+        "sha256": "2dc4fc45e61943581d3a97c49af7a43019787434b475c0592631e978d5d25037"
+      }
+    }
+  },
+  "suites": {
+    "ruby": {
+      "runs": 37,
+      "assertions": 378
+    },
+    "python": {
+      "tests": 45
+    },
+    "julia": {
+      "passed": 8
+    }
+  },
+  "coverage": {
+    "catalog_uuids": 44272,
+    "review_pending": 41714,
+    "uuids_with_purpose_labels": 2569,
+    "archive_admission": {
+      "bulk": {
+        "counts": {
+          "verified_exact_tree": 268
+        },
+        "bytes": 264219143,
+        "seconds": 4.78,
+        "receipt": {
+          "path": "maintenance/1377z/bulk-intake.jsonl",
+          "sha256": "a49ea4ecef3eae42dfd9b6fafea63ac3012ba5f5942c85e2cd12f145810355aa"
+        }
+      },
+      "full_and_alternate": {
+        "counts": {
+          "verified_exact_tree": 10285,
+          "missing_active_registration": 3
+        },
+        "bytes": 6567720321,
+        "seconds": 118.42,
+        "receipt": {
+          "path": "maintenance/1377z/full-intake.jsonl",
+          "sha256": "a593ebd0cfd059eeb46620bf182cb5db184fd359a5e64c8ff94d0ca022d40860"
+        }
+      }
+    },
+    "current_registry_release_claims": 16587,
+    "current_verified_archive_claims": 11708,
+    "license_text_matches": 7831,
+    "live_archive_paths": 11725,
+    "archive_store_apparent_bytes": 7158548415,
+    "registered_current": {
+      "eligible": 15683,
+      "verified": 15407,
+      "pending": 276
+    },
+    "registered_original": {
+      "eligible": 15954,
+      "verified_bare": 15675,
+      "residual_repositories_with_exact_release_archive": 154
+    },
+    "unregistered_only": {
+      "eligible": 24475,
+      "pending": 23727,
+      "verified": 748
+    },
+    "passages": {
+      "catalog_revision": "2b1c2f5047ade83b1e28d73e07567b78edcab72157105e2934c434ad3bbec1ac",
+      "current_exact_release_coordinates": 9224,
+      "current_kinds": {
+        "declaration": 213675,
+        "example": 119251,
+        "export": 28028,
+        "heading": 164803,
+        "paragraph": 442007
+      },
+      "current_ordinary_registry_uuids": 14542,
+      "current_ordinary_uuids": 9099,
+      "current_passages": 967764,
+      "current_pinned_github_passages": 632077,
+      "current_uuids": 9224,
+      "historical_non_yanked_passages": 2031,
+      "observed_at": "2026-12-11T07:08:50.277502+00:00",
+      "registered_non_yanked_passages": 969795,
+      "relation_bytes": 1075232768,
+      "stored_passages": 969795
+    },
+    "original_general": {
+      "targets": {
+        "excluded_or_missing": 6,
+        "general": 14979,
+        "other_registry_deferred": 1432,
+        "queue": 16417
+      },
+      "pending_after": 14955,
+      "latest_outcomes": {
+        "artifact_metadata_failed": 2,
+        "precompile_worker_exit": 1,
+        "resolver_job_error": 4,
+        "source_or_manifest_proof_failed": 5,
+        "unsupported": 23,
+        "verified": 24
+      }
+    },
+    "current_general": {
+      "targets": {
+        "excluded_or_missing": 0,
+        "general": 14986,
+        "other_registry_deferred": 1552,
+        "queue": 16538
+      },
+      "pending_after": 14978,
+      "latest_outcomes": {
+        "general_resolver_rejected": 1,
+        "source_or_manifest_proof_failed": 3,
+        "unsupported": 12,
+        "verified": 8
+      }
+    },
+    "alternate_sample": [
+      {
+        "registry_name": "ProjecturedRegistry",
+        "registry_uuid": "198e69d2-907a-4ee4-8104-f98fee8b2545",
+        "registry_set_sha256": "3e2b7b249705993f742d525e4e868b87667d64ff89659191573e6516eb0f5cc1",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "precompile_job_quota": 1,
+          "precompile_worker_exit": 1,
+          "unsupported": 1,
+          "verified": 2
+        },
+        "observed_wall_seconds": 441.857,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "JuliaProfessionalRegistry",
+        "registry_uuid": "2ba92a00-ca78-4729-9a29-51b4a830c8fa",
+        "registry_set_sha256": "1d4ff28b985d5945669905604f6106347ce2343a38c83ae45fd101b362be4a01",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "source_or_manifest_proof_failed": 1,
+          "unsupported": 2,
+          "verified": 2
+        },
+        "observed_wall_seconds": 21.446,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "FuseRegistry",
+        "registry_uuid": "2efecdb0-7a2e-456a-9eaf-01cb596ca5a1",
+        "registry_set_sha256": "fc9e79566e4ed55de1ee04bbe7c400d8e019b87af9688ebf05b723aaeaf5aa5f",
+        "state": "blocked_registry_overlap",
+        "candidate_roots": 5,
+        "selected": 0,
+        "overlapping_registry_uuids": 10,
+        "conflicting_package_uuids": [
+          "13ead8c1-b7d1-41bb-a6d0-5b8b65ed587a",
+          "32ab26d3-25d6-405d-a295-367385e16093",
+          "43dcb517-7681-482a-b959-351932bd0b36",
+          "5880b2e8-ad0a-48c9-bacd-30dc9c1357e0",
+          "7204ce3a-f536-43d2-be4a-fbed74e90d86",
+          "95ff35a0-be81-11e9-2ca3-5b4e338e8476",
+          "b8e4ee59-9bed-3a6a-a553-8dd24d6374ad",
+          "c5a45a97-b3f9-491c-b9a7-aa88c3bc0067",
+          "c82744c2-dc08-461a-8c37-87ab04d0f9b8",
+          "cda752c5-6b03-55a3-9e33-132a441b0c17"
+        ]
+      },
+      {
+        "registry_name": "RunToSolveJuliaRegistry",
+        "registry_uuid": "407ac96f-52f6-497f-aeca-d16f73898ecd",
+        "registry_set_sha256": "498a0d9470340a6ce3566f0769c7bb1fecec677c6a0cbae2b345ccdf5e8e3e8b",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "unsupported": 2,
+          "verified": 3
+        },
+        "observed_wall_seconds": 29.493,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "CSC_Registry",
+        "registry_uuid": "4ce79c9b-a6c3-4293-a589-1456a01f7d8e",
+        "registry_set_sha256": "77256768135a62c5a8b501b18671bbb225edf349540a369cb6998006fd8296d8",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "unsupported": 3,
+          "verified": 2
+        },
+        "observed_wall_seconds": 13.24,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "PollisRegistry",
+        "registry_uuid": "68d3bf32-3939-4443-afe9-589f30d371f7",
+        "registry_set_sha256": "5b3f1b79c14d3e362e99339396992deedea9e00019433ef7e18a23787691afb6",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "unsupported": 4,
+          "verified": 1
+        },
+        "observed_wall_seconds": 14.324,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "EcorecipesRegistry",
+        "registry_uuid": "7c4a91d2-5b8e-4e13-9f21-8a3c6d4e5019",
+        "registry_set_sha256": "5b14013669f69d57f993dbb0ef1ee2a70877f222a0529ceb19c12ae940233a9c",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "unsupported": 3,
+          "verified": 2
+        },
+        "observed_wall_seconds": 54.696,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "OkRegistry",
+        "registry_uuid": "86e7831a-6f1f-4f41-b710-281fd69cacb1",
+        "registry_set_sha256": "1a478f663da2a552a3517a0aea57fbb5c75818fe1a4917351f7e67503084650c",
+        "state": "blocked_registry_overlap",
+        "candidate_roots": 5,
+        "selected": 0,
+        "overlapping_registry_uuids": 3,
+        "conflicting_package_uuids": [
+          "67cf009d-4aa4-48c9-a112-d5138c970da1",
+          "7016d903-ac20-4882-9d97-75c232100024",
+          "b25a35d4-863d-483c-9fa1-95480bd075d2"
+        ]
+      },
+      {
+        "registry_name": "ClimFlowsRegistry",
+        "registry_uuid": "9946f0f5-8370-471c-88e5-cd090a00034a",
+        "registry_set_sha256": "8d3fe3848d4c1591018cac8d6106df347f55015ba843f829a6e918c267e60e6b",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "unsupported": 2,
+          "verified": 3
+        },
+        "observed_wall_seconds": 23.121,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "registryLH",
+        "registry_uuid": "af402640-c98e-11e9-15bb-1160434e7d3f",
+        "registry_set_sha256": "5fda084a8b16145314a82b6424a8121c0c9e1572788b1afba8d7b9f21ec737eb",
+        "candidate_roots": 2,
+        "selected": 2,
+        "outcomes": {
+          "unsupported": 1,
+          "verified": 1
+        },
+        "observed_wall_seconds": 6.04,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "nstoneregistry",
+        "registry_uuid": "b1f20ac8-61bc-48dc-96ef-46caab193ef0",
+        "registry_set_sha256": "b7f58799a555b1e1b7391bc338e41aa18b1eee3a7638cea2c2292bf7a8e1559b",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "unsupported": 2,
+          "verified": 3
+        },
+        "observed_wall_seconds": 34.334,
+        "overlapping_registry_uuids": 0
+      },
+      {
+        "registry_name": "ITensorRegistry",
+        "registry_uuid": "c4d53e37-7e0e-4be9-ba6f-c27e01f48020",
+        "registry_set_sha256": "099727eea1eedd33b173bf73e37d7c74614886db3073ac8da3f4349b207b7142",
+        "state": "blocked_registry_overlap",
+        "candidate_roots": 5,
+        "selected": 0,
+        "overlapping_registry_uuids": 1,
+        "conflicting_package_uuids": [
+          "7e5a90cf-f82e-492e-a09b-e3e26432c138"
+        ]
+      },
+      {
+        "registry_name": "HolyLabRegistry",
+        "registry_uuid": "c72e0888-c1c3-11e8-0741-c1bd6f46e678",
+        "registry_set_sha256": "4063065855d70bc30e2459c235407570c5f17f685b9995d627b0184deddf1612",
+        "candidate_roots": 5,
+        "selected": 5,
+        "outcomes": {
+          "source_or_manifest_proof_failed": 1,
+          "unsupported": 4
+        },
+        "observed_wall_seconds": 9.097,
+        "overlapping_registry_uuids": 0
+      }
+    ]
+  },
+  "physical": {
+    "sandia_free_bytes": 508263927808,
+    "required_reserve_bytes": 50000000000,
+    "sampled_census_min_free_bytes": 509363740672,
+    "audit": {
+      "path": "maintenance/1377z/physical-final.json",
+      "sha256": "a10f588895ea2da9c9ea4c9a5e0c8170a7583f94f0a8b8948a8efeb6e4203224"
+    }
+  },
+  "evidence": {
+    "batch-publish.log": {
+      "path": "maintenance/1377z/batch-publish.log",
+      "sha256": "6625bd6626115aebfc01c931441220e8be04f7b7b9fd46bf0a56366711774b3a"
+    },
+    "normal-refresh.log": {
+      "path": "maintenance/1377z/normal-refresh.log",
+      "sha256": "47910a61a686adf2524e1fcbee22f99da61de4acc0cd47046d34d91c8fe91c91"
+    },
+    "final-publish.log": {
+      "path": "maintenance/1377z/final-publish.log",
+      "sha256": "eba0696faec2f469cc8791f85cbc881bfe8e76758da3cf25561ea8382c2bd04a"
+    },
+    "size-probe.jsonl": {
+      "path": "maintenance/1377z/size-probe.jsonl",
+      "sha256": "11b9e1c852cb689bdd78974c1dc4f04f85d070be76052664f678d4da6defbf77"
+    },
+    "reviewed-verification.json": {
+      "path": "maintenance/1377z/reviewed-verification.json",
+      "sha256": "4aa9d666e53d1bb92b0b5de70450152fa5a3437421ced3ee1b46045cfee73223"
+    },
+    "history-adoption.json": {
+      "path": "maintenance/1377z/history-adoption.json",
+      "sha256": "75e3ead2eef21d1af7f1091add830509a8cd6692723ac9d2ce612545fa0e42d5"
+    },
+    "dependencies-after-normal.json": {
+      "path": "maintenance/1377z/dependencies-after-normal.json",
+      "sha256": "7a36c3df1b951930e92266fae297a9d58d6392634653c600e53a20674df6728f"
+    },
+    "manual-check.log": {
+      "path": "maintenance/1377z/manual-check.log",
+      "sha256": "677b2c99638dcfd4232821dfe7e7b33636bd475f49da16538329df063131c801"
+    },
+    "description-observations.jsonl": {
+      "path": "maintenance/1377z/description-observations.jsonl",
+      "sha256": "4fdaa44db361b7550042682426a83f1c10496866c1254af2458f21b3b5171843"
+    },
+    "descriptions-reconciled.jsonl": {
+      "path": "maintenance/1377z/descriptions-reconciled.jsonl",
+      "sha256": "5c9f32d1fbe94ac165086e1a57034334e54058c67c9d11b06ab5bb3c7a9ca1cb"
+    },
+    "community-observations.jsonl": {
+      "path": "maintenance/1377z/community-observations.jsonl",
+      "sha256": "e04520d3e4810f29233d35f8ae04193125ee5361e537541d14159c685def21a9"
+    },
+    "registered-original-audit.json": {
+      "path": "maintenance/1377z/registered-original-audit.json",
+      "sha256": "74314d06c6aaefcf1e54fef828030dbde9e9cfc302dd85af6f87331dee8407e5"
+    },
+    "census-measurement.json": {
+      "path": "maintenance/1377z/census-measurement.json",
+      "sha256": "17109cacc8223b0a4cc329a7bbe40d567ff2bb26335017f0964777b63e3e33b9"
+    },
+    "live-db-coverage.txt": {
+      "path": "maintenance/1377z/live-db-coverage.txt",
+      "sha256": "25481c59b633c99fa83d5d5c17734275f06ee6f70f5e4ad299ace7daa22aabeb"
+    },
+    "api-final.json": {
+      "path": "maintenance/1377z/api-final.json",
+      "sha256": "5f099eac84614ad09defcabc82e96c60e71c3342c94842790d3a1daa33f5ea7f"
+    },
+    "continuity-final.json": {
+      "path": "maintenance/1377z/continuity-final.json",
+      "sha256": "c747ed74ec15ccfa08c14e53208d7f0d9c8312a4fd52fa1ea1516eea36f40001"
+    }
+  }
+}

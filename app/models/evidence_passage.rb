@@ -9,6 +9,145 @@ class EvidencePassage < ApplicationRecord
     [row.fetch("id"), row.fetch("symbol")]
   end).freeze
   QUALIFIED_SYMBOL = /\A([\p{L}_][\p{L}\p{N}_]*)\.(@?[\p{L}_][\p{L}\p{N}_.]*!?|:[^\p{L}\p{N}\s]+)\z/
+  REVIEWED_TASKS = {
+    "arrow_columnar_exchange" => [/\b(?:arrow|pyarrow)\b/i, /\b(?:ipc|columnar|interchange|pyarrow)\b/i,
+                                  /\A(?!.*\b(?:encrypt\w*|password|without|unsupported)\b)/i],
+    "welch_power_density" => [/\b(?:welch|overlapping windows)\b/i, /\bpower (?:spectr\w*|density)\b/i,
+                              /\A(?!.*\b(?:unknown|missing|recover\w*|without|gpu|exact\w*|guarantee\w*)\b)/i],
+    "read_nifti_volume" => [/\b(?:nifti|nii\.gz)\b/i, /\b(?:read|load|open|memory.map|mmap)\b/i,
+                            /\A(?!.*\b(?:corrupt\w*|restor\w*|metadata|without|encrypt\w*|guarantee\w*)\b)/i],
+    "read_geotiff_raster" => [/\b(?:geotiff|(?:georeferenced|geospatial) (?:raster )?tiff)\b/i,
+                              /\b(?:read|open|load)\b/i, /\A(?!.*\b(?:without|missing|recover\w*|exact\w*)\b)/i],
+    "symbolic_derivative_simplification" => [/\bsymbolic\b/i, /\bderivative\w*\b/i, /\b(?:simplif\w*|expand\w*)\b/i,
+                                             /\A(?!.*\b(?:prov\w*|arbitrary|equivalen\w*|guarantee\w*)\b)/i],
+    "correlated_uncertainty_propagation" => [/\b(?:uncertaint\w*|error bars?)\b/i,
+                                             /\b(?:correlat\w*|shared inputs?|by itself)\b/i,
+                                             /\A(?!.*\b(?:infer\w*|hidden|without|independent|guarantee\w*)\b)/i],
+    "weighted_shortest_paths" => [/\b(?:shortest (?:paths?|routes?)|graph distances?)\b/i, /\b(?:weights?|weighted)\b/i,
+                                  /\A(?!.*\b(?:negative|without|time[- ]dependent|guarantee\w*)\b)/i],
+    "bibtex_exchange" => [/\bbibtex\b/i, /\b(?:read|parse|load|import)\b/i,
+                          /\A(?!.*\b(?:without|export|unchanged|byte[- ]for[- ]byte|encrypt\w*|verif\w*|guarantee\w*)\b)/i],
+    "matrix_free_eigenvalues" => [/\b(?:eigenvalues?|eigensolvers?)\b/i,
+                                  /\b(?:matrix[- ]free|sparse matrix|callable|linear operator)\b/i,
+                                  /\A(?!.*\b(?:guarantee\w*|exact\w*|one operator evaluation)\b)/i],
+    "netcdf_aggregation" => [/\bnetcdf\b/i, /\b(?:append\w*|aggregat\w*|concat\w*|combin\w*|multi[- ]?file)\b/i],
+    "monotone_interpolation" => [/\binterpolat\w*\b/i, /\b(?:extrema|overshoot\w*|monoton\w*|shape[- ]preserv\w*|pchip)\b/i],
+    "kd_neighbors" => [/\bk[- ]?d[- ]?tree\b/i, /\b(?:neighbors?|closest|knn)\b/i],
+    "frequency_weights" => [/\b(?:regression|linear model|glm)\b/i, /\b(?:frequency weights?|fweights|FrequencyWeights)\b/i],
+    "gzip_stream" => [/\bgzip\b/i, /\b(?:stream\w*|iobuffer)\b/i, /\b(?:compress\w*|binary|bytes?|io)\b/i],
+    "keyed_priority" => [/\bpriority queue\b/i, /\b(?:chang\w*|updat\w*|replac\w*|mutable|decrease)\b/i, /\b(?:keys?|existing|present)\b/i],
+    "unit_conversion" => [/\b(?:convert\w*|rescal\w*|express)\b/i, /\b(?:units?|dimension\w*)\b/i, /\b(?:compatib\w*|quantit\w*|velocity|physical)\b/i],
+    "outward_rounding" => [/\b(?:enclos\w*|intervals?)\b/i, /\bround\w*\b/i, /\b(?:outward|endpoints?|bounds?)\b/i],
+    "response_stream" => [/\bhttp\b/i, /\b(?:response|body)\b/i, /\b(?:file|disk|writable io)\b/i, /\b(?:chunk\w*|stream\w*)\b/i],
+    "numpy_array_sharing" => [/\bjulia\b/i, /\b(?:python|numpy)\b/i, /\barrays?\b/i, /\b(?:without (?:a )?cop\w*|zero[- ]copy|same data)\b/i],
+    "minimum_assignment" => [/\b(?:workers?|jobs?|tasks?)\b/i, /\b(?:assign\w*|pair\w*|match\w*)\b/i, /\b(?:costs?|weights?)\b/i,
+                             /\b(?:minimum|minimi[sz]\w*|as small as possible)\b/i, /\b(?:one[- ]to[- ]one|one \w+ per \w+)\b/i],
+    "vector_pdf" => [/\bvector pdf\b/i, /\b(?:export\w*|sav\w*|writ\w*)\b/i, /\b(?:chart|plot|figure|graphic)\b/i,
+                     /\A(?!.*\b(?:headless|display server|interactive|animation)\b)/i],
+    "automatic_cli_help" => [/\b(?:cli|command[- ]line)\b/i, /\bpars\w*\b/i, /\b(?:flags?|options?)\b/i,
+                             /\b(?:help|usage)\b/i, /\b(?:automat\w*|generat\w*)\b/i,
+                             /\A(?!.*\b(?:no|without|dependencies|dependency|completion|interactive|plugins?|config)\b)/i],
+    "improper_quadrature" => [/\b(?:quadrature|integral\w*|integrat\w*)\b/i, /\b(?:infinite|improper)\b/i,
+                              /\b(?:estimat\w*|report\w*|return\w*)\b/i, /\berror\b/i,
+                              /\A(?!.*\b(?:gpu|certif\w*|rigorous|bounds?|multidimensional|symbolic|without)\b)/i],
+    "sparse_jacobian_coloring" => [/\bspars(?:e|ity)\b/i, /\bjacobians?\b/i, /\bcolor(?:s|ing)\b/i,
+                                   /\A(?!.*\b(?:without|guarantee\w*|exactly|gpu|distributed|hessian)\b)/i],
+    "optimizer_checkpoint" => [/\b(?:checkpoint\w*|persist\w*|sav\w*)\b/i, /\bmodel\b/i, /\boptimi[sz]er state\b/i,
+                               /\b(?:resum\w*|restart\w*)\b/i,
+                               /\A(?!.*\b(?:without|deterministic|guarantee\w*|onnx|pytorch|gpu|distributed)\b)/i],
+    "stata_import" => [/\b(?:read|import|load|open)\b/i, /(?:\bstata\b|\.dta\b)/i,
+                       /\A(?!.*\b(?:without|preserv\w*|encrypt\w*|password|stream\w*|writ\w*|export\w*|chunk\w*)\b)/i],
+    "streaming_mean_variance" => [/\b(?:mean|average)\b/i, /\bvariance\b/i,
+                                  /\b(?:stream\w*|incremental\w*|online|one (?:\w+ )?at a time|single[- ]pass|constant memory|running|incoming|arriv\w*)\b/i,
+                                  /\A(?!.*\b(?:sliding|rolling|window\w*|decay\w*|weight\w*|median|quantile\w*|covariance|gpu|distribut\w*|merge\w*|remov\w*|delet\w*|subtract\w*|exact\w*|guarantee\w*|reset\w*|persist\w*|checkpoint\w*|missing|nan)\b)/i],
+    "strongly_connected_groups" => [/\b(?:directed|digraph)\b/i,
+                                    /\b(?:strongly connected|mutually reachable|reach one another in both directions)\b/i,
+                                    /\A(?!.*\b(?:weakly|sort\w*|order\w*|guarantee\w*)\b)/i],
+    "incoming_link_pagerank" => [/\b(?:page[ -]?rank|incoming links?)\b/i,
+                                 /\b(?:directed|centrality|damping|importance|incoming)\b/i,
+                                 /\A(?!.*\b(?:weight\w*|gpu|approximat\w*|guarantee\w*|error bounds?)\b)/i],
+    "weighted_directed_shortest_path" => [/\b(?:dijkstra|shortest paths?)\b/i, /\b(?:directed|digraph)\b/i,
+                                           /\b(?:edge weights?|edge costs?|weights? matrix)\b/i,
+                                           /\A(?!.*\b(?:negative|time[- ]dependent|turn restrictions?|gpu)\b)/i],
+    "pivot_measurements_wide" => [/\b(?:pivot|unstack|one column per measurement)\b/i,
+                                 /\b(?:long|wider?|measurements?)\b/i,
+                                 /\A(?!.*\b(?:without allocat\w*|zero[- ]allocat\w*|preserv\w* .*duplicates?|duplicate cells)\b)/i],
+    "csv_row_iteration" => [/(?:\bcsv\b|\bdelimited\b)/i, /\b(?:rows?|records?)\b/i,
+                            /\b(?:iterat\w*|read\w*|typed)\b/i,
+                            /\A(?!.*\b(?:bounded[- ]memory|constant[- ]memory|incremental|stream\w*|reusebuffer|without (?:scann?\w*|index\w*))\b)/i],
+    "css_select_html" => [/\bcss selectors?\b/i, /\b(?:html|document|gumbo)\b/i,
+                          /\A(?!.*\b(?:browser|javascript|render\w*|dynamic|live dom)\b)/i],
+    "netcdf_cf_calendar" => [/\bnetcdf\b/i, /\bcalendar\b/i, /\b(?:time|date|cf|360[- ]day|no[- ]leap)\b/i,
+                             /\A(?!.*\b(?:timezone|time zone|leap seconds?|(?:to|into) (?:the )?gregorian|guarantee\w*)\b)/i],
+    "reuse_fft_plan" => [/\b(?:fft\w*|fourier|transform)\b/i, /\bplans?\b/i,
+                         /\b(?:reus\w*|same|precomputed)\b/i, /\b(?:matching|same)\b/i,
+                         /\b(?:size|shape|dimensions?|types?)\b/i,
+                         /\A(?!.*\b(?:arbitrar\w*|guarantee\w*|unchanged|without replanning)\b)/i],
+    "mirror_image_boundary" => [/\b(?:image|pixels?)\b/i, /\b(?:mirror\w*|reflect\w*|symmetric)\b/i,
+                                /\b(?:pad\w*|boundary|borders?|edge)\b/i,
+                                /\A(?!.*\b(?:wrapp?\w*|circular|periodic)\b)(?!.*\breflect\w*\b.*(?<!without )\b(?:duplicat\w*|repeat\w*)\b)/i],
+    "integer_linear_model_variables" => [/\b(?:integer|whole numbers?)\b/i, /\bvariables?\b/i,
+                                          /\b(?:linear|jump|mixed integer|optimi[sz]\w*)\b/i,
+                                          /\A(?!.*\b(?:guarantee\w*|regardless|mathematically exact)\b)/i],
+    "symbolic_subexpression_replacement" => [/\bsymbolic\b/i, /\b(?:replac\w*|substitut\w*)\b/i,
+                                           /\b(?:variables?|subexpressions?|expressions?)\b/i,
+                                           /\A(?!.*\b(?:capture[- ]avoiding|lambda|binders?)\b)/i],
+    "stop_ode_at_crossing" => [/\b(?:stop|terminat\w*|halt)\b/i, /\b(?:ode|integration|differential equations?)\b/i,
+                               /\b(?:threshold|cross\w*|continuous callback)\b/i,
+                               /\A(?!.*\b(?:certif\w*|exact|without root|no root)\b)/i],
+    "read_wav_pcm_frames" => [/\b(?:wav|wave file)\b/i, /\b(?:read|extract|load)\b/i,
+                              /\b(?:samples?|pcm|frames?)\b/i,
+                              /\A(?!.*\b(?:mp3|transcod\w*|compressed)\b)/i],
+    "stem_spanish_words" => [/\bspanish\b/i, /\bstem\w*\b/i,
+                             /\A(?!.*\b(?:lemmas?|lemmati\w*|morpholog\w*|tokeniz\w*|guarantee\w*)\b)/i],
+    "convert_affine_temperature" => [/\b(?:convert\w*|conversion)\b/i,
+                                    /\b(?:fahrenheit\b.*\bcelsius|celsius\b.*\bfahrenheit|affine\b.*\btemperature)\b/i],
+    "join_tables_with_duplicate_keys" => [/\b(?:join\w*|innerjoin)\b/i,
+                                          /\b(?:duplicat\w*|more than once|all combinations)\b/i,
+                                          /\b(?:tables?|rows?|dataframes?|keys?)\b/i,
+                                          /\A(?!.*\b(?:first|silent\w*|deduplicat\w*|one match)\b)/i],
+    "resolve_repeated_dst_hour" => [/\b(?:daylight sav\w*|zoneddatetime|time\s?zone)\b/i,
+                                    /\b(?:repeat\w*|ambigu\w*|fall[- ]back|second occurrence)\b/i,
+                                    /\A(?!.*\b(?:nonexistent|spring[- ]forward)\b)/i],
+    "pairwise_matrix_column_distance" => [/\bdistances?\b/i, /\bcolumns?\b/i, /\b(?:pairwise|every pair)\b/i,
+                                          /\A(?!.*\b(?:different numbers? of rows|without padding|gpu)\b)/i],
+    "query_nearest_points" => [/\b(?:k[- ]?d[- ]?tree|coordinate dataset)\b/i, /\bnearest (?:points?|neighbors?)\b/i,
+                               /\b(?:ind(?:ices|exes)|distances?|column points?)\b/i,
+                               /\A(?!.*\b(?:guarantee\w*|arbitrary|user[- ]defined)\b)/i],
+    "mutable_fixed_length_vector" => [/\b(?:vector|mvector)\b/i, /\b(?:fixed[- ](?:size|length)|length encoded|type[- ]level length)\b/i,
+                                      /\b(?:mutable|updat\w*|change|in place)\b/i,
+                                      /\A(?!.*\b(?:resiz\w*|dynamic\w*)\b)/i],
+    "export_static_plot_svg" => [/\b(?:svg|scalable vector graphics)\b/i, /\b(?:sav\w*|export\w*)\b/i, /\b(?:plot|figure|cairomakie)\b/i,
+                                 /\A(?!.*\b(?:guarantee\w*|every object|interactive|animation)\b)/i],
+    "distinguish_no_tangent_zero_tangent" => [/\b(?:zero derivative|zerotangent)\b/i,
+                                            /\b(?:no tangent space|notangent|discrete index)\b/i,
+                                            /\A(?!.*\b(?:interchangeably|first[- ]class numeric)\b)/i],
+    "summarize_grouped_table" => [/\b(?:groups?|grouped|groupby)\b/i,
+                                  /\b(?:summary|summari[sz]\w*|mean|average|combine)\b/i,
+                                  /\b(?:tables?|rows?|data\s?frames?)\b/i, /\A(?!.*\btransform\b)/i],
+    "parse_json_typed_struct" => [/\bjson\b/i, /\b(?:struct|typed fields?|concrete Julia type)\b/i,
+                                  /\b(?:read|pars\w*|deseriali[sz]\w*)\b/i,
+                                  /\A(?!.*\b(?:by default|automatically)\b)/i],
+    "load_png_with_registered_backend" => [/\bpng\b/i, /\b(?:read|load|open|decod\w*)\b/i,
+                                            /\b(?:fileio|imageio|pngfiles|file.format registry)\b/i,
+                                            /\A(?!.*\b(?:no format backend|without (?:a |an )?(?:format )?(?:backend|decoder)|only FileIO)\b)/i],
+    "inspect_method_invalidations" => [/\binvalidat\w*\b/i, /\b(?:methods?|snoopcompile|loading a Julia package)\b/i,
+                                       /\A(?!.*\b(?:allocations?|execution time|profil\w*)\b)/i],
+    "solve_spd_with_conjugate_gradient" => [/\bpositive[- ]definite\b/i, /\b(?:iterativ\w*|conjugate gradients?)\b/i,
+                                            /\b(?:solv\w*|systems?)\b/i, /\A(?!.*\b(?:guarantee\w*|nonsymmetric|indefinite)\b)/i],
+    "repeat_random_stream_for_tests" => [/\b(?:random\w*|stablerngs?)\b/i, /\b(?:tests?|fixtures?)\b/i,
+                                         /\b(?:across versions|future Julia releases|explicit seed|seeded)\b/i,
+                                         /\A(?!.*\b(?:without (?:providing )?a seed|default generator)\b)/i],
+    "draw_terminal_line_plot" => [/\b(?:terminal|command.line|ascii)\b/i, /\b(?:line (?:plot|chart)|lineplot)\b/i,
+                                   /\A(?!.*\b(?:webgl|dashboard|browser)\b)/i],
+    "memory_map_nifti" => [/\A(?:memory[- ]map|mmap) (?:a )?(?:brain scan in \.nii format|(?:uncompressed )?NIfTI (?:file|image))[.?!]?\z/i],
+    "cancel_repeated_measurement" => [/\A(?:show )?uncertainty cancellation when the same measured variable appears twice[.?!]?\z/i],
+    "parse_bibtex_buffer" => [/\A(?:convert a BibTeX text buffer into structured bibliography records|parse a BibTeX text buffer)[.?!]?\z/i]
+  }.freeze
+  COORDINATE_FIELDS = %w[uuid registry tree blob kind path first_line last_line].freeze
+  REVIEWED_TASK_IDS = %w[1377y 1377z 1377za 1377zb 1377zc 1377zd 1377ze 1377zf 1377zh 1377zi 1377zj 1377zl 1377zo].flat_map { |lane| Rails.root.join("docs/evidence", lane, "task-passages.jsonl").readlines }
+    .map { |line| JSON.parse(line) }.select { |row| row.key?("task") }.group_by { |row| row.fetch("task") }
+    .transform_values { |rows| rows.map { |row| Digest::SHA256.hexdigest(row.values_at(*COORDINATE_FIELDS).to_json) } }.freeze
   # Query wording varies from release documentation. Keep these expansions small and auditable.
   TASK_QUERIES = {
     /(?=.*\b(?:reproject\w*|resampl\w*|sinusoidal)\b)(?=.*\b(?:crs|coordinate reference systems?)\b)/ =>
@@ -25,6 +164,16 @@ class EvidencePassage < ApplicationRecord
       ["column & (select | specific | projection) & (load | read)", %w[parquet parquet2]],
     /(?=.*\barrow\b)(?=.*\bipc\b)/ =>
       ["ipc & (write | stream)", %w[arrow]],
+    /\Aapache arrow\b.*\b(?:interchange|cross[- ]language)\b/ =>
+      ["columnar & (arrow | interchange)", %w[arrow]],
+    /\A(?:load|read|open)\b(?=.*\bnifti\b)(?=.*\b(?:volume|image|file)\b)(?!.*\b(?:without|convert|encrypt\w*|guarantee\w*)\b)/ =>
+      ["niread | (nifti & (read | load))", %w[nifti]],
+    /\A(?=.*\b(?:welch|overlapping windows)\b)(?=.*\b(?:power spectrum|power density|power spectral density)\b)(?!.*\b(?:without|gpu|exactly|guarantee\w*)\b)/ =>
+      ["welch_pgram | (welch & (power | overlap | periodogram))", %w[dsp]],
+    /\A(?:read|parse|load)\b(?=.*\bbibtex\b)(?=.*\b(?:file|references?|entries)\b)(?!.*\b(?:without|export|encrypt\w*)\b)/ =>
+      ["bibtex & (read | parse | import | entries)", %w[bibliography bibparser]],
+    /\A(?:find|compute|calculate)\b(?=.*\bdijkstra\b)(?=.*\bshortest paths?\b)(?!.*\b(?:negative|without|time[- ]dependent)\b)/ =>
+      ["dijkstra_shortest_paths | (dijkstra & shortest <-> path)", %w[graphs simpleweightedgraphs]],
     /(?=.*\bfinite[- ]element\b)(?=.*\bpoisson\b)/ => "poisson & (mesh | triangulation | finite <-> element)",
     /(?=.*\bphylogenetic networks?\b)(?=.*\bhybrid\w*\b)/ => "phylogenetic & network & (hybrid | hybridization)",
     /(?=.*\bvideo\b)(?=.*\bframes?\b)(?=.*\b(?:encode|compressed|mp4)\b)/ =>
@@ -80,7 +229,59 @@ class EvidencePassage < ApplicationRecord
     lexemes.scan(/'([a-z0-9_]+)':/).flatten
   end
 
-  def self.search(query, version: nil, packages: Package.all, distinct_packages: false, package_uuids: nil)
+  def self.reviewed_task_ids(query)
+    comparison = /\b(?:compar\w*|versus|vs)\b/i.match?(query)
+    REVIEWED_TASKS.flat_map do |task, concepts|
+      next [] if comparison && task != "distinguish_no_tangent_zero_tangent"
+
+      concepts.all? { |pattern| pattern.match?(query) } ? REVIEWED_TASK_IDS.fetch(task) : []
+    end
+  end
+
+  def self.reviewed_task(query, version:, packages:, runtime: nil)
+    ids = reviewed_task_ids(query)
+    return [] if ids.empty?
+
+    release_scope(packages, version, runtime: runtime).in_order_of(:id, ids).limit(13).to_a
+  end
+
+  scope :attributable, -> {
+    where(<<~SQL.squish)
+      NOT EXISTS (
+        SELECT 1 FROM packages AS owner
+        WHERE owner.uuid = evidence_passages.package_uuid
+          AND #{Package.release_identity_conflict_sql("owner", "evidence_passages.locator->>'registry'",
+                                                      "evidence_passages.locator->>'version'", "evidence_passages.tree::text")}
+      )
+    SQL
+  }
+
+  def self.release_scope(packages, version, runtime: nil)
+    unless version
+      # Comparing the three fields together avoids estimating independent release
+      # predicates and scanning each package's passages for broad lexical terms.
+      current = attributable.joins(<<~SQL.squish).where(current_evidence_releases: { package_id: packages.reselect(:id) })
+        INNER JOIN current_evidence_releases
+          ON current_evidence_releases.package_uuid = evidence_passages.package_uuid
+          AND ARRAY[current_evidence_releases.registry, current_evidence_releases.version, current_evidence_releases.tree] =
+            ARRAY[evidence_passages.locator->>'registry', evidence_passages.locator->>'version', evidence_passages.tree::text]
+      SQL
+      return runtime ? current.merge(CurrentEvidenceRelease.declared_compatible(runtime)) : current
+    end
+
+    attributable.joins("INNER JOIN packages ON packages.uuid = evidence_passages.package_uuid")
+      .where(packages: { id: packages.reselect(:id) })
+      .where(<<~SQL.squish)
+        #{connection.quote(version)} = evidence_passages.locator->>'version' AND EXISTS (
+          SELECT 1 FROM jsonb_array_elements(packages.catalog_metadata->'registrations') AS registration
+          WHERE registration->'registry'->>'uuid' = evidence_passages.locator->>'registry'
+          AND registration->'versions'->(evidence_passages.locator->>'version')->>'git-tree-sha1' = evidence_passages.tree
+          AND registration->'versions'->(evidence_passages.locator->>'version')->>'yanked' IS DISTINCT FROM 'true'
+        )
+      SQL
+  end
+
+  def self.search(query, version: nil, packages: Package.all, distinct_packages: false, package_uuids: nil, runtime: nil)
     packages = packages.except(:select, :order, :limit, :offset)
     uuids_for_name = lambda do |name|
       ids = packages.where("lower(packages.name) = ?", name).where.not(uuid: nil).distinct.pluck(:uuid)
@@ -107,6 +308,7 @@ class EvidencePassage < ApplicationRecord
     end
     prose = "#{vector} @@ #{tsquery}"
     preferred = "false"
+    near = "false"
     if (task = normalized.match(/\A(?:read|write|load|open) ([a-z0-9_]+) (.+)\z/))
       subject = uuids_for_name.call(task[1])
       terms = connection.quote(task[2])
@@ -125,15 +327,18 @@ class EvidencePassage < ApplicationRecord
     if expanded
       tsquery = "to_tsquery('english', #{connection.quote(expanded)})"
       prose = "#{vector} @@ #{tsquery} AND kind IN ('heading', 'paragraph', 'example')"
-      if package_names
-        names = package_names.map { |name| connection.quote(name) }.join(", ")
-        prose = "(#{prose} AND lower(packages.name) IN (#{names}))"
-      end
     elsif !normalized.match?(/\b[a-z0-9]{2,}\.[a-z0-9]{2,4}\b/) && (terms = task_terms(normalized)).size.between?(3, 9)
       # Allow more paraphrase when a recognized action anchors a longer request.
       omitted = terms.size >= 6 && TASK_VERB.match?(normalized) ? 2 : 1
       clauses = terms.combination([terms.size - omitted, 3].max).map { |group| "(#{group.join(' & ')})" }
       fallback = "to_tsquery('simple', #{connection.quote(clauses.join(' | '))})"
+      if omitted == 1 && terms.size >= 7
+        # Broader matches retain the longest stem and rank below closer matches.
+        near = "#{vector} @@ #{fallback}"
+        anchor = terms.max_by(&:length)
+        clauses = (terms - [anchor]).combination(terms.size - 3).map { |group| "(#{([anchor] + group).join(' & ')})" }
+        fallback = "to_tsquery('simple', #{connection.quote(clauses.join(' | '))})"
+      end
       prose = "(#{prose} OR (#{vector} @@ #{fallback} AND kind IN ('heading', 'paragraph', 'example')))"
       preferred = "(#{preferred} OR #{vector} @@ #{tsquery})"
       tsquery = "to_tsquery('simple', #{connection.quote(terms.join(' | '))})"
@@ -151,21 +356,23 @@ class EvidencePassage < ApplicationRecord
       prose = "(#{prose} OR #{complete})"
       tsquery = "to_tsquery('english', #{connection.quote(concepts.join(' | '))})"
     end
+    memory_view = "false"
+    if normalized.match?(/\b(?:zero[- ]copy|no[- ]copy|without copying|instead of copying)\b/) &&
+       (format = normalized[/\A(?:read|load|open) (?:an? )?([a-z0-9_]+) /, 1])
+      owner = uuids_for_name.call(format)
+      vocabulary = "to_tsquery('english', '(mmapped | mmap | (memory <-> map) | view) & (byte | buffer | memory)')"
+      memory_view = "#{owner} AND #{vector} @@ #{vocabulary} AND kind IN ('paragraph', 'example')"
+      prose = "(#{prose} OR (#{memory_view}))"
+    end
     if QUALIFIED_SYMBOL.match?(normalized.split("-tuple{", 2).first) ||
        (normalized.match?(/\A[\p{L}\p{N}_.!@]+\z/) && normalized.match?(/[.!@]/))
       prose = "false"
     end
-    release_version = version ? connection.quote(version) : "packages.catalog_metadata->>'latest_version'"
-    with_current_release = joins("INNER JOIN packages ON packages.uuid = evidence_passages.package_uuid")
-      .where(packages: { id: packages.reselect(:id) })
-      .where(<<~SQL.squish)
-        #{release_version} = evidence_passages.locator->>'version' AND EXISTS (
-          SELECT 1 FROM jsonb_array_elements(packages.catalog_metadata->'registrations') AS registration
-          WHERE registration->'registry'->>'uuid' = evidence_passages.locator->>'registry'
-          AND registration->'versions'->(evidence_passages.locator->>'version')->>'git-tree-sha1' = evidence_passages.tree
-          AND registration->'versions'->(evidence_passages.locator->>'version')->>'yanked' IS DISTINCT FROM 'true'
-        )
-      SQL
+    with_current_release = release_scope(packages, version, runtime: runtime)
+    if package_names
+      owners = packages.where("lower(packages.name) IN (?)", package_names).reselect(:uuid)
+      with_current_release = with_current_release.where(evidence_passages: { package_uuid: owners })
+    end
     with_current_release = with_current_release.where(evidence_passages: { package_uuid: package_uuids }) if package_uuids
     priority = <<~SQL.squish
         CASE WHEN kind = 'declaration' AND lower(locator->>'path') ~ '#{DEPRECATION_PATH}' THEN 9
@@ -175,11 +382,12 @@ class EvidencePassage < ApplicationRecord
              WHEN #{owner_match} AND kind IN ('heading', 'paragraph') THEN 0
              WHEN #{matches} AND kind = 'declaration' THEN 1
              WHEN #{matches} THEN 2
+             WHEN #{memory_view} THEN 3
              WHEN #{preferred} AND locator->>'path' LIKE '%reading%' THEN 3
-             WHEN #{preferred} THEN 4 ELSE 5 END
+             WHEN #{preferred} THEN 4 WHEN #{near} THEN 5 ELSE 6 END
     SQL
     score = "ts_rank_cd(#{vector}, #{tsquery}, 32)"
-    rows = with_current_release.where("#{matches} OR #{prose}")
+    rows = with_current_release.where("locator->>'review_scope' IS DISTINCT FROM 'task'").where("#{matches} OR #{prose}")
     return rows.order(Arel.sql("#{priority}, #{score} DESC, evidence_passages.id")) unless distinct_packages
 
     best = rows.select(Arel.sql("DISTINCT ON (evidence_passages.package_uuid) evidence_passages.id, " \
@@ -195,7 +403,7 @@ class EvidencePassage < ApplicationRecord
 
   def self.for_results(packages)
     ids = packages.filter_map { |package| package.try(:search_passage_id) }
-    ids.empty? ? {} : where(id: ids).index_by(&:id)
+    ids.empty? ? {} : attributable.where(id: ids).index_by(&:id)
   end
 
   def self.prefer_concrete_examples(passages, query)
@@ -221,12 +429,21 @@ class EvidencePassage < ApplicationRecord
     passages.map { |passage| replacements.fetch(passage.package_uuid, passage) }
   end
 
-  def evidence
+  def evidence(reviewed_task_ids: nil)
     correction = corrected_documentation? ? { "original_kind" => kind, "original_symbol" => symbol } : {}
-    locator.merge(correction).merge("uuid" => package_uuid, "tree" => tree, "kind" => evidence_kind, "symbol" => evidence_symbol,
+    fields = locator
+    if reviewed_task_ids && locator.key?("task") && !reviewed_task_ids.include?(id)
+      fields = locator.except("task")
+    end
+    fields = fields.merge("source_observation" => "exact_bare_tree") if exact_bare_tree?
+    fields.merge(correction).merge("uuid" => package_uuid, "tree" => tree, "kind" => evidence_kind, "symbol" => evidence_symbol,
                   "excerpt" => excerpt, "evidence_role" => evidence_role, "deprecation_source" => deprecation_source?,
                   "source" => public_source, "source_scope" => source_scope,
                   "url" => Rails.application.routes.url_helpers.evidence_path(id))
+  end
+
+  def exact_bare_tree?
+    locator["source_scope"] == "exact_bare_tree"
   end
 
   def corrected_documentation?
@@ -241,13 +458,25 @@ class EvidencePassage < ApplicationRecord
     DOCUMENTATION_CORRECTIONS.fetch(id, symbol)
   end
 
+  def self.explicit_gitlab_locator?(locator)
+    source, commit, path, first, last = locator.values_at("source", "commit", "path", "first_line", "last_line")
+    return false unless locator["source_scope"] == "exact_release_locator" &&
+      /\A[a-f0-9]{40}\z/.match?(commit) && path.is_a?(String) &&
+      first.is_a?(Integer) && first.positive? && last.is_a?(Integer) && last >= first
+
+    encoded_path = path.split("/").map { |part| ERB::Util.url_encode(part) }.join("/")
+    source.to_s.match?(%r{\Ahttps://gitlab\.com/(?:[\w.-]+/)+[\w.-]+/-/blob/#{commit}/#{Regexp.escape(encoded_path)}#L#{first}(?:-#{last})?\z}) &&
+      (first == last || source.end_with?("-#{last}"))
+  end
+
   def public_source
     source, commit = locator.values_at("source", "commit")
-    if /\A[a-f0-9]{40}\z/.match?(commit) &&
-       source.to_s.match?(%r{\Ahttps://github\.com/[^/]+/[^/]+/blob/#{commit}/})
+    if /\A[a-f0-9]{40}\z/.match?(commit) && source.to_s.match?(%r{\Ahttps://github\.com/[^/]+/[^/]+/blob/#{commit}/})
+      source
+    elsif self.class.explicit_gitlab_locator?(locator)
       source
     elsif locator["source_scope"] == "verified_public_archive" &&
-          source == "https://storage.julialang.net/package/#{package_uuid}/#{tree}"
+          ["", ".tar.zst"].any? { |suffix| source == "https://storage.julialang.net/package/#{package_uuid}/#{tree}#{suffix}" }
       source
     end
   end
@@ -259,6 +488,7 @@ class EvidencePassage < ApplicationRecord
   end
 
   def evidence_role
+    return locator.fetch("source_role") if locator.key?("source_role")
     return evidence_symbol ? "api_documentation" : "documentation" if corrected_documentation?
 
     if (syntax_kind = locator.dig("parser", "kind")).in?(%w[function type])

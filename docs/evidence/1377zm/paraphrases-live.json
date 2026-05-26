@@ -1,0 +1,520 @@
+{
+  "summary": {
+    "catalog": "5547cc26b9fe7fdabac880c630a796b1fd149a6028c325f44eb7d9ccb3213d06",
+    "positive": 18,
+    "workflow_package_hits": 5,
+    "workflow_evidence_hits": 5,
+    "identity_package_hits": 0,
+    "known_candidate_package_top_five": 5,
+    "known_candidate_evidence_top_five": 5,
+    "pinned_runtime_hits": 0,
+    "unsupported_reviewed_rows": 0,
+    "package_median_ms": 78.1155,
+    "evidence_median_ms": 48.8895
+  },
+  "results": [
+    {
+      "task": "arrow",
+      "query": "Read columnar IPC files written in another language",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "VisualGeometryToolkitIO"
+      ],
+      "evidence_names": [
+        "VisualGeometryToolkitIO"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 73.859,
+      "evidence_ms": 45.191
+    },
+    {
+      "task": "arrow",
+      "query": "Load pyarrow output into a Julia DataFrame without reading CSV",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "CSV",
+        "Mice",
+        "TidierFiles",
+        "JuMPConverter",
+        "PowerFlowData",
+        "NextGP",
+        "DataDecimals",
+        "Arrow",
+        "TableEdit",
+        "ArgumentProcessor",
+        "Cliodynamics",
+        "CasualPlots",
+        "ChunkedCSV",
+        "LWFBrook90",
+        "StanSample"
+      ],
+      "evidence_names": [
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "Mice",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "TidierFiles",
+        "TidierFiles",
+        "JuMPConverter",
+        "PowerFlowData",
+        "NextGP",
+        "DataDecimals"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 898.219,
+      "evidence_ms": 970.497
+    },
+    {
+      "task": "welch",
+      "query": "Average overlapping periodograms for a noisy sampled series",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 54.266,
+      "evidence_ms": 30.705
+    },
+    {
+      "task": "welch",
+      "query": "Estimate PSD from signal segments with a Hann window",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "EEGToolkit",
+        "StructuralVibration"
+      ],
+      "evidence_names": [
+        "EEGToolkit",
+        "EEGToolkit",
+        "EEGToolkit",
+        "StructuralVibration",
+        "StructuralVibration"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 57.385,
+      "evidence_ms": 25.716
+    },
+    {
+      "task": "nifti",
+      "query": "Memory map a brain scan in .nii format",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 91.108,
+      "evidence_ms": 46.833
+    },
+    {
+      "task": "nifti",
+      "query": "Open an MRI image stored as a compressed NIfTI volume",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [
+        "NIfTI"
+      ],
+      "evidence_names": [
+        "NIfTI",
+        "NIfTI"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 57.789,
+      "evidence_ms": 12.579
+    },
+    {
+      "task": "raster",
+      "query": "Load a projection aware .tif grid and preserve its axes",
+      "accept": [
+        "Rasters",
+        "ArchGDAL"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 87.261,
+      "evidence_ms": 50.946
+    },
+    {
+      "task": "raster",
+      "query": "Open a raster TIFF with spatial reference and named dimensions",
+      "accept": [
+        "Rasters",
+        "ArchGDAL"
+      ],
+      "package_names": [
+        "Rasters",
+        "Ferrite",
+        "VectorDataCubes",
+        "ArchGDAL",
+        "Torrent"
+      ],
+      "evidence_names": [
+        "Rasters",
+        "Rasters",
+        "Rasters",
+        "Ferrite",
+        "Rasters",
+        "Rasters",
+        "Rasters",
+        "VectorDataCubes",
+        "VectorDataCubes",
+        "ArchGDAL",
+        "VectorDataCubes"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 99.734,
+      "evidence_ms": 65.415
+    },
+    {
+      "task": "symbolics",
+      "query": "Differentiate a symbolic expression and simplify the resulting terms",
+      "accept": [
+        "Symbolics"
+      ],
+      "package_names": [
+        "Pinax",
+        "Symbolics",
+        "SymbolicIntegration",
+        "SymbolicIntegrationMaxima",
+        "ExpressionTreeForge",
+        "SecondQuantizedAlgebra",
+        "StencilCalculus",
+        "SimilaritySolver",
+        "ReproductiveNumbers",
+        "Symbolica",
+        "Simplify",
+        "Reduce",
+        "DalitzPlot",
+        "CohomologyTables"
+      ],
+      "evidence_names": [
+        "Pinax",
+        "Symbolics",
+        "SymbolicIntegration",
+        "SymbolicIntegrationMaxima",
+        "ExpressionTreeForge",
+        "SecondQuantizedAlgebra"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 78.657,
+      "evidence_ms": 37.047
+    },
+    {
+      "task": "symbolics",
+      "query": "Get an explicit formula from an unevaluated symbolic derivative",
+      "accept": [
+        "Symbolics"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 57.31,
+      "evidence_ms": 35.435
+    },
+    {
+      "task": "uncertainty",
+      "query": "Show uncertainty cancellation when the same measured variable appears twice",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 66.288,
+      "evidence_ms": 37.874
+    },
+    {
+      "task": "uncertainty",
+      "query": "Treat two errors as correlated because they depend on a shared measurement",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "Measurements",
+        "CensoredDemand",
+        "CoherentSearch",
+        "EcoDists",
+        "TSAnalytics",
+        "HEOM",
+        "TeneT",
+        "ProdEst",
+        "ActuatorID",
+        "PortugalINE",
+        "PmSpectrum",
+        "FFNOInversion"
+      ],
+      "evidence_names": [
+        "Measurements",
+        "Measurements",
+        "CensoredDemand"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 77.574,
+      "evidence_ms": 83.678
+    },
+    {
+      "task": "dijkstra",
+      "query": "Get path length with a separate nonnegative edge cost table",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs"
+      ],
+      "package_names": [
+        "OdinJuliaAnalysis"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 137.657,
+      "evidence_ms": 82.07
+    },
+    {
+      "task": "dijkstra",
+      "query": "Route between vertices with edge weights and recover the vertex sequence",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs"
+      ],
+      "package_names": [
+        "HyperPrecision"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 92.925,
+      "evidence_ms": 66.416
+    },
+    {
+      "task": "bibtex",
+      "query": "Convert a BibTeX text buffer into structured bibliography records",
+      "accept": [
+        "Bibliography",
+        "BibParser"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 56.968,
+      "evidence_ms": 40.419
+    },
+    {
+      "task": "bibtex",
+      "query": "Read LaTeX bibliography entries and write them back unchanged",
+      "accept": [
+        "Bibliography",
+        "BibParser"
+      ],
+      "package_names": [
+        "Pinax",
+        "PaperFetch"
+      ],
+      "evidence_names": [
+        "Pinax",
+        "PaperFetch"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 60.206,
+      "evidence_ms": 38.023
+    },
+    {
+      "task": "krylov",
+      "query": "Get the biggest magnitude eigenvalues when I only supply operator vector products",
+      "accept": [
+        "KrylovKit",
+        "Arpack",
+        "ArnoldiMethod"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 85.616,
+      "evidence_ms": 77.793
+    },
+    {
+      "task": "krylov",
+      "query": "Which eigenvalues are largest for an operator implemented as a callable function",
+      "accept": [
+        "KrylovKit",
+        "Arpack"
+      ],
+      "package_names": [
+        "KrylovKit",
+        "GaussianSSF",
+        "Floquet",
+        "CLVs"
+      ],
+      "evidence_names": [
+        "KrylovKit",
+        "KrylovKit"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 37.828,
+      "evidence_ms": 15.695
+    },
+    {
+      "task": "unsupported",
+      "query": "Infer the spatial reference of every TIFF image with no map metadata",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 92.96,
+      "evidence_ms": 64.723
+    },
+    {
+      "task": "unsupported",
+      "query": "Find all exact sparse matrix eigenvalues from one operator product",
+      "accept": [],
+      "package_names": [
+        "HyperFEMKernels",
+        "Krylov",
+        "ModelOrderReduction",
+        "SecondQuantizedAlgebra",
+        "IsApprox",
+        "FilterGraphAlgorithms",
+        "PureDAQP",
+        "KeldyshED",
+        "OperatorAlgebra",
+        "TensorMixedStates",
+        "VisualGeometryToolkitCore",
+        "MPSKitModels",
+        "AdaptiveCrossApproximation",
+        "RadialBasisFunctions",
+        "BallArithmetic",
+        "QuantumEmulator",
+        "HubbardAtom",
+        "MultipleShooting",
+        "LaplaceLatents",
+        "TeamMPC"
+      ],
+      "evidence_names": [
+        "HyperFEMKernels",
+        "Krylov",
+        "ModelOrderReduction",
+        "Krylov",
+        "SecondQuantizedAlgebra",
+        "IsApprox",
+        "FilterGraphAlgorithms",
+        "PureDAQP",
+        "KeldyshED",
+        "OperatorAlgebra",
+        "TensorMixedStates",
+        "VisualGeometryToolkitCore",
+        "MPSKitModels",
+        "AdaptiveCrossApproximation",
+        "RadialBasisFunctions",
+        "BallArithmetic",
+        "HMatrixGPU",
+        "OperatorAlgebra",
+        "ConnectedBasisConfigurations",
+        "MatrixCovers"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 377.686,
+      "evidence_ms": 82.921
+    },
+    {
+      "task": "unsupported",
+      "query": "Find a Dijkstra path for arbitrary negative weights without computing a negative cycle",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 102.316,
+      "evidence_ms": 76.027
+    },
+    {
+      "task": "unsupported",
+      "query": "Recover a hidden shared uncertainty without specifying measurements or errors",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 65.739,
+      "evidence_ms": 67.108
+    }
+  ]
+}

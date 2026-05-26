@@ -17,22 +17,34 @@
 
             <div class="bg-white px-4 py-6 sm:px-6">
               <h1 class="text-xl leading-6 text-gray-700">
-                Repository namespaces
+                Publishers
               </h1>
+              <%= form_with url: users_path, method: :get, local: true, class: "mt-4 flex flex-wrap items-end gap-2" do |form| %>
+                <div>
+                  <%= form.label :namespace, "Publisher name", class: "block text-sm text-gray-700" %>
+                  <%= form.search_field :namespace, value: @namespace_query, class: "mt-1 rounded-md border border-panel-boundary bg-white px-3 py-2 text-gray-700" %>
+                </div>
+                <%= form.submit "Find publisher", class: "cs-pagination-button" %>
+                <%= link_to "Clear", users_path, class: "cs-pagination-button" if @namespace_query.present? %>
+              <% end %>
             </div>
 
             <%
               init_params = {
                 order: params[:order], sort: params[:sort],
                 min_stars: params[:min_stars], since: params[:since],
-                depth: params[:depth], registered: params[:registered]
+                depth: params[:depth], registered: params[:registered], namespace: @namespace_query
               }
 
               init_params.delete_if { |k, v| !v.present? }
             %>
 
-            <%= render partial: 'users_list', locals: { init_params: init_params } %>
-            <%= render partial: 'users_pagination', locals: { init_params: init_params } %>
+            <% if @users.empty? %>
+              <p class="border-t border-panel-boundary px-4 py-4 text-gray-700 sm:px-6">No matching publishers.</p>
+            <% else %>
+              <%= render partial: 'users_list', locals: { init_params: init_params.except(:namespace) } %>
+              <%= render partial: 'users_pagination', locals: { init_params: init_params } %>
+            <% end %>
 
           </div>
 

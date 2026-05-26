@@ -1,0 +1,11 @@
+[
+  {"id":"compound-units","query":"Rescale a dimensioned quantity into compatible units and keep the units attached","expected":["Unitful"],"excerpt":"uconvert"},
+  {"id":"outward-rounding","query":"Enclose the exact numeric answer by rounding the lower endpoint down and the upper endpoint up","expected":["IntervalArithmetic"],"excerpt":"round the lower endpoint down"},
+  {"id":"download-to-file","query":"Write a remote HTTP response straight to a disk file as the body streams in","expected":["HTTP","Downloads"],"excerpt":"response_stream = io"},
+  {"id":"arrays-across-runtimes","query":"Expose a multidimensional Julia array to NumPy without a copy of the data","expected":["PyCall","PythonCall"],"excerpt":"NumPy wrapper"},
+  {"id":"minimum-matching","query":"Find the minimum total cost assignment of one worker per task","expected":["Hungarian","JonkerVolgenant"],"excerpt":"the minimal cost"},
+  {"id":"vector-graphic","query":"Export a static chart to a vector PDF file","expected":["CairoMakie"],"excerpt":"supports saving to PNG, PDF, SVG and EPS"},
+  {"id":"reactive-window","query":"Redraw a CairoMakie window on every mouse click with live 3D interactivity","expected":[]},
+  {"id":"invented-stream","query":"HTTP.response_stream_for_quantum_neutrinos","expected":[]},
+  {"id":"future-random","query":"Forecast lottery results for all future years by changing the package logger format","expected":[]}
+]

@@ -1,12 +1,17 @@
-<% content_for :page_title, "Recent Julia package releases" %>
+<% title = [@feed_package&.name, "Recent source releases"].compact.join(" · ") %>
+<% content_for :page_title, title %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
     <%= link_to "JuliaPackages", root_path, class: "underline" %>
-    <%= link_to "Atom feed", changes_path(format: :atom), class: "underline" %>
-    <%= link_to "Release events JSON", changes_path(format: :json), class: "underline" %>
-    <%= link_to "Release and mirror observations", observations_path, class: "underline" %>
+    <%= link_to @feed_package.name, pkg_path(@feed_package), class: "underline" if @feed_package %>
+    <%= link_to "Atom feed", changes_path(format: :atom, **@feed_filter), class: "underline" %>
+    <%= link_to "Release events JSON", changes_path(format: :json, **@feed_filter), class: "underline" %>
+    <%= link_to "Release and mirror observations", observations_path(**@feed_filter), class: "underline" %>
   </nav>
-  <h1 class="text-3xl font-semibold text-gray-900">Recent source releases</h1>
+  <h1 class="text-3xl font-semibold text-gray-900"><%= title %></h1>
+  <% if @events.empty? %>
+    <p class="mt-4 text-gray-700">This feed has no observed publisher releases.</p>
+  <% end %>
   <ol class="mt-5 border-l border-list-divider pl-4 sm:pl-6">
     <% @events.each do |event| %>
       <li class="relative grid gap-1 py-3 before:absolute before:-left-5 before:top-5 before:size-2 before:rounded-full before:bg-indigo-600 sm:grid-cols-[8rem_1fr] sm:before:-left-7">

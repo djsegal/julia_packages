@@ -10,6 +10,20 @@ require("alpinejs")
 
 import './package_jump.js';
 
+document.addEventListener("ajax:beforeSend", event => {
+  const link = event.target;
+  if (link.id !== "next_link") return;
+  if (link.dataset.loading) {
+    event.preventDefault();
+    return;
+  }
+  link.dataset.loading = "true";
+});
+
+document.addEventListener("ajax:complete", event => {
+  if (event.target.id === "next_link") delete event.target.dataset.loading;
+});
+
 $(document).on("turbolinks:load", function () {
   if (navigator.clipboard) {
     document.querySelectorAll("[data-copy-command]").forEach(button => { button.hidden = false; });

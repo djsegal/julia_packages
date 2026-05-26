@@ -1,0 +1,650 @@
+{
+  "entry": {
+    "rails": "2503b3ac74df7439152131dd058166adb0eab2f8",
+    "rails_prior_exit": "1948324fc9bc962d54376f19d521fc90aaff733b",
+    "julia": "ae811a1333a4fb2b4681411df6e2f4bb563a9e22",
+    "prior_wrapper": 62443,
+    "prior_exit": 0,
+    "writer_wrapper": 73635
+  },
+  "before": {
+    "app": "115207d1e32e08832576a8c8e7273b86f4c9729a",
+    "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+    "checks": {
+      "stata_comparison_pairs": 3,
+      "evidence_paths": 3,
+      "unsupported_stata_fallback_passages": 0,
+      "support_profiles": 2,
+      "continuity_paths": 10,
+      "linked_topic_controls": 4,
+      "compressed_size_limit": 4,
+      "http_404": 79,
+      "watched_release_origins": 38,
+      "verified_exact_tree": 38,
+      "published_summaries": 35,
+      "published_topic_pairs": 43
+    },
+    "mcp_matches": 79,
+    "time": {
+      "/api/v1/search": {
+        "ms": [
+          481.657,
+          381.359,
+          389.791
+        ],
+        "median_ms": 389.791
+      },
+      "/packages": {
+        "ms": [
+          414.237,
+          408.68,
+          412.692
+        ],
+        "median_ms": 412.692
+      }
+    }
+  },
+  "after": {
+    "app": "115207d1e32e08832576a8c8e7273b86f4c9729a",
+    "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+    "checks": {
+      "stata_comparison_pairs": 3,
+      "evidence_paths": 3,
+      "unsupported_stata_fallback_passages": 0,
+      "support_profiles": 2,
+      "continuity_paths": 10,
+      "linked_topic_controls": 4,
+      "verified_alternate_history": 1,
+      "compressed_size_limit": 4,
+      "http_404": 79,
+      "watched_release_origins": 38,
+      "verified_exact_tree": 38,
+      "published_summaries": 35,
+      "published_topic_pairs": 43
+    },
+    "mcp_matches": 80,
+    "time": {
+      "/api/v1/search": {
+        "ms": [
+          666.053,
+          366.757,
+          389.608
+        ],
+        "median_ms": 389.608
+      },
+      "/packages": {
+        "ms": [
+          421.953,
+          410.382,
+          407.555
+        ],
+        "median_ms": 410.382
+      }
+    }
+  },
+  "browser_before": [
+    {
+      "engineName": "chromium",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+      "firstResultY": 359,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "chromium",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+      "firstResultY": 320,
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "height": 844,
+      "colorScheme": "light",
+      "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+      "firstResultY": 387,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "height": 844,
+      "colorScheme": "dark",
+      "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+      "firstResultY": 387,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "chromium",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "light",
+      "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+      "firstResultY": 322,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": true
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "height": 900,
+      "colorScheme": "dark",
+      "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+      "firstResultY": 320,
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false
+    }
+  ],
+  "browser_after": [
+    {
+      "engineName": "chromium",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "firstResultY": 359,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "chromium",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "firstResultY": 320,
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "height": 844,
+      "colorScheme": "dark",
+      "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "firstResultY": 387,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "height": 844,
+      "colorScheme": "light",
+      "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "firstResultY": 387,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "chromium",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "light",
+      "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "firstResultY": 322,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": true
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "height": 900,
+      "colorScheme": "dark",
+      "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "firstResultY": 320,
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false
+    }
+  ],
+  "prior_intake": {
+    "app": "115207d1e32e08832576a8c8e7273b86f4c9729a",
+    "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+    "counts": {
+      "scope": 49,
+      "binding": 60,
+      "description": 89,
+      "verified_archives": 2,
+      "siblings": 25,
+      "same_name_bindings": 3,
+      "multilabel_controls": 2,
+      "registered_catalog_bindings": 259
+    },
+    "errors": [],
+    "registered_before": 16540,
+    "mcp": 264
+  },
+  "runtime": {
+    "catalog": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+    "counts": {
+      "original:general_resolver_rejected": 1,
+      "original:verified": 2,
+      "original:unsupported": 1,
+      "current:general_resolver_rejected": 1,
+      "current:verified": 2,
+      "current:unsupported": 1,
+      "alternate:verified": 2,
+      "alternate:unsupported": 1
+    },
+    "reuse": [
+      {
+        "name": "MullerPlot",
+        "scope": "original",
+        "input": "b12cc57a2faafbcfd6f8e76b1e341619f000532dc4eca8a33d770fb1b3263572",
+        "receipt": "548aa9f0c9d96205b17b8a546a6be2ee704824b9c0b3f20f1f380968a3cdc0ce",
+        "environment": "e63f462a60478ca26edd5145bb48e8fbd46e3d404eb3e8f36f8c9edf7a34e83b"
+      },
+      {
+        "name": "ADRIAIndicators",
+        "scope": "current",
+        "input": "9258ec7d222fdfe39b7ac874232b400bf00d8bdb857503c22e6013f66dd55789",
+        "receipt": "6b68699545b17aab26f1e46478a6337334f447f306097fd89ce28638cc5a02ec",
+        "environment": "ae8c4ca76deb18a74d75512c9a8036b6718e59500447199705f5f899b72176c3"
+      },
+      {
+        "name": "Tricks",
+        "scope": "original",
+        "input": "b12cc57a2faafbcfd6f8e76b1e341619f000532dc4eca8a33d770fb1b3263572",
+        "receipt": "c68540fd855b19d91fb05a0681ca5f1719023a2f398e6564f4382c49ecd259dd",
+        "environment": "e63f462a60478ca26edd5145bb48e8fbd46e3d404eb3e8f36f8c9edf7a34e83b"
+      },
+      {
+        "name": "Tricks",
+        "scope": "current",
+        "input": "b12cc57a2faafbcfd6f8e76b1e341619f000532dc4eca8a33d770fb1b3263572",
+        "receipt": "02212c4c645ca545e045448591ec58c4f93c86025b5ca181a98aecea8ab4aea8",
+        "environment": "ae8c4ca76deb18a74d75512c9a8036b6718e59500447199705f5f899b72176c3"
+      }
+    ],
+    "mcp_matches": 11
+  },
+  "snapshot": {
+    "delta": {
+      "counts": {
+        "added": 0,
+        "changed": 2,
+        "deleted": 0,
+        "unchanged": 44227
+      },
+      "from": "a81a43eeeed53e0adaef7f9bbc42401692b6e0052730bb7a54784fa71bc8ca36",
+      "sha256": "04f15042622d4f1ea95788277c72981baec1d9129694a0bb427728f3daaa57fd"
+    },
+    "observations_sha256": "ab0911850e578bdbe6a5157f7b8145d1d9cf6dcf6a8815d94c532d5321911ebc",
+    "observed_at": "2026-12-11T08:48:18.821336+00:00",
+    "packages": 44229,
+    "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+    "schema_version": 1,
+    "snapshot": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff"
+  },
+  "publication": {
+    "started_at": "2026-12-11T08:43:09Z",
+    "completed_at": "2026-12-11T08:49:43Z",
+    "output": [
+      "Imported 0 changed README blobs (0 plain-text fallbacks)",
+      "{\"staged\":36,\"eligible\":36,\"current\":36,\"current_uuids\":27,\"already_present\":36,\"inserted\":0,\"updated\":0,\"bytes\":37859,\"shards\":6,\"wall_seconds\":0.032}",
+      "Updated the catalog, bulk export, and preview database.",
+      "{\"staged\":9279,\"eligible\":9279,\"current\":9279,\"current_uuids\":48,\"already_present\":2225,\"inserted\":7054,\"updated\":0,\"bytes\":6895365,\"shards\":1,\"wall_seconds\":3.919}",
+      "Exact source passages {'indexed': 48}"
+    ]
+  },
+  "coverage": {
+    "observed_at": "2026-12-11T08:49:29.674449+00:00",
+    "catalog_uuids": 44229,
+    "registry_identities": 151,
+    "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+    "evidence": {
+      "current_license_reference_matches": 7829,
+      "current_registered_release_claims": 16587,
+      "current_registered_release_claims_with_verified_archive": 11745,
+      "current_release_archive_compressed_size_limit": 12,
+      "current_release_archive_http_404": 86,
+      "current_release_archive_member_limit": 0,
+      "current_release_archive_uncompressed_size_limit": 0,
+      "current_release_archive_unsupported_member": 0,
+      "official_package_manuals": 140,
+      "registered_archive_binary_artifacts": 689,
+      "registered_archive_changelogs": 1628,
+      "registered_archive_ci_configs": 9066,
+      "registered_archive_citations": 1046,
+      "registered_archive_documentation": 5951,
+      "registered_archive_license_files": 11614,
+      "registered_archive_pkg_apps": 42,
+      "registered_archive_project": 11592,
+      "registered_archive_test_entry": 10507,
+      "registered_bare_git_binary_artifacts": 0,
+      "registered_bare_git_changelogs": 1650,
+      "registered_bare_git_ci_configs": 8882,
+      "registered_bare_git_citations": 1051,
+      "registered_bare_git_documentation": 6093,
+      "registered_bare_git_license_files": 10654,
+      "registered_bare_git_pkg_apps": 18,
+      "registered_bare_git_project": 10609,
+      "registered_bare_git_test_entry": 10304,
+      "registered_description_evidence": 1091,
+      "registered_download_windows": 10236,
+      "registered_forge": 15982,
+      "registered_pinned_module": 0,
+      "registered_readme": 15629,
+      "registered_upstream_ci_checked": 182,
+      "registered_upstream_ci_observed": 93,
+      "standard_library": 62,
+      "stdlib_official_manual": 38,
+      "stdlib_only_archive_binary_artifacts": 0,
+      "stdlib_only_archive_changelogs": 0,
+      "stdlib_only_archive_ci_configs": 0,
+      "stdlib_only_archive_citations": 0,
+      "stdlib_only_archive_documentation": 0,
+      "stdlib_only_archive_license_files": 0,
+      "stdlib_only_archive_pkg_apps": 0,
+      "stdlib_only_archive_project": 0,
+      "stdlib_only_archive_test_entry": 0,
+      "stdlib_only_bare_git_binary_artifacts": 0,
+      "stdlib_only_bare_git_changelogs": 0,
+      "stdlib_only_bare_git_ci_configs": 0,
+      "stdlib_only_bare_git_citations": 0,
+      "stdlib_only_bare_git_documentation": 0,
+      "stdlib_only_bare_git_license_files": 0,
+      "stdlib_only_bare_git_pkg_apps": 0,
+      "stdlib_only_bare_git_project": 0,
+      "stdlib_only_bare_git_test_entry": 0,
+      "stdlib_only_description_evidence": 26,
+      "stdlib_only_download_windows": 0,
+      "stdlib_only_forge": 0,
+      "stdlib_only_pinned_module": 0,
+      "stdlib_only_readme": 0,
+      "stdlib_only_upstream_ci_checked": 0,
+      "stdlib_only_upstream_ci_observed": 0,
+      "stdlib_registered": 36,
+      "unregistered_archive_binary_artifacts": 0,
+      "unregistered_archive_changelogs": 0,
+      "unregistered_archive_ci_configs": 0,
+      "unregistered_archive_citations": 0,
+      "unregistered_archive_documentation": 0,
+      "unregistered_archive_license_files": 0,
+      "unregistered_archive_pkg_apps": 0,
+      "unregistered_archive_project": 0,
+      "unregistered_archive_test_entry": 0,
+      "unregistered_bare_git_binary_artifacts": 0,
+      "unregistered_bare_git_changelogs": 0,
+      "unregistered_bare_git_ci_configs": 0,
+      "unregistered_bare_git_citations": 0,
+      "unregistered_bare_git_documentation": 0,
+      "unregistered_bare_git_license_files": 0,
+      "unregistered_bare_git_pkg_apps": 0,
+      "unregistered_bare_git_project": 0,
+      "unregistered_bare_git_test_entry": 0,
+      "unregistered_description_evidence": 248,
+      "unregistered_download_windows": 0,
+      "unregistered_forge": 26711,
+      "unregistered_pinned_module": 169,
+      "unregistered_readme": 22069,
+      "unregistered_upstream_ci_checked": 0,
+      "unregistered_upstream_ci_observed": 0,
+      "unresolved_source_uuids": 952,
+      "uuids_awaiting_first_reviewed_purpose": 41575,
+      "uuids_with_purpose_labels": 2665
+    },
+    "mirror": {
+      "by_host": {
+        "codeberg.org": {
+          "eligible": 10,
+          "verified_bare": 9
+        },
+        "git.noc.ruhr-uni-bochum.de": {
+          "eligible": 1,
+          "verified_bare": 1
+        },
+        "git.sr.ht": {
+          "eligible": 2,
+          "verified_bare": 2
+        },
+        "github.com": {
+          "eligible": 15581,
+          "verified_bare": 15313
+        },
+        "gitlab.com": {
+          "eligible": 76,
+          "verified_bare": 73
+        },
+        "gitlab.emse.fr": {
+          "eligible": 1,
+          "verified_bare": 1
+        },
+        "gitlab.esa.int": {
+          "eligible": 3,
+          "verified_bare": 0
+        },
+        "gitlab.git.nrw": {
+          "eligible": 1,
+          "verified_bare": 1
+        },
+        "gitlab.gwdg.de": {
+          "eligible": 4,
+          "verified_bare": 4
+        },
+        "gitlab.stce.rwth-aachen.de": {
+          "eligible": 3,
+          "verified_bare": 3
+        },
+        "repos.wias-berlin.de": {
+          "eligible": 1,
+          "verified_bare": 0
+        }
+      },
+      "distinct_recovered_trees": 11765,
+      "eligible": 15683,
+      "inventory": "registry.jsonl",
+      "release_recovery_outcomes": {
+        "compressed_size_limit": 13,
+        "http_404": 92,
+        "verified_exact_tree": 11808
+      },
+      "sandia_floor_bytes": 50000000000,
+      "sandia_free_bytes": 498086150144,
+      "unregistered_eligible": 24474,
+      "unregistered_tranche": {
+        "allocated_bytes": 225619968,
+        "attempted": 50,
+        "build_reserve_bytes": 536870912,
+        "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+        "observed_at": "2026-12-11T08:44:31.083806+00:00",
+        "outcomes": {
+          "verified": 50
+        },
+        "registered_reserve_bytes": 214223798272,
+        "selected": 50,
+        "state": "finished",
+        "tranche_bytes": 453429248,
+        "verified": 50
+      },
+      "unregistered_verified_bare": 1151,
+      "verified_bare": 15407,
+      "verified_releases": 11765
+    },
+    "passages": {
+      "catalog_revision": "9c91d1573fc1ff168ade56b72e1b9e4a73dc70c7087a6f3d9bdc62f5a06af6ff",
+      "current_exact_release_coordinates": 9402,
+      "current_kinds": {
+        "declaration": 253574,
+        "example": 123763,
+        "export": 29022,
+        "heading": 168477,
+        "paragraph": 464586
+      },
+      "current_ordinary_registry_uuids": 14542,
+      "current_ordinary_uuids": 9277,
+      "current_passages": 1039422,
+      "current_pinned_github_passages": 631059,
+      "current_uuids": 9402,
+      "historical_non_yanked_passages": 3157,
+      "observed_at": "2026-12-11T08:49:43.518377+00:00",
+      "registered_non_yanked_passages": 1042579,
+      "relation_bytes": 1148116992,
+      "stored_passages": 1042579
+    },
+    "build_counts": {
+      "exact_tree_matched": 0,
+      "historical_target_superseded": 6,
+      "identity_mismatch": 0,
+      "incomplete_manifest": 0,
+      "observed": 1,
+      "outside_queue": 1,
+      "pending": 16417,
+      "production_classified": 0,
+      "production_eligible": 16411,
+      "production_pending": 16411,
+      "queued": 16417,
+      "resolver_rejected": 0,
+      "retry": 1,
+      "tree_conflict": 0,
+      "version_only": 1
+    },
+    "general_runtime": {
+      "current": {
+        "targets": {
+          "excluded_or_missing": 0,
+          "general": 14986,
+          "other_registry_deferred": 1552,
+          "queue": 16538
+        },
+        "latest_outcomes": {
+          "general_resolver_rejected": 1,
+          "source_or_manifest_proof_failed": 3,
+          "unsupported": 11,
+          "verified": 10
+        },
+        "pending_after": 14976
+      },
+      "original": {
+        "targets": {
+          "excluded_or_missing": 6,
+          "general": 14979,
+          "other_registry_deferred": 1432,
+          "queue": 16417
+        },
+        "latest_outcomes": {
+          "artifact_metadata_failed": 2,
+          "general_resolver_rejected": 3,
+          "precompile_worker_exit": 2,
+          "resolver_job_error": 4,
+          "source_or_manifest_proof_failed": 5,
+          "unsupported": 35,
+          "verified": 32
+        },
+        "pending_after": 14947
+      }
+    },
+    "discovery": {
+      "codeberg": {
+        "http_429": 1
+      },
+      "github": {
+        "pages_observed": 183,
+        "repository_count_mismatch": 5,
+        "split_by_date": 140,
+        "split_by_size": 30
+      },
+      "github-code": {
+        "project_count_mismatch": 66,
+        "split": 70,
+        "stable": 6
+      },
+      "gitlab": {
+        "page_budget_pending": 1,
+        "terminal_page_observed": 1
+      }
+    }
+  },
+  "data": {
+    "blank_current_descriptions": 17263,
+    "active_uuid_rows": 44229,
+    "package_relation_bytes": 453361664
+  },
+  "retrieval": {
+    "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+    "model": "minishlab/potion-retrieval-32M",
+    "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+    "description_rows": 26842,
+    "description_index_sha256": "274e7d1efabd71cc9a8b5b87610480e2e6f1ac19881864f751899a068d6e5d54",
+    "current_source_rows": 552856,
+    "stale_source_rows": 922,
+    "source_sha256": "b96f50c1ed52c0036f6061f76c92008311f6b6542b2ac1bc6c6dcdb91310b1f7",
+    "positive_tasks": 19,
+    "negative_tasks": 5,
+    "median_ms": {
+      "embed_ms": 0.16510400018887594,
+      "passage_ms": 37.10812499775784,
+      "description_ms": 1.2006245015072636
+    },
+    "metrics": {
+      "passages": {
+        "candidate_hits": 9,
+        "emitted": 5,
+        "claim_screen_passes": 0,
+        "negative_abstentions": 4,
+        "median_rerank_ms": 2.9195624956628308
+      },
+      "expanded": {
+        "candidate_hits": 11,
+        "emitted": 5,
+        "claim_screen_passes": 0,
+        "negative_abstentions": 4,
+        "median_rerank_ms": 2.76612499874318
+      }
+    }
+  },
+  "retrieval_live": {
+    "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+    "package_candidate_hits": 2,
+    "passage_claim_screen_hits": 0,
+    "passage_emissions": 6,
+    "negative_abstentions": 6,
+    "median_search_ms": 54.6113750024233,
+    "median_evidence_ms": 32.46633299568202
+  },
+  "tests": {
+    "rails": [
+      "..............",
+      "",
+      "Finished in 3.193342s, 11.8998 runs/s, 123.3817 assertions/s.",
+      "38 runs, 394 assertions, 0 failures, 0 errors, 0 skips"
+    ],
+    "rails_system": [
+      ".",
+      "",
+      "Finished in 0.993865s, 1.0062 runs/s, 4.0247 assertions/s.",
+      "1 runs, 4 assertions, 0 failures, 0 errors, 0 skips"
+    ],
+    "python": [
+      "----------------------------------------------------------------------",
+      "Ran 47 tests in 0.378s",
+      "",
+      "OK"
+    ],
+    "julia": [
+      "Test Summary:               | Pass  Total  Time",
+      "Read-only package snapshots |    8      8  0.3s"
+    ]
+  }
+}

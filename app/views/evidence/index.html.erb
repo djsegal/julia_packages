@@ -2,12 +2,15 @@
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav class="mb-6 flex gap-4 text-sm text-indigo-700">
     <%= link_to "JuliaPackages", root_path, class: "underline" %>
-    <%= link_to "Search packages", packages_path(search: @query), class: "underline" %>
+    <%= link_to "Search packages", packages_path(**evidence_filter_params, search: @query), class: "underline" %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900">Search release evidence</h1>
   <p class="mt-2 text-gray-700">Search pinned release text, Julia declarations, and versioned Julia manuals.</p>
   <%= form_with url: evidence_index_path, method: :get, local: true, html: { role: "search" },
                 class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
+    <% evidence_filter_params.except(:julia_version).each do |key, value| %>
+      <%= form.hidden_field key, value: value %>
+    <% end %>
     <div class="min-w-0 flex-1 basis-52">
       <%= form.label :search, "Task or Julia symbol", class: "mb-1 block text-sm font-medium" %>
       <%= form.search_field :search, value: @query, maxlength: 200, required: true,
@@ -19,21 +22,46 @@
                       class: "rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
     <div class="min-w-0 flex-1 basis-44">
-      <%= form.label :package, "Package name or UUID", class: "mb-1 block text-sm font-medium" %>
-      <%= form.text_field :package, value: @package_scope, maxlength: 200,
-                          class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+      <% if @scoped_package %>
+        <%= form.hidden_field :package, value: @scoped_package.uuid %>
+        <p class="mb-1 text-sm font-medium">Package</p>
+        <div class="flex flex-wrap gap-2 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm">
+          <%= link_to @scoped_package.name, pkg_path(@scoped_package), class: "break-all text-indigo-700 underline" %>
+          <%= link_to "Clear package", evidence_index_path(**evidence_filter_params, search: @query, version: @version, scope: @scope),
+                      class: "text-indigo-700 underline" %>
+        </div>
+      <% else %>
+        <%= form.label :package, "Package name or UUID", class: "mb-1 block text-sm font-medium" %>
+        <%= form.text_field :package, value: @package_scope, maxlength: 200,
+                            class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+      <% end %>
     </div>
     <div class="w-36">
       <%= form.label :version, @scope == "uses" ? "Downstream release version" : "Release version", class: "mb-1 block text-sm font-medium" %>
       <%= form.text_field :version, value: @version, maxlength: 63, aria: { describedby: "evidence-version-scope" },
                           class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
+    <div class="w-36">
+      <%= form.label :julia_version, "Declared Julia version", class: "mb-1 block text-sm font-medium" %>
+      <%= form.text_field :julia_version, value: @julia_version.is_a?(String) ? @julia_version : nil, placeholder: "1.10.8",
+                          pattern: '[0-9]{1,10}\.[0-9]{1,10}\.[0-9]{1,10}', class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+    </div>
     <%= form.submit "Search evidence", class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
   <% end %>
-  <p id="evidence-version-scope" class="mb-5 text-sm text-gray-700">For downstream references, the version selects the release containing the reference.</p>
-  <% if @query.present? && @passages.empty? && @linked_evidence.empty? %>
+  <p id="evidence-version-scope" class="mb-5 text-sm text-gray-700">For downstream references, package and version select the release containing the reference.</p>
+  <% if @scope_error %>
+    <p role="alert" class="font-medium text-gray-900"><%= @scope_error %></p>
+  <% elsif @query.present? && @passages.empty? && @linked_evidence.empty? %>
     <p class="text-gray-700">No indexed evidence matched this query.</p>
-  <% elsif @query.present? %>
+  <% elsif @package_evidence_preview && @passages.empty? %>
+    <p class="text-gray-700">No current registered release excerpts are indexed for this package.</p>
+  <% elsif @query.present? || @package_evidence_preview %>
+    <% if @documentation_status == "indexed_matches" %>
+      <p class="mb-3 text-sm text-gray-700">Indexed matches. This task has no reviewed answer in the selected scope.</p>
+    <% end %>
+    <% if @package_evidence_preview %>
+      <h2 class="mb-3 text-lg font-semibold">Selected excerpts from the current registered release</h2>
+    <% end %>
     <ul class="space-y-4">
       <% @linked_evidence.each do |evidence| %>
         <li class="rounded-lg border border-panel-boundary bg-white px-4 py-3 text-sm">

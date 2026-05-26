@@ -4,27 +4,26 @@ class CategoriesController < ApplicationController
   # GET /categories
   # GET /categories.json
   def index
-    claims = Label.connection.select_all(<<~SQL).to_a
-      SELECT categories.name AS subject, claim->>'subcategory' AS topic,
-        COUNT(DISTINCT labels.package_id) AS package_count
-      FROM labels JOIN categories ON categories.id = labels.category_id
-      CROSS JOIN LATERAL jsonb_array_elements(
-        CASE jsonb_typeof(labels.catalog_evidence)
-          WHEN 'object' THEN jsonb_build_array(labels.catalog_evidence)
-          WHEN 'array' THEN labels.catalog_evidence
-          ELSE '[]'::jsonb
-        END
-      ) AS claim
-      WHERE claim->>'category' = categories.name AND claim->>'subcategory' IS NOT NULL
-      GROUP BY subject, topic
-      ORDER BY subject, package_count DESC, topic
-    SQL
-    @subjects = claims.group_by { |row| row.fetch("subject") }
-    @links = Category.where(name: (@subjects.keys + claims.pluck("topic")).uniq).index_by(&:name)
+    load_reviewed_topics
     if params[:sub_category].is_a?(String)
       selected = @links.values.find { |category| category.slug == params[:sub_category] }
       @subjects = @subjects.slice(selected.name) if selected && @subjects.key?(selected.name)
     end
+  end
+
+  def topics
+    load_reviewed_topics
+    topics = @subjects.flat_map do |subject, rows|
+      rows.filter_map do |row|
+        topic = @links[row.fetch("topic")]
+        next unless topic
+
+        row.merge(slug: topic.slug, subject_slug: @links.fetch(subject).slug,
+          url: cat_path(topic), packages_url: api_v1_packages_path(topic: topic.slug),
+          search_url: api_v1_search_path(topic: topic.slug))
+      end
+    end
+    render json: revision.merge(search_parameter: "search", topics: topics)
   end
 
   # GET /categories/1
@@ -87,6 +86,26 @@ class CategoriesController < ApplicationController
   end
 
   private
+
+  def load_reviewed_topics
+    claims = Label.connection.select_all(<<~SQL).to_a
+      SELECT categories.name AS subject, claim->>'subcategory' AS topic,
+        COUNT(DISTINCT labels.package_id) AS package_count
+      FROM labels JOIN categories ON categories.id = labels.category_id
+      CROSS JOIN LATERAL jsonb_array_elements(
+        CASE jsonb_typeof(labels.catalog_evidence)
+          WHEN 'object' THEN jsonb_build_array(labels.catalog_evidence)
+          WHEN 'array' THEN labels.catalog_evidence
+          ELSE '[]'::jsonb
+        END
+      ) AS claim
+      WHERE claim->>'category' = categories.name AND claim->>'subcategory' IS NOT NULL
+      GROUP BY subject, topic
+      ORDER BY subject, package_count DESC, topic
+    SQL
+    @subjects = claims.group_by { |row| row.fetch("subject") }
+    @links = Category.where(name: (@subjects.keys + claims.pluck("topic")).uniq).index_by(&:name)
+  end
     # Use callbacks to share common setup or constraints between actions.
     def set_category
       @category = Category.friendly.find(params[:id].downcase)

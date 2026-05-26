@@ -1,0 +1,390 @@
+{
+  "catalog": "612253521a8a5a6f590e39131acba9b1cb368cf4d0e54427ed1054775e14068d",
+  "package_candidate_hits": 2,
+  "passage_claim_screen_hits": 0,
+  "passage_emissions": 6,
+  "negative_abstentions": 6,
+  "median_search_ms": 54.6113750024233,
+  "median_evidence_ms": 32.46633299568202,
+  "results": [
+    {
+      "id": "wide-table",
+      "query": "Turn repeated measurements into a table with one column per measurement name",
+      "expected": "DataFrames",
+      "claim_pattern": "unstack",
+      "package_top_ten": [
+        "DecisionAnalysis",
+        "ActuatorID",
+        "QDOASJulia",
+        "WormWeaver",
+        "Mera",
+        "N2OFillSim",
+        "CoherentSearch",
+        "SimilaritySearch",
+        "ObjectSim",
+        "Kanon"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 266.6664580028737,
+      "evidence_ms": 37.302833996363916
+    },
+    {
+      "id": "graph-components",
+      "query": "List groups of mutually reachable vertices in a directed network",
+      "expected": "Graphs",
+      "claim_pattern": "strongly.connected.component",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 47.33608299284242,
+      "evidence_ms": 27.417125005740672
+    },
+    {
+      "id": "fft-plan",
+      "query": "Reuse a transform plan across many arrays of the same size",
+      "expected": "FFTW,AbstractFFTs",
+      "claim_pattern": "plan_fft|FFT plan",
+      "package_top_ten": [
+        "TheEggman",
+        "WormWeaver"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 52.5176250084769,
+      "evidence_ms": 29.88487499533221
+    },
+    {
+      "id": "ode-stopping",
+      "query": "Stop numerical integration as soon as the solution hits a threshold",
+      "expected": "DifferentialEquations,OrdinaryDiffEq,SciMLBase",
+      "claim_pattern": "(terminate!|termination).*(callback|condition)|(callback|condition).*(terminate!|termination)",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 42.62962499342393,
+      "evidence_ms": 27.837875008117408
+    },
+    {
+      "id": "reflect-padding",
+      "query": "Pad a grayscale image by mirroring pixels beyond its edge",
+      "expected": "ImageFiltering,ImageCore",
+      "claim_pattern": "reflect",
+      "package_top_ten": [
+        "FrontPane"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 45.31783300626557,
+      "evidence_ms": 26.626749997376464
+    },
+    {
+      "id": "centrality",
+      "query": "Score the importance of vertices using incoming link structure",
+      "expected": "Graphs",
+      "claim_pattern": "pagerank",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 56.62000000302214,
+      "evidence_ms": 30.365792001248337
+    },
+    {
+      "id": "archive-list",
+      "query": "List paths inside a tape archive without extracting files",
+      "expected": "Tar",
+      "claim_pattern": "Tar\\.list|list\\(.*tar",
+      "package_top_ten": [
+        "BennettVM"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 49.16399999638088,
+      "evidence_ms": 32.506874995306134
+    },
+    {
+      "id": "eeg-format",
+      "query": "Open a recording stored as a BrainVision header, event markers and samples",
+      "expected": "BrainVisionDataFormat",
+      "claim_pattern": "vhdr.*vmrk.*eeg",
+      "package_top_ten": [
+        "SatelliteToolboxOrbitDataMessages",
+        "CSV",
+        "VideoIO",
+        "OpenDocumentSpreadsheets",
+        "ForceCouplingMethod",
+        "DEMetropolis",
+        "TeaSeis",
+        "NonparametricVI",
+        "Changepoints",
+        "ClimaCalibrate"
+      ],
+      "top_evidence": [
+        "SatelliteToolboxOrbitDataMessages"
+      ],
+      "top_locator": "/evidence/8321333a4ee5778db42ec9e84f7a1789603c28a8f658fb1e2695a7bf9c023d88",
+      "claim_screen": false,
+      "search_ms": 1625.6221250077942,
+      "evidence_ms": 1539.9995830084663
+    },
+    {
+      "id": "linear-integer",
+      "query": "Require several decision variables to take only whole numbers in a linear optimization model",
+      "expected": "JuMP",
+      "claim_pattern": "@variable.*(?:Int|integer)|set_integer",
+      "package_top_ten": [
+        "JDyn"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 131.26512500457466,
+      "evidence_ms": 17.030749993864447
+    },
+    {
+      "id": "sequence-gap",
+      "query": "Align two biological sequences with different costs for opening and extending a gap",
+      "expected": "BioAlignments",
+      "claim_pattern": "affinegap|gap.open.*gap.exten",
+      "package_top_ten": [
+        "ProfileAlignments"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 163.7994580087252,
+      "evidence_ms": 40.72762500436511
+    },
+    {
+      "id": "svg-path",
+      "query": "Construct vector outlines and save them in an SVG file",
+      "expected": "Luxor,Compose",
+      "claim_pattern": "(?:svg.*(?:path|drawing)|(?:path|drawing).*svg)",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 79.04104200133588,
+      "evidence_ms": 39.584750003996305
+    },
+    {
+      "id": "symbolic-sub",
+      "query": "Replace a variable with an expression inside another symbolic expression",
+      "expected": "Symbolics,SymbolicUtils",
+      "claim_pattern": "substitut",
+      "package_top_ten": [
+        "RCall",
+        "SpecializedDeepcopy",
+        "KclLib",
+        "SymbolicIntegration",
+        "JessamineBenchmark",
+        "Panir",
+        "TSODSO",
+        "DispatchCheckup",
+        "SymDoME",
+        "Symata"
+      ],
+      "top_evidence": [
+        "RCall"
+      ],
+      "top_locator": "/evidence/018e24b13e69f21908270e453b9d827b8e503ff4b7bdf5ddab742297adae3c5e",
+      "claim_screen": false,
+      "search_ms": 169.64066699438263,
+      "evidence_ms": 29.723291998379864
+    },
+    {
+      "id": "netcdf-time",
+      "query": "Read a NetCDF time coordinate into dates with a non-Gregorian calendar",
+      "expected": "CFTime,NCDatasets",
+      "claim_pattern": "(?:cftime|360.day|noleap)",
+      "package_top_ten": [
+        "NCDatasets"
+      ],
+      "top_evidence": [
+        "NCDatasets"
+      ],
+      "top_locator": "/evidence/80680e980af8c56bd11373ff20c033e1e4206511563a482b429032bf4ed7c96e",
+      "claim_screen": false,
+      "search_ms": 283.3932919893414,
+      "evidence_ms": 72.17845899867825
+    },
+    {
+      "id": "csv-lines",
+      "query": "Process a large delimited file row by row with bounded memory",
+      "expected": "CSV",
+      "claim_pattern": "CSV\\.Rows",
+      "package_top_ten": [
+        "ASVAtlas",
+        "CohomologyTables"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 94.53491598833352,
+      "evidence_ms": 37.54133399343118
+    },
+    {
+      "id": "html-select",
+      "query": "Find elements nested inside a document using CSS selectors",
+      "expected": "Gumbo,Cascadia",
+      "claim_pattern": "(?:CSS.*select|Selector\\()",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 122.83887500234414,
+      "evidence_ms": 59.51162500423379
+    },
+    {
+      "id": "audio-decode",
+      "query": "Read PCM frames out of a WAV file",
+      "expected": "WAV",
+      "claim_pattern": "wavread|pcm",
+      "package_top_ten": [
+        "Strata",
+        "FileIO",
+        "AIFF",
+        "UniLM",
+        "Aural"
+      ],
+      "top_evidence": [
+        "Strata"
+      ],
+      "top_locator": "/evidence/050c8159e1609dd5f0b5db964cae8de83da64d2668668ecf81823154aeab2e5f",
+      "claim_screen": false,
+      "search_ms": 42.683499996201135,
+      "evidence_ms": 24.862459002179094
+    },
+    {
+      "id": "socket-serial",
+      "query": "Read bytes from a serial port with a specified baud rate",
+      "expected": "LibSerialPort",
+      "claim_pattern": "baud",
+      "package_top_ten": [
+        "LibSerialPort",
+        "LibIIO"
+      ],
+      "top_evidence": [
+        "LibSerialPort"
+      ],
+      "top_locator": "/evidence/e74f8bf4fa57ca92674598bddd84150290d946645bcbf6d2ce03e4db9fc97d23",
+      "claim_screen": false,
+      "search_ms": 55.112499991082586,
+      "evidence_ms": 34.766540993587114
+    },
+    {
+      "id": "mmap-arrays",
+      "query": "Map a disk file to a numeric array without reading the whole file first",
+      "expected": "Mmap",
+      "claim_pattern": "Mmap\\.mmap|mmap\\(",
+      "package_top_ten": [
+        "SMLMio",
+        "EarthSciIO",
+        "CryptoTimeSeries",
+        "SatelliteGridding",
+        "PmSpectrum",
+        "SimilaritySearch"
+      ],
+      "top_evidence": [
+        "SMLMio"
+      ],
+      "top_locator": "/evidence/944ac14fae4d6d7d52c575ef2adc7a472f1579ba9b82b010ced38ca58901ccac",
+      "claim_screen": false,
+      "search_ms": 111.01362500630785,
+      "evidence_ms": 90.690375000122
+    },
+    {
+      "id": "spanish-stem",
+      "query": "Reduce Spanish words to stems before building a search index",
+      "expected": "Languages,TextAnalysis,Snowball",
+      "claim_pattern": "spanish",
+      "package_top_ten": [
+        "TextSearch"
+      ],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 51.653915987117216,
+      "evidence_ms": 27.799292001873255
+    },
+    {
+      "id": "archive-encryption",
+      "query": "Create a password-protected Tar stream with built-in AES encryption",
+      "expected": "-",
+      "claim_pattern": "-",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 48.632166988682,
+      "evidence_ms": 32.46633299568202
+    },
+    {
+      "id": "nonexistent-symbol",
+      "query": "StatsModels.imaginaryNoSuchTerm",
+      "expected": "-",
+      "claim_pattern": "-",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 18.444458008161746,
+      "evidence_ms": 7.206708003650419
+    },
+    {
+      "id": "wrong-binding",
+      "query": "Turn a NumPy GPU array into CPU memory with guaranteed zero copy",
+      "expected": "-",
+      "claim_pattern": "-",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 54.6113750024233,
+      "evidence_ms": 38.8188750075642
+    },
+    {
+      "id": "unsupported-fft",
+      "query": "Use an FFT plan on arbitrarily shaped arrays without replanning or padding",
+      "expected": "-",
+      "claim_pattern": "-",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 52.3046659945976,
+      "evidence_ms": 41.01079200336244
+    },
+    {
+      "id": "unsupported-dta",
+      "query": "Read an encrypted Stata .dta file with a password",
+      "expected": "-",
+      "claim_pattern": "-",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 28.650791005929932,
+      "evidence_ms": 20.002833000035025
+    },
+    {
+      "id": "wrong-transit",
+      "query": "Run a complete PostGIS SQL server inside pure Julia without external dependencies",
+      "expected": "-",
+      "claim_pattern": "-",
+      "package_top_ten": [],
+      "top_evidence": [],
+      "top_locator": null,
+      "claim_screen": false,
+      "search_ms": 33.037332992535084,
+      "evidence_ms": 18.73199999681674
+    }
+  ]
+}

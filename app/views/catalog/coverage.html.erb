@@ -9,23 +9,44 @@
   <% if (observed = @coverage["observed_at"]) %>
     <p class="mt-2 text-gray-700">Observed <time datetime="<%= observed %>"><%= Time.iso8601(observed).utc.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
   <% end %>
+  <% if @coverage["active_catalog_revision"].present? && @coverage["active_catalog_revision"] != @coverage["catalog_revision"] %>
+    <p class="mt-2 text-sm text-gray-700">
+      Counts are from catalog <code><%= @coverage["catalog_revision"].to_s.first(12) %></code>.
+      Coverage for active catalog <code><%= @coverage["active_catalog_revision"].first(12) %></code> is pending.
+    </p>
+  <% end %>
   <% counts = @coverage.fetch("packages_by_host") %>
   <% mirror = @coverage["mirror"] || {} %>
   <% build = @coverage.dig("build", "counts") || {} %>
+  <% evidence = @coverage["evidence_coverage"] || {} %>
   <dl class="my-6 grid grid-cols-2 gap-3 sm:gap-4">
     <% {
       "Registered UUIDs" => counts.fetch("registered").values.sum,
       "Observed unregistered UUIDs" => counts.fetch("unregistered").values.sum,
       "Unregistered UUIDs with unresolved source" => @coverage.dig("evidence_coverage", "unresolved_source_uuids"),
       "UUIDs awaiting a first reviewed purpose" => @coverage.dig("evidence_coverage", "uuids_awaiting_first_reviewed_purpose"),
+      "Awaiting first purpose review without a source dispute" => evidence["uuids_awaiting_review_without_source_dispute"],
+      "Awaiting first purpose review with unresolved source" => evidence["uuids_awaiting_review_with_unresolved_source"],
+      "UUIDs with a reviewed purpose" => evidence["uuids_with_first_reviewed_purpose"],
+      "UUIDs with multiple reviewed purposes" => evidence["uuids_with_multiple_reviewed_purposes"],
       "Packages with official manuals" => @coverage.dig("evidence_coverage", "official_package_manuals"),
       "Standard library UUIDs" => @coverage.dig("evidence_coverage", "standard_library"),
       "Shipped without a registry entry" => counts.fetch("stdlib_only", {}).values.sum,
       "Registry identities" => @coverage.fetch("registry_identities"),
       "Legacy web listings awaiting UUID verification" => @coverage.fetch("legacy_web_rows"),
       "Verified registered histories" => (number_with_delimiter(mirror["verified_bare"]) + " of " + number_with_delimiter(mirror["eligible"]) if mirror["eligible"]),
-      "Verified unregistered histories" => mirror["unregistered_verified_bare"],
+      "Verified unregistered histories" => (number_with_delimiter(mirror["unregistered_verified_bare"]) + " of " +
+        number_with_delimiter(mirror["unregistered_eligible"]) if mirror["unregistered_eligible"]) || mirror["unregistered_verified_bare"],
       "Exact release trees recovered" => mirror["distinct_recovered_trees"],
+      "Current registry release claims with a verified archive" => (
+        "#{number_with_delimiter(evidence["current_registered_release_claims_with_verified_archive"])} of #{number_with_delimiter(evidence["current_registered_release_claims"])}" if evidence["current_registered_release_claims"]
+      ),
+      "Current license files matched to SPDX references" => evidence["current_license_reference_matches"],
+      "Current release claims with an archive HTTP 404" => evidence["current_release_archive_http_404"],
+      "Current release claims over the compressed archive limit" => evidence["current_release_archive_compressed_size_limit"],
+      "Current release claims over the expanded archive limit" => evidence["current_release_archive_uncompressed_size_limit"],
+      "Current release claims over the archive file count limit" => evidence["current_release_archive_member_limit"],
+      "Current release claims with unsupported archive entries" => evidence["current_release_archive_unsupported_member"],
       "Unregistered UUIDs with pinned module proof" => @coverage.dig("evidence_coverage", "unregistered_pinned_module"),
       "Registered UUIDs with exact Pkg app evidence" => @coverage.dig("evidence_coverage", "registered_archive_pkg_apps"),
       "Initial queue observations" => (number_with_delimiter(build.fetch("observed", 0)) + " of " + number_with_delimiter(build["queued"]) if build["queued"])
@@ -112,10 +133,17 @@
       <% unless @coverage["passage_corpus"] %>
         <p class="mt-2 text-gray-700">A current measurement is pending. The dated counts below describe an earlier catalog.</p>
       <% end %>
+      <% if corpus["refresh_status"] == "retained_after_measurement_failure" %>
+        <p class="mt-2 text-gray-700">The latest measurement failed. The counts below show the last completed measurement.</p>
+      <% elsif corpus.dig("index_batch", "stage") == "disk_reserve" %>
+        <p class="mt-2 text-gray-700">Passage indexing paused at the disk reserve.</p>
+      <% elsif corpus.dig("index_batch", "stage") == "failed" %>
+        <p class="mt-2 text-gray-700">The latest indexing batch failed. These counts reflect the stored index.</p>
+      <% end %>
       <p class="mt-2 text-gray-700">
         <%= number_with_delimiter(corpus["current_ordinary_uuids"]) %> of
         <%= number_with_delimiter(corpus["current_ordinary_registry_uuids"]) %> current ordinary registered packages had indexed passages on
-        <time datetime="<%= corpus.fetch("observed_at") %>"><%= corpus.fetch("observed_at").first(10) %></time>.
+        <time datetime="<%= corpus.fetch("observed_at") %>"><%= Time.iso8601(corpus.fetch("observed_at")).utc.strftime("%Y-%m-%d %H:%M UTC") %></time>.
         The index held <%= number_with_delimiter(corpus["current_passages"]) %> current passages and
         <%= number_with_delimiter(corpus["historical_non_yanked_passages"]) %> passages from earlier non-yanked releases.
         <%= link_to "Search release evidence", evidence_index_path, class: "text-indigo-700 underline" %>.
@@ -143,7 +171,7 @@
     </p>
     <% if build.key?("production_pending") %>
       <p class="mt-2 text-gray-700">
-        <%= number_with_delimiter(build["production_pending"]) %> targets pending in the full registry set.
+        <%= number_with_delimiter(build["production_pending"]) %> targets pending in the full-registry bootstrap queue.
         <%= number_with_delimiter(build.fetch("resolver_rejected", 0)) %> pinned resolver rejections.
         <%= number_with_delimiter(build["historical_target_superseded"]) %> historical targets superseded.
       </p>
@@ -154,6 +182,12 @@
         <%= number_with_delimiter(observation.fetch("pending_after")) %> of
         <%= number_with_delimiter(observation.dig("targets", "general")) %> General targets pending.
         <%= number_with_delimiter(observation.dig("targets", "other_registry_deferred")) %> targets require another registry scope.
+        <% if scope == "current" && observation.fetch("latest_outcomes", {}).values.sum.zero? %>
+          No attempts recorded for this generation yet.
+        <% end %>
+        <% if (outcomes = observation["latest_outcomes"]).present? %>
+          <%= number_with_delimiter(outcomes.values.sum) %> roots have recorded outcomes. <%= number_with_delimiter(outcomes.fetch("verified", 0)) %> verified.
+        <% end %>
         <% if observation["observed_at"] %>
           Observed <time datetime="<%= observation["observed_at"] %>"><%= observation["observed_at"] %></time>.
         <% end %>
@@ -169,6 +203,18 @@
           <%= number_with_delimiter(observation["runtime_reused"]) %> runtime observations reused after current resolution and install.
         <% end %>
       </p>
+      <% if observation["phase_unobserved"] %>
+        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 text-sm text-gray-700">
+          <% phases.each do |phase, totals| %>
+            <dt><%= phase.capitalize %></dt>
+            <dd>
+              <%= number_with_delimiter(totals.fetch("verified", 0)) %> verified,
+              <%= number_with_delimiter(totals.except("verified").values.sum) %> other observed outcomes,
+              <%= number_with_delimiter(observation["phase_unobserved"].fetch(phase)) %> unobserved.
+            </dd>
+          <% end %>
+        </dl>
+      <% end %>
       <% if observation["historically_verified_exact_releases"].to_i.positive? %>
         <p class="mt-2 text-sm text-gray-700">
           <%= number_with_delimiter(observation["historically_verified_exact_releases"]) %> exact releases also have verified runtime observations in earlier or other registry sets.
@@ -181,8 +227,19 @@
         </ul>
       <% end %>
     <% end %>
+    <% @coverage.dig("build", "alternate_preflight").to_h.each do |scope, scan| %>
+      <h3 class="mt-4 font-semibold"><%= scope == "original_alternate" ? "Original" : "Current" %> alternate registry census</h3>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(scan["verified_candidates"]) %> of
+        <%= number_with_delimiter(scan.dig("counts", "direct_dependencies_in_scope")) %> admitted roots verified through load.
+        <%= number_with_delimiter(scan["observed_registry_sets"]) %> of
+        <%= number_with_delimiter(scan["candidate_registry_sets"]) %> registry sets have run.
+        Preflight <time datetime="<%= scan["observed_at"] %>"><%= scan["observed_at"] %></time>.
+        Registry pin <code class="break-all"><%= scan["pin"] %></code>.
+      </p>
+    <% end %>
     <% @coverage.dig("build", "alternate_admission").to_a.each do |observation| %>
-      <h3 class="mt-4 font-semibold">General and <%= observation["registry_name"] %> admission</h3>
+      <h3 class="mt-4 font-semibold"><%= observation["queue_scope"] == "original_alternate" ? "Original" : "Current" %> General and <%= observation["registry_name"] %> admission</h3>
       <p class="mt-2 text-gray-700">
         <%= number_with_delimiter(observation.dig("outcomes", "verified") || 0) %> of <%= number_with_delimiter(observation["selected"]) %>
         selected roots verified through load. Observed <time datetime="<%= observation["observed_at"] %>"><%= observation["observed_at"] %></time>.
@@ -190,14 +247,14 @@
       </p>
     <% end %>
     <% if (generation = @coverage.dig("build", "current_generation")) %>
-      <h3 class="mt-4 font-semibold">Current registry generation</h3>
+      <h3 class="mt-4 font-semibold">Full-registry bootstrap queue for the current generation</h3>
       <p class="mt-2 text-gray-700">
         <%= number_with_delimiter(generation.dig("counts", "production_classified")) %> of
         <%= number_with_delimiter(generation.dig("counts", "production_eligible")) %> production targets classified.
-        <%= { "waiting_for_initial_classification" => "Waiting for the initial production pass.",
+        <%= { "waiting_for_initial_classification" => "The original full-registry bootstrap queue still has unclassified targets.",
                "waiting_for_generation_mirror" => "Waiting for the current registry mirror pass.",
                "waiting_for_verified_offline_inputs" => "Waiting for verified offline execution inputs.",
-               "eligible" => "Eligible for the scheduled census." }.fetch(generation["admission"]) %>
+               "eligible" => "Eligible for the scheduled census." }.fetch(generation["bootstrap_admission"] || generation["admission"]) %>
       </p>
     <% end %>
     <% if (smoke = @coverage.dig("build", "sandbox_smoke", 0)) %>

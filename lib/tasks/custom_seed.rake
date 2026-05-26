@@ -6,7 +6,10 @@ namespace :custom_seed do
     Package.transaction do
       Rails.application.load_seed
       Rake::Task["custom_seed:catalog_readmes"].invoke
-      Rake::Task["catalog:passages"].invoke
+      passages = Rake::Task["catalog:passages"]
+      passages.invoke
+      passages.reenable
+      passages.invoke("publisher_citations")
     end
   end
 
@@ -48,21 +51,29 @@ namespace :custom_seed do
 end
 
 namespace :custom_seed do
-  desc "Load changed README blobs selected by the current catalog"
+  desc "Load current catalog README blobs and repair missing lexical search text"
   task catalog_readmes: :environment do
+    require "digest/sha1"
     require "rdoc"
 
     root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
-    current = Readme.pluck(:package_id, :revision, :source_url).to_h { |id, oid, source| [id, [oid, source]] }
+    current = Readme.pluck(:package_id, :revision, :source_url, :is_empty).to_h { |id, oid, source, empty| [id, [oid, source, empty]] }
     targets = Hash.new { |hash, key| hash[key] = [] }
     Package.where("catalog_metadata->'readme'->>'oid' IS NOT NULL")
+      .where.not(PackageSearch::STDLIB)
+      .where("catalog_metadata #>> '{source_authority,status}' IS DISTINCT FROM 'unresolved'")
       .pluck(:id, :name, :description, Arel.sql("catalog_metadata->'readme'"),
-             Arel.sql("catalog_metadata->'label_review'->'readme_conflict'->>'revision'")).each do |id, name, description, evidence, disputed|
+             Arel.sql("catalog_metadata->'label_review'->'readme_conflict'->>'revision'"),
+             Arel.sql("packages.search IS NULL OR packages.search = concat_ws(' ', packages.name, packages.description)")).each do |id, name, description, evidence, disputed, search_missing|
         source, oid = evidence.values_at("source", "oid")
         next unless (source&.end_with?("/README.md") || evidence["source_kind"] == "release_tree")
-        if [oid, source] == current[id]
-          Package.where(id: id).update_all(search: [name, description].compact.join(" ")) if oid == disputed
-          next
+        cached_oid, cached_source, cached_empty = current[id]
+        if [oid, source] == [cached_oid, cached_source]
+          if oid == disputed || cached_empty
+            Package.where(id: id).update_all(search: [name, description].compact.join(" ")) unless search_missing
+            next
+          end
+          next unless search_missing
         end
 
         targets[oid] << [id, name, description, source, disputed]
@@ -70,7 +81,7 @@ namespace :custom_seed do
 
     count = 0
     plain_text = 0
-    patterns = %w[github-readmes github-projects github-code-projects release-readmes].map do |directory|
+    patterns = %w[github-readmes github-projects github-code-projects reviewed-release-readmes release-readmes].map do |directory|
       File.join(root, "raw", directory, "*.json")
     end
     Dir.glob(patterns).each do |path|
@@ -81,7 +92,10 @@ namespace :custom_seed do
       next unless blob && blob["text"] && targets.key?(blob["oid"])
 
       oid = blob.fetch("oid")
-      text = blob.fetch("text").scrub.delete("\0").first(150_000)
+      raw = blob.fetch("text")
+      next unless Digest::SHA1.hexdigest("blob #{raw.bytesize}\0".b + raw.b) == oid
+
+      text = raw.scrub.delete("\0").first(150_000)
       html = begin
         RDoc::Markdown.parse(text).accept(RDoc::Markup::ToHtml.new)
       rescue RDoc::Markdown::ParseError
@@ -92,13 +106,13 @@ namespace :custom_seed do
         Readme.transaction do
           readme = Readme.find_or_initialize_by(package_id: id)
           readme.update!(revision: oid, source_url: source, html: html, is_empty: text.blank?)
-          searchable_readme = text unless oid == disputed
+          searchable_readme = text unless oid == disputed || text.blank?
           Package.where(id: id).update_all(search: [name, description, searchable_readme].compact.join(" "))
         end
         count += 1
       end
     end
-    puts "Imported #{count} changed README blobs (#{plain_text} plain-text fallbacks)"
+    puts "Imported or reindexed #{count} catalog README blobs (#{plain_text} plain-text fallbacks)"
   end
 
   desc "Upsert rendered public README evidence for exact repository matches"

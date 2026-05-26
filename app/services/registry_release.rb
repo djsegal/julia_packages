@@ -31,6 +31,24 @@ class RegistryRelease
     { status: status, claims: selected }
   end
 
+  def self.julia_bounds(registration, version)
+    declared = julia_compatibility(registration, version, nil)
+    return [] unless declared[:status] == "declared"
+
+    intervals = Array(declared[:claims].first.fetch(:value)).map do |range|
+      bounds = parse_bounds(range)
+      next unless bounds
+
+      lower, upper = bounds
+      [bound_key(fill(lower)), bound_key(upper + [MAX_COMPONENT] * (3 - upper.size))]
+    end
+    intervals.any?(&:nil?) ? [] : intervals
+  end
+
+  def self.runtime_key(runtime)
+    bound_key(version_parts(runtime))
+  end
+
   def self.declarations(registration, version)
     parts = version_parts(version)
     FIELDS.to_h do |field|
@@ -79,6 +97,17 @@ class RegistryRelease
     end.reverse
   end
 
+  def self.older_julia_match(registration, current, runtime)
+    versions = registration.fetch("versions", {})
+    return unless versions.key?(current)
+
+    ordered_versions(versions.keys).drop_while { |version| version != current }.drop(1).find do |version|
+      release = versions.fetch(version)
+      !version.include?("-") && release["yanked"] != true && release["git-tree-sha1"].to_s.match?(/\A[a-f0-9]{40}\z/) &&
+        julia_compatibility(registration, version, runtime)[:status] == "declared_match"
+    end
+  end
+
   def self.version_parts(version)
     release = version[/\Av?(\d+(?:\.\d+){0,2})(?:-[\w.-]+)?(?:\+[\w.-]+)?\z/, 1]
     fill(release.split(".").map(&:to_i)) if release
@@ -86,7 +115,15 @@ class RegistryRelease
 
   # Registry VersionRange bounds compare only the number of components they specify.
   def self.contains?(range, parts)
-    return unless parts && range.is_a?(String)
+    return unless parts && (bounds = parse_bounds(range))
+
+    lower, upper = bounds
+    (parts.take(lower.size) <=> lower) >= 0 && (parts.take(upper.size) <=> upper) <= 0
+  end
+
+  def self.parse_bounds(range)
+    return unless range.is_a?(String)
+
     lower, upper, extra = range.split("-", 3).map(&:strip)
     upper ||= lower
     return if extra || !BOUND.match?(lower) || !BOUND.match?(upper)
@@ -96,11 +133,15 @@ class RegistryRelease
     end
     return if (lower + upper).any? { |component| component > MAX_COMPONENT }
     lower = upper if fill(lower) == fill(upper)
-    (parts.take(lower.size) <=> lower) >= 0 && (parts.take(upper.size) <=> upper) <= 0
+    [lower, upper]
+  end
+
+  def self.bound_key(parts)
+    parts.reduce(0) { |key, part| (key << 32) + part }
   end
 
   def self.fill(bound)
     bound + [0] * (3 - bound.size)
   end
-  private_class_method :fill, :contains?, :version_parts
+  private_class_method :fill, :contains?, :version_parts, :parse_bounds, :bound_key
 end

@@ -1,17 +1,36 @@
-<% keys = %i[registration registered depth min_stars since topic build] %>
-<% active = keys.any? { |key| params[key].present? && !%w[false deep].include?(params[key]) } %>
+<% keys = %i[registration registered depth min_stars since topic build julia_version] %>
 <% controls = "w-full rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
 <% scope = params[:registered] == "true" ? "registered" : params[:registration] %>
-<details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 py-3" <%= "open" if active %>>
-  <summary class="cursor-pointer text-sm font-semibold">Filter packages</summary>
-  <%= form_with url: public_send(cur_path, cur_id), method: :get, class: "mt-3 grid gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
+<% scopes = [["All identities", ""], ["Registered", "registered"], ["Standard library", "stdlib"],
+             ["Verified unregistered", "unregistered"], ["Legacy", "legacy"]] %>
+<% builds = [["Any result", ""], ["Current census load verified", "current_loaded"],
+             ["Current census attempted", "current_attempted"], ["Earlier load passed", "loaded"],
+             ["Earlier failure recorded", "failed"], ["Awaiting earlier check", "pending"]] %>
+<% topics = Category.where(id: Label.where.not(catalog_evidence: nil).select(:category_id)).order(:name).pluck(:name, :slug) %>
+<% applied = [] %>
+<% applied << scopes.find { |_, value| value == scope }&.first if scope.present? %>
+<% applied << "Shallow search" if params[:depth] == "shallow" %>
+<% applied << "More than #{params[:min_stars]} stars" if Integer(params[:min_stars], exception: false) %>
+<% applied << "Updated since #{params[:since]}" if params[:since].to_s.match?(/\A(?:0[1-9]|1[0-2])-\d{4}\z/) %>
+<% applied << (topics.find { |_, value| value == params[:topic] }&.first || "Unavailable topic") if params[:topic].present? %>
+<% applied << builds.find { |_, value| value == params[:build] }&.first if params[:build].present? %>
+<% applied << "Declares Julia #{params[:julia_version]} support" if RegistryRelease.runtime?(params[:julia_version]) %>
+<% applied.compact! %>
+<details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 py-3">
+  <summary class="cursor-pointer py-1 text-sm font-semibold">
+    Filter packages
+    <% if applied.any? %>
+      <span class="mt-1 block break-words font-normal"><%= applied.join(" · ") %></span>
+    <% end %>
+  </summary>
+  <%= form_with url: public_send(cur_path, cur_id), method: :get, local: true, namespace: "package_filters",
+                class: "mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
     <% package_navigation_params.except(*keys.map(&:to_s)).each do |key, value| %>
       <%= hidden_field_tag key, value, id: nil %>
     <% end %>
     <div>
       <%= form.label :registration, "Package scope", class: "mb-1 block" %>
-      <%= form.select :registration, options_for_select([["All identities", ""], ["Registered", "registered"],
-        ["Standard library", "stdlib"], ["Verified unregistered", "unregistered"], ["Legacy", "legacy"]], scope), {}, class: controls %>
+      <%= form.select :registration, options_for_select(scopes, scope), {}, class: controls %>
     </div>
     <div>
       <%= form.label :depth, "Search depth", class: "mb-1 block" %>
@@ -27,18 +46,21 @@
     </div>
     <div>
       <%= form.label :topic, "Reviewed topic", class: "mb-1 block" %>
-      <%= form.select :topic, options_for_select(Category.where(id: Label.where.not(catalog_evidence: nil).select(:category_id)).order(:name).pluck(:name, :slug), params[:topic]),
+      <%= form.select :topic, options_for_select(topics, params[:topic]),
                       { include_blank: "All topics" }, class: controls %>
     </div>
     <div>
       <%= form.label :build, "Local build", class: "mb-1 block" %>
-      <%= form.select :build, options_for_select([["Any result", ""], ["Current census load verified", "current_loaded"],
-        ["Current census attempted", "current_attempted"], ["Earlier load passed", "loaded"],
-        ["Earlier failure recorded", "failed"], ["Awaiting earlier check", "pending"]], params[:build]), {}, class: controls %>
+      <%= form.select :build, options_for_select(builds, params[:build]), {}, class: controls %>
     </div>
-    <div class="flex flex-wrap items-end gap-3 sm:col-span-2">
+    <div>
+      <%= form.label :julia_version, "Declared Julia version", class: "mb-1 block" %>
+      <%= form.text_field :julia_version, value: params[:julia_version], pattern: "[0-9]{1,10}\.[0-9]{1,10}\.[0-9]{1,10}",
+                          placeholder: "1.13.5", class: controls %>
+    </div>
+    <div class="col-span-2 flex flex-wrap items-end gap-3">
       <%= form.submit "Apply filters", name: nil, class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
-      <% if active %>
+      <% if applied.any? %>
         <%= link_to "Clear filters", public_send(cur_path, request.query_parameters.except(*keys.map(&:to_s), "page").merge(id: cur_id).compact),
                     class: "rounded-md px-2 py-2 text-indigo-700 underline" %>
       <% end %>

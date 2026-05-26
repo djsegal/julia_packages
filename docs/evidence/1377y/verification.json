@@ -1,0 +1,382 @@
+{
+  "observed_at": "2026-12-11T06:31:54.517055+00:00",
+  "prior": {
+    "rails": "5f2b1dfe910a889322294245a8775250a77b5a95",
+    "julia": "ab77c3307a007eb3b507719a6ad777007a0c705c",
+    "rails_at_entry": "a8b98d73d589d6cee179bc59835b4d5392bafeee",
+    "wrapper_pid": 11391,
+    "exit_code": 0
+  },
+  "before_normal_refresh": {
+    "app": "42081b7200bd7e95a3a4567ae14a26fe8050eb68",
+    "catalog": "3b217d7734f448e55a9c85e6b43c95754655636de00b996167dac45c9aba13db",
+    "mcp_comparisons": 29
+  },
+  "after_normal_refresh": {
+    "app": "42081b7200bd7e95a3a4567ae14a26fe8050eb68",
+    "catalog": "64aea6e60f68e32cf64bff97deb6f0e9fb492b634ce2d34a6bf55d2adde6cbb2",
+    "mcp_comparisons": 55
+  },
+  "closing": {
+    "app": "42081b7200bd7e95a3a4567ae14a26fe8050eb68",
+    "catalog": "0a39ff395ea76d466d4d725fea7f0b26ee7f418de854b89fea14d758c483ca9f",
+    "registry_generation": "92ba105986a5be75fd67c7367c2fca5a56ac118c31f731fd22e6a64232468986",
+    "mcp_comparisons": 67,
+    "browser_contexts": 24,
+    "targeted_browser_contexts": 2,
+    "resources": {
+      "manuals": [
+        "CellMLToolkit",
+        "PureKLU",
+        "Symbolics",
+        "StaticArrayInterface",
+        "DiffEqParamEstim",
+        "GadJet",
+        "Parquet2",
+        "OpenEMPIRE"
+      ],
+      "community": [
+        "https://discourse.julialang.org/t/pre-computing-groupings-for-dataframes/134973/2",
+        "https://discourse.julialang.org/t/makie-jl-deploying-docs-with-documenter-jl/135234/7",
+        "https://discourse.julialang.org/t/combining-sparsedifftools-jl-and-ordinarydiffeq-jl/130555/2",
+        "https://discourse.julialang.org/t/making-enzyme-jl-work-with-the-integrator-interface-of-ordinarydiffeq-jl/126186/5",
+        "https://discourse.julialang.org/t/read-subset-of-columns-from-a-csv/138040/2",
+        "https://discourse.julialang.org/t/reading-csv-files-with-missing-lines/130853/2"
+      ],
+      "source_history": [
+        "DataPipes",
+        "PlutoStyles",
+        "PyFormattedStrings",
+        "PaddedMatrices"
+      ],
+      "labels": [
+        "PudlData",
+        "Carbonanigans",
+        "JLSO"
+      ],
+      "sparse_labels": [
+        "Waveforms",
+        "MaxEntropyGraphs",
+        "HDF5Vectors",
+        "CEEDesigns",
+        "RandLinearAlgebra",
+        "SDEProblemLibrary",
+        "BVProblemLibrary",
+        "LiBr",
+        "DAEProblemLibrary",
+        "RAFF",
+        "ThreadedDenseSparseMul"
+      ]
+    },
+    "compared_releases": [
+      [
+        "0.7.8",
+        "962834c22b66e32aa10f7611c08c8ca4e20749a9"
+      ],
+      [
+        "0.7.7",
+        "545a177179195e442472a1c4dc86982aa7a1bef0"
+      ]
+    ],
+    "kernelarrays_status": "0.1.0 · General · Verified · Julia"
+  },
+  "suites": {
+    "ruby_tests": 37,
+    "ruby_assertions": 378,
+    "python_tests": 44,
+    "julia_assertions": 8
+  },
+  "continuity": {
+    "legacy_v_catalog": "0a39ff395ea76d466d4d725fea7f0b26ee7f418de854b89fea14d758c483ca9f",
+    "legacy_w_mcp_comparisons": 6,
+    "legacy_x_mcp_comparisons": 15,
+    "legacy_x_official_advisory_tuples": 218
+  },
+  "search": {
+    "frozen_positive_supported": 8,
+    "frozen_positive_total": 8,
+    "frozen_abstentions": 2,
+    "fresh_paraphrases_supported": 6,
+    "medians_local_ms": {
+      "before": 10.86,
+      "normal": 24.560000000000002,
+      "closing": 11.795
+    }
+  },
+  "coverage": {
+    "observed_at": "2026-12-11T06:30:01.736732+00:00",
+    "catalog_uuids": 44272,
+    "current_ordinary_passage_uuids": 8903,
+    "current_ordinary_registry_uuids": 14542,
+    "current_passages": 911235,
+    "purpose_labeled_uuids": 2564,
+    "official_package_manuals": 138,
+    "registered_mirror": 15653,
+    "mirror_denominator": 15954
+  },
+  "registered_history": {
+    "worker_exit": {
+      "observed_at": "2026-12-11T06:23:47.465325+00:00",
+      "original_processes": {
+        "25373": false,
+        "25375": false
+      },
+      "scheduled_receipt": {
+        "attempted_at": 1796918992.53116,
+        "exit_code": 0,
+        "free_bytes": 861714948096,
+        "github_unavailable": 270,
+        "remaining_budget_bytes": 474713985024,
+        "reported_github_bytes": 237356992512,
+        "repositories_remaining": 302,
+        "state": "partial"
+      }
+    },
+    "eligible": 15954,
+    "verified_bare": 15653,
+    "residual": {
+      "anonymous_access_failed": 299,
+      "git_fsck_bad_timezone": 1,
+      "forge_connection_failed": 1
+    },
+    "exact_archives_for_residual_origins": 160,
+    "new_release_archives": 16,
+    "new_release_archive_bytes": 4630441,
+    "recovered_histories": [
+      {
+        "repository": "https://github.com/DrKrar/GeoEfficiency.jl",
+        "origin": "https://github.com/DrKrar/GeoEfficiency.jl.git",
+        "head": "742c9a889f065d23d2a057648a7f290cf3741f71",
+        "outcome": "worker_exit",
+        "advertised_refs": 20,
+        "local_refs": 0,
+        "stage": "maintenance/1377y/registered-recovery-staging/5e4e13b6340d02d38b6f04f04f724fb9d7ee76026712c957ce354b1105154110-m51sucb6/candidate.git",
+        "allocated_bytes": 2691072,
+        "original_partial_retained": true,
+        "observed_at": "2026-12-11T06:25:44.429911+00:00",
+        "wall_seconds": 2.378
+      },
+      {
+        "repository": "https://github.com/senresearch/BigRiverEssence.jl",
+        "origin": "https://github.com/senresearch/BigRiverEssence.jl.git",
+        "head": "f23d523e4fd68853c00aef23c9672e95ab741a3b",
+        "outcome": "verified",
+        "advertised_refs": 11,
+        "local_refs": 11,
+        "stage": "maintenance/1377y/registered-recovery-staging/67c210752bfd6f496e932b6d923a058a52cb60a172a4cdeef3c46321953b336c-tthqzogf/candidate.git",
+        "allocated_bytes": 37060608,
+        "original_partial_retained": false,
+        "observed_at": "2026-12-11T06:25:48.321301+00:00",
+        "wall_seconds": 3.89
+      }
+    ],
+    "retained_registered_bytes": 260067713024,
+    "measured_free_bytes": 526191669248
+  },
+  "unregistered_history": {
+    "observed_at": "2026-12-11T06:31:28.836681+00:00",
+    "catalog": "0a39ff395ea76d466d4d725fea7f0b26ee7f418de854b89fea14d758c483ca9f",
+    "eligible_project_uuids": 26261,
+    "eligible_origins": 24475,
+    "verified_bare": 588,
+    "by_host": {
+      "github.com": {
+        "eligible": 24468,
+        "verified_bare": 587
+      },
+      "gitlab.com": {
+        "eligible": 5,
+        "verified_bare": 1
+      },
+      "git.sr.ht": {
+        "eligible": 2
+      }
+    }
+  },
+  "build": {
+    "current": {
+      "attempted_per_hour": 672.97,
+      "due": 4,
+      "historical_environment_counts": {
+        "11d5d4b1ce599a7bfc54b622bcd8918cee7cccd93bcf681a9c0fb3807712f2f7": 1,
+        "13497d5ad884a54104f9cc4fb0153ac2d00101ad91e7763e50ca52b962e7e55d": 3,
+        "a8ef253568c2bb974507b8f772952a9666c632827062d06c9c9b386a9ea7cb72": 3,
+        "c60e0bf557b943159db0e2b46053f84152f06908d6f63f73c2acdc14f509a9e8": 5,
+        "e2e82e08daf8b1a147caccabc826f17bacaa4871aa8ebd42659192fc4c826cb3": 1,
+        "e63f462a60478ca26edd5145bb48e8fbd46e3d404eb3e8f36f8c9edf7a34e83b": 6
+      },
+      "historically_verified_exact_releases": 19,
+      "latest_outcomes": {
+        "verified": 4
+      },
+      "observed_at": "2026-12-11T06:27:01.532883+00:00",
+      "observed_wall_seconds": 21.398,
+      "outcomes": {
+        "verified": 4
+      },
+      "outcomes_by_purpose": {
+        "environment_recheck": {
+          "verified": 4
+        }
+      },
+      "pending_after": 14982,
+      "phase_totals": {
+        "artifacts": {
+          "verified": 4
+        },
+        "install": {
+          "verified": 4
+        },
+        "load": {
+          "verified": 4
+        },
+        "precompile": {
+          "verified": 4
+        }
+      },
+      "previous_outcomes": {},
+      "previous_pending": 14986,
+      "queue_scope": "current",
+      "registry_generation": "92ba105986a5be75fd67c7367c2fca5a56ac118c31f731fd22e6a64232468986",
+      "registry_set_sha256": "7622359b0e1b519b0b28646f2d237f7d2faab64c2d20938079bf1c16800f0ea7",
+      "registry_sha256": "6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf",
+      "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+      "resolved": 4,
+      "runtime_reused": 4,
+      "scope": "production_general",
+      "selected": 4,
+      "selected_by_purpose": {
+        "environment_recheck": 4
+      },
+      "source_verified": 4,
+      "targets": {
+        "excluded_or_missing": 0,
+        "general": 14986,
+        "other_registry_deferred": 1552,
+        "queue": 16538
+      },
+      "verified_distinct_exact_releases": 19
+    },
+    "original": {
+      "attempted_per_hour": 1165.59,
+      "due": 14944,
+      "historical_environment_counts": {
+        "11d5d4b1ce599a7bfc54b622bcd8918cee7cccd93bcf681a9c0fb3807712f2f7": 2,
+        "13497d5ad884a54104f9cc4fb0153ac2d00101ad91e7763e50ca52b962e7e55d": 3,
+        "a8ef253568c2bb974507b8f772952a9666c632827062d06c9c9b386a9ea7cb72": 3,
+        "c60e0bf557b943159db0e2b46053f84152f06908d6f63f73c2acdc14f509a9e8": 5
+      },
+      "historically_verified_exact_releases": 13,
+      "latest_outcomes": {
+        "artifact_metadata_failed": 2,
+        "precompile_worker_exit": 1,
+        "resolver_job_error": 4,
+        "source_or_manifest_proof_failed": 2,
+        "unsupported": 13,
+        "verified": 17
+      },
+      "observed_at": "2026-12-11T06:05:27.670888+00:00",
+      "observed_wall_seconds": 12.354,
+      "outcomes": {
+        "unsupported": 3,
+        "verified": 1
+      },
+      "outcomes_by_purpose": {
+        "environment_recheck": {
+          "verified": 1
+        },
+        "first_observation": {
+          "unsupported": 3
+        }
+      },
+      "pending_after": 14962,
+      "phase_totals": {
+        "artifacts": {
+          "verified": 20,
+          "worker_exit": 4
+        },
+        "install": {
+          "verified": 18
+        },
+        "load": {
+          "verified": 18
+        },
+        "precompile": {
+          "verified": 17,
+          "worker_exit": 1
+        }
+      },
+      "previous_outcomes": {
+        "artifact_metadata_failed": 2,
+        "precompile_worker_exit": 1,
+        "resolver_job_error": 4,
+        "source_or_manifest_proof_failed": 2,
+        "unsupported": 10,
+        "verified": 16
+      },
+      "previous_pending": 14963,
+      "queue_scope": "original",
+      "registry_generation": null,
+      "registry_set_sha256": "e63f462a60478ca26edd5145bb48e8fbd46e3d404eb3e8f36f8c9edf7a34e83b",
+      "registry_sha256": "9356e224e4d8adee451ff4e7cb2bfee75af7792f74aee5b5ae476977d25b083f",
+      "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+      "resolved": 35,
+      "runtime_reused": 1,
+      "scope": "production_general",
+      "selected": 4,
+      "selected_by_purpose": {
+        "environment_recheck": 1,
+        "first_observation": 3
+      },
+      "source_verified": 24,
+      "targets": {
+        "excluded_or_missing": 6,
+        "general": 14979,
+        "other_registry_deferred": 1432,
+        "queue": 16417
+      },
+      "verified_distinct_exact_releases": 19
+    }
+  },
+  "registry": {
+    "generation": "92ba105986a5be75fd67c7367c2fca5a56ac118c31f731fd22e6a64232468986",
+    "uuid_claims": 16540,
+    "exact_version_tree_claims": 185905,
+    "missing_claims": 0
+  },
+  "artifacts": {
+    "live-before.json": "e9ae59e4fc95eaef257059291feef515424203425988f745362bf4f1fcf771cd",
+    "live-normal-refresh.json": "3ffcb69594ab18ce27325b19bb31e0e01d7c180a60c90ed165f279ab7ca5b815",
+    "live-evidence-final.json": "71def20532f187ff759941e2169b7656fb8ab8c4ff4dc81bd7214abe9edaf9b6",
+    "live-closing.json": "37c2c7953a386d5d570fe5136f60452fb64a2f18f0d9cf53856cc52a22ffa7f4",
+    "browser-closing.jsonl": "644afe9bbbe584ffdad0edf6222c989c6d5cbc6ac1661fe35c9a2968ed1a61b4",
+    "browser-closing-targeted.jsonl": "563f82fa0d486436d619618801ee0305e83509accca2029b79205c77a5dfd2f0",
+    "1377v-closing.json": "ea4975630f13e839dad15b7482587e2e7e7335ec2652aa751d237c632c63c2b1",
+    "1377w-closing.json": "02b960e6a847a52720f5627b32847ddd6861b3e5fc4e545903c359d227e2c41b",
+    "1377x-closing.json": "b2d3b96a39d4f4fe5fe20cc0b111e4cd5773af22bd5229ddd43713457ebd3b33",
+    "reconciliation.json": "2229c4027d184c3ca54c9765051f775eea011019ec21f0be6e806798d30afa05",
+    "census-measurement.tmp": "4fa3cfe78826244113aabef58cea990cae88efd968f240a6bd37e924add5a919",
+    "census-closing-measurement.json": "c13122d8fefdeef32a89fab72339f9865640e94e7baada1a231cbaba40c10360",
+    "coverage-closing.json": "882bb5f82d77ee3a5db910b111acb230ea440b06c9fa0556319e733b03d63f0c",
+    "mirror-after-original.json": "c6b88ae65e5d3c8398fff9a12f45ad5729afed32a0f1412d54a7b85677f3562a",
+    "mirror-recovered-final.json": "26fea3a6346db8fa92310692e8f4a3aecd1bdb21af192f790425777aabc298ff",
+    "mirror-residual-recheck.jsonl": "e7d400c2c65a254dc0cbfe8422598136fafe4d306867fd864a59b75fa72c3553",
+    "recovered-registered-histories.jsonl": "283349214bee105203cfb61a4bffdf66fb493180f708ec996f6a49eec75528a3",
+    "registered-allocated-final-kib.tsv": "1f74d962d72299fade283249405768563905742a3273cc8017cbeb87006850b3",
+    "original-mirror-wrapper-exit.json": "8b3ae650c51592f5524b3c9813a6d0bb2e21f706c042f44bd3417bdb9bcd4771",
+    "archive-recovery-verified.json": "73cb9cbaf2c99142a367ca546ef282ecf0a7b333c55b04a0ad5a309912bbde32",
+    "geoefficiency-exact-archive.json": "51fb3fe5c5cdcc59b01deae73bb5f0c8f5c72609ea65b37ef8e5c95e818e78bc",
+    "forge-confirmation.jsonl": "21cfc0d4df890de5c4e39fd54c74842f5783bc4c7e8f0464548f878bd683c4c6",
+    "reviewed-origin-mirrors.jsonl": "7075efb1b5d2c091204cfc7510b582ac5d9166de595118e5b4957abf6c829dcb",
+    "unregistered-coverage.json": "1e858be41381d903273f5db0a2f409e37d020ca636867fedee69c5e515857d25",
+    "dependencies-before.json": "e551c7a2e53b37007dcb60781a815b110e7f8752478e8de67682a870d5ef961e",
+    "dependencies-normal-refresh.json": "440360a6b5c2b06c2c7512bbe806c6dfcec07742eab532d05b81ed5b0c1f0f39",
+    "source-hint-heads.jsonl": "cf176e40c9cdecc31f8c52169dd5f6f577d5274e5c17dd2e01756c0ad3fbd24f",
+    "unregistered-closing.json": "56f44cb2288cd579ba5a957b3b0c0971d2cc0749cb05c3f76c8a01fcb7f167cb",
+    "manual-provider-replay.jsonl": "de3d755e469e25a3b9821f4f86316ece9db8b3134827fc0dff68afa371ae1b23",
+    "sparse-label-reviewed.json": "c6e8bf78edf188ef59c0ea16a3aec54095c3f06e130e595f54b79d60b1c0f54d",
+    "python-tests.log": "085da1105169a8c23f6fd3a2686e3e5fd1a6a32f7bf8903748a2cbf679f17486",
+    "rails-tests.log": "0113225e49787bc6fda668f6a5513cbf57b0910b82cf8d1033730bc2402e23e4",
+    "julia-tests.log": "1aacc26bdd1a10063a6010ef7a839ea71ab81b0774e2adb06ff6c7e7c2fdd16c"
+  }
+}

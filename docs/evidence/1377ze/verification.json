@@ -1,0 +1,318 @@
+{
+  "catalog": "4aaf5f68517dea7cf32a82e715ddc65e671a5ef15be22d80ee92451e8c2c77be",
+  "origin": "http://127.0.0.1:3777",
+  "platforms": {
+    "PTI_jll": {
+      "x86_64-linux-gnu-cxx11": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "3d6b6d8296642b09a7468221d5371694d8543590"
+        ]
+      },
+      "arch=x86_64,os=linux,libc=glibc,cxxstring_abi=cxx11": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "3d6b6d8296642b09a7468221d5371694d8543590"
+        ]
+      },
+      "arch=x86_64,os=linux": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "3d6b6d8296642b09a7468221d5371694d8543590"
+        ]
+      },
+      "x86_64-linux-musl-cxx11": {
+        "status": "no_matching_indexed_entry",
+        "matches": 0,
+        "trees": []
+      },
+      "x86_64-linux-gnu-cxx03": {
+        "status": "no_matching_indexed_entry",
+        "matches": 0,
+        "trees": []
+      },
+      "made-up-triplet": {
+        "status": "unknown",
+        "matches": 0,
+        "trees": []
+      }
+    },
+    "XML2_jll": {
+      "aarch64-apple-darwin20": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+        ]
+      },
+      "arch=aarch64,os=macos": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+        ]
+      },
+      "aarch64-apple-darwin": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+        ]
+      },
+      "aarch64-apple-darwin21": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+        ]
+      },
+      "aarch64-apple-darwin19": {
+        "status": "no_matching_indexed_entry",
+        "matches": 0,
+        "trees": []
+      },
+      "arch=aarch64,os=macos,os_version=20.0": {
+        "status": "declared_entries",
+        "matches": 1,
+        "trees": [
+          "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+        ]
+      }
+    }
+  },
+  "topics": 170,
+  "search": {
+    "Incrementally update the sample variance and average for a scalar stream": {
+      "reviewed": 6,
+      "shortlist": [
+        "OnlineStats",
+        "OnlineSampleStatistics"
+      ],
+      "lexical_candidates": 2
+    },
+    "Maintain running mean and variance as observations arrive": {
+      "reviewed": 6,
+      "shortlist": [
+        "OnlineStats",
+        "OnlineSampleStatistics"
+      ],
+      "lexical_candidates": 4
+    },
+    "Compute the mean and sample variance in a single pass": {
+      "reviewed": 6,
+      "shortlist": [
+        "OnlineStats",
+        "OnlineSampleStatistics"
+      ],
+      "lexical_candidates": 20
+    },
+    "Update the sample mean and variance one scalar at a time": {
+      "reviewed": 6,
+      "shortlist": [
+        "OnlineStats",
+        "OnlineSampleStatistics"
+      ],
+      "lexical_candidates": 18
+    },
+    "Compute an exact rolling mean and variance over the last 50 values": {
+      "reviewed": 0,
+      "shortlist": [],
+      "lexical_candidates": 5
+    },
+    "Merge distributed streams with weighted mean and variance": {
+      "reviewed": 0,
+      "shortlist": [],
+      "lexical_candidates": 4
+    },
+    "Compute a streaming mean and variance and ignore missing values": {
+      "reviewed": 0,
+      "shortlist": [],
+      "lexical_candidates": 16
+    },
+    "Checkpoint the incremental mean and variance and resume tomorrow": {
+      "reviewed": 0,
+      "shortlist": [],
+      "lexical_candidates": 0
+    }
+  },
+  "qualification": [
+    [
+      "package",
+      "OnlineSampleStatistics",
+      [
+        "OnlineSampleStatistics"
+      ]
+    ],
+    [
+      "package",
+      "OnlineStats",
+      [
+        "OnlineStats"
+      ]
+    ],
+    [
+      "package",
+      "StatsBase",
+      []
+    ],
+    [
+      "version",
+      "0.3.3",
+      []
+    ],
+    [
+      "scope",
+      "definitions",
+      []
+    ]
+  ],
+  "editorial": {
+    "release_summaries": 19,
+    "release_topics": 17,
+    "local_topics": 5
+  },
+  "feed_kinds": {
+    "release": 25,
+    "runtime_observation": 25,
+    "mirror": 25,
+    "registry_addition": 25
+  },
+  "runtime_phases": {
+    "precompile:worker_exit": 2,
+    "load:verified": 23
+  },
+  "atom_ids": [
+    "urn:juliapackages:mirror:0810563c-c8a8-53be-b185-e51c33dc41ea:22d1ea952e55de465ef0cbb489d24faf15fb4cc8",
+    "urn:juliapackages:mirror:110c1e60-17ba-4aeb-8cee-444277a6d160:02a5d102db7fb86cb1d5da702c65211bea02d749",
+    "urn:juliapackages:mirror:16094072-63d9-4fab-833b-5e04479784a5:0164fb0b410668aec281092b0fa8be1bcb8fe56a",
+    "urn:juliapackages:mirror:192fc49d-b0e9-4795-8347-9ce9b8a8946d:e3253e7269beb67bd6068e25bb32d18d13fb0179",
+    "urn:juliapackages:mirror:207801d6-6cee-43a9-ad0c-f0c64933efa0:fd685183551f69d5035e366c1266dab02b52800d",
+    "urn:juliapackages:mirror:20dd5ee6-61da-454b-ac5d-c09c2977e03a:17346368cbec773f72e85ddea742bbc6884346d0",
+    "urn:juliapackages:mirror:24678dba-d5e9-5843-a4c6-250288b04835:a741006dd349a61030e31d7d4c39a68952d4802c",
+    "urn:juliapackages:mirror:3d24749a-0845-4c16-a2f2-051d7e3c7003:69185652e7d92b621522c972cf58539e52ff5e4f",
+    "urn:juliapackages:mirror:47763e6f-3b8b-4f87-80b6-63f8f1c9da46:346510a1d0e3ae9831dd73b83960e96126360c6a",
+    "urn:juliapackages:mirror:607db5a9-722a-4af8-9a06-1810c0fe385b:65fdc8afd54ac1a47f0b1fc51612b476286a6b94",
+    "urn:juliapackages:mirror:6bd37c0a-d4fd-4ef6-9e65-cd3b634e9aab:6520264401f6139befa9176df0de93c7f977177e",
+    "urn:juliapackages:mirror:6e7d3c7c-811f-4696-823f-91ac5a3cab82:17332c99b62f57f15e28b447068eb6520462253b",
+    "urn:juliapackages:mirror:7e1e1c4e-8b9a-4f3d-9c1e-2f3a4b5c6d7e:851c95a544fa21f6adc9e7c8637c42f3a899443d",
+    "urn:juliapackages:mirror:8aef037c-a721-4e8a-9d81-eb7093daef2c:c92b21922262585ca129feeb07a15254258173e7",
+    "urn:juliapackages:mirror:8be319e6-bccf-4806-a6f7-6fae938471bc:5281fb861aa25436fe49d4c7767cd60e481db389",
+    "urn:juliapackages:mirror:9477f2fd-3d51-5b6a-a127-ca3a070ddf94:96b3bef8b6a28fa91de154e74c9d08c09024b5c9",
+    "urn:juliapackages:mirror:b292befe-0c80-425c-929c-656b711f1b2a:2b5b7919dacb4b937a749544aff97e9cc13d44e2",
+    "urn:juliapackages:mirror:d8418881-c3e1-53bb-8760-2df7ec849ed5:b8bb73a84884879cc7bb466d99b6aa876fa83b71",
+    "urn:juliapackages:mirror:e166284d-f01f-4403-abd1-910b06ed061e:0c822a02293211028e4a873e56bbc8941c4647c4",
+    "urn:juliapackages:mirror:e3f974f6-674d-4b8e-a3d1-5850677db852:b97c8ecca8e38cddc38368bdda39e7cc6b05772a",
+    "urn:juliapackages:mirror:e52c2cb8-508e-4e12-9dd2-9c4755b60e73:a473c285d2445a8c2e73d60d07cf0680e00ccdd1",
+    "urn:juliapackages:mirror:e5f51471-6270-49e4-a15a-f1cfbff4f856:e2ed1211d584406d782556be49a0df91831afcf6",
+    "urn:juliapackages:mirror:ec6baca6-10c1-11ea-19b5-f7da994b81a8:0114822459fae1c88212319be5019bc3b071ce81",
+    "urn:juliapackages:mirror:eeddca60-27f6-4483-8676-7b6aefcc60ae:b57bcfbb3ea92fc42ab3a38130aaaffe6f49e04a",
+    "urn:juliapackages:mirror:efd6af41-a80b-495e-886c-e51b0c7d77a3:ecb7b23a91cfb09908863fb578a4ff0ce7af2748",
+    "urn:juliapackages:registry_addition:0a92bf9b-4da3-44e8-9286-830175b27cf8:23338594-aafe-5451-b93e-139f81909106:1.1.0:401e9293c22ef676340bb9813a20631156c297de:da4ada16843ff9ad2588d0ef9f3eadfc7f317830d29c87e22b9aca8ffd94a6a3:1ececba21319bf3e008c1cd80bab91fb5efede2e4dbcfa53d2cc0bbe708f54a0",
+    "urn:juliapackages:registry_addition:61eb1bfa-7361-4325-ad38-22787b887f55:23338594-aafe-5451-b93e-139f81909106:2.28.0:b2f9e1aa27f2a150705f58d30848754ca8140069:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:7ac5b1a4-9e37-4f0e-9aa3-3305a66bfb1c:23338594-aafe-5451-b93e-139f81909106:0.10.8:95d60ed8644fce0bd91e07755c7c2bff15b85f0b:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:9a0f1c46-06d5-4909-a5a3-ce25d3fa3284:23338594-aafe-5451-b93e-139f81909106:0.2.1:073e4ec4b4affeaeecc7b58c3b4d829d35b7191d:a0e83d55345063df9f5307c1a3243c0d3bbc8080d1406f76698599de80f8ec51:9f09976a43b523cfe19daf04a43b84a8334a431cc13227290263de7965cc26e7",
+    "urn:juliapackages:registry_addition:9c9ced82-e2a6-5832-9acc-0c6924626766:23338594-aafe-5451-b93e-139f81909106:14.4.0:29a1d621856736fe73eba66c236f6a29cd3cd57f:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:9c9ced82-e2a6-5832-9acc-0c6924626766:23338594-aafe-5451-b93e-139f81909106:6.5.0:ec763294c4ce3e4fa102b1c5c9a19d705a3da834:3d67accd3141336a9bc41b20518d99fe40959c4afb070410cd986d14fd802286:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf",
+    "urn:juliapackages:registry_addition:9c9ced82-e2a6-5832-9acc-0c6924626766:23338594-aafe-5451-b93e-139f81909106:6.5.1:b415c93b8e4f3290049d09983f183abccf5cf2e6:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:9c9ced82-e2a6-5832-9acc-0c6924626766:23338594-aafe-5451-b93e-139f81909106:7.5.0:31eb791b423b5bbed48ce251db54827facc3a2e3:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:a4daff8c-1d43-4ff3-8eff-f78720aeecdc:23338594-aafe-5451-b93e-139f81909106:2.1.4:212024259a541017efe43d20aa3d09b405d6bed3:9f09976a43b523cfe19daf04a43b84a8334a431cc13227290263de7965cc26e7:3d67accd3141336a9bc41b20518d99fe40959c4afb070410cd986d14fd802286",
+    "urn:juliapackages:registry_addition:a5c41ef1-0fc2-5e62-838b-0d6f5f7d5115:23338594-aafe-5451-b93e-139f81909106:1.6.0+0:f8cb14645fa643dbced7c7952ca85fe58abdc507:3d67accd3141336a9bc41b20518d99fe40959c4afb070410cd986d14fd802286:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf",
+    "urn:juliapackages:registry_addition:a77e4914-8514-4beb-ad88-b7b850cc6d59:23338594-aafe-5451-b93e-139f81909106:0.1.1:1d32c62347993111c7a97ed212865607fcbdf357:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:ad925fdb-984f-459a-854d-8ffe66f81286:23338594-aafe-5451-b93e-139f81909106:0.1.0:6b009b769c4093a32b11d651652075b4e7ceb1d6:da4ada16843ff9ad2588d0ef9f3eadfc7f317830d29c87e22b9aca8ffd94a6a3:1ececba21319bf3e008c1cd80bab91fb5efede2e4dbcfa53d2cc0bbe708f54a0",
+    "urn:juliapackages:registry_addition:b3194422-466b-5d24-9364-7e770adc8712:23338594-aafe-5451-b93e-139f81909106:14.4.0:0fdb49074ea3ea3bbd3f8f88cdac7cd831300262:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:b3194422-466b-5d24-9364-7e770adc8712:23338594-aafe-5451-b93e-139f81909106:6.5.0:ed60a32fb65b999a303f923c670f53c391095e29:3d67accd3141336a9bc41b20518d99fe40959c4afb070410cd986d14fd802286:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf",
+    "urn:juliapackages:registry_addition:b3194422-466b-5d24-9364-7e770adc8712:23338594-aafe-5451-b93e-139f81909106:6.5.1:da1e325c0b2808fab44d332e30d140e3d9d914f3:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:b3194422-466b-5d24-9364-7e770adc8712:23338594-aafe-5451-b93e-139f81909106:7.5.0:a478c17e516bdbfe055bb684611eb27bc12282f0:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf:969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+    "urn:juliapackages:registry_addition:bb1577d6-fed0-5ffd-8131-5296c7c3c7ad:23338594-aafe-5451-b93e-139f81909106:0.4.0:f06b5e2fcd29abd9400286b404c921e018c18fab:a0e83d55345063df9f5307c1a3243c0d3bbc8080d1406f76698599de80f8ec51:9f09976a43b523cfe19daf04a43b84a8334a431cc13227290263de7965cc26e7",
+    "urn:juliapackages:registry_addition:bc96ca6e-b7c8-4bb6-888e-c93f838762c2:c4d53e37-7e0e-4be9-ba6f-c27e01f48020:0.17.28:07e097904733f230fdb29f94d2f4362ce1206184:50b3e575aa9cdded7b6f9a269094abf76cc1266ac96462666e1ccb599bf92286:ed8fe895b842f738eefa998d0f1893103a6795cb2bdd2a75c9cdf6c0e4e25c56",
+    "urn:juliapackages:registry_addition:c35e9feb-7830-5f19-b4d9-02e619c993ed:23338594-aafe-5451-b93e-139f81909106:2.11.0+0:c1ad92a187abec6bf871244ab867f5633712a2a8:0b4b49118d0cc34b21af7037f7745d8738c683dd06e29f42fd858db3cd9d14ef:da4ada16843ff9ad2588d0ef9f3eadfc7f317830d29c87e22b9aca8ffd94a6a3",
+    "urn:juliapackages:registry_addition:c52e38e0-a033-47df-8a03-a6c4ac881830:23338594-aafe-5451-b93e-139f81909106:0.3.0:6779b612509a80b3352c493affb36a5f200fb6b3:3d67accd3141336a9bc41b20518d99fe40959c4afb070410cd986d14fd802286:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf",
+    "urn:juliapackages:registry_addition:dad2f222-ce93-54a1-a47d-0025e8a3acab:23338594-aafe-5451-b93e-139f81909106:0.0.62+0:3947838924cb6298caf1998fadf052583e1cb622:3d67accd3141336a9bc41b20518d99fe40959c4afb070410cd986d14fd802286:6f176ab2fd60b57d3e86314e1f053122d20013dc8598dad61eeb8ce877d2a8bf",
+    "urn:juliapackages:registry_addition:e0036ec9-05e5-505d-a6a9-07af41c94861:23338594-aafe-5451-b93e-139f81909106:0.56.0:6434ca659f2b4eb42c7ab831cf598f9d23978cac:0b4b49118d0cc34b21af7037f7745d8738c683dd06e29f42fd858db3cd9d14ef:da4ada16843ff9ad2588d0ef9f3eadfc7f317830d29c87e22b9aca8ffd94a6a3",
+    "urn:juliapackages:registry_addition:e0036ec9-05e5-505d-a6a9-07af41c94861:23338594-aafe-5451-b93e-139f81909106:0.56.1:2e335ee0e6720d318bd28b7baa2f60f01816b9e0:1ececba21319bf3e008c1cd80bab91fb5efede2e4dbcfa53d2cc0bbe708f54a0:a0e83d55345063df9f5307c1a3243c0d3bbc8080d1406f76698599de80f8ec51",
+    "urn:juliapackages:registry_addition:f1436f7a-66ba-4269-a153-8996db8f0853:23338594-aafe-5451-b93e-139f81909106:0.1.11:962fae67740d40625df5b66d069675b6184f3c08:da4ada16843ff9ad2588d0ef9f3eadfc7f317830d29c87e22b9aca8ffd94a6a3:1ececba21319bf3e008c1cd80bab91fb5efede2e4dbcfa53d2cc0bbe708f54a0",
+    "urn:juliapackages:registry_addition:fc6ee7eb-129a-416f-804b-d7271ece6a3a:23338594-aafe-5451-b93e-139f81909106:0.4.5:bc0dbe55b138b6e8a1036fbd3ce141a58a31c73b:0b4b49118d0cc34b21af7037f7745d8738c683dd06e29f42fd858db3cd9d14ef:da4ada16843ff9ad2588d0ef9f3eadfc7f317830d29c87e22b9aca8ffd94a6a3",
+    "urn:juliapackages:release:000eeb74-f857-587a-a816-be5685e97e75:23338594-aafe-5451-b93e-139f81909106:1.5.0+0:00fc5c8914d45aeb39887886daa979b354ffd2eb:verified_exact_tree",
+    "urn:juliapackages:release:00126aba-537c-58fc-8007-2fc5e2f5667b:23338594-aafe-5451-b93e-139f81909106:1.9.0+0:856e790081e4d0362009d5dfdcc2fdf00e1a4e9d:verified_exact_tree",
+    "urn:juliapackages:release:002bfba3-21ac-52e9-b66b-06fbad9fcd75:23338594-aafe-5451-b93e-139f81909106:4.0.0+0:e833d47826cca703f6f3ab44f2d2e726fcc5c9cd:verified_exact_tree",
+    "urn:juliapackages:release:0038a6a5-a77d-50b4-8f67-3bd55e463950:23338594-aafe-5451-b93e-139f81909106:0.91.10+2:9491282ab853e3e9ac3b67e3cfc6b55c0ec4962f:verified_exact_tree",
+    "urn:juliapackages:release:1de484bd-90ee-45b0-af4d-c2e7c0e744a2:407ac96f-52f6-497f-aeca-d16f73898ecd:0.1.0:6cdc2eb5081992aff90428ff1f1fb296d4141ee9:http_404",
+    "urn:juliapackages:release:2c6f6ba7-1a3c-4d31-8511-d336c09a6ae6:84f33253-0491-444a-bf7b-6508e99dde09:0.1.2:4670fe7c4826b6cc88e94ac13c50b5d8d5491ea9:http_404",
+    "urn:juliapackages:release:2ea43bc2-0fe6-4fd8-8336-285f989c2c93:407ac96f-52f6-497f-aeca-d16f73898ecd:0.1.1:096ef6b6792a5b9385d97e002fe0d2a8db34b65a:http_404",
+    "urn:juliapackages:release:369b147d-0ff1-469c-a749-0d8696e5fc26:b3ae18f0-318c-400a-bce8-cc5570b1ac58:0.1.1:a51e1fc5434f23f2b605d2e7cde6ed6359a60113:http_404",
+    "urn:juliapackages:release:3af0a89e-3553-4be3-bfd5-35d375a19f52:407ac96f-52f6-497f-aeca-d16f73898ecd:0.2.0:a76d9787bf52b0509132c1573983a15ecaa43a2e:http_404",
+    "urn:juliapackages:release:5a515ddf-a3f2-4a7d-82cc-71ac3f3f244b:84f33253-0491-444a-bf7b-6508e99dde09:0.9.1:86b31b7316f445b30e7eda84ff6e34e8ef2eddfc:http_404",
+    "urn:juliapackages:release:6cf45cad-7870-4d4d-b567-e05cd8632aa3:23338594-aafe-5451-b93e-139f81909106:0.2.6:0c0f86ccfc4d37575642323a38e03207b790d1e1:verified_exact_tree",
+    "urn:juliapackages:release:74738147-8e3d-4f44-a0a4-d3d1342265a2:83032df4-3e46-442b-a558-ff2587b83e9a:0.1.2:73ab50f3107ea196632b73e232c19e6d04f7910a:http_404",
+    "urn:juliapackages:release:93aa04f8-87c9-478f-9b37-fb22e30c3e3e:c8ed3c95-d3bd-4968-a8a9-c776e53798cc:1.0.16-DEV:8f9eca05841741c47da30ed87a29774b87851531:http_404",
+    "urn:juliapackages:release:9ae74011-d0f3-412c-a047-ea779e11a931:23338594-aafe-5451-b93e-139f81909106:0.1.0:6e2415de02927567590e6466dc2fb584835d709f:verified_exact_tree",
+    "urn:juliapackages:release:a2b3d639-5716-4ad9-b4c6-7c6b6078917d:d6d2a3e8-6288-4854-becd-c6e9d7c22d8e:0.12.1:888d956fbf348ae1e04d892bf33dcfebc0a3e62f:http_404",
+    "urn:juliapackages:release:c1998724-06c8-4b73-8944-aed6cfa5d6a5:84f33253-0491-444a-bf7b-6508e99dde09:0.1.0:d4d7a41a338d1e3559ab794d874c54e9865107e3:http_404",
+    "urn:juliapackages:release:c5ecd523-07be-43e1-985f-00bf5bb2bacd:407ac96f-52f6-497f-aeca-d16f73898ecd:0.2.1:96c320bef177d758508ccee429468f7fb7e55fb4:http_404",
+    "urn:juliapackages:release:d73005cc-2eb2-45b3-9785-29d07aec07ac:84f33253-0491-444a-bf7b-6508e99dde09:0.9.0:541db076730ee63cd6a641215f39bd60c22bb16c:http_404",
+    "urn:juliapackages:release:da5e2df6-2169-4d6c-a246-0eaf9ec197ca:84f33253-0491-444a-bf7b-6508e99dde09:0.4.2:124ecc5dbc145123fe468bb677fcdb69ead99259:http_404",
+    "urn:juliapackages:release:e2ef96b1-cd92-47cb-be8e-5a4a57bdd46d:84f33253-0491-444a-bf7b-6508e99dde09:0.1.0:66120c523e03258be763ba9f968320f809c4cd4d:http_404",
+    "urn:juliapackages:release:ea0860ee-d0ef-45ef-82e6-cc37d6be2f9c:23338594-aafe-5451-b93e-139f81909106:0.4.4:28a63ed740599c31844fd11f1038b470ab068021:verified_exact_tree",
+    "urn:juliapackages:release:ebb73dff-5abd-42b1-a10e-869024f50034:84f33253-0491-444a-bf7b-6508e99dde09:0.4.2:69ed7ac8758ac8d3e2626ed60c596732dfe64830:http_404",
+    "urn:juliapackages:release:ef755e0c-c87d-458d-9d33-e956d56108e0:b21ab104-0ed5-4848-bfc8-3094fe3dee88:0.1.0:f2a3357af572c2ba0d48a0a135effafe34f17247:http_404",
+    "urn:juliapackages:release:f4933341-f7dd-4bb2-b40b-c5759dce756a:407ac96f-52f6-497f-aeca-d16f73898ecd:0.2.1:35f6dd5ee8b5daa59bd0f736e3e1b91d005ae884:http_404",
+    "urn:juliapackages:release:f5da544b-7410-4471-9261-cf25b1dcdf05:84f33253-0491-444a-bf7b-6508e99dde09:0.1.0:2ed0c345799203e5250b87ffc09f817beb9bf0e7:http_404",
+    "urn:juliapackages:runtime_observation:01a11d29-d884-82e8-9db2-8ff667f451ca:2ba92a00-ca78-4729-9a29-51b4a830c8fa:0.1.1:c25242f6485f978c9c180290ed7182c3ed98f607:load:96bfdb18efd9ed042d37337bb917b6d5bc9d0e0cdec4628afba59f2a580245ff",
+    "urn:juliapackages:runtime_observation:12514ac0-2501-4d25-a658-60c223cc758c:b1f20ac8-61bc-48dc-96ef-46caab193ef0:0.1.0:183a171ddc399d2e6bd230fb6bc62e6270db3845:load:6521fac7ece52c1473d4985fc2632fd3de04cbe4646be35019a8f56459fd8bbc",
+    "urn:juliapackages:runtime_observation:14f7f29c-3bd6-536c-9a0b-7339e30b5a3e:23338594-aafe-5451-b93e-139f81909106:0.5.4:344f3d221a6bee75925b5c97a30cfd870f12a138:load:ae07e4fadd3814f72fe68fab59c05a5bbc4c83e2ddefeaba6f4c16aa16556b2d",
+    "urn:juliapackages:runtime_observation:15972242-4b8f-49a0-b8a1-9ac0e7a1a45d:23338594-aafe-5451-b93e-139f81909106:0.3.0:193c3daa18ff3e55c1dae66acb6a762c4a3bdb0b:load:b12cc57a2faafbcfd6f8e76b1e341619f000532dc4eca8a33d770fb1b3263572",
+    "urn:juliapackages:runtime_observation:233ec0c9-6b8d-4766-b9a2-a16e389fc38a:23338594-aafe-5451-b93e-139f81909106:1.2.3:94841aa91edad9e621662ed09566839deeee39d7:load:d57d0604b622c35d4bdafbf3a170c5d956a72aa5031227963d9b8b642e1fef8d",
+    "urn:juliapackages:runtime_observation:318f8e74-e016-4659-bb5b-d8af92946dd5:198e69d2-907a-4ee4-8104-f98fee8b2545:0.7.1:0f74c0ed8e7b1074d413b5b45588de03a743dbf5:precompile:bbd38caac0d146f19e68091ffa6d1de5c355abdde751fadff335e133b5f23af5",
+    "urn:juliapackages:runtime_observation:350d2518-104c-493f-aa45-a656b0f737e3:68d3bf32-3939-4443-afe9-589f30d371f7:0.2.0:9d86ce00794ebdaaef37a009c2efeb6387a18cbe:load:37c3da72fa23ba23d7366fe02abaef14b9079829c3c05b80ce3a1f61041a1b51",
+    "urn:juliapackages:runtime_observation:36dd7d7d-c279-4b5c-a024-2ba417cea492:23338594-aafe-5451-b93e-139f81909106:1.2.0:b4a411004330a67a59d8b12a4031c2b796d1c8a4:precompile:31d24116120c9bbe448af4178355f10740bd31e4c3ba16cb40285bdd28fb6af1",
+    "urn:juliapackages:runtime_observation:410a4b4d-49e4-4fbc-ab6d-cb71b17b3775:23338594-aafe-5451-b93e-139f81909106:0.1.13:311349fd1c93a31f783f977a71e8b062a57d4101:load:b12cc57a2faafbcfd6f8e76b1e341619f000532dc4eca8a33d770fb1b3263572",
+    "urn:juliapackages:runtime_observation:430be53e-b6e1-11e9-3835-cd004dc5e9d7:af402640-c98e-11e9-15bb-1160434e7d3f:0.3.5:bb83b48ad17e2aa53fba357abc71bf7d6ea3788a:load:17e8e76b178ec5e685c5f686c6b64cab4d30085d242a74254d8582fcd4215b24",
+    "urn:juliapackages:runtime_observation:4e1dc58e-b9ed-4927-9fa5-f81941d7face:23338594-aafe-5451-b93e-139f81909106:0.1.0:fcfe2225f37535bc6c2cc1f0f232291efa10bf4e:load:f8af1a3127437dcc7a7453c93b4965cb9479f5c938221235e5bd5ad361ea6ee2",
+    "urn:juliapackages:runtime_observation:75509e46-8d8c-4f7e-9072-0d95c5edd9e4:9946f0f5-8370-471c-88e5-cd090a00034a:0.1.10:5186f8a04c8a6bedeb68c2564ea9a9e0b13cd21b:load:3a39c56c6dac3b765f2134eaaa50dbd18c6b22d4c3881a6b22a6a0ff8a7e9982",
+    "urn:juliapackages:runtime_observation:77d29c75-3847-48dd-b74a-66585bbee1d5:23338594-aafe-5451-b93e-139f81909106:0.3.3:fdd7e1cc9e22c973f72e9d0a7a87c0f580b77251:load:d57d0604b622c35d4bdafbf3a170c5d956a72aa5031227963d9b8b642e1fef8d",
+    "urn:juliapackages:runtime_observation:77e78b5d-bb19-49bf-9459-ae694a76fbc0:23338594-aafe-5451-b93e-139f81909106:0.1.0:04b75715c7efdd2d60e0b014150a2d404c1b39b2:load:b12cc57a2faafbcfd6f8e76b1e341619f000532dc4eca8a33d770fb1b3263572",
+    "urn:juliapackages:runtime_observation:79282218-dfaf-41aa-91df-a06f65ece871:9946f0f5-8370-471c-88e5-cd090a00034a:0.3.9:446995a2c5300b7e4a227563ba9c13120293a1c1:load:411dfea3198b935624288d290fcaab0f31fb525df34393f92c3e9df06a230e10",
+    "urn:juliapackages:runtime_observation:79c8b4cd-a41a-55fa-907c-fab5288e1383:23338594-aafe-5451-b93e-139f81909106:0.5.1:508457ed7a2afb432590247dc363fffc51f242fc:load:d57d0604b622c35d4bdafbf3a170c5d956a72aa5031227963d9b8b642e1fef8d",
+    "urn:juliapackages:runtime_observation:a15396b6-48d5-5d58-9928-6d29437db91e:23338594-aafe-5451-b93e-139f81909106:1.7.4:1f4885d0fb89cac215118ed640951ce750e280e5:load:38951465b4ecc399829744186a092c98676797398de46433b246a9564d592e46",
+    "urn:juliapackages:runtime_observation:a1d5c0e2-9b47-4e3a-8f61-3c2d6b8e7f10:7c4a91d2-5b8e-4e13-9f21-8a3c6d4e5019:0.1.3:5d0aff4a024fc3f75fb329c00918e19cdb0263be:load:9349e04575363e45c2c640bf2794e6781f642f9f02e46887b856c8f2e24c5f8a",
+    "urn:juliapackages:runtime_observation:a4c015fc-c6ff-483c-b24f-f7ea428134e9:23338594-aafe-5451-b93e-139f81909106:0.0.1:574baf8110975760d391c710b6341da1afa48d8c:load:f8af1a3127437dcc7a7453c93b4965cb9479f5c938221235e5bd5ad361ea6ee2",
+    "urn:juliapackages:runtime_observation:b59baba2-a6e1-4dc4-834b-5ad32cf651f6:23338594-aafe-5451-b93e-139f81909106:0.1.0:abac9407bc05bf7f37ed87ccaa6380685250e943:load:ae07e4fadd3814f72fe68fab59c05a5bbc4c83e2ddefeaba6f4c16aa16556b2d",
+    "urn:juliapackages:runtime_observation:bc6155a8-87c8-416d-b52d-44cfacf6a7f1:407ac96f-52f6-497f-aeca-d16f73898ecd:0.1.0:4b13b442b119ac4242c1724e917c9a4801ccc49d:load:2aa056605235e8e1e046bfc1ba3a00d7ca1f25a2f7205f324f408dab7ee1a75d",
+    "urn:juliapackages:runtime_observation:c910fb8b-fb88-47fe-a579-bc7a7e1444df:7c4a91d2-5b8e-4e13-9f21-8a3c6d4e5019:0.2.0:906edb34c6d83b69ead114f1c4ba668b9b4b2460:load:a245b127eeedf6211e209228392296a934ff4ad4f86cf650275d8365949764bd",
+    "urn:juliapackages:runtime_observation:caf9ed19-1e68-4f5e-8085-d28b12c9e002:198e69d2-907a-4ee4-8104-f98fee8b2545:0.1.2:eade3432c837e24802e02e9ca1d47ef6ec0c73d7:load:b07431549ef463e5b83edf637c39b5fb9da8a37585623a73e932a2a7bc22aebd",
+    "urn:juliapackages:runtime_observation:da404889-ca92-49ff-9e8b-0aa6b4d38dc8:23338594-aafe-5451-b93e-139f81909106:1.6.2:829b16815b5594d8d66b3fddb4eca193a2c3db84:load:b65a591e4d98ad9150245d27a7fafbaa1d3d7217b3f2d9571089d5cf58238504",
+    "urn:juliapackages:runtime_observation:e83e49e0-9c73-11ea-0f72-7b2612c12766:4ce79c9b-a6c3-4293-a589-1456a01f7d8e:3.4.20:69ffcacbbb55f3e1d185fc7338e987bb7d8b9ff3:load:ee0b7273ab08b21649ac5ed9d4e35a70dd7c2643f5e67da8c6c63a696796e3a1"
+  ],
+  "app": "e22ccc86380f7296d50d4a29c2dd8743d32d874d",
+  "preview_puma_pid": 11385,
+  "launch_agents": [
+    "org.juliapackages.sandia-discovery",
+    "org.juliapackages.sandia-manual-validation",
+    "org.juliapackages.sandia-mirror",
+    "org.juliapackages.sandia-preview",
+    "org.juliapackages.sandia-catalog-refresh",
+    "org.juliapackages.sandia-unregistered-mirror",
+    "org.juliapackages.sandia-build-census",
+    "org.juliapackages.sandia-build-census-general"
+  ],
+  "suites": {
+    "rails": "41 tests and 442 assertions",
+    "system": "1 test and 4 assertions",
+    "python": "52 tests",
+    "julia": "8 assertions"
+  },
+  "entry_catalog": "10879215d84dcc2a136a8689e24d279cde171836f9c21ec292ff042ea00c9958",
+  "first_refresh_catalog": "136ac1e0a4840f997f4f680ccb257d09f218479db2485023ed3c9e5329ede394",
+  "prior_feed_ids_retained": {
+    "release": 21,
+    "mirror": 25,
+    "registry_addition": 25
+  },
+  "runtime_feed_ids_retained_between_lane_refreshes": 23,
+  "verified_mcp_tools": [
+    "list_topics"
+  ]
+}

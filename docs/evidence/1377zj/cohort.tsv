@@ -1,0 +1,33 @@
+id	task	expected	query
+group-intent	summarize_grouped_table	DataFrames	Compute the mean and count by group in a Julia data frame
+group-method	summarize_grouped_table	DataFrames	Split a DataFrames table by species and combine each group into a summary
+group-table	summarize_grouped_table	DataFrames	Produce one row per group with the row count and average of a numeric column
+group-wrong	unsupported	-	Use DataFrames transform to shrink a grouped table to one summary row per group
+json-intent	parse_json_typed_struct	JSON	Read a JSON object straight into a Julia struct with typed fields
+json-nothing	parse_json_typed_struct	JSON	Deserialize JSON null to nothing in an optional field while parsing a Julia struct
+json-keys	parse_json_typed_struct	JSON	Parse JSON into a concrete Julia type and reject keys absent from the struct
+json-wrong	unsupported	-	Make JSON.parse reject every unrecognized JSON key by default when constructing a typed struct
+png-intent	load_png_with_registered_backend	FileIO,PNGFiles	Open a PNG image in Julia through a file-format registry and installed decoder
+png-method	load_png_with_registered_backend	FileIO,PNGFiles	Load a PNG through FileIO with ImageIO installed
+png-direct	load_png_with_registered_backend	PNGFiles,FileIO	Use the PNGFiles backend directly to read a PNG from a filename
+png-wrong	unsupported	-	Decode PNG using only FileIO itself when no format backend is installed
+snoop-intent	inspect_method_invalidations	SnoopCompile	Find which Julia methods became invalidated after adding a new method
+snoop-method	inspect_method_invalidations	SnoopCompile	Record method invalidations and organize them into a SnoopCompile tree
+snoop-import	inspect_method_invalidations	SnoopCompile	Inspect invalidations triggered when loading a Julia package
+snoop-wrong	unsupported	-	Use an invalidation tree alone to measure every runtime allocation and execution time in the program
+cg-intent	solve_spd_with_conjugate_gradient	IterativeSolvers,Krylov	Solve a symmetric positive definite system iteratively without building a factorization
+cg-method	solve_spd_with_conjugate_gradient	IterativeSolvers,Krylov	Use conjugate gradients to approximate the solution of a positive definite linear system
+cg-reuse	solve_spd_with_conjugate_gradient	Krylov,IterativeSolvers	Use an in-place conjugate gradient solver to reuse memory across Hermitian positive definite solves
+cg-wrong	unsupported	-	Guarantee conjugate gradient convergence for arbitrary nonsymmetric indefinite linear systems
+rng-intent	repeat_random_stream_for_tests	StableRNGs	Keep randomized unit tests reproducible across versions of Julia
+rng-method	repeat_random_stream_for_tests	StableRNGs	Generate the same Julia test random stream across versions from an explicit seed
+rng-stable	repeat_random_stream_for_tests	StableRNGs	Choose a seeded StableRNG for consistent fixtures on future Julia releases
+rng-wrong	unsupported	-	Use the StableRNGs default generator without providing a seed and expect the same stream
+terminal-intent	draw_terminal_line_plot	UnicodePlots	Draw a simple line chart directly in the Julia terminal as text
+terminal-method	draw_terminal_line_plot	UnicodePlots	Plot x and y vectors with UnicodePlots lineplot in a command-line terminal
+terminal-data	draw_terminal_line_plot	UnicodePlots	Display a Julia series as an ASCII or Unicode line plot without opening a graphical window
+terminal-wrong	unsupported	-	Use UnicodePlots lineplot to create a WebGL dashboard with interactive browser controls
+identity-json	identity	JSON	JSON.jl
+identity-snoop	identity	SnoopCompile	SnoopCompile.jl
+symbol-group	identity	DataFrames	DataFrames.groupby
+symbol-plot	identity	UnicodePlots	UnicodePlots.lineplot

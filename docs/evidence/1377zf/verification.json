@@ -1,0 +1,737 @@
+{
+  "catalog": "180aca299d7dd53c33fbe0f52235d38e04750b522f30172cd8e7302b492fa93d",
+  "origin": "http://127.0.0.1:3777",
+  "platforms": [
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux-gnu-cxx11",
+      "tags": "arch=x86_64,os=linux,libc=glibc,cxxstring_abi=cxx11",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "3d6b6d8296642b09a7468221d5371694d8543590"
+      ],
+      "install": "unmeasured"
+    },
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux-gnu-cxx11-julia_version+1.13.5",
+      "tags": "arch=x86_64,os=linux,libc=glibc,cxxstring_abi=cxx11,julia_version=1.13.5",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "3d6b6d8296642b09a7468221d5371694d8543590"
+      ],
+      "install": "unmeasured"
+    },
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux-gnu-libgfortran5-cxx11",
+      "tags": "arch=x86_64,os=linux,libc=glibc,cxxstring_abi=cxx11,libgfortran_version=5",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "3d6b6d8296642b09a7468221d5371694d8543590"
+      ],
+      "install": "unmeasured"
+    },
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux-musl-cxx11",
+      "tags": "arch=x86_64,os=linux,libc=musl,cxxstring_abi=cxx11",
+      "status": "no_matching_indexed_entry",
+      "artifact_trees": [],
+      "install": "unmeasured"
+    },
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux-gnu-cxx03",
+      "tags": "arch=x86_64,os=linux,cxxstring_abi=cxx03",
+      "status": "no_matching_indexed_entry",
+      "artifact_trees": [],
+      "install": "unmeasured"
+    },
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux",
+      "tags": "arch=x86_64,os=linux",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "3d6b6d8296642b09a7468221d5371694d8543590"
+      ],
+      "install": "unmeasured"
+    },
+    {
+      "package": "PTI_jll",
+      "triplet": "x86_64-linux-vendor+specific",
+      "tags": "arch=x86_64,os=linux,vendor=specific",
+      "status": "unknown",
+      "artifact_trees": [],
+      "install": "unmeasured"
+    },
+    {
+      "package": "XML2_jll",
+      "triplet": "aarch64-apple-darwin20-julia_version+1.13.5",
+      "tags": "arch=aarch64,os=macos,os_version=20,julia_version=1.13.5",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+      ],
+      "install": "unmeasured"
+    },
+    {
+      "package": "XML2_jll",
+      "triplet": "aarch64-apple-darwin20-libgfortran5",
+      "tags": "arch=aarch64,os=macos,os_version=20,libgfortran_version=5",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+      ],
+      "install": "unmeasured"
+    },
+    {
+      "package": "XML2_jll",
+      "triplet": "aarch64-apple-darwin19",
+      "tags": "arch=aarch64,os=macos,os_version=19",
+      "status": "no_matching_indexed_entry",
+      "artifact_trees": [],
+      "install": "unmeasured"
+    },
+    {
+      "package": "XML2_jll",
+      "triplet": "aarch64-apple-darwin21",
+      "tags": "arch=aarch64,os=macos,os_version=21",
+      "status": "declared_entries",
+      "artifact_trees": [
+        "sha1:4957d56bb945ed8cece5e3f131a6cd7370c376e7"
+      ],
+      "install": "unmeasured"
+    }
+  ],
+  "editorial": {
+    "release_summaries": 60,
+    "release_topics": 56,
+    "local_topics": 3
+  },
+  "queries": [
+    {
+      "id": "scc-intent",
+      "task": "strongly_connected_groups",
+      "expected": "Graphs",
+      "query": "List groups of mutually reachable vertices in a directed network",
+      "packages": [
+        "Graphs"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "strongly_connected_groups"
+      ],
+      "search_ms": 41.84,
+      "evidence_ms": 7.7
+    },
+    {
+      "id": "scc-method",
+      "task": "strongly_connected_groups",
+      "expected": "Graphs",
+      "query": "Find strongly connected components in a directed graph",
+      "packages": [
+        "Graphs",
+        "Networks",
+        "CorePeriphery",
+        "SMLMClustering",
+        "OdinJuliaAnalysis"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "strongly_connected_groups"
+      ],
+      "search_ms": 18.64,
+      "evidence_ms": 6.27
+    },
+    {
+      "id": "scc-other-words",
+      "task": "strongly_connected_groups",
+      "expected": "Graphs",
+      "query": "Group directed graph nodes that can reach one another in both directions",
+      "packages": [
+        "Graphs",
+        "SimilaritySearch",
+        "FastReso2",
+        "ERGMUserterms",
+        "BayesianRegressionReports",
+        "BrewQuiver",
+        "SimilaritySearchEngine",
+        "ObjectSim",
+        "PipeWireAO",
+        "CorvusJsonSchema"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "strongly_connected_groups"
+      ],
+      "search_ms": 24.36,
+      "evidence_ms": 5.75
+    },
+    {
+      "id": "scc-weak",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Find weakly connected components in a directed graph",
+      "packages": [
+        "Graphs",
+        "LightGraphs",
+        "CompariMotif",
+        "SpinSymmetry",
+        "SMLMClustering",
+        "CombinatorialLinearOracles",
+        "PureKLU",
+        "Eirene",
+        "RDF",
+        "HyperPrecision"
+      ],
+      "owners": [
+        "CompariMotif",
+        "Graphs",
+        "LightGraphs"
+      ],
+      "reviewed_tasks": [],
+      "search_ms": 33.38,
+      "evidence_ms": 18.45
+    },
+    {
+      "id": "scc-order",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Find strongly connected components in a directed graph in guaranteed sorted order",
+      "packages": [
+        "CompariMotif",
+        "JuliaLibWrapping"
+      ],
+      "owners": [
+        "CompariMotif",
+        "JuliaLibWrapping"
+      ],
+      "reviewed_tasks": [],
+      "search_ms": 57.73,
+      "evidence_ms": 49.51
+    },
+    {
+      "id": "pagerank-intent",
+      "task": "incoming_link_pagerank",
+      "expected": "Graphs",
+      "query": "Score the importance of vertices using incoming link structure",
+      "packages": [
+        "Graphs"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "incoming_link_pagerank"
+      ],
+      "search_ms": 18.29,
+      "evidence_ms": 6.38
+    },
+    {
+      "id": "pagerank-method",
+      "task": "incoming_link_pagerank",
+      "expected": "Graphs",
+      "query": "Compute PageRank centrality of nodes in a directed graph",
+      "packages": [
+        "Graphs",
+        "TextAssociations",
+        "Ties",
+        "TemporalGraphs"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "incoming_link_pagerank"
+      ],
+      "search_ms": 29.82,
+      "evidence_ms": 8.24
+    },
+    {
+      "id": "pagerank-controls",
+      "task": "incoming_link_pagerank",
+      "expected": "Graphs",
+      "query": "Calculate page rank scores with an adjustable damping factor for a directed graph",
+      "packages": [
+        "Graphs"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "incoming_link_pagerank"
+      ],
+      "search_ms": 21.0,
+      "evidence_ms": 8.94
+    },
+    {
+      "id": "pagerank-negative",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Compute approximate weighted PageRank on a GPU with a guaranteed error bound",
+      "packages": [],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 96.09,
+      "evidence_ms": 42.71
+    },
+    {
+      "id": "weighted-intent",
+      "task": "weighted_directed_shortest_path",
+      "expected": "Graphs",
+      "query": "Compute shortest paths on a directed graph with positive edge weights",
+      "packages": [
+        "Graphs",
+        "Logjam",
+        "Ties",
+        "LlingLlang"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "weighted_directed_shortest_path"
+      ],
+      "search_ms": 20.87,
+      "evidence_ms": 12.02
+    },
+    {
+      "id": "weighted-method",
+      "task": "weighted_directed_shortest_path",
+      "expected": "Graphs",
+      "query": "Run Dijkstra on a directed graph using a matrix of edge costs",
+      "packages": [
+        "Graphs"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [
+        "weighted_directed_shortest_path"
+      ],
+      "search_ms": 32.22,
+      "evidence_ms": 9.53
+    },
+    {
+      "id": "weighted-negative",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Run Dijkstra on a directed graph with negative edge weights",
+      "packages": [
+        "OptimShortestPaths"
+      ],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 62.15,
+      "evidence_ms": 21.13
+    },
+    {
+      "id": "weighted-orientation",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Find shortest paths in a directed graph with time-dependent edge weights and turn restrictions",
+      "packages": [],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 30.39,
+      "evidence_ms": 16.69
+    },
+    {
+      "id": "pivot-intent",
+      "task": "pivot_measurements_wide",
+      "expected": "DataFrames",
+      "query": "Turn repeated measurements into a table with one column per measurement name",
+      "packages": [
+        "DataFrames",
+        "DecisionAnalysis",
+        "ActuatorID",
+        "QDOASJulia",
+        "WormWeaver",
+        "Mera",
+        "N2OFillSim",
+        "CoherentSearch",
+        "SimilaritySearch",
+        "ObjectSim"
+      ],
+      "owners": [
+        "DataFrames"
+      ],
+      "reviewed_tasks": [
+        "pivot_measurements_wide"
+      ],
+      "search_ms": 45.73,
+      "evidence_ms": 8.23
+    },
+    {
+      "id": "pivot-method",
+      "task": "pivot_measurements_wide",
+      "expected": "DataFrames",
+      "query": "Pivot a long table wider using a name column and a value column",
+      "packages": [
+        "DataFrames",
+        "TidierDB",
+        "SimilaritySearch"
+      ],
+      "owners": [
+        "DataFrames"
+      ],
+      "reviewed_tasks": [
+        "pivot_measurements_wide"
+      ],
+      "search_ms": 26.24,
+      "evidence_ms": 6.64
+    },
+    {
+      "id": "pivot-other-words",
+      "task": "pivot_measurements_wide",
+      "expected": "DataFrames",
+      "query": "Unstack long-format measurement rows into columns by measurement type",
+      "packages": [
+        "DataFrames"
+      ],
+      "owners": [
+        "DataFrames"
+      ],
+      "reviewed_tasks": [
+        "pivot_measurements_wide"
+      ],
+      "search_ms": 20.69,
+      "evidence_ms": 5.98
+    },
+    {
+      "id": "pivot-negative",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Pivot a long table wider without allocating any new column data and preserve all duplicate cells",
+      "packages": [],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 28.28,
+      "evidence_ms": 32.05
+    },
+    {
+      "id": "csv-intent",
+      "task": "csv_row_iteration",
+      "expected": "CSV",
+      "query": "Iterate CSV records by row without eagerly allocating all data columns",
+      "packages": [
+        "CSV"
+      ],
+      "owners": [
+        "CSV"
+      ],
+      "reviewed_tasks": [
+        "csv_row_iteration"
+      ],
+      "search_ms": 22.42,
+      "evidence_ms": 8.45
+    },
+    {
+      "id": "csv-method",
+      "task": "csv_row_iteration",
+      "expected": "CSV",
+      "query": "Read delimited rows with Julia CSV.Rows and explicitly typed values",
+      "packages": [
+        "CSV"
+      ],
+      "owners": [
+        "CSV"
+      ],
+      "reviewed_tasks": [
+        "csv_row_iteration"
+      ],
+      "search_ms": 23.4,
+      "evidence_ms": 12.54
+    },
+    {
+      "id": "csv-zero-memory",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Process a large delimited file row by row with bounded memory",
+      "packages": [
+        "ASVAtlas",
+        "CohomologyTables"
+      ],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 47.98,
+      "evidence_ms": 21.63
+    },
+    {
+      "id": "csv-no-index",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Read CSV rows without scanning or indexing the whole file first",
+      "packages": [
+        "CSV",
+        "TidierFiles",
+        "NextGP",
+        "DataDecimals",
+        "Arrow",
+        "TableEdit",
+        "ArgumentProcessor",
+        "OptParse",
+        "CasualPlots",
+        "ChunkedCSV"
+      ],
+      "owners": [
+        "CSV"
+      ],
+      "reviewed_tasks": [],
+      "search_ms": 370.65,
+      "evidence_ms": 417.94
+    },
+    {
+      "id": "css-intent",
+      "task": "css_select_html",
+      "expected": "Cascadia",
+      "query": "Find elements nested inside a document using CSS selectors",
+      "packages": [
+        "Cascadia"
+      ],
+      "owners": [
+        "Cascadia"
+      ],
+      "reviewed_tasks": [
+        "css_select_html"
+      ],
+      "search_ms": 52.58,
+      "evidence_ms": 26.24
+    },
+    {
+      "id": "css-method",
+      "task": "css_select_html",
+      "expected": "Cascadia",
+      "query": "Match CSS selectors over an HTML tree from Gumbo",
+      "packages": [
+        "Cascadia",
+        "HTMLForge"
+      ],
+      "owners": [
+        "Cascadia"
+      ],
+      "reviewed_tasks": [
+        "css_select_html"
+      ],
+      "search_ms": 37.32,
+      "evidence_ms": 15.56
+    },
+    {
+      "id": "css-browser",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use CSS selectors to find HTML elements rendered after executing browser JavaScript",
+      "packages": [],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 24.93,
+      "evidence_ms": 16.19
+    },
+    {
+      "id": "netcdf-intent",
+      "task": "netcdf_cf_calendar",
+      "expected": "NCDatasets,CFTime",
+      "query": "Read a NetCDF time coordinate into dates with a non-Gregorian calendar",
+      "packages": [
+        "CFTime",
+        "NCDatasets"
+      ],
+      "owners": [
+        "CFTime",
+        "NCDatasets"
+      ],
+      "reviewed_tasks": [
+        "netcdf_cf_calendar"
+      ],
+      "search_ms": 20.84,
+      "evidence_ms": 19.65
+    },
+    {
+      "id": "netcdf-method",
+      "task": "netcdf_cf_calendar",
+      "expected": "NCDatasets,CFTime",
+      "query": "Read a CF NetCDF date variable using a no-leap or 360-day calendar",
+      "packages": [
+        "CFTime",
+        "NCDatasets"
+      ],
+      "owners": [
+        "CFTime",
+        "NCDatasets"
+      ],
+      "reviewed_tasks": [
+        "netcdf_cf_calendar"
+      ],
+      "search_ms": 30.14,
+      "evidence_ms": 11.66
+    },
+    {
+      "id": "netcdf-negative",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Convert NetCDF 360-day calendar timestamps to timezone-aware Gregorian dates with leap seconds",
+      "packages": [],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 18.96,
+      "evidence_ms": 10.1
+    },
+    {
+      "id": "identity-graphs",
+      "task": "identity",
+      "expected": "Graphs",
+      "query": "Graphs.jl",
+      "packages": [
+        "Graphs"
+      ],
+      "owners": [
+        "Graphs"
+      ],
+      "reviewed_tasks": [],
+      "search_ms": 4.13,
+      "evidence_ms": 16.98
+    },
+    {
+      "id": "identity-csv",
+      "task": "identity",
+      "expected": "CSV",
+      "query": "CSV.jl",
+      "packages": [
+        "CSV",
+        "CSV"
+      ],
+      "owners": [
+        "CSV"
+      ],
+      "reviewed_tasks": [],
+      "search_ms": 7.87,
+      "evidence_ms": 15.43
+    },
+    {
+      "id": "symbol-graphs",
+      "task": "identity",
+      "expected": "Graphs",
+      "query": "Graphs.strongly_connected_components",
+      "packages": [
+        "Graphs"
+      ],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 14.63,
+      "evidence_ms": 6.65
+    },
+    {
+      "id": "symbol-dataframes",
+      "task": "identity",
+      "expected": "DataFrames",
+      "query": "DataFrames.unstack",
+      "packages": [
+        "DataFrames"
+      ],
+      "owners": [],
+      "reviewed_tasks": [],
+      "search_ms": 14.7,
+      "evidence_ms": 9.95
+    }
+  ],
+  "median_search_ms": 26.24,
+  "median_evidence_ms": 12.02,
+  "namespace_json_rows": 25,
+  "comparison_guides": [
+    "derivative-free-optimization",
+    "differential-equations",
+    "numerical-linear-algebra",
+    "offline-projects",
+    "orbital-dynamics",
+    "raster-reprojection",
+    "sample-interpolation",
+    "scientific-file-formats",
+    "stata-import",
+    "streaming-statistics",
+    "tabular-formats",
+    "zstandard-streams"
+  ],
+  "baselines": {
+    "owner_frozen": {
+      "catalog": "136ac1e0a4840f997f4f680ccb257d09f218479db2485023ed3c9e5329ede394",
+      "positive_count": 17,
+      "package_recall_count": 6,
+      "evidence_recall_count": 5,
+      "reviewed_task_count": 0,
+      "negative_count": 10,
+      "negative_curated_claims": 0,
+      "median_search_ms": 42.42,
+      "median_evidence_ms": 26.96
+    },
+    "entry_before_import": {
+      "catalog": "7613e6e04326b463d92bb324453b3ff61dc2f59de632bf82daf103f027f3e786",
+      "positive_count": 17,
+      "package_recall_count": 6,
+      "evidence_recall_count": 5,
+      "reviewed_task_count": 0,
+      "negative_count": 10,
+      "negative_curated_claims": 0,
+      "median_search_ms": 138.53,
+      "median_evidence_ms": 114.9
+    },
+    "previous_app_on_closing_shared_corpus": {
+      "catalog": "180aca299d7dd53c33fbe0f52235d38e04750b522f30172cd8e7302b492fa93d",
+      "positive_count": 17,
+      "package_recall_count": 6,
+      "evidence_recall_count": 5,
+      "reviewed_task_count": 3,
+      "negative_count": 10,
+      "negative_curated_claims": 1,
+      "median_search_ms": 40.37,
+      "median_evidence_ms": 29.07
+    }
+  },
+  "preview": {
+    "revision": "cdc7a010036fe6a03769d05b32893eea15893480",
+    "puma_pid": 21529,
+    "native_browser_profiles": 4
+  },
+  "prior": {
+    "rails": "fb8d9c5ecf3d78f81fdde7f6ee7a1c8a6a779030",
+    "julia": "67d2323bef4891122d62fb81639dd5f8fe7d7885",
+    "wrapper_pid": 4098,
+    "wrapper_exit": 0
+  },
+  "julia_private_tip": "da51b783fed1c3d8875364255a8c442d52243c6d",
+  "tests": {
+    "rails": {
+      "runs": 41,
+      "assertions": 472
+    },
+    "rails_system": {
+      "runs": 1,
+      "assertions": 4
+    },
+    "python": {
+      "tests": 52
+    },
+    "julia": {
+      "assertions": 8
+    }
+  },
+  "sandia_free_bytes": 485833891840,
+  "supervised_services": [
+    "org.juliapackages.sandia-discovery",
+    "org.juliapackages.sandia-manual-validation",
+    "org.juliapackages.sandia-mirror",
+    "org.juliapackages.sandia-preview",
+    "org.juliapackages.sandia-catalog-refresh",
+    "org.juliapackages.sandia-unregistered-mirror",
+    "org.juliapackages.sandia-build-census",
+    "org.juliapackages.sandia-build-census-general"
+  ],
+  "active_registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985"
+}

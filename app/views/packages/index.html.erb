@@ -31,7 +31,7 @@
 
       <% if @runtime_manual_match %>
         <div class="mx-auto max-w-7xl px-4 py-3 text-gray-700 sm:px-6 md:px-8">
-          <%= link_to @runtime_manual_match.fetch("symbol"), evidence_index_path(search: package_query),
+          <%= link_to @runtime_manual_match.fetch("symbol"), evidence_index_path(**evidence_filter_params, search: package_query),
                       class: "font-medium text-indigo-700 underline" %>
           · Official Julia <%= @runtime_manual_match.fetch("julia_version") %> manual
         </div>
@@ -39,7 +39,7 @@
       <%= render partial: 'layouts/index_list', locals: local_dict %>
       <% if is_search %>
         <p class="mx-auto max-w-7xl px-4 pb-4 text-sm sm:px-6 md:px-8">
-          <%= link_to "Search pinned release evidence", evidence_index_path(search: package_query), class: "text-indigo-700 underline" %>
+          <%= link_to "Search pinned release evidence", evidence_index_path(**evidence_filter_params, search: package_query), class: "text-indigo-700 underline" %>
         </p>
       <% end %>
 

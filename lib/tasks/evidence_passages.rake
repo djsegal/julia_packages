@@ -2,8 +2,10 @@ require "csv"
 
 namespace :catalog do
   desc "Stage and atomically import exact registered release passages"
-  task passages: :environment do
-    paths = if (input = ENV["JULIAPACKAGES_PASSAGES"])
+  task :passages, [:batch] => :environment do |_, arguments|
+    paths = if arguments[:batch] == "publisher_citations"
+      [[Rails.root.join("docs/evidence/1377zn/public-citations.jsonl"), "3697cd4dd326b7ddf6b6d7239b41d848a92cac4a3a0335ed3cb33e0cb23362cc"]]
+    elsif (input = ENV["JULIAPACKAGES_PASSAGES"])
       [[input, ENV["JULIAPACKAGES_PASSAGE_SHA256"]]]
     elsif (manifest = ENV["JULIAPACKAGES_PASSAGE_MANIFEST"])
       File.foreach(manifest, chomp: true).reject(&:blank?).map do |line|
@@ -13,19 +15,25 @@ namespace :catalog do
         [File.expand_path(path, File.dirname(manifest)), checksum]
       end
     else
-      %w[1377j 1377k].map { |checkpoint| [Rails.root.join("docs/evidence", checkpoint, "guided-passages.jsonl"), nil] }
+      %w[1377j/guided-passages 1377k/guided-passages 1377y/task-passages 1377z/task-passages
+         1377zb/task-passages 1377zc/task-passages 1377zd/task-passages 1377ze/task-passages 1377zf/task-passages
+         1377zh/task-passages 1377zi/task-passages 1377zj/task-passages 1377zl/task-passages
+         1377zn/nonstandard-passages 1377zo/task-passages 1377zo/selected-source-passages].map do |shard|
+        [Rails.root.join("docs/evidence", "#{shard}.jsonl"), nil]
+      end
     end
     abort "No passage shards" if paths.empty?
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     bytes = paths.sum { |path, _| File.size(path) }
     connection = EvidencePassage.connection
     counts = EvidencePassage.transaction(requires_new: true) do
+      connection.execute("SELECT pg_advisory_xact_lock(hashtext('catalog:passages'))")
       connection.execute(<<~SQL)
-        CREATE TEMP TABLE passage_intake (LIKE evidence_passages) ON COMMIT DROP
+        CREATE TEMP TABLE passage_intake (LIKE evidence_passages, versioned_id text NOT NULL) ON COMMIT DROP
       SQL
       columns = "id, package_uuid, tree, kind, symbol, excerpt, locator"
       postgres = connection.raw_connection
-      postgres.copy_data("COPY passage_intake (#{columns}) FROM STDIN WITH (FORMAT CSV)") do
+      postgres.copy_data("COPY passage_intake (#{columns}, versioned_id) FROM STDIN WITH (FORMAT CSV)") do
         paths.each do |path, checksum|
           hasher = checksum && Digest::SHA256.new
           File.open(path, "r:UTF-8") do |file|
@@ -35,7 +43,7 @@ namespace :catalog do
 
                 hasher&.update(line)
                 evidence = JSON.parse(line)
-                identity = evidence.values_at("uuid", "registry", "tree", "blob", "kind", "path", "first_line", "last_line")
+                identity = evidence.values_at(*EvidencePassage::COORDINATE_FIELDS)
                 uuid, registry, tree, blob, kind, source_path, first_line, last_line = identity
                 excerpt = evidence.fetch("excerpt")
                 version = evidence.fetch("version")
@@ -57,8 +65,13 @@ namespace :catalog do
                   identity.concat([first, last])
                 end
                 locator = evidence.except("uuid", "tree", "kind", "symbol", "excerpt")
+                if locator["source"].to_s.start_with?("https://gitlab.com/") && locator["commit"] &&
+                   !EvidencePassage.explicit_gitlab_locator?(locator)
+                  raise ArgumentError, "Invalid pinned GitLab file locator"
+                end
                 postgres.put_copy_data(CSV.generate_line([Digest::SHA256.hexdigest(identity.to_json),
-                  uuid, tree, kind, evidence["symbol"], excerpt, locator.to_json]))
+                  uuid, tree, kind, evidence["symbol"], excerpt, locator.to_json,
+                  Digest::SHA256.hexdigest([*identity, version].to_json)]))
               rescue JSON::ParserError, KeyError, TypeError, ArgumentError => error
                 raise ArgumentError, "#{path}:#{file.lineno}: #{error.message}"
               end
@@ -67,7 +80,7 @@ namespace :catalog do
           raise ArgumentError, "Checksum mismatch for #{path}" if checksum && hasher.hexdigest != checksum
         end
       end
-      connection.execute("CREATE UNIQUE INDEX ON passage_intake (id)")
+      connection.execute("CREATE UNIQUE INDEX ON passage_intake (versioned_id)")
       connection.execute("ANALYZE passage_intake")
       # One statement sees one registry snapshot, without locking the published catalog rows.
       eligibility = <<~SQL
@@ -84,21 +97,50 @@ namespace :catalog do
               AND registration->'versions'->coordinates.version->>'yanked' IS DISTINCT FROM 'true'
           )
         ), eligible AS (
-          SELECT intake.*, releases.current
+          SELECT CASE
+                   WHEN versioned.id IS NOT NULL THEN intake.versioned_id
+                   WHEN legacy.locator->>'version' = releases.version THEN intake.id
+                   WHEN legacy.id IS NULL AND row_number() OVER (PARTITION BY intake.id ORDER BY releases.version) = 1
+                     THEN intake.id
+                   ELSE intake.versioned_id
+                 END AS id,
+                 intake.package_uuid, intake.tree, intake.kind, intake.symbol, intake.excerpt, intake.locator, releases.current
           FROM passage_intake AS intake JOIN releases
             ON intake.package_uuid = releases.package_uuid AND intake.tree = releases.tree
            AND intake.locator->>'registry' = releases.registry AND intake.locator->>'version' = releases.version
+          LEFT JOIN evidence_passages AS legacy ON legacy.id = intake.id
+          LEFT JOIN evidence_passages AS versioned ON versioned.id = intake.versioned_id
         )
       SQL
       insert = if ENV["JULIAPACKAGES_PASSAGE_AUDIT"] == "1"
         "SELECT NULL AS id, false AS new_row WHERE false"
       else
+        pinned_file_upgrade = <<~SQL.squish
+          evidence_passages.locator->>'commit' IS NULL
+          AND EXCLUDED.locator->>'commit' ~ '^[0-9a-f]{40}$'
+          AND EXCLUDED.locator->>'source_scope' = 'exact_release_locator'
+          AND (EXCLUDED.locator->>'archive_source' IS NULL OR
+               EXCLUDED.locator->>'archive_source' = evidence_passages.locator->>'source')
+          AND (
+            EXCLUDED.locator->>'source' LIKE 'https://github.com/%/blob/' || (EXCLUDED.locator->>'commit') || '/%'
+            OR EXCLUDED.locator->>'source' LIKE 'https://gitlab.com/%/-/blob/' || (EXCLUDED.locator->>'commit') || '/%'
+          )
+        SQL
+        reviewed_task_upgrade = <<~SQL.squish
+          evidence_passages.locator->>'task' IS NULL
+          AND EXCLUDED.locator->>'task' IS NOT NULL
+          AND evidence_passages.locator->>'commit' = EXCLUDED.locator->>'commit'
+          AND evidence_passages.locator->>'source' = EXCLUDED.locator->>'source'
+        SQL
         <<~SQL
           INSERT INTO evidence_passages (#{columns}) SELECT #{columns} FROM eligible
-          ON CONFLICT (id) DO UPDATE SET symbol = EXCLUDED.symbol
-          WHERE evidence_passages.locator->'parser' = EXCLUDED.locator->'parser'
+          ON CONFLICT (id) DO UPDATE SET symbol = COALESCE(EXCLUDED.symbol, evidence_passages.symbol),
+            locator = CASE WHEN (#{pinned_file_upgrade}) OR (#{reviewed_task_upgrade}) THEN evidence_passages.locator || EXCLUDED.locator
+                           ELSE evidence_passages.locator END
+          WHERE evidence_passages.locator->'parser' IS NOT DISTINCT FROM EXCLUDED.locator->'parser'
             AND evidence_passages.excerpt = EXCLUDED.excerpt
-            AND evidence_passages.symbol IS DISTINCT FROM EXCLUDED.symbol
+            AND ((EXCLUDED.symbol IS NOT NULL AND evidence_passages.symbol IS DISTINCT FROM EXCLUDED.symbol)
+                 OR (#{pinned_file_upgrade}) OR (#{reviewed_task_upgrade}))
           RETURNING id, (xmax = 0) AS new_row
         SQL
       end
@@ -111,11 +153,35 @@ namespace :catalog do
                (SELECT count(*) FROM written WHERE NOT new_row) AS updated
         FROM eligible LEFT JOIN evidence_passages AS stored ON stored.id = eligible.id
       SQL
+      if ENV["JULIAPACKAGES_PASSAGE_CURRENT_ONLY"] == "1" && counts["staged"] != counts["current"]
+        abort "Passage batch no longer matches the current catalog"
+      end
       connection.execute("DROP TABLE passage_intake")
       counts
     end
     puts counts.merge(bytes: bytes, shards: paths.size,
                       wall_seconds: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(3)).to_json
+  end
+
+  desc "List ordinary owners with a current registered release and no current passage"
+  task passage_gaps: :environment do
+    puts EvidencePassage.connection.select_values(<<~SQL).to_json
+      SELECT p.uuid FROM packages p
+      CROSS JOIN LATERAL (
+        SELECT registration->'registry'->>'uuid' AS registry, release->>'git-tree-sha1' AS tree
+        FROM jsonb_array_elements(p.catalog_metadata->'registrations') AS registration
+        CROSS JOIN LATERAL (SELECT registration->'versions'->(p.catalog_metadata->>'latest_version') AS release) v
+        WHERE release->>'git-tree-sha1' IS NOT NULL AND release->>'yanked' IS DISTINCT FROM 'true'
+      ) current_release
+      WHERE p.uuid IS NOT NULL AND NOT p.fixture_excluded AND p.canonical_package_id IS NULL
+        AND p.catalog_metadata->'stdlib' IS NULL AND right(p.name,4) <> '_jll'
+      GROUP BY p.uuid
+      HAVING NOT bool_or(EXISTS (
+        SELECT FROM evidence_passages e WHERE e.package_uuid=p.uuid AND e.tree=current_release.tree
+          AND e.locator->>'registry'=current_release.registry
+          AND e.locator->>'version'=p.catalog_metadata->>'latest_version'
+      ))
+    SQL
   end
 
   desc "Count exact source passages and their registered release coverage"

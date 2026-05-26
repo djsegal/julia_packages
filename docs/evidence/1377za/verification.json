@@ -1,0 +1,707 @@
+{
+  "observed_at": "2026-12-11T07:46:58.690365+00:00",
+  "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+  "app": "af8ffec11cbd3ac9a2333df14f6d0c07eee55b46",
+  "entry": {
+    "rails": "f36b08219decdefcf8930ade21a3a96c74306adf",
+    "prior_rails": "d1be224d47a01efb0e86b8b07801c39cca08c4d7",
+    "julia": "82fae7262d60d0852bf3847bc8e81cf5f95a06fa",
+    "prior_wrapper_pid": 12670,
+    "prior_wrapper_exit": 0,
+    "canonical_wrapper_pid": 46625
+  },
+  "julia_intake_code": "91a6f8ef168c16ab8e47c80ac1c7b4fe73404c3f",
+  "archive_and_purpose_coverage": {
+    "current_registered_release_claims": 16587,
+    "current_registered_release_claims_with_verified_archive": 11706,
+    "official_package_manuals": 140,
+    "uuids_awaiting_first_reviewed_purpose": 41716,
+    "uuids_with_purpose_labels": 2573
+  },
+  "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+  "disk_free_bytes": 504132489216,
+  "physical_coverage": {
+    "registered": {
+      "eligible": 15683,
+      "present": 15407
+    },
+    "unregistered": {
+      "eligible": 24477,
+      "present": 902
+    }
+  },
+  "dependency_coverage": {
+    "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+    "elapsed_seconds": 6.638,
+    "registered_edges": {
+      "current_projects": 11826,
+      "declared_weakdeps": 5620,
+      "declared_deps": 77640
+    },
+    "unregistered_edges": {
+      "declared_deps": 177315,
+      "declared_weakdeps": 3159,
+      "unresolved_deps": 866,
+      "unresolved_weakdeps": 52,
+      "non_uuid_declaration_lists": 1
+    },
+    "missing_uuids": 658,
+    "missing_unregistered_uuids": 658,
+    "owners_with_missing": 642,
+    "pinned_project_review": {
+      "no_local_history": 604,
+      "pinned_projects_checked": 37,
+      "over_limit": 0,
+      "confirmed": 21,
+      "unsafe_path": 1,
+      "no_pinned_commit": 1
+    },
+    "unresolved_source_uuids": 952,
+    "physical_histories": {
+      "registered": {
+        "eligible": 15683,
+        "present": 15407
+      },
+      "unregistered": {
+        "eligible": 24477,
+        "present": 902
+      }
+    }
+  },
+  "census": {
+    "general": {
+      "outcomes": {
+        "unsupported": 9,
+        "verified": 5,
+        "precompile_worker_exit": 2
+      },
+      "source_reads": {
+        "verified_bare_mirror": 55
+      },
+      "closure_reasons": {
+        "closure above bounded pilot size": 9
+      },
+      "phase_outcomes": {
+        "artifacts": {
+          "verified": 7
+        },
+        "install": {
+          "verified": 7
+        },
+        "precompile": {
+          "verified": 5,
+          "worker_exit": 2
+        },
+        "load": {
+          "verified": 7
+        }
+      },
+      "sealed_allocated_bytes": 35581952,
+      "downloaded_bytes": 4124008,
+      "worker_seconds": 127.681,
+      "measured_phase_and_resolution_cpu_seconds": 103.831
+    },
+    "alternate": {
+      "outcomes": {
+        "precompile_worker_exit": 1,
+        "verified": 2,
+        "unsupported": 3
+      },
+      "source_reads": {
+        "verified_bare_mirror": 37
+      },
+      "closure_reasons": {
+        "closure above bounded pilot size": 3
+      },
+      "phase_outcomes": {
+        "artifacts": {
+          "verified": 3
+        },
+        "install": {
+          "verified": 3
+        },
+        "precompile": {
+          "worker_exit": 1,
+          "verified": 2
+        },
+        "load": {
+          "verified": 3
+        }
+      },
+      "sealed_allocated_bytes": 51793920,
+      "downloaded_bytes": 2062004,
+      "worker_seconds": 189.3,
+      "measured_phase_and_resolution_cpu_seconds": 171.761
+    },
+    "test": {
+      "outcomes": {
+        "precompile_worker_exit": 1,
+        "verified": 1
+      },
+      "source_reads": {
+        "verified_local_archive": 4
+      },
+      "closure_reasons": {},
+      "phase_outcomes": {
+        "artifacts": {
+          "verified": 2
+        },
+        "install": {
+          "verified": 2
+        },
+        "precompile": {
+          "worker_exit": 1,
+          "verified": 1
+        },
+        "load": {
+          "verified": 2
+        }
+      },
+      "sealed_allocated_bytes": 757760,
+      "downloaded_bytes": 0,
+      "worker_seconds": 233.825,
+      "measured_phase_and_resolution_cpu_seconds": 152.175
+    }
+  },
+  "current_rollover": {
+    "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+    "selected": 8,
+    "outcomes": {
+      "source_or_manifest_proof_failed": 2,
+      "unsupported": 5,
+      "verified": 1
+    },
+    "observed_wall_seconds": 22.463,
+    "targets": {
+      "excluded_or_missing": 0,
+      "general": 14986,
+      "other_registry_deferred": 1552,
+      "queue": 16538
+    },
+    "latest_outcomes": {
+      "source_or_manifest_proof_failed": 2,
+      "unsupported": 5,
+      "verified": 1
+    },
+    "historically_verified_exact_releases": 28,
+    "pending_after": 14985
+  },
+  "database_counts": {
+    "uuid_records": 44278,
+    "empty_descriptions": 17435,
+    "empty_with_readme": 11948,
+    "legacy_binary_labels": 59
+  },
+  "api_mcp": {
+    "app": "af8ffec11cbd3ac9a2333df14f6d0c07eee55b46",
+    "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+    "pid": 55246,
+    "identities": 4,
+    "exact_edges": [
+      [
+        "DaggerRegrid",
+        "DiscreteGlobalGrids",
+        "443be784-8f3c-41ab-9ff0-108bddc7e690"
+      ],
+      [
+        "DiscreteGlobalGridsConformanceTesting",
+        "DiscreteGlobalGrids",
+        "443be784-8f3c-41ab-9ff0-108bddc7e690"
+      ],
+      [
+        "DiscreteGlobalGridsVisualization",
+        "DiscreteGlobalGrids",
+        "443be784-8f3c-41ab-9ff0-108bddc7e690"
+      ],
+      [
+        "SOFFC",
+        "ContinuousTimeSOFFC",
+        "df976a42-e64d-4264-82b9-7e30dd796114"
+      ],
+      [
+        "SOFFC",
+        "ContinuousTimeSOFFCExa",
+        "11527b10-105b-4847-a7b6-4624101f4735"
+      ],
+      [
+        "SOFFC",
+        "DiscreteTimeSOFFC",
+        "993fe976-0782-4418-af43-f93b519b4374"
+      ]
+    ],
+    "topic_pairs": 7,
+    "descriptions": 28,
+    "legacy_wrappers": 59,
+    "manuals": 2,
+    "testkit_absent": true,
+    "mcp_comparisons": 116
+  },
+  "prior_api_mcp_matches": 47,
+  "continuity_api_mcp_matches": 67,
+  "browser": [
+    {
+      "engineName": "chromium",
+      "width": 1280,
+      "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+      "fit": true,
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false,
+      "filteredBrowse": true,
+      "exactOwnerLinks": true
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+      "fit": true,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false,
+      "filteredBrowse": true,
+      "exactOwnerLinks": true
+    }
+  ],
+  "browser_continuity": [
+    {
+      "engineName": "chromium",
+      "width": 1280,
+      "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(22, 29, 46)",
+        "rgb(255, 255, 255)"
+      ],
+      "links": [
+        [
+          "SOAD\n          \n        \n          \n            Exact disputed source claim",
+          "/p/upjulialoader"
+        ],
+        [
+          "FractalsExplorer",
+          "/p/upjulialoader?source_claim=FractalsExplorer#source-claims"
+        ]
+      ],
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(22, 29, 46)",
+        "rgb(255, 255, 255)"
+      ],
+      "links": [
+        [
+          "SOAD\n          \n        \n          \n            Exact disputed source claim",
+          "/p/upjulialoader"
+        ],
+        [
+          "FractalsExplorer",
+          "/p/upjulialoader?source_claim=FractalsExplorer#source-claims"
+        ]
+      ],
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    }
+  ],
+  "exact_tasks": {
+    "catalog": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+    "median_ms": 31.045,
+    "rows": [
+      {
+        "id": "flags-and-help",
+        "accepted": [
+          "ArgParse",
+          "Comonicon"
+        ],
+        "complete": true,
+        "abstained": false,
+        "ms": 15.27,
+        "names": [
+          "ArgParse",
+          "Comonicon"
+        ]
+      },
+      {
+        "id": "command-line-help",
+        "accepted": [
+          "ArgParse",
+          "Comonicon"
+        ],
+        "complete": true,
+        "abstained": false,
+        "ms": 116.65,
+        "names": [
+          "ArgParse",
+          "Comonicon"
+        ]
+      },
+      {
+        "id": "infinite-quadrature",
+        "accepted": [
+          "QuadGK"
+        ],
+        "complete": true,
+        "abstained": false,
+        "ms": 7.19,
+        "names": [
+          "QuadGK",
+          "QuadGK"
+        ]
+      },
+      {
+        "id": "improper-integral",
+        "accepted": [
+          "QuadGK"
+        ],
+        "complete": true,
+        "abstained": false,
+        "ms": 6.17,
+        "names": [
+          "QuadGK",
+          "QuadGK"
+        ]
+      },
+      {
+        "id": "unsupported-cli-qualifier",
+        "accepted": [],
+        "complete": false,
+        "abstained": true,
+        "ms": 46.82,
+        "names": []
+      },
+      {
+        "id": "unsupported-integral-qualifier",
+        "accepted": [],
+        "complete": false,
+        "abstained": true,
+        "ms": 81.22,
+        "names": []
+      }
+    ]
+  },
+  "broad_retrieval": {
+    "catalog": "31f3c2f5829142ede00e8e9c03acb3dfea29e8117a9d896ed7b3a62d6f1c0f31",
+    "source_catalog": "0a39ff395ea76d466d4d725fea7f0b26ee7f418de854b89fea14d758c483ca9f",
+    "cached_passages": 553778,
+    "active_passages": 553778,
+    "case_sha256": "8b02c0f526e1288d757888fd918161bfd439c646ef0be97371049be4105382f9",
+    "dense_passages": 818,
+    "dense_cache_hit": true,
+    "dense_embedding_seconds": 0.00382437500229571,
+    "median_ms": {
+      "static_ms": 22.42808351002168,
+      "dense_ms": 6.491270993137732,
+      "local_ms": 3.6998340001446195
+    },
+    "summary": {
+      "1377za": {
+        "static": {
+          "positives": 8,
+          "negatives": 2,
+          "candidate_hits": 4,
+          "ranking_abstentions": 1
+        },
+        "dense": {
+          "positives": 8,
+          "negatives": 2,
+          "candidate_hits": 4,
+          "ranking_abstentions": 1
+        }
+      },
+      "owner": {
+        "static": {
+          "positives": 12,
+          "negatives": 2,
+          "candidate_hits": 5,
+          "ranking_abstentions": 1
+        },
+        "dense": {
+          "positives": 12,
+          "negatives": 2,
+          "candidate_hits": 6,
+          "ranking_abstentions": 2
+        }
+      }
+    }
+  },
+  "conditional_answers": {
+    "seconds": 12.030049875000259,
+    "case_sha256": "561d54f189d6858a23eae53a60c91126f2896ed124f95621e661610b5425b1e8",
+    "model_revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "strict_schema": 4,
+    "cases": 7,
+    "supported_and_complete": 3,
+    "supported_cases": 3,
+    "insufficient_decisions": 4,
+    "insufficient_cases": 4,
+    "false_supported": 0
+  },
+  "suites": {
+    "ruby": {
+      "runs": 37,
+      "assertions": 378
+    },
+    "python": {
+      "runs": 46
+    },
+    "julia": {
+      "passed": 8,
+      "wall_seconds": 3.405
+    }
+  },
+  "passage_coverage": {
+    "catalog_revision": "df952785da0a7845685b90fec50fb936ccb1b26ee428f0d78c94dbd1732436e9",
+    "current_exact_release_coordinates": 9296,
+    "current_kinds": {
+      "declaration": 230821,
+      "example": 120990,
+      "export": 28427,
+      "heading": 166113,
+      "paragraph": 451304
+    },
+    "current_ordinary_registry_uuids": 14542,
+    "current_ordinary_uuids": 9171,
+    "current_passages": 997655,
+    "current_pinned_github_passages": 631056,
+    "current_uuids": 9296,
+    "historical_non_yanked_passages": 3157,
+    "observed_at": "2026-12-11T07:46:48.786981+00:00",
+    "registered_non_yanked_passages": 1000812,
+    "relation_bytes": 1106092032,
+    "stored_passages": 1000812
+  },
+  "receipts": {
+    "local-path-proofs.json": {
+      "path": "maintenance/1377za/local-path-proofs.json",
+      "bytes": 59288,
+      "sha256": "cb5e24b69e39b5d4b974e76ddb1231dd1e0d8226bb0b6c45deac484bec470465"
+    },
+    "owner-project-declarations.jsonl": {
+      "path": "maintenance/1377za/owner-project-declarations.jsonl",
+      "bytes": 7561,
+      "sha256": "f36960e2240439592200f7ec2e2c226ad5bb9034f6754b8f706a9c77a9de26e3"
+    },
+    "release-descriptions.jsonl": {
+      "path": "maintenance/1377za/release-descriptions.jsonl",
+      "bytes": 16499,
+      "sha256": "712ba4aed24387889780f92020668244ec2378a3c315c389d028f8dad250037e"
+    },
+    "legacy-binary.jsonl": {
+      "path": "maintenance/1377za/legacy-binary.jsonl",
+      "bytes": 56577,
+      "sha256": "8bb16eaf7f3765ab903c3e52c603913b472412a84d1db02fe2da48fe8e7f1934"
+    },
+    "local-topics.jsonl": {
+      "path": "maintenance/1377za/local-topics.jsonl",
+      "bytes": 4163,
+      "sha256": "71a6d79e8659bf9b7fc577e131cee5ba74f4eb986f2eb3ef59916aec8ba283d8"
+    },
+    "description-review.json": {
+      "path": "maintenance/1377za/description-review.json",
+      "bytes": 11316,
+      "sha256": "7158d80ab25a65524cfc8abaa722720f67495e3f70d15870fc054f85085ecfd0"
+    },
+    "legacy-binary-review.json": {
+      "path": "maintenance/1377za/legacy-binary-review.json",
+      "bytes": 1604,
+      "sha256": "d203504c73449a33a6c09337cbb706f98eaf3e593b16e9c942155d23dae80a65"
+    },
+    "manual-validation.json": {
+      "path": "maintenance/1377za/manual-validation.json",
+      "bytes": 194,
+      "sha256": "e329231bfb0d22616ebbaaad7ecbc9371658cffd12f7f2656b76807e6c39fb22"
+    },
+    "manual-intake.jsonl": {
+      "path": "maintenance/1377za/manual-intake.jsonl",
+      "bytes": 1515,
+      "sha256": "8851ecd743ce43ee3a1aba57779209698be9d7247bdfd1ed72170e172304bb44"
+    },
+    "dependency-coverage.json": {
+      "path": "maintenance/1377za/dependency-coverage.json",
+      "bytes": 5200,
+      "sha256": "1f911ad0b4aca4c4b84f596dbe2c8160fafc34b31203689e17719d809f97d94a"
+    },
+    "dependency-coverage-final.json": {
+      "path": "maintenance/1377za/dependency-coverage-final.json",
+      "bytes": 5199,
+      "sha256": "c48a024b4ec81a3245e28cffea46c0b6add537836830707249630c254cb3a46d"
+    },
+    "db-coverage-final.json": {
+      "path": "maintenance/1377za/db-coverage-final.json",
+      "bytes": 128,
+      "sha256": "198d3dd57a0ef06241f3b4b0adc703ffce95f938bfdde5b6adff918d801abf92"
+    },
+    "mirror-reconciliation.json": {
+      "path": "maintenance/1377za/mirror-reconciliation.json",
+      "bytes": 106425,
+      "sha256": "657bd1c3a22f9091486e361d6fabbb46d6e92f2e94c329da97e76d7e00c19235"
+    },
+    "mirror-release-recovery.jsonl": {
+      "path": "maintenance/1377za/mirror-release-recovery.jsonl",
+      "bytes": 2305,
+      "sha256": "05461a293676fe169ca0c95ce54e9dda31a151067516d83c0788cf97f8924585"
+    },
+    "census-summary.json": {
+      "path": "maintenance/1377za/census-summary.json",
+      "bytes": 1963,
+      "sha256": "51358f9ec0062eda83ef849d814c653f63085a8035c556519feecca4d184829e"
+    },
+    "general-census.jsonl": {
+      "path": "maintenance/1377za/general-census.jsonl",
+      "bytes": 4489,
+      "sha256": "98771fa6fcaa43394948055da32f18be1a6b7dda970990be50e5cb48d0458ffd"
+    },
+    "general-current-rollover.jsonl": {
+      "path": "maintenance/1377za/general-current-rollover.jsonl",
+      "bytes": 2104,
+      "sha256": "8251786fa3bcb6388f1806164c49ef3042208a7affe558abeb9a51ab8418f156"
+    },
+    "alternate-preflight.json": {
+      "path": "maintenance/1377za/alternate-preflight.json",
+      "bytes": 3676,
+      "sha256": "4def0fb6748e667a239fbdc4a0800316bb2b65ea3b622bf75d52a4b505c58c17"
+    },
+    "alternate-census.jsonl": {
+      "path": "maintenance/1377za/alternate-census.jsonl",
+      "bytes": 2667,
+      "sha256": "4a0592c9dc21fb919a9c72c220347ef6e6b1d598e5d97d2b8a71dcecd83be978"
+    },
+    "census-test.log": {
+      "path": "maintenance/1377za/census-test.log",
+      "bytes": 119,
+      "sha256": "29d89bc43b5db82b4bacd13d3eae5d39b55a08dddccd52661a7100b4c1f745a1"
+    },
+    "retrieval.json": {
+      "path": "maintenance/1377za/retrieval.json",
+      "bytes": 1053766,
+      "sha256": "639903d0d7cf10b9b733910f7b777d856217f63da17259803cdba3b5364f08a1"
+    },
+    "retrieval-warm.json": {
+      "path": "maintenance/1377za/retrieval-warm.json",
+      "bytes": 1059548,
+      "sha256": "5a19314ca6464240b75dfd3f7774c007fb41da87b61bb190f68e6552c35d91fb"
+    },
+    "answer-cases.json": {
+      "path": "maintenance/1377za/answer-cases.json",
+      "bytes": 6296,
+      "sha256": "561d54f189d6858a23eae53a60c91126f2896ed124f95621e661610b5425b1e8"
+    },
+    "answer-results.json": {
+      "path": "maintenance/1377za/answer-results.json",
+      "bytes": 7497,
+      "sha256": "b4581ce34f4f6fddefa834116b766497e591a1fee57eb943d269dc0e88c1576c"
+    },
+    "ruby-suite-final.log": {
+      "path": "maintenance/1377za/ruby-suite-final.log",
+      "bytes": 1310,
+      "sha256": "2cf09d022ce4284492eea30a0e090b94058b1ddc90d939c5599419c432eef4a6"
+    },
+    "python-suite.log": {
+      "path": "maintenance/1377za/python-suite.log",
+      "bytes": 346,
+      "sha256": "6c1a7bdf5949df871657a0f24553c0db7870248bf4a314d0b044f3b381b3a104"
+    },
+    "julia-suite-final.log": {
+      "path": "maintenance/1377za/julia-suite-final.log",
+      "bytes": 115,
+      "sha256": "a6691268aa9ad82ee1d66d32e26d5eff6f023fa9d808e444771ec3cf480d996a"
+    },
+    "api-mcp-before.json": {
+      "path": "maintenance/1377za/api-mcp-before.json",
+      "bytes": 2049,
+      "sha256": "4c6550493c2026a8d4ab826c27934a46d0af7e5275d677187092af2fd7441be7"
+    },
+    "api-mcp-new-app-before.json": {
+      "path": "maintenance/1377za/api-mcp-new-app-before.json",
+      "bytes": 2049,
+      "sha256": "bbd276147476ecd91edd09906f13d70d731e2195846032ce2130eb7b291d2b9e"
+    },
+    "api-mcp-after-normal.json": {
+      "path": "maintenance/1377za/api-mcp-after-normal.json",
+      "bytes": 2049,
+      "sha256": "78e6014e9f62128f2e9e87e79e2fd282290f0b21d88d072263e10ac1d879a77a"
+    },
+    "full-live-pre-final.json": {
+      "path": "maintenance/1377za/full-live-pre-final.json",
+      "bytes": 1009,
+      "sha256": "ba4cd1f8779e21ee3a8b5582da362449f8fbbe55d354133538738410b6a30eb4"
+    },
+    "full-live-after.json": {
+      "path": "maintenance/1377za/full-live-after.json",
+      "bytes": 1009,
+      "sha256": "2410f099cf2d562b92a2e1c3a778eb06c7b9e095bbae8b287d0d2b458bdd7de8"
+    },
+    "full-live-runtime.json": {
+      "path": "maintenance/1377za/full-live-runtime.json",
+      "bytes": 1009,
+      "sha256": "c2576034dc86c0793f6706395e862a8fe9da6da7a20a1e9b12cf78863422b5ed"
+    },
+    "api-mcp-runtime.json": {
+      "path": "maintenance/1377za/api-mcp-runtime.json",
+      "bytes": 2049,
+      "sha256": "6a19cc27e97babb79cae78bb36e5e62fe1252c25f9ec44dbdd4c43f05846118c"
+    },
+    "continuity-runtime.json": {
+      "path": "maintenance/1377za/continuity-runtime.json",
+      "bytes": 11374,
+      "sha256": "2607e24fc913a29a6504dc687150f2fb7ea9428e7df61102fec77be65d2004db"
+    },
+    "browser-before.jsonl": {
+      "path": "maintenance/1377za/browser-before.jsonl",
+      "bytes": 863,
+      "sha256": "11ab6d4323d1e69a2577fe1a1adefd6bc5c74f8045d873eec6d9ad651d0861d5"
+    },
+    "browser-final-after.jsonl": {
+      "path": "maintenance/1377za/browser-final-after.jsonl",
+      "bytes": 439,
+      "sha256": "a3acb0af03b5bee470d74aaf488e1f8d550db2a16dc1e0ebb554379bf22b7b02"
+    },
+    "browser-runtime.jsonl": {
+      "path": "maintenance/1377za/browser-runtime.jsonl",
+      "bytes": 439,
+      "sha256": "e051a98d9e351f7cdce0227325f22bfe8f8254724c8294ed59cd3d5464e03265"
+    },
+    "browser-continuity-runtime.jsonl": {
+      "path": "maintenance/1377za/browser-continuity-runtime.jsonl",
+      "bytes": 863,
+      "sha256": "caf7e438eae8d9ff8fd17190b3e8c86cd81429510629ed28ca00c7ec0ddac7f7"
+    },
+    "exact-task-before-same-pin.json": {
+      "path": "maintenance/1377za/exact-task-before-same-pin.json",
+      "bytes": 1405,
+      "sha256": "1fb0f2ca12ba6db8adad2157af988de1a08e36a046541ecfa11f8c4b8a1f2af0"
+    },
+    "exact-task-stage.json": {
+      "path": "maintenance/1377za/exact-task-stage.json",
+      "bytes": 1388,
+      "sha256": "4e73e77168a08eac095e833f51ada837792aa01f6c3e93b160e5946b7ed00339"
+    },
+    "exact-task-final-after.json": {
+      "path": "maintenance/1377za/exact-task-final-after.json",
+      "bytes": 1392,
+      "sha256": "9d6f82312a1744ea2cd0b837cd0a3a1c89f864f35272235499349c1aedf936c7"
+    },
+    "exact-task-runtime.json": {
+      "path": "maintenance/1377za/exact-task-runtime.json",
+      "bytes": 1392,
+      "sha256": "eafb90c2ac94d3c694f4deceff7d90f3e62cf78f66fddd8d8776c5ca9e074b2f"
+    },
+    "final-refresh-wait.log": {
+      "path": "maintenance/1377za/final-refresh-wait.log",
+      "bytes": 468,
+      "sha256": "f3dbcbd64652a63c3511275f406d815817e72c3bf39698f19cc23b3eeab4e430"
+    },
+    "runtime-publication.log": {
+      "path": "maintenance/1377za/runtime-publication.log",
+      "bytes": 468,
+      "sha256": "fcc627d49acd4400f58cc4758854167c3cd435ed6599119cb93ad93cf4c78392"
+    }
+  }
+}

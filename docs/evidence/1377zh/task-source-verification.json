@@ -1,0 +1,106 @@
+{
+  "catalog": "314050674b2c8d55324182d24032679b1f7219bbce879efe88d1486edaa80dba",
+  "packages": [
+    {
+      "name": "SciMLBase",
+      "uuid": "0bca4576-84f4-4d90-8ffe-ffa030f20462",
+      "tree": "4b60fbc135ed36f3eb2d59f4859354d1f25e51fa",
+      "version": "3.59.0",
+      "commit": "e9e185113ff980ba6f8d5b36d0b5dc724e47dabe",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "cc487b224eac4b8386d4eb6526c545d16dbfd74b"
+    },
+    {
+      "name": "Symbolics",
+      "uuid": "0c5d862f-8b57-4792-8d23-62f2024744c7",
+      "tree": "e2a328c3f7ea41dab835a72f93560aed089fce01",
+      "version": "7.52.0",
+      "commit": "7de2600b1d73f997e845b99dedcbbdc0236a913b",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "3f44120e19749157b144fdf4e152e842834708d7"
+    },
+    {
+      "name": "OrdinaryDiffEq",
+      "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+      "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8",
+      "version": "7.8.1",
+      "commit": "6533afc122e55aecb860bd496af2cbf35c8df4f2",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "806c23e1e94429d91d9de4e0521169105026240a"
+    },
+    {
+      "name": "JuMP",
+      "uuid": "4076af6c-e467-56ae-b986-b466b2749572",
+      "tree": "c21108220410d7b77d0385c487259abb7e5c97db",
+      "version": "1.32.1",
+      "commit": "35669eb339a93a7a5b8b7687bc635c2b6ef35252",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "0ca82e0fe1ac5665f184b8bc4ac2db67813f471e"
+    },
+    {
+      "name": "AbstractFFTs",
+      "uuid": "621f4979-c628-5d54-868e-fcf4e3e8185c",
+      "tree": "d92ad398961a3ed262d8bf04a1a2b8340f915fef",
+      "version": "1.5.0",
+      "commit": "ee9f1b8f8374a3d1024670c1ad1b8e3620d3f5a5",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "e8fb51f0b37ad83e92cafb901ccefd96a6d78200"
+    },
+    {
+      "name": "ImageFiltering",
+      "uuid": "6a3955dd-da59-5b1f-98d4-e7296123deb5",
+      "tree": "52116260a234af5f69969c5286e6a5f8dc3feab8",
+      "version": "0.7.12",
+      "commit": "3cca7d07f9031d76eab2aff1629d1d81a771858b",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "1e5f3e435e7cb664bbce3b783f7ba5cbfa5a9b52"
+    },
+    {
+      "name": "FFTW",
+      "uuid": "7a1cc6ca-52ef-59f5-83cd-3a7055c09341",
+      "tree": "97f08406df914023af55ade2f843c39e99c5d969",
+      "version": "1.10.0",
+      "commit": "062fddbd6fd1b815ff271e9e1594bf3e63b63b7c",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "6e5943a88defd7a84795961f7929f93df3ef7e06"
+    },
+    {
+      "name": "WAV",
+      "uuid": "8149f6b0-98f6-5db9-b78f-408fbbb8ef88",
+      "tree": "7e7e1b4686995aaf4ecaaf52f6cd824fa6bd6aa5",
+      "version": "1.2.0",
+      "commit": "de6615dbf08654d1ddd97ad63c376bb3f867dae7",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "c02e450cf0b48e347ad505edaa11526d8daf8f6c"
+    },
+    {
+      "name": "SymbolicUtils",
+      "uuid": "d1185830-fcd6-423d-90d6-eec64667417b",
+      "tree": "88471839cd63a848a471c5b070e8e3668d49e50a",
+      "version": "4.56.4",
+      "commit": "46045d48fc55cea314dd47691c8daace8d7f83e3",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "465ae0746e781eb7095b6d717306c484f114504f"
+    },
+    {
+      "name": "Snowball",
+      "uuid": "fb8f903a-0164-4e73-9ffe-431110250c3b",
+      "tree": "8b466b16804ab8687f8d3a1b5312a0aa1b7d8b64",
+      "version": "0.1.1",
+      "commit": "90c06af596fffe32318b99e288c6778b0d91905f",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "project_blob": "fd4db396b3f85f63f1a9bb191530527210bfe311"
+    }
+  ],
+  "count": 20,
+  "tasks": [
+    "integer_linear_model_variables",
+    "mirror_image_boundary",
+    "read_wav_pcm_frames",
+    "reuse_fft_plan",
+    "stem_spanish_words",
+    "stop_ode_at_crossing",
+    "symbolic_subexpression_replacement"
+  ],
+  "sha256": "3fa6a06ed4706e9aa5ee7634162e831d6aa866ecfe93ce9edf0ca7b33574c770"
+}

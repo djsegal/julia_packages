@@ -1,0 +1,974 @@
+{
+  "observed_at": "2026-12-11T08:16:56.414542+00:00",
+  "app": "1fcd636c3ea708766b8d046accdf610960f19849",
+  "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+  "preview_pid": 68992,
+  "entry": {
+    "prior_rails": "40346890bcf80cc9522eca3ad8fe5d940317b565",
+    "rails_brief": "04099e33767bc216aa135bf3037be951d6f4ce51",
+    "julia": "9947d065e42addcf0dc5b83c4be85363106daede",
+    "prior_wrapper_pid": 46625,
+    "prior_wrapper_exit": 0,
+    "canonical_wrapper_pid": 62443
+  },
+  "before_normal_refresh": {
+    "app": "e1d4dfb91c3f0f42ba84ebe506e2e10b852aced0",
+    "catalog": "e8e7713f57a57e3773665a9e00db25b54f6af2aeed735f26d9d0a3f843f1dc80"
+  },
+  "after_normal_refresh": {
+    "app": "e1d4dfb91c3f0f42ba84ebe506e2e10b852aced0",
+    "catalog": "5bc23f163221470770d71d834097643286517de4f1bc4175cc41c4631eb8ca67"
+  },
+  "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+  "catalog_uuids": 44229,
+  "disk_free_bytes": 501343285248,
+  "physical": {
+    "registered": {
+      "eligible": 15683,
+      "present": 15407
+    },
+    "unregistered": {
+      "eligible": 24474,
+      "present": 1000
+    }
+  },
+  "dependency_counts": {
+    "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+    "elapsed_seconds": 9.526,
+    "registered_edges": {
+      "current_projects": 11844,
+      "declared_weakdeps": 5624,
+      "declared_deps": 77737
+    },
+    "unregistered_edges": {
+      "declared_deps": 177195,
+      "declared_weakdeps": 3159,
+      "unresolved_deps": 866,
+      "unresolved_weakdeps": 52,
+      "non_uuid_declaration_lists": 1
+    },
+    "missing_uuids": 658,
+    "missing_unregistered_uuids": 658,
+    "owners_with_missing": 642,
+    "pinned_project_review": {
+      "no_local_history": 602,
+      "pinned_projects_checked": 39,
+      "over_limit": 0,
+      "confirmed": 21,
+      "unsafe_path": 1,
+      "no_pinned_commit": 1
+    },
+    "unresolved_source_uuids": 952,
+    "physical_histories": {
+      "registered": {
+        "eligible": 15683,
+        "present": 15407
+      },
+      "unregistered": {
+        "eligible": 24474,
+        "present": 1000
+      }
+    }
+  },
+  "database_counts": {
+    "active_uuid_rows": 44229,
+    "missing_descriptions": 17298
+  },
+  "intake": {
+    "app": "1fcd636c3ea708766b8d046accdf610960f19849",
+    "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+    "counts": {
+      "scope": 49,
+      "binding": 60,
+      "description": 89,
+      "verified_archives": 2,
+      "siblings": 25,
+      "same_name_bindings": 3,
+      "multilabel_controls": 2,
+      "registered_catalog_bindings": 259
+    },
+    "errors": [],
+    "registered_before": 16540,
+    "mcp": 264
+  },
+  "evidence": {
+    "current_license_reference_matches": 7829,
+    "current_registered_release_claims": 16587,
+    "current_registered_release_claims_with_verified_archive": 11725,
+    "official_package_manuals": 140,
+    "registered_archive_binary_artifacts": 689,
+    "registered_archive_changelogs": 1627,
+    "registered_archive_ci_configs": 9054,
+    "registered_archive_citations": 1046,
+    "registered_archive_documentation": 5939,
+    "registered_archive_license_files": 11594,
+    "registered_archive_pkg_apps": 42,
+    "registered_archive_project": 11572,
+    "registered_archive_test_entry": 10490,
+    "registered_bare_git_binary_artifacts": 0,
+    "registered_bare_git_changelogs": 1650,
+    "registered_bare_git_ci_configs": 8882,
+    "registered_bare_git_citations": 1051,
+    "registered_bare_git_documentation": 6093,
+    "registered_bare_git_license_files": 10654,
+    "registered_bare_git_pkg_apps": 18,
+    "registered_bare_git_project": 10609,
+    "registered_bare_git_test_entry": 10304,
+    "registered_description_evidence": 1056,
+    "registered_download_windows": 10236,
+    "registered_forge": 15982,
+    "registered_pinned_module": 0,
+    "registered_readme": 15609,
+    "registered_upstream_ci_checked": 182,
+    "registered_upstream_ci_observed": 93,
+    "standard_library": 62,
+    "stdlib_official_manual": 38,
+    "stdlib_only_archive_binary_artifacts": 0,
+    "stdlib_only_archive_changelogs": 0,
+    "stdlib_only_archive_ci_configs": 0,
+    "stdlib_only_archive_citations": 0,
+    "stdlib_only_archive_documentation": 0,
+    "stdlib_only_archive_license_files": 0,
+    "stdlib_only_archive_pkg_apps": 0,
+    "stdlib_only_archive_project": 0,
+    "stdlib_only_archive_test_entry": 0,
+    "stdlib_only_bare_git_binary_artifacts": 0,
+    "stdlib_only_bare_git_changelogs": 0,
+    "stdlib_only_bare_git_ci_configs": 0,
+    "stdlib_only_bare_git_citations": 0,
+    "stdlib_only_bare_git_documentation": 0,
+    "stdlib_only_bare_git_license_files": 0,
+    "stdlib_only_bare_git_pkg_apps": 0,
+    "stdlib_only_bare_git_project": 0,
+    "stdlib_only_bare_git_test_entry": 0,
+    "stdlib_only_description_evidence": 26,
+    "stdlib_only_download_windows": 0,
+    "stdlib_only_forge": 0,
+    "stdlib_only_pinned_module": 0,
+    "stdlib_only_readme": 0,
+    "stdlib_only_upstream_ci_checked": 0,
+    "stdlib_only_upstream_ci_observed": 0,
+    "stdlib_registered": 36,
+    "unregistered_archive_binary_artifacts": 0,
+    "unregistered_archive_changelogs": 0,
+    "unregistered_archive_ci_configs": 0,
+    "unregistered_archive_citations": 0,
+    "unregistered_archive_documentation": 0,
+    "unregistered_archive_license_files": 0,
+    "unregistered_archive_pkg_apps": 0,
+    "unregistered_archive_project": 0,
+    "unregistered_archive_test_entry": 0,
+    "unregistered_bare_git_binary_artifacts": 0,
+    "unregistered_bare_git_changelogs": 0,
+    "unregistered_bare_git_ci_configs": 0,
+    "unregistered_bare_git_citations": 0,
+    "unregistered_bare_git_documentation": 0,
+    "unregistered_bare_git_license_files": 0,
+    "unregistered_bare_git_pkg_apps": 0,
+    "unregistered_bare_git_project": 0,
+    "unregistered_bare_git_test_entry": 0,
+    "unregistered_description_evidence": 248,
+    "unregistered_download_windows": 0,
+    "unregistered_forge": 26711,
+    "unregistered_pinned_module": 169,
+    "unregistered_readme": 22069,
+    "unregistered_upstream_ci_checked": 0,
+    "unregistered_upstream_ci_observed": 0,
+    "unresolved_source_uuids": 952,
+    "uuids_awaiting_first_reviewed_purpose": 41607,
+    "uuids_with_purpose_labels": 2633
+  },
+  "mirror": {
+    "by_host": {
+      "codeberg.org": {
+        "eligible": 10,
+        "verified_bare": 9
+      },
+      "git.noc.ruhr-uni-bochum.de": {
+        "eligible": 1,
+        "verified_bare": 1
+      },
+      "git.sr.ht": {
+        "eligible": 2,
+        "verified_bare": 2
+      },
+      "github.com": {
+        "eligible": 15581,
+        "verified_bare": 15313
+      },
+      "gitlab.com": {
+        "eligible": 76,
+        "verified_bare": 73
+      },
+      "gitlab.emse.fr": {
+        "eligible": 1,
+        "verified_bare": 1
+      },
+      "gitlab.esa.int": {
+        "eligible": 3,
+        "verified_bare": 0
+      },
+      "gitlab.git.nrw": {
+        "eligible": 1,
+        "verified_bare": 1
+      },
+      "gitlab.gwdg.de": {
+        "eligible": 4,
+        "verified_bare": 4
+      },
+      "gitlab.stce.rwth-aachen.de": {
+        "eligible": 3,
+        "verified_bare": 3
+      },
+      "repos.wias-berlin.de": {
+        "eligible": 1,
+        "verified_bare": 0
+      }
+    },
+    "distinct_recovered_trees": 11745,
+    "eligible": 15683,
+    "inventory": "registry.jsonl",
+    "release_recovery_outcomes": {
+      "compressed_size_limit": 13,
+      "http_404": 38,
+      "verified_exact_tree": 11788
+    },
+    "sandia_floor_bytes": 50000000000,
+    "sandia_free_bytes": 501286068224,
+    "unregistered_eligible": 24474,
+    "unregistered_tranche": {
+      "allocated_bytes": 42917888,
+      "attempted": 1,
+      "build_reserve_bytes": 536870912,
+      "catalog": "5bc23f163221470770d71d834097643286517de4f1bc4175cc41c4631eb8ca67",
+      "observed_at": "2026-12-11T08:05:19.457030+00:00",
+      "outcomes": {
+        "verified": 1
+      },
+      "registered_reserve_bytes": 214223998976,
+      "selected": 1,
+      "state": "finished",
+      "tranche_bytes": 84944896,
+      "verified": 1
+    },
+    "unregistered_verified_bare": 1000,
+    "verified_bare": 15407,
+    "verified_releases": 11745
+  },
+  "build": {
+    "alternate_admission": [
+      {
+        "candidate_roots": 5,
+        "observed_at": "2026-12-11T08:02:42.226061+00:00",
+        "observed_wall_seconds": 16.153,
+        "other_registry_targets": 1552,
+        "outcomes": {
+          "unsupported": 1,
+          "verified": 1
+        },
+        "overlapping_registry_uuids": 0,
+        "pending_candidates": 4,
+        "queue_scope": "alternate",
+        "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+        "registry_name": "EcorecipesRegistry",
+        "registry_set_sha256": "4d39083624f1ad56dd72c84a15cc273346c611690a068ade4ef325d806a8725a",
+        "registry_uuid": "7c4a91d2-5b8e-4e13-9f21-8a3c6d4e5019",
+        "scope": "general_plus_one_admission",
+        "selected": 2,
+        "verified_candidates": 1
+      },
+      {
+        "candidate_roots": 5,
+        "observed_at": "2026-12-11T08:02:24.336589+00:00",
+        "observed_wall_seconds": 23.819,
+        "other_registry_targets": 1552,
+        "outcomes": {
+          "unsupported": 1,
+          "verified": 1
+        },
+        "overlapping_registry_uuids": 0,
+        "pending_candidates": 4,
+        "queue_scope": "alternate",
+        "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+        "registry_name": "RunToSolveJuliaRegistry",
+        "registry_set_sha256": "66ea86917ecc8da7e809e1dcfed0a809520145dd03ec12939c3aac587e916b47",
+        "registry_uuid": "407ac96f-52f6-497f-aeca-d16f73898ecd",
+        "scope": "general_plus_one_admission",
+        "selected": 2,
+        "verified_candidates": 1
+      },
+      {
+        "candidate_roots": 5,
+        "observed_at": "2026-12-11T08:01:58.571995+00:00",
+        "observed_wall_seconds": 236.59,
+        "other_registry_targets": 1552,
+        "outcomes": {
+          "precompile_job_quota": 1,
+          "verified": 1
+        },
+        "overlapping_registry_uuids": 0,
+        "pending_candidates": 4,
+        "queue_scope": "alternate",
+        "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+        "registry_name": "ProjecturedRegistry",
+        "registry_set_sha256": "7e445f37576ee6a58bfad39ca57561abb30b3b0f4e694b147ab6d46f58fc7b4e",
+        "registry_uuid": "198e69d2-907a-4ee4-8104-f98fee8b2545",
+        "scope": "general_plus_one_admission",
+        "selected": 2,
+        "verified_candidates": 1
+      },
+      {
+        "candidate_roots": 5,
+        "observed_at": "2026-12-11T07:06:20.500385+00:00",
+        "observed_wall_seconds": 14.324,
+        "other_registry_targets": 1552,
+        "outcomes": {
+          "unsupported": 4,
+          "verified": 1
+        },
+        "overlapping_registry_uuids": 0,
+        "pending_candidates": 4,
+        "queue_scope": "alternate",
+        "registry_generation": "92ba105986a5be75fd67c7367c2fca5a56ac118c31f731fd22e6a64232468986",
+        "registry_name": "PollisRegistry",
+        "registry_set_sha256": "5b3f1b79c14d3e362e99339396992deedea9e00019433ef7e18a23787691afb6",
+        "registry_uuid": "68d3bf32-3939-4443-afe9-589f30d371f7",
+        "scope": "general_plus_one_admission",
+        "selected": 5,
+        "verified_candidates": 1
+      }
+    ],
+    "counts": {
+      "exact_tree_matched": 0,
+      "historical_target_superseded": 6,
+      "identity_mismatch": 0,
+      "incomplete_manifest": 0,
+      "observed": 1,
+      "outside_queue": 1,
+      "pending": 16417,
+      "production_classified": 0,
+      "production_eligible": 16411,
+      "production_pending": 16411,
+      "queued": 16417,
+      "resolver_rejected": 0,
+      "retry": 1,
+      "tree_conflict": 0,
+      "version_only": 1
+    },
+    "current_generation": {
+      "admission": "waiting_for_initial_classification",
+      "counts": {
+        "exact_tree_matched": 0,
+        "historical_target_superseded": 0,
+        "identity_mismatch": 0,
+        "incomplete_manifest": 0,
+        "observed": 1,
+        "outside_queue": 1,
+        "pending": 16538,
+        "production_classified": 0,
+        "production_eligible": 16538,
+        "production_pending": 16538,
+        "queued": 16538,
+        "resolver_rejected": 0,
+        "retry": 1,
+        "tree_conflict": 0,
+        "version_only": 1
+      },
+      "generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+      "queue": "registry-current/0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985/build.tsv",
+      "registry_set_sha256": "ecb954cb81235fe1a14637f6411294672b534087a1893b277a035ed804515ea8"
+    },
+    "first_tranche": null,
+    "julia": "1.13.5",
+    "last_receipt_at": "2026-12-10T15:58:47.716573+00:00",
+    "offline_general": {
+      "current": {
+        "attempted_per_hour": 781.02,
+        "due": 3,
+        "historical_environment_counts": {
+          "11d5d4b1ce599a7bfc54b622bcd8918cee7cccd93bcf681a9c0fb3807712f2f7": 1,
+          "13497d5ad884a54104f9cc4fb0153ac2d00101ad91e7763e50ca52b962e7e55d": 3,
+          "7622359b0e1b519b0b28646f2d237f7d2faab64c2d20938079bf1c16800f0ea7": 7,
+          "a8ef253568c2bb974507b8f772952a9666c632827062d06c9c9b386a9ea7cb72": 3,
+          "c60e0bf557b943159db0e2b46053f84152f06908d6f63f73c2acdc14f509a9e8": 5,
+          "e2e82e08daf8b1a147caccabc826f17bacaa4871aa8ebd42659192fc4c826cb3": 1,
+          "e63f462a60478ca26edd5145bb48e8fbd46e3d404eb3e8f36f8c9edf7a34e83b": 10
+        },
+        "historically_verified_exact_releases": 30,
+        "latest_outcomes": {
+          "source_or_manifest_proof_failed": 3,
+          "unsupported": 10,
+          "verified": 9
+        },
+        "observed_at": "2026-12-11T08:12:41.577031+00:00",
+        "observed_wall_seconds": 13.828,
+        "outcomes": {
+          "verified": 3
+        },
+        "outcomes_by_purpose": {
+          "first_observation": {
+            "verified": 3
+          }
+        },
+        "pending_after": 14977,
+        "phase_totals": {
+          "artifacts": {
+            "verified": 9
+          },
+          "install": {
+            "verified": 9
+          },
+          "load": {
+            "verified": 9
+          },
+          "precompile": {
+            "verified": 9
+          }
+        },
+        "previous_outcomes": {
+          "source_or_manifest_proof_failed": 3,
+          "unsupported": 10,
+          "verified": 6
+        },
+        "previous_pending": 14980,
+        "queue_scope": "current",
+        "registry_generation": "0ad9c0ec1bdbc5993004e2f0930426210022d3a1f9eae093af8e52f6206c9985",
+        "registry_set_sha256": "ae8c4ca76deb18a74d75512c9a8036b6718e59500447199705f5f899b72176c3",
+        "registry_sha256": "969b852f3544bac3baa3183d4e2816158d3d8dded7cd9bc8f0ff3919863e1c7c",
+        "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+        "resolved": 22,
+        "runtime_reused": 6,
+        "scope": "production_general",
+        "selected": 3,
+        "selected_by_purpose": {
+          "first_observation": 3
+        },
+        "source_verified": 9,
+        "targets": {
+          "excluded_or_missing": 0,
+          "general": 14986,
+          "other_registry_deferred": 1552,
+          "queue": 16538
+        },
+        "verified_distinct_exact_releases": 33
+      },
+      "original": {
+        "attempted_per_hour": 803.76,
+        "due": 14904,
+        "historical_environment_counts": {
+          "11d5d4b1ce599a7bfc54b622bcd8918cee7cccd93bcf681a9c0fb3807712f2f7": 1,
+          "13497d5ad884a54104f9cc4fb0153ac2d00101ad91e7763e50ca52b962e7e55d": 3,
+          "7622359b0e1b519b0b28646f2d237f7d2faab64c2d20938079bf1c16800f0ea7": 2,
+          "a8ef253568c2bb974507b8f772952a9666c632827062d06c9c9b386a9ea7cb72": 3,
+          "ae8c4ca76deb18a74d75512c9a8036b6718e59500447199705f5f899b72176c3": 5,
+          "c60e0bf557b943159db0e2b46053f84152f06908d6f63f73c2acdc14f509a9e8": 5,
+          "e2e82e08daf8b1a147caccabc826f17bacaa4871aa8ebd42659192fc4c826cb3": 1
+        },
+        "historically_verified_exact_releases": 20,
+        "latest_outcomes": {
+          "artifact_metadata_failed": 2,
+          "general_resolver_rejected": 2,
+          "precompile_worker_exit": 2,
+          "resolver_job_error": 4,
+          "source_or_manifest_proof_failed": 5,
+          "unsupported": 34,
+          "verified": 30
+        },
+        "observed_at": "2026-12-11T08:07:25.838968+00:00",
+        "observed_wall_seconds": 17.916,
+        "outcomes": {
+          "unsupported": 2,
+          "verified": 2
+        },
+        "outcomes_by_purpose": {
+          "first_observation": {
+            "unsupported": 2,
+            "verified": 2
+          }
+        },
+        "pending_after": 14949,
+        "phase_totals": {
+          "artifacts": {
+            "verified": 34,
+            "worker_exit": 5
+          },
+          "install": {
+            "verified": 32
+          },
+          "load": {
+            "verified": 32
+          },
+          "precompile": {
+            "verified": 30,
+            "worker_exit": 2
+          }
+        },
+        "previous_outcomes": {
+          "artifact_metadata_failed": 2,
+          "general_resolver_rejected": 2,
+          "precompile_worker_exit": 2,
+          "resolver_job_error": 4,
+          "source_or_manifest_proof_failed": 5,
+          "unsupported": 32,
+          "verified": 28
+        },
+        "previous_pending": 14951,
+        "queue_scope": "original",
+        "registry_generation": null,
+        "registry_set_sha256": "e63f462a60478ca26edd5145bb48e8fbd46e3d404eb3e8f36f8c9edf7a34e83b",
+        "registry_sha256": "9356e224e4d8adee451ff4e7cb2bfee75af7792f74aee5b5ae476977d25b083f",
+        "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+        "resolved": 73,
+        "runtime_reused": 8,
+        "scope": "production_general",
+        "selected": 4,
+        "selected_by_purpose": {
+          "first_observation": 4
+        },
+        "source_verified": 39,
+        "targets": {
+          "excluded_or_missing": 6,
+          "general": 14979,
+          "other_registry_deferred": 1432,
+          "queue": 16417
+        },
+        "verified_distinct_exact_releases": 30
+      }
+    },
+    "production_admission": "scoped_general",
+    "queue": "build-queue.tsv",
+    "registry_set_sha256": "9bf92e84f3578a74e4e3ea83c232da1992275fc66bb583494211cb3bd5cb2799",
+    "sandbox_smoke": [
+      {
+        "cache_mode": "sandbox_smoke",
+        "install": true,
+        "install_seconds": 0.496674583,
+        "julia": "1.13.5",
+        "load": true,
+        "load_seconds": 0.0076225,
+        "manifest_sha256": "79ea2501cd7f6b7478855fa881f289ac422fb0914d0e7829ba8e28eb6f5aac43",
+        "name": "DataAPI",
+        "observed_at": "2026-12-11T02:07:31.379984+00:00",
+        "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+        "precompile": true,
+        "precompile_seconds": 0.025556334,
+        "project_sha256": "06eb7769d827b7b6df1e55dcad2a2c983eea3644fc47b0f2cefe35001ec7353f",
+        "resolved_version": "1.16.0",
+        "source_tree": "abe83f3a2f1b857aac70ef8b269080af17764bbe",
+        "test": true,
+        "test_scope": "upstream test entry in exact isolated environment",
+        "test_seconds": 4.204972375,
+        "test_sha256": "ba927fcda2b3ec0e729b925b5d3b21917e37c4f8a7d63ccb9ddc9084869e656d",
+        "uuid": "9a962f9c-6df0-11e9-0e5d-c546b8b5ee8a",
+        "version": "1.16.0",
+        "wall_seconds": 6.611902582997573
+      },
+      {
+        "cache_mode": "sandbox_smoke",
+        "install": true,
+        "install_seconds": 0.343025375,
+        "julia": "1.13.5",
+        "load": true,
+        "load_seconds": 0.006001417,
+        "manifest_sha256": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a",
+        "name": "Example",
+        "observed_at": "2026-12-10T23:17:43.678Z",
+        "platform": "arm64-apple-darwin27.2.0",
+        "precompile": true,
+        "precompile_seconds": 0.104059583,
+        "project_sha256": "751ef3623cc8355baa33304b4396eb981375dc73ef7afd926cb9b3d0a5f4d043",
+        "resolved_version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "test": true,
+        "test_scope": "upstream test entry in exact installed environment",
+        "test_seconds": 2.612,
+        "test_sha256": "6c3e9d02a57e51c1486b41a07f0b1dd5b4de86ee9553aaaaa1d35a9a13543624",
+        "tested_at": "2026-12-10T23:45:44.125612+00:00",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5"
+      },
+      {
+        "cache_mode": "sandbox_smoke",
+        "install": true,
+        "install_seconds": 0.343025375,
+        "julia": "1.13.5",
+        "load": true,
+        "load_seconds": 0.006001417,
+        "manifest_sha256": "818de4d37a8cbafebd0c229eb3deb0fc898312cf83dbcb475e4a3449e912b61a",
+        "name": "Example",
+        "observed_at": "2026-12-10T23:17:43.678Z",
+        "platform": "arm64-apple-darwin27.2.0",
+        "precompile": true,
+        "precompile_seconds": 0.104059583,
+        "project_sha256": "751ef3623cc8355baa33304b4396eb981375dc73ef7afd926cb9b3d0a5f4d043",
+        "resolved_version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5"
+      }
+    ]
+  },
+  "receipts": {
+    "archive-admission.jsonl": {
+      "path": "maintenance/1377zb/archive-admission.jsonl",
+      "sha256": "635cdd3b57c1ca4c5184c766fa21c367c7d6c44802d69c8f7d5f767e927d13e5"
+    },
+    "archive-preference-bench.json": {
+      "path": "maintenance/1377zb/archive-preference-bench.json",
+      "sha256": "b26ae7b596e1c758dc659e86dbda48b90fc022f0228081efe39c18b221ae74e1"
+    },
+    "source-proof-final.json": {
+      "path": "maintenance/1377zb/source-proof-final.json",
+      "sha256": "32a6cc2f8bd34539a8fc1cc0afc523dc2ec2b63dc2a5f35c8a064752ddd46662"
+    },
+    "scope-heads.json": {
+      "path": "maintenance/1377zb/scope-heads.json",
+      "sha256": "d9f2a052c8f8bfca5959137e254850dc074a097a027c0ffcce56c4f5d146d4f2"
+    },
+    "normal-refresh.log": {
+      "path": "maintenance/1377zb/normal-refresh.log",
+      "sha256": "988c58c9cd47a5131535115195ae106f018fd1cf82122a97b6676b787443e2c0"
+    },
+    "runtime-refresh.log": {
+      "path": "maintenance/1377zb/runtime-refresh.log",
+      "sha256": "b8251815bfdb7b4841b460400ce9e655c2fa795e89fa43d7d6f308a4557e477f"
+    },
+    "final-refresh.log": {
+      "path": "maintenance/1377zb/final-refresh.log",
+      "sha256": "94a2cea31e90cd856ea0b99c7bc2526481cbfbee6cd9ef1a08a805264e3610dd"
+    },
+    "registered-residuals.json": {
+      "path": "maintenance/1377zb/registered-residuals.json",
+      "sha256": "22ec52358762058e730b0606fa88aa5533f1a5bf1d2679559b9fba53e4350be9"
+    },
+    "dependency-coverage.json": {
+      "path": "maintenance/1377zb/dependency-coverage.json",
+      "sha256": "9e24accfc12680c96f203c1feae5670d9f529887aa570f49876dc957610b29e3"
+    },
+    "dependency-close.json": {
+      "path": "maintenance/1377zb/dependency-close.json",
+      "sha256": "724dc46f3f539355d5c55e568082df29414e66d57f622ced8aae9d2188892224"
+    },
+    "report.json": {
+      "path": "maintenance/1377zb/report.json",
+      "sha256": "21459dfefe070f7dd692c174b88615218d766219df50a964bf1f60ca47ff91fd"
+    },
+    "large-mirror-result.json": {
+      "path": "maintenance/1377zb/large-mirror-result.json",
+      "sha256": "e5b45fdc1d3de2ac2833ba8ad22341b7962d4a008d2bcc2be40c099582884691"
+    },
+    "general-recheck.jsonl": {
+      "path": "maintenance/1377zb/general-recheck.jsonl",
+      "sha256": "88af5088d05b0de880fee1469ae6e33242f8f7a41822f12a8e86688b15f9c09b"
+    },
+    "general-first.jsonl": {
+      "path": "maintenance/1377zb/general-first.jsonl",
+      "sha256": "da1f4e06faa3c14c91ff8edcfa7d00912d401c71803f30f5e0a591e0d27722f9"
+    },
+    "alternates.jsonl": {
+      "path": "maintenance/1377zb/alternates.jsonl",
+      "sha256": "4159819a37ef0fa4cb3b24845cfc1a0a7948d6e44bb764190863a7078941de3e"
+    },
+    "topic-holdout.json": {
+      "path": "maintenance/1377zb/topic-holdout.json",
+      "sha256": "a5283be97af9f35c378640022042f4652d056219d35271fe1653be6307996bb8"
+    },
+    "index-plans.txt": {
+      "path": "maintenance/1377zb/index-plans.txt",
+      "sha256": "4a8e33e8e2da185ff2f1285312ec1ad3a128b8f71ac9c8c21263b18b21c6873a"
+    },
+    "search-baseline-stable.json": {
+      "path": "maintenance/1377zb/search-baseline-stable.json",
+      "sha256": "d6f9436ea27567a944cec1727949226ad50d9822e376fa8507d9b6bf8384fca9"
+    },
+    "search-live-before.json": {
+      "path": "maintenance/1377zb/search-live-before.json",
+      "sha256": "6f6ba7896e6afb19d77b0cd5e416a40577534b7fda5c3527a24944a7748610a8"
+    },
+    "search-live-after.json": {
+      "path": "maintenance/1377zb/search-live-after.json",
+      "sha256": "61ba5b8025d1feebea1863cec68e80ae36f1473dade772b89c87a1c0e19be3ae"
+    },
+    "search-close.json": {
+      "path": "maintenance/1377zb/search-close.json",
+      "sha256": "2d52fe71278e91052a0ef0ca4bf66d4dfcda690bef462f3cf0cc9fbb3c5c026e"
+    },
+    "intake-live.json": {
+      "path": "maintenance/1377zb/intake-live.json",
+      "sha256": "56b2846030ea1ad2ff3d3b050eca65a79334cf00f91b96a34ecd84a8d4df3a2e"
+    },
+    "intake-close.json": {
+      "path": "maintenance/1377zb/intake-close.json",
+      "sha256": "5938294bb0b72fad839ab874dda418125a308a8a447382b918a66342ed6dbfd4"
+    },
+    "browser-live-before.jsonl": {
+      "path": "maintenance/1377zb/browser-live-before.jsonl",
+      "sha256": "9a6fec16bc7ecba027b2383b65123d7e77fc9fec2dc863ef3398cda5c80110f1"
+    },
+    "browser-live-after.jsonl": {
+      "path": "maintenance/1377zb/browser-live-after.jsonl",
+      "sha256": "154ca9d9ffbdc3c700c696213ab4f641ec7bed563542de01594dbaa10e43f8e2"
+    },
+    "browser-close.jsonl": {
+      "path": "maintenance/1377zb/browser-close.jsonl",
+      "sha256": "bc1708e7ff08cc0ec795f7c45e42428e026fe701dbfb6235081491bb737e5af4"
+    },
+    "tasks-live-after.json": {
+      "path": "maintenance/1377zb/tasks-live-after.json",
+      "sha256": "2acd1ab662bacc43e775e9b3ea01ce13f876f8b7e47940ae7ae924401b7f8325"
+    },
+    "tasks-close.json": {
+      "path": "maintenance/1377zb/tasks-close.json",
+      "sha256": "da009218c1abadfe91109d5e3c62e3d3ded3bdd5bd1bb12adeb5a67d4b99060f"
+    },
+    "prior-continuity-close.json": {
+      "path": "maintenance/1377zb/prior-continuity-close.json",
+      "sha256": "924779e6644086d8b07dd18605e868556825c94a22473b662a6d3dbf24dfb51d"
+    },
+    "prior-browser-close.jsonl": {
+      "path": "maintenance/1377zb/prior-browser-close.jsonl",
+      "sha256": "4aca4ac614c224a3b92aa1cb9541c00f6bf1e5fec76082420a842ae5612654d0"
+    },
+    "prior-tasks-close.json": {
+      "path": "maintenance/1377zb/prior-tasks-close.json",
+      "sha256": "e8c4c8aa3635720ea29e5b7ffcf028528e05e75c924c64d3638e93f559cf0146"
+    },
+    "runtime-close.json": {
+      "path": "maintenance/1377zb/runtime-close.json",
+      "sha256": "790dbf4d3de363903ffc38370c876f872e87ae1e267076d872bd1500ef5bdd52"
+    },
+    "coverage-transition.json": {
+      "path": "maintenance/1377zb/coverage-transition.json",
+      "sha256": "028a01bd10286816b6b4a5992988ae2cc5358dd16cde3b5219bff63f1e3abc97"
+    },
+    "db-close.json": {
+      "path": "maintenance/1377zb/db-close.json",
+      "sha256": "9bbcb2e4de2f8423d79be20255302ac4751f514209710afa9d9b4256b2416a26"
+    },
+    "retrieval-transfer.json": {
+      "path": "maintenance/1377zb/retrieval-transfer.json",
+      "sha256": "5b65113159717d6a766130a6e5772ff6c1814b6baa6b11bab6db419d35ff7532"
+    },
+    "answer-check.json": {
+      "path": "maintenance/1377zb/answer-check.json",
+      "sha256": "a9e8d02f5ef7de1eabbc478bae4e779fd77b972d03ee01cb3fecb5597b57c648"
+    },
+    "passage-intake.log": {
+      "path": "maintenance/1377zb/passage-intake.log",
+      "sha256": "18fc7fde29e69ac7011b51f700cd969417e7948ab5747fb57eba92458867b7c9"
+    },
+    "ruby-final-v5.log": {
+      "path": "maintenance/1377zb/ruby-final-v5.log",
+      "sha256": "268b7aa39808e6a260a16270a94c6619a84052f29a8731cc30a394160357dec1"
+    },
+    "python-final.log": {
+      "path": "maintenance/1377zb/python-final.log",
+      "sha256": "b08aec6b4cb8a46a948578f51d4273c48a3ffb8b054a93468199eda324fe0301"
+    },
+    "julia-suite.log": {
+      "path": "maintenance/1377zb/julia-suite.log",
+      "sha256": "075ec5bcd084578acfb14c716cb6b1751c57848648aed15064d4dcc0e57758f5"
+    }
+  },
+  "browsers": [
+    {
+      "engineName": "chromium",
+      "width": 390,
+      "colorScheme": "light",
+      "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+      "firstResultY": 359,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "chromium",
+      "width": 390,
+      "colorScheme": "dark",
+      "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+      "firstResultY": 359,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "firefox",
+      "width": 1280,
+      "colorScheme": "dark",
+      "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+      "firstResultY": 320,
+      "keyboard": true,
+      "touch": false,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "colorScheme": "light",
+      "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+      "firstResultY": 387,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    },
+    {
+      "engineName": "webkit",
+      "width": 320,
+      "colorScheme": "dark",
+      "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+      "firstResultY": 387,
+      "keyboard": false,
+      "touch": true,
+      "javaScript": false
+    }
+  ],
+  "search_mcp": 15,
+  "task_checks": {
+    "catalog": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+    "rows": [
+      {
+        "query": "Use graph coloring to evaluate a sparse Jacobian with fewer calls",
+        "filters": {},
+        "citations": [
+          "/evidence/e4bc6dbd9bd3fa06cfb482e4fa00035cc4b5fdbffbb8f573a073040f8d2749c2"
+        ],
+        "other_passages": 0,
+        "ms": 15.88
+      },
+      {
+        "query": "Compute a Jacobian using coloring and a sparsity pattern",
+        "filters": {
+          "package": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+          "version": "2.26.0"
+        },
+        "citations": [
+          "/evidence/e4bc6dbd9bd3fa06cfb482e4fa00035cc4b5fdbffbb8f573a073040f8d2749c2"
+        ],
+        "other_passages": 0,
+        "ms": 5.88
+      },
+      {
+        "query": "How can I save my model and optimizer state in a checkpoint so I can resume training?",
+        "filters": {},
+        "citations": [
+          "/evidence/48b36daec0cbba0830e4ac9288b23ca49f014bb2915d5e33db8bad83382fdb83",
+          "/evidence/3bc18fe1545172ed36edb77b0f1e8daad043c750f6a70e854076f3230f3bdd8e"
+        ],
+        "other_passages": 0,
+        "ms": 6.12
+      },
+      {
+        "query": "Persist Julia model and optimizer state across restarts",
+        "filters": {
+          "package": "587475ba-b771-5e3f-ad9e-33799f191a9c"
+        },
+        "citations": [
+          "/evidence/48b36daec0cbba0830e4ac9288b23ca49f014bb2915d5e33db8bad83382fdb83",
+          "/evidence/3bc18fe1545172ed36edb77b0f1e8daad043c750f6a70e854076f3230f3bdd8e"
+        ],
+        "other_passages": 0,
+        "ms": 8.62
+      },
+      {
+        "query": "Can I save the model and optimizer state in ONNX and restart training exactly?",
+        "filters": {},
+        "citations": [],
+        "other_passages": 0,
+        "ms": 17.87
+      },
+      {
+        "query": "Can I compute a sparse Jacobian with coloring on the GPU with a guaranteed exact result?",
+        "filters": {},
+        "citations": [],
+        "other_passages": 20,
+        "ms": 2276.7
+      },
+      {
+        "query": "Persist Julia model and optimizer state across restarts",
+        "filters": {
+          "package": "47a9eef4-7e08-11e9-0b38-333d64bd3804"
+        },
+        "citations": [],
+        "other_passages": 0,
+        "ms": 95.4
+      }
+    ],
+    "median_ms": 15.88,
+    "mcp": 9
+  },
+  "passage_corpus": {
+    "catalog_revision": "8eea115dc31fac1bb457680ee5fc60874862169bb4e551b3ec12e1219e5f9dec",
+    "current_exact_release_coordinates": 9360,
+    "current_kinds": {
+      "declaration": 243379,
+      "example": 122525,
+      "export": 28848,
+      "heading": 167429,
+      "paragraph": 458433
+    },
+    "current_ordinary_registry_uuids": 14542,
+    "current_ordinary_uuids": 9235,
+    "current_passages": 1020614,
+    "current_pinned_github_passages": 631056,
+    "current_uuids": 9360,
+    "historical_non_yanked_passages": 3157,
+    "observed_at": "2026-12-11T08:15:49.940467+00:00",
+    "registered_non_yanked_passages": 1023771,
+    "relation_bytes": 1129422848,
+    "stored_passages": 1023771
+  },
+  "retrieval": {
+    "catalog": "e8e7713f57a57e3773665a9e00db25b54f6af2aeed735f26d9d0a3f843f1dc80",
+    "source_catalog": "0a39ff395ea76d466d4d725fea7f0b26ee7f418de854b89fea14d758c483ca9f",
+    "cached_passages": 553778,
+    "active_passages": 552856,
+    "case_sha256": "4dbcae346c3dc72628515b8bf96e38f60a9fab2843b2faf509f2bdb62c5642ba",
+    "model_revisions": [
+      "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+      "aa8f8b060edb00e03bfdd08813a2949946c8ba55"
+    ],
+    "load_seconds": 3.5751154579920694,
+    "dense_embedding_seconds": 20.19780554198951,
+    "dense_passages": 266,
+    "dense_cache_hit": false,
+    "summary": {
+      "1377zb": {
+        "static": {
+          "positives": 6,
+          "negatives": 2,
+          "candidate_hits": 5,
+          "ranking_abstentions": 1
+        },
+        "dense": {
+          "positives": 6,
+          "negatives": 2,
+          "candidate_hits": 5,
+          "ranking_abstentions": 1
+        }
+      }
+    },
+    "median_ms": {
+      "static_ms": 23.614436999196187,
+      "dense_ms": 7.549417001428083,
+      "local_ms": 6.376249497407116
+    }
+  },
+  "conditional_answer": {
+    "model": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "seconds": 10.881,
+    "cases": 6,
+    "schema_valid": 5
+  },
+  "suites": {
+    "ruby": {
+      "runs": 38,
+      "assertions": 394
+    },
+    "python": {
+      "runs": 46
+    },
+    "julia": {
+      "assertions": 8
+    }
+  }
+}

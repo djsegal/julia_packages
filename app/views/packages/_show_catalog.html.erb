@@ -4,6 +4,18 @@
 <% build = @package.catalog_build %>
 <% build_scope = @package.build_source_scope(build) %>
 <% build_for_tree = build unless build_scope == "tree_conflict" %>
+<% runtime_observations = @package.runtime_observations %>
+<% current_runtime = runtime_observations.select { |row| row["environment_current"] } %>
+<% runtime_summary = if current_runtime.present?
+     current_runtime.map { |row| [row["version"], row["registry_name"], row["runtime_status"].humanize,
+                                 "Julia #{row['julia']}", row["platform"]].compact.join(" · ") }.uniq.join(" / ")
+   elsif runtime_observations.present?
+     "Earlier registry environment observed for #{metadata['latest_version']}"
+   elsif build
+     [build["version"], "Julia #{build['julia']}", build["platform"]].compact.join(" · ")
+   elsif metadata["latest_version"]
+     "Pending for #{metadata['latest_version']}"
+   end %>
 <% release = forge["latestRelease"] %>
 <% stdlib = @package.stdlib %>
 <% source_recipe = @package.source_install_recipe %>
@@ -11,7 +23,16 @@
 <% latest_registries = registries.select { |registration| registration.dig("versions", latest, "git-tree-sha1") } if latest %>
 <section aria-labelledby="install" class="my-6 overflow-hidden rounded-xl border border-panel-boundary bg-white shadow-sm">
   <div class="px-5 py-5 sm:px-7">
-    <h2 id="install" class="text-lg font-semibold text-gray-900"><%= stdlib ? "Use with Julia #{stdlib['julia_version']}" : (@package.unresolved_source? ? "Source claims" : (source_only ? "Source" : "Install")) %></h2>
+    <h2 id="install" class="text-lg font-semibold text-gray-900"><%= stdlib ? "Use with Julia #{stdlib['julia_version']}" : (@package.unresolved_source? ? "Source claims" : (@package.reviewed_release_blocks_install? ? "Release provenance" : (source_only ? "Source" : "Install"))) %></h2>
+    <% if (history = @package_feeds).present? %>
+      <nav aria-label="Package updates" class="mt-2 flex flex-wrap gap-4 text-sm text-indigo-700">
+        <%= link_to "Follow releases (Atom)", changes_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["releases"].present? %>
+        <%= link_to "Follow observations (Atom)", observations_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["observations"].present? %>
+      </nav>
+    <% end %>
+    <% if (scope = @package.support_scope) %>
+      <p class="mt-2 text-sm text-gray-700"><%= scope %> in <code class="break-all"><%= metadata["subdir"] %></code>.</p>
+    <% end %>
     <% if stdlib && @package.name.match?(/\A[A-Za-z][A-Za-z0-9_]*\z/) %>
       <pre class="mt-3 rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="stdlib-usage-command">using <%= @package.name %></code></pre>
       <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="stdlib-usage-command">Copy Julia usage</button>
@@ -53,6 +74,14 @@ using <%= @package.name %><% end %></code></pre>
               <li><%= [claim["name"], claim["repository"], claim["subdir"], claim["revision"]].compact.join(" · ") %></li>
             <% end %>
           </ul>
+          <% if (shared = metadata.dig("source_authority", "shared_readme")) %>
+            <p class="mt-2">Every observed source claim has the same README and module content.</p>
+            <ul class="mt-2 space-y-2 break-all">
+              <% shared.fetch("readmes").each do |url| %>
+                <li><%= link_to url, url, class: "text-indigo-700 underline" %></li>
+              <% end %>
+            </ul>
+          <% end %>
           <% Array(metadata.dig("source_authority", "relationships")).each do |relationship| %>
             <% if relationship["relationship"] == "provider_confirmed_fork" %>
               <p class="mt-2">The provider identifies <%= relationship["fork"] %> as a fork of <%= relationship["parent"] %>. Both locations retain the same observed commit.</p>
@@ -100,27 +129,8 @@ using <%= @package.name %><% end %></code></pre>
         <code><%= apps.fetch("executables").pluck("executable").join(", ") %></code>
       </p>
     <% end %>
-    <% if (example = metadata["documented_example"]) %>
-      <div class="mt-4 border-t border-gray-200 pt-4" aria-labelledby="usage-example">
-        <h3 id="usage-example" class="font-semibold text-gray-900"><%= example["name"] || "Example for version #{example['version']}" %></h3>
-        <% if example["prerequisite"].present? %>
-          <p class="mt-2 text-sm text-gray-700"><%= example["prerequisite"] %></p>
-        <% end %>
-        <pre class="mt-2 overflow-x-auto rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="usage-command"><%= example["code"] %></code></pre>
-        <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="usage-command">Copy example</button>
-        <p class="mt-2 text-sm text-gray-700">
-          Output <code><%= example["expected"] %></code>.
-          <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Release source", example["source"], class: "text-indigo-700 underline") %>
-          <% if example["scope"] != "shipped_runtime" %>
-            <code><%= example["path"] %></code>, lines <%= example["lines"].join("–") %>.
-          <% end %>
-        </p>
-        <% if (observation = example["observation"]) %>
-          <p class="mt-1 text-sm text-gray-700">Ran on Julia <%= observation["julia"] %> · <%= observation["platform"] %>.</p>
-        <% else %>
-          <p class="mt-1 text-sm text-gray-700">Documented output.</p>
-        <% end %>
-      </div>
+    <% if (example = @package.documented_examples.first) %>
+      <%= render "catalog/documented_example", package: @package, example: example, on_release: false %>
     <% end %>
     <div class="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-indigo-700">
       <% if stdlib %>
@@ -128,14 +138,25 @@ using <%= @package.name %><% end %></code></pre>
         <%= link_to "Julia release declaration", stdlib["release_declaration"], class: "underline" %>
       <% end %>
       <% if (description_evidence = metadata["description_evidence"]) %>
-        <% lines = description_evidence["lines"] %>
-        <% source = description_evidence.fetch("source") %>
-        <% source += "#L#{lines.first}-L#{lines.last}" if lines.present? && source.start_with?("https://github.com/") && !source.include?("#") %>
-        <%= link_to(description_evidence["tree"] ? "Pinned release description source" : "Description source",
-                    source, title: description_evidence["path"]) %>
+        <% if description_evidence["method"] == "reviewed_shared_readme" %>
+          <%= link_to "Shared description sources", "#description-sources", class: "underline" %>
+        <% else %>
+          <% lines = description_evidence["lines"] %>
+          <% source = description_evidence.fetch("source") %>
+          <% source += "#L#{lines.first}-L#{lines.last}" if lines.present? && source.start_with?("https://github.com/") && !source.include?("#") %>
+          <%= link_to(description_evidence["tree"] ? "Pinned release description source" : "Description source",
+                      source, title: description_evidence["path"]) %>
+        <% end %>
       <% end %>
       <% if (readme_source = metadata.dig("readme", "source")) %>
-        <%= link_to metadata.dig("readme", "source_kind") == "release_tree" ? "README source archive" : "Source README", readme_source %>
+        <% case metadata.dig("readme", "source_scope") %>
+        <% when "exact_local_archive" %>
+          <span class="text-gray-700">README from checked local release <%= metadata.dig("readme", "version") %></span>
+        <% when "pinned_forge_file" %>
+          <%= link_to "Pinned release README", readme_source %>
+        <% else %>
+          <%= link_to metadata.dig("readme", "source_kind") == "release_tree" ? "README source archive" : "Source README", readme_source %>
+        <% end %>
       <% end %>
       <% if @package.uuid && latest_registries&.one? && (registry = latest_registries.first.dig("registry", "uuid")) %>
         <%= link_to "Release #{latest} provenance", package_release_path(uuid: @package.uuid, registry: registry, version: latest), class: "underline" %>
@@ -144,15 +165,53 @@ using <%= @package.name %><% end %></code></pre>
       <%= link_to "Compare package", compare_path(left: @package.uuid) if @package.uuid %>
       <%= link_to "Search this package’s evidence", evidence_index_path(package: @package.uuid) if @package.uuid %>
     </div>
+    <% if (publisher = metadata["publisher_alias"]) %>
+      <p class="mt-3 text-sm text-gray-700">
+        Publisher name <%= link_to publisher["name"], publisher.dig("project", "source"), class: "underline" %>
+      </p>
+    <% end %>
+    <% if (archive = @package.selected_release_identity_conflict) %>
+      <p class="mt-3 text-sm text-gray-700">
+        The archive for release <%= archive.fetch("version") %> declares a different package UUID.
+        <%= link_to "Archived Project identity", package_release_path(uuid: @package.uuid, registry: archive.fetch("registry"),
+                    version: archive.fetch("version"), tree: archive.fetch("tree"), anchor: "release-project-identity"), class: "underline" %>
+      </p>
+    <% end %>
+    <% if (conflict = metadata["readme_source_conflict"]) %>
+      <details class="mt-3 text-sm text-gray-700">
+        <summary class="cursor-pointer">README source attribution</summary>
+        <% project = conflict.fetch("publisher_project") %>
+        <p class="mt-2">The checkout reached from the <%= link_to "catalog repository", conflict.dig("catalog_scope", "repository"), class: "underline" %>
+          declares <%= link_to project.fetch("name"), project.fetch("source"), class: "underline" %>
+          with UUID <code class="break-all"><%= project.fetch("uuid") %></code>.
+          Its <%= link_to "publisher README", conflict.dig("publisher_readme", "source"), class: "underline" %> describes that checkout.</p>
+        <% if conflict["readme_disposition"] == "checked_release" %>
+          <p class="mt-1">The README on this page comes from checked release <%= metadata.dig("readme", "version") %> for <%= @package.name %>.</p>
+        <% else %>
+          <p class="mt-1"><%= latest ? "A checked README for release #{latest} is unavailable." : "This package has no selected release." %></p>
+        <% end %>
+        <% if (archive = conflict["release_project_conflict"]) %>
+          <p class="mt-1">The checked release <%= archive.fetch("release") %> archive declares UUID
+            <code class="break-all"><%= archive.fetch("project_uuid") %></code> in its Project file.</p>
+        <% end %>
+      </details>
+    <% end %>
     <% if (documentation = metadata["documentation_evidence"]).present? %>
       <details class="mt-3 text-sm text-gray-700">
         <summary class="cursor-pointer">Documentation evidence</summary>
         <ul class="mt-2 space-y-2 break-words">
           <% documentation.each do |entry| %>
             <li>
+              <%= link_to entry["title"], entry["url"], class: "text-indigo-700 underline" %> ·
               <%= entry["version_context"].capitalize %>.<% if entry.key?("deployed_release") && entry["deployed_release"].nil? %> Exact deployed release unverified.<% end %>
               <%= link_to "README declaration", entry["attribution_line"] ? "#{entry['source']}#L#{entry['attribution_line']}" : entry["source"], class: "text-indigo-700 underline" %>
               · Checked <time datetime="<%= entry["observed_at"] %>"><%= entry["observed_at"].first(10) %></time>
+              <% if entry["response_sha256"] %>
+                <details>
+                  <summary class="cursor-pointer">Documentation response SHA-256</summary>
+                  <code class="break-all"><%= entry["response_sha256"] %></code>
+                </details>
+              <% end %>
             </li>
           <% end %>
         </ul>
@@ -169,6 +228,30 @@ using <%= @package.name %><% end %></code></pre>
         <% end %>
       </p>
     <% end %>
+    <% if (history = metadata["source_history"]).present? %>
+      <details class="mt-3 text-sm text-gray-700">
+        <summary class="cursor-pointer">Source history</summary>
+        <ul class="mt-2 space-y-2">
+          <% history.each do |entry| %>
+            <li class="break-words">
+              <% if entry["kind"] == "publisher_repository_move" %>
+                <%= link_to "Publisher’s move announcement", entry["source"], class: "text-indigo-700 underline" %>
+                · <%= entry["previous_repository"] %>
+              <% elsif entry["kind"] == "publisher_alternate_origin" %>
+                <%= link_to "Publisher’s alternate source announcement", entry["source"], class: "text-indigo-700 underline" %>
+                · Verified Git history for version <%= entry["version"] %>
+              <% else %>
+                <%= link_to "Historical Project UUID #{entry.dig('previous_project', 'uuid')}", entry.dig("previous_project", "source"),
+                            class: "text-indigo-700 underline" %>
+                · <%= link_to "Project UUID change", entry.dig("changed_project", "source"), class: "text-indigo-700 underline" %>
+              <% end %>
+              · <%= link_to(entry["kind"] == "publisher_alternate_origin" ? "Verified alternate Project" : "Verified destination Project",
+                            entry.dig("destination_project", "source"), class: "text-indigo-700 underline") %>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
   </div>
   <dl class="grid divide-y divide-gray-200 border-t border-gray-200 px-5 sm:px-7">
     <% values = {
@@ -180,8 +263,7 @@ using <%= @package.name %><% end %></code></pre>
       "Source release date" => release&.fetch("publishedAt", nil)&.first(10),
       "License evidence" => render("catalog/license_evidence", license: @package.license_evidence),
       "Forks" => forge["forkCount"],
-      "Build check" => build ? [build["version"], "Julia #{build["julia"]}", build["platform"]].compact.join(" · ") :
-                                ("Pending for #{metadata["latest_version"]}" if metadata["latest_version"]),
+      "Build check" => runtime_summary,
       "Build source tree" => build && (build["source_tree"] ? tag.code(build["source_tree"], class: "break-all") : "Unrecorded"),
       "Build source scope" => ({"version_only" => "Version-level observation", "tree_conflict" => "Different registry tree",
                                "exact_tree_matched" => "Selected registry tree"}[build_scope] if build),
@@ -217,7 +299,7 @@ using <%= @package.name %><% end %></code></pre>
     <% end %>
   <% end %>
 </section>
-<%= render "catalog/runtime_observations", observations: @package.runtime_observations, release_links: true %>
+<%= render "catalog/runtime_observations", observations: runtime_observations, release_links: true %>
 
 <% if stdlib && stdlib["symbols"].present? %>
   <section aria-labelledby="official-symbols" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 shadow-sm sm:px-7">
@@ -233,13 +315,17 @@ using <%= @package.name %><% end %></code></pre>
 <%= render "catalog/upstream_ci", observations: metadata.fetch("upstream_ci", []).select { |entry| entry["version"] == metadata["latest_version"] } %>
 <% if (community = metadata["community_links"]).present? %>
   <section aria-labelledby="community-links" class="my-6 rounded-xl border border-gray-200 bg-white px-5 py-5 shadow-sm sm:px-7">
-    <h2 id="community-links" class="text-lg font-semibold text-gray-900">Talks, announcements, and papers</h2>
+    <h2 id="community-links" class="text-lg font-semibold text-gray-900">Community resources</h2>
     <ul class="mt-3 space-y-3">
       <% community.each do |reference| %>
         <li>
           <%= link_to reference["title"], reference["url"], class: "text-indigo-700 underline" %>
           <p class="mt-1 text-sm text-gray-700"><%= reference["kind"] %> · <%= reference["author"] %> ·
             <time datetime="<%= reference['date'] %>"><%= reference["date"] %></time></p>
+          <% evidence = reference["evidence"] %>
+          <% if evidence.is_a?(Hash) && evidence["accepted_answer"] %>
+            <p class="mt-1 text-sm text-gray-700">Accepted community answer · <%= evidence["note"] %></p>
+          <% end %>
           <% if reference["scope"] == "project_publication" %>
             <p class="mt-1 text-sm text-gray-700">
               <%= reference.fetch("journal") %> · DOI <%= reference.fetch("doi") %> · Project publication
@@ -274,6 +360,39 @@ using <%= @package.name %><% end %></code></pre>
         <li><%= topic %><%= " (low confidence)" if low_confidence %></li>
       <% end %>
     </ul>
+    <% topics_with_sources = evidence.flat_map { |label| Array.wrap(label.catalog_evidence) }.uniq.select do |claim|
+         claim["method"].in?(%w[reviewed_release_purpose exact_current_unregistered_readme_review]) &&
+           claim["source"].to_s.start_with?("https://", "urn:git:tree:")
+       end %>
+    <% if topics_with_sources.any? %>
+      <details class="mt-3 text-sm text-gray-700">
+        <summary class="cursor-pointer">Topic sources</summary>
+        <ul class="mt-2 space-y-1">
+          <% topics_with_sources.each do |claim| %>
+            <% lines = claim.dig("evidence", "lines") || [claim["line"]].compact %>
+            <li>
+              <% if claim["source"].start_with?("https://") %>
+                <%= link_to claim["subcategory"], claim["source"], class: "text-indigo-700 underline" %>
+              <% else %>
+                <%= claim["subcategory"] %> · Checked local release <%= claim.dig("evidence", "version") %>
+                · <code class="break-all"><%= claim.dig("evidence", "path") %></code>
+              <% end %>
+              <% if lines.any? %> · <%= lines.uniq.one? ? "line #{lines.first}" : "lines #{lines.join('–')}" %><% end %>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+    <% if (shared_sources = metadata.dig("description_evidence", "sources")).present? %>
+      <details id="description-sources" class="mt-3 text-sm text-gray-700">
+        <summary class="cursor-pointer">Shared description and topic sources</summary>
+        <ul class="mt-2 space-y-1 break-all">
+          <% shared_sources.each do |url| %>
+            <li><%= link_to url, url, class: "text-indigo-700 underline" %></li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
   </section>
 <% elsif metadata.dig("label_review", "state") == "insufficient_evidence" %>
   <p class="my-6 text-sm text-gray-700">Available package evidence did not establish a topic.</p>

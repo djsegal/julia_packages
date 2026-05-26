@@ -1,0 +1,32 @@
+id	task	expected	query
+scc-intent	strongly_connected_groups	Graphs	List groups of mutually reachable vertices in a directed network
+scc-method	strongly_connected_groups	Graphs	Find strongly connected components in a directed graph
+scc-other-words	strongly_connected_groups	Graphs	Group directed graph nodes that can reach one another in both directions
+scc-weak	unsupported	-	Find weakly connected components in a directed graph
+scc-order	unsupported	-	Find strongly connected components in a directed graph in guaranteed sorted order
+pagerank-intent	incoming_link_pagerank	Graphs	Score the importance of vertices using incoming link structure
+pagerank-method	incoming_link_pagerank	Graphs	Compute PageRank centrality of nodes in a directed graph
+pagerank-controls	incoming_link_pagerank	Graphs	Calculate page rank scores with an adjustable damping factor for a directed graph
+pagerank-negative	unsupported	-	Compute approximate weighted PageRank on a GPU with a guaranteed error bound
+weighted-intent	weighted_directed_shortest_path	Graphs	Compute shortest paths on a directed graph with positive edge weights
+weighted-method	weighted_directed_shortest_path	Graphs	Run Dijkstra on a directed graph using a matrix of edge costs
+weighted-negative	unsupported	-	Run Dijkstra on a directed graph with negative edge weights
+weighted-orientation	unsupported	-	Find shortest paths in a directed graph with time-dependent edge weights and turn restrictions
+pivot-intent	pivot_measurements_wide	DataFrames	Turn repeated measurements into a table with one column per measurement name
+pivot-method	pivot_measurements_wide	DataFrames	Pivot a long table wider using a name column and a value column
+pivot-other-words	pivot_measurements_wide	DataFrames	Unstack long-format measurement rows into columns by measurement type
+pivot-negative	unsupported	-	Pivot a long table wider without allocating any new column data and preserve all duplicate cells
+csv-intent	csv_row_iteration	CSV	Iterate CSV records by row without eagerly allocating all data columns
+csv-method	csv_row_iteration	CSV	Read delimited rows with Julia CSV.Rows and explicitly typed values
+csv-zero-memory	unsupported	-	Process a large delimited file row by row with bounded memory
+csv-no-index	unsupported	-	Read CSV rows without scanning or indexing the whole file first
+css-intent	css_select_html	Cascadia	Find elements nested inside a document using CSS selectors
+css-method	css_select_html	Cascadia	Match CSS selectors over an HTML tree from Gumbo
+css-browser	unsupported	-	Use CSS selectors to find HTML elements rendered after executing browser JavaScript
+netcdf-intent	netcdf_cf_calendar	NCDatasets,CFTime	Read a NetCDF time coordinate into dates with a non-Gregorian calendar
+netcdf-method	netcdf_cf_calendar	NCDatasets,CFTime	Read a CF NetCDF date variable using a no-leap or 360-day calendar
+netcdf-negative	unsupported	-	Convert NetCDF 360-day calendar timestamps to timezone-aware Gregorian dates with leap seconds
+identity-graphs	identity	Graphs	Graphs.jl
+identity-csv	identity	CSV	CSV.jl
+symbol-graphs	identity	Graphs	Graphs.strongly_connected_components
+symbol-dataframes	identity	DataFrames	DataFrames.unstack

@@ -1,0 +1,208 @@
+{
+  "catalog": "5547cc26b9fe7fdabac880c630a796b1fd149a6028c325f44eb7d9ccb3213d06",
+  "graphs": {
+    "schema_version": 1,
+    "sha256": {
+      "Project.toml": "248790506676c8ed79faab21486c1dc7aaae473b7b36aa05653389864d23aedf",
+      "Manifest.toml": "d922c38137168aa6bfeaba935bc8aaedbdedfb862893905c1db396cb74d611dc",
+      "example.jl": "caf3eb7c2c1e5a52ee4ce0cad888288036c0e3862220bc229992d8030b0036a9"
+    }
+  },
+  "shared_editorial": [
+    {
+      "uuid": "6ca25ce5-f639-4b46-9364-e32404ca816c",
+      "url": "/p/pomdpplanning",
+      "sources": 2,
+      "purpose_pairs": 3
+    },
+    {
+      "uuid": "27e3c115-2cb8-4114-b7a5-cd9f011f9dcc",
+      "url": "/p/land",
+      "sources": 2,
+      "purpose_pairs": 2
+    },
+    {
+      "uuid": "9db8db45-ac04-4753-8435-25c586396b60",
+      "url": "/p/aap",
+      "sources": 2,
+      "purpose_pairs": 2
+    },
+    {
+      "uuid": "e2fd98e1-8944-4cb7-af03-22b3491197c7",
+      "url": "/p/codegov",
+      "sources": 2,
+      "purpose_pairs": 1
+    },
+    {
+      "uuid": "1b08a953-4be3-4667-9a23-9f9a349d54fd",
+      "url": "/p/fullcalendarcomponent",
+      "sources": 2,
+      "purpose_pairs": 2
+    },
+    {
+      "uuid": "8a50e92e-71b7-49a6-8598-9a335a7d1ce8",
+      "url": "/p/multidimensionalclustering",
+      "sources": 2,
+      "purpose_pairs": 3
+    },
+    {
+      "uuid": "40ae95f3-0455-409b-a0fb-071cca222575",
+      "url": "/p/sirs",
+      "sources": 2,
+      "purpose_pairs": 2
+    }
+  ],
+  "searches": [
+    {
+      "query": "Treat two errors as correlated because they depend on a shared measurement",
+      "packages_ms": 165.91,
+      "packages": [
+        "Measurements",
+        "CensoredDemand",
+        "CoherentSearch",
+        "EcoDists",
+        "TSAnalytics"
+      ],
+      "packages_reviewed": 0,
+      "passages_ms": 89.89,
+      "passages": [
+        "Measurements",
+        "Measurements",
+        "CensoredDemand"
+      ],
+      "passages_reviewed": 0
+    },
+    {
+      "query": "Read columnar IPC files written in another language",
+      "packages_ms": 86.9,
+      "packages": [
+        "VisualGeometryToolkitIO"
+      ],
+      "packages_reviewed": 0,
+      "passages_ms": 43.95,
+      "passages": [
+        "VisualGeometryToolkitIO"
+      ],
+      "passages_reviewed": 0
+    },
+    {
+      "query": "Recover a hidden shared uncertainty without specifying measurements or errors",
+      "packages_ms": 93.55,
+      "packages": [],
+      "packages_reviewed": 0,
+      "passages_ms": 58.45,
+      "passages": [],
+      "passages_reviewed": 0
+    },
+    {
+      "query": "HydroPowerModels",
+      "packages_ms": 11.6,
+      "packages": [
+        "HydroPowerModels",
+        "HydroPowerModels"
+      ],
+      "packages_reviewed": 0,
+      "uuid_and_route": [
+        [
+          "1bf2e10f-7293-4f36-bafb-f7584ca75eae",
+          "/p/hydropowermodels"
+        ],
+        [
+          "baadc3fc-4b32-11e9-110e-59741390feb0",
+          "/p/hydropowermodels-281ef936-5820-4ba7-b5c6-c7c1daf974dd"
+        ]
+      ],
+      "passages_ms": 25.86,
+      "passages": [
+        "DecisionRules",
+        "DecisionRules"
+      ],
+      "passages_reviewed": 0
+    },
+    {
+      "query": "CSV.jl",
+      "packages_ms": 4.23,
+      "packages": [
+        "CSV",
+        "CSV"
+      ],
+      "packages_reviewed": 0,
+      "passages_ms": 14.52,
+      "passages": [
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV",
+        "CSV"
+      ],
+      "passages_reviewed": 0
+    },
+    {
+      "query": "LinearAlgebra.dot",
+      "packages_ms": 26.88,
+      "packages": [
+        "LinearAlgebra",
+        "MutableArithmetics",
+        "AbstractMultiscaleTransforms",
+        "LatticeDiracOperators",
+        "AbstractPDEInterfaces"
+      ],
+      "packages_reviewed": 0,
+      "passages_ms": 17.47,
+      "passages": [
+        "LinearAlgebra",
+        "TensorTrains",
+        "BPosits",
+        "AngularMomentumAlgebra",
+        "AlgebraicSolvers"
+      ],
+      "passages_reviewed": 0
+    },
+    {
+      "query": "route_leg_data",
+      "packages_ms": 253.95,
+      "packages": [
+        "RouteSlopeDistance",
+        "RouteMap",
+        "Logjam",
+        "LongPort",
+        "LongBridge"
+      ],
+      "packages_reviewed": 0,
+      "passages_ms": 9.08,
+      "passages": [
+        "RouteSlopeDistance",
+        "RouteSlopeDistance",
+        "RouteSlopeDistance",
+        "RouteSlopeDistance",
+        "RouteSlopeDistance"
+      ],
+      "passages_reviewed": 0
+    }
+  ],
+  "compatibility_routes": [
+    "/",
+    "/packages",
+    "/trending",
+    "/users",
+    "/categories",
+    "/c/mathematics",
+    "/c/probability-statistics",
+    "/p/argus",
+    "/p/graphs",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/llms.txt"
+  ],
+  "bare_tree_passage": {
+    "uuid": "042156b7-ffc6-4e52-80f3-70a9c31dd28f",
+    "registry": "23338594-aafe-5451-b93e-139f81909106",
+    "version": "0.2.3",
+    "tree": "8ea98f8e65e9cf24d9a9e200cf0d14bee8d8890a",
+    "blob": "f6b355f181ae50e54184d34267a32ac162f6d536",
+    "path": "README.md",
+    "source_scope": "exact_bare_tree"
+  },
+  "coverage_mcp_matches": true,
+  "snapshot_and_bulk_match": true
+}

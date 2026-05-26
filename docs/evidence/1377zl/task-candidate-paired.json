@@ -1,0 +1,947 @@
+{
+  "summary": {
+    "catalog": "e5f9a50285d64a1a443bdccf5b744edc847ddcd2d37a2040516d032244f480f4",
+    "positive": 31,
+    "workflow_package_hits": 27,
+    "workflow_evidence_hits": 27,
+    "identity_package_hits": 4,
+    "known_candidate_package_top_five": 31,
+    "known_candidate_evidence_top_five": 31,
+    "pinned_runtime_hits": 0,
+    "unsupported_reviewed_rows": 0,
+    "package_median_ms": 18.069,
+    "evidence_median_ms": 7.022
+  },
+  "results": [
+    {
+      "task": "arrow_columnar_exchange",
+      "query": "Apache Arrow cross language columnar interchange",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "Arrow"
+      ],
+      "evidence_names": [
+        "Arrow",
+        "Arrow",
+        "Arrow"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 3,
+      "package_ms": 28.253,
+      "evidence_ms": 7.009
+    },
+    {
+      "task": "arrow_columnar_exchange",
+      "query": "read a file produced by Python pyarrow",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "Arrow",
+        "Innovate",
+        "TIMES"
+      ],
+      "evidence_names": [
+        "Arrow",
+        "Arrow",
+        "Arrow"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 3,
+      "package_ms": 18.084,
+      "evidence_ms": 10.923
+    },
+    {
+      "task": "arrow_columnar_exchange",
+      "query": "load an Arrow IPC file as a Tables source",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "Arrow",
+        "tlang",
+        "FeatherFiles",
+        "Velogames",
+        "WendaoArrow"
+      ],
+      "evidence_names": [
+        "Arrow",
+        "Arrow",
+        "Arrow"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 3,
+      "package_ms": 18.595,
+      "evidence_ms": 5.697
+    },
+    {
+      "task": "welch_power_density",
+      "query": "welch estimate power spectrum for a signal",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "DSP",
+        "LPVSpectral",
+        "PeakFrequency",
+        "StructuralVibration",
+        "MilliHertzQML",
+        "StochasticProcesses"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 16.027,
+      "evidence_ms": 7.035
+    },
+    {
+      "task": "welch_power_density",
+      "query": "power density of a sampled time signal with overlapping windows",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "DSP",
+        "Briareus"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 19.059,
+      "evidence_ms": 14.228
+    },
+    {
+      "task": "welch_power_density",
+      "query": "estimate power spectral density using Welch segments",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "DSP",
+        "MacroEconometricModels",
+        "StreamingInference"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 31.443,
+      "evidence_ms": 7.115
+    },
+    {
+      "task": "read_nifti_volume",
+      "query": "load a NIfTI MRI volume",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [
+        "NIfTI",
+        "MedImages",
+        "NeuroFormats",
+        "MRIRealign",
+        "MedicalImageRegistration",
+        "MedEye3d"
+      ],
+      "evidence_names": [
+        "NIfTI",
+        "NIfTI"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 16.21,
+      "evidence_ms": 8.067
+    },
+    {
+      "task": "read_nifti_volume",
+      "query": "read a gzipped nii.gz file into Julia",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [
+        "NIfTI"
+      ],
+      "evidence_names": [
+        "NIfTI",
+        "NIfTI"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 26.505,
+      "evidence_ms": 5.805
+    },
+    {
+      "task": "read_nifti_volume",
+      "query": "memory map an uncompressed NIfTI file",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [
+        "NIfTI"
+      ],
+      "evidence_names": [
+        "NIfTI",
+        "NIfTI"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 14.821,
+      "evidence_ms": 7.281
+    },
+    {
+      "task": "read_geotiff_raster",
+      "query": "read georeferenced raster GeoTIFF",
+      "accept": [
+        "Rasters",
+        "ArchGDAL"
+      ],
+      "package_names": [
+        "Rasters",
+        "TIFFDatasets",
+        "ChunkManifests",
+        "AutoRIFTApp"
+      ],
+      "evidence_names": [
+        "Rasters",
+        "Rasters"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 1,
+      "package_ms": 20.793,
+      "evidence_ms": 9.029
+    },
+    {
+      "task": "read_geotiff_raster",
+      "query": "open a geospatial TIFF with named spatial coordinates",
+      "accept": [
+        "Rasters",
+        "ArchGDAL"
+      ],
+      "package_names": [
+        "Rasters"
+      ],
+      "evidence_names": [
+        "Rasters",
+        "Rasters"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 1,
+      "package_ms": 16.773,
+      "evidence_ms": 12.664
+    },
+    {
+      "task": "read_geotiff_raster",
+      "query": "load a GeoTIFF using the Rasters GDAL backend",
+      "accept": [
+        "Rasters",
+        "ArchGDAL"
+      ],
+      "package_names": [
+        "Circuitscape",
+        "ArchGDAL",
+        "TIFFDatasets",
+        "Rasters"
+      ],
+      "evidence_names": [
+        "Rasters",
+        "Rasters"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 1,
+      "package_ms": 46.779,
+      "evidence_ms": 16.522
+    },
+    {
+      "task": "symbolic_derivative_simplification",
+      "query": "build and simplify symbolic derivative expressions",
+      "accept": [
+        "Symbolics"
+      ],
+      "package_names": [
+        "Symbolics",
+        "PlanckFunctions",
+        "SymKit",
+        "R3Derivation",
+        "Symbolica",
+        "QAlgebra",
+        "ModelingToolkitCourse",
+        "SimilaritySolver",
+        "StencilCalculus",
+        "Equations",
+        "PartedArrays",
+        "StencilCore",
+        "XAct",
+        "JenaAtomicCalculator",
+        "FastDifferentiation",
+        "FormaGPCore",
+        "MimiGIVE",
+        "BitmapMaps",
+        "QuantumAlgebra",
+        "MassSpecChemicals"
+      ],
+      "evidence_names": [
+        "Symbolics",
+        "Symbolics"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 20.322,
+      "evidence_ms": 6.331
+    },
+    {
+      "task": "symbolic_derivative_simplification",
+      "query": "use a simplify keyword on a symbolic derivative",
+      "accept": [
+        "Symbolics"
+      ],
+      "package_names": [
+        "Symbolics",
+        "LUSE_ENGR701_704_NumericalMethods",
+        "TimeseriesUtilities",
+        "Covariant",
+        "TelemetryAnalysis",
+        "FastDifferentiation",
+        "MassSpecChemicals",
+        "DBnomics",
+        "RSSN",
+        "MimiGIVE",
+        "BitmapMaps",
+        "DuckQuery"
+      ],
+      "evidence_names": [
+        "Symbolics",
+        "Symbolics"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 17.514,
+      "evidence_ms": 24.785
+    },
+    {
+      "task": "symbolic_derivative_simplification",
+      "query": "expand a derivative of a symbolic expression",
+      "accept": [
+        "Symbolics"
+      ],
+      "package_names": [
+        "Symbolics",
+        "Symbolica",
+        "PracticalProbability",
+        "MOSSQuantumDemoGates",
+        "SymbolicArrays",
+        "MySRCore",
+        "SymbolicUncertainties",
+        "SymJ",
+        "R3Derivation",
+        "Tullio",
+        "AIMORAFormats",
+        "Symata",
+        "StanBlocks",
+        "DtCalc",
+        "MomentClosure",
+        "Zernike",
+        "ThetaL",
+        "JuliassicPark",
+        "TensorLatticeLab",
+        "ArrayTools"
+      ],
+      "evidence_names": [
+        "Symbolics",
+        "Symbolics"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 18.054,
+      "evidence_ms": 5.832
+    },
+    {
+      "task": "correlated_uncertainty_propagation",
+      "query": "propagate uncertainties through arithmetic with correlated values",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "Measurements"
+      ],
+      "evidence_names": [
+        "Measurements",
+        "Measurements"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 15.731,
+      "evidence_ms": 5.195
+    },
+    {
+      "task": "correlated_uncertainty_propagation",
+      "query": "error bar propagation for calculations with shared inputs",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "Measurements",
+        "RadioSep",
+        "QCDMeasurements",
+        "SurvivorModel",
+        "OdinJuliaAnalysis",
+        "SatelliteSim"
+      ],
+      "evidence_names": [
+        "Measurements",
+        "Measurements"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 20.382,
+      "evidence_ms": 6.27
+    },
+    {
+      "task": "correlated_uncertainty_propagation",
+      "query": "cancel uncertainty when dividing a measurement by itself",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "Measurements",
+        "GEMSPaper"
+      ],
+      "evidence_names": [
+        "Measurements",
+        "Measurements"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 16.659,
+      "evidence_ms": 6.846
+    },
+    {
+      "task": "weighted_shortest_paths",
+      "query": "shortest routes in an undirected weighted graph",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs"
+      ],
+      "package_names": [
+        "Graphs"
+      ],
+      "evidence_names": [
+        "Graphs",
+        "Graphs"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 14.678,
+      "evidence_ms": 5.541
+    },
+    {
+      "task": "weighted_shortest_paths",
+      "query": "find a shortest path using Dijkstra weights",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs"
+      ],
+      "package_names": [
+        "Graphs",
+        "AStarGridSearch",
+        "MetaGraphs",
+        "QuNet",
+        "OpenSourceRoutingMachine",
+        "RDF",
+        "solver"
+      ],
+      "evidence_names": [
+        "Graphs",
+        "Graphs"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 31.447,
+      "evidence_ms": 17.743
+    },
+    {
+      "task": "weighted_shortest_paths",
+      "query": "compute graph distances from an explicit weights matrix",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs"
+      ],
+      "package_names": [
+        "Graphs",
+        "HaplotypeNetworks",
+        "Platypus",
+        "SimilaritySearch",
+        "ERGMRank",
+        "SMLMClustering",
+        "CategoricalDecisionAnalysis",
+        "ERGM",
+        "SparseReconstructionToolkit",
+        "PortugalINE",
+        "ObjectSim"
+      ],
+      "evidence_names": [
+        "Graphs",
+        "Graphs"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 35.511,
+      "evidence_ms": 7.086
+    },
+    {
+      "task": "bibtex_exchange",
+      "query": "read bibliographic references from a BibTeX file",
+      "accept": [
+        "Bibliography",
+        "BibParser"
+      ],
+      "package_names": [
+        "Bibliography",
+        "Healpix"
+      ],
+      "evidence_names": [
+        "Bibliography",
+        "Bibliography"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 17.405,
+      "evidence_ms": 5.311
+    },
+    {
+      "task": "bibtex_exchange",
+      "query": "import a citation database in BibTeX format",
+      "accept": [
+        "Bibliography",
+        "BibParser"
+      ],
+      "package_names": [
+        "Bibliography",
+        "MicroSUS",
+        "MissingPatterns",
+        "QUBO",
+        "DeBRief",
+        "Glenn",
+        "ChemistryLab"
+      ],
+      "evidence_names": [
+        "Bibliography",
+        "Bibliography"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 15.977,
+      "evidence_ms": 6.621
+    },
+    {
+      "task": "bibtex_exchange",
+      "query": "parse BibTeX references from a string",
+      "accept": [
+        "Bibliography",
+        "BibParser"
+      ],
+      "package_names": [
+        "Bibliography",
+        "AcademicCV",
+        "LinkedData",
+        "BMOPFTools",
+        "MilliHertzBase",
+        "SpinningBlackHoles",
+        "MacroEnergy",
+        "HybridKinetics",
+        "ChemistryLab",
+        "MicroSUS"
+      ],
+      "evidence_names": [
+        "Bibliography",
+        "Bibliography"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 22.977,
+      "evidence_ms": 5.059
+    },
+    {
+      "task": "matrix_free_eigenvalues",
+      "query": "largest eigenvalues of a sparse matrix without materializing dense arrays",
+      "accept": [
+        "KrylovKit",
+        "Arpack",
+        "ArnoldiMethod"
+      ],
+      "package_names": [
+        "KrylovKit"
+      ],
+      "evidence_names": [
+        "KrylovKit",
+        "KrylovKit"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 17.022,
+      "evidence_ms": 6.199
+    },
+    {
+      "task": "matrix_free_eigenvalues",
+      "query": "matrix free eigensolver with a linear operator",
+      "accept": [
+        "KrylovKit",
+        "LinearMaps",
+        "Arpack"
+      ],
+      "package_names": [
+        "KrylovKit",
+        "SuperfluidDynamics",
+        "DBF",
+        "EVC_DFT",
+        "DynamicalCorrelators",
+        "TeneT",
+        "TriShellFiniteElement",
+        "QuadShellFiniteElement"
+      ],
+      "evidence_names": [
+        "KrylovKit",
+        "KrylovKit"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 17.708,
+      "evidence_ms": 4.775
+    },
+    {
+      "task": "matrix_free_eigenvalues",
+      "query": "largest magnitude eigenvalues when a callable applies the operator",
+      "accept": [
+        "KrylovKit",
+        "Arpack"
+      ],
+      "package_names": [
+        "KrylovKit",
+        "Floquet"
+      ],
+      "evidence_names": [
+        "KrylovKit",
+        "KrylovKit"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 13.805,
+      "evidence_ms": 5.213
+    },
+    {
+      "task": "unsupported-arrow",
+      "query": "read encrypted Arrow IPC with the password inferred from column types",
+      "accept": [],
+      "package_names": [
+        "Arrow"
+      ],
+      "evidence_names": [
+        "Arrow"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 23.092,
+      "evidence_ms": 9.801
+    },
+    {
+      "task": "unsupported-welch",
+      "query": "Welch power spectrum with unknown sampling records automatically recovered",
+      "accept": [],
+      "package_names": [
+        "DSP"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 17.507,
+      "evidence_ms": 6.466
+    },
+    {
+      "task": "unsupported-nifti",
+      "query": "restore patient acquisition parameters from a corrupted NIfTI file without metadata",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 25.337,
+      "evidence_ms": 15.734
+    },
+    {
+      "task": "unsupported-raster",
+      "query": "GeoTIFF worldwide coordinate recovery without georeferencing information",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 17.939,
+      "evidence_ms": 10.671
+    },
+    {
+      "task": "unsupported-symbolics",
+      "query": "prove two arbitrary Julia programs equivalent through symbolic differentiation",
+      "accept": [],
+      "package_names": [
+        "ContACT"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 28.164,
+      "evidence_ms": 20.288
+    },
+    {
+      "task": "unsupported-measurements",
+      "query": "infer hidden correlation between independent measurements without observations",
+      "accept": [],
+      "package_names": [
+        "DVIUCI",
+        "DynamicalCorrelators",
+        "LatticeMatrices"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 30.958,
+      "evidence_ms": 17.894
+    },
+    {
+      "task": "unsupported-graphs",
+      "query": "Dijkstra graphs with arbitrary negative weights and a negative cycle",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 20.301,
+      "evidence_ms": 12.918
+    },
+    {
+      "task": "unsupported-bibliography",
+      "query": "BibTeX parser that verifies all published results using the title alone",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 30.758,
+      "evidence_ms": 24.138
+    },
+    {
+      "task": "unsupported-eigenvalues",
+      "query": "matrix free algorithm guaranteeing every exact eigenvalue with one operator evaluation",
+      "accept": [],
+      "package_names": [
+        "HubbardAtom"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 19.739,
+      "evidence_ms": 8.877
+    },
+    {
+      "task": "identity-arrow",
+      "query": "Arrow.jl",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "Arrow"
+      ],
+      "evidence_names": [
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow",
+        "Arrow"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 2.846,
+      "evidence_ms": 4.805
+    },
+    {
+      "task": "identity-dsp",
+      "query": "DSP.jl",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "DSP",
+        "DSP"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP",
+        "DSP",
+        "DSP",
+        "DSP",
+        "DSP",
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 2.551,
+      "evidence_ms": 3.785
+    },
+    {
+      "task": "identity-nifti",
+      "query": "NIfTI.jl",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [
+        "NIfTI"
+      ],
+      "evidence_names": [
+        "NIfTI",
+        "NIfTI"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 2.37,
+      "evidence_ms": 3.028
+    },
+    {
+      "task": "identity-measurements",
+      "query": "Measurements.jl",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "Measurements"
+      ],
+      "evidence_names": [
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements",
+        "Measurements"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 3.064,
+      "evidence_ms": 5.948
+    }
+  ]
+}

@@ -1,0 +1,853 @@
+{
+  "summary": {
+    "catalog": "e5f9a50285d64a1a443bdccf5b744edc847ddcd2d37a2040516d032244f480f4",
+    "positive": 22,
+    "known_candidate_package_top_five": 17,
+    "known_candidate_evidence_top_five": 17,
+    "pinned_runtime_hits": 1,
+    "unsupported_reviewed_rows": 0,
+    "package_median_ms": 23.915,
+    "evidence_median_ms": 12.462
+  },
+  "results": [
+    {
+      "task": "columnar-io",
+      "query": "Apache Arrow cross language columnar interchange",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "Arrow"
+      ],
+      "evidence_names": [
+        "Arrow",
+        "Arrow"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 20.529,
+      "evidence_ms": 9.49
+    },
+    {
+      "task": "columnar-io",
+      "query": "read a file produced by Python pyarrow",
+      "accept": [
+        "Arrow"
+      ],
+      "package_names": [
+        "VisualGeometryToolkitFeatures",
+        "Arrow",
+        "Imbalance",
+        "Luximm",
+        "LegibleC",
+        "Literate",
+        "RELOG",
+        "ASDF",
+        "DearDiary",
+        "DIVAnd",
+        "Innovate",
+        "TIMES"
+      ],
+      "evidence_names": [
+        "VisualGeometryToolkitFeatures",
+        "Arrow",
+        "Imbalance",
+        "Luximm",
+        "Imbalance",
+        "Arrow",
+        "LegibleC",
+        "Literate",
+        "RELOG",
+        "ASDF",
+        "DearDiary",
+        "DIVAnd",
+        "Literate"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 1,
+      "package_ms": 22.905,
+      "evidence_ms": 12.025
+    },
+    {
+      "task": "compressed-parquet",
+      "query": "read parquet datasets from a directory",
+      "accept": [
+        "Parquet",
+        "Parquet2",
+        "DuckDB"
+      ],
+      "package_names": [
+        "Parquet",
+        "Parquet2",
+        "ReefGuide",
+        "MotorTemperatureSciML",
+        "AbstractStores",
+        "CensoBR",
+        "PudlData",
+        "TextSearchApp"
+      ],
+      "evidence_names": [
+        "Parquet",
+        "Parquet2",
+        "Parquet2",
+        "ReefGuide",
+        "Parquet2"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 22.516,
+      "evidence_ms": 8.435
+    },
+    {
+      "task": "hdf",
+      "query": "read HDF5 scientific array files",
+      "accept": [
+        "HDF5"
+      ],
+      "package_names": [
+        "HDF5",
+        "RawArray",
+        "MRITestData",
+        "AstroCloudy",
+        "GMLDatasets",
+        "Aegis",
+        "GlobalEnergyGIS",
+        "FFNOInversion",
+        "MedEye3d",
+        "WormWeaver"
+      ],
+      "evidence_names": [
+        "HDF5",
+        "HDF5",
+        "HDF5",
+        "HDF5",
+        "HDF5"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 55.136,
+      "evidence_ms": 34.538
+    },
+    {
+      "task": "nifti",
+      "query": "load a NIfTI MRI volume",
+      "accept": [
+        "NIfTI"
+      ],
+      "package_names": [
+        "NIfTI",
+        "MedImages",
+        "NeuroFormats",
+        "MRIRealign",
+        "MedicalImageRegistration",
+        "MedEye3d"
+      ],
+      "evidence_names": [
+        "NIfTI",
+        "NIfTI",
+        "NIfTI",
+        "NIfTI",
+        "NIfTI",
+        "NIfTI",
+        "NIfTI"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 18.515,
+      "evidence_ms": 7.719
+    },
+    {
+      "task": "spectral",
+      "query": "welch estimate power spectrum for a signal",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "DSP",
+        "LPVSpectral",
+        "PeakFrequency",
+        "StructuralVibration",
+        "MilliHertzQML",
+        "StochasticProcesses"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 17.872,
+      "evidence_ms": 6.998
+    },
+    {
+      "task": "spectral",
+      "query": "power density of a sampled time signal with overlapping windows",
+      "accept": [
+        "DSP"
+      ],
+      "package_names": [
+        "DSP",
+        "Briareus"
+      ],
+      "evidence_names": [
+        "DSP",
+        "DSP"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 16.626,
+      "evidence_ms": 7.306
+    },
+    {
+      "task": "coordinates",
+      "query": "convert geographic coordinates between projections",
+      "accept": [
+        "Proj",
+        "ArchGDAL"
+      ],
+      "package_names": [
+        "Modland",
+        "ArchGDAL",
+        "PowerPlots",
+        "GeometryOps",
+        "GeophysicalModelGenerator",
+        "CoordinateConverterGK",
+        "RemoteS",
+        "SyntheticGrids",
+        "ClimateTools",
+        "GeoMakie",
+        "MeshArrays",
+        "MissingLinks",
+        "S2Geography",
+        "Rasters",
+        "EcoSISTEM",
+        "KemenySolver",
+        "ItaBOLValidator",
+        "Turf",
+        "BMOPFTools",
+        "GeoArrays"
+      ],
+      "evidence_names": [
+        "Modland",
+        "ArchGDAL",
+        "ArchGDAL",
+        "PowerPlots",
+        "GeometryOps",
+        "GeophysicalModelGenerator",
+        "CoordinateConverterGK",
+        "ArchGDAL",
+        "RemoteS",
+        "SyntheticGrids",
+        "ClimateTools",
+        "PowerPlots",
+        "GeoMakie",
+        "GeophysicalModelGenerator",
+        "CoordinateConverterGK",
+        "MeshArrays",
+        "CoordinateConverterGK",
+        "CoordinateConverterGK",
+        "GeophysicalModelGenerator",
+        "GeophysicalModelGenerator"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 40.069,
+      "evidence_ms": 12.524
+    },
+    {
+      "task": "georaster",
+      "query": "read georeferenced raster GeoTIFF",
+      "accept": [
+        "Rasters",
+        "ArchGDAL",
+        "GeoTIFF"
+      ],
+      "package_names": [
+        "TIFFDatasets",
+        "ChunkManifests",
+        "AutoRIFTApp"
+      ],
+      "evidence_names": [
+        "TIFFDatasets",
+        "TIFFDatasets"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 19.37,
+      "evidence_ms": 8.488
+    },
+    {
+      "task": "symbolic",
+      "query": "algebraically simplify an expression before compilation",
+      "accept": [
+        "Symbolics",
+        "SymbolicUtils",
+        "SymPy",
+        "SymbolicRegression"
+      ],
+      "package_names": [
+        "OperatorAlgebra",
+        "SymbolicGA",
+        "ControlSystemsMTK",
+        "UlmBLAS",
+        "QuantumSymbolics",
+        "Reduce",
+        "Quaternionic",
+        "Metatheory",
+        "GeometricAlgebra",
+        "CliffordAlgebras",
+        "InformationInequalities",
+        "QuantumAlgebra",
+        "Symbolics",
+        "ModelOrderReduction",
+        "TensorOperations",
+        "StencilCalculus",
+        "ModelingToolkitCourse",
+        "Symbolica",
+        "FastDifferentiation",
+        "StencilCore"
+      ],
+      "evidence_names": [
+        "OperatorAlgebra",
+        "SymbolicGA",
+        "ControlSystemsMTK",
+        "UlmBLAS",
+        "QuantumSymbolics",
+        "Reduce",
+        "Quaternionic",
+        "Metatheory",
+        "GeometricAlgebra",
+        "CliffordAlgebras",
+        "InformationInequalities",
+        "GeometricAlgebra",
+        "QuantumAlgebra",
+        "Symbolics",
+        "ModelOrderReduction",
+        "Reduce",
+        "TensorOperations",
+        "MultiplesOfPi",
+        "Finch",
+        "DAE"
+      ],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 40.345,
+      "evidence_ms": 15.948
+    },
+    {
+      "task": "symbolic",
+      "query": "build and simplify symbolic derivative expressions",
+      "accept": [
+        "Symbolics",
+        "SymbolicUtils",
+        "SymPy"
+      ],
+      "package_names": [
+        "PlanckFunctions",
+        "Symbolics",
+        "MathOptSymbolicAD",
+        "QuantizedSystemSolver",
+        "ODEParameterEstimation",
+        "MomentClosure",
+        "SymbolicNeuralNetworks",
+        "Calculus",
+        "XGrad",
+        "EnzymeRates",
+        "TensND",
+        "PDEBase",
+        "Pinax",
+        "FastDifferentiation",
+        "MethodOfLines",
+        "SymKit",
+        "R3Derivation",
+        "Symbolica",
+        "QAlgebra",
+        "ModelingToolkitCourse"
+      ],
+      "evidence_names": [
+        "PlanckFunctions",
+        "Symbolics",
+        "MathOptSymbolicAD",
+        "QuantizedSystemSolver",
+        "Symbolics",
+        "ODEParameterEstimation",
+        "MathOptSymbolicAD",
+        "MathOptSymbolicAD",
+        "MomentClosure",
+        "SymbolicNeuralNetworks",
+        "Calculus",
+        "XGrad",
+        "EnzymeRates",
+        "Symbolics",
+        "MathOptSymbolicAD",
+        "TensND",
+        "MomentClosure",
+        "Symbolics",
+        "PDEBase",
+        "Pinax"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 60.699,
+      "evidence_ms": 41.829
+    },
+    {
+      "task": "mass-eigen",
+      "query": "largest eigenvalues of a sparse matrix without materializing dense arrays",
+      "accept": [
+        "Arpack",
+        "KrylovKit",
+        "ArnoldiMethod",
+        "IterativeSolvers"
+      ],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 25.12,
+      "evidence_ms": 16.622
+    },
+    {
+      "task": "mass-eigen",
+      "query": "matrix free eigensolver with a linear operator",
+      "accept": [
+        "KrylovKit",
+        "ArnoldiMethod",
+        "LinearMaps",
+        "Arpack"
+      ],
+      "package_names": [
+        "OperatorAlgebra",
+        "AbstractOperators",
+        "IterativeSolvers",
+        "SciMLOperators",
+        "LinearMaps",
+        "ConicIP",
+        "QuantumKrylov",
+        "Krylov",
+        "MatrixFreeOperators",
+        "MatrixFreeRandomizedLinearAlgebra",
+        "SymbolicWedderburn",
+        "MomentumED",
+        "NonlinearSolveBase",
+        "BallArithmetic",
+        "JOLI",
+        "SuperfluidDynamics",
+        "DBF",
+        "EVC_DFT",
+        "DynamicalCorrelators",
+        "TeneT"
+      ],
+      "evidence_names": [
+        "OperatorAlgebra",
+        "OperatorAlgebra",
+        "AbstractOperators",
+        "IterativeSolvers",
+        "SciMLOperators",
+        "LinearMaps",
+        "ConicIP",
+        "SciMLOperators",
+        "SciMLOperators",
+        "QuantumKrylov",
+        "IterativeSolvers",
+        "AbstractOperators",
+        "Krylov",
+        "AbstractOperators",
+        "MatrixFreeOperators",
+        "IterativeSolvers",
+        "AbstractOperators",
+        "Krylov",
+        "MatrixFreeRandomizedLinearAlgebra",
+        "SymbolicWedderburn"
+      ],
+      "package_hit": true,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 36.267,
+      "evidence_ms": 21.795
+    },
+    {
+      "task": "struct-options",
+      "query": "configure a simulation from TOML with type defaults",
+      "accept": [
+        "Configurations",
+        "TOML",
+        "ConfigEnv"
+      ],
+      "package_names": [
+        "HydroModels",
+        "Configurations",
+        "PDEStudio",
+        "SimpleConfig",
+        "ClimaAtmos",
+        "Jutul",
+        "DrWatson",
+        "HyperCloud",
+        "JokerJailBreak",
+        "LatticeQCD",
+        "Chion",
+        "PowerSystemDynamics",
+        "BatteryMarket",
+        "QuantitativeLib",
+        "StrategyInnovation",
+        "Nbody6Dynamics",
+        "SwirlLMCloudBench",
+        "SpectralFits",
+        "ModuleUnitCommitmentToolkit",
+        "SEACREAM"
+      ],
+      "evidence_names": [
+        "HydroModels",
+        "Configurations",
+        "PDEStudio",
+        "SimpleConfig",
+        "ClimaAtmos",
+        "Configurations",
+        "Jutul",
+        "DrWatson",
+        "HyperCloud",
+        "JokerJailBreak",
+        "LatticeQCD"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 48.694,
+      "evidence_ms": 17.401
+    },
+    {
+      "task": "measurements",
+      "query": "propagate uncertainties through arithmetic with correlated values",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "Measurements",
+        "LegendSpecFits",
+        "NeXLUncertainties",
+        "UncertainData"
+      ],
+      "evidence_names": [
+        "Measurements",
+        "LegendSpecFits",
+        "NeXLUncertainties",
+        "NeXLUncertainties",
+        "UncertainData",
+        "UncertainData",
+        "NeXLUncertainties"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 23.813,
+      "evidence_ms": 12.4
+    },
+    {
+      "task": "measurements",
+      "query": "error bar propagation for calculations with shared inputs",
+      "accept": [
+        "Measurements"
+      ],
+      "package_names": [
+        "RadioSep",
+        "QCDMeasurements",
+        "SurvivorModel",
+        "OdinJuliaAnalysis",
+        "SatelliteSim"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 24.017,
+      "evidence_ms": 13.841
+    },
+    {
+      "task": "locks",
+      "query": "coordinate concurrent tasks with a semaphore",
+      "accept": [
+        "Base"
+      ],
+      "package_names": [
+        "GroqClient",
+        "AnthropicClient",
+        "MultiThreadedCaches",
+        "QUBODecomposition",
+        "OpenCage"
+      ],
+      "evidence_names": [
+        "Base",
+        "GroqClient",
+        "AnthropicClient",
+        "AnthropicClient",
+        "GroqClient",
+        "MultiThreadedCaches",
+        "QUBODecomposition"
+      ],
+      "package_hit": false,
+      "evidence_hit": true,
+      "runtime_symbol": "Base.Semaphore",
+      "reviewed_task_rows": 0,
+      "package_ms": 289.332,
+      "evidence_ms": 275.629
+    },
+    {
+      "task": "units",
+      "query": "convert physical dimensions between units",
+      "accept": [
+        "Unitful",
+        "DynamicQuantities"
+      ],
+      "package_names": [
+        "Unitful",
+        "TapeMeasure",
+        "LessUnits",
+        "DynamicQuantities",
+        "UnitfulGauss",
+        "Similitude",
+        "MeasureSystems",
+        "ElectricalEngineering",
+        "Unitfu",
+        "SuperNatural",
+        "G4ScintKit",
+        "PhysicalVectors",
+        "TopoSEM",
+        "PhysicalFields",
+        "ITKIOWrapper",
+        "FlexUnits",
+        "UnitConverter",
+        "UnitTypes",
+        "KPlanarMin",
+        "SOLPSNN"
+      ],
+      "evidence_names": [
+        "Unitful"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 1,
+      "package_ms": 18.932,
+      "evidence_ms": 5.432
+    },
+    {
+      "task": "structured-dates",
+      "query": "parse time strings matching a date format",
+      "accept": [
+        "Dates"
+      ],
+      "package_names": [
+        "Dates",
+        "BiosemiDataFormat",
+        "OpenAPI",
+        "JSPlots",
+        "SAMaDB",
+        "ModelContextProtocol",
+        "StaticRuntime",
+        "AstroEpochs",
+        "EpiDataKit",
+        "ModelContextProtocol",
+        "CorvusJsonSchema",
+        "Parsers",
+        "AstroCallbacks",
+        "MonthlyDates",
+        "WeatherReport",
+        "FinancialModelingPrep"
+      ],
+      "evidence_names": [
+        "Dates",
+        "BiosemiDataFormat",
+        "OpenAPI",
+        "JSPlots",
+        "SAMaDB",
+        "ModelContextProtocol",
+        "StaticRuntime",
+        "AstroEpochs",
+        "EpiDataKit",
+        "AstroEpochs",
+        "ModelContextProtocol",
+        "ModelContextProtocol",
+        "CorvusJsonSchema",
+        "Parsers",
+        "AstroCallbacks",
+        "MonthlyDates",
+        "WeatherReport",
+        "MonthlyDates",
+        "FinancialModelingPrep",
+        "AstroEpochs"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 52.523,
+      "evidence_ms": 27.524
+    },
+    {
+      "task": "zotero",
+      "query": "read bibliographic references from a BibTeX file",
+      "accept": [
+        "Bibliography",
+        "BibParser"
+      ],
+      "package_names": [
+        "Bibliography",
+        "BibParser",
+        "Healpix"
+      ],
+      "evidence_names": [
+        "Bibliography",
+        "Bibliography",
+        "Bibliography",
+        "BibParser",
+        "BibParser",
+        "Bibliography",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "Bibliography",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser",
+        "BibParser"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 19.262,
+      "evidence_ms": 8.555
+    },
+    {
+      "task": "missing-graph",
+      "query": "shortest routes in an undirected weighted graph",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs",
+        "GraphPlot"
+      ],
+      "package_names": [
+        "MetaGraphs",
+        "OptimalTransmissionRouting",
+        "Graphs"
+      ],
+      "evidence_names": [
+        "MetaGraphs",
+        "OptimalTransmissionRouting",
+        "OptimalTransmissionRouting",
+        "Graphs"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 19.707,
+      "evidence_ms": 10.153
+    },
+    {
+      "task": "missing-graph",
+      "query": "find a shortest path using Dijkstra weights",
+      "accept": [
+        "Graphs",
+        "SimpleWeightedGraphs"
+      ],
+      "package_names": [
+        "Graphs",
+        "SimpleWeightedGraphs",
+        "AStarGridSearch",
+        "MetaGraphs",
+        "QuNet",
+        "OpenSourceRoutingMachine",
+        "RDF",
+        "solver"
+      ],
+      "evidence_names": [
+        "Graphs",
+        "Graphs",
+        "SimpleWeightedGraphs",
+        "SimpleWeightedGraphs",
+        "Graphs",
+        "SimpleWeightedGraphs",
+        "SimpleWeightedGraphs",
+        "SimpleWeightedGraphs",
+        "Graphs",
+        "SimpleWeightedGraphs",
+        "Graphs",
+        "Graphs",
+        "Graphs",
+        "Graphs",
+        "Graphs",
+        "Graphs"
+      ],
+      "package_hit": true,
+      "evidence_hit": true,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 2,
+      "package_ms": 34.086,
+      "evidence_ms": 20.021
+    },
+    {
+      "task": "nonexistent",
+      "query": "package that exactly predicts tomorrow's lottery numbers",
+      "accept": [],
+      "package_names": [],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 20.862,
+      "evidence_ms": 10.919
+    },
+    {
+      "task": "nonexistent",
+      "query": "arbitrary proof that every compiled package is always memory safe",
+      "accept": [],
+      "package_names": [
+        "SciMLStyle",
+        "CoherentSearch"
+      ],
+      "evidence_names": [],
+      "package_hit": false,
+      "evidence_hit": false,
+      "runtime_symbol": null,
+      "reviewed_task_rows": 0,
+      "package_ms": 27.263,
+      "evidence_ms": 16.159
+    }
+  ]
+}

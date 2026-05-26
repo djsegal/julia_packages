@@ -1,6 +1,6 @@
 <span aria-hidden="true" class="relative flex shrink-0 items-center justify-center overflow-hidden rounded-md bg-gray-100 font-semibold text-gray-700 <%= size %>">
-  <%= user.name.split("/").last.to_s.first(2).upcase %>
-  <% if namespace&.start_with?("https://github.com/") %>
-    <img class="absolute inset-0 h-full w-full object-cover" src="<%= namespace %>.png" alt="" onerror="this.hidden=true">
+  <%= user.display_name.split("/").last.to_s.first(2).upcase %>
+  <% if namespace&.match?(%r{\Ahttps://github\.com/[a-zA-Z0-9_-]+\z}) %>
+    <span class="absolute inset-0 bg-cover bg-center" style="background-image: url(<%= namespace %>.png)"></span>
   <% end %>
 </span>

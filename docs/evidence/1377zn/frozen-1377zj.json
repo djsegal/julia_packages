@@ -1,0 +1,814 @@
+{
+  "catalog": "35d6c9ee6d94b889c236b2cce1b206b0ae9f17642f558087c8bd648f7bf9dbb1",
+  "case_count": 32,
+  "positive_count": 21,
+  "package_recall_count": 21,
+  "evidence_recall_count": 21,
+  "complete_reviewed_packets": 21,
+  "supported_passage_appearances": 54,
+  "supported_prior_workflow_appearances": 0,
+  "reviewed_passage_appearances": 54,
+  "positive_package_html": 21,
+  "positive_evidence_html": 21,
+  "unsupported_abstained": 7,
+  "identity_top_one": 4,
+  "identity_package_html": 4,
+  "defined_symbols": 2,
+  "mcp_agreement": 66,
+  "failed_requests": [],
+  "median_search_ms": 48.01,
+  "median_evidence_ms": 13.545,
+  "queries": [
+    {
+      "id": "group-intent",
+      "task": "summarize_grouped_table",
+      "expected": "DataFrames",
+      "query": "Compute the mean and count by group in a Julia data frame",
+      "package_top10": [
+        "DataFrames",
+        "EpiRenewal",
+        "TidierDB",
+        "MitoASV",
+        "GrammarOfGraphics",
+        "Mera",
+        "ComplexSurvey",
+        "splotch",
+        "AtlasUtilities",
+        "PanelAuto"
+      ],
+      "evidence_top10": [
+        "DataFrames",
+        "DataFrames",
+        "DataFrames"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 76.59,
+      "evidence_ms": 13.61
+    },
+    {
+      "id": "group-method",
+      "task": "summarize_grouped_table",
+      "expected": "DataFrames",
+      "query": "Split a DataFrames table by species and combine each group into a summary",
+      "package_top10": [
+        "DataFrames",
+        "MitoASV",
+        "StatPlots",
+        "WormWeaver",
+        "StatsPlots"
+      ],
+      "evidence_top10": [
+        "DataFrames",
+        "DataFrames",
+        "DataFrames"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 36.16,
+      "evidence_ms": 11.66
+    },
+    {
+      "id": "group-table",
+      "task": "summarize_grouped_table",
+      "expected": "DataFrames",
+      "query": "Produce one row per group with the row count and average of a numeric column",
+      "package_top10": [
+        "DataFrames",
+        "WormWeaver",
+        "ras_paper_eval",
+        "QuranCalligraphyMath",
+        "CryptoTimeSeries",
+        "MatrixDepot",
+        "ContACT",
+        "HSquared",
+        "TikTak",
+        "Aeolus"
+      ],
+      "evidence_top10": [
+        "DataFrames",
+        "DataFrames",
+        "DataFrames"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 77.6,
+      "evidence_ms": 9.63
+    },
+    {
+      "id": "group-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use DataFrames transform to shrink a grouped table to one summary row per group",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 113.56,
+      "evidence_ms": 15.76,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "json-intent",
+      "task": "parse_json_typed_struct",
+      "expected": "JSON",
+      "query": "Read a JSON object straight into a Julia struct with typed fields",
+      "package_top10": [
+        "JSON",
+        "BuildConstructors",
+        "OAuth",
+        "LlamaChat",
+        "BeveFormat",
+        "SyntheticLPs",
+        "GrugBot420"
+      ],
+      "evidence_top10": [
+        "JSON",
+        "JSON"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 254.81,
+      "evidence_ms": 10.32
+    },
+    {
+      "id": "json-nothing",
+      "task": "parse_json_typed_struct",
+      "expected": "JSON",
+      "query": "Deserialize JSON null to nothing in an optional field while parsing a Julia struct",
+      "package_top10": [
+        "JSON",
+        "Oxygen",
+        "Binance",
+        "BeveFormat"
+      ],
+      "evidence_top10": [
+        "JSON",
+        "JSON"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 38.65,
+      "evidence_ms": 9.64
+    },
+    {
+      "id": "json-keys",
+      "task": "parse_json_typed_struct",
+      "expected": "JSON",
+      "query": "Parse JSON into a concrete Julia type and reject keys absent from the struct",
+      "package_top10": [
+        "JSON",
+        "StaticJSON",
+        "PipeWireAO"
+      ],
+      "evidence_top10": [
+        "JSON",
+        "JSON"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 22.74,
+      "evidence_ms": 7.7
+    },
+    {
+      "id": "json-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Make JSON.parse reject every unrecognized JSON key by default when constructing a typed struct",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 136.5,
+      "evidence_ms": 13.08,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "png-intent",
+      "task": "load_png_with_registered_backend",
+      "expected": "FileIO,PNGFiles",
+      "query": "Open a PNG image in Julia through a file-format registry and installed decoder",
+      "package_top10": [
+        "FileIO",
+        "PNGFiles"
+      ],
+      "evidence_top10": [
+        "FileIO",
+        "FileIO",
+        "PNGFiles"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 50.29,
+      "evidence_ms": 12.5
+    },
+    {
+      "id": "png-method",
+      "task": "load_png_with_registered_backend",
+      "expected": "FileIO,PNGFiles",
+      "query": "Load a PNG through FileIO with ImageIO installed",
+      "package_top10": [
+        "FileIO",
+        "PNGFiles",
+        "ImageIO"
+      ],
+      "evidence_top10": [
+        "FileIO",
+        "FileIO",
+        "PNGFiles"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 36.14,
+      "evidence_ms": 10.63
+    },
+    {
+      "id": "png-direct",
+      "task": "load_png_with_registered_backend",
+      "expected": "PNGFiles,FileIO",
+      "query": "Use the PNGFiles backend directly to read a PNG from a filename",
+      "package_top10": [
+        "FileIO",
+        "PNGFiles"
+      ],
+      "evidence_top10": [
+        "FileIO",
+        "FileIO",
+        "PNGFiles"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 27.95,
+      "evidence_ms": 15.07
+    },
+    {
+      "id": "png-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Decode PNG using only FileIO itself when no format backend is installed",
+      "package_top10": [
+        "FileIO",
+        "BumplessPipeDreams",
+        "SpatialRender"
+      ],
+      "evidence_top10": [
+        "FileIO",
+        "BumplessPipeDreams",
+        "BumplessPipeDreams"
+      ],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 206.63,
+      "evidence_ms": 74.72,
+      "abstained": true,
+      "html_passage_count": 3
+    },
+    {
+      "id": "snoop-intent",
+      "task": "inspect_method_invalidations",
+      "expected": "SnoopCompile",
+      "query": "Find which Julia methods became invalidated after adding a new method",
+      "package_top10": [
+        "SnoopCompile"
+      ],
+      "evidence_top10": [
+        "SnoopCompile",
+        "SnoopCompile",
+        "SnoopCompile"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 72.36,
+      "evidence_ms": 43.29
+    },
+    {
+      "id": "snoop-method",
+      "task": "inspect_method_invalidations",
+      "expected": "SnoopCompile",
+      "query": "Record method invalidations and organize them into a SnoopCompile tree",
+      "package_top10": [
+        "SnoopCompile"
+      ],
+      "evidence_top10": [
+        "SnoopCompile",
+        "SnoopCompile",
+        "SnoopCompile"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 47.24,
+      "evidence_ms": 10.23
+    },
+    {
+      "id": "snoop-import",
+      "task": "inspect_method_invalidations",
+      "expected": "SnoopCompile",
+      "query": "Inspect invalidations triggered when loading a Julia package",
+      "package_top10": [
+        "SnoopCompile",
+        "DocstringTranslation",
+        "Recollect",
+        "Spinnaker",
+        "Infiltrator",
+        "OdinJuliaAnalysis",
+        "PipeWireAO",
+        "War1gusAI",
+        "DiffuseBioMol",
+        "Pounce"
+      ],
+      "evidence_top10": [
+        "SnoopCompile",
+        "SnoopCompile",
+        "SnoopCompile"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 54.63,
+      "evidence_ms": 15.92
+    },
+    {
+      "id": "snoop-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use an invalidation tree alone to measure every runtime allocation and execution time in the program",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 166.39,
+      "evidence_ms": 22.94,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "cg-intent",
+      "task": "solve_spd_with_conjugate_gradient",
+      "expected": "IterativeSolvers,Krylov",
+      "query": "Solve a symmetric positive definite system iteratively without building a factorization",
+      "package_top10": [
+        "IterativeSolvers",
+        "Krylov",
+        "RationalSDP",
+        "Pardiso",
+        "TeamMPC",
+        "SatelliteSim",
+        "SimilaritySearch",
+        "WesterveltEDG",
+        "DynamicalCorrelators"
+      ],
+      "evidence_top10": [
+        "IterativeSolvers",
+        "Krylov"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 58.17,
+      "evidence_ms": 16.27
+    },
+    {
+      "id": "cg-method",
+      "task": "solve_spd_with_conjugate_gradient",
+      "expected": "IterativeSolvers,Krylov",
+      "query": "Use conjugate gradients to approximate the solution of a positive definite linear system",
+      "package_top10": [
+        "IterativeSolvers",
+        "Krylov",
+        "CUDAPreconditioners",
+        "CAPPABenchmarkTools",
+        "OptimalSmoothing"
+      ],
+      "evidence_top10": [
+        "IterativeSolvers",
+        "Krylov"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 48.47,
+      "evidence_ms": 34.49
+    },
+    {
+      "id": "cg-reuse",
+      "task": "solve_spd_with_conjugate_gradient",
+      "expected": "Krylov,IterativeSolvers",
+      "query": "Use an in-place conjugate gradient solver to reuse memory across Hermitian positive definite solves",
+      "package_top10": [
+        "IterativeSolvers",
+        "Krylov"
+      ],
+      "evidence_top10": [
+        "IterativeSolvers",
+        "Krylov"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 36.57,
+      "evidence_ms": 17.35
+    },
+    {
+      "id": "cg-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Guarantee conjugate gradient convergence for arbitrary nonsymmetric indefinite linear systems",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 127.95,
+      "evidence_ms": 94.86,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "rng-intent",
+      "task": "repeat_random_stream_for_tests",
+      "expected": "StableRNGs",
+      "query": "Keep randomized unit tests reproducible across versions of Julia",
+      "package_top10": [
+        "StableRNGs",
+        "ComplexSurvey",
+        "SparsifyAndSweep",
+        "BrkgaMpIpr",
+        "WormWeaver",
+        "NTL",
+        "FisherWright",
+        "Reconstruction",
+        "StagDiDModels",
+        "SyntheticReefDomain"
+      ],
+      "evidence_top10": [
+        "StableRNGs",
+        "StableRNGs"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 75.84,
+      "evidence_ms": 7.64
+    },
+    {
+      "id": "rng-method",
+      "task": "repeat_random_stream_for_tests",
+      "expected": "StableRNGs",
+      "query": "Generate the same Julia test random stream across versions from an explicit seed",
+      "package_top10": [
+        "StableRNGs",
+        "StrategyInnovation",
+        "BayesianRegressionReports",
+        "GroundTruth",
+        "FisherWright",
+        "MonteCarloKFP",
+        "LibItb3",
+        "PhotoEffects",
+        "Gaugefields",
+        "TarFS"
+      ],
+      "evidence_top10": [
+        "StableRNGs",
+        "StableRNGs"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 38.86,
+      "evidence_ms": 7.25
+    },
+    {
+      "id": "rng-stable",
+      "task": "repeat_random_stream_for_tests",
+      "expected": "StableRNGs",
+      "query": "Choose a seeded StableRNG for consistent fixtures on future Julia releases",
+      "package_top10": [
+        "StableRNGs"
+      ],
+      "evidence_top10": [
+        "StableRNGs",
+        "StableRNGs"
+      ],
+      "identity_top_one": true,
+      "reviewed": 2,
+      "supported": 2,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 40.47,
+      "evidence_ms": 8.58
+    },
+    {
+      "id": "rng-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use the StableRNGs default generator without providing a seed and expect the same stream",
+      "package_top10": [
+        "SyntheticReefDomain",
+        "SymbolicLongMemorySequences"
+      ],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 270.88,
+      "evidence_ms": 267.84,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "terminal-intent",
+      "task": "draw_terminal_line_plot",
+      "expected": "UnicodePlots",
+      "query": "Draw a simple line chart directly in the Julia terminal as text",
+      "package_top10": [
+        "UnicodePlots"
+      ],
+      "evidence_top10": [
+        "UnicodePlots",
+        "UnicodePlots",
+        "UnicodePlots"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 47.55,
+      "evidence_ms": 10.79
+    },
+    {
+      "id": "terminal-method",
+      "task": "draw_terminal_line_plot",
+      "expected": "UnicodePlots",
+      "query": "Plot x and y vectors with UnicodePlots lineplot in a command-line terminal",
+      "package_top10": [
+        "UnicodePlots"
+      ],
+      "evidence_top10": [
+        "UnicodePlots",
+        "UnicodePlots",
+        "UnicodePlots"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 31.07,
+      "evidence_ms": 19.24
+    },
+    {
+      "id": "terminal-data",
+      "task": "draw_terminal_line_plot",
+      "expected": "UnicodePlots",
+      "query": "Display a Julia series as an ASCII or Unicode line plot without opening a graphical window",
+      "package_top10": [
+        "UnicodePlots"
+      ],
+      "evidence_top10": [
+        "UnicodePlots",
+        "UnicodePlots",
+        "UnicodePlots"
+      ],
+      "identity_top_one": true,
+      "reviewed": 3,
+      "supported": 3,
+      "supported_prior_workflow": 0,
+      "packet_complete": true,
+      "package_html": true,
+      "evidence_html": true,
+      "search_ms": 31.47,
+      "evidence_ms": 10.66
+    },
+    {
+      "id": "terminal-wrong",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use UnicodePlots lineplot to create a WebGL dashboard with interactive browser controls",
+      "package_top10": [],
+      "evidence_top10": [],
+      "identity_top_one": false,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": false,
+      "evidence_html": false,
+      "search_ms": 142.03,
+      "evidence_ms": 106.08,
+      "abstained": true,
+      "html_passage_count": 0
+    },
+    {
+      "id": "identity-json",
+      "task": "identity",
+      "expected": "JSON",
+      "query": "JSON.jl",
+      "package_top10": [
+        "JSON"
+      ],
+      "evidence_top10": [
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON",
+        "JSON"
+      ],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 10.96,
+      "evidence_ms": 13.85
+    },
+    {
+      "id": "identity-snoop",
+      "task": "identity",
+      "expected": "SnoopCompile",
+      "query": "SnoopCompile.jl",
+      "package_top10": [
+        "SnoopCompile"
+      ],
+      "evidence_top10": [
+        "SnoopCompile",
+        "SnoopCompile",
+        "SnoopCompile"
+      ],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 10.92,
+      "evidence_ms": 13.48
+    },
+    {
+      "id": "symbol-group",
+      "task": "identity",
+      "expected": "DataFrames",
+      "query": "DataFrames.groupby",
+      "package_top10": [
+        "DataFrames",
+        "IndividualDisplacements"
+      ],
+      "evidence_top10": [],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 32.37,
+      "evidence_ms": 15.19,
+      "symbol": "groupby"
+    },
+    {
+      "id": "symbol-plot",
+      "task": "identity",
+      "expected": "UnicodePlots",
+      "query": "UnicodePlots.lineplot",
+      "package_top10": [
+        "UnicodePlots",
+        "TensorFields",
+        "DistributedSparseGridsPlotting"
+      ],
+      "evidence_top10": [],
+      "identity_top_one": true,
+      "reviewed": 0,
+      "supported": 0,
+      "supported_prior_workflow": 0,
+      "packet_complete": false,
+      "package_html": true,
+      "evidence_html": false,
+      "search_ms": 21.59,
+      "evidence_ms": 10.2,
+      "symbol": "lineplot"
+    }
+  ]
+}

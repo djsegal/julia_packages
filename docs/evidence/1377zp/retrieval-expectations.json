@@ -1,0 +1,19 @@
+[
+  {"kind":"task","query":"replace missing measurements with a rolling median","owners":["Impute","RollingFunctions"]},
+  {"kind":"task","query":"write a table to columnar parquet storage","owners":["Parquet","Parquet2"]},
+  {"kind":"task","query":"incrementally estimate quantiles from a stream","owners":["OnlineStats"]},
+  {"kind":"task","query":"propagate uncertainty in a Monte Carlo particle calculation","owners":["MonteCarloMeasurements"]},
+  {"kind":"symbol","query":"CSV.Rows","owners":["CSV"]},
+  {"kind":"symbol","query":"DataFrames.stack","owners":["DataFrames"]},
+  {"kind":"symbol","query":"Tables.columntable","owners":["Tables"]},
+  {"kind":"symbol","query":"Graphs.connected_components","owners":["Graphs"]},
+  {"kind":"alternative","query":"alternatives for out of core disk backed arrays","owners":["DiskArrays","Zarr","HDF5"]},
+  {"kind":"alternative","query":"alternatives for automatic differentiation over array programs","owners":["Enzyme","Zygote","ForwardDiff","ReverseDiff"]},
+  {"kind":"alternative","query":"alternatives for parsing command line argument flags","owners":["ArgParse","Comonicon","ArgMacros"]},
+  {"kind":"missing_evidence","query":"unmeasured NeonBison.attach_numpy fingerprint","owners":[]},
+  {"kind":"missing_evidence","query":"prove reproducible task inference from a nonexistent package SaffronKeyEel","owners":[]},
+  {"kind":"missing_evidence","query":"recover the original CSV compression from a DataFrames groupby result","owners":[]},
+  {"kind":"name","query":"ONLINESTATS.JL","owners":["OnlineStats"]},
+  {"kind":"name","query":"PARQUET2.JL","owners":["Parquet2"]},
+  {"kind":"name","query":"MONTECARLOMEASUREMENTS.JL","owners":["MonteCarloMeasurements"]}
+]

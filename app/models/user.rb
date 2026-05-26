@@ -21,6 +21,14 @@ class User < ApplicationRecord
   extend FriendlyId
   friendly_id :name, use: :slugged
 
+  def unattributed?
+    slug == "unknown" && name == "Unknown"
+  end
+
+  def display_name
+    unattributed? ? "Unattributed packages" : name
+  end
+
   def namespace_url(repository)
     uri = URI.parse(repository.to_s)
     return unless uri.is_a?(URI::HTTPS) && uri.userinfo.nil? &&

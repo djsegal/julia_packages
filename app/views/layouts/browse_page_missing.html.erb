@@ -1,0 +1,9 @@
+<% content_for :page_title, "Page not found" %>
+<main class="mx-auto max-w-xl px-4 py-12 sm:px-8">
+  <h1 class="text-3xl font-semibold text-gray-900">Page not found</h1>
+  <p class="mt-3 text-gray-700">This page number is unavailable. Return to the first page to continue browsing.</p>
+  <nav class="mt-5 flex flex-wrap gap-4">
+    <%= link_to "Return to first page", "#{request.path}?#{request.query_parameters.except('page').to_query}", class: "text-indigo-700 underline" %>
+    <%= link_to "JuliaPackages home", root_path, class: "text-indigo-700 underline" %>
+  </nav>
+</main>

@@ -1,6 +1,151 @@
 require "test_helper"
 
 class CatalogControllerTest < ActionDispatch::IntegrationTest
+  test "renders imported community text and structured accepted answers" do
+    package = packages(:one)
+    links = [
+      { "title" => "Publisher reference", "url" => "https://example.org/project",
+        "kind" => "project", "evidence" => "Declared by the publisher" },
+      { "title" => "Community thread", "url" => "https://example.org/thread",
+        "kind" => "discussion", "evidence" => { "accepted_answer" => true, "note" => "Tested by the author" } }
+    ]
+    package.update!(catalog_metadata: { "community_links" => links })
+
+    get "/p/#{package.slug}"
+    assert_response :ok
+    assert_select "section[aria-labelledby='community-links'] a", count: 2
+    assert_select "section[aria-labelledby='community-links'] p", "Accepted community answer · Tested by the author"
+
+    get "/api/v1/packages/#{package.uuid}"
+    assert_response :ok
+    assert_equal links, response.parsed_body.fetch("community_links")
+  end
+
+  test "downloads example files for the exact release tree" do
+    package = packages(:one)
+    tree = "a" * 40
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    files = { "Project.toml" => "[deps]\n", "Manifest.toml" => "julia_version = \"1.13.5\"\n" }
+    package.update!(catalog_metadata: { "documented_example" => { "tree" => tree, "files" => files } })
+
+    get "/packages/#{package.uuid}/example/#{tree}/Manifest.toml"
+    assert_response :ok
+    assert_equal files.fetch("Manifest.toml"), response.body
+    assert_match "attachment", response.headers.fetch("Content-Disposition")
+
+    get "/packages/#{package.uuid}/example/#{'b' * 40}/Manifest.toml"
+    assert_response :not_found
+    get "/api/v1/packages/#{package.uuid}"
+    assert_equal files, response.parsed_body.dig("documented_example", "files")
+
+    example = { "tree" => tree, "files" => files, "registry" => registry, "version" => "1.0.0",
+                "name" => "Release example", "source" => "https://example.org/source", "path" => "README.md",
+                "lines" => [1, 2], "code" => "println(1)", "expected" => "1" }
+    package.update!(registered: true, catalog_metadata: {
+      "latest_version" => "1.1.0", "historical_documented_examples" => [example],
+      "registrations" => [{ "registry" => { "uuid" => registry, "name" => "General" },
+                             "versions" => { "1.0.0" => { "git-tree-sha1" => tree },
+                                             "1.1.0" => { "git-tree-sha1" => "b" * 40 } } }]
+    })
+    get "/packages/#{package.uuid}/example/#{tree}/Manifest.toml"
+    assert_response :ok
+    assert_equal files.fetch("Manifest.toml"), response.body
+
+    release = "/releases/#{package.uuid}/#{registry}"
+    get "/api/v1#{release}/1.0.0", params: { tree: tree }
+    assert_response :ok
+    assert_equal example, response.parsed_body.fetch("documented_example")
+    get "#{release}/1.0.0", params: { tree: tree }
+    assert_response :ok
+    assert_select "#usage-example", "Release example"
+    assert_select "a[href='/packages/#{package.uuid}/example/#{tree}/Manifest.toml']", "Manifest.toml"
+    get "/api/v1#{release}/1.1.0"
+    assert_response :ok
+    refute response.parsed_body.key?("documented_example")
+  end
+
+  test "search leaves a lexical passage unreviewed for unsupported constraints" do
+    package = packages(:one)
+    tree = "a" * 40
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    package.update!(name: "DSP", registered: true, catalog_metadata: { "latest_version" => "1.0", "registrations" => [{
+      "registry" => { "uuid" => registry }, "versions" => { "1.0" => { "git-tree-sha1" => tree } }
+    }] })
+    passage = EvidencePassage.create!(id: "lexical-welch", package_uuid: package.uuid, tree: tree, kind: "paragraph",
+      excerpt: "Welch estimates a power spectrum with unknown sampling records automatically recovered.",
+      locator: { "registry" => registry, "version" => "1.0", "name" => package.name, "task" => "welch_power_density" })
+    get "/api/v1/evidence", params: { search: "Welch power spectrum with unknown sampling records automatically recovered", scope: "documentation" }
+    assert_response :ok
+    assert_equal passage.excerpt, response.parsed_body.fetch("passages").first.fetch("excerpt")
+    refute response.parsed_body.fetch("passages").first.key?("task")
+    assert_equal "indexed_matches", response.parsed_body.fetch("documentation_status")
+    assert_equal "welch_power_density", passage.evidence.fetch("task")
+  end
+
+  test "reviewed BibTeX parsing evidence leaves exact round trips unresolved" do
+    assert EvidencePassage.reviewed_task_ids("Read a BibTeX file").present?
+    assert EvidencePassage.reviewed_task_ids("Parse a BibTeX text buffer").present?
+    assert_empty EvidencePassage.reviewed_task_ids("Parse a BibTeX text buffer and write the entries back unchanged")
+  end
+
+  test "Julia version search filters current authority declarations" do
+    package = packages(:one)
+    tree = "a" * 40
+    general = "23338594-aafe-5451-b93e-139f81909106"
+    alternate = "ba1bc7f1-d7f5-4c98-9c94-271b0214145b"
+    registrations = [general, alternate].zip(%w[1.10-1.11 *]).map do |registry, range|
+      { "registry" => { "uuid" => registry }, "versions" => { "1.0" => { "git-tree-sha1" => tree } },
+        "compat" => { "1" => { "julia" => range } } }
+    end
+    package.update!(registered: true, catalog_metadata: { "latest_version" => "1.0", "registrations" => registrations })
+    filters = { search: package.uuid, registration: "registered", julia_version: "1.0.0" }
+    get "/api/v1/search", params: filters
+    assert_equal [alternate], response.parsed_body.dig("packages", 0, "declared_julia_compatibility", "releases").pluck("registry")
+    [general, alternate].each do |registry|
+      EvidencePassage.create!(id: registry, package_uuid: package.uuid, tree: tree, kind: "paragraph",
+        excerpt: "Sparse conversion", locator: { registry: registry, version: "1.0", name: package.name })
+    end
+    evidence_filters = { search: "Sparse conversion", package: package.uuid, scope: "documentation", julia_version: "1.0.0" }
+    get "/api/v1/evidence", params: evidence_filters
+    assert_response :ok
+    assert_equal [alternate], response.parsed_body.fetch("passages").pluck("registry")
+    get "/api/v1/evidence", params: evidence_filters.merge(version: "1.0")
+    assert_response :bad_request
+    assert_match "supports current release evidence", response.parsed_body.fetch("error")
+    registrations.last["versions"]["1.0"]["yanked"] = true
+    package.update!(catalog_metadata: { "latest_version" => "1.0", "registrations" => registrations })
+    get "/api/v1/search", params: filters
+    assert_empty response.parsed_body.fetch("packages")
+    assert_equal [package.uuid], response.parsed_body.fetch("excluded_identities").pluck("uuid")
+    get "/api/v1/search", params: filters.merge(julia_version: "1.11.99")
+    assert_equal [general], response.parsed_body.dig("packages", 0, "declared_julia_compatibility", "releases").pluck("registry")
+    get "/api/v1/search", params: filters.merge(julia_version: "1.10")
+    assert_response :bad_request
+    get "/packages", params: filters
+    assert_select "input[name='julia_version'][value='1.0.0']"
+    assert_select "section[aria-labelledby='release-compatibility-heading']", /no current release that declares support for Julia 1.0.0/
+  end
+
+  test "finds exact name components under native filters and sorting" do
+    package = packages(:one)
+    package.update!(name: "ContinuousTimeSOFFCExa", registered: false, description: "")
+    labels(:one).update!(catalog_evidence: [{ "source" => "review" }])
+    filters = { registration: "unregistered", topic: "mathematics" }
+    %w[SOFFC Exa time].each do |query|
+      get "/api/v1/search", params: filters.merge(search: query)
+      assert_equal [package.uuid], response.parsed_body.fetch("packages").pluck("uuid")
+      assert_equal "Name component", response.parsed_body.dig("packages", 0, "match_reason")
+      get "/packages", params: filters.merge(search: query, sort: "name")
+      assert_select "#packages_table a[href='/p/#{package.slug}']"
+    end
+    get "/api/v1/search", params: filters.merge(search: "SOFFC", registration: "registered")
+    assert_empty response.parsed_body.fetch("packages")
+    get "/api/v1/jump", params: { search: "SOFFC" }
+    refute response.redirect?
+    get "/api/v1/search", params: { search: package.uuid }
+    assert_equal "UUID match", response.parsed_body.dig("packages", 0, "match_reason")
+  end
+
   test "finds exact disputed names before typo fallback while preserving authoritative names" do
     package = packages(:one)
     package.update!(registered: false, catalog_metadata: { "source_authority" => {
@@ -87,9 +232,59 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_empty response.parsed_body.fetch("packages")
     get "/packages", params: { search: "sparse matrix", topic: "mathematics", sort: "name" }
     assert_select "a[href='/evidence/scoped']"
+    filters = { search: "sparse matrix", topic: "mathematics", registration: "registered" }
+    link = css_select("a").find { |node| node.text == "Search pinned release evidence" }
+    assert_equal filters.except(:registration).stringify_keys, Rack::Utils.parse_query(URI(link["href"]).query)
+    get "/evidence", params: filters.merge(package: example.uuid)
+    assert_select "form input[name=package][value='#{example.uuid}']"
+    assert_select "form input[name=registration][value=registered]"
+    assert_select "form input[name=topic][value=mathematics]"
+    assert_select "a", text: "Search packages" do |nodes|
+      assert_equal filters.stringify_keys, Rack::Utils.parse_query(URI(nodes.first["href"]).query)
+    end
+    Label.create!(category: labels(:one).category, package: other)
+    get "/api/v1/evidence", params: filters
+    assert_equal [example.uuid], response.parsed_body.fetch("passages").pluck("uuid")
+    get "/api/v1/evidence", params: filters.merge(registration: "unregistered", package: example.uuid)
+    assert_empty response.parsed_body.fetch("passages")
+    get "/api/v1/evidence", params: filters.merge(topic: "no-reviewed-topic")
+    assert_empty response.parsed_body.fetch("passages")
     get "/api/v1/evidence", params: { search: "sparse matrix", version: "0.9" }
     assert_equal ["/evidence/0.9"], response.parsed_body.fetch("passages").pluck("url")
     get "/api/v1/evidence", params: { search: "sparse matrix", version: "0.8" }
+    assert_empty response.parsed_body.fetch("passages")
+    example.update!(catalog_metadata: metadata.merge("latest_version" => "0.9"))
+    get "/api/v1/evidence", params: filters
+    assert_equal ["/evidence/0.9"], response.parsed_body.fetch("passages").pluck("url")
+    example.update!(catalog_metadata: metadata.merge("latest_version" => "0.8"))
+    get "/api/v1/evidence", params: filters
+    assert_empty response.parsed_body.fetch("passages")
+    example.update!(catalog_metadata: { "latest_version" => "1.0" })
+    get "/api/v1/evidence", params: filters
+    assert_empty response.parsed_body.fetch("passages")
+  end
+
+  test "uses documented Welch vocabulary within the requested release owner scope" do
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    tree = "a" * 40
+    metadata = { "latest_version" => "1.0", "registrations" => [{
+      "registry" => { "uuid" => registry }, "versions" => { "1.0" => { "git-tree-sha1" => tree } }
+    }] }
+    dsp = packages(:one)
+    other = packages(:two)
+    dsp.update!(name: "DSP", registered: true, catalog_metadata: metadata)
+    other.update!(uuid: "20000000-0000-0000-0000-000000000001", registered: true, catalog_metadata: metadata)
+    [dsp, other].each do |owner|
+      EvidencePassage.create!(id: owner.uuid, package_uuid: owner.uuid, tree: tree, kind: "paragraph",
+        excerpt: "welch_pgram uses Welch averaging for power estimation.",
+        locator: { "version" => "1.0", "registry" => registry, "name" => owner.name })
+    end
+    query = "power density of a sampled time signal with overlapping windows"
+    get "/api/v1/evidence", params: { search: query, scope: "documentation" }
+    assert_response :success
+    assert_equal [dsp.uuid], response.parsed_body.fetch("passages").pluck("uuid")
+    get "/api/v1/evidence", params: { search: query, scope: "documentation", package: other.uuid }
+    assert_response :success
     assert_empty response.parsed_body.fetch("passages")
   end
 
@@ -287,6 +482,26 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_equal "Sitemap: #{origin}/sitemap.xml\n", response.body
   end
 
+  test "scopes downstream evidence to the package containing the reference" do
+    owner = packages(:one)
+    caller = packages(:two)
+    caller.update!(uuid: "6f69c5c6-bd36-47f6-a693-c43e6845b3cd", registered: false)
+    owner.update!(catalog_metadata: { "downstream_references" => [
+      { "uuid" => caller.uuid, "name" => caller.name, "version" => "0.1.0", "symbol" => "adjust!",
+        "registry" => "23338594-aafe-5451-b93e-139f81909106", "tree" => "a" * 40,
+        "observation" => "static_method_extension" }
+    ] })
+    query = { search: "#{owner.name}.adjust!", scope: "uses" }
+    get "/api/v1/evidence", params: query.merge(package: caller.uuid)
+    assert_equal [caller.uuid], response.parsed_body.fetch("passages").pluck("uuid")
+    get "/api/v1/evidence", params: query.merge(package: owner.uuid)
+    assert_empty response.parsed_body.fetch("passages")
+    get "/api/v1/evidence", params: query.merge(registration: "registered")
+    assert_empty response.parsed_body.fetch("passages")
+    get "/api/v1/evidence", params: query.merge(registration: "unregistered")
+    assert_equal [caller.uuid], response.parsed_body.fetch("passages").pluck("uuid")
+  end
+
   test "projects runtime observations only onto their exact release and registry" do
     package = packages(:one)
     general = "23338594-aafe-5451-b93e-139f81909106"
@@ -295,13 +510,18 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     registration = ->(uuid) { { "registry" => { "uuid" => uuid, "name" => "Registry" },
                                "versions" => { "0.5.5" => { "git-tree-sha1" => tree } } } }
     exact = { "uuid" => package.uuid, "name" => package.name, "version" => "0.5.5", "registry" => alternate,
-              "tree" => tree, "environment_current" => true, "runtime_status" => "verified" }
+              "tree" => tree, "environment_current" => true, "runtime_status" => "verified",
+              "registry_name" => "Alternate", "observed_at" => "2026-12-11T05:30:00Z",
+              "julia" => "1.13.5", "platform" => "arm64 macOS laptop" }
     package.update!(catalog_metadata: { "latest_version" => "0.5.5", "current_runtime_status" => "loaded",
       "registrations" => [registration.call(general), registration.call(alternate)],
       "runtime_observations" => [exact, exact.merge("tree" => "b" * 40), exact.merge("uuid" => packages(:two).uuid)] })
 
     get "/api/v1/packages/#{package.uuid}"
     assert_equal [exact], response.parsed_body.fetch("runtime_observations")
+    assert_equal package.catalog_build, response.parsed_body["build"]
+    get pkg_path(package)
+    assert_select "dt + dd", text: "0.5.5 · Alternate · Verified · Julia 1.13.5 · arm64 macOS laptop"
     get "/api/v1/releases/#{package.uuid}/#{alternate}/0.5.5"
     assert_equal [exact], response.parsed_body.fetch("runtime_observations")
     get "/api/v1/releases/#{package.uuid}/#{general}/0.5.5"
@@ -350,6 +570,111 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_equal %w[resolved failed], response.parsed_body.fetch("release_selection").first.values_at("resolver", "test")
     get "/api/v1#{path}", params: query.merge(compare_tree: tree)
     assert_response :not_found
+  end
+
+  test "uses normalized platform declarations across publishers and enforces host floors" do
+    package = packages(:one)
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    trees = { "1.0" => "a" * 40, "2.0" => "b" * 40 }
+    selector = { "arch" => "x86_64", "os" => "linux", "libc" => "glibc", "cxxstring_abi" => "cxx11",
+                 "libstdcxx_version" => "3.4.22" }
+    legacy = { "artifact" => "Demo", "selectors" => selector, "downloads" => [{ "sha256" => "c" * 64 }],
+               "normalized_platform" => { "triplet" => "x86_64-linux-gnu-cxx11", "tags" => selector } }
+    current = { "platform" => "aarch64-apple-darwin20", "normalized_platform" => {
+      "triplet" => "aarch64-apple-darwin20", "tags" => { "arch" => "aarch64", "os" => "macos", "os_version" => "20.0.0" }
+    } }
+    fields = [legacy, current].zip(trees).map do |entry, (version, tree)|
+      { "registry" => registry, "version" => version, "tree" => tree, "source" => "https://example.com/archive",
+        "binary_artifacts" => { "declared_platforms" => [entry], "platform_source" => { "path" => "Artifacts.toml" } } }
+    end
+    package.update!(catalog_metadata: {
+      "registrations" => [{ "registry" => { "uuid" => registry }, "versions" => trees.transform_values { |tree| { "git-tree-sha1" => tree } } }],
+      "release_fields" => fields
+    })
+    [
+      ["1.0", "x86_64-linux-gnu-cxx11", legacy],
+      ["1.0", "arch=x86_64,os=linux", legacy],
+      ["1.0", "x86_64-linux-gnu-libgfortran5-cxx11-julia_version+1.13.5", legacy],
+      ["1.0", "arch=x86_64,os=linux,libgfortran_version=5,cxxstring_abi=cxx11,julia_version=1.13.5", legacy],
+      ["1.0", "x86_64-linux", legacy],
+      ["1.0", "x86_64-linux-gnu-cxx03", nil],
+      ["1.0", "x86_64-linux-musl-cxx11", nil],
+      ["1.0", "x86_64-linux-gnu-cxx11-libstdcxx21", nil],
+      ["1.0", "arch=x86_64,os=linux,libstdcxx_version=3.4.21", nil],
+      ["1.0", "x86_64-linux-gnu-cxx11-libstdcxx22", legacy],
+      ["2.0", "arch=aarch64,os=macos", current],
+      ["2.0", "aarch64-apple-darwin21", current],
+      ["2.0", "aarch64-apple-darwin20-julia_version+1.13.5", current],
+      ["2.0", "arch=aarch64,os=macos,os_version=20", current],
+      ["2.0", "aarch64-apple-darwin19", nil]
+    ].each do |version, platform, expected|
+      get "/api/v1/releases/#{package.uuid}/#{registry}/#{version}", params: { platform: platform }
+      assert_response :ok
+      selection = response.parsed_body.fetch("release_selection").first
+      assert_equal (expected ? "declared_entries" : "no_matching_indexed_entry"), selection.dig("artifacts", "status")
+      assert_equal (expected ? [expected] : []), selection.dig("artifacts", "matches")
+      assert_equal "unmeasured", selection.dig("build", "install")
+    end
+    get "/api/v1/releases/#{package.uuid}/#{registry}/1.0", params: { platform: "x86_64-linux-gnu-vendor+specific" }
+    assert_equal "unknown", response.parsed_body.fetch("release_selection").first.dig("artifacts", "status")
+    get "/api/v1/releases/#{package.uuid}/#{registry}/1.0", params: { platform: "libgfortran_version=5" }
+    assert_equal "no_matching_indexed_entry", response.parsed_body.fetch("release_selection").first.dig("artifacts", "status")
+  end
+
+  test "topic directory exposes distinct reviewed counts and searchable slugs" do
+    subject = categories(:one)
+    topic = Category.create!(name: "Exact reviewed topic")
+    claim = { "category" => subject.name, "subcategory" => topic.name }
+    labels(:one).update!(catalog_evidence: [claim, claim])
+    Label.create!(category: topic, package: packages(:one), catalog_evidence: [claim])
+    get "/api/v1/topics"
+    assert_response :ok
+    row, = response.parsed_body.fetch("topics")
+    assert_equal [subject.name, topic.name, topic.slug, 1], row.values_at("subject", "topic", "slug", "package_count")
+    get row.fetch("search_url"), params: { search: packages(:one).uuid }
+    assert_equal [packages(:one).uuid], response.parsed_body.fetch("packages").pluck("uuid")
+    get "/categories"
+    assert_select "a[href=?]", row.fetch("url")
+    get "/categories.json"
+    assert_kind_of Array, response.parsed_body
+  end
+
+  test "renders dated quota observations alongside the stable registry entries" do
+    tree = "a" * 40
+    catalog = "b" * 64
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    version = "1.0"
+    stamp = "2026-12-11T00:00:00+00:00"
+    uuid = packages(:one).uuid
+    base = { "uuid" => uuid, "name" => "Demo", "tree" => tree, "registry" => registry,
+             "version" => version, "observed_at" => stamp }
+    runtime = base.merge("kind" => "runtime_observation", "phase" => "precompile",
+                         "status" => "job_quota", "receipt_sha256" => "c" * 64,
+                         "julia" => "1.13.5", "platform" => "arm64 macOS laptop")
+    addition = base.merge("kind" => "registry_addition", "registry_before" => "d" * 64, "registry_after" => "e" * 64)
+    old_root = ENV["JULIAPACKAGES_DATA"]
+    Dir.mktmpdir do |root|
+      ENV["JULIAPACKAGES_DATA"] = root
+      snapshot = File.join(root, "snapshots", catalog)
+      FileUtils.mkdir_p(snapshot)
+      FileUtils.mkdir_p(File.join(root, "maintenance"))
+      File.write(File.join(root, "maintenance", "catalog-refresh.json"), { catalog_sha256: catalog }.to_json)
+      File.write(File.join(snapshot, "observations.json"), [runtime, addition].to_json)
+      get "/observations.json"
+      assert_includes response.parsed_body.fetch("observations"), runtime
+      get "/observations"
+      assert_select "li", /Precompile · Job quota · Julia 1.13.5/
+      get "/observations.atom"
+      assert_response :ok
+      entries = Nokogiri::XML(response.body).remove_namespaces!.xpath("//entry")
+      assert_equal 2, entries.size
+      assert_includes entries.map { |row| row.at_xpath("id").text },
+        "urn:juliapackages:registry_addition:#{uuid}:#{registry}:#{version}:#{tree}:#{addition['registry_before']}:#{addition['registry_after']}"
+      quota = entries.find { |row| row.at_xpath("id").text.include?(runtime["receipt_sha256"]) }
+      assert_includes quota.at_xpath("link")["href"], "/releases/#{uuid}/#{registry}/#{version}?tree=#{tree}"
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = old_root
   end
 
   test "retired fixture UUID serves history without becoming a current package" do

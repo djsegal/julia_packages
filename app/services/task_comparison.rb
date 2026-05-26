@@ -5,7 +5,7 @@ class TaskComparison
     return unless guide && (claim = guide.fetch("packages")[package.uuid])
 
     if (passage = claim["passage"])
-      row = EvidencePassage.find_by(id: passage, package_uuid: package.uuid)
+      row = EvidencePassage.attributable.find_by(id: passage, package_uuid: package.uuid)
       if guide["current_release"]
         version = package.catalog_metadata["latest_version"]
         return unless row && row.locator["version"] == version && row.tree == package.selected_build_tree(version)
@@ -20,12 +20,22 @@ class TaskComparison
       if proof
         return unless row.tree == claim["tree"] &&
           (!claim["blob"] || claim["blob"] == row.locator["blob"]) &&
-          row.locator.values_at("path", "version", "registry", "source") == claim.values_at("path", "version", "registry", "source") &&
+          row.locator.values_at("path", "version", "registry") == claim.values_at("path", "version", "registry") &&
+          (!claim["source"] || row.locator.values_at("source", "archive_source").include?(claim["source"])) &&
           proof.first <= row.locator["first_line"] && proof.last >= row.locator["last_line"]
       end
-      proof_source = proof && row.public_source&.sub(/#L\d+-L\d+\z/, "#L#{proof.first}-L#{proof.last}")
-      row.evidence.merge("url" => Rails.application.routes.url_helpers.evidence_path(row.id),
-                         "proof_lines" => proof, "proof_source" => proof_source)
+      proof_source = proof && row.public_source&.sub(/#L\d+(-L?)\d+\z/) do
+        "#L#{proof.first}#{Regexp.last_match(1)}#{proof.last}"
+      end
+      result = row.evidence.merge("url" => Rails.application.routes.url_helpers.evidence_path(row.id),
+                                  "proof_lines" => proof, "proof_source" => proof_source)
+      if (execution = claim["execution"]) &&
+          execution.fetch("release").values_at("uuid", "version", "tree") == [package.uuid, row.locator["version"], row.tree]
+        result["execution"] = execution
+        result["capsule"] = claim["capsule"] if claim["capsule"]
+        result["capsule_recheck"] = claim["capsule_recheck"] if claim["capsule_recheck"]
+      end
+      result
     elsif (stdlib = package.stdlib) && stdlib["julia_version"] == claim["julia_version"]
       stdlib.slice("julia_version", "repo_revision", "source")
         .merge("kind" => "official_manual", "url" => "#{stdlib.fetch('documentation')}##{claim.fetch('anchor')}")

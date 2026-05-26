@@ -1,0 +1,945 @@
+{
+  "catalog": "39eea8b60a5877edaadd3170015bf03ab3ef39960d89e8bbef4b732948cbb2d4",
+  "positive_count": 20,
+  "package_recall": 20,
+  "evidence_recall": 20,
+  "full_packets": 20,
+  "reviewed": 57,
+  "reviewed_correct": 57,
+  "negative_abstentions": 9,
+  "identity_top_one": 4,
+  "symbol_definitions": 2,
+  "median_search_ms": 26.09,
+  "median_evidence_ms": 14.51,
+  "sitemap": {
+    "urls": 45250,
+    "bytes": 2765878,
+    "remaining_url_slots": 4750
+  },
+  "feeds": {
+    "releases": {
+      "global_rows": 40,
+      "package_rows": 1,
+      "kinds": [
+        "publisher_release"
+      ]
+    },
+    "observations": {
+      "global_rows": 100,
+      "package_rows": 3,
+      "kinds": [
+        "mirror",
+        "release",
+        "runtime_observation"
+      ]
+    }
+  },
+  "compatibility": {
+    "Example": {
+      "1.0.0": [
+        {
+          "julia_version": "1.0.0",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "url": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?julia_version=1.0.0&tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf"
+            }
+          ]
+        }
+      ],
+      "1.13.5": [
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "url": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?julia_version=1.13.5&tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf"
+            }
+          ]
+        },
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "4ce79c9b-a6c3-4293-a589-1456a01f7d8e",
+              "version": "3.4.20",
+              "tree": "69ffcacbbb55f3e1d185fc7338e987bb7d8b9ff3",
+              "url": "/releases/e83e49e0-9c73-11ea-0f72-7b2612c12766/4ce79c9b-a6c3-4293-a589-1456a01f7d8e/3.4.20?julia_version=1.13.5&tree=69ffcacbbb55f3e1d185fc7338e987bb7d8b9ff3"
+            }
+          ]
+        }
+      ]
+    },
+    "DataFrames": {
+      "1.0.0": [],
+      "1.13.5": [
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.8.3",
+              "tree": "fd798b61b03b15dda0715aac807885397e6ded88",
+              "url": "/releases/a93c6f00-e57d-5684-b7b6-d8193f3e46c0/23338594-aafe-5451-b93e-139f81909106/1.8.3?julia_version=1.13.5&tree=fd798b61b03b15dda0715aac807885397e6ded88"
+            }
+          ]
+        }
+      ]
+    },
+    "CSV": {
+      "1.0.0": [],
+      "1.13.5": [
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+              "url": "/releases/336ed68f-0bac-5ca0-87d4-7b16caf5d00b/23338594-aafe-5451-b93e-139f81909106/1.3.0?julia_version=1.13.5&tree=feb15aa037b0004ed9a988a05bb6f5833a670ac7"
+            }
+          ]
+        }
+      ]
+    },
+    "Graphs": {
+      "1.0.0": [],
+      "1.13.5": [
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.15.0",
+              "tree": "dbb2b976f605b220dfe139d6db9f3859680da09e",
+              "url": "/releases/86223c79-3864-5bf0-83f7-82e725a168b6/23338594-aafe-5451-b93e-139f81909106/1.15.0?julia_version=1.13.5&tree=dbb2b976f605b220dfe139d6db9f3859680da09e"
+            }
+          ]
+        }
+      ]
+    },
+    "CUDA": {
+      "1.0.0": [],
+      "1.13.5": [
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "6.6.0",
+              "tree": "7c9bdc26acb52bb37177cec72fd207e12cfa9608",
+              "url": "/releases/052768ef-5323-5732-b1bb-66c8b64840ba/23338594-aafe-5451-b93e-139f81909106/6.6.0?julia_version=1.13.5&tree=7c9bdc26acb52bb37177cec72fd207e12cfa9608"
+            }
+          ]
+        }
+      ]
+    },
+    "Makie": {
+      "1.0.0": [],
+      "1.13.5": [
+        {
+          "julia_version": "1.13.5",
+          "releases": [
+            {
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.24.17",
+              "tree": "8ff1cd11162828e9f517e32d83b49d2af63391c6",
+              "url": "/releases/ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a/23338594-aafe-5451-b93e-139f81909106/0.24.17?julia_version=1.13.5&tree=8ff1cd11162828e9f517e32d83b49d2af63391c6"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "measured_routes": [
+    "/c/probability-statistics",
+    "/packages",
+    "/suggestions",
+    "/trending",
+    "/u/sciml",
+    "/users"
+  ],
+  "queries": [
+    {
+      "id": "fft-intent",
+      "task": "reuse_fft_plan",
+      "expected": "AbstractFFTs,FFTW",
+      "query": "Reuse a transform plan across many arrays of the same size",
+      "package_top10": [
+        "AbstractFFTs",
+        "FFTW",
+        "TheEggman",
+        "WormWeaver"
+      ],
+      "evidence_top10": [
+        "AbstractFFTs",
+        "AbstractFFTs",
+        "FFTW"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 25.18,
+      "evidence_ms": 11.25
+    },
+    {
+      "id": "fft-method",
+      "task": "reuse_fft_plan",
+      "expected": "AbstractFFTs,FFTW",
+      "query": "Compute a batch of Fourier transforms by reusing one FFTW plan for inputs with matching shape and type",
+      "package_top10": [
+        "AbstractFFTs",
+        "FFTW",
+        "FlowFieldSpectra"
+      ],
+      "evidence_top10": [
+        "AbstractFFTs",
+        "AbstractFFTs",
+        "FFTW"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 26.1,
+      "evidence_ms": 14.36
+    },
+    {
+      "id": "fft-layout",
+      "task": "reuse_fft_plan",
+      "expected": "AbstractFFTs,FFTW",
+      "query": "Apply the same precomputed FFT plan to several arrays with the same dimensions and element type",
+      "package_top10": [
+        "AbstractFFTs",
+        "FFTW",
+        "SimilaritySearch",
+        "MSTMforCAS"
+      ],
+      "evidence_top10": [
+        "AbstractFFTs",
+        "AbstractFFTs",
+        "FFTW"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 26.09,
+      "evidence_ms": 15.69
+    },
+    {
+      "id": "fft-shape",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use an FFT plan on arbitrarily shaped arrays without replanning or padding",
+      "package_top10": [],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 46.76,
+      "evidence_ms": 33.17
+    },
+    {
+      "id": "fft-input",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Build an FFTW MEASURE plan with a guarantee that the input array will remain unchanged",
+      "package_top10": [
+        "HybridPlasmaPIC"
+      ],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 59.4,
+      "evidence_ms": 49.86
+    },
+    {
+      "id": "reflect-intent",
+      "task": "mirror_image_boundary",
+      "expected": "ImageFiltering",
+      "query": "Pad a grayscale image by mirroring pixels beyond its edge",
+      "package_top10": [
+        "ImageFiltering",
+        "FrontPane"
+      ],
+      "evidence_top10": [
+        "ImageFiltering",
+        "ImageFiltering",
+        "ImageFiltering"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 24.36,
+      "evidence_ms": 14.51
+    },
+    {
+      "id": "reflect-method",
+      "task": "mirror_image_boundary",
+      "expected": "ImageFiltering",
+      "query": "Pad a matrix of image pixels with reflected boundary values without duplicating the edge pixel",
+      "package_top10": [
+        "ImageFiltering"
+      ],
+      "evidence_top10": [
+        "ImageFiltering",
+        "ImageFiltering",
+        "ImageFiltering"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 34.26,
+      "evidence_ms": 13.91
+    },
+    {
+      "id": "reflect-symmetric",
+      "task": "mirror_image_boundary",
+      "expected": "ImageFiltering",
+      "query": "Mirror an image boundary while repeating the border pixel through symmetric padding",
+      "package_top10": [
+        "ImageFiltering"
+      ],
+      "evidence_top10": [
+        "ImageFiltering",
+        "ImageFiltering",
+        "ImageFiltering"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 24.16,
+      "evidence_ms": 14.02
+    },
+    {
+      "id": "reflect-mismatch",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Use ImageFiltering Pad reflect to mirror an image and duplicate each edge pixel as symmetric padding does",
+      "package_top10": [],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 25.77,
+      "evidence_ms": 17.2
+    },
+    {
+      "id": "reflect-circular",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Reflect pad an image by wrapping the right pixels to the left edge",
+      "package_top10": [
+        "ImageLab",
+        "Rocks"
+      ],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 36.73,
+      "evidence_ms": 24.88
+    },
+    {
+      "id": "jump-intent",
+      "task": "integer_linear_model_variables",
+      "expected": "JuMP",
+      "query": "Require several decision variables to take only whole numbers in a linear optimization model",
+      "package_top10": [
+        "JuMP",
+        "JDyn"
+      ],
+      "evidence_top10": [
+        "JuMP",
+        "JuMP",
+        "JuMP"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 25.29,
+      "evidence_ms": 16.31
+    },
+    {
+      "id": "jump-method",
+      "task": "integer_linear_model_variables",
+      "expected": "JuMP",
+      "query": "Set an existing continuous JuMP model variable to integer before optimizing",
+      "package_top10": [
+        "JuMP",
+        "GHOST",
+        "XpressAPI",
+        "SyntheticLPs",
+        "Pounce",
+        "KOSSolver",
+        "InfluenceDiagrams",
+        "GuillotineModels",
+        "QiskitOpt",
+        "StrategyInnovation"
+      ],
+      "evidence_top10": [
+        "JuMP",
+        "JuMP",
+        "JuMP"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 65.72,
+      "evidence_ms": 13.32
+    },
+    {
+      "id": "jump-tolerances",
+      "task": "integer_linear_model_variables",
+      "expected": "JuMP",
+      "query": "Declare integer decision variables in a mixed integer model and check how solver tolerances affect them",
+      "package_top10": [
+        "JuMP"
+      ],
+      "evidence_top10": [
+        "JuMP",
+        "JuMP",
+        "JuMP"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 22.23,
+      "evidence_ms": 15.12
+    },
+    {
+      "id": "jump-guarantee",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Guarantee a JuMP integer model's returned values are mathematically exact regardless of the solver tolerance",
+      "package_top10": [],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 24.37,
+      "evidence_ms": 17.9
+    },
+    {
+      "id": "symbolic-intent",
+      "task": "symbolic_subexpression_replacement",
+      "expected": "SymbolicUtils,Symbolics",
+      "query": "Replace a variable with an expression inside another symbolic expression",
+      "package_top10": [
+        "Symbolics",
+        "SymbolicUtils",
+        "SpecializedDeepcopy",
+        "KclLib",
+        "SymbolicIntegration",
+        "JessamineBenchmark",
+        "Panir",
+        "TSODSO",
+        "DispatchCheckup",
+        "SymDoME"
+      ],
+      "evidence_top10": [
+        "Symbolics",
+        "SymbolicUtils"
+      ],
+      "reviewed": 2,
+      "reviewed_correct": 2,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 34.59,
+      "evidence_ms": 10.6
+    },
+    {
+      "id": "symbolic-method",
+      "task": "symbolic_subexpression_replacement",
+      "expected": "SymbolicUtils,Symbolics",
+      "query": "Substitute subexpressions in a symbolic formula using a dictionary of replacements",
+      "package_top10": [
+        "Symbolics",
+        "SymbolicUtils"
+      ],
+      "evidence_top10": [
+        "Symbolics",
+        "SymbolicUtils"
+      ],
+      "reviewed": 2,
+      "reviewed_correct": 2,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 24.55,
+      "evidence_ms": 12.46
+    },
+    {
+      "id": "symbolic-fold",
+      "task": "symbolic_subexpression_replacement",
+      "expected": "SymbolicUtils,Symbolics",
+      "query": "Substitute symbolic variables without evaluating numeric subexpressions using fold false",
+      "package_top10": [
+        "Symbolics",
+        "SymbolicUtils"
+      ],
+      "evidence_top10": [
+        "Symbolics",
+        "SymbolicUtils"
+      ],
+      "reviewed": 2,
+      "reviewed_correct": 2,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 23.4,
+      "evidence_ms": 10.34
+    },
+    {
+      "id": "symbolic-capture",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Automatically perform capture-avoiding substitution under arbitrary lambda binders without any defined expression semantics",
+      "package_top10": [],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 24.19,
+      "evidence_ms": 16.84
+    },
+    {
+      "id": "ode-intent",
+      "task": "stop_ode_at_crossing",
+      "expected": "OrdinaryDiffEq,SciMLBase",
+      "query": "Stop numerical integration as soon as the solution hits a threshold",
+      "package_top10": [
+        "SciMLBase",
+        "OrdinaryDiffEq"
+      ],
+      "evidence_top10": [
+        "SciMLBase",
+        "SciMLBase",
+        "OrdinaryDiffEq"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 36.18,
+      "evidence_ms": 22.66
+    },
+    {
+      "id": "ode-method",
+      "task": "stop_ode_at_crossing",
+      "expected": "OrdinaryDiffEq,SciMLBase",
+      "query": "Terminate ODE integration when a continuous callback condition crosses zero",
+      "package_top10": [
+        "SciMLBase",
+        "OrdinaryDiffEq",
+        "HyperPrecision"
+      ],
+      "evidence_top10": [
+        "SciMLBase",
+        "SciMLBase",
+        "OrdinaryDiffEq"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 27.77,
+      "evidence_ms": 10.57
+    },
+    {
+      "id": "ode-approx",
+      "task": "stop_ode_at_crossing",
+      "expected": "OrdinaryDiffEq,SciMLBase",
+      "query": "Stop an ODE solver when a state variable crosses a threshold with numerical root finding",
+      "package_top10": [
+        "SciMLBase",
+        "OrdinaryDiffEq",
+        "MechanicalAutomaticModeling",
+        "TruncatedDistributions",
+        "HyperPrecision"
+      ],
+      "evidence_top10": [
+        "SciMLBase",
+        "SciMLBase",
+        "OrdinaryDiffEq"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 28.69,
+      "evidence_ms": 12.31
+    },
+    {
+      "id": "ode-certified",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Stop an ODE solver at a zero crossing with a certified exact event time and no rootfinding",
+      "package_top10": [
+        "BloodFlowTrixi",
+        "QuantizedSystemSolver",
+        "Catalyst",
+        "Chemostats",
+        "FMIExchange",
+        "DispersiveShallowWater",
+        "DiffEqSensitivity",
+        "SciMLSensitivity",
+        "SciMLWorkshop",
+        "BVPInterface"
+      ],
+      "evidence_top10": [
+        "BloodFlowTrixi",
+        "BloodFlowTrixi",
+        "BloodFlowTrixi",
+        "BloodFlowTrixi",
+        "BloodFlowTrixi",
+        "QuantizedSystemSolver",
+        "QuantizedSystemSolver",
+        "Catalyst",
+        "Chemostats",
+        "Catalyst"
+      ],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 65.41,
+      "evidence_ms": 32.46
+    },
+    {
+      "id": "wav-intent",
+      "task": "read_wav_pcm_frames",
+      "expected": "WAV",
+      "query": "Read PCM frames out of a WAV file",
+      "package_top10": [
+        "WAV",
+        "Aural"
+      ],
+      "evidence_top10": [
+        "WAV",
+        "WAV",
+        "WAV"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 22.49,
+      "evidence_ms": 14.63
+    },
+    {
+      "id": "wav-method",
+      "task": "read_wav_pcm_frames",
+      "expected": "WAV",
+      "query": "Read a WAV file into native samples laid out as time rows and channel columns",
+      "package_top10": [
+        "WAV"
+      ],
+      "evidence_top10": [
+        "WAV",
+        "WAV",
+        "WAV"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 33.74,
+      "evidence_ms": 16.08
+    },
+    {
+      "id": "wav-format",
+      "task": "read_wav_pcm_frames",
+      "expected": "WAV",
+      "query": "Extract a filtered range of native PCM samples from a wave file and get the sample rate",
+      "package_top10": [
+        "WAV"
+      ],
+      "evidence_top10": [
+        "WAV",
+        "WAV",
+        "WAV"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 22.29,
+      "evidence_ms": 12.25
+    },
+    {
+      "id": "wav-mp3",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Read an MP3 file as a WAV container without transcoding",
+      "package_top10": [
+        "WaveFlow",
+        "UniLM"
+      ],
+      "evidence_top10": [
+        "WaveFlow",
+        "UniLM"
+      ],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 37.8,
+      "evidence_ms": 24.43
+    },
+    {
+      "id": "stem-intent",
+      "task": "stem_spanish_words",
+      "expected": "Snowball",
+      "query": "Reduce Spanish words to stems before building a search index",
+      "package_top10": [
+        "Snowball",
+        "TextSearch"
+      ],
+      "evidence_top10": [
+        "Snowball",
+        "Snowball",
+        "Snowball"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 36.0,
+      "evidence_ms": 13.4
+    },
+    {
+      "id": "stem-method",
+      "task": "stem_spanish_words",
+      "expected": "Snowball",
+      "query": "Apply Snowball stemming to Spanish words in Julia",
+      "package_top10": [
+        "Snowball",
+        "TextSearch"
+      ],
+      "evidence_top10": [
+        "Snowball",
+        "Snowball",
+        "Snowball"
+      ],
+      "reviewed": 3,
+      "reviewed_correct": 3,
+      "complete": true,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 25.27,
+      "evidence_ms": 12.47
+    },
+    {
+      "id": "stem-lemma",
+      "task": "unsupported",
+      "expected": "-",
+      "query": "Return dictionary lemmas of arbitrary Spanish inflections with guaranteed morphological analysis",
+      "package_top10": [],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": false,
+      "evidence_hit": false,
+      "identity_top_one": false,
+      "symbol_definition": null,
+      "search_ms": 44.74,
+      "evidence_ms": 26.7
+    },
+    {
+      "id": "identity-wav",
+      "task": "identity",
+      "expected": "WAV",
+      "query": "WAV.jl",
+      "package_top10": [
+        "WAV"
+      ],
+      "evidence_top10": [
+        "WAV",
+        "WAV"
+      ],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 9.21,
+      "evidence_ms": 8.64
+    },
+    {
+      "id": "identity-ode",
+      "task": "identity",
+      "expected": "OrdinaryDiffEq",
+      "query": "OrdinaryDiffEq.jl",
+      "package_top10": [
+        "OrdinaryDiffEq"
+      ],
+      "evidence_top10": [
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEq"
+      ],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": null,
+      "search_ms": 15.2,
+      "evidence_ms": 13.07
+    },
+    {
+      "id": "symbol-fft",
+      "task": "identity",
+      "expected": "AbstractFFTs,FFTW",
+      "query": "AbstractFFTs.plan_fft",
+      "package_top10": [
+        "AbstractFFTs",
+        "AOCLFFTZ"
+      ],
+      "evidence_top10": [
+        "AbstractFFTs"
+      ],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": true,
+      "evidence_hit": true,
+      "identity_top_one": true,
+      "symbol_definition": "AbstractFFTs.plan_fft",
+      "search_ms": 16.39,
+      "evidence_ms": 10.73
+    },
+    {
+      "id": "symbol-jump",
+      "task": "identity",
+      "expected": "JuMP",
+      "query": "JuMP.set_integer",
+      "package_top10": [
+        "JuMP",
+        "StructJuMP"
+      ],
+      "evidence_top10": [],
+      "reviewed": 0,
+      "reviewed_correct": 0,
+      "complete": false,
+      "package_hit": true,
+      "evidence_hit": false,
+      "identity_top_one": true,
+      "symbol_definition": "set_integer",
+      "search_ms": 47.28,
+      "evidence_ms": 15.6
+    }
+  ]
+}

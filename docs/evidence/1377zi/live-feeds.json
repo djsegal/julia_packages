@@ -1,0 +1,402 @@
+{
+  "catalog": "39eea8b60a5877edaadd3170015bf03ab3ef39960d89e8bbef4b732948cbb2d4",
+  "feeds": {
+    "26d8ca751752ea3424c3ec158578b7de4385b2866aa48b3103162735bd0d0cdb": {
+      "Example": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaLang/Example.jl/releases/tag/v0.5.5"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "Example",
+            "published_at": "2024-09-26T16:03:43+00:00",
+            "source": "https://github.com/JuliaLang/Example.jl/releases/tag/v0.5.5",
+            "tag": "v0.5.5",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:runtime_observation:7876af07-990d-54b4-ab0e-23690620f79a:23338594-aafe-5451-b93e-139f81909106:0.5.5:e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf:load:6f4a8480b25d2de662899191e6e68225afe9b398182afade39d5d13794c79f92",
+            "urn:juliapackages:mirror:7876af07-990d-54b4-ab0e-23690620f79a:82d1224c32990c0105898fa44009864f5648e98d",
+            "urn:juliapackages:release:7876af07-990d-54b4-ab0e-23690620f79a:23338594-aafe-5451-b93e-139f81909106:0.5.5:e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf:verified_exact_tree"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "release",
+            "method": "verified_exact_tree",
+            "name": "Example",
+            "observed_at": "2026-12-10T20:43:57.438058+00:00",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "version": "0.5.5"
+          }
+        }
+      },
+      "Graphs": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaGraphs/Graphs.jl/releases/tag/v1.15.0"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "Graphs",
+            "published_at": "2026-09-07T07:01:11+00:00",
+            "source": "https://github.com/JuliaGraphs/Graphs.jl/releases/tag/v1.15.0",
+            "tag": "v1.15.0",
+            "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:mirror:86223c79-3864-5bf0-83f7-82e725a168b6:dffc7a640133850569647851b4533a56fc7d40c8",
+            "urn:juliapackages:release:86223c79-3864-5bf0-83f7-82e725a168b6:23338594-aafe-5451-b93e-139f81909106:1.15.0:dbb2b976f605b220dfe139d6db9f3859680da09e:verified_exact_tree"
+          ],
+          "count": 2,
+          "oldest": {
+            "kind": "release",
+            "method": "verified_exact_tree",
+            "name": "Graphs",
+            "observed_at": "2026-12-10T21:16:57.796531+00:00",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "source": "https://storage.julialang.net/package/86223c79-3864-5bf0-83f7-82e725a168b6/dbb2b976f605b220dfe139d6db9f3859680da09e",
+            "tree": "dbb2b976f605b220dfe139d6db9f3859680da09e",
+            "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6",
+            "version": "1.15.0"
+          }
+        }
+      },
+      "Climatology": {
+        "/changes": {
+          "ids": [],
+          "count": 0,
+          "oldest": null
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:registry_addition:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.1:71b541144c65b5b84159958253a9a01308f38818:05f782faf0370bea834594a8802b72ca08319532d14f77aed7972b2bea3e50ac:0bf2c2b20fb122a140e5c99adf161491e83ca6f742e664bc2a922366ec1ff971",
+            "urn:juliapackages:release:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.0:db78d2e9a3682e7ae64a395cd89125469fbcd37f:verified_exact_tree",
+            "urn:juliapackages:mirror:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:7adf7ea80a742701d76b202d6e8dbe4e6c6e89e9"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "mirror",
+            "name": "Climatology",
+            "observed_at": "2026-12-10T21:56:59+00:00",
+            "revision": "7adf7ea80a742701d76b202d6e8dbe4e6c6e89e9",
+            "source": "https://github.com/JuliaOcean/Climatology.jl",
+            "uuid": "9e9a4d37-2d2e-41e3-8b85-f7978328d9c7"
+          }
+        }
+      },
+      "MatrixFactorizations": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl/releases/tag/v3.2.0"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "MatrixFactorizations",
+            "published_at": "2026-10-09T20:05:33+00:00",
+            "source": "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl/releases/tag/v3.2.0",
+            "tag": "v3.2.0",
+            "uuid": "a3b82374-2e81-5b9e-98ce-41277c0e4c87"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:registry_addition:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.1:d5f2cbdf559c223aa6d0aa150d19b280e5937813:05f782faf0370bea834594a8802b72ca08319532d14f77aed7972b2bea3e50ac:0bf2c2b20fb122a140e5c99adf161491e83ca6f742e664bc2a922366ec1ff971",
+            "urn:juliapackages:release:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.0:076d0f90b1b06e17609cabb48bd2cbef28e7fc77:verified_exact_tree",
+            "urn:juliapackages:mirror:a3b82374-2e81-5b9e-98ce-41277c0e4c87:bfe21ebe76527de69287373f229b53b825ac94eb"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "mirror",
+            "name": "MatrixFactorizations",
+            "observed_at": "2026-12-10T22:12:04+00:00",
+            "revision": "bfe21ebe76527de69287373f229b53b825ac94eb",
+            "source": "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl",
+            "uuid": "a3b82374-2e81-5b9e-98ce-41277c0e4c87"
+          }
+        }
+      }
+    },
+    "d10b8ae9f9d50075c5466279352c53c3627ef162b299fd6070dc3c4f6ce79bea": {
+      "Example": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaLang/Example.jl/releases/tag/v0.5.5"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "Example",
+            "published_at": "2024-09-26T16:03:43+00:00",
+            "source": "https://github.com/JuliaLang/Example.jl/releases/tag/v0.5.5",
+            "tag": "v0.5.5",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:runtime_observation:7876af07-990d-54b4-ab0e-23690620f79a:23338594-aafe-5451-b93e-139f81909106:0.5.5:e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf:load:6f4a8480b25d2de662899191e6e68225afe9b398182afade39d5d13794c79f92",
+            "urn:juliapackages:mirror:7876af07-990d-54b4-ab0e-23690620f79a:82d1224c32990c0105898fa44009864f5648e98d",
+            "urn:juliapackages:release:7876af07-990d-54b4-ab0e-23690620f79a:23338594-aafe-5451-b93e-139f81909106:0.5.5:e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf:verified_exact_tree"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "release",
+            "method": "verified_exact_tree",
+            "name": "Example",
+            "observed_at": "2026-12-10T20:43:57.438058+00:00",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "version": "0.5.5"
+          }
+        }
+      },
+      "Graphs": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaGraphs/Graphs.jl/releases/tag/v1.15.0"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "Graphs",
+            "published_at": "2026-09-07T07:01:11+00:00",
+            "source": "https://github.com/JuliaGraphs/Graphs.jl/releases/tag/v1.15.0",
+            "tag": "v1.15.0",
+            "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:runtime_observation:86223c79-3864-5bf0-83f7-82e725a168b6:23338594-aafe-5451-b93e-139f81909106:1.15.0:dbb2b976f605b220dfe139d6db9f3859680da09e:load:958d2711c5265a7acb693863bfd1bcef773df5b995e9a7eb6af6ea989f74a7e9",
+            "urn:juliapackages:mirror:86223c79-3864-5bf0-83f7-82e725a168b6:dffc7a640133850569647851b4533a56fc7d40c8",
+            "urn:juliapackages:release:86223c79-3864-5bf0-83f7-82e725a168b6:23338594-aafe-5451-b93e-139f81909106:1.15.0:dbb2b976f605b220dfe139d6db9f3859680da09e:verified_exact_tree"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "release",
+            "method": "verified_exact_tree",
+            "name": "Graphs",
+            "observed_at": "2026-12-10T21:16:57.796531+00:00",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "source": "https://storage.julialang.net/package/86223c79-3864-5bf0-83f7-82e725a168b6/dbb2b976f605b220dfe139d6db9f3859680da09e",
+            "tree": "dbb2b976f605b220dfe139d6db9f3859680da09e",
+            "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6",
+            "version": "1.15.0"
+          }
+        }
+      },
+      "Climatology": {
+        "/changes": {
+          "ids": [],
+          "count": 0,
+          "oldest": null
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:registry_addition:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.1:71b541144c65b5b84159958253a9a01308f38818:05f782faf0370bea834594a8802b72ca08319532d14f77aed7972b2bea3e50ac:0bf2c2b20fb122a140e5c99adf161491e83ca6f742e664bc2a922366ec1ff971",
+            "urn:juliapackages:release:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.0:db78d2e9a3682e7ae64a395cd89125469fbcd37f:verified_exact_tree",
+            "urn:juliapackages:mirror:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:7adf7ea80a742701d76b202d6e8dbe4e6c6e89e9"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "mirror",
+            "name": "Climatology",
+            "observed_at": "2026-12-10T21:56:59+00:00",
+            "revision": "7adf7ea80a742701d76b202d6e8dbe4e6c6e89e9",
+            "source": "https://github.com/JuliaOcean/Climatology.jl",
+            "uuid": "9e9a4d37-2d2e-41e3-8b85-f7978328d9c7"
+          }
+        }
+      },
+      "MatrixFactorizations": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl/releases/tag/v3.2.0"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "MatrixFactorizations",
+            "published_at": "2026-10-09T20:05:33+00:00",
+            "source": "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl/releases/tag/v3.2.0",
+            "tag": "v3.2.0",
+            "uuid": "a3b82374-2e81-5b9e-98ce-41277c0e4c87"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:registry_addition:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.1:d5f2cbdf559c223aa6d0aa150d19b280e5937813:05f782faf0370bea834594a8802b72ca08319532d14f77aed7972b2bea3e50ac:0bf2c2b20fb122a140e5c99adf161491e83ca6f742e664bc2a922366ec1ff971",
+            "urn:juliapackages:release:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.0:076d0f90b1b06e17609cabb48bd2cbef28e7fc77:verified_exact_tree",
+            "urn:juliapackages:mirror:a3b82374-2e81-5b9e-98ce-41277c0e4c87:bfe21ebe76527de69287373f229b53b825ac94eb"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "mirror",
+            "name": "MatrixFactorizations",
+            "observed_at": "2026-12-10T22:12:04+00:00",
+            "revision": "bfe21ebe76527de69287373f229b53b825ac94eb",
+            "source": "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl",
+            "uuid": "a3b82374-2e81-5b9e-98ce-41277c0e4c87"
+          }
+        }
+      }
+    },
+    "39eea8b60a5877edaadd3170015bf03ab3ef39960d89e8bbef4b732948cbb2d4": {
+      "Example": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaLang/Example.jl/releases/tag/v0.5.5"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "Example",
+            "published_at": "2024-09-26T16:03:43+00:00",
+            "source": "https://github.com/JuliaLang/Example.jl/releases/tag/v0.5.5",
+            "tag": "v0.5.5",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:runtime_observation:7876af07-990d-54b4-ab0e-23690620f79a:23338594-aafe-5451-b93e-139f81909106:0.5.5:e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf:load:6f4a8480b25d2de662899191e6e68225afe9b398182afade39d5d13794c79f92",
+            "urn:juliapackages:mirror:7876af07-990d-54b4-ab0e-23690620f79a:82d1224c32990c0105898fa44009864f5648e98d",
+            "urn:juliapackages:release:7876af07-990d-54b4-ab0e-23690620f79a:23338594-aafe-5451-b93e-139f81909106:0.5.5:e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf:verified_exact_tree"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "release",
+            "method": "verified_exact_tree",
+            "name": "Example",
+            "observed_at": "2026-12-10T20:43:57.438058+00:00",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "version": "0.5.5"
+          }
+        }
+      },
+      "Graphs": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaGraphs/Graphs.jl/releases/tag/v1.15.0"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "Graphs",
+            "published_at": "2026-09-07T07:01:11+00:00",
+            "source": "https://github.com/JuliaGraphs/Graphs.jl/releases/tag/v1.15.0",
+            "tag": "v1.15.0",
+            "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:runtime_observation:86223c79-3864-5bf0-83f7-82e725a168b6:23338594-aafe-5451-b93e-139f81909106:1.15.0:dbb2b976f605b220dfe139d6db9f3859680da09e:load:958d2711c5265a7acb693863bfd1bcef773df5b995e9a7eb6af6ea989f74a7e9",
+            "urn:juliapackages:mirror:86223c79-3864-5bf0-83f7-82e725a168b6:dffc7a640133850569647851b4533a56fc7d40c8",
+            "urn:juliapackages:release:86223c79-3864-5bf0-83f7-82e725a168b6:23338594-aafe-5451-b93e-139f81909106:1.15.0:dbb2b976f605b220dfe139d6db9f3859680da09e:verified_exact_tree"
+          ],
+          "count": 3,
+          "oldest": {
+            "kind": "release",
+            "method": "verified_exact_tree",
+            "name": "Graphs",
+            "observed_at": "2026-12-10T21:16:57.796531+00:00",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "source": "https://storage.julialang.net/package/86223c79-3864-5bf0-83f7-82e725a168b6/dbb2b976f605b220dfe139d6db9f3859680da09e",
+            "tree": "dbb2b976f605b220dfe139d6db9f3859680da09e",
+            "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6",
+            "version": "1.15.0"
+          }
+        }
+      },
+      "Climatology": {
+        "/changes": {
+          "ids": [],
+          "count": 0,
+          "oldest": null
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:release:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.1:71b541144c65b5b84159958253a9a01308f38818:verified_exact_tree",
+            "urn:juliapackages:registry_addition:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.1:71b541144c65b5b84159958253a9a01308f38818:05f782faf0370bea834594a8802b72ca08319532d14f77aed7972b2bea3e50ac:0bf2c2b20fb122a140e5c99adf161491e83ca6f742e664bc2a922366ec1ff971",
+            "urn:juliapackages:release:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:23338594-aafe-5451-b93e-139f81909106:0.7.0:db78d2e9a3682e7ae64a395cd89125469fbcd37f:verified_exact_tree",
+            "urn:juliapackages:mirror:9e9a4d37-2d2e-41e3-8b85-f7978328d9c7:7adf7ea80a742701d76b202d6e8dbe4e6c6e89e9"
+          ],
+          "count": 4,
+          "oldest": {
+            "kind": "mirror",
+            "name": "Climatology",
+            "observed_at": "2026-12-10T21:56:59+00:00",
+            "revision": "7adf7ea80a742701d76b202d6e8dbe4e6c6e89e9",
+            "source": "https://github.com/JuliaOcean/Climatology.jl",
+            "uuid": "9e9a4d37-2d2e-41e3-8b85-f7978328d9c7"
+          }
+        }
+      },
+      "MatrixFactorizations": {
+        "/changes": {
+          "ids": [
+            "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl/releases/tag/v3.2.0"
+          ],
+          "count": 1,
+          "oldest": {
+            "name": "MatrixFactorizations",
+            "published_at": "2026-10-09T20:05:33+00:00",
+            "source": "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl/releases/tag/v3.2.0",
+            "tag": "v3.2.0",
+            "uuid": "a3b82374-2e81-5b9e-98ce-41277c0e4c87"
+          }
+        },
+        "/observations": {
+          "ids": [
+            "urn:juliapackages:release:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.1:d5f2cbdf559c223aa6d0aa150d19b280e5937813:verified_exact_tree",
+            "urn:juliapackages:registry_addition:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.1:d5f2cbdf559c223aa6d0aa150d19b280e5937813:05f782faf0370bea834594a8802b72ca08319532d14f77aed7972b2bea3e50ac:0bf2c2b20fb122a140e5c99adf161491e83ca6f742e664bc2a922366ec1ff971",
+            "urn:juliapackages:release:a3b82374-2e81-5b9e-98ce-41277c0e4c87:23338594-aafe-5451-b93e-139f81909106:3.2.0:076d0f90b1b06e17609cabb48bd2cbef28e7fc77:verified_exact_tree",
+            "urn:juliapackages:mirror:a3b82374-2e81-5b9e-98ce-41277c0e4c87:bfe21ebe76527de69287373f229b53b825ac94eb"
+          ],
+          "count": 4,
+          "oldest": {
+            "kind": "mirror",
+            "name": "MatrixFactorizations",
+            "observed_at": "2026-12-10T22:12:04+00:00",
+            "revision": "bfe21ebe76527de69287373f229b53b825ac94eb",
+            "source": "https://github.com/JuliaLinearAlgebra/MatrixFactorizations.jl",
+            "uuid": "a3b82374-2e81-5b9e-98ce-41277c0e4c87"
+          }
+        }
+      }
+    }
+  },
+  "graphs_new_ids": [
+    "urn:juliapackages:runtime_observation:86223c79-3864-5bf0-83f7-82e725a168b6:23338594-aafe-5451-b93e-139f81909106:1.15.0:dbb2b976f605b220dfe139d6db9f3859680da09e:load:958d2711c5265a7acb693863bfd1bcef773df5b995e9a7eb6af6ea989f74a7e9"
+  ],
+  "global_counts": {
+    "/changes": 40,
+    "/observations": 100
+  },
+  "sitemap_count": 45250,
+  "transitions": {
+    "26d8ca751752..d10b8ae9f9d5": {
+      "checked": 4005,
+      "unchanged": 3991,
+      "linked": 3991,
+      "changed_or_new": 14,
+      "allocated_bytes_reused": 18878464
+    },
+    "b1ada84588cc..39eea8b60a58": {
+      "checked": 4005,
+      "unchanged": 3972,
+      "linked": 3972,
+      "changed_or_new": 33,
+      "allocated_bytes_reused": 18821120
+    }
+  }
+}

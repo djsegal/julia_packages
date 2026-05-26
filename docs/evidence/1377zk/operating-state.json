@@ -1,0 +1,61 @@
+{
+  "prior_wrapper_pid": 73093,
+  "prior_wrapper_exit": 0,
+  "entry_rails_private_tip": "c8d5531cfe639f36791937ecb0e8f7724958627a",
+  "entry_julia_private_tip": "10b6d96155f555a6f5dd229d4c0388719fc9f39a",
+  "prior_rails_closing_pin": "c400f05e001a2064f745ebfc245755d7840a55c3",
+  "brief_sha256": "9885798d60ad5247b8406792b7970213fc470ca710ed9ef033d546879208de7f",
+  "preview_revisions": {
+    "prior": "384d80af6bd426c517fdd3fea2c196f6ff2bf053",
+    "current": "4ef1b35bc4aa3e20119e76a903b9da8a0e18bde4"
+  },
+  "preview_puma_pid": 90936,
+  "schedules": {
+    "org.juliapackages.sandia-discovery": {
+      "state": "not running",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "org.juliapackages.sandia-manual-validation": {
+      "state": "not running",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "org.juliapackages.sandia-mirror": {
+      "state": "not running",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "org.juliapackages.sandia-preview": {
+      "state": "running",
+      "pid": "90935",
+      "last exit code": "241"
+    },
+    "org.juliapackages.sandia-catalog-refresh": {
+      "state": "running",
+      "pid": "90717",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "org.juliapackages.sandia-unregistered-mirror": {
+      "state": "running",
+      "pid": "93909",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "org.juliapackages.sandia-build-census": {
+      "state": "not running",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "org.juliapackages.sandia-build-census-general": {
+      "state": "not running",
+      "last exit code": "0",
+      "run interval": "900 seconds"
+    }
+  },
+  "sandia_free_bytes": 465081135104,
+  "julia_process_count": 0,
+  "catalog": "bfccb5efb3c6d5143c3c679815434e10d5546c486138cde0faca39d13e0ba03c",
+  "registry_generation": "1bc3587caebc0eaeeb426751e94069c0120a25f3c5d5c6c3f69e106606717b25"
+}

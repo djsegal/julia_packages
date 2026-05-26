@@ -128,7 +128,6 @@
     }, 333);
 
     history.replaceState({}, "", curEvent.target.href);
-    ga('send', 'pageview', curEvent.target.href);
 
     curEvent.preventDefault();
     return false;

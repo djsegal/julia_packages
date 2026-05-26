@@ -1,0 +1,34 @@
+id	task	expected	query
+fft-intent	reuse_fft_plan	AbstractFFTs,FFTW	Reuse a transform plan across many arrays of the same size
+fft-method	reuse_fft_plan	AbstractFFTs,FFTW	Compute a batch of Fourier transforms by reusing one FFTW plan for inputs with matching shape and type
+fft-layout	reuse_fft_plan	AbstractFFTs,FFTW	Apply the same precomputed FFT plan to several arrays with the same dimensions and element type
+fft-shape	unsupported	-	Use an FFT plan on arbitrarily shaped arrays without replanning or padding
+fft-input	unsupported	-	Build an FFTW MEASURE plan with a guarantee that the input array will remain unchanged
+reflect-intent	mirror_image_boundary	ImageFiltering	Pad a grayscale image by mirroring pixels beyond its edge
+reflect-method	mirror_image_boundary	ImageFiltering	Pad a matrix of image pixels with reflected boundary values without duplicating the edge pixel
+reflect-symmetric	mirror_image_boundary	ImageFiltering	Mirror an image boundary while repeating the border pixel through symmetric padding
+reflect-mismatch	unsupported	-	Use ImageFiltering Pad reflect to mirror an image and duplicate each edge pixel as symmetric padding does
+reflect-circular	unsupported	-	Reflect pad an image by wrapping the right pixels to the left edge
+jump-intent	integer_linear_model_variables	JuMP	Require several decision variables to take only whole numbers in a linear optimization model
+jump-method	integer_linear_model_variables	JuMP	Set an existing continuous JuMP model variable to integer before optimizing
+jump-tolerances	integer_linear_model_variables	JuMP	Declare integer decision variables in a mixed integer model and check how solver tolerances affect them
+jump-guarantee	unsupported	-	Guarantee a JuMP integer model's returned values are mathematically exact regardless of the solver tolerance
+symbolic-intent	symbolic_subexpression_replacement	SymbolicUtils,Symbolics	Replace a variable with an expression inside another symbolic expression
+symbolic-method	symbolic_subexpression_replacement	SymbolicUtils,Symbolics	Substitute subexpressions in a symbolic formula using a dictionary of replacements
+symbolic-fold	symbolic_subexpression_replacement	SymbolicUtils,Symbolics	Substitute symbolic variables without evaluating numeric subexpressions using fold false
+symbolic-capture	unsupported	-	Automatically perform capture-avoiding substitution under arbitrary lambda binders without any defined expression semantics
+ode-intent	stop_ode_at_crossing	OrdinaryDiffEq,SciMLBase	Stop numerical integration as soon as the solution hits a threshold
+ode-method	stop_ode_at_crossing	OrdinaryDiffEq,SciMLBase	Terminate ODE integration when a continuous callback condition crosses zero
+ode-approx	stop_ode_at_crossing	OrdinaryDiffEq,SciMLBase	Stop an ODE solver when a state variable crosses a threshold with numerical root finding
+ode-certified	unsupported	-	Stop an ODE solver at a zero crossing with a certified exact event time and no rootfinding
+wav-intent	read_wav_pcm_frames	WAV	Read PCM frames out of a WAV file
+wav-method	read_wav_pcm_frames	WAV	Read a WAV file into native samples laid out as time rows and channel columns
+wav-format	read_wav_pcm_frames	WAV	Extract a filtered range of native PCM samples from a wave file and get the sample rate
+wav-mp3	unsupported	-	Read an MP3 file as a WAV container without transcoding
+stem-intent	stem_spanish_words	Snowball	Reduce Spanish words to stems before building a search index
+stem-method	stem_spanish_words	Snowball	Apply Snowball stemming to Spanish words in Julia
+stem-lemma	unsupported	-	Return dictionary lemmas of arbitrary Spanish inflections with guaranteed morphological analysis
+identity-wav	identity	WAV	WAV.jl
+identity-ode	identity	OrdinaryDiffEq	OrdinaryDiffEq.jl
+symbol-fft	identity	AbstractFFTs,FFTW	AbstractFFTs.plan_fft
+symbol-jump	identity	JuMP	JuMP.set_integer

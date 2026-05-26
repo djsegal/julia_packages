@@ -27,8 +27,10 @@
                             <p>Git tree <code class="break-all"><%= entry["tree"] %></code></p>
                           <% end %>
                           <% Array(entry["downloads"]).each do |download| %>
-                            <% if download.is_a?(Hash) && download["sha256"].present? %>
-                              <p>Download SHA-256 <code class="break-all"><%= download["sha256"] %></code></p>
+                            <% next unless download.is_a?(Hash) %>
+                            <% digest = download["sha256"] || download["tarball_hash"].to_s[/\Asha256:([a-f0-9]{64})\z/, 1] %>
+                            <% if digest.present? %>
+                              <p>Download SHA-256 <code class="break-all"><%= digest %></code></p>
                             <% end %>
                           <% end %>
                         </details>

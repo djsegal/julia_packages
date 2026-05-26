@@ -18,7 +18,7 @@
 <div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
   <%= form_tag public_send(cur_path, cur_id), method: "get", class: "flex flex-wrap gap-2 sm:hidden" do %>
     <% filters.each do |key, value| %>
-      <%= hidden_field_tag key, value %>
+      <%= hidden_field_tag key, value, id: nil %>
     <% end %>
     <%= label_tag :sort, "Sort packages", class: "sr-only" %>
     <%= select_tag :sort, options_for_select(sort_options, sort),

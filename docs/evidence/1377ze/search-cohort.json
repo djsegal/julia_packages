@@ -1,0 +1,21 @@
+{
+  "positive": [
+    "Incrementally update the sample variance and average for a scalar stream",
+    "Maintain running mean and variance as observations arrive",
+    "Compute the mean and sample variance in a single pass",
+    "Update the sample mean and variance one scalar at a time"
+  ],
+  "unsupported": [
+    "Compute an exact rolling mean and variance over the last 50 values",
+    "Merge distributed streams with weighted mean and variance",
+    "Compute a streaming mean and variance and ignore missing values",
+    "Checkpoint the incremental mean and variance and resume tomorrow"
+  ],
+  "qualification": [
+    ["package", "OnlineSampleStatistics", "OnlineSampleStatistics"],
+    ["package", "OnlineStats", "OnlineStats"],
+    ["package", "StatsBase", null],
+    ["version", "0.3.3", null],
+    ["scope", "definitions", null]
+  ]
+}

@@ -82,7 +82,7 @@
           <tr class="grid grid-cols-2 bg-gray-100 text-left sm:table-row" role="row">
             <th scope="col" class="sr-only sm:not-sr-only sm:p-3" role="columnheader">Field</th>
             <% @comparison.each do |package| %>
-              <th scope="col" class="min-w-0 break-words p-3 sm:w-2/5" role="columnheader"><%= link_to package[:name], package[:url], class: "text-indigo-700 underline" %></th>
+              <th scope="col" class="min-w-0 break-words p-3 sm:w-2/5" role="columnheader"><%= link_to safe_join(package[:name].split(/(?<=[a-z0-9])(?=[A-Z])/), tag.wbr), package[:url], aria: { label: package[:name] }, class: "text-indigo-700 underline" %></th>
             <% end %>
           </tr>
         </thead>
@@ -101,8 +101,8 @@
                       <% unless evidence["role"] %>
                         <p class="whitespace-pre-wrap"><%= truncate(evidence["excerpt"].gsub(/!?\[([^\]]+)\]\s*\([^)]+\)/, '\1'), length: 240, separator: " ") %></p>
                       <% end %>
-                      <%= link_to "#{evidence["version"]} · #{evidence["path"]}:#{evidence["first_line"]}", evidence["url"],
-                                  class: "mt-2 block break-all text-indigo-700 underline" %>
+                      <%= link_to "#{evidence["version"]} · Source excerpt", evidence["url"], class: "mt-2 block text-indigo-700 underline" %>
+                      <p class="text-xs text-gray-600"><%= safe_join(evidence["path"].split("/"), safe_join(["/", tag.wbr])) %>:<%= evidence["first_line"] %></p>
                       <% if (proof = evidence["proof_lines"]) && evidence["proof_source"] %>
                         <%= link_to "Release source, lines #{proof.join('–')}", evidence["proof_source"], class: "mt-1 block text-indigo-700 underline" %>
                       <% end %>
@@ -117,11 +117,58 @@
               <% end %>
             </tr>
           <% end %>
+          <% if @comparison.any? { |package| package.dig(:task_evidence, "execution") } %>
+            <tr class="grid grid-cols-2 border-b border-list-divider sm:table-row" role="row">
+              <th scope="row" class="col-span-2 px-3 pt-3 text-left align-top sm:p-3" role="rowheader">Measured scalar workflow</th>
+              <% @comparison.each do |package| %>
+                <td class="min-w-0 break-words p-3 align-top" role="cell">
+                  <% if (execution = package.dig(:task_evidence, "execution")) %>
+                    <p>Inputs <%= execution.fetch("input").join(", ") %></p>
+                    <p><%= execution.fetch("output").join(" · ").tr("=", " ") %></p>
+                    <p class="mt-1 text-xs text-gray-600">Julia <%= execution["julia"] %> · <%= execution["platform"] %> · <%= execution["observed_at"].first(10) %></p>
+                  <% else %>
+                    Unknown
+                  <% end %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
+          <% [["strict_precompile", "Strict precompile"], ["upstream_test", "Upstream tests"]].each do |key, label| %>
+            <% next unless @comparison.any? { |package| package.dig(:task_evidence, "capsule", key) } %>
+            <tr class="grid grid-cols-2 border-b border-list-divider sm:table-row" role="row">
+              <th scope="row" class="col-span-2 px-3 pt-3 text-left align-top sm:p-3" role="rowheader"><%= label %></th>
+              <% @comparison.each do |package| %>
+                <td class="min-w-0 break-words p-3 align-top" role="cell">
+                  <% if (capsule = package.dig(:task_evidence, "capsule")) %>
+                    <% result = capsule.fetch(key) %>
+                    <p><%= result.fetch("status").humanize %></p>
+                    <% if result["detail"] %><p><%= result["detail"] %></p><% end %>
+                    <p class="mt-1 text-xs text-gray-600">Julia <%= capsule["julia"] %> · <%= capsule["platform"] %> · <%= capsule["observed_at"].first(10) %></p>
+                    <% if (recheck = package.dig(:task_evidence, "capsule_recheck")) && (phase = recheck[key]) %>
+                      <p class="mt-2 font-medium">Recheck · <%= phase.fetch("status").humanize %></p>
+                      <% if phase["detail"] %><p><%= phase["detail"] %></p><% end %>
+                      <p class="mt-1 text-xs text-gray-600">Julia <%= recheck["julia"] %> · <%= recheck["platform"] %> · <%= recheck["observed_at"].first(10) %></p>
+                      <% if (manifest = phase["manifest_sha256"]) %>
+                        <details class="mt-1 text-xs text-gray-600">
+                          <summary class="cursor-pointer">Pinned environment</summary>
+                          <p>Manifest <code class="break-all"><%= manifest %></code></p>
+                          <p>Registry <code class="break-all"><%= recheck["registry_sha256"] %></code></p>
+                        </details>
+                      <% end %>
+                    <% end %>
+                  <% else %>
+                    Unknown
+                  <% end %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
           <% fields = {
             "Purpose" => ->(p) { p[:description] },
             "Registry" => ->(p) { p[:registry_names].join(", ").presence || ("No registry entry" if p[:stdlib]) },
             "Shipped with Julia" => ->(p) { p.dig(:stdlib, "julia_version") || ("Separate installation" if @comparison.any? { |entry| entry[:stdlib] }) },
             "Selected registry version" => ->(p) { p[:latest_version] },
+            "Package scope" => ->(p) { p[:support_scope] },
             "Repository subdirectory" => ->(p) { p[:subdir] },
             "Registry Julia compatibility" => ->(p) { render("catalog/julia_compatibility", checks: p[:julia_compatibility]) if @julia_version },
             "License evidence" => ->(p) { render("catalog/license_evidence", license: p[:license_evidence]) },

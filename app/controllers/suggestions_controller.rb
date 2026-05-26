@@ -13,7 +13,7 @@ class SuggestionsController < ApplicationController
 
     respond_to do |format|
       format.html do
-        @pagy = Pagy.new(count: rows.size, page: params[:page])
+        @pagy = Pagy.new(count: rows.size, page: browse_page)
         @suggestions = rows.slice(@pagy.offset, @pagy.items)
       end
       format.csv do

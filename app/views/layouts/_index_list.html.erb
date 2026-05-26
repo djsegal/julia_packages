@@ -20,36 +20,49 @@
         </div>
       </div>
 
-      <% if @packages.empty? %>
+      <% if @packages.empty? && @excluded_identities.blank? %>
         <div class="px-6 pt-1 pb-5">
           <div class="pb-0.5 text-gray-500">
-            <p>
-              No packages found.
-            </p>
+            <p>No packages found.</p>
           </div>
         </div>
-      <% else %>
+      <% elsif @packages.present? %>
         <ul id="packages_table">
           <%= render partial: 'layouts/page_items' %>
         </ul>
       <% end %>
 
-      <% unless is_unscoped %>
-        <%
-          init_params = {
-            order: params[:order], sort: params[:sort],
-            min_stars: params[:min_stars], since: params[:since],
-            depth: params[:depth], registered: params[:registered]
-          }
+      <% if @excluded_identities.present? %>
+        <section class="border-t border-panel-boundary px-4 py-4 text-gray-700 sm:px-6" aria-labelledby="release-compatibility-heading">
+          <h3 id="release-compatibility-heading" class="font-medium text-gray-900">Exact package matches</h3>
+          <p class="mt-1 text-sm">These packages have no current release that declares support for Julia <%= @package_julia_version %>.</p>
+          <ul class="mt-3 space-y-3">
+            <% @excluded_identities.each do |package| %>
+              <li>
+                <%= link_to package[:name], package[:url], class: "font-medium text-indigo-700 underline" %>
+                <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  <% package[:older_compatible_releases].each do |release| %>
+                    <li><%= link_to "#{release[:version]} declares Julia #{@package_julia_version} support", release[:url], class: "text-indigo-700 underline" %></li>
+                  <% end %>
+                  <% package[:releases].each do |release| %>
+                    <li><%= link_to "#{release[:version]} release declarations", release[:url], class: "text-indigo-700 underline" %></li>
+                  <% end %>
+                </ul>
+              </li>
+            <% end %>
+          </ul>
+        </section>
+      <% end %>
 
-          init_params.delete_if { |k, v| !v.present? }
-        %>
+      <% unless is_unscoped %>
+        <% init_params = package_navigation_params.except("search", "s", "depender", "dependee") %>
 
         <%= link_to packages_path(init_params), class: "block border-t border-list-divider bg-gray-50 transition hover:bg-white focus:bg-white" do %>
             <div class="py-4">
               <div class="text-center items-center justify-between js-view-all">
                 <% if @pagy.page == @pagy.pages %>
-                  View all packages
+                  <%= init_params.slice("registration", "registered", "topic", "build", "min_stars", "since", "julia_version").any? ?
+                        "Browse packages with these filters" : "View all packages" %>
                 <% else %>
                   Loading more...
                 <% end %>

@@ -49,7 +49,6 @@
     $(".js-category-select").val(valueSelected);
 
     history.replaceState({}, "", curEvent.target.href);
-    ga('send', 'pageview', curEvent.target.href);
 
     curEvent.preventDefault();
     return false;

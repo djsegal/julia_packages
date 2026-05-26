@@ -1,0 +1,12 @@
+[
+  {"id":"netcdf-concatenation","query":"Treat two NetCDF files as one dataset by appending along their time dimension","expected":["NCDatasets"],"required":["multiple NetCDF files","explicit aggregation dimension"]},
+  {"id":"missing-key-join","query":"Join two Julia data frames while treating missing keys as equal","expected":["DataFrames"],"required":["table join","matching missing keys"]},
+  {"id":"monotone-samples","query":"Interpolate ordered sample points without adding extrema between adjacent measurements","expected":["Interpolations","DataInterpolations"],"required":["interpolate samples","monotonicity or no overshoot"]},
+  {"id":"nearest-kd","query":"Build a k-d tree for Euclidean neighbors and ask for the closest eight data points","expected":["NearestNeighbors"],"required":["KDTree and Euclidean use","k-nearest request"]},
+  {"id":"lm-weights","query":"Fit a linear model using an observation-specific frequency weight vector","expected":["GLM"],"required":["fit a linear or generalized linear model","frequency weights"]},
+  {"id":"linux-archive-stream","query":"Send an arbitrary binary input through gzip compression as a stream without converting it to text","expected":["CodecZlib","TranscodingStreams"],"required":["gzip","streaming binary input"]},
+  {"id":"column-buffer","query":"Read an Arrow table and reuse the stored byte buffer instead of copying each typed column","expected":["Arrow"],"required":["Arrow table read","no-copy typed view"]},
+  {"id":"priority-buffers","query":"Use a mutable priority queue that lets me replace the priority for an existing key","expected":["DataStructures"],"required":["mutable keyed priority queue","update existing key priority"]},
+  {"id":"nonsense","query":"combine a magnetic calendar with a triangular smell parser","expected":[],"required":[]},
+  {"id":"fake-qualified","query":"Base.:(+≠)","expected":[],"required":[]}
+]

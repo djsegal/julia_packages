@@ -6,7 +6,7 @@
 <% end %>
 <% license[:releases].each do |release| %>
   <% release["license_files"].each do |file| %>
-    <p class="break-words"><%= link_to "#{file['path']} in verified #{release['version']} archive", release["source"], class: "text-indigo-700 underline" %></p>
+    <%= render "catalog/license_file", file: file, source: release["source"], version: release["version"] %>
   <% end %>
 <% end %>
 <% if license[:releases].empty? && license[:forge].blank? %>

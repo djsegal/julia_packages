@@ -1,0 +1,272 @@
+{
+  "catalog": "26d8ca751752ea3424c3ec158578b7de4385b2866aa48b3103162735bd0d0cdb",
+  "mcp_parity": [
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "registration": "unregistered"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "registration": "stdlib"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "registration": "registered",
+        "topic": "earth-science"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "registration": "registered",
+        "topic": "descriptive-statistics"
+      },
+      "owners": [
+        "OnlineStats"
+      ],
+      "passages": 3
+    },
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "registration": "registered",
+        "topic": "descriptive-statistics",
+        "package": "a15396b6-48d5-5d58-9928-6d29437db91e"
+      },
+      "owners": [
+        "OnlineStats"
+      ],
+      "passages": 3
+    },
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "registration": "legacy"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "Compute the mean and sample variance in a single pass",
+      "options": {
+        "scope": "all",
+        "topic": "probability-statistics"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "SparseArrays.sparse",
+      "options": {
+        "scope": "all",
+        "registration": "unregistered"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "SparseArrays.sparse",
+      "options": {
+        "scope": "documentation",
+        "registration": "stdlib"
+      },
+      "owners": [
+        "SparseArrays"
+      ],
+      "passages": 1
+    },
+    {
+      "query": "Base.:+",
+      "options": {
+        "scope": "definitions",
+        "registration": "stdlib"
+      },
+      "owners": [
+        "runtime_manual"
+      ],
+      "passages": 1
+    },
+    {
+      "query": "Base.:+",
+      "options": {
+        "scope": "definitions",
+        "registration": "registered"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "Tables.rows",
+      "options": {
+        "scope": "uses",
+        "registration": "registered",
+        "package": "9d95f2ec-7b3d-5a63-8d20-e2491e220bb9",
+        "version": "1.4.6"
+      },
+      "owners": [
+        "TypedTables"
+      ],
+      "passages": 1
+    },
+    {
+      "query": "Tables.rows",
+      "options": {
+        "scope": "uses",
+        "registration": "unregistered",
+        "package": "9d95f2ec-7b3d-5a63-8d20-e2491e220bb9",
+        "version": "1.4.6"
+      },
+      "owners": [],
+      "passages": 0
+    },
+    {
+      "query": "Tables.rows",
+      "options": {
+        "scope": "uses",
+        "registration": "registered",
+        "package": "9d95f2ec-7b3d-5a63-8d20-e2491e220bb9",
+        "version": "1.14.0"
+      },
+      "owners": [],
+      "passages": 0
+    }
+  ],
+  "timings": [
+    {
+      "route": "/api/v1/evidence",
+      "params": {
+        "search": "compute",
+        "scope": "documentation"
+      },
+      "samples_ms": [
+        301.026,
+        301.391,
+        301.555
+      ],
+      "median_ms": 301.391
+    },
+    {
+      "route": "/api/v1/evidence",
+      "params": {
+        "search": "dependency",
+        "scope": "documentation"
+      },
+      "samples_ms": [
+        160.841,
+        152.466,
+        153.279
+      ],
+      "median_ms": 153.279
+    },
+    {
+      "route": "/api/v1/evidence",
+      "params": {
+        "search": "compute",
+        "scope": "documentation",
+        "registration": "registered"
+      },
+      "samples_ms": [
+        291.615,
+        289.23,
+        288.601
+      ],
+      "median_ms": 289.23
+    },
+    {
+      "route": "/api/v1/evidence",
+      "params": {
+        "search": "dependency",
+        "scope": "documentation",
+        "registration": "stdlib"
+      },
+      "samples_ms": [
+        106.131,
+        100.885,
+        100.696
+      ],
+      "median_ms": 100.885
+    },
+    {
+      "route": "/api/v1/evidence",
+      "params": {
+        "search": "stiff differential equations",
+        "scope": "documentation"
+      },
+      "samples_ms": [
+        38.241,
+        40.123,
+        38.436
+      ],
+      "median_ms": 38.436
+    },
+    {
+      "route": "/api/v1/evidence",
+      "params": {
+        "search": "Compute the mean and sample variance in a single pass",
+        "scope": "documentation",
+        "topic": "descriptive-statistics"
+      },
+      "samples_ms": [
+        9.716,
+        12.469,
+        9.711
+      ],
+      "median_ms": 9.716
+    },
+    {
+      "route": "/evidence",
+      "params": {
+        "search": "compute",
+        "scope": "documentation",
+        "registration": "registered"
+      },
+      "samples_ms": [
+        298.998,
+        306.711,
+        306.152
+      ],
+      "median_ms": 306.152
+    },
+    {
+      "route": "/api/v1/search",
+      "params": {
+        "search": "Example.jl"
+      },
+      "samples_ms": [
+        10.274,
+        7.619,
+        6.699
+      ],
+      "median_ms": 7.619
+    },
+    {
+      "route": "/api/v1/search",
+      "params": {
+        "search": "Time"
+      },
+      "samples_ms": [
+        399.326,
+        391.38,
+        392.143
+      ],
+      "median_ms": 392.143
+    }
+  ]
+}

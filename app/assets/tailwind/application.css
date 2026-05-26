@@ -268,19 +268,11 @@ body:has(> .cs-index-shell) {
 }
 
 .cs-pagination-button {
-  @apply -ml-px relative items-center px-4 py-2 border border-gray-300 bg-white text-sm leading-5 font-medium text-gray-700 transition ease-in-out duration-150;
+  @apply rounded-md border border-panel-boundary px-3 py-2 text-sm text-gray-700;
 }
 
-.cs-pagination-button:hover {
-  @apply text-gray-500;
-}
-
-.cs-pagination-button:focus {
-  @apply z-10 outline-none border-blue-300 ring-2 ring-blue-300;
-}
-
-.cs-pagination-button:active, .cs-pagination-button.active {
-  @apply bg-gray-100 text-gray-700;
+a.cs-pagination-button:hover {
+  @apply bg-gray-100 text-gray-900;
 }
 
 .autocomplete-suggestions {

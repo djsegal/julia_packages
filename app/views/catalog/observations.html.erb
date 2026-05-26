@@ -1,11 +1,13 @@
-<% content_for :page_title, "Release and mirror observations" %>
+<% title = [@feed_package&.name, "Release, mirror, and runtime observations"].compact.join(" · ") %>
+<% content_for :page_title, title %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
-    <%= link_to "Source releases", changes_path, class: "underline" %>
-    <%= link_to "Atom feed", observations_path(format: :atom), class: "underline" %>
-    <%= link_to "Observations JSON", observations_path(format: :json), class: "underline" %>
+    <%= link_to @feed_package.name, pkg_path(@feed_package), class: "underline" if @feed_package %>
+    <%= link_to "Source releases", changes_path(**@feed_filter), class: "underline" %>
+    <%= link_to "Atom feed", observations_path(format: :atom, **@feed_filter), class: "underline" %>
+    <%= link_to "Observations JSON", observations_path(format: :json, **@feed_filter), class: "underline" %>
   </nav>
-  <h1 class="text-3xl font-semibold">Release and mirror observations</h1>
+  <h1 class="text-3xl font-semibold"><%= title %></h1>
   <% if @observations.empty? %>
     <p class="mt-4 text-gray-700">This snapshot has no published observations.</p>
   <% end %>
@@ -15,10 +17,15 @@
         <time datetime="<%= event["observed_at"] %>" class="text-gray-700"><%= event["observed_at"].first(10) %></time>
         <% if event["registry"] %>
           · <%= link_to "#{event['name']} #{event['version']}",
-                        package_release_path(uuid: event["uuid"], registry: event["registry"], version: event["version"]),
+                        package_release_path(uuid: event["uuid"], registry: event["registry"], version: event["version"], tree: (event["tree"] if event["kind"] == "runtime_observation")),
                         class: "font-medium text-indigo-700 underline" %>
-          · <%= {"release" => "Exact release source", "registry_addition" => "Added to #{event.fetch('registry_name', 'General')}",
+          <% if event["kind"] == "runtime_observation" %>
+            · <%= event["phase"].capitalize %> · <%= event["status"].humanize %> · Julia <%= event["julia"] %> · <%= event["platform"] %>
+            <% if (reason = event.dig("result", "reason")) %> · <%= reason %><% end %>
+          <% else %>
+            · <%= {"release" => "Exact release source", "registry_addition" => "Added to #{event.fetch('registry_name', 'General')}",
                  "registry_yank" => "Yanked in #{event.fetch('registry_name', 'General')}"}.fetch(event["kind"]) %>
+          <% end %>
         <% else %>
           · <%= link_to event["name"], event["source"], class: "font-medium text-indigo-700 underline" %> · Local mirror observation
         <% end %>

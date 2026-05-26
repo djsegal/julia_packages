@@ -6,6 +6,24 @@
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900"><%= @package.name %> <%= @version %></h1>
   <p class="mt-2 text-gray-700"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
+  <% if (identity = @release_identity_conflict || @release_fields&.fetch("project_identity", nil)) %>
+    <details id="release-project-identity" class="mt-4 rounded-lg border border-panel-boundary px-4 py-3">
+      <summary class="cursor-pointer font-semibold">Archived Project identity</summary>
+      <p class="mt-2 text-sm text-gray-700">
+        <%= identity["project_path"] || "The archived Project file" %> declares
+        <%= "#{identity['declared_name']} with" if identity["declared_name"].present? %>
+        UUID <code class="break-all"><%= identity["declared_uuid"] %></code>.
+      </p>
+      <% if @release_identity_conflict %>
+        <p class="mt-2 text-sm text-gray-700">This registry release records UUID <code class="break-all"><%= @package.uuid %></code>.
+          Package-attributed excerpts and install instructions are withheld for this release.</p>
+      <% end %>
+      <% if identity["project_blob"] %>
+        <p class="mt-2 text-sm text-gray-700">Project Git blob <code class="break-all"><%= identity["project_blob"] %></code></p>
+        <p class="mt-2 text-sm text-gray-700">Archive SHA-256 <code class="break-all"><%= identity["archive_sha256"] %></code></p>
+      <% end %>
+    </details>
+  <% end %>
   <% if @registration["deprecation"] && !@historical_registry %>
     <%= render "catalog/registry_deprecation", observation: @registration["deprecation"].merge("registry" => @registration["registry"]) %>
   <% end %>
@@ -35,7 +53,7 @@
       <%= form.label :platform, "Artifact platform or selectors", class: "block text-sm font-medium" %>
       <%= form.text_field :platform, value: @platform, placeholder: "arch=aarch64,os=macos", maxlength: 160,
                           "aria-describedby": "platform-help", class: "w-full rounded-md border bg-white px-3 py-2" %>
-      <p id="platform-help" class="mt-1 text-xs text-gray-700">Filter indexed declarations by exact triplet or comma-separated tags.</p>
+      <p id="platform-help" class="mt-1 text-xs text-gray-700">Find indexed declarations by triplet or comma-separated tags. Omit tags to see the broader platform family.</p>
     </div>
     <%= form.submit "Check releases", class: "rounded-md bg-indigo-600 px-4 py-2 text-white" %>
   <% end %>
@@ -67,6 +85,9 @@
   </details>
   <%= render "catalog/pkgeval", pkgeval: @pkgeval %>
   <%= render "catalog/upstream_ci", observations: [@upstream_ci].compact %>
+  <% if @documented_example %>
+    <%= render "catalog/documented_example", package: @package, example: @documented_example, on_release: true %>
+  <% end %>
   <% if @examples.any? %>
     <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="release-examples">
       <h2 id="release-examples" class="text-lg font-semibold">Documented examples</h2>
@@ -179,11 +200,7 @@
               <div><dt class="font-semibold"><%= label %></dt><dd>
                 <% if label == "License files" %>
                   <% files.each do |file| %>
-                    <p><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive, class: "text-indigo-700 underline" %>
-                      <% if (identifier = file.dig("declaration", "declared_identifier")) %>
-                        · <%= identifier %> package declaration
-                      <% end %>
-                    </p>
+                    <%= render "catalog/license_file", file: file, source: @release_fields["source"] || @archive, version: nil %>
                   <% end %>
                 <% else %>
                   <ul>

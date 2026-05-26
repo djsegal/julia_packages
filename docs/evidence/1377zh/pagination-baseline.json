@@ -1,0 +1,178 @@
+{
+  "catalog": "314050674b2c8d55324182d24032679b1f7219bbce879efe88d1486edaa80dba",
+  "rows": [
+    {
+      "route": "/packages",
+      "page": "1",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/packages?page=1",
+      "server_error": false
+    },
+    {
+      "route": "/packages",
+      "page": "0",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/packages?page=0",
+      "server_error": true
+    },
+    {
+      "route": "/packages",
+      "page": "-1",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/packages?page=-1",
+      "server_error": true
+    },
+    {
+      "route": "/packages",
+      "page": "word",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/packages?page=word",
+      "server_error": true
+    },
+    {
+      "route": "/packages",
+      "page": "999999",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/packages?page=999999",
+      "server_error": true
+    },
+    {
+      "route": "/trending",
+      "page": "1",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/trending?page=1",
+      "server_error": false
+    },
+    {
+      "route": "/trending",
+      "page": "0",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/trending?page=0",
+      "server_error": true
+    },
+    {
+      "route": "/trending",
+      "page": "999999",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/trending?page=999999",
+      "server_error": true
+    },
+    {
+      "route": "/users",
+      "page": "1",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/users?page=1",
+      "server_error": false
+    },
+    {
+      "route": "/users",
+      "page": "0",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/users?page=0",
+      "server_error": true
+    },
+    {
+      "route": "/users",
+      "page": "word",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/users?page=word",
+      "server_error": true
+    },
+    {
+      "route": "/users",
+      "page": "20",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/users?page=20",
+      "server_error": false
+    },
+    {
+      "route": "/users",
+      "page": "21",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/users?page=21",
+      "server_error": true
+    },
+    {
+      "route": "/u/sciml",
+      "page": "1",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/u/sciml?page=1",
+      "server_error": false
+    },
+    {
+      "route": "/u/sciml",
+      "page": "0",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/u/sciml?page=0",
+      "server_error": true
+    },
+    {
+      "route": "/u/sciml",
+      "page": "999999",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/u/sciml?page=999999",
+      "server_error": true
+    },
+    {
+      "route": "/c/probability-statistics",
+      "page": "1",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/c/probability-statistics?page=1",
+      "server_error": false
+    },
+    {
+      "route": "/c/probability-statistics",
+      "page": "0",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/c/probability-statistics?page=0",
+      "server_error": true
+    },
+    {
+      "route": "/c/probability-statistics",
+      "page": "999999",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/c/probability-statistics?page=999999",
+      "server_error": true
+    },
+    {
+      "route": "/suggestions",
+      "page": "1",
+      "status": 200,
+      "url": "http://127.0.0.1:3777/suggestions?page=1",
+      "server_error": false
+    },
+    {
+      "route": "/suggestions",
+      "page": "0",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/suggestions?page=0",
+      "server_error": true
+    },
+    {
+      "route": "/suggestions",
+      "page": "999999",
+      "status": 500,
+      "url": "http://127.0.0.1:3777/suggestions?page=999999",
+      "server_error": true
+    },
+    {
+      "route": "/api/v1/packages",
+      "args": {
+        "after": "word"
+      },
+      "status": 400,
+      "url": "http://127.0.0.1:3777/api/v1/packages?after=word",
+      "server_error": false
+    },
+    {
+      "route": "/api/v1/search",
+      "args": {
+        "search": "Graphs",
+        "page": "word"
+      },
+      "status": 200,
+      "url": "http://127.0.0.1:3777/api/v1/search?search=Graphs&page=word",
+      "server_error": false
+    }
+  ]
+}

@@ -1,9 +1,12 @@
 <li class="rounded-lg border border-gray-200 bg-white p-4">
   <% locator = passage.locator %>
   <% if show_title %>
-    <h2 class="font-semibold"><%= link_to "#{locator['name']} #{locator['version']}", evidence_path(passage.id), class: "text-indigo-700 underline" %></h2>
+    <h2 class="font-semibold"><%= link_to "#{locator['name']} #{locator['version']}", evidence_path(passage.id, julia_version: @julia_version), class: "text-indigo-700 underline" %></h2>
   <% end %>
   <p class="mt-1 text-sm text-gray-700"><%= passage.evidence_role.humanize %></p>
+  <% if (qualification = locator["qualification"]) %>
+    <p class="mt-1 text-sm text-gray-700"><%= qualification %></p>
+  <% end %>
   <% if %w[heading paragraph].include?(passage.evidence_kind) %>
     <p class="my-3 break-words whitespace-pre-wrap"><%= passage.excerpt %></p>
   <% else %>
@@ -16,7 +19,16 @@
     <% else %>
       <span>Exact release locator</span>
     <% end %>
+    <% if passage.exact_bare_tree? %>
+      · Checked local Git tree
+      <% if locator["subdir"].present? %>
+        · Package subdirectory <code><%= locator["subdir"] %></code>
+      <% end %>
+    <% end %>
     · <code><%= locator["path"] %></code> · lines <%= locator["first_line"] %>–<%= locator["last_line"] %>
+    <% if (date = locator["source_commit_date"]) %>
+      · Source commit <time datetime="<%= date %>"><%= date.first(10) %></time>
+    <% end %>
     <% unless source %>
       · Tree <code class="break-all"><%= passage.tree %></code>
       · Blob <code class="break-all"><%= locator["blob"] %></code>
@@ -26,7 +38,7 @@
     <% end %>
     <% if locator["registry"] && locator["version"] %>
       · <%= link_to "Release details", package_release_path(uuid: passage.package_uuid, registry: locator["registry"],
-                     version: locator["version"], tree: passage.tree), class: "text-indigo-700 underline" %>
+                     version: locator["version"], tree: passage.tree, julia_version: @julia_version), class: "text-indigo-700 underline" %>
     <% end %>
   </p>
 </li>

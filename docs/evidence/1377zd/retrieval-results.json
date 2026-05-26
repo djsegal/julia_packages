@@ -1,0 +1,860 @@
+{
+  "catalog": "10879215d84dcc2a136a8689e24d279cde171836f9c21ec292ff042ea00c9958",
+  "streaming_top_ten": 4,
+  "streaming_complete": 4,
+  "streaming_total": 5,
+  "unsupported_total": 6,
+  "unsupported_no_curated_claim": 6,
+  "unsupported_lexical_abstention": 5,
+  "median_search_ms": 110.8395,
+  "median_evidence_ms": 109.55250000000001,
+  "results": [
+    {
+      "id": "running",
+      "query": "Keep a running average and variance as observations come in",
+      "expected": "OnlineStats",
+      "task": "streaming_mean_variance",
+      "packages": [
+        "OnlineStats",
+        "SpectralFits",
+        "RenewFit",
+        "EventStudies",
+        "PanelAuto",
+        "DecisionAnalysis",
+        "DiffSensorFusion",
+        "DFLimit",
+        "PanelLocalProjections",
+        "ProdEst"
+      ],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/e05ce8c18bd3e26125fe230c4c4b19f99ea9a13e5ee37573a35a4bb3a9c37107",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            33,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Create several statistics\no = Series(Mean(), Variance(), Extrema())\n\n# Update with single data point\nfit!(o, 1.0)"
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/f16e8d510fd81f742bbe2639a252f1c3e5cd9b1e53b1df2017e8a0bdecb9532c",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            8,
+            12
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "\n- High-performance single-pass algorithms for statistics and data viz.\n- Updated one observation at a time.\n- Algorithms use O(1) memory.\n- Perfect for streaming and big data."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/204525a852f89158b39c1a8709cf1468d350c9991d967ed5c34e502fb0c61270",
+          "task": "streaming_mean_variance",
+          "path": "docs/src/collections.md",
+          "lines": [
+            17,
+            21
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "y = rand(1000)\n\ns = Series(Mean(), Variance())\n\nfit!(s, y)"
+        }
+      ],
+      "search_ms": 43.849,
+      "evidence_ms": 8.008,
+      "full_workflow": true
+    },
+    {
+      "id": "incremental",
+      "query": "Can I update the mean and variance incrementally each time a reading arrives?",
+      "expected": "OnlineStats",
+      "task": "streaming_mean_variance",
+      "search": {
+        "registration": "registered"
+      },
+      "packages": [
+        "OnlineStats",
+        "StreamHistogram"
+      ],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/e05ce8c18bd3e26125fe230c4c4b19f99ea9a13e5ee37573a35a4bb3a9c37107",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            33,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Create several statistics\no = Series(Mean(), Variance(), Extrema())\n\n# Update with single data point\nfit!(o, 1.0)"
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/f16e8d510fd81f742bbe2639a252f1c3e5cd9b1e53b1df2017e8a0bdecb9532c",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            8,
+            12
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "\n- High-performance single-pass algorithms for statistics and data viz.\n- Updated one observation at a time.\n- Algorithms use O(1) memory.\n- Perfect for streaming and big data."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/204525a852f89158b39c1a8709cf1468d350c9991d967ed5c34e502fb0c61270",
+          "task": "streaming_mean_variance",
+          "path": "docs/src/collections.md",
+          "lines": [
+            17,
+            21
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "y = rand(1000)\n\ns = Series(Mean(), Variance())\n\nfit!(s, y)"
+        }
+      ],
+      "search_ms": 20.312,
+      "evidence_ms": 7.405,
+      "full_workflow": true
+    },
+    {
+      "id": "pass",
+      "query": "Calculate mean and variance in a single pass through the measurements",
+      "expected": "OnlineStats",
+      "task": "streaming_mean_variance",
+      "evidence": {
+        "scope": "documentation"
+      },
+      "packages": [
+        "OnlineStats",
+        "SampleStats",
+        "CoherentSearch",
+        "TDGL",
+        "StructureFunctions",
+        "SurvivorModel",
+        "QuantumSimulator",
+        "HaloKeeping",
+        "AdaptiveOpticsCalibration",
+        "Cosmic"
+      ],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/e05ce8c18bd3e26125fe230c4c4b19f99ea9a13e5ee37573a35a4bb3a9c37107",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            33,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Create several statistics\no = Series(Mean(), Variance(), Extrema())\n\n# Update with single data point\nfit!(o, 1.0)"
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/f16e8d510fd81f742bbe2639a252f1c3e5cd9b1e53b1df2017e8a0bdecb9532c",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            8,
+            12
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "\n- High-performance single-pass algorithms for statistics and data viz.\n- Updated one observation at a time.\n- Algorithms use O(1) memory.\n- Perfect for streaming and big data."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/204525a852f89158b39c1a8709cf1468d350c9991d967ed5c34e502fb0c61270",
+          "task": "streaming_mean_variance",
+          "path": "docs/src/collections.md",
+          "lines": [
+            17,
+            21
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "y = rand(1000)\n\ns = Series(Mean(), Variance())\n\nfit!(s, y)"
+        }
+      ],
+      "search_ms": 37.752,
+      "evidence_ms": 5.77,
+      "full_workflow": true
+    },
+    {
+      "id": "constant",
+      "query": "Compute the mean and variance of readings using constant memory",
+      "expected": "OnlineStats",
+      "task": "streaming_mean_variance",
+      "evidence": {
+        "package": "OnlineStats",
+        "version": "1.7.4"
+      },
+      "packages": [
+        "OnlineStats",
+        "ras_paper_eval",
+        "SurvivorModel",
+        "WormWeaver",
+        "FastNorm",
+        "JDyn",
+        "UncertaintyInvestment",
+        "CausalFrames",
+        "HybridPlasmaPIC",
+        "DiffSensorFusion"
+      ],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/e05ce8c18bd3e26125fe230c4c4b19f99ea9a13e5ee37573a35a4bb3a9c37107",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            33,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Create several statistics\no = Series(Mean(), Variance(), Extrema())\n\n# Update with single data point\nfit!(o, 1.0)"
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/f16e8d510fd81f742bbe2639a252f1c3e5cd9b1e53b1df2017e8a0bdecb9532c",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            8,
+            12
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "\n- High-performance single-pass algorithms for statistics and data viz.\n- Updated one observation at a time.\n- Algorithms use O(1) memory.\n- Perfect for streaming and big data."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/204525a852f89158b39c1a8709cf1468d350c9991d967ed5c34e502fb0c61270",
+          "task": "streaming_mean_variance",
+          "path": "docs/src/collections.md",
+          "lines": [
+            17,
+            21
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "y = rand(1000)\n\ns = Series(Mean(), Variance())\n\nfit!(s, y)"
+        }
+      ],
+      "search_ms": 29.756,
+      "evidence_ms": 8.692,
+      "full_workflow": true
+    },
+    {
+      "id": "phrasing-gap",
+      "query": "Track first and second central moments as sensor values trickle in",
+      "expected": "OnlineStats",
+      "task": "streaming_mean_variance",
+      "packages": [],
+      "passages": [],
+      "search_ms": 74.335,
+      "evidence_ms": 69.44,
+      "full_workflow": false
+    },
+    {
+      "id": "window",
+      "query": "Update a running mean and variance for the last 100 samples using a sliding window",
+      "unsupported": true,
+      "packages": [
+        "TSAnalytics",
+        "JZeoMCMD"
+      ],
+      "passages": [],
+      "search_ms": 95.715,
+      "evidence_ms": 24.704,
+      "no_curated_claim": true,
+      "lexical_abstention": true
+    },
+    {
+      "id": "deletion",
+      "query": "Update a streaming mean and variance and remove individual samples later",
+      "unsupported": true,
+      "packages": [
+        "HybridPlasmaPIC"
+      ],
+      "passages": [],
+      "search_ms": 86.107,
+      "evidence_ms": 267.183,
+      "no_curated_claim": true,
+      "lexical_abstention": true
+    },
+    {
+      "id": "weight",
+      "query": "Compute the running mean and variance for exponentially weighted observations",
+      "unsupported": true,
+      "packages": [
+        "CompetingClocks",
+        "PanoramaStitching",
+        "MatrixCovers",
+        "SMLMFrameConnection",
+        "WiSER",
+        "LsqFit",
+        "Luximm",
+        "ClimaCalibrate",
+        "PolyaMessagePassingRules",
+        "HiddenMarkovModels"
+      ],
+      "passages": [
+        {
+          "name": "CompetingClocks",
+          "url": "/evidence/c74a1018e146d3b175e248dfe2c3dfd3c004e9c5c02f7e34e95223abc1feea93",
+          "task": null,
+          "path": "docs/src/gen/generative_function.md",
+          "lines": [
+            277,
+            292
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Observed data\nobserved_y = 40.0\n\n# Condition on the observation\nobservations = Gen.choicemap((:y, observed_y))\n\n# Run importance sampling\nn_samples = 100\ntraces, log_weights, lml_est = Gen.importance_sampling(\n    bd_inference_model, (K, tmax), observations, n_samples\n)\n\n# Compute importance-weighted posterior mean\nposterior_birth_rates = [exp(tr[:log_birth_rate]) for tr in traces]\nweights = exp.(log_weights .- maximum(log_weights))\nweights ./= sum(weights)"
+        },
+        {
+          "name": "PanoramaStitching",
+          "url": "/evidence/50118d118082e50097675fb0fe3ad87b16e2498a94bc4d8516c4ed4d7cc403ba",
+          "task": null,
+          "path": "docs/src/guide.md",
+          "lines": [
+            214,
+            219
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "(`TensorProductVignetting`). The model is linear in log L, log V and the log gains, so the fit is one weighted linear least squares;\nits gauge is mean log V = 0 over the domain. Each row is the implicit constraint of its observation (sensor point, log I),\nweighted by its whitening by its noise: the value's \u2014 each frame's own variance where its image carries one (a LinearRaw\nunder a sensor model whose noise feeds it: weight I\u00b2/var(I)), else the read-noise fallback of a plain image (weight I\u00b2,\nthese frames') \u2014 and, with `observation_noise =` [`PositionNoise`](@ref)`(\u2026)`, the pixel's sensor position too (the sensor\npoint's from the registration's residual scale, at the first solve's model, so a row where the scene's log I changes fast"
+        },
+        {
+          "name": "MatrixCovers",
+          "url": "/evidence/2df38a31447ae6890b6290431bfe9191f2498ec39b3aa2fcf239fae17eef9ee9",
+          "task": null,
+          "path": "docs/src/noise.md",
+          "lines": [
+            187,
+            196
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "For Poisson counts, `\u03b4` is measured in observations. Give each expected count\n`X[i,j]` a gamma prior with mean `\u03bc[i,j]` and the weight of `\u03b4` observations\n(shape `\u03b4 \u03bc[i,j]`, rate `\u03b4`). Given the count `Y[i,j]`, the posterior mean of\n`X[i,j]`, which is also the posterior mean of its variance, is\n`(Y[i,j] + \u03b4 \u03bc[i,j]) / (1 + \u03b4)`. So `\u03b4 = 0.1` counts the rank-one model as a\ntenth of an observation of each entry, and `\u03b4 = 1` weights it equally with the\ndata; equivalently, `\u03b4 \u03bc[i,j]` is a pseudocount proportional to the entry's\nexpected count. Each variance estimate moves toward `\u03bc[i,j]` by the fraction\n`\u03b4 / (1 + \u03b4)`, which biases it by `\u03b4 (\u03bc[i,j] - X[i,j]) / (1 + \u03b4)`. At `\u03b4 = 0`\nthe result is biwhitening; as `\u03b4 \u2192 \u221e` the products `(a[i] b[j])^2` tend to"
+        },
+        {
+          "name": "SMLMFrameConnection",
+          "url": "/evidence/47112abcd19f3d0bbd2f570d8a77073c534c2893aa668e18336bd96543cc7b26",
+          "task": null,
+          "path": "src/structdefinitions.jl",
+          "lines": [
+            50,
+            58
+          ],
+          "scope": "exact_local_archive",
+          "excerpt": "- `sigma_motion_nm::Float64`: Applied per-localization motion std dev in nm (\u221a(A_applied/2) \u00d7 1000)\n- `k_scale::Float64`: Applied CRLB scale factor (\u221aB_applied)\n- `A::Float64`: Intercept of the free two-parameter fit (pair-difference variance 2\u03c3_motion\u00b2, in \u03bcm\u00b2); can be negative\n- `B::Float64`: Slope of the free two-parameter fit (k\u00b2). The line `A + B * bin_centers`\n  goes through `bin_observed`. `B < 1` while `B_applied == 1` means the clamp bound\n- `A_sigma::Float64`: Standard error of A\n- `B_sigma::Float64`: Standard error of B\n- `r_squared::Float64`: Weighted R\u00b2 of the WLS fit (about the weighted mean)\n- `mean_chi2::Float64`: Mean chi\u00b2 (full pair covariance, uncalibrated CRLB) across all frame-to-frame pairs"
+        },
+        {
+          "name": "WiSER",
+          "url": "/evidence/6296d4898ff9936623733310d983ac5bff7e1de55cfd4e1e7b66d95dad81fb51",
+          "task": null,
+          "path": "src/WiSER.jl",
+          "lines": [
+            220,
+            235
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "    WSVarLmmModel\n\nWithin-subject variance linear mixed model, which contains a vector of \n`WSVarLmmObs` as data, model parameters, and working arrays.\n\n    WSVarLmmModel(obsvec; obswts, meannames, renames, wsvarnames)\n    \n# Positional arguments  \n- `obsvec`: Vector of WSVarLmmObs\n\n# Keyword arguments  \n- `obswts`: Subject-level weight vector of observation weights, length of the `obsvec` object.\n- `meannames`: Names of the mean fixed effects covariates\n- `renames`: Names of the random location effects covariates\n- `wsvarnames`: Names of the ws variance fixed effects covariates\n"
+        },
+        {
+          "name": "LsqFit",
+          "url": "/evidence/b50123fb8a1843c73c14edeaa4073606f8e35a57bf9e648f214a2e805e255fc9",
+          "task": null,
+          "path": "docs/src/weights.md",
+          "lines": [
+            93,
+            103
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "* `PrecisionWeights` are the exact, known inverse variances (independent errors)\n  and `PrecisionMatrix` the exact, known precision matrix `inv(\u03a3)` (correlated\n  errors). The scale is known, so `vcov` has no MSE factor and the confidence\n  interval uses the normal critical value. They are the typed forms of a bare\n  vector and a bare matrix.\n* `AnalyticWeights` are reliability or inverse-variance weights. They give a\n  relative importance, so the common scale is estimated and the result does not\n  depend on the overall magnitude of the weights. This is the convention used by\n  MATLAB `nlinfit`, Origin and LabPlot.\n* `FrequencyWeights` are integer counts: `w\u1d62` means observation `i` was seen `w\u1d62`\n  times, so `nobs = \u2211w`."
+        },
+        {
+          "name": "Luximm",
+          "url": "/evidence/d34fb7604c2eb84d66cc45278ec3b32f34ac8e3c2a85f0e913a7be12392959be",
+          "task": null,
+          "path": "docs/src/getting_started.md",
+          "lines": [
+            359,
+            370
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "Luximm runs its LayerNorm and GroupNorm layers (ConvNeXt, ConvNeXt V2,\nViT, CoAtNet's transformer stages and final norm, BiT), and BiT's\nweight standardization, through its own normalization functions. On\nordinary arrays LayerNorm and GroupNorm call LuxLib, and the\nweight-standardization statistics use `Statistics`. Loading\n[Reactant](https://github.com/EnzymeAD/Reactant.jl) activates an\nextension that gives them a faster traced method: the reverse pass of\nevery normalization skips a full-size reduction whose value is\nidentically zero (the derivative of the variance with respect to the\nmean), while first and higher derivatives stay exact, so gradient\npenalties and other nested AD remain correct. Nothing needs to be\nconfigured; `using Reactant` is enough. As with Lux's own layers, the"
+        },
+        {
+          "name": "ClimaCalibrate",
+          "url": "/evidence/e36769de9147c464337967a5ede913f835d6e24c9171076c13eff7567e78c33e",
+          "task": null,
+          "path": "docs/src/concepts.md",
+          "lines": [
+            26,
+            36
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "   matrix**: one column per member, each column comparable with\n   the observation.\n4. **Postprocess, optionally.** If you implemented\n   [`postprocess_g_ensemble`](@ref), it can transform the matrix using\n   information the observation map did not have (the EKP object, the prior, the\n   output directory).\n5. **Update the ensemble.** EKP compares the G ensemble matrix against the\n   observation, weighted by the noise covariance, and proposes the next\n   ensemble.\n6. **Analyze, optionally.** [`analyze_iteration`](@ref) runs last. The default\n   implementation logs the mean parameters and the covariance-weighted error."
+        },
+        {
+          "name": "PolyaMessagePassingRules",
+          "url": "/evidence/0195c57f3db56a8adaa5dbf9860a778f02d49f2a9ef221fdfe37a4aa45ff7e0f",
+          "task": null,
+          "path": "docs/src/binomial.md",
+          "lines": [
+            86,
+            99
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "P\u00f3lya-Gamma mean is `n / 4`:\n\n```@example binomial\n@call_message_update_rule(\n    node = BinomialPolya, target = :\u03b2,\n    q = (y = PointMass(3), x = PointMass([0.1, 0.2]), n = PointMass(5)),\n    m = (\u03b2 = MvNormalWeightedMeanPrecision(zeros(2), [1.0 0.0; 0.0 1.0]),),\n)\n```\n\n[`@call_message_update_rule`](@extref MessagePassingRulesBase.@call_message_update_rule) runs\nthe rule and draws its inputs: the three observed marginals and the message on `\u03b2`, the target's\nown edge. The weighted mean is `(y - n/2) x` and the precision `(n/4) x x\u1d40`, which\n[`getresult`](@extref MessagePassingRulesBase.getresult) confirms:"
+        },
+        {
+          "name": "HiddenMarkovModels",
+          "url": "/evidence/18b19b08d42433984f18654f7353ad17170e3b51e014af2b7bf654b8eabdfbd5",
+          "task": null,
+          "path": "docs/src/formulas.md",
+          "lines": [
+            399,
+            403
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "and each $b_{j,\\cdot}$ is fitted on the observations with weights $\\gamma_{j,\\cdot}$.\nWith several sequences, $\\hat{\\pi}$ averages their first $\\gamma$, and the sums over $t$ run over all of them.\nSince $\\xi_{j,j,t} = 0$, the diagonal of $\\hat{a}$ remains zero.\nA state that is never left, for instance one seen only in right-censored final sojourns, carries no information about its transitions or its duration: these are left unchanged instead of being set to $0 / 0$ or to an infinite mean.\nLikewise, a state that is never visited keeps its observation distribution."
+        },
+        {
+          "name": "ParticleDA",
+          "url": "/evidence/205f4846c595e1f24d701bc4eb05b26fc8f32e3d22589d5538f815a13a27d78e",
+          "task": null,
+          "path": "docs/src/index.md",
+          "lines": [
+            245,
+            245
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "If the filter parameter `verbose` is set to `true`, [`run_particle_filter`](@ref) will produce an HDF5 file in the run directory. The file name is `particle_da.h5` by default (this is configurable using the `output_filename` filter parameter). The file contains the summary statistics of the estimate state distribution (by default the mean and variance), particle weights, parameters used, and other metadata at each time step observation were assimilated. To read the output file, use the [HDF5 library](https://www.hdfgroup.org/solutions/hdf5/)."
+        },
+        {
+          "name": "MacroEconometricModels",
+          "url": "/evidence/38853675568fbb97471820de3c440ff9f350272cc34dc517be9e3d2026daff88",
+          "task": null,
+          "path": "src/timeseries/filters/types.jl",
+          "lines": [
+            75,
+            88
+          ],
+          "scope": "exact_release_locator",
+          "excerpt": "    BeveridgeNelsonFilterResult{T} <: AbstractFilterResult\n\nResult of the Beveridge-Nelson (1981) trend-cycle decomposition.\n\nDecomposes a unit-root process into a permanent (trend: random walk + drift) component\nand a stationary transitory (cycle) component using the ARIMA or state-space representation.\n\n# Fields\n- `trend::Vector{T}`: Permanent (trend) component\n- `cycle::Vector{T}`: Transitory (cycle) component\n- `drift::T`: Estimated drift (mean of first differences)\n- `long_run_multiplier::T`: Long-run multiplier psi(1) = 1 + sum(psi weights)\n- `arima_order::Tuple{Int,Int,Int}`: (p, d, q) order used\n- `T_obs::Int`: Number of observations"
+        },
+        {
+          "name": "RunStatistics",
+          "url": "/evidence/427461777570384e9e13eca58ec1c5e63897c85a377f5f54213510fc46061848",
+          "task": null,
+          "path": "docs/src/introduction.md",
+          "lines": [
+            37,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "``T`` is based on `runs` of weighted deviations from a mean value, observed in samples ``X_i`` from independent normal distributions."
+        },
+        {
+          "name": "ImportanceSamplers",
+          "url": "/evidence/49a5bba17b9eb1482ba421801578dc0580593832bd0ff68de3afee563f420223",
+          "task": null,
+          "path": "docs/src/guide/native_proposals.md",
+          "lines": [
+            98,
+            111
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "coordinates with means `shape .* scale` and variances `shape .* scale.^2`.\n\n```@example proposals\ngamma = IndependentGamma([0.5, 5.0], [2.0, 0.2])\ngamma_samples = importance_sample(\n    Xoshiro(18), gamma, ImportanceSampling(gamma; nsamples=256),\n)\nextrema(gamma_samples.logweights)\n```\n\nParameters are fixed in plain IS and homogeneous static MIS banks. AMIS and N-PMC\nfit Gamma shapes and scales from weighted marginal means and variances.\nDirect Gamma proposals differ from exponentiated Gaussian proposals, especially near zero.\n"
+        },
+        {
+          "name": "PolyaMessagePassingRules",
+          "url": "/evidence/502ee6fb0f5458b63ec341c5308778a51e0aa72cd3d630592595277a46852ded",
+          "task": null,
+          "path": "docs/src/binomial.md",
+          "lines": [
+            96,
+            99
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "[`@call_message_update_rule`](@extref MessagePassingRulesBase.@call_message_update_rule) runs\nthe rule and draws its inputs: the three observed marginals and the message on `\u03b2`, the target's\nown edge. The weighted mean is `(y - n/2) x` and the precision `(n/4) x x\u1d40`, which\n[`getresult`](@extref MessagePassingRulesBase.getresult) confirms:"
+        },
+        {
+          "name": "CausalTargeted",
+          "url": "/evidence/9a08e34fcd44a0e7e6319e1d683fea37358412f0d18d04e0fbc12374223869d3",
+          "task": null,
+          "path": "docs/src/continuous_policies.md",
+          "lines": [
+            361,
+            376
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "    policy = pol_head,\n    family_outcome = :negbin,\n    learners_outcome = (:glm, :mean),\n    learners_trt = (:glm,),\n    density_ratio = :gaussian,\n    weight_truncation = false,\n    folds = 3,\n    simultaneous = false,\n    parallel = false,\n    rng = StableRNG(102),\n)\n\n# 3. Bounded exponential tilting (no prespecified bounds on A required)\npol_tilt = exponential_tilt_policy(; bound = 2.0, center = 0.0)\ngrid_tilt = run_lmtp_grid(\n    df, :A, :Y;"
+        },
+        {
+          "name": "MacroEconometricModels",
+          "url": "/evidence/b0ea7206ef5f0bbd22d1d6b6ad6aa9291772d083f7413c4d0394e9101fdffa65",
+          "task": null,
+          "path": "docs/src/timeseries/garch_midas.md",
+          "lines": [
+            3,
+            3
+          ],
+          "scope": "exact_release_locator",
+          "excerpt": "Mixed-data sampling conditional heteroskedasticity (`estimate_garch_midas`) links high-frequency return volatility to low-frequency macroeconomic fundamentals or realized variance by multiplying a unit-mean short-run GARCH(1,1) component by a slowly varying MIDAS-weighted long-run variance component. Multi-step variance forecasts (`forecast`) return total, long-run, and short-run paths in a typed `GARCHMIDASForecast`."
+        },
+        {
+          "name": "CausalTargeted",
+          "url": "/evidence/c217329591494c3cc77e3ee55762d2807b27f342b591926f61f08a3788186488",
+          "task": null,
+          "path": "docs/src/continuous_policies.md",
+          "lines": [
+            302,
+            308
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "`estimate_exponential_tilt` estimates both ``\\hat{\\tau}(\\delta)`` and\n``\\hat{\\Delta}(\\delta)`` with targeted canonical-link EIFs, returning both Wald\nconfidence intervals and studentised multiplier bootstrap intervals\n(`studentised_multiplier_ci`, Rademacher weights by default). In\n`run_lmtp_grid`, the realised mean shift is stored in the `effective_shift`\ncolumn for every policy, allowing direct visual comparison of\n``(\\hat{\\Delta}(\\delta), \\hat{\\tau}(\\delta))`` curves on the same exposure axis."
+        },
+        {
+          "name": "AtmosTransport",
+          "url": "/evidence/c5952304845e835c13fa8b94f94468dba9f30f453a6e52c7d6f03a49b6efdfe2",
+          "task": null,
+          "path": "docs/src/api/analysis.md",
+          "lines": [
+            3,
+            11
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "`Analysis` holds the shared numerics of post-run diagnostics: reading a time\nseries from daily snapshot files, area-weighted means on equal-area latitude\nbands, the seasonal, trend and interannual decompositions used to compare\ntransported tracers with observations, skill statistics, and column profile\ntools. Diagnostic command lines under `scripts/diagnostics/` take these\nnumerics from here, and plotting scripts read the files those command lines\nwrite.\nThe names are exported from `AtmosTransport.Analysis`\n(`using AtmosTransport.Analysis`), not from the top level."
+        },
+        {
+          "name": "SMLMFrameConnection",
+          "url": "/evidence/cc5157506e1ef5648e827277cde10bd3312c7038ba0f50643befa50c17a3b5d4",
+          "task": null,
+          "path": "src/calibration.jl",
+          "lines": [
+            199,
+            205
+          ],
+          "scope": "exact_local_archive",
+          "excerpt": "Collects consecutive-frame pairs within each track, computes observed positional\nvariance vs CRLB variance, and fits the model: `observed_var = A + B * CRLB_var`\nusing weighted least squares on binned data. `A = 2\u03c3_motion\u00b2` (both localizations of a\npair carry motion jitter) and `B = k\u00b2`. Pairs whose chi\u00b2 under the current fit (with the\npair's full covariance, \u03c3_xy included) exceeds the chi\u00b2(2) 99.7% point are left out as\nmismatches; the truncated bin means are corrected for the variance the cut removes, and\nthe fit iterates to convergence."
+        }
+      ],
+      "search_ms": 1166.331,
+      "evidence_ms": 434.477,
+      "no_curated_claim": true,
+      "lexical_abstention": false
+    },
+    {
+      "id": "registry-filter",
+      "query": "Compute a streaming mean and variance in constant memory",
+      "search": {
+        "registration": "unregistered"
+      },
+      "exclude": "OnlineStats",
+      "packages": [
+        "UncertaintyInvestment",
+        "SpikeStream",
+        "TemporalDisaggregations",
+        "CausalFrames",
+        "HybridPlasmaPIC",
+        "JDyn",
+        "Aeolus"
+      ],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/e05ce8c18bd3e26125fe230c4c4b19f99ea9a13e5ee37573a35a4bb3a9c37107",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            33,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Create several statistics\no = Series(Mean(), Variance(), Extrema())\n\n# Update with single data point\nfit!(o, 1.0)"
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/f16e8d510fd81f742bbe2639a252f1c3e5cd9b1e53b1df2017e8a0bdecb9532c",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            8,
+            12
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "\n- High-performance single-pass algorithms for statistics and data viz.\n- Updated one observation at a time.\n- Algorithms use O(1) memory.\n- Perfect for streaming and big data."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/204525a852f89158b39c1a8709cf1468d350c9991d967ed5c34e502fb0c61270",
+          "task": "streaming_mean_variance",
+          "path": "docs/src/collections.md",
+          "lines": [
+            17,
+            21
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "y = rand(1000)\n\ns = Series(Mean(), Variance())\n\nfit!(s, y)"
+        }
+      ],
+      "search_ms": 469.531,
+      "evidence_ms": 272.215
+    },
+    {
+      "id": "topic-filter",
+      "query": "Compute a streaming mean and variance in constant memory",
+      "search": {
+        "topic": "control-systems"
+      },
+      "exclude": "OnlineStats",
+      "packages": [],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/e05ce8c18bd3e26125fe230c4c4b19f99ea9a13e5ee37573a35a4bb3a9c37107",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            33,
+            37
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "# Create several statistics\no = Series(Mean(), Variance(), Extrema())\n\n# Update with single data point\nfit!(o, 1.0)"
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/f16e8d510fd81f742bbe2639a252f1c3e5cd9b1e53b1df2017e8a0bdecb9532c",
+          "task": "streaming_mean_variance",
+          "path": "README.md",
+          "lines": [
+            8,
+            12
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "\n- High-performance single-pass algorithms for statistics and data viz.\n- Updated one observation at a time.\n- Algorithms use O(1) memory.\n- Perfect for streaming and big data."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/204525a852f89158b39c1a8709cf1468d350c9991d967ed5c34e502fb0c61270",
+          "task": "streaming_mean_variance",
+          "path": "docs/src/collections.md",
+          "lines": [
+            17,
+            21
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "y = rand(1000)\n\ns = Series(Mean(), Variance())\n\nfit!(s, y)"
+        }
+      ],
+      "search_ms": 169.973,
+      "evidence_ms": 182.107
+    },
+    {
+      "id": "package-filter",
+      "query": "Compute a streaming mean and variance in constant memory",
+      "evidence": {
+        "package": "StatsModels"
+      },
+      "exclude": "OnlineStats",
+      "packages": [
+        "OnlineStats",
+        "UncertaintyInvestment",
+        "SpikeStream",
+        "TemporalDisaggregations",
+        "CausalFrames",
+        "HybridPlasmaPIC",
+        "JDyn",
+        "Aeolus"
+      ],
+      "passages": [],
+      "search_ms": 151.602,
+      "evidence_ms": 135.36
+    },
+    {
+      "id": "wrong-version",
+      "query": "Compute a streaming mean and variance in constant memory",
+      "evidence": {
+        "package": "OnlineStats",
+        "version": "0.0.1"
+      },
+      "exclude": "OnlineStats",
+      "packages": [
+        "OnlineStats",
+        "UncertaintyInvestment",
+        "SpikeStream",
+        "TemporalDisaggregations",
+        "CausalFrames",
+        "HybridPlasmaPIC",
+        "JDyn",
+        "Aeolus"
+      ],
+      "passages": [],
+      "search_ms": 125.509,
+      "evidence_ms": 117.695
+    },
+    {
+      "id": "graph-combination",
+      "query": "Run weighted Dijkstra on directed edges with SimpleWeightedGraphs",
+      "expected": "SimpleWeightedGraphs",
+      "unsupported_combination": true,
+      "packages": [
+        "RDF"
+      ],
+      "passages": [],
+      "search_ms": 197.756,
+      "evidence_ms": 108.22,
+      "no_curated_claim": true,
+      "lexical_abstention": true
+    },
+    {
+      "id": "projection-target",
+      "query": "Transform longitude-first EPSG:4326 coordinates to EPSG:3857 with certified polar accuracy",
+      "expected": "Proj",
+      "unsupported_combination": true,
+      "packages": [],
+      "passages": [],
+      "search_ms": 105.518,
+      "evidence_ms": 107.044,
+      "no_curated_claim": true,
+      "lexical_abstention": true
+    },
+    {
+      "id": "color-target",
+      "query": "Generate a distinguishable palette guaranteed for both deuteranopia and tritanopia at once",
+      "expected": "Colors",
+      "unsupported_combination": true,
+      "packages": [],
+      "passages": [],
+      "search_ms": 147.155,
+      "evidence_ms": 133.574,
+      "no_curated_claim": true,
+      "lexical_abstention": true
+    },
+    {
+      "id": "qualified-control",
+      "query": "StatsModels.term",
+      "expected": "StatsModels",
+      "evidence": {
+        "scope": "definitions"
+      },
+      "packages": [
+        "StatsModels"
+      ],
+      "passages": [
+        {
+          "name": "StatsModels",
+          "url": "/evidence/a33286dd3d7205fb9a4c02f60a75cbc419a10ec7e61f35bf363ba907271e08bd",
+          "task": null,
+          "path": "src/terms.jl",
+          "lines": [
+            696,
+            699
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "term(n::Number) = ConstantTerm(n)\nterm(s::Symbol) = Term(s)\nterm(s::AbstractString) = term(Symbol(s))\nterm(t::AbstractTerm) = t"
+        }
+      ],
+      "search_ms": 93.344,
+      "evidence_ms": 149.227
+    },
+    {
+      "id": "name-control",
+      "query": "OnlineStats.jl",
+      "expected": "OnlineStats",
+      "packages": [
+        "OnlineStats"
+      ],
+      "passages": [
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/64cdd77ad37eeb2f669fbfb198000a543ba41e3c460953775bf11af3ecc4adfe",
+          "task": null,
+          "path": "README.md",
+          "lines": [
+            67,
+            67
+          ],
+          "scope": "exact_release_locator",
+          "excerpt": "See also the list of [contributors](https://github.com/joshday/OnlineStats.jl/contributors) to OnlineStats."
+        },
+        {
+          "name": "OnlineStats",
+          "url": "/evidence/b5c5fb89204df00fc62dc92b662a0f0f8837ff44840771288cd3e0b2d6e4ce75",
+          "task": null,
+          "path": "README.md",
+          "lines": [
+            49,
+            50
+          ],
+          "scope": "exact_release_locator",
+          "excerpt": "[![](https://img.shields.io/badge/docs-stable-blue.svg)](https://joshday.github.io/OnlineStats.jl/stable)\n[![](https://img.shields.io/badge/docs-latest-blue.svg)](https://joshday.github.io/OnlineStats.jl/latest)"
+        }
+      ],
+      "search_ms": 127.763,
+      "evidence_ms": 110.885
+    },
+    {
+      "id": "stata-control",
+      "query": "Read a Stata .dta file",
+      "expected": "DTALib",
+      "task": "stata_import",
+      "packages": [
+        "DTALib",
+        "ReadStatTables",
+        "StatFiles",
+        "StataDTAFiles",
+        "StataIO",
+        "StatsDataExtraction",
+        "ReadSCF",
+        "TableIO",
+        "StatEcon",
+        "ReadStat"
+      ],
+      "passages": [
+        {
+          "name": "DTALib",
+          "url": "/evidence/2dc8e8f64dfb690e8f9e06a56dda9a62194005b5427635f67a4f14f82f84badb",
+          "task": "stata_import",
+          "path": "README.md",
+          "lines": [
+            11,
+            12
+          ],
+          "scope": "verified_public_archive",
+          "excerpt": "using DTALib\ndata = DTALib.read(\"<your_stata_dataset>.dta\")"
+        },
+        {
+          "name": "ReadStatTables",
+          "url": "/evidence/ff2a487b050044567b121cb17d04e834d41606bf8754d8af557e93ae2e8cc1f5",
+          "task": "stata_import",
+          "path": "README.md",
+          "lines": [
+            81,
+            83
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "julia> using ReadStatTables\n\njulia> tb = readstat(\"data/sample.dta\")"
+        },
+        {
+          "name": "StatFiles",
+          "url": "/evidence/af85606e40cb50b9b75cd240f9d6b0e91d08e281049cc239bc260a4d7b0ef431",
+          "task": "stata_import",
+          "path": "README.md",
+          "lines": [
+            23,
+            25
+          ],
+          "scope": "pinned_forge_file",
+          "excerpt": "using StatFiles, DataFrames\n\ndf = DataFrame(load(\"data.dta\"))"
+        }
+      ],
+      "search_ms": 116.161,
+      "evidence_ms": 89.121
+    }
+  ]
+}

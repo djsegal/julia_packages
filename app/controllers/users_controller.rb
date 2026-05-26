@@ -4,9 +4,17 @@ class UsersController < ApplicationController
   # GET /users
   # GET /users.json
   def index
-    user_scope = User.order(packages_count: :desc, id: :asc).where(packages_count: 2..Float::INFINITY).limit(500)
+    user_scope = User.where(packages_count: 2..Float::INFINITY)
+    @namespace_query = params[:namespace].to_s.strip if params[:namespace].is_a?(String)
+    if @namespace_query.present?
+      pattern = User.sanitize_sql_like(@namespace_query)
+      user_scope = user_scope.where("users.name ILIKE :pattern OR users.slug ILIKE :pattern",
+                                    pattern: "%#{pattern}%")
+        .order(Arel.sql(User.sanitize_sql_array(["CASE WHEN lower(users.name) = lower(?) THEN 0 ELSE 1 END", @namespace_query])))
+    end
+    user_scope = user_scope.order(packages_count: :desc, id: :asc)
 
-    @pagy, @users = pagy(user_scope, items: 25)
+    @pagy, @users = pagy(user_scope, items: 25, page: browse_page)
     ranked = Package.where(user_id: @users.map(&:id))
       .select(:id, :user_id, :name, :repository_url, :github_url,
               "count(uuid) OVER (PARTITION BY user_id) AS verified_package_count",
@@ -18,7 +26,9 @@ class UsersController < ApplicationController
   # GET /users/1.json
   def show
     set_packages @user.packages
-    @namespace_url = @user.namespace_url(@user.packages.where.not(repository_url: nil).order(:id).pick(:repository_url))
+    unless @user.unattributed?
+      @namespace_url = @user.namespace_url(@user.packages.where.not(repository_url: nil).order(:id).pick(:repository_url))
+    end
     @verified_package_count = @user.packages.where.not(uuid: nil).count
   end
 

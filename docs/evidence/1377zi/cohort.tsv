@@ -1,0 +1,37 @@
+id	task	expected	query
+unit-intent	convert_affine_temperature	Unitful	Convert a measured temperature from Fahrenheit to Celsius while preserving units
+unit-formula	convert_affine_temperature	Unitful	Apply an affine temperature conversion with a scale and offset in Julia
+unit-example	convert_affine_temperature	Unitful	Convert 32 degrees Fahrenheit into degrees Celsius with a units library
+unit-invalid	unsupported	-	Add two absolute Celsius temperatures directly without triggering an affine units error
+join-intent	join_tables_with_duplicate_keys	DataFrames	Join tables by key and keep all combinations when keys appear more than once
+join-method	join_tables_with_duplicate_keys	DataFrames	Join rows on differently named columns where both DataFrames contain duplicate values
+join-validation	join_tables_with_duplicate_keys	DataFrames	Reject duplicate merge keys when doing an inner join of two DataFrames
+join-invalid	unsupported	-	Perform an innerjoin that silently retains only the first matching DataFrames row for each duplicate key by default
+time-intent	resolve_repeated_dst_hour	TimeZones	Pick which clock time is meant when daylight saving time ends and an hour repeats
+time-method	resolve_repeated_dst_hour	TimeZones	Build a ZonedDateTime for the second occurrence of an ambiguous local time
+time-control	resolve_repeated_dst_hour	TimeZones	Resolve Julia timezone ambiguity during the fall back daylight savings transition
+time-invalid	unsupported	-	Make a nonexistent spring-forward local time valid just by passing the first occurrence to ZonedDateTime
+distance-intent	pairwise_matrix_column_distance	Distances	Calculate the distance between every pair of feature vectors stored as columns
+distance-method	pairwise_matrix_column_distance	Distances	Fill a preallocated output matrix with pairwise Euclidean distances across both matrices' columns
+distance-controls	pairwise_matrix_column_distance	Distances	Compute a pairwise distance matrix on columns with dims equal to two
+distance-invalid	unsupported	-	Use pairwise! with dims=2 on matrices with different numbers of rows without padding or transforming them
+nearest-intent	query_nearest_points	NearestNeighbors	Find the indices and distances of the nearest points to a new sample in a coordinate dataset
+nearest-method	query_nearest_points	NearestNeighbors	Build a KDTree from a matrix of column points and look up k nearest neighbors
+nearest-control	query_nearest_points	NearestNeighbors	Query the three nearest neighbors from a Julia KDTree and get their original indices
+nearest-invalid	unsupported	-	Guarantee arbitrary user-defined distance metrics work with the NearestNeighbors KDTree
+static-intent	mutable_fixed_length_vector	StaticArrays	Create a vector with the length encoded in its type and elements I can update
+static-method	mutable_fixed_length_vector	StaticArrays	Use a mutable three-component Julia vector of fixed size
+static-control	mutable_fixed_length_vector	StaticArrays	Change elements of a fixed-length static vector in place with MVector
+static-invalid	unsupported	-	Dynamically resize an MVector while preserving its type-level length
+svg-intent	export_static_plot_svg	CairoMakie	Save a Julia scientific plot as scalable vector graphics for a paper
+svg-method	export_static_plot_svg	CairoMakie	Export a Makie figure to an SVG file with the Cairo backend
+svg-control	export_static_plot_svg	CairoMakie	Set the output dimensions when saving a CairoMakie plot to SVG without changing the source scene
+svg-invalid	unsupported	-	Guarantee that saving any CairoMakie plot to SVG leaves every object as vector graphics even for gradients and raster images
+ad-intent	distinguish_no_tangent_zero_tangent	ChainRulesCore	Represent a zero derivative differently from a function argument with no tangent space
+ad-method	distinguish_no_tangent_zero_tangent	ChainRulesCore	Choose ZeroTangent or NoTangent when returning gradients from a custom reverse rule
+ad-control	distinguish_no_tangent_zero_tangent	ChainRulesCore	Choose the ChainRulesCore tangent type for a discrete index versus a zero derivative
+ad-invalid	unsupported	-	Use NoTangent and ZeroTangent interchangeably as first-class numeric tangents in every differentiation rule
+identity-time	identity	TimeZones	TimeZones.jl
+identity-nearest	identity	NearestNeighbors	NearestNeighbors.jl
+symbol-static	identity	StaticArrays	StaticArrays.MVector
+symbol-distance	identity	Distances	Distances.pairwise!

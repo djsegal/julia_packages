@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-12-11T14:18:50.934431+00:00",
+  "catalog": "35d6c9ee6d94b889c236b2cce1b206b0ae9f17642f558087c8bd648f7bf9dbb1",
+  "app_revision": "6bcf75527e86ee5021e6dec3f9a5e6cc27e45637",
+  "registry_generation": "6dc82d8dd7c87574f7ef721a49ff5ec4fca160960ce9133c948ba3191a7f9918",
+  "puma_release_root": "${JULIAPACKAGES_DATA}/preview-releases/6bcf75527e86ee5021e6dec3f9a5e6cc27e45637",
+  "coverage_http_mcp_match": true,
+  "julia_processes_at_close": 0,
+  "julia_processes_observed_during_guarded_census": 2,
+  "sandia_free_bytes": 447736561664,
+  "launch_agents": {
+    "org.juliapackages.sandia-discovery": {
+      "pid": null,
+      "last_status": 0
+    },
+    "org.juliapackages.sandia-manual-validation": {
+      "pid": 42965,
+      "last_status": 0
+    },
+    "org.juliapackages.sandia-mirror": {
+      "pid": null,
+      "last_status": 0
+    },
+    "org.juliapackages.sandia-preview": {
+      "pid": 41055,
+      "last_status": 241
+    },
+    "org.juliapackages.sandia-catalog-refresh": {
+      "pid": null,
+      "last_status": 0
+    },
+    "org.juliapackages.sandia-unregistered-mirror": {
+      "pid": 42380,
+      "last_status": 0
+    },
+    "org.juliapackages.sandia-build-census": {
+      "pid": null,
+      "last_status": 0
+    },
+    "org.juliapackages.sandia-build-census-general": {
+      "pid": null,
+      "last_status": 0
+    }
+  }
+}

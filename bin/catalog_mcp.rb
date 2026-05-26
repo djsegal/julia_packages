@@ -8,13 +8,14 @@ PROTOCOL = "2025-11-25"
 ORIGIN = "http://127.0.0.1:3777"
 UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
 TOOLS = {
-  "search" => ["Find packages or declared Pkg apps, with optional topic and registration filters. Use an evidence scope for release passages or shipped manual anchors. Narrow evidence by package name or UUID.", %w[query], %w[scope version package topic registration depth]],
+  "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Use an evidence scope for release passages or shipped manual anchors. Narrow evidence by package name or UUID.", %w[query], %w[scope version package topic registration depth julia_version]],
   "get_package" => ["Read release, registry, build, and evidence fields for a Julia package.", %w[uuid]],
   "get_release" => ["Read an exact registry release, including declared Pkg apps, and optionally compare runtime and artifact evidence.", %w[uuid registry version], %w[tree julia_version platform compare_version compare_tree]],
   "get_release_dependents" => ["Read same-registry dependent releases whose declared bounds include this version, optionally with exact downstream static use evidence.", %w[uuid registry version], %w[tree symbol after snapshot]],
   "get_example" => ["Read the release-pinned usage example, if available.", %w[uuid]],
   "list_comparisons" => ["Read the available evidence-backed comparison guides.", []],
   "compare" => ["Compare two packages by name, UUID, or /p/ path for an optional task or Julia runtime version.", %w[left right], %w[task topic julia_version]],
+  "list_topics" => ["Read reviewed topic slugs and distinct package counts for the search topic filter.", []],
   "coverage" => ["Read dated discovery, mirror, and local build census counts.", []]
 }.freeze
 
@@ -32,12 +33,16 @@ def read_catalog(path, query = {})
   # The preview uses local transport even when the caller has HTTP_PROXY configured.
   Net::HTTP.start(uri.host, uri.port, nil, open_timeout: 2, read_timeout: 15) do |http|
     http.request(Net::HTTP::Get.new(uri)) do |response|
-      raise IOError, "Catalog HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess) || response.code == "410"
+      raise IOError, "Catalog HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess) || %w[400 410].include?(response.code)
 
       body = +""
       response.read_body do |chunk|
         body << chunk
         raise IOError, "Catalog response exceeded 2 MiB" if body.bytesize > 2 * 1024 * 1024
+      end
+      if response.code == "400"
+        error = JSON.parse(body)["error"] unless body.empty?
+        raise ArgumentError, error || "Catalog HTTP 400"
       end
       return JSON.parse(body)
     end
@@ -61,17 +66,21 @@ def call_tool(params)
     if arguments["scope"] || arguments["version"] || arguments["package"]
       scope = arguments.fetch("scope", "all")
       raise ArgumentError, "Expected scope all, documentation, definitions, or uses" unless %w[all documentation definitions uses].include?(scope)
-      raise ArgumentError, "Topic, registration, and depth filter package search" if arguments.key?("topic") ||
-        arguments.key?("registration") || arguments.key?("depth")
+      if arguments.key?("depth")
+        raise ArgumentError, "Depth filters package search"
+      end
 
-      read_catalog("/api/v1/evidence", { search: arguments.fetch("query"), scope: scope }.merge(arguments.slice("version", "package")))
+      read_catalog("/api/v1/evidence", { search: arguments.fetch("query"), scope: scope }
+        .merge(arguments.slice("version", "package", "topic", "registration", "julia_version")))
     else
-      read_catalog("/api/v1/search", { search: arguments.fetch("query") }.merge(arguments.slice("topic", "registration", "depth")))
+      read_catalog("/api/v1/search", { search: arguments.fetch("query") }.merge(arguments.slice("topic", "registration", "depth", "julia_version")))
     end
   when "compare"
     read_catalog("/api/v1/compare", arguments)
   when "list_comparisons"
     read_catalog("/api/v1/compare").slice("catalog_revision", "guides")
+  when "list_topics"
+    read_catalog("/api/v1/topics")
   when "coverage"
     read_catalog("/api/v1/coverage")
   when "get_release", "get_release_dependents"
@@ -90,7 +99,7 @@ def call_tool(params)
     raise ArgumentError, "Expected a package UUID" unless UUID.match?(uuid)
 
     package = read_catalog("/api/v1/packages/#{uuid}")
-    fields = %w[uuid name latest_version documented_example]
+    fields = %w[uuid name latest_version documented_example schema_version catalog_revision]
     fields += %w[stdlib install] if package["stdlib"]
     name == "get_example" && !package["status"] ? package.slice(*fields) : package
   end

@@ -1,13 +1,22 @@
 class ApplicationController < ActionController::Base
+  class InvalidBrowsePage < StandardError; end
+  class InvalidJuliaVersion < StandardError; end
+
   include Pagy::Backend
+  rescue_from Pagy::OverflowError, InvalidBrowsePage, with: :browse_page_missing
+  rescue_from InvalidJuliaVersion, with: -> { head :bad_request }
   after_action :track_action
   helper_method :catalog_loaded_at
   helper_method :package_query
-  helper_method :catalog_changes_available?, :package_navigation_params
+  helper_method :catalog_changes_available?, :package_navigation_params, :evidence_filter_params
+
+  def evidence_filter_params
+    params.permit(:registered, :registration, :topic, :julia_version).to_h.compact_blank.symbolize_keys
+  end
 
   def package_navigation_params
     params.permit(:search, :s, :depender, :dependee, :min_stars, :since, :depth,
-                  :registered, :registration, :topic, :build, :view, :sort, :order).to_h.compact_blank
+                  :registered, :registration, :topic, :build, :julia_version, :view, :sort, :order).to_h.compact_blank
   end
 
   def catalog_changes_available?
@@ -27,7 +36,8 @@ class ApplicationController < ActionController::Base
   end
 
   def set_packages(package_scope)
-    package_scope = filter_packages(package_scope.all)
+    unfiltered = package_scope.all
+    package_scope = filter_packages(unfiltered)
     cur_search = package_query
     sort = params[:sort].presence_in(%w[name stars updated created])
     if sort
@@ -38,23 +48,81 @@ class ApplicationController < ActionController::Base
     end
 
     if cur_search.present?
-      @runtime_manual_match = RuntimeManual.lookup(cur_search)
-      package_scope = if @runtime_manual_match && RuntimeManual.qualified?(cur_search)
+      runtime = RuntimeManual.lookup(cur_search)
+      @runtime_manual_match = runtime if runtime && runtime_manual_in_scope?
+      package_scope = if runtime && RuntimeManual.qualified?(cur_search)
         package_scope.none
       else
-        PackageSearch.call(package_scope, cur_search, shallow: params[:depth] == "shallow", sorted: sort.present?)
+        search_packages(package_scope, unfiltered, cur_search, sorted: sort.present?)
       end
     end
 
     @pagy, @packages = pagy_countless(
-      package_scope, link_extra: 'data-remote="true"'
+      package_scope, page: browse_page, link_extra: 'data-remote="true"'
     )
-    @search_passages = EvidencePassage.for_results(@packages) if cur_search.present?
+    if cur_search.present?
+      @search_passages = EvidencePassage.for_results(@packages)
+      @reviewed_search_passage_ids = EvidencePassage.reviewed_task_ids(cur_search) if @search_passages.any?
+    end
   end
 
   protected
 
+  def browse_page
+    page = params[:page]
+    return 1 if page.nil? || (page.is_a?(String) && page.blank?)
+    return page.to_i if page.is_a?(String) && page.match?(/\A0*[1-9][0-9]{0,4}\z/)
+
+    raise InvalidBrowsePage
+  end
+
+  def browse_page_missing
+    return render json: { error: "Page not found" }, status: :not_found if request.format.json?
+
+    render "layouts/browse_page_missing", formats: [:html], status: :not_found
+  end
+
+  def search_packages(scope, unfiltered, query, sorted:)
+    if @package_julia_version
+      exact = PackageSearch.identity(unfiltered, query).where.not(uuid: nil)
+      if exact.exists? && !PackageSearch.identity(scope, query).exists?
+        @excluded_identities = exact.limit(5).map do |package|
+          releases = CurrentEvidenceRelease.where(package_id: package.id).order(:registry, :tree)
+          older = package.catalog_metadata.fetch("registrations", []).filter_map do |registration|
+            version = RegistryRelease.older_julia_match(registration, package.catalog_metadata["latest_version"],
+                                                        @package_julia_version)
+            if version
+              release_link(package, registration.dig("registry", "uuid"), version,
+                           registration.dig("versions", version, "git-tree-sha1"))
+            end
+          end
+          { name: package.name, uuid: package.uuid, url: pkg_path(package),
+            older_compatible_releases: older,
+            releases: releases.map { |release| release_link(package, release.registry, release.version, release.tree) } }
+        end
+        return scope.none
+      end
+    end
+
+    PackageSearch.call(scope, query, shallow: params[:depth] == "shallow", sorted: sorted, runtime: @package_julia_version)
+  end
+
+  def release_link(package, registry, version, tree)
+    { registry: registry, version: version, tree: tree,
+      url: package_release_path(uuid: package.uuid, registry: registry, version: version, tree: tree,
+                                julia_version: @package_julia_version) }
+  end
+
   def filter_packages(package_scope)
+    if params.key?(:julia_version) && params[:julia_version] != ""
+      @package_julia_version = params[:julia_version]
+      unless RegistryRelease.runtime?(@package_julia_version)
+        raise InvalidJuliaVersion
+      end
+
+      compatible = CurrentEvidenceRelease.declared_compatible(@package_julia_version)
+      package_scope = package_scope.where(id: compatible.select(:package_id))
+    end
     if params[:since].is_a?(String) && params[:since].match?(/\A(?:0[1-9]|1[0-2])-\d{4}\z/)
       since_date = Date.strptime(params[:since], "%m-%Y") - 1.day
       package_scope = package_scope.where('updated > ?', since_date)
@@ -64,24 +132,7 @@ class ApplicationController < ActionController::Base
       package_scope = package_scope.where("stars > ?", min_stars)
     end
 
-    if params[:registered] == "true" || params[:registration] == "registered"
-      package_scope = package_scope.where(registered: true)
-    elsif params[:registration] == "unregistered"
-      package_scope = package_scope.where(registered: false).where.not(uuid: nil).where.not(PackageSearch::STDLIB)
-    elsif params[:registration] == "stdlib"
-      package_scope = package_scope.where(PackageSearch::STDLIB)
-    elsif params[:registration] == "legacy"
-      package_scope = package_scope.where(uuid: nil)
-    end
-
-    if params[:topic].is_a?(String) && params[:topic].present?
-      topic = Category.find_by(slug: params[:topic].first(200))
-      package_scope = if topic
-        package_scope.where(id: topic.labels.where.not(catalog_evidence: nil).select(:package_id))
-      else
-        package_scope.none
-      end
-    end
+    package_scope = filter_evidence_owners(package_scope)
 
     case params[:build]
     when "current_loaded", "current_attempted"
@@ -95,6 +146,34 @@ class ApplicationController < ActionController::Base
         .where("packages.catalog_metadata->>'build' IS NULL")
     end
     package_scope
+  end
+
+  def registration_filter
+    params[:registered] == "true" ? "registered" : params[:registration].presence_in(%w[registered unregistered stdlib legacy])
+  end
+
+  def reviewed_topic_filter
+    topic = params[:topic]
+    topic.first(200) if topic.is_a?(String) && topic.present?
+  end
+
+  def filter_evidence_owners(packages)
+    packages = case registration_filter
+    when "registered" then packages.where(registered: true)
+    when "unregistered" then packages.where(registered: false).where.not(uuid: nil).where.not(PackageSearch::STDLIB)
+    when "stdlib" then packages.where(PackageSearch::STDLIB)
+    when "legacy" then packages.where(uuid: nil)
+    else packages
+    end
+    if (topic = reviewed_topic_filter)
+      labels = Label.where(category_id: Category.where(slug: topic).select(:id)).where.not(catalog_evidence: nil)
+      packages = packages.where(id: labels.select(:package_id))
+    end
+    packages
+  end
+
+  def runtime_manual_in_scope?
+    !@package_julia_version && reviewed_topic_filter.nil? && registration_filter.in?([nil, "stdlib"])
   end
 
     def catalog_receipt
