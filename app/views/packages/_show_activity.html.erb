@@ -5,7 +5,8 @@
 <section aria-labelledby="activity" class="my-6 rounded-xl border border-gray-200 bg-white px-5 py-5 shadow-sm sm:px-7">
   <h2 id="activity" class="text-lg font-semibold text-gray-900">Repository activity</h2>
   <p class="mt-1 text-sm text-gray-700">
-    <%= pluralize(counts.sum, "commit") %> on the default branch, across the repository.
+    <%= pluralize(counts.sum, "commit") %> on the default branch of
+    <%= link_to "the upstream repository", activity.fetch("source"), class: "text-indigo-700 underline" %>.
     <%= l(start, format: :long) %> through <%= l(last_day, format: :long) %>.
   </p>
   <div aria-hidden="true" class="mt-4 flex h-24 items-end gap-1 border-b border-gray-200 sm:gap-2">

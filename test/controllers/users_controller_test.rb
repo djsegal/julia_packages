@@ -63,4 +63,16 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_response :ok
     assert_select "main", /No matching publishers/
   end
+
+  test "an exact single-package slug ranks first and publisher links retain package filters" do
+    package = packages(:one)
+    owner = package.user
+    owner.update!(name: "Exact Forge Namespace", slug: "exact-match", packages_count: 1)
+    User.create!(name: "Broad exact-match namespace", packages_count: 9)
+
+    get users_path, params: { namespace: "EXACT-MATCH", registration: "registered", sort: "updated" }
+    assert_response :ok
+    assert_select "main ul li:first-child a[href=?]", usr_path(owner, registration: "registered", sort: "updated"),
+                  text: /Exact Forge Namespace.*1 verified/m
+  end
 end

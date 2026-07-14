@@ -1,0 +1,279 @@
+{
+  "catalog": "6de28435b885267d80c63b954a07e38d2eedaf5baa559dce2bef1a38f628aa64",
+  "asset_digests": {
+    "tailwind-c83b39763fd6798bb33281b70cd62ef0504e38b481b51b22a92424cd703fa9e3.css": "434e4af6ed23252bb94eb26775d004ca67514c730148e5812771c821cab2b7c7",
+    "catalog-422ab244fc0934902d93092a051d7ee6fd10730b8793afcd0a8b0b97361836b1.js": "81474bdc7eba29b1c54a6c266bd042e1af26f93eadb0e7044afdfc5a5be95fd4"
+  },
+  "counts": {
+    "coverage": 1,
+    "get_release": 270,
+    "get_package": 36,
+    "list_comparisons": 1,
+    "compare": 4,
+    "list_topics": 1,
+    "search": 16
+  },
+  "prior_publisher_files_replayed": 135,
+  "ordinary_locator_methods": {
+    "standard_release_tag": 20,
+    "pinned_publisher_commit": 20,
+    "package_specific_tag": 20
+  },
+  "guided_comparisons": 4,
+  "search_hold": [
+    {
+      "query": "ACSets.jl",
+      "intent": "identity",
+      "target": [
+        "ACSets"
+      ],
+      "first_five": [
+        "ACSets"
+      ],
+      "hit": true,
+      "milliseconds": 6.22,
+      "guide": null
+    },
+    {
+      "query": "BipartiteMatching.jl",
+      "intent": "identity",
+      "target": [
+        "BipartiteMatching"
+      ],
+      "first_five": [
+        "BipartiteMatching"
+      ],
+      "hit": true,
+      "milliseconds": 7.81,
+      "guide": null
+    },
+    {
+      "query": "KrylovKit.eigsolve",
+      "intent": "symbol",
+      "target": [
+        "KrylovKit"
+      ],
+      "first_five": [
+        "KrylovKit"
+      ],
+      "hit": true,
+      "milliseconds": 15.07,
+      "guide": null
+    },
+    {
+      "query": "MultivariateStats.fit",
+      "intent": "symbol",
+      "target": [
+        "MultivariateStats"
+      ],
+      "first_five": [
+        "MultivariateStats",
+        "IndependentComponentAnalysis"
+      ],
+      "hit": true,
+      "milliseconds": 17.93,
+      "guide": null
+    },
+    {
+      "query": "Distributions.quantile",
+      "intent": "symbol",
+      "target": [
+        "Distributions"
+      ],
+      "first_five": [
+        "Distributions",
+        "Copulas",
+        "TwinCopulas",
+        "ZeroInflatedDistributions",
+        "BayesDensityFiniteGaussianMixture"
+      ],
+      "hit": true,
+      "milliseconds": 40.39,
+      "guide": null
+    },
+    {
+      "query": "update the inverse of a matrix after a low rank change",
+      "intent": "task",
+      "target": [
+        "WoodburyMatrices",
+        "WoodburyFactorizations"
+      ],
+      "first_five": [
+        "GlobalValueChains",
+        "AdvancedHMC",
+        "PowerNetworkMatrices",
+        "DecisionAnalysis",
+        "StatArb"
+      ],
+      "hit": false,
+      "milliseconds": 97.66,
+      "guide": null
+    },
+    {
+      "query": "sample from a posterior with Hamiltonian Monte Carlo",
+      "intent": "task",
+      "target": [
+        "Turing",
+        "AdvancedHMC",
+        "DynamicHMC"
+      ],
+      "first_five": [
+        "StarFormationHistories",
+        "JuliaBUGS",
+        "MarginalLogDensities",
+        "Extremes",
+        "IdentityByDescentDispersal"
+      ],
+      "hit": false,
+      "milliseconds": 110.25,
+      "guide": null
+    },
+    {
+      "query": "wavelet denoising with a stationary transform",
+      "intent": "task",
+      "target": [
+        "WaveletsExt",
+        "Wavelets"
+      ],
+      "first_five": [
+        "WaveletsExt",
+        "Wavelets",
+        "Contourlets",
+        "MultiscaleGraphSignalTransforms",
+        "Shearlets"
+      ],
+      "hit": true,
+      "milliseconds": 49.73,
+      "guide": null
+    },
+    {
+      "query": "fit Gaussian processes with scalable kernel approximations",
+      "intent": "task",
+      "target": [
+        "Stheno",
+        "ApproximateGPs",
+        "GaussianProcesses",
+        "AbstractGPs"
+      ],
+      "first_five": [
+        "GaussianProcesses",
+        "Pioran",
+        "CalibrateEmulateSample",
+        "KernelApproximations",
+        "ApproximateGPs"
+      ],
+      "hit": true,
+      "milliseconds": 87.72,
+      "guide": null
+    },
+    {
+      "query": "read a cloud optimized GeoTIFF by window",
+      "intent": "task",
+      "target": [
+        "ArchGDAL",
+        "Rasters",
+        "GeoTIFF",
+        "COGs"
+      ],
+      "first_five": [
+        "Rasters",
+        "ChunkManifests",
+        "GEMB_ClimateForcing"
+      ],
+      "hit": true,
+      "milliseconds": 27.48,
+      "guide": null
+    },
+    {
+      "query": "compute the closest point on a triangle mesh",
+      "intent": "task",
+      "target": [
+        "Meshes",
+        "GeometryBasics",
+        "ProximityQueries"
+      ],
+      "first_five": [
+        "MeshBridge",
+        "TriangleMesh",
+        "PlantViz",
+        "SimplexCellLists",
+        "PlantGeomPrimitives"
+      ],
+      "hit": false,
+      "milliseconds": 120.76,
+      "guide": null
+    },
+    {
+      "query": "solve a sparse linear system with incomplete LU preconditioning",
+      "intent": "task",
+      "target": [
+        "IncompleteLU",
+        "ILUZero",
+        "IncompleteLUFactorization",
+        "Krylov",
+        "IterativeSolvers",
+        "LinearSolve"
+      ],
+      "first_five": [
+        "PlautBeamColumnElement",
+        "QRMumps",
+        "SecondOrderOptimization",
+        "PlautBeamElement",
+        "QuestBase"
+      ],
+      "hit": false,
+      "milliseconds": 111.66,
+      "guide": null
+    },
+    {
+      "query": "compare libraries for reading and writing netCDF arrays",
+      "intent": "alternatives",
+      "target": [
+        "NCDatasets",
+        "NetCDF",
+        "DiskArrays",
+        "CommonDataModel"
+      ],
+      "first_five": [
+        "JACC",
+        "SatelliteGridding"
+      ],
+      "hit": false,
+      "milliseconds": 73.85,
+      "guide": null
+    },
+    {
+      "query": "compare readers for chromatogram mass spectrometry files",
+      "intent": "alternatives",
+      "target": [
+        "MzXML",
+        "MzML",
+        "MassSpec",
+        "MassSpecFiles",
+        "mzML"
+      ],
+      "first_five": [],
+      "hit": false,
+      "milliseconds": 52.98,
+      "guide": null
+    },
+    {
+      "query": "buy train tickets from Berlin to Prague",
+      "intent": "unrelated",
+      "target": [],
+      "first_five": [],
+      "hit": true,
+      "milliseconds": 41.57,
+      "guide": null
+    },
+    {
+      "query": "rebalance retirement investments after a layoff today",
+      "intent": "unrelated",
+      "target": [],
+      "first_five": [],
+      "hit": true,
+      "milliseconds": 43.28,
+      "guide": null
+    }
+  ]
+}

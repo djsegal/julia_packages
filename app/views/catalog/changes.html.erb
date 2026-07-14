@@ -1,14 +1,16 @@
 <% title = [@feed_package&.name, "Recent source releases"].compact.join(" · ") %>
 <% content_for :page_title, title %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-  <nav class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
+  <nav aria-label="Catalog navigation" class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
     <%= link_to "JuliaPackages", root_path, class: "underline" %>
+    <%= link_to "Packages", packages_path, class: "underline" %>
     <%= link_to @feed_package.name, pkg_path(@feed_package), class: "underline" if @feed_package %>
     <%= link_to "Atom feed", changes_path(format: :atom, **@feed_filter), class: "underline" %>
     <%= link_to "Release events JSON", changes_path(format: :json, **@feed_filter), class: "underline" %>
     <%= link_to "Release and mirror observations", observations_path(**@feed_filter), class: "underline" %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900"><%= title %></h1>
+  <%= render "feed_snapshot" %>
   <% if @events.empty? %>
     <p class="mt-4 text-gray-700">This feed has no observed publisher releases.</p>
   <% end %>

@@ -26,7 +26,8 @@ class PackageSearch
   end
 
   def self.publisher_alias_match(token)
-    "lower(packages.catalog_metadata #>> '{publisher_alias,name}') = #{Package.connection.quote(token)}"
+    "(packages.catalog_metadata ? 'publisher_alias' AND " \
+      "lower(packages.catalog_metadata #>> '{publisher_alias,name}') = #{Package.connection.quote(token)})"
   end
 
   def self.identity(scope, query)
@@ -45,6 +46,7 @@ class PackageSearch
 
     connection = Package.connection
     exact = "lower(packages.name) = #{connection.quote(token)}"
+    exact_case = "packages.name = #{connection.quote(query.sub(/\.jl\z/i, ''))}"
     alias_match = permalink_match(token)
     publisher_match = publisher_alias_match(token)
     matches = scope.where("#{exact} OR #{alias_match} OR #{publisher_match}")
@@ -63,7 +65,7 @@ class PackageSearch
                    "CASE WHEN #{exact} AND #{UNRESOLVED_SOURCE} THEN 'Exact disputed package name' " \
                    "WHEN #{exact} THEN 'Exact name' WHEN #{publisher_match} THEN 'Verified publisher name' " \
                    "ELSE 'Package permalink' END AS search_reason")
-      .order(Arel.sql("identity_priority, packages.id"))
+      .order(Arel.sql("identity_priority, CASE WHEN #{exact_case} THEN 0 ELSE 1 END, packages.id"))
   end
 
   def self.explicit_identity?(query)
@@ -90,16 +92,16 @@ class PackageSearch
     claim = "false"
     if NAME_OR_SLUG.match?(token)
       claim = <<~SQL.squish
-        NOT packages.registered AND #{UNRESOLVED_SOURCE}
-        AND EXISTS (
+        CASE WHEN NOT packages.registered AND #{UNRESOLVED_SOURCE} THEN EXISTS (
           SELECT FROM jsonb_array_elements(packages.catalog_metadata #> '{source_authority,claims}') AS claim
           WHERE lower(claim->>'name') = #{normalized} AND claim->>'revision' ~ '^[a-f0-9]{40}$'
-        )
+        ) ELSE false END
       SQL
       claims = scope.where(claim)
       if !sorted && claims.exists?
         return claims.select("packages.*", "'Exact disputed source claim' AS search_reason").order(:id)
       end
+      claim = "false" unless sorted
     end
     alias_match = permalink_match(token)
     publisher_match = NAME_OR_SLUG.match?(token) ? publisher_alias_match(token) : "false"
@@ -155,7 +157,16 @@ class PackageSearch
       matches = if symbol && (passages.any? || manual_uuid)
         scope.where("#{evidence_match} OR #{manual_match}")
       else
-        scope.where("#{exact} OR #{claim} OR #{alias_match} OR #{publisher_match} OR #{name_prefix} OR #{component_match} OR #{typo} OR #{text_match} OR #{evidence_match}")
+        predicates = [exact, claim, alias_match, publisher_match, name_prefix, component_match,
+                      typo, "#{VECTOR} @@ #{terms}", evidence_match]
+        predicates = predicates.reject { |predicate| predicate == "false" }
+        if NAME_OR_SLUG.match?(token)
+          id_sources = predicates.map { |predicate| Package.unscoped.where(predicate).select(:id).to_sql }
+          joined = id_sources.join(" UNION ALL ")
+          scope.joins("INNER JOIN (SELECT DISTINCT id FROM (#{joined}) AS hits) AS package_matches ON package_matches.id = packages.id")
+        else
+          scope.where("#{exact} OR #{claim} OR #{alias_match} OR #{publisher_match} OR #{name_prefix} OR #{component_match} OR #{typo} OR #{text_match} OR #{evidence_match}")
+        end
       end
     end
     if shallow
@@ -177,18 +188,26 @@ class PackageSearch
            ELSE #{shallow ? "'Name or description'" : "'Package text match'"} END
     SQL
     matches = matches.select("packages.*", "#{reason} AS search_reason")
-    if sorted
-      if publisher_match != "false" && scope.where(publisher_match).where.not(exact).exists?
-        priority = Arel.sql("CASE WHEN #{exact} THEN 0 WHEN #{publisher_match} THEN 1 ELSE 2 END")
-        matches = matches.reorder(priority, *matches.order_values)
+    return matches.order("packages.id") if sorted
+
+    adjacent_match = "false"
+    if !shallow && token.match?(/\A[a-z][a-z0-9_]{5,62}\z/)
+      swaps = token.chars.each_cons(2).with_index.filter_map do |(first, second), index|
+        next if first == second
+
+        token[0...index] + second + first + token[(index + 2)..]
       end
-      return matches.order("packages.id")
+      corrections = scope.where(registered: true).where("lower(packages.name) IN (?)", swaps)
+        .reorder(nil).limit(2).pluck(:id) unless swaps.empty?
+      if corrections&.one?
+        adjacent_match = "packages.id = #{connection.quote(corrections.first)} AND #{typo}"
+      end
     end
 
     rank = shallow ? "0" : "ts_rank_cd(packages.catalog_rank_vector, #{terms}, 32)"
     evidence_first = symbol || !EvidencePassage.reviewed_task_ids(token).empty? ||
       EvidencePassage.task_query(token) || EvidencePassage.task_concepts(token).size >= 2 ||
-      EvidencePassage::TASK_VERB.match?(token) ||
+      EvidencePassage::TASK_VERB.match?(token) || EvidencePassage.writer_search_format(token) ||
       token.match?(/\bstiff (?:odes?|differential equations?)\b|\A(?:read|load|open) \S+ .*\bmissing values?\b/)
     passage_order = if passages.any?
       positions = passages.each_with_index.map { |entry, index| "WHEN #{connection.quote(entry.package_uuid)} THEN #{index}" }
@@ -197,6 +216,7 @@ class PackageSearch
     matches.order(Arel.sql(<<~SQL.squish))
       CASE WHEN #{manual_match} THEN -1
            WHEN #{exact} THEN 0
+           WHEN #{adjacent_match} THEN 0
            WHEN #{typo} AND (#{similarity}) >= 0.60 THEN 0
            WHEN #{name_prefix} THEN 1
            WHEN #{component_match} THEN 2
@@ -204,6 +224,7 @@ class PackageSearch
            WHEN #{description} THEN #{evidence_first ? 4 : 3}
            WHEN #{typo} THEN 5 ELSE 6 END,
       #{passage_order}
+      CASE WHEN #{adjacent_match} THEN 0 ELSE 1 END,
       (#{similarity} + #{rank}) DESC, packages.updated DESC NULLS LAST, packages.id
     SQL
   end

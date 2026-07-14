@@ -65,9 +65,15 @@
   <% end %>
   <% if (tranche = mirror["unregistered_tranche"]).present? %>
     <p class="mb-4 text-sm text-gray-700">
-      Latest unregistered mirror tranche verified <%= tranche["verified"] %> of <%= tranche["selected"] %> selected origins.
+      The unregistered mirror tranche observed at <%= tranche["observed_at"] %> verified <%= tranche["verified"] %> of <%= tranche["selected"] %> selected origins.
       The tranche allocated <%= number_to_human_size(tranche["allocated_bytes"]) %> and held
       <%= number_to_human_size(tranche["registered_reserve_bytes"]) %> for the registered pass.
+    </p>
+  <% end %>
+  <% if (plan = mirror["registered_plan"]) && plan["measured_at"] && plan["remaining_budget_bytes"] %>
+    <p class="mb-4 text-sm text-gray-700">
+      The registered mirror plan reserved <%= number_to_human_size(plan["remaining_budget_bytes"]) %>
+      at <%= Time.at(plan["measured_at"]).utc.iso8601 %>.
     </p>
   <% end %>
   <h2 class="text-xl font-semibold text-gray-900">Packages by host</h2>
@@ -176,6 +182,24 @@
         <%= number_with_delimiter(build["historical_target_superseded"]) %> historical targets superseded.
       </p>
     <% end %>
+    <% if (full = @coverage.dig("build", "offline_full")).present? %>
+      <h3 class="mt-4 font-semibold">Original full-registry census</h3>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(full.fetch("source_ready_attempted")) %> of
+        <%= number_with_delimiter(full.fetch("source_ready")) %> source-ready roots attempted through the durable queue.
+        <%= number_with_delimiter(full.dig("durable_outcomes", "verified") || 0) %> verified runtime outcomes in the durable ledger.
+        The original census covers <%= number_with_delimiter(full.fetch("eligible_original")) %> eligible roots.
+      </p>
+    <% end %>
+    <% if (full = @coverage.dig("build", "offline_current_full")).present? %>
+      <h3 class="mt-4 font-semibold">Current full-registry census</h3>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(full.fetch("catalog_exact_coordinates")) %> of
+        <%= number_with_delimiter(full.fetch("admitted_cohort")) %> admitted roots have an observation in this registry generation.
+        <%= number_with_delimiter(full.dig("durable_outcomes", "verified") || 0) %> verified runtime outcomes.
+        This generation has <%= number_with_delimiter(full.fetch("eligible_current")) %> eligible roots.
+      </p>
+    <% end %>
     <% @coverage.dig("build", "offline_general").to_h.each do |scope, observation| %>
       <h3 class="mt-4 font-semibold"><%= scope.capitalize %> General-only census</h3>
       <p class="mt-2 text-gray-700">
@@ -278,7 +302,11 @@
       <p class="mt-2 text-sm text-gray-700">
         <%= number_with_delimiter(report["matched_latest"]) %> current General versions matched the
         <%= link_to "#{report["date"]} daily report", report["source"], class: "text-indigo-700 underline" %>.
-        Julia development commit <code class="break-all"><%= report.dig("julia_build", "sha") %></code>.
+        <% if report.key?("matched_historical") %>
+          <%= number_with_delimiter(report["matched_historical"]) %> historical General versions matched by name and version.
+          <%= number_with_delimiter(report["publisher_identity_conflicts"]) %> matched releases have publisher Project UUID conflicts.
+        <% end %>
+        Julia commit <code class="break-all"><%= report.dig("julia_build", "sha") %></code>.
         Platform: <%= report["platform"] || "unreported in the daily JSON" %>.
       </p>
     </section>

@@ -1,0 +1,735 @@
+{
+  "summary": {
+    "evidence_top_five": 11,
+    "package_top_five": 11,
+    "evidence_ms": 41.485,
+    "package_ms": 56.230000000000004
+  },
+  "rows": [
+    {
+      "query": "write an Apache Parquet file from a Tables.jl table",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [],
+      "package_owners": [
+        "Parquet3"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 0,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 55.37,
+      "package_ms": 32.94
+    },
+    {
+      "query": "export columnar tabular data as a parquet file",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [],
+      "package_owners": [],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 0,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 93.78,
+      "package_ms": 54.78
+    },
+    {
+      "query": "save a DataFrame to a parquet file",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "ParquetFiles",
+        "WRDSMerger",
+        "WiNDCContainer",
+        "XSim",
+        "WiNDC"
+      ],
+      "package_owners": [
+        "ParquetFiles",
+        "WRDSMerger",
+        "WiNDCContainer",
+        "XSim",
+        "WiNDC"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "Parquet",
+        "path": "README.md",
+        "version": "0.8.6",
+        "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "blob": "5026309534cf4615714149f2c783be1824428b83",
+        "first_line": 19,
+        "last_line": 29,
+        "symbol": null,
+        "excerpt": "The returned object is a Tables.jl compatible Table and can be converted to other forms, e.g. a `DataFrames.DataFrame` via\n\n```julia\nusing Parquet, DataFrames\ndf = DataFrame(read_parquet(path))\n```\n\nPartitions in a parquet file or dataset can also be iterated over using an iterator returned by the `Tables.partitions` method.\n\n```julia\nusing Parquet, DataFrames",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 69.79,
+      "package_ms": 94.98
+    },
+    {
+      "query": "write compressed parquet output",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "MacroEnergy",
+        "DatabentoBinaryEncoding"
+      ],
+      "package_owners": [
+        "MacroEnergy",
+        "DatabentoBinaryEncoding",
+        "Parquet3",
+        "TarFS",
+        "TableIO"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 4,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 27.33,
+      "package_ms": 43.16
+    },
+    {
+      "query": "open a partitioned parquet dataset",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Parquet2",
+        "Parquet",
+        "AustralianElectricityMarkets",
+        "PyArrow"
+      ],
+      "package_owners": [
+        "Parquet2",
+        "Parquet",
+        "AustralianElectricityMarkets",
+        "PyArrow",
+        "DuckQuery"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 8,
+      "first_expected_passage": {
+        "name": "Parquet2",
+        "path": "docs/src/faq.md",
+        "version": "0.2.37",
+        "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+        "blob": "91b2b9a99c9548a07ee0d542037358af84c6469c",
+        "first_line": 16,
+        "last_line": 23,
+        "symbol": null,
+        "excerpt": "Parquet is best for large tabular datasets (``\\gtrsim 10~\\textrm{GB}``) where some level of compression\nis desirable and very often the datasets are partitioned into multiple separate files.  In some\ncases, the more efficient data storage comes at a high cost in terms of CPU usage and extra memory\nallocations.  For example, null values are still present (as arbitrary bytes) in the underlying data\nbuffer.  In parquet they are skipped, meaning that the locations of individual elements in nullable\nparquet columns are not knowable *a priori*.  A consequence of this is that reading nullable values\nfrom parquet will always be significantly less efficient than loading the same values from arrow,\nbut the parquet itself will be smaller, particularly if there is a large number of nulls.",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 35.42,
+      "package_ms": 41.99
+    },
+    {
+      "query": "write a named array to a netcdf file",
+      "owners": [
+        "NCDatasets",
+        "NetCDF"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Vlasiator",
+        "OceananigansLagrangianFilter",
+        "DINCAE",
+        "NetCDF",
+        "PDFmerger"
+      ],
+      "package_owners": [
+        "Vlasiator",
+        "OceananigansLagrangianFilter",
+        "DINCAE",
+        "NetCDF",
+        "PDFmerger"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "NetCDF",
+        "path": "src/NetCDF.jl",
+        "version": "0.12.2",
+        "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+        "blob": "24ec82a76a9e062766a607c91a364f596e0b9f4a",
+        "first_line": 758,
+        "last_line": 766,
+        "symbol": "create",
+        "excerpt": "    NetCDF.create(name::AbstringString,varlist::Array{NcVar};gatts::Dict=Dict{Any,Any}(),mode::UInt16=NC_NETCDF4,add_finalizer = true)\n\nCreates a new NetCDF file. Here, `name`\n is the name of the file to be created and `varlist` an array of `NcVar` holding the variables that should appear in the file.\n\n### Keyword arguments\n\n* `gatts` a Dict containing global attributes of the NetCDF file\n* `mode` NetCDF file type (`NC_NETCDF4`, `NC_CLASSIC_MODEL` or `NC_64BIT_OFFSET`), defaults to `NC_NETCDF4`",
+        "evidence_role": "api_documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 157.54,
+      "package_ms": 165.94
+    },
+    {
+      "query": "save climate model output as NetCDF",
+      "owners": [
+        "NCDatasets",
+        "NetCDF"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "ClimaAtmos",
+        "ReefModEngine",
+        "NCTiles"
+      ],
+      "package_owners": [
+        "ClimaAtmos",
+        "ReefModEngine",
+        "NCTiles",
+        "Aeolus",
+        "ModelWeights"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 3,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 43.11,
+      "package_ms": 57.39
+    },
+    {
+      "query": "read dimension metadata from a NetCDF data file",
+      "owners": [
+        "NCDatasets",
+        "NetCDF"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "OceananigansLagrangianFilter",
+        "AusStats",
+        "NCDatasets",
+        "AstroFITS",
+        "ARMLive"
+      ],
+      "package_owners": [
+        "OceananigansLagrangianFilter",
+        "AusStats",
+        "NCDatasets",
+        "AstroFITS",
+        "ARMLive"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "NCDatasets",
+        "path": "src/NCDatasets.jl",
+        "version": "0.14.16",
+        "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+        "blob": "4e911ae055413448b319ed6d732c1e5d3a63fe98",
+        "first_line": 2,
+        "last_line": 17,
+        "symbol": null,
+        "excerpt": "NCDatasets is a module to read and write NetCDF files.\nThis is minimal example how to read a NetCDF file.\n\n```julia\nusing NCDatasets\n# open the file and show its metadata (if called in the REPL without ending semicolon)\nds = NCDataset(\"filename.nc\",\"r\")\n# load all data of the 2D variable temperature\nv = ds[\"temperature\"][:,:]\n# load the attribute units\nunit = v.attrib[\"units\"]\n# close the file\nclose(ds)\n```\n\nMore information is available at https://github.com/JuliaGeo/NCDatasets.jl .",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 63.73,
+      "package_ms": 82.35
+    },
+    {
+      "query": "write numeric arrays into an HDF5 file",
+      "owners": [
+        "HDF5",
+        "JLD",
+        "JLD2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "GeoEfficiency",
+        "MRIRealign",
+        "InfrastructureSystems",
+        "HDF5",
+        "Legate"
+      ],
+      "package_owners": [
+        "GeoEfficiency",
+        "MRIRealign",
+        "InfrastructureSystems",
+        "HDF5",
+        "Legate"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "HDF5",
+        "path": "docs/src/index.md",
+        "version": "0.17.5",
+        "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+        "blob": "b565f8f9a656dad79857a937c1a5070ed6a9bc2b",
+        "first_line": 311,
+        "last_line": 324,
+        "symbol": null,
+        "excerpt": "You can use the `ismmappable` function to test whether this is possible; for example,\n\n```julia\ndset = g[\"x\"]\nif HDF5.ismmappable(dset)\n    dset = HDF5.readmmap(dset)\nend\nval = dset[15]\n```\n\nNote that `readmmap` returns an `Array` rather than an HDF5 object.\n\n**Note**: if you use `readmmap` on a dataset and subsequently close the file, the array data are still available---and file continues to be in use---until all of the arrays are garbage-collected.\nThis is in contrast to standard HDF5 datasets, where closing the file prevents further access to any of the datasets, but the file is also detached and can safely be rewritten immediately.",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 58.54,
+      "package_ms": 87.46
+    },
+    {
+      "query": "save multidimensional arrays in HDF5 storage",
+      "owners": [
+        "HDF5",
+        "JLD",
+        "JLD2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Mera"
+      ],
+      "package_owners": [
+        "Mera"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 1,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 34.77,
+      "package_ms": 43.3
+    },
+    {
+      "query": "read HDF5 datasets without copying everything",
+      "owners": [
+        "HDF5"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "HDF5"
+      ],
+      "package_owners": [
+        "HDF5",
+        "ChunkManifests",
+        "Fabio",
+        "FigureViews",
+        "Kompartment"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 6,
+      "first_expected_passage": {
+        "name": "HDF5",
+        "path": "docs/src/index.md",
+        "version": "0.17.5",
+        "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+        "blob": "b565f8f9a656dad79857a937c1a5070ed6a9bc2b",
+        "first_line": 309,
+        "last_line": 311,
+        "symbol": null,
+        "excerpt": "If you will frequently be accessing individual elements or small regions of array datasets, it can be substantially more efficient to bypass HDF5 routines and use direct [memory mapping](https://en.wikipedia.org/wiki/Memory-mapped_file).\nThis is possible only under particular conditions: when the dataset is an array of standard \"bits\" types (e.g., `Float64` or `Int32`) and no chunking/compression is being used.\nYou can use the `ismmappable` function to test whether this is possible; for example,",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 212.72,
+      "package_ms": 167.34
+    },
+    {
+      "query": "write an Apache Arrow IPC stream from a table",
+      "owners": [
+        "Arrow"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Arrow"
+      ],
+      "package_owners": [
+        "Arrow",
+        "Parquet3"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 3,
+      "first_expected_passage": {
+        "name": "Arrow",
+        "path": "README.md",
+        "version": "2.8.1",
+        "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+        "blob": "98bc9fd9ebf3bfd5604f94dc87ace9d76441c7d7",
+        "first_line": 29,
+        "last_line": 33,
+        "symbol": null,
+        "excerpt": "This is a pure Julia implementation of the [Apache Arrow](https://arrow.apache.org) data standard.  This package provides Julia `AbstractVector` objects for\nreferencing data that conforms to the Arrow standard.  This allows users to seamlessly interface Arrow formatted data with a great deal of existing Julia code.\n\nPlease see this [document](https://arrow.apache.org/docs/format/Columnar.html#physical-memory-layout) for a description of the Arrow memory layout.",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 12.9,
+      "package_ms": 23.32
+    },
+    {
+      "query": "save a table as an Apache Arrow file",
+      "owners": [
+        "Arrow"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "KiteUtils",
+        "MixedModels",
+        "NCBITaxonomy",
+        "Mera"
+      ],
+      "package_owners": [
+        "KiteUtils",
+        "MixedModels",
+        "NCBITaxonomy",
+        "Mera",
+        "FeatherFiles"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 4,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 35.28,
+      "package_ms": 55.07
+    },
+    {
+      "query": "open an Apache Arrow file with memory mapping",
+      "owners": [
+        "Arrow"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "CSV",
+        "BSONqs",
+        "JLD2",
+        "Parquet2",
+        "TiffImages"
+      ],
+      "package_owners": [
+        "CSV",
+        "BSONqs",
+        "JLD2",
+        "Parquet2",
+        "TiffImages"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 20,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 153.2,
+      "package_ms": 227.3
+    },
+    {
+      "query": "write a CSV file from a table with missing values",
+      "owners": [
+        "CSV"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "CSV"
+      ],
+      "package_owners": [
+        "CSV",
+        "EvoTraits",
+        "ReadWriteDlm2",
+        "AlzheimersEDA",
+        "HondurasTools"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 9,
+      "first_expected_passage": {
+        "name": "CSV",
+        "path": "docs/src/reading.md",
+        "version": "1.3.0",
+        "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+        "blob": "e33448cf4e2e94313cee0dec2539028e22b7d60d",
+        "first_line": 458,
+        "last_line": 473,
+        "symbol": null,
+        "excerpt": "using CSV, Tables\n\nconst POINTS = Tables.Schema((:id, :x, :y), (String, Float64, Float64))\nconst SAMPLES = Tables.Schema((:id, :a, :b, :c, :d),\n                              (Int, Float64, Float64, Float64, Union{Missing, Float64}))\n\nfunction (@main)(args::Vector{String})::Cint\n    total = 0.0\n    try\n        if args[1] == \"points\"\n            for row in CSV.Rows(args[2]; schema=POINTS)\n                total += row.x * row.y\n            end\n        else\n            file = CSV.File(args[2]; schema=SAMPLES)\n            total = sum(file.a::Vector{Float64})",
+        "evidence_role": "documented_example"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 31.19,
+      "package_ms": 99.26
+    },
+    {
+      "query": "read a CSV with explicitly declared column types",
+      "owners": [
+        "CSV"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "CSV"
+      ],
+      "package_owners": [
+        "CSV",
+        "AIMORAFormats",
+        "PormG",
+        "DeepSpaceTelemetry",
+        "DiscreteChoiceModels"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 18,
+      "first_expected_passage": {
+        "name": "CSV",
+        "path": "docs/src/reading.md",
+        "version": "1.3.0",
+        "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+        "blob": "e33448cf4e2e94313cee0dec2539028e22b7d60d",
+        "first_line": 197,
+        "last_line": 203,
+        "symbol": null,
+        "excerpt": "A requested type that CSV does not know parses through the type's own\nparser. Define `Parsers.tryparse(::Type{T}, buf::AbstractVector{UInt8},\ni::Integer, j::Integer)` to parse the field bytes in place, or\n`Base.tryparse(::Type{T}, ::String)` to parse a `String` made from them. The\nmethod must return `nothing` for text it cannot parse; that cell is then a\nproblem. A type with neither method is an `ArgumentError` before parsing\nstarts, and a parser that throws aborts the read.",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 44.98,
+      "package_ms": 75.52
+    },
+    {
+      "query": "write a worksheet to an xlsx spreadsheet file",
+      "owners": [
+        "XLSX"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "HOPE",
+        "CasualPlots",
+        "ThermophysicalDB",
+        "LibXLS",
+        "MAGEMin_C"
+      ],
+      "package_owners": [
+        "HOPE",
+        "CasualPlots",
+        "ThermophysicalDB",
+        "LibXLS",
+        "MAGEMin_C"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 5,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 29.27,
+      "package_ms": 68.06
+    },
+    {
+      "query": "export tabular data to an xlsx workbook",
+      "owners": [
+        "XLSX"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "SovovaMulti",
+        "SFEModeling",
+        "DoECISORY"
+      ],
+      "package_owners": [
+        "SovovaMulti",
+        "SFEModeling",
+        "DoECISORY"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 3,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 34.44,
+      "package_ms": 48.3
+    },
+    {
+      "query": "write chunked numeric arrays to Zarr storage",
+      "owners": [
+        "Zarr"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Zarr",
+        "ZarrCore"
+      ],
+      "package_owners": [
+        "Zarr",
+        "ZarrCore",
+        "Zarrs",
+        "SatelliteGridding"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 2,
+      "first_expected_passage": {
+        "name": "Zarr",
+        "path": "README.md",
+        "version": "0.11.2",
+        "tree": "b89985d618d9de2759761863ac2dd4735cdafc65",
+        "blob": "aa72af0a842ef890f0f4c4e624377c36daae3df1",
+        "first_line": 3,
+        "last_line": 4,
+        "symbol": null,
+        "excerpt": "The facade package for reading and writing chunked, compressed Zarr v2 and v3\narrays. Loading `Zarr` loads all the codec and storage packages in this repository.",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 31.93,
+      "package_ms": 49.37
+    },
+    {
+      "query": "read Zarr array chunks from an existing dataset",
+      "owners": [
+        "Zarr"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "PlanarCore"
+      ],
+      "package_owners": [
+        "PlanarCore",
+        "Zarrs"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 1,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 39.86,
+      "package_ms": 51.32
+    },
+    {
+      "query": "direct HDF5 to parquet conversion preserving every attribute without loss",
+      "owners": [],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [],
+      "package_owners": [],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 0,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 156.23,
+      "package_ms": 164.83
+    },
+    {
+      "query": "load a verified compiler artifact from Jupiter telemetry storage",
+      "owners": [],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [],
+      "package_owners": [],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 0,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 70.36,
+      "package_ms": 82.06
+    },
+    {
+      "query": "Parquet.write_parquet",
+      "owners": [
+        "Parquet"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Parquet"
+      ],
+      "package_owners": [
+        "Parquet"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 5,
+      "first_expected_passage": {
+        "name": "Parquet",
+        "path": "src/writer.jl",
+        "version": "0.8.6",
+        "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+        "first_line": 453,
+        "last_line": 458,
+        "symbol": "write_parquet",
+        "excerpt": "    Write a parquet file from a Tables.jl compatible table e.g DataFrame\n\nio                  -   A writable IO stream\ntbl                 -   A Tables.jl columnaccessible table e.g. a DataFrame\ncompression_code    -   Default \"SNAPPY\". The compression codec. The supported\n                        values are \"UNCOMPRESSED\", \"SNAPPY\", \"ZSTD\", \"GZIP\"",
+        "evidence_role": "api_documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 14.55,
+      "package_ms": 14.24
+    },
+    {
+      "query": "Arrow.write",
+      "owners": [
+        "Arrow"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Arrow"
+      ],
+      "package_owners": [
+        "Arrow"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "Arrow",
+        "path": "src/write.jl",
+        "version": "2.8.1",
+        "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+        "blob": "4c3800f2a647e784d5e5d6a87e1114580728a321",
+        "first_line": 56,
+        "last_line": 56,
+        "symbol": "write",
+        "excerpt": "function write(file_path, tbl; kwargs...)",
+        "evidence_role": "declaration"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 16.58,
+      "package_ms": 20.57
+    }
+  ]
+}

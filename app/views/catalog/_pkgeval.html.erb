@@ -4,8 +4,20 @@
   <section aria-labelledby="pkgeval" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 sm:px-7">
     <h2 id="pkgeval" class="text-lg font-semibold text-gray-900">Upstream PkgEval tests</h2>
     <p class="mt-2 text-sm text-gray-700"><strong><%= status %></strong> · General version <%= pkgeval["version"] %> · <%= pkgeval["date"] %></p>
+    <% if pkgeval["match_basis"] == "general_registry_name_and_version" %>
+      <p class="mt-1 text-sm text-gray-700">
+        Matched the Farm report to General by the reported name <strong><%= pkgeval["reported_name"] %></strong> and version.
+        The report provides a registry observation. Source tree bytes and local runtime have separate evidence.
+      </p>
+    <% end %>
+    <% if (conflict = pkgeval["publisher_identity_conflict"]) %>
+      <p class="mt-1 break-words text-sm text-gray-700">
+        Publisher Project UUID differs from the General identity. The Project declares
+        <code><%= conflict["declared_uuid"] %></code>.
+      </p>
+    <% end %>
     <p class="mt-1 break-words text-sm text-gray-700">
-      Julia <%= pkgeval.dig("julia_build", "version") || "development commit" %>
+      Julia <%= pkgeval.dig("julia_build", "version") || "commit" %>
       <code class="break-all"><%= pkgeval.dig("julia_build", "sha") %></code>.
       Platform: <%= pkgeval["platform"] || "unreported in the daily JSON" %>.
     </p>

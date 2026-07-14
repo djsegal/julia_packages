@@ -1,7 +1,7 @@
 <li class="rounded-lg border border-gray-200 bg-white p-4">
   <% locator = passage.locator %>
   <% if show_title %>
-    <h2 class="font-semibold"><%= link_to "#{locator['name']} #{locator['version']}", evidence_path(passage.id, julia_version: @julia_version), class: "text-indigo-700 underline" %></h2>
+    <h2 class="font-semibold"><%= link_to "#{locator['name']} #{locator['version']}", evidence_path(passage.id, **evidence_navigation_params), class: "text-indigo-700 underline" %></h2>
   <% end %>
   <p class="mt-1 text-sm text-gray-700"><%= passage.evidence_role.humanize %></p>
   <% if (qualification = locator["qualification"]) %>
@@ -14,8 +14,9 @@
   <% end %>
   <p class="break-words text-sm text-gray-700">
     <% if (source = passage.public_source) %>
-      <%= link_to passage.source_scope == "pinned_forge_file" ? "Pinned file" : "Verified release archive",
-                  source, class: "text-indigo-700 underline" %>
+      <% label = { "pinned_forge_file" => "Pinned file",
+                   "verified_software_heritage_directory" => "Verified Software Heritage directory" }.fetch(passage.source_scope, "Verified release archive") %>
+      <%= link_to label, source, class: "text-indigo-700 underline" %>
     <% else %>
       <span>Exact release locator</span>
     <% end %>

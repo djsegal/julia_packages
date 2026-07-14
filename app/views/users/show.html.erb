@@ -28,6 +28,23 @@
           <%= link_to "Forge namespace", @namespace_url, class: "mt-1 inline-block text-sm text-indigo-700 underline" if @namespace_url %>
         </div>
       </div>
+      <% if (activity = @publisher_activity) %>
+        <section aria-labelledby="publisher-activity" class="mt-4 border-t border-panel-boundary pt-3 text-sm text-gray-700">
+          <h2 id="publisher-activity" class="font-semibold text-gray-900">Repository activity</h2>
+          <p class="mt-1">
+            <%= l(activity[:start], format: :long) %> through <%= l(activity[:finish] - 1, format: :long) %> UTC.
+            Observed <%= activity[:known] %> of <%= activity[:eligible] %> eligible repositories in this namespace.
+          </p>
+          <% if activity[:known].positive? %>
+            <p><%= pluralize(activity[:commits], "commit") %> in observed repository heads.</p>
+          <% else %>
+            <p>Commit count unknown.</p>
+          <% end %>
+          <% if activity[:checked] < activity[:eligible] %>
+            <p>Checked receipts for <%= activity[:checked] %> repositories.</p>
+          <% end %>
+        </section>
+      <% end %>
     </div>
   </div>
 </div>

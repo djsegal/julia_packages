@@ -15,27 +15,32 @@ class TrendingController < ApplicationController
     end
 
     @category = Category.find_by(slug: "trending") || Category.new(name: "Trending")
-    popular = Package.where("catalog_metadata->>'downloads' IS NOT NULL")
+    downloads = "packages.catalog_metadata -> 'downloads'"
+    window_start = "(#{downloads}->>'start')"
+    window_end = "(#{downloads}->>'end')"
+    popular = Package.where.not(uuid: nil).where("#{window_start} IS NOT NULL AND #{window_end} IS NOT NULL")
     if request.path != root_path && params[:view] != "requests"
       @package_header = "Trending"
       trend = "packages.catalog_metadata #> '{downloads,trend}'"
-      window_end = "packages.catalog_metadata #>> '{downloads,end}'"
       date = popular.pick(Arel.sql("max(#{window_end})"))
-      current = popular.where.not(uuid: nil).where("#{window_end} = ? AND #{trend} IS NOT NULL", date)
+      current = popular.where("#{window_end} = ? AND #{trend} IS NOT NULL", date)
       @trend = current.pick(Arel.sql(trend))
       increase = "(#{trend}->>'increase')::bigint"
       rising = current.where("#{increase} > 0").order(Arel.sql("#{increase} DESC"), id: :asc)
       set_packages rising
-    elsif popular.exists?
-      @package_header = "Most requested"
-      set_packages popular.order(Arel.sql("(catalog_metadata->'downloads'->>'successful_user_requests')::bigint DESC NULLS LAST"),
-                                 updated: :desc, id: :asc)
-    elsif @category.persisted? && @category.packages.exists?
-      @package_header = "Trending"
-      set_packages @category.packages
     else
-      @package_header = "Recently updated"
-      set_packages Package.where.not(updated: nil).order(updated: :desc)
+      @package_header = "Most requested"
+      count = "(#{downloads}->>'successful_user_requests')::bigint"
+      measured = popular.where("#{count} IS NOT NULL")
+      @request_window = measured.reorder(Arel.sql("#{window_end} DESC, #{window_start} DESC"))
+        .pick(Arel.sql(window_start), Arel.sql(window_end))
+      ranked = if @request_window
+        measured.where("#{window_start} = ? AND #{window_end} = ?", *@request_window)
+          .order(Arel.sql("#{count} DESC"), updated: :desc, id: :asc)
+      else
+        measured.none
+      end
+      set_packages ranked
     end
   end
 

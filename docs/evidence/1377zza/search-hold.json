@@ -1,0 +1,18 @@
+[
+  {"query":"ACSets.jl","intent":"identity","target":["ACSets"]},
+  {"query":"BipartiteMatching.jl","intent":"identity","target":["BipartiteMatching"]},
+  {"query":"KrylovKit.eigsolve","intent":"symbol","target":["KrylovKit"]},
+  {"query":"MultivariateStats.fit","intent":"symbol","target":["MultivariateStats"]},
+  {"query":"Distributions.quantile","intent":"symbol","target":["Distributions"]},
+  {"query":"update the inverse of a matrix after a low rank change","intent":"task","target":["WoodburyMatrices","WoodburyFactorizations"]},
+  {"query":"sample from a posterior with Hamiltonian Monte Carlo","intent":"task","target":["Turing","AdvancedHMC","DynamicHMC"]},
+  {"query":"wavelet denoising with a stationary transform","intent":"task","target":["WaveletsExt","Wavelets"]},
+  {"query":"fit Gaussian processes with scalable kernel approximations","intent":"task","target":["Stheno","ApproximateGPs","GaussianProcesses","AbstractGPs"]},
+  {"query":"read a cloud optimized GeoTIFF by window","intent":"task","target":["ArchGDAL","Rasters","GeoTIFF","COGs"]},
+  {"query":"compute the closest point on a triangle mesh","intent":"task","target":["Meshes","GeometryBasics","ProximityQueries"]},
+  {"query":"solve a sparse linear system with incomplete LU preconditioning","intent":"task","target":["IncompleteLU","ILUZero","IncompleteLUFactorization","Krylov","IterativeSolvers","LinearSolve"]},
+  {"query":"compare libraries for reading and writing netCDF arrays","intent":"alternatives","target":["NCDatasets","NetCDF","DiskArrays","CommonDataModel"]},
+  {"query":"compare readers for chromatogram mass spectrometry files","intent":"alternatives","target":["MzXML","MzML","MassSpec","MassSpecFiles","mzML"]},
+  {"query":"buy train tickets from Berlin to Prague","intent":"unrelated","target":[]},
+  {"query":"rebalance retirement investments after a layoff today","intent":"unrelated","target":[]}
+]

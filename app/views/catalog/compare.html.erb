@@ -163,6 +163,34 @@
               <% end %>
             </tr>
           <% end %>
+          <% if @comparison.any? { |package| package[:runtime_observations].present? } %>
+            <tr class="grid grid-cols-2 border-b border-list-divider sm:table-row" role="row">
+              <th scope="row" class="col-span-2 px-3 pt-3 text-left align-top sm:p-3" role="rowheader">Exact release runtime</th>
+              <% @comparison.each do |package| %>
+                <td class="min-w-0 break-words p-3 align-top" role="cell">
+                  <% if package[:runtime_observations].empty? %>
+                    No matching observation
+                  <% else %>
+                    <ul class="space-y-2">
+                      <% package[:runtime_observations].each do |row| %>
+                        <li>
+                          <%= link_to "#{row.fetch('version')} · #{row.fetch('registry_name')}",
+                                      package_release_path(uuid: row["uuid"], registry: row["registry"], version: row["version"], tree: row["tree"]),
+                                      class: "text-indigo-700 underline" %>
+                          <p><%= row.fetch("runtime_status").humanize %> · Julia <%= row["julia"] %> · <%= row["platform"] %></p>
+                          <p class="text-xs text-gray-600">
+                            <% %w[install precompile load test].each do |phase| %>
+                              <span class="inline-block"><%= phase.humanize %> <%= row.dig("phases", phase, "status")&.humanize || "unmeasured" %></span>
+                            <% end %>
+                          </p>
+                        </li>
+                      <% end %>
+                    </ul>
+                  <% end %>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
           <% fields = {
             "Purpose" => ->(p) { p[:description] },
             "Registry" => ->(p) { p[:registry_names].join(", ").presence || ("No registry entry" if p[:stdlib]) },

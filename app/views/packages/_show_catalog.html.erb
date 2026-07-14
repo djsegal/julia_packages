@@ -30,7 +30,12 @@
         <%= link_to "Follow observations (Atom)", observations_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["observations"].present? %>
       </nav>
     <% end %>
-    <% if (scope = @package.support_scope) %>
+    <% if @package.julia_runtime? %>
+      <p class="mt-2 text-sm text-gray-700">
+        <%= link_to "Install Julia", Package::JULIA_INSTALL_URL, class: "font-medium text-indigo-700 underline" %>.
+        The official download page lists the current stable and long-term support versions. This catalog entry keeps General’s historical source releases.
+      </p>
+    <% elsif (scope = @package.support_scope) %>
       <p class="mt-2 text-sm text-gray-700"><%= scope %> in <code class="break-all"><%= metadata["subdir"] %></code>.</p>
     <% end %>
     <% if stdlib && @package.name.match?(/\A[A-Za-z][A-Za-z0-9_]*\z/) %>
@@ -143,7 +148,15 @@ using <%= @package.name %><% end %></code></pre>
         <% else %>
           <% lines = description_evidence["lines"] %>
           <% source = description_evidence.fetch("source") %>
-          <% source += "#L#{lines.first}-L#{lines.last}" if lines.present? && source.start_with?("https://github.com/") && !source.include?("#") %>
+          <% if source.match?(%r{\Ahttps://github\.com/[^/]+/[^/]+/blob/[a-f0-9]{40}/}) %>
+            <% source += "#L#{lines.first}-L#{lines.last}" if lines.present? && !source.include?("#") %>
+          <% elsif source.match?(%r{\Ahttps://gitlab\.com/(?:[\w.-]+/)+-/blob/[a-f0-9]{40}/}) %>
+            <% source += "#L#{lines.first}#{'-' + lines.last.to_s if lines.last != lines.first}" if lines.present? && !source.include?("#") %>
+          <% elsif description_evidence.values_at("registry", "version", "tree").all?(&:present?) &&
+                   !source.match?(%r{/(?:blob|src)/[a-f0-9]{40}/}) %>
+            <% source = package_release_path(uuid: @package.uuid, registry: description_evidence["registry"],
+                                             version: description_evidence["version"], tree: description_evidence["tree"]) %>
+          <% end %>
           <%= link_to(description_evidence["tree"] ? "Pinned release description source" : "Description source",
                       source, title: description_evidence["path"]) %>
         <% end %>
@@ -204,13 +217,73 @@ using <%= @package.name %><% end %></code></pre>
             <li>
               <%= link_to entry["title"], entry["url"], class: "text-indigo-700 underline" %> ·
               <%= entry["version_context"].capitalize %>.<% if entry.key?("deployed_release") && entry["deployed_release"].nil? %> Exact deployed release unverified.<% end %>
-              <%= link_to "README declaration", entry["attribution_line"] ? "#{entry['source']}#L#{entry['attribution_line']}" : entry["source"], class: "text-indigo-700 underline" %>
+              <% if %w[observed_publisher_inventory observed_release_manual_link].include?(entry["publication_scope"]) %>
+                <% if entry["inventory_url"] %>
+                  <%= link_to "Publisher inventory", entry["inventory_url"], class: "text-indigo-700 underline" %> ·
+                <% end %>
+                <%= link_to "#{entry['attribution_path']}:#{entry['attribution_line']} in #{entry['version']}",
+                            package_release_path(uuid: @package.uuid, registry: entry["registry"], version: entry["version"], tree: entry["tree"]),
+                            class: "text-indigo-700 underline" %>
+              <% else %>
+                <%= link_to "README declaration", entry["attribution_line"] ? "#{entry['source']}#L#{entry['attribution_line']}" : entry["source"], class: "text-indigo-700 underline" %>
+              <% end %>
               · Checked <time datetime="<%= entry["observed_at"] %>"><%= entry["observed_at"].first(10) %></time>
               <% if entry["response_sha256"] %>
                 <details>
                   <summary class="cursor-pointer">Documentation response SHA-256</summary>
                   <code class="break-all"><%= entry["response_sha256"] %></code>
                 </details>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+    <% if (observation = metadata["registry_source_observation"]) %>
+      <p class="mt-3 break-words text-sm text-gray-700">
+        <% case observation["status"] %>
+        <% when "current_project_differs" %>
+          The current Project at <code><%= observation["commit"].first(12) %></code> declares
+          <%= observation["project_name"] %> (<code><%= observation["project_uuid"] %></code>).
+          The registry records retain this package’s release history.
+        <% when "verified_current_public_project" %>
+          The publisher Project and Julia module matched this package at <code><%= observation["commit"].first(12) %></code>.
+        <% when "CalledProcessError" %>
+          The public repository’s Git HEAD was unavailable during review.
+        <% when "no_public_origin" %>
+          This registration has no supported public source URL.
+        <% end %>
+      </p>
+    <% end %>
+    <% Array(metadata["registry_origin_redirects"]).each do |observation| %>
+      <p class="mt-3 break-words text-sm text-gray-700">
+        A registry origin redirected to <%= link_to observation.fetch("repo"), observation.fetch("repo"), class: "text-indigo-700 underline" %>.
+        <% if observation["status"] == "current_project_differs" %>
+          The target Project declares <%= observation["project_name"] %> (<code><%= observation["project_uuid"] %></code>).
+        <% else %>
+          Its Project and module matched this package at <code><%= observation.fetch("commit").first(12) %></code>.
+        <% end %>
+      </p>
+    <% end %>
+    <% if (observation = metadata["historical_registry_observation"]) %>
+      <p class="mt-3 break-words text-sm text-gray-700">
+        <%= link_to "Historical EmmtRegistry entry", observation.fetch("source"), class: "text-indigo-700 underline" %>
+        · <%= pluralize(observation.fetch("versions").size, "release claim") %>.
+        The upstream archive failed strict registry validation.
+      </p>
+    <% end %>
+    <% if (observations = metadata["publisher_observations"]).present? %>
+      <details class="mt-3 text-sm text-gray-700">
+        <summary class="cursor-pointer">Publisher project observations</summary>
+        <ul class="mt-2 space-y-2">
+          <% observations.each do |observation| %>
+            <li class="break-words">
+              <%= observation["scope"] == "current_publisher" ? "Current publisher" : "Discovery origin" %>
+              · <%= link_to observation["repository"], observation["repository"], class: "text-indigo-700 underline" %>
+              <% if observation["subdir"].present? %> · <code><%= observation["subdir"] %></code><% end %>
+              · <code><%= observation["revision"].first(12) %></code>
+              <% if (readme = observation.dig("readme", "source")).present? %>
+                · <%= link_to "Observed README", readme, class: "text-indigo-700 underline" %>
               <% end %>
             </li>
           <% end %>
@@ -378,6 +451,7 @@ using <%= @package.name %><% end %></code></pre>
                 · <code class="break-all"><%= claim.dig("evidence", "path") %></code>
               <% end %>
               <% if lines.any? %> · <%= lines.uniq.one? ? "line #{lines.first}" : "lines #{lines.join('–')}" %><% end %>
+              <%= render "catalog/wrapped_upstream_purpose", claim: claim %>
             </li>
           <% end %>
         </ul>
@@ -403,8 +477,12 @@ using <%= @package.name %><% end %></code></pre>
     <% registries.each do |registration| %>
       <% versions = ordered_registry_versions(registration.fetch("versions", {}).keys) %>
       <% next if versions.empty? %>
+      <% latest_observed = versions.find { |version| !registration.dig("versions", version, "yanked") } %>
       <details class="mt-3 border-t border-gray-200 pt-3">
-        <summary class="cursor-pointer text-sm font-medium"><%= registration.dig("registry", "name") %> · <%= pluralize(versions.size, "version") %></summary>
+        <summary class="cursor-pointer text-sm font-medium">
+          <%= registration.dig("registry", "name") %> · <%= pluralize(versions.size, "version") %>
+          <% if latest_observed %> · Latest observed <%= latest_observed %><% end %>
+        </summary>
         <% if stdlib && registration["repository"].present? %>
           <%= link_to "Registered source repository", registration["repository"], class: "mt-2 inline-block text-sm text-indigo-700 underline" %>
         <% end %>

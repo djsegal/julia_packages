@@ -4,20 +4,38 @@
     <% claim = package.matched_source_claim(params[:s] || params[:search]) %>
     <%= link_to pkg_path(package), class: "block transition hover:bg-gray-50 focus:bg-gray-50 focus-visible:-outline-offset-2" do %>
       <div class="px-4 py-4 sm:px-6">
-        <div class="flex items-center justify-between">
-          <div class="text-md leading-5 text-heavy text-indigo-600 truncate">
-            <%= package.name %><%= ".jl" if package.registered? && !package.name.to_s.end_with?(".jl") %>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+          <div class="max-w-full min-w-0 text-md leading-5 text-heavy text-indigo-600 [overflow-wrap:anywhere]">
+            <% if package.julia_runtime? %>
+              Julia runtime
+            <% else %>
+              <%= package.name %><%= ".jl" if package.registered? && !package.name.to_s.end_with?(".jl") %>
+            <% end %>
           </div>
           <% requests = package.catalog_metadata.dig("downloads", "successful_user_requests") if @package_header == "Most requested" && params[:sort] != "stars" %>
-          <% increase = package.catalog_metadata.dig("downloads", "trend", "increase") if @trend %>
-          <% if increase || requests || package.stars %>
-            <span class="ml-2 shrink-0 text-sm text-gray-600">
+          <% increase = package.catalog_metadata.dig("downloads", "trend", "increase") if @trend && @package_browse_sort != "stars" %>
+          <% if @package_browse_sort.in?(%w[updated created]) %>
+            <% pushed = @package_browse_sort == "updated" %>
+            <% observed = pushed ? package.updated : package.created %>
+            <span class="ms-auto text-sm text-gray-600">
+              <%= pushed ? "Pushed" : "Repository created" %>
+              <% if observed %>
+                <time datetime="<%= observed.iso8601 %>"><%= l(observed.to_date, format: :long) %></time>
+              <% else %>
+                · date unknown
+              <% end %>
+            </span>
+          <% elsif increase || requests || package.stars || @package_header != "Most requested" %>
+            <span class="ms-auto text-sm text-gray-600">
               <%= if increase
                     "+#{number_with_delimiter(increase)} requests"
                   elsif requests
                     "#{number_with_delimiter(requests)} requests"
+                  elsif package.stars
+                    label = package.catalog_metadata["subdir"].present? ? "repository star" : "star"
+                    "#{number_with_delimiter(package.stars)} #{label.pluralize(package.stars)}"
                   else
-                    pluralize(package.stars, "star")
+                    "Stars unknown"
                   end %>
             </span>
           <% end %>
@@ -54,7 +72,7 @@
       </div>
     <% elsif (passage = @search_passages&.[](package.try(:search_passage_id))) %>
       <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
-        <p class="break-words whitespace-pre-wrap text-gray-700"><%= passage.excerpt %></p>
+        <p class="line-clamp-5 break-words whitespace-pre-wrap text-gray-700 sm:line-clamp-8"><%= passage.excerpt %></p>
         <p class="mt-2 break-words text-xs text-gray-600">
           <%= link_to "Version #{passage.locator["version"]} source", evidence_path(passage.id, julia_version: @package_julia_version), class: "font-medium text-indigo-700 underline" %>
           · <%= passage.evidence_role.humanize %> · <%= passage.locator["path"] %> · lines <%= passage.locator.values_at("first_line", "last_line").join("–") %>

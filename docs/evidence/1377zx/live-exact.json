@@ -1,0 +1,730 @@
+{
+  "catalog": "8b3d6075bb01c5aea71e675dca0472b127244a07a017a34ea8fe4ed547e3710e",
+  "assets": {
+    "tailwind-c83b39763fd6798bb33281b70cd62ef0504e38b481b51b22a92424cd703fa9e3.css": "434e4af6ed23252bb94eb26775d004ca67514c730148e5812771c821cab2b7c7",
+    "catalog-422ab244fc0934902d93092a051d7ee6fd10730b8793afcd0a8b0b97361836b1.js": "81474bdc7eba29b1c54a6c266bd042e1af26f93eadb0e7044afdfc5a5be95fd4"
+  },
+  "census": {
+    "catalog_exact_coordinates": 37,
+    "durable_outcomes": {
+      "precompile_worker_exit": 1,
+      "unsupported": 3,
+      "verified": 33
+    },
+    "eligible_original": 16411,
+    "source_ready": 3328,
+    "source_ready_attempted": 34,
+    "source_ready_pending": 3294
+  },
+  "mcp_checks": {
+    "coverage": 1,
+    "get_package": 100,
+    "get_release": 12,
+    "search": 14,
+    "compare": 6,
+    "list_comparisons": 1
+  },
+  "tombstones": 15,
+  "search": [
+    {
+      "search": "nearest neighbors",
+      "before": [
+        [
+          "KNNAdjacency",
+          "Description match"
+        ],
+        [
+          "NearestNeighbors",
+          "Description match"
+        ],
+        [
+          "NearestNeighborDescent",
+          "Description match"
+        ],
+        [
+          "SimilaritySearch",
+          "Description match"
+        ],
+        [
+          "Octrees",
+          "Description match"
+        ]
+      ],
+      "after": [
+        [
+          "KNNAdjacency",
+          "Description match"
+        ],
+        [
+          "NearestNeighbors",
+          "Description match"
+        ],
+        [
+          "NearestNeighborDescent",
+          "Description match"
+        ],
+        [
+          "SimilaritySearch",
+          "Description match"
+        ],
+        [
+          "Octrees",
+          "Description match"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 204.44
+    },
+    {
+      "search": "approximate nearest neighbors",
+      "before": [
+        [
+          "FLANN",
+          "Description match"
+        ],
+        [
+          "TinyHNSW",
+          "Description match"
+        ],
+        [
+          "FiktarDB",
+          "Description match"
+        ],
+        [
+          "SimilaritySearch",
+          "Description match"
+        ],
+        [
+          "HNSW",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "FLANN",
+          "Description match"
+        ],
+        [
+          "TinyHNSW",
+          "Description match"
+        ],
+        [
+          "FiktarDB",
+          "Description match"
+        ],
+        [
+          "SimilaritySearch",
+          "Description match"
+        ],
+        [
+          "HNSW",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 59.89
+    },
+    {
+      "search": "exact nearest neighbor search",
+      "before": [
+        [
+          "HNNG",
+          "Description match"
+        ],
+        [
+          "FiktarDB",
+          "Pinned release evidence"
+        ],
+        [
+          "SemaDbAPI",
+          "Pinned release evidence"
+        ],
+        [
+          "ParallelNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "SimilaritySearch",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "HNNG",
+          "Description match"
+        ],
+        [
+          "FiktarDB",
+          "Pinned release evidence"
+        ],
+        [
+          "EntropyInvariant",
+          "Pinned release evidence"
+        ],
+        [
+          "SemaDbAPI",
+          "Pinned release evidence"
+        ],
+        [
+          "ParallelNeighbors",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 81.71
+    },
+    {
+      "search": "spatial index for nearest neighbors",
+      "before": [
+        [
+          "QuantumTransport",
+          "Pinned release evidence"
+        ],
+        [
+          "RayTracing",
+          "Pinned release evidence"
+        ],
+        [
+          "SMLMDriftCorrection",
+          "Pinned release evidence"
+        ],
+        [
+          "Daisho",
+          "Pinned release evidence"
+        ],
+        [
+          "PFFRGSolver",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "QuantumTransport",
+          "Pinned release evidence"
+        ],
+        [
+          "RayTracing",
+          "Pinned release evidence"
+        ],
+        [
+          "SMLMDriftCorrection",
+          "Pinned release evidence"
+        ],
+        [
+          "Daisho",
+          "Pinned release evidence"
+        ],
+        [
+          "PFFRGSolver",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 87.93
+    },
+    {
+      "search": "knn",
+      "before": [
+        [
+          "KNNAdjacency",
+          "Name prefix"
+        ],
+        [
+          "kNNRecommenders",
+          "Name prefix"
+        ],
+        [
+          "KnnAlgorithms",
+          "Name prefix"
+        ],
+        [
+          "StreamingKNN",
+          "Name component"
+        ],
+        [
+          "TyKNN",
+          "Name component"
+        ]
+      ],
+      "after": [
+        [
+          "KNNAdjacency",
+          "Name prefix"
+        ],
+        [
+          "kNNRecommenders",
+          "Name prefix"
+        ],
+        [
+          "KnnAlgorithms",
+          "Name prefix"
+        ],
+        [
+          "StreamingKNN",
+          "Name component"
+        ],
+        [
+          "TyKNN",
+          "Name component"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 628.72
+    },
+    {
+      "search": "NearestNeighbors.knn",
+      "before": [
+        [
+          "NearestNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "GeoGrids",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "NearestNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "GeoGrids",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 16.74
+    },
+    {
+      "search": "SimilaritySearch.SearchGraph",
+      "before": [],
+      "after": [
+        [
+          "SimilaritySearch",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 15.21
+    },
+    {
+      "search": "SimilaritySearch.ExhaustiveSearch",
+      "before": [
+        [
+          "SimilaritySearch",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "SimilaritySearch",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 11.49
+    },
+    {
+      "search": "Compare nearest-neighbor search packages",
+      "before": [
+        [
+          "Shrike",
+          "Pinned release evidence"
+        ],
+        [
+          "ParallelNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "OctreeBH",
+          "Pinned release evidence"
+        ],
+        [
+          "InvertedFiles",
+          "Pinned release evidence"
+        ],
+        [
+          "SimilaritySearch",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "Shrike",
+          "Pinned release evidence"
+        ],
+        [
+          "ParallelNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "OctreeBH",
+          "Pinned release evidence"
+        ],
+        [
+          "InvertedFiles",
+          "Pinned release evidence"
+        ],
+        [
+          "SimilaritySearch",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": true,
+      "milliseconds": 75.88
+    },
+    {
+      "search": "compare exact and approximate nearest neighbor search",
+      "before": [
+        [
+          "Shrike",
+          "Pinned release evidence"
+        ],
+        [
+          "SemaDbAPI",
+          "Pinned release evidence"
+        ],
+        [
+          "SimSearchManifoldLearning",
+          "Pinned release evidence"
+        ],
+        [
+          "SimilaritySearch",
+          "Package text match"
+        ],
+        [
+          "CovarianceFunctions",
+          "Package text match"
+        ]
+      ],
+      "after": [
+        [
+          "Shrike",
+          "Pinned release evidence"
+        ],
+        [
+          "SemaDbAPI",
+          "Pinned release evidence"
+        ],
+        [
+          "SimSearchManifoldLearning",
+          "Pinned release evidence"
+        ],
+        [
+          "SimilaritySearch",
+          "Package text match"
+        ],
+        [
+          "CovarianceFunctions",
+          "Package text match"
+        ]
+      ],
+      "guide": true,
+      "milliseconds": 53.69
+    },
+    {
+      "search": "neighbor joining phylogeny",
+      "before": [
+        [
+          "Cladistics",
+          "Pinned release evidence"
+        ],
+        [
+          "PhyloNetworks",
+          "Package text match"
+        ]
+      ],
+      "after": [
+        [
+          "Cladistics",
+          "Pinned release evidence"
+        ],
+        [
+          "PhyloNetworks",
+          "Package text match"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 32.43
+    },
+    {
+      "search": "nearest-neighbor interpolation",
+      "before": [
+        [
+          "Interpolations",
+          "Pinned release evidence"
+        ],
+        [
+          "GridMaps",
+          "Pinned release evidence"
+        ],
+        [
+          "DiscreteNaturalNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "GridInterpolations",
+          "Pinned release evidence"
+        ],
+        [
+          "StatGeochemBase",
+          "Pinned release evidence"
+        ]
+      ],
+      "after": [
+        [
+          "Interpolations",
+          "Pinned release evidence"
+        ],
+        [
+          "GridMaps",
+          "Pinned release evidence"
+        ],
+        [
+          "DiscreteNaturalNeighbors",
+          "Pinned release evidence"
+        ],
+        [
+          "GridInterpolations",
+          "Pinned release evidence"
+        ],
+        [
+          "StatGeochemBase",
+          "Pinned release evidence"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 57.63
+    },
+    {
+      "search": "where are my neighbors",
+      "before": [
+        [
+          "Shrike",
+          "Description match"
+        ],
+        [
+          "SimilaritySearch",
+          "Description match"
+        ],
+        [
+          "NearestNeighborDescent",
+          "Description match"
+        ],
+        [
+          "NearestNeighbors",
+          "Description match"
+        ],
+        [
+          "KNNAdjacency",
+          "Description match"
+        ]
+      ],
+      "after": [
+        [
+          "Shrike",
+          "Description match"
+        ],
+        [
+          "SimilaritySearch",
+          "Description match"
+        ],
+        [
+          "NearestNeighborDescent",
+          "Description match"
+        ],
+        [
+          "NearestNeighbors",
+          "Description match"
+        ],
+        [
+          "KNNAdjacency",
+          "Description match"
+        ]
+      ],
+      "guide": false,
+      "milliseconds": 353.16
+    }
+  ],
+  "comparison_guide": {
+    "id": "nearest-neighbor-search",
+    "title": "Compare exact and approximate nearest-neighbor search",
+    "task": "Find nearest neighbors",
+    "packages": [
+      {
+        "uuid": "053f045d-5466-53fd-b400-a066f88fe02a",
+        "name": "SimilaritySearch",
+        "evidence": {
+          "blob": "1c0e379aea38e38e094cd1892883c3cf8ca65367",
+          "name": "SimilaritySearch",
+          "path": "README.md",
+          "commit": null,
+          "sha256": "eeff07693e0263177eded57718ee8268451e151573e123b2cdd687f0b4df0ccb",
+          "source": null,
+          "version": "1.6.14",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 15,
+          "first_line": 12,
+          "source_scope": "exact_local_archive",
+          "uuid": "053f045d-5466-53fd-b400-a066f88fe02a",
+          "tree": "6afd567fb982c4c684d21faf9a2c1d39912956cf",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "- `ParallelExhaustiveSearch`: A brute force search index where each query is solved using all available threads.\n- `ExhaustiveSearch`: A brute force search index, each query is solved using a single thread.\n- `SearchGraph`: An approximate search index with parallel construction.\n- `InvertedFiles.InvertedFile`: An inverted-index structure for sparse vectors, Maximum Inner Product Search (MIPS), and set search (Jaccard, Dice, Intersection, CosineSet, RogersTanimoto, and any other distance via a direct-evaluate fallback).",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "url": "/evidence/9af2e287fbb2205016ac87a5aec18e3bf63e4b284031f8f5823298c6b029860c",
+          "proof_lines": [
+            12,
+            15
+          ],
+          "proof_source": null,
+          "role": "Choose an approximate SearchGraph index or an exhaustive single-threaded or multithreaded search.",
+          "reviewed_on": "2026-12-11"
+        }
+      },
+      {
+        "uuid": "195f4218-6b04-4c05-a00e-4e57ae4ff715",
+        "name": "ParallelNeighbors",
+        "evidence": {
+          "blob": "7068d8bd40082991ec9879677d2a24006f41e5f3",
+          "name": "ParallelNeighbors",
+          "path": "README.md",
+          "commit": "2dcfa936e9b5ac0608ead395156afe7b140f05c4",
+          "sha256": "ff232f9af531dc14bdb6e593eba431edd28d6246c90e297fcafe67ede29e9a3a",
+          "source": "https://github.com/davnn/ParallelNeighbors.jl/blob/2dcfa936e9b5ac0608ead395156afe7b140f05c4/README.md#L6-L6",
+          "version": "0.3.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 6,
+          "first_line": 6,
+          "uuid": "195f4218-6b04-4c05-a00e-4e57ae4ff715",
+          "tree": "57ca8bbb56bda1e6eb8da2a734773f7ec9176eb5",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "`ParallelNeighbors.jl` is a Julia package to perform high-performance exact nearest neighbor searches in high-dimensionsal spaces. Unlike [NearestNeighbors.jl](https://github.com/KristofferC/NearestNeighbors.jl), this package solely focuses on massively-parallel brute-force search, which becomes necessary once the data dimensionality becomes large.",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "pinned_forge_file",
+          "url": "/evidence/172f32951f4486d30020b1afea814c930801cdb9c21e476dec71a2b4a0d62fb1",
+          "proof_lines": [
+            6,
+            6
+          ],
+          "proof_source": "https://github.com/davnn/ParallelNeighbors.jl/blob/2dcfa936e9b5ac0608ead395156afe7b140f05c4/README.md#L6-L6",
+          "role": "Search for exact nearest neighbors by parallel brute force in high-dimensional spaces.",
+          "reviewed_on": "2026-12-11"
+        }
+      },
+      {
+        "uuid": "540f64fa-c57e-11e8-081c-41422cda4629",
+        "name": "HNSW",
+        "evidence": {
+          "blob": "36006cf6471e1dbd17155fddf602305ba46484af",
+          "name": "HNSW",
+          "path": "src/algorithm.jl",
+          "commit": null,
+          "sha256": "55fe82c9313872daba439842236f224b63675fad022f317d97d0b11c8fc4d414",
+          "source": null,
+          "version": "0.1.6",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 100,
+          "first_line": 86,
+          "source_scope": "exact_local_archive",
+          "uuid": "540f64fa-c57e-11e8-081c-41422cda4629",
+          "tree": "586d0d5f145004e0510acaeef3bfe97cff4f21de",
+          "kind": "paragraph",
+          "symbol": "knn_search",
+          "excerpt": "    knn_search(hnsw, query, k) -> (indices, distances)\n\nSearch for the `k` approximate nearest neighbors of `query` in the HNSW index.\n\n# Arguments\n- `hnsw::HierarchicalNSW`: The HNSW index to search\n- `query`: A single query point or a vector of query points\n- `k::Integer`: Number of nearest neighbors to return\n\n# Returns\n- `indices`: Indices of the k nearest neighbors\n- `distances`: Distances to the k nearest neighbors\n\nIf `query` is a vector of points, returns vectors of indices and distances.\n\"\"\"",
+          "evidence_role": "api_documentation",
+          "deprecation_source": false,
+          "url": "/evidence/5a7512a9f50f88c69530a9716410eb44f8d21b22d8e60b6bc7b6b1960ce5ae6a",
+          "proof_lines": [
+            86,
+            100
+          ],
+          "proof_source": null,
+          "role": "Use a hierarchical navigable small-world graph to query approximate neighbors.",
+          "reviewed_on": "2026-12-11"
+        }
+      },
+      {
+        "uuid": "b8a86587-4115-5ab1-83bc-aa920d37bbce",
+        "name": "NearestNeighbors",
+        "evidence": {
+          "blob": "c3e447a5bfe2ce335df443d97fd757586c0ffe39",
+          "name": "NearestNeighbors",
+          "path": "README.md",
+          "commit": null,
+          "sha256": "b5036b5fffb1d226545a863e1b7fdd3205a35591e0a9c7fdb088883dc0d08d6c",
+          "source": "https://storage.julialang.net/package/b8a86587-4115-5ab1-83bc-aa920d37bbce/a39bf5ba9803e2020ded3073881f67bf81f8532b",
+          "version": "1.0.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 30,
+          "first_line": 23,
+          "source_scope": "verified_public_archive",
+          "uuid": "b8a86587-4115-5ab1-83bc-aa920d37bbce",
+          "tree": "a39bf5ba9803e2020ded3073881f67bf81f8532b",
+          "kind": "example",
+          "symbol": null,
+          "excerpt": "using NearestNeighbors\n\ndata = rand(3, 10^4)                     # 10^4 points in 3D, one point per column\ntree = KDTree(data)                      # or BallTree(data), BruteTree(data)\n\npoint = rand(3)\nidxs, dists = knn(tree, point, 5)        # the 5 nearest neighbors, closest first\nidxs = inrange(tree, point, 0.1)         # all points within a distance of 0.1",
+          "evidence_role": "documented_example",
+          "deprecation_source": false,
+          "url": "/evidence/c6ab6037aeb8c81de098428458750f5829718c6b3ebab1faf53008c6bf59bb2c",
+          "proof_lines": [
+            23,
+            30
+          ],
+          "proof_source": "https://storage.julialang.net/package/b8a86587-4115-5ab1-83bc-aa920d37bbce/a39bf5ba9803e2020ded3073881f67bf81f8532b",
+          "role": "Find the closest points or points within a radius using KDTree. The package also offers BallTree and BruteTree.",
+          "reviewed_on": "2026-12-11"
+        }
+      }
+    ],
+    "url": "/compare?left=053f045d-5466-53fd-b400-a066f88fe02a&right=195f4218-6b04-4c05-a00e-4e57ae4ff715&task=Find+nearest+neighbors&topic=nearest-neighbor-search",
+    "pairs": [
+      {
+        "names": [
+          "SimilaritySearch",
+          "ParallelNeighbors"
+        ],
+        "url": "/compare?left=053f045d-5466-53fd-b400-a066f88fe02a&right=195f4218-6b04-4c05-a00e-4e57ae4ff715&task=Find+nearest+neighbors&topic=nearest-neighbor-search"
+      },
+      {
+        "names": [
+          "SimilaritySearch",
+          "HNSW"
+        ],
+        "url": "/compare?left=053f045d-5466-53fd-b400-a066f88fe02a&right=540f64fa-c57e-11e8-081c-41422cda4629&task=Find+nearest+neighbors&topic=nearest-neighbor-search"
+      },
+      {
+        "names": [
+          "SimilaritySearch",
+          "NearestNeighbors"
+        ],
+        "url": "/compare?left=053f045d-5466-53fd-b400-a066f88fe02a&right=b8a86587-4115-5ab1-83bc-aa920d37bbce&task=Find+nearest+neighbors&topic=nearest-neighbor-search"
+      },
+      {
+        "names": [
+          "ParallelNeighbors",
+          "HNSW"
+        ],
+        "url": "/compare?left=195f4218-6b04-4c05-a00e-4e57ae4ff715&right=540f64fa-c57e-11e8-081c-41422cda4629&task=Find+nearest+neighbors&topic=nearest-neighbor-search"
+      },
+      {
+        "names": [
+          "ParallelNeighbors",
+          "NearestNeighbors"
+        ],
+        "url": "/compare?left=195f4218-6b04-4c05-a00e-4e57ae4ff715&right=b8a86587-4115-5ab1-83bc-aa920d37bbce&task=Find+nearest+neighbors&topic=nearest-neighbor-search"
+      },
+      {
+        "names": [
+          "HNSW",
+          "NearestNeighbors"
+        ],
+        "url": "/compare?left=540f64fa-c57e-11e8-081c-41422cda4629&right=b8a86587-4115-5ab1-83bc-aa920d37bbce&task=Find+nearest+neighbors&topic=nearest-neighbor-search"
+      }
+    ]
+  }
+}

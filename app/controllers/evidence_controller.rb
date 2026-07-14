@@ -2,21 +2,29 @@ class EvidenceController < ApplicationController
   skip_after_action :track_action
   SCOPES = { "All evidence" => "all", "Documentation" => "documentation",
              "API definitions" => "definitions", "Downstream references" => "uses" }.freeze
+  VERSION = /\A\d[\w.+-]{0,62}\z/
+  helper_method :evidence_navigation_params
 
   def index
     @query = package_query
-    @scope = params[:scope].presence_in(SCOPES.values) || "all"
-    @version = params[:version] if params[:version].is_a?(String) && params[:version].match?(/\A\d[\w.+-]{0,62}\z/)
     return head :bad_request if params[:package] && !params[:package].is_a?(String)
-    @julia_version = params[:julia_version] unless params[:julia_version] == ""
+    @package_scope = params[:package]&.strip&.first(200)&.presence
+    @scope = explicit_parameter(:scope) || "all"
+    @version = explicit_parameter(:version)
+    @julia_version = explicit_parameter(:julia_version)
+    unless SCOPES.value?(@scope)
+      return invalid_scope("Expected scope all, documentation, definitions, or uses.")
+    end
+    if @version && (!@version.is_a?(String) || !VERSION.match?(@version))
+      return invalid_scope("Enter a valid release version, such as 1.2.3.")
+    end
     if @julia_version && !RegistryRelease.runtime?(@julia_version)
       return invalid_scope("Enter a Julia version in major.minor.patch form.")
     end
-    if @julia_version && (@scope == "uses" || (params.key?(:version) && params[:version] != ""))
+    if @julia_version && (@scope == "uses" || @version)
       return invalid_scope("Julia version filtering supports current release evidence. Clear the release version or choose a scope other than downstream references.")
     end
 
-    @package_scope = params[:package]&.strip&.first(200)&.presence
     candidates = filter_evidence_owners(Package.where.not(uuid: nil))
     if @package_scope
       uuids = PackageSearch.identity(candidates, @package_scope).reorder(:uuid).limit(12).pluck(:uuid)
@@ -64,7 +72,7 @@ class EvidenceController < ApplicationController
   end
 
   def show
-    @julia_version = params[:julia_version].presence
+    @julia_version = explicit_parameter(:julia_version)
     if @julia_version && !RegistryRelease.runtime?(@julia_version)
       return invalid_scope("Enter a Julia version in major.minor.patch form.")
     end
@@ -78,6 +86,16 @@ class EvidenceController < ApplicationController
   end
 
   private
+
+  def explicit_parameter(key)
+    value = params[key]
+    value unless value.is_a?(String) && value.blank?
+  end
+
+  def evidence_navigation_params
+    evidence_filter_params.merge(params.permit(:scope, :version, :package).to_h.compact_blank.symbolize_keys)
+      .merge(search: package_query)
+  end
 
   def invalid_scope(message)
     @scope_error = message
@@ -93,7 +111,8 @@ class EvidenceController < ApplicationController
       reviewed = EvidencePassage.reviewed_task(@query, version: @version, packages: packages, runtime: @julia_version)
       return reviewed if reviewed.present?
     end
-    rows = EvidencePassage.search(@query, version: @version, packages: packages, package_uuids: uuids, runtime: @julia_version)
+    rows = EvidencePassage.search(@query, version: @version, packages: packages, package_uuids: uuids,
+      runtime: @julia_version, documentation: @scope == "documentation")
     corrections = EvidencePassage::DOCUMENTATION_CORRECTIONS.keys
     rows = rows.where("evidence_passages.kind IN (?) OR evidence_passages.id IN (?)",
                       %w[example heading paragraph], corrections) if @scope == "documentation"
@@ -121,6 +140,34 @@ class EvidenceController < ApplicationController
       end
   end
 
+  def publisher_manuals
+    qualified = EvidencePassage::QUALIFIED_SYMBOL.match(@query)
+    return [] if !qualified || @julia_version || @version
+
+    packages = @evidence_packages
+    packages = packages.where("lower(packages.name) = ?", qualified[1].downcase) unless @package_scope
+    packages.limit(12).flat_map do |package|
+      package.catalog_metadata.fetch("documentation_evidence", []).filter_map do |manual|
+        next unless manual["publication_scope"] == "observed_publisher_inventory"
+
+        anchor = manual.fetch("symbols").find do |entry|
+          [manual.fetch("requested_symbol"), entry.fetch("binding").split("-", 2).first].any? do |symbol|
+            symbol.casecmp?(@query)
+          end
+        end
+        next unless anchor
+
+        anchor.merge("kind" => "publisher_manual_anchor", "symbol" => anchor.fetch("binding").split("-", 2).first,
+          "inventory_kind" => anchor.fetch("kind"), "name" => package.name, "uuid" => package.uuid,
+          "inventory_url" => manual.fetch("inventory_url"), "inventory_version" => manual.fetch("inventory_version"),
+          "inventory_sha256" => manual.fetch("inventory_sha256"), "observed_at" => manual.fetch("anchor_observed_at"),
+          "declaration_release" => manual.slice("registry", "version", "tree", "project_blob", "attribution_path", "attribution_line", "revision"),
+          "release_url" => package_release_path(uuid: package.uuid, registry: manual.fetch("registry"),
+                                                version: manual.fetch("version"), tree: manual.fetch("tree")))
+      end
+    end.first(12)
+  end
+
   def linked_evidence
     return [] if @query.blank?
 
@@ -136,7 +183,7 @@ class EvidenceController < ApplicationController
         end
         return matches if matches.present?
       end
-      return shipped_examples
+      return publisher_manuals.presence || shipped_examples
     end
     qualified = @query&.match(/\A([\p{L}_][\p{L}\p{N}_]*)\.(@?[\p{L}_][\p{L}\p{N}_]*!?)\z/)
     return [] unless qualified

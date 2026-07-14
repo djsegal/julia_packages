@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include Pagy::Backend
   rescue_from Pagy::OverflowError, InvalidBrowsePage, with: :browse_page_missing
   rescue_from InvalidJuliaVersion, with: -> { head :bad_request }
+  rescue_from ActiveRecord::StatementInvalid, with: :interrupted_catalog_read
   after_action :track_action
   helper_method :catalog_loaded_at
   helper_method :package_query
@@ -40,16 +41,21 @@ class ApplicationController < ActionController::Base
     package_scope = filter_packages(unfiltered)
     cur_search = package_query
     sort = params[:sort].presence_in(%w[name stars updated created])
-    if sort
-      order = params[:order].presence_in(%w[asc desc]) || (sort == "name" ? "asc" : "desc")
-      package_scope = package_scope.reorder(sort => order)
-    elsif cur_search.blank? && package_scope.order_values.empty?
-      package_scope = package_scope.order(@category&.name == "Trending" ? { updated: :desc } : { stars: :desc })
+    browse_sort = sort
+    if browse_sort.nil? && cur_search.blank? && package_scope.order_values.empty?
+      browse_sort = @category&.name == "Trending" ? "updated" : "stars"
+    end
+    if browse_sort
+      @package_browse_sort = browse_sort
+      order = params[:order].presence_in(%w[asc desc]) || (browse_sort == "name" ? "asc" : "desc")
+      columns = Package.arel_table
+      package_scope = package_scope.reorder(columns[browse_sort].public_send(order).nulls_last, columns[:id].asc)
     end
 
     if cur_search.present?
       runtime = RuntimeManual.lookup(cur_search)
       @runtime_manual_match = runtime if runtime && runtime_manual_in_scope?
+      @search_comparison = TaskComparison.for_search(cur_search, package_scope) unless params[:depth] == "shallow"
       package_scope = if runtime && RuntimeManual.qualified?(cur_search)
         package_scope.none
       else
@@ -74,6 +80,28 @@ class ApplicationController < ActionController::Base
     return page.to_i if page.is_a?(String) && page.match?(/\A0*[1-9][0-9]{0,4}\z/)
 
     raise InvalidBrowsePage
+  end
+
+  def interrupted_catalog_read(error)
+    browse = { "packages" => %w[index], "categories" => %w[index topics show],
+               "catalog" => %w[search], "evidence" => %w[index] }
+    cause = error.cause
+    result = cause.result if cause.is_a?(PG::Error)
+    unless request.get? && !performed? && browse.fetch(controller_path, []).include?(action_name) &&
+           result&.error_field(PG::Result::PG_DIAG_SQLSTATE) == "58030" &&
+           result.error_field(PG::Result::PG_DIAG_MESSAGE_PRIMARY)&.end_with?(": Interrupted system call")
+      raise error
+    end
+
+    Rails.logger.warn("Interrupted PostgreSQL catalog read on #{controller_path}##{action_name} request=#{request.request_id}")
+    response.set_header("Retry-After", "1")
+    response.set_header("Cache-Control", "no-store")
+    message = "Catalog storage interrupted the read. Try again."
+    if request.format.json?
+      render json: { error: message }, status: :service_unavailable
+    else
+      render plain: message, status: :service_unavailable
+    end
   end
 
   def browse_page_missing

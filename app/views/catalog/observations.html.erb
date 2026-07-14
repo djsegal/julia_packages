@@ -1,15 +1,29 @@
 <% title = [@feed_package&.name, "Release, mirror, and runtime observations"].compact.join(" · ") %>
 <% content_for :page_title, title %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-  <nav class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
+  <nav aria-label="Catalog navigation" class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
+    <%= link_to "JuliaPackages", root_path, class: "underline" %>
+    <%= link_to "Packages", packages_path, class: "underline" %>
     <%= link_to @feed_package.name, pkg_path(@feed_package), class: "underline" if @feed_package %>
-    <%= link_to "Source releases", changes_path(**@feed_filter), class: "underline" %>
+    <%= link_to "Source releases", changes_path(**@feed_filter.except(:kind)), class: "underline" %>
     <%= link_to "Atom feed", observations_path(format: :atom, **@feed_filter), class: "underline" %>
     <%= link_to "Observations JSON", observations_path(format: :json, **@feed_filter), class: "underline" %>
   </nav>
   <h1 class="text-3xl font-semibold"><%= title %></h1>
+  <%= render "feed_snapshot" %>
+  <%= form_tag observations_path, method: :get, class: "mt-4 flex flex-wrap items-end gap-2" do %>
+    <% @feed_filter.except(:kind).each do |key, value| %>
+      <%= hidden_field_tag key, value, id: nil %>
+    <% end %>
+    <div>
+      <%= label_tag :kind, "Observation type", class: "mb-1 block text-sm font-medium" %>
+      <%= select_tag :kind, options_for_select([["All observations", ""]] + @observation_kinds.invert.to_a, @feed_filter[:kind]),
+                     class: "min-h-11 max-w-full rounded-md border border-panel-boundary bg-white px-2 text-sm" %>
+    </div>
+    <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white px-3 text-sm hover:bg-gray-50" %>
+  <% end %>
   <% if @observations.empty? %>
-    <p class="mt-4 text-gray-700">This snapshot has no published observations.</p>
+    <p class="mt-4 text-gray-700">No observations match this feed selection.</p>
   <% end %>
   <ul class="mt-4 divide-y divide-list-divider">
     <% @observations.each do |event| %>
@@ -17,14 +31,17 @@
         <time datetime="<%= event["observed_at"] %>" class="text-gray-700"><%= event["observed_at"].first(10) %></time>
         <% if event["registry"] %>
           · <%= link_to "#{event['name']} #{event['version']}",
-                        package_release_path(uuid: event["uuid"], registry: event["registry"], version: event["version"], tree: (event["tree"] if event["kind"] == "runtime_observation")),
+                        package_release_path(uuid: event["uuid"], registry: event["registry"], version: event["version"], tree: event["tree"]),
                         class: "font-medium text-indigo-700 underline" %>
           <% if event["kind"] == "runtime_observation" %>
             · <%= event["phase"].capitalize %> · <%= event["status"].humanize %> · Julia <%= event["julia"] %> · <%= event["platform"] %>
             <% if (reason = event.dig("result", "reason")) %> · <%= reason %><% end %>
           <% else %>
-            · <%= {"release" => "Exact release source", "registry_addition" => "Added to #{event.fetch('registry_name', 'General')}",
-                 "registry_yank" => "Yanked in #{event.fetch('registry_name', 'General')}"}.fetch(event["kind"]) %>
+            · <%= {"release" => archive_observation_label(event["method"]), "registry_addition" => "Added to #{event.fetch('registry_name', 'General')}",
+                 "registry_yank" => "Yanked in #{event.fetch('registry_name', 'General')}"}.fetch(event["kind"], "Release observation") %>
+          <% end %>
+          <% if event["source"].present? %>
+            · <%= link_to "Observed source", event["source"], class: "text-indigo-700 underline" %>
           <% end %>
         <% else %>
           · <%= link_to event["name"], event["source"], class: "font-medium text-indigo-700 underline" %> · Local mirror observation

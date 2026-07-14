@@ -1,0 +1,5 @@
+<% if (authority = claim.dig("evidence", "authority")) && authority["scope"] == "wrapped_upstream_software" %>
+  <p class="mt-1 break-words"><%= claim.dig("evidence", "rationale") %>
+    <%= link_to "Upstream software documentation", authority.fetch("source"), class: "text-indigo-700 underline" %>
+  </p>
+<% end %>

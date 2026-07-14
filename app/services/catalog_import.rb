@@ -85,8 +85,14 @@ class CatalogImport
     repository = http_url(record["repository"])
     normalized = key(repository)
     old = @legacy.fetch(normalized, []).find { |row| row["package"]&.casecmp?(name) } if record["subdir"].blank?
-    readme_conflict = record["readme_source_conflict"]
-    forge = stdlib || readme_conflict ? {} : record["forge"] || @forge[normalized.delete_prefix("https://github.com/")] || {}
+    readme_conflict = record["readme_source_conflict"] || record.dig("registry_source_observation", "status") == "current_project_differs"
+    cached_forge = @forge[normalized.delete_prefix("https://github.com/")]
+    redirected_forge = cached_forge && (cached_forge["mirror_size_observation"] || key(cached_forge["url"]) != normalized)
+    forge = if stdlib || readme_conflict
+      {}
+    else
+      record["forge"] || (cached_forge unless redirected_forge) || {}
+    end
     package = Package.unscoped.find_or_initialize_by(uuid: uuid)
     if package.catalog_metadata.key?("fixture_exclusion")
       User.update_counters(package.user_id, packages_count: 1)
@@ -123,13 +129,14 @@ class CatalogImport
       stars: stdlib || unresolved || readme_conflict ? nil : forge["stargazerCount"] || old&.[]("stars").presence || (package.stars if same_origin),
       created: stdlib || unresolved || readme_conflict ? nil : forge["createdAt"] || old&.[]("created").presence || (package.created if same_origin),
       updated: stdlib || unresolved || readme_conflict ? nil : forge["pushedAt"] || old&.[]("updated").presence || (package.updated if same_origin),
-      catalog_metadata: record.slice("registrations", "historical_registrations", "subdir", "project", "readme", "readme_source_conflict", "latest_version", "build", "upstream_ci", "release_fields",
-                                     "publications", "documented_example", "historical_documented_examples", "community_links", "downstream_references", "pkgeval",
+      catalog_metadata: record.slice("registrations", "historical_registrations", "historical_registry_observation", "subdir", "project", "readme", "readme_source_conflict", "latest_version", "build", "upstream_ci", "release_fields",
+                                     "publications", "documented_example", "historical_documented_examples", "community_links", "downstream_references", "pkgeval", "historical_pkgeval",
                                      "stdlib", "registry_origin", "discovery_copies", "current_source_identity", "release_observations",
-                                     "release_identity_conflicts", "publisher_alias",
+                                     "release_identity_conflicts", "publisher_alias", "publisher_observations", "publisher_discovery", "registry_source_observation", "registry_origin_redirects",
                                      "source_authority", "source_history", "project_declarations", "documentation_evidence",
-                                     "citation_metadata", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories").merge(
-        "forge" => forge, "description_evidence" => recovered,
+                                     "citation_metadata", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories",
+                                     "reviewed_readme_locators", "release_source_reviews").merge(
+        "publisher_repository" => record["repository"], "forge" => forge, "description_evidence" => recovered,
         "downloads" => record["downloads"] || download_observation(uuid) || package.catalog_metadata["downloads"]
       )
     )
@@ -146,7 +153,7 @@ class CatalogImport
       package.search = [name, package.description].compact.join(" ")
     end
     package.save!
-    if readme_conflict && cached_readme && !same_pinned_readme
+    if (readme_conflict || (redirected_forge && previous_readme)) && cached_readme && !same_pinned_readme
       # Keep the public raw blob evidence. Retire the rendered cache for the wrong UUID.
       Readme.where(package_id: package.id).update_all(html: nil, is_empty: true, revision: nil, source_url: nil)
     end

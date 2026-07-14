@@ -4,13 +4,19 @@ class UsersController < ApplicationController
   # GET /users
   # GET /users.json
   def index
-    user_scope = User.where(packages_count: 2..Float::INFINITY)
     @namespace_query = params[:namespace].to_s.strip if params[:namespace].is_a?(String)
-    if @namespace_query.present?
+    user_scope = if @namespace_query.present?
       pattern = User.sanitize_sql_like(@namespace_query)
-      user_scope = user_scope.where("users.name ILIKE :pattern OR users.slug ILIKE :pattern",
+      User.where(id: Package.where.not(uuid: nil).select(:user_id))
+        .or(User.where(packages_count: 2..Float::INFINITY))
+        .where("users.name ILIKE :pattern OR users.slug ILIKE :pattern",
                                     pattern: "%#{pattern}%")
-        .order(Arel.sql(User.sanitize_sql_array(["CASE WHEN lower(users.name) = lower(?) THEN 0 ELSE 1 END", @namespace_query])))
+        .order(Arel.sql(User.sanitize_sql_array([
+          "CASE WHEN lower(users.name) = lower(:query) OR lower(users.slug) = lower(:query) THEN 0 ELSE 1 END",
+          { query: @namespace_query }
+        ])))
+    else
+      User.where(packages_count: 2..Float::INFINITY)
     end
     user_scope = user_scope.order(packages_count: :desc, id: :asc)
 
@@ -18,7 +24,7 @@ class UsersController < ApplicationController
     ranked = Package.where(user_id: @users.map(&:id))
       .select(:id, :user_id, :name, :repository_url, :github_url,
               "count(uuid) OVER (PARTITION BY user_id) AS verified_package_count",
-              "row_number() OVER (PARTITION BY user_id ORDER BY stars DESC, id) AS teaser_rank")
+              "row_number() OVER (PARTITION BY user_id ORDER BY stars DESC NULLS LAST, id) AS teaser_rank")
     @teasers = Package.unscoped.from(ranked, :packages).where("teaser_rank <= 5").order(:teaser_rank).group_by(&:user_id)
   end
 
@@ -28,6 +34,7 @@ class UsersController < ApplicationController
     set_packages @user.packages
     unless @user.unattributed?
       @namespace_url = @user.namespace_url(@user.packages.where.not(repository_url: nil).order(:id).pick(:repository_url))
+      @publisher_activity = @user.repository_activity if request.format.html?
     end
     @verified_package_count = @user.packages.where.not(uuid: nil).count
   end

@@ -104,6 +104,44 @@
     "task": "Open a Parquet-backed table",
     "title": "Compare Parquet table readers"
   },
+  "parquet-writing": {
+    "title": "Compare Parquet table writers",
+    "task": "Write a Tables.jl table to Parquet",
+    "reviewed_on": "2026-12-11",
+    "current_release": true,
+    "packages": {
+      "626c502c-15b0-58ad-a749-f091afb673ae": {
+        "name": "Parquet",
+        "path": "src/writer.jl",
+        "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "source": "https://storage.julialang.net/package/626c502c-15b0-58ad-a749-f091afb673ae/b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "passage": "6e1b322a3d99d095594c8177bc92bd063ddb8c8b755c5eed67410fc2ee8542dc",
+        "proof_lines": [
+          453,
+          458
+        ],
+        "role": "write_parquet accepts a Tables.jl column-accessible table and documents Snappy, Zstandard, Gzip, and uncompressed output",
+        "version": "0.8.6"
+      },
+      "98572fba-bba0-415d-956f-fa77e587d26d": {
+        "name": "Parquet2",
+        "path": "src/write.jl",
+        "blob": "bc7ea1096ca096ea3c7cbe6bf1e3754187cf35dd",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "source": "https://storage.julialang.net/package/98572fba-bba0-415d-956f-fa77e587d26d/aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+        "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+        "passage": "b974c7ddfce68f68b6ffcbc581880a10a7a0b96c952f0c042f740d28c72ef638",
+        "proof_lines": [
+          891,
+          899
+        ],
+        "role": "writefile accepts a Tables.jl table and a path or writable stream, with one row group per table partition",
+        "version": "0.2.37"
+      }
+    }
+  },
   "orbital-dynamics": {
     "task": "Convert orbital elements and Cartesian states",
     "title": "Compare orbital state conversions",
@@ -592,5 +630,435 @@
         }
       }
     }
+  },
+  "automatic-differentiation": {
+    "title": "Compare automatic differentiation approaches",
+    "task": "Automatic differentiation",
+    "reviewed_on": "2026-12-11",
+    "packages": {
+      "f6369f11-7733-5829-9624-2563aa707210": {
+        "name": "ForwardDiff",
+        "role": "Forward-mode differentiation implemented with dual numbers",
+        "passage": "7c35df6c5f83894758aa03ab86566d1d0ff6347c9dea2a3165b655628289dc4b",
+        "proof_lines": [
+          3,
+          5
+        ],
+        "path": "docs/src/dev/how_it_works.md",
+        "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+        "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "1.5.1"
+      },
+      "e88e6eb3-aa80-5325-afca-941959d7151f": {
+        "name": "Zygote",
+        "role": "Reverse-mode differentiation with vector–Jacobian products",
+        "passage": "a761958d386ba46d2faf0731e1bdbd31679c66a576c74cc2773c4f386fb2f8ef",
+        "proof_lines": [
+          73,
+          73
+        ],
+        "path": "docs/src/adjoints.md",
+        "blob": "65e3620944f8f9216e4652c3c6192900a3c43665",
+        "tree": "7e3bb117aa08ce173ed3b09b399e17bc4f8b9701",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.7.22"
+      },
+      "7da242da-08ed-463a-9acd-ee780be4f1d9": {
+        "name": "Enzyme",
+        "role": "Automatic differentiation of statically analyzable LLVM code",
+        "passage": "c8c1cf49625dca8434bd6e951a4ccd1e1c5b745832e48a1ac1d46d4d54f057e5",
+        "proof_lines": [
+          12,
+          12
+        ],
+        "path": "docs/src/index.md",
+        "blob": "4f84bf5e13713361fc9b8d55f83e80ed51d1732f",
+        "tree": "1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.13.221"
+      },
+      "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63": {
+        "name": "DifferentiationInterface",
+        "role": "A common interface to several Julia differentiation backends",
+        "passage": "1043493467f123dfebc6569685de40f0dff39dcc57bb10bc351968700e755981",
+        "proof_lines": [
+          14,
+          14
+        ],
+        "path": "README.md",
+        "blob": "b6c2c6a59e36dfb6db64d0d16eaae18581c084fb",
+        "tree": "4b6690f3770daf596a0a092203a2e6130d34c53b",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.7.22"
+      }
+    }
+  },
+  "nearest-neighbor-search": {
+    "current_release": true,
+    "packages": {
+      "053f045d-5466-53fd-b400-a066f88fe02a": {
+        "blob": "1c0e379aea38e38e094cd1892883c3cf8ca65367",
+        "name": "SimilaritySearch",
+        "passage": "9af2e287fbb2205016ac87a5aec18e3bf63e4b284031f8f5823298c6b029860c",
+        "path": "README.md",
+        "proof_lines": [
+          12,
+          15
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Choose an approximate SearchGraph index or an exhaustive single-threaded or multithreaded search.",
+        "tree": "6afd567fb982c4c684d21faf9a2c1d39912956cf",
+        "version": "1.6.14"
+      },
+      "195f4218-6b04-4c05-a00e-4e57ae4ff715": {
+        "blob": "7068d8bd40082991ec9879677d2a24006f41e5f3",
+        "name": "ParallelNeighbors",
+        "passage": "172f32951f4486d30020b1afea814c930801cdb9c21e476dec71a2b4a0d62fb1",
+        "path": "README.md",
+        "proof_lines": [
+          6,
+          6
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Search for exact nearest neighbors by parallel brute force in high-dimensional spaces.",
+        "tree": "57ca8bbb56bda1e6eb8da2a734773f7ec9176eb5",
+        "version": "0.3.0"
+      },
+      "540f64fa-c57e-11e8-081c-41422cda4629": {
+        "blob": "36006cf6471e1dbd17155fddf602305ba46484af",
+        "name": "HNSW",
+        "passage": "5a7512a9f50f88c69530a9716410eb44f8d21b22d8e60b6bc7b6b1960ce5ae6a",
+        "path": "src/algorithm.jl",
+        "proof_lines": [
+          86,
+          100
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Use a hierarchical navigable small-world graph to query approximate neighbors.",
+        "tree": "586d0d5f145004e0510acaeef3bfe97cff4f21de",
+        "version": "0.1.6"
+      },
+      "b8a86587-4115-5ab1-83bc-aa920d37bbce": {
+        "blob": "c3e447a5bfe2ce335df443d97fd757586c0ffe39",
+        "name": "NearestNeighbors",
+        "passage": "c6ab6037aeb8c81de098428458750f5829718c6b3ebab1faf53008c6bf59bb2c",
+        "path": "README.md",
+        "proof_lines": [
+          23,
+          30
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Find the closest points or points within a radius using KDTree. The package also offers BallTree and BruteTree.",
+        "tree": "a39bf5ba9803e2020ded3073881f67bf81f8532b",
+        "version": "1.0.0"
+      }
+    },
+    "reviewed_on": "2026-12-11",
+    "task": "Find nearest neighbors",
+    "title": "Compare exact and approximate nearest-neighbor search"
+  },
+    "hmc-sampling": {
+      "current_release": true,
+      "packages": {
+        "0bf59076-c3b1-5ca4-86bd-e02cd72cde3d": {
+          "blob": "e1544123d462d80633b0e45624d273527f4f6016",
+          "name": "AdvancedHMC",
+          "passage": "01b7ef9a440ea531cfeb1e843142c0d298f4be9e62f1d4b210507ca4ebd7bdfb",
+          "path": "README.md",
+          "proof_lines": [
+            30,
+            30
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Documents sampling a multivariate target with the No-U-Turn Sampler",
+          "source": "https://github.com/TuringLang/AdvancedHMC.jl/blob/7127da66e48b465d5be35a3838ff16d9c0f8b0cc/README.md#L30-L30",
+          "tree": "f54d8df29de7eacb29211422c2e47cc4358af7e7",
+          "version": "0.8.8"
+        },
+        "bbc10e6e-7c05-544b-b16e-64fede858acb": {
+          "blob": "408e530751a3b0f810c6b469d7ac659c2c12a5c8",
+          "name": "DynamicHMC",
+          "passage": "a65968fba82b3035c66d6c7a48b2280f2ea0c61de3747bc30750ae60e36094c9",
+          "path": "README.md",
+          "proof_lines": [
+            15,
+            15
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Implements a dynamic version of the No-U-Turn Sampler",
+          "tree": "8701ca85151f7684474f95adcbee6ccc6b8dcc46",
+          "version": "3.6.2"
+        }
+      },
+      "reviewed_on": "2026-12-11",
+      "task": "Sample from a target distribution with Hamiltonian Monte Carlo",
+      "title": "Compare Hamiltonian Monte Carlo samplers"
+    },
+    "incomplete-lu": {
+      "current_release": true,
+      "packages": {
+        "40713840-3770-5561-ab4c-a76e7d0d7895": {
+          "blob": "01ecfe40f3e647f3577e5fea6a24278e48b7075e",
+          "name": "IncompleteLU",
+          "passage": "69be518629ac05c71b7e954c57b63f0717402cab49c776831eac17dd73977a17",
+          "path": "README.md",
+          "proof_lines": [
+            32,
+            49
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Uses a drop tolerance to build an incomplete LU preconditioner with controlled fill-in",
+          "tree": "6c676e79f98abb6d33fa28122cad099f1e464afe",
+          "version": "0.2.1"
+        },
+        "88f59080-6952-5380-9ea5-54057fb9a43f": {
+          "blob": "48a46b1ec29863dfcb53362e87e2223fdd170a42",
+          "name": "ILUZero",
+          "passage": "f775d563d8673eb670dbfc8f91658cc5c560c875ae50b10e93443e58096a7f5d",
+          "path": "README.md",
+          "proof_lines": [
+            3,
+            3
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Provides zero-fill incomplete LU and supports non-allocating factorization updates",
+          "tree": "b007cfc7f9bee9a958992d2301e9c5b63f332a90",
+          "version": "0.2.0"
+        }
+      },
+      "reviewed_on": "2026-12-11",
+      "task": "Precondition sparse linear systems with incomplete LU",
+      "title": "Compare incomplete LU preconditioners"
+    },
+    "netcdf-array-io": {
+      "current_release": true,
+      "packages": {
+        "30363a11-5582-574a-97bb-aa9a979735b9": {
+          "blob": "21e594ee3ee4efe80c1a9c06def242668b912a3f",
+          "name": "NetCDF",
+          "passage": "96bdf24e0e7385b21578740cb32b058749570cc35c6f10600f38655034123f1c",
+          "path": "README.md",
+          "proof_lines": [
+            9,
+            9
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Documents high- and medium-level interfaces for reading and writing NetCDF files",
+          "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+          "version": "0.12.2"
+        },
+        "85f8d34a-cbdd-5861-8df4-14fed0d494ab": {
+          "blob": "a76cf732ec8e15d7562177eb834d77c20eb73f7a",
+          "name": "NCDatasets",
+          "passage": "bda9d61fc19d43809600e483fed8575695c75cb346dc7c7f80b5df40dc858709",
+          "path": "README.md",
+          "proof_lines": [
+            38,
+            41
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Documents creating, exploring, loading, and editing NetCDF datasets",
+          "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+          "version": "0.14.16"
+        }
+      },
+      "reviewed_on": "2026-12-11",
+      "task": "Read and write NetCDF arrays",
+      "title": "Compare NetCDF file libraries"
+    },
+    "woodbury-updates": {
+      "current_release": true,
+      "packages": {
+        "9f1bac23-581c-4ebc-bd36-df60d764636d": {
+          "blob": "8f8f1359b023689163a0fbc3c22bc4098ef8159b",
+          "name": "WoodburyFactorizations",
+          "passage": "cabf39f1f8683a52a8077bd5e3abe31552ce964800b4d8f70a3c1424031d6fb3",
+          "path": "src/WoodburyFactorizations.jl",
+          "proof_lines": [
+            129,
+            129
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Defines the inverse of a Woodbury structured update through its factorization",
+          "source": "https://github.com/SebastianAment/WoodburyFactorizations.jl/blob/5fe43d5fb4aaec5e0eaef0a09a39f57863944c22/src/WoodburyFactorizations.jl#L129-L129",
+          "tree": "a54a7925b96f109de91094ef83e2ebd3f72a593a",
+          "version": "1.1.0"
+        },
+        "efce3f68-66dc-5838-9240-27a6d6f5f9b6": {
+          "blob": "35b0f203b274b33a86e16ff56189ec5fcaddbe7e",
+          "name": "WoodburyMatrices",
+          "passage": "6ac9995b5cefc31b9324302a9ff70c8d24d1f63da583d4d123fb31ee8a5581df",
+          "path": "README.md",
+          "proof_lines": [
+            16,
+            18
+          ],
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "role": "Documents a Woodbury representation of dense or sparse matrices updated by A + U*C*V and the reduced inverse",
+          "source": "https://github.com/JuliaLinearAlgebra/WoodburyMatrices.jl/blob/dd1fade092e3eb3ae4edd9c9f22ac93d57c476d4/README.md#L16-L18",
+          "tree": "248a7031b3da79a127f14e5dc5f417e26f9f6db7",
+          "version": "1.1.0"
+        }
+      },
+      "reviewed_on": "2026-12-11",
+      "task": "Invert matrices after low-rank updates",
+      "title": "Compare Woodbury update libraries"
+    },
+  "cubic-spline-interpolation": {
+    "current_release": true,
+    "packages": {
+      "093aae92-e908-43d7-9660-e50ee39d5a0a": {
+        "blob": "4cea34c4555c30765bd29a621a7c600f2b784568",
+        "name": "BSplineKit",
+        "passage": "4fdace7ef78062c29a80002ecffc3f4749c02c61016bf1882b4d94c7e116beba",
+        "path": "README.md",
+        "proof_lines": [
+          40,
+          52
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Interpolate nonuniform sample positions using an explicit order-four B-spline.",
+        "tree": "97ff0843861ef3d10a6f07a4d2830aed50f6145e",
+        "version": "0.19.3"
+      },
+      "39dd38d3-220a-591b-8e3c-4c3a8c710a94": {
+        "blob": "80c773fe8bb25a6ffbaf1d6aa57c5cc044149dc3",
+        "name": "Dierckx",
+        "passage": "69e9f89d78149c9213f8f16d9befd86ac4ee858f0b39af64e53c5b842539c81e",
+        "path": "README.md",
+        "proof_lines": [
+          47,
+          58
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Fit a one-dimensional spline to unevenly spaced observations with Spline1D and evaluate it at new points.",
+        "source": "https://github.com/JuliaMath/Dierckx.jl/blob/bd9784462be82cd0e7c77329d3a9cef641dd603a/README.md#L47-L58",
+        "tree": "7da4b14cc4c3443a1afc64abee17f4fcb45ad837",
+        "version": "0.5.4"
+      },
+      "82cc6244-b520-54b8-b5a6-8a565e85f1d0": {
+        "blob": "1642569f10dead05e5e060ad243ae501cf1a3c5c",
+        "name": "DataInterpolations",
+        "passage": "46b1475963e5b654e07093f27fb688063214dd752ddd100be747e47e98d715eb",
+        "path": "docs/src/interface.md",
+        "proof_lines": [
+          23,
+          31
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Construct a cubic spline from values and sample locations, with optional extrapolation.",
+        "tree": "fa1d014c86cc3ee0c472f02efe7fdb0e72326473",
+        "version": "10.1.6"
+      }
+    },
+    "reviewed_on": "2026-12-11",
+    "task": "Fit a cubic spline through unevenly spaced observations",
+    "title": "Compare tools for cubic spline interpolation"
+  },
+  "parallel-worker-dispatch": {
+    "current_release": true,
+    "packages": {
+      "8ba89e20-285c-5b6f-9357-94700520ee1b": {
+        "anchor": "Distributed.pmap",
+        "julia_version": "1.13.5",
+        "name": "Distributed",
+        "role": "Map the same function over inputs using a pool of Julia worker processes with pmap."
+      },
+      "d58978e5-989f-55fb-8d15-ea34adc7bf54": {
+        "blob": "2d9e27c4f6bf71663dad78e876f9a08027e4a099",
+        "name": "Dagger",
+        "passage": "51afb06bc8f6b4e946a214859abc0a2b50f4324b60002d645b833347286eb746",
+        "path": "docs/src/datadeps.md",
+        "proof_lines": [
+          243,
+          246
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Spawn tasks under a round-robin scheduler and declare which arguments each task reads or updates.",
+        "source": "https://github.com/JuliaParallel/Dagger.jl/blob/034f72a85971b9ada81fa09ab6ca037e7f0fe72d/docs/src/datadeps.md#L243-L246",
+        "tree": "e1d533f0ae7cbea4d027ab8198e477e4a5d31bb5",
+        "version": "0.22.7"
+      }
+    },
+    "reviewed_on": "2026-12-11",
+    "task": "Dispatch independent jobs across multiple compute processes",
+    "title": "Compare process-level work dispatch"
+  },
+  "chunked-array-access": {
+    "current_release": true,
+    "packages": {
+      "0a941bbe-ad1d-11e8-39d9-ab76183a1d99": {
+        "blob": "aa72af0a842ef890f0f4c4e624377c36daae3df1",
+        "name": "Zarr",
+        "passage": "01ef2edda39c33b8fc76af7e27ebddba69242b147a4d23f2c04a178a5c440341",
+        "path": "README.md",
+        "proof_lines": [
+          3,
+          4
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Read and write compressed chunked Zarr v2 and v3 arrays through the Julia package facade.",
+        "source": "https://github.com/JuliaIO/Zarr.jl/blob/7d744ed12e1c82a994b4a0fe40b61db7cae154e9/Zarr/README.md#L3-L4",
+        "tree": "b89985d618d9de2759761863ac2dd4735cdafc65",
+        "version": "0.11.2"
+      },
+      "3c3547ce-8d99-4f5e-a174-61eb10b00ae3": {
+        "blob": "994bc38b0ebfa91d1f0f760e32b298ee200e01a6",
+        "name": "DiskArrays",
+        "passage": "56444ad04637684ade6f9c999220808965a870b4d9de28d90549f5abfebbb092",
+        "path": "src/diskarray.jl",
+        "proof_lines": [
+          43,
+          48
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Use eachchunk to iterate the Cartesian index range of each chunk in a disk-backed array.",
+        "tree": "49bd7d5b2c773a078b076f0d491c9c30b4715586",
+        "version": "0.4.25",
+        "source": "https://storage.julialang.net/package/3c3547ce-8d99-4f5e-a174-61eb10b00ae3/49bd7d5b2c773a078b076f0d491c9c30b4715586"
+      }
+    },
+    "reviewed_on": "2026-12-11",
+    "task": "Iterate chunks of disk-backed arrays without loading the complete dataset",
+    "title": "Browse tools for chunked array access"
+  },
+  "force-directed-graphs": {
+    "current_release": true,
+    "packages": {
+      "1ecd5474-83a3-4783-bb4f-06765db800d2": {
+        "blob": "270f2bf104a7005304a595ee6f19a1dfa821f648",
+        "name": "GraphMakie",
+        "passage": "0171b209318dbe1624319cf4dc1d6f8f06e39cc56933e8024b9e4db4e268fb62",
+        "path": "docs/src/index.md",
+        "proof_lines": [
+          27,
+          30
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Supply layouts from NetworkLayout when drawing graphs, or supply a layout function returning node positions.",
+        "source": "https://github.com/MakieOrg/GraphMakie.jl/blob/327f80b0870b863e426625720221ac0c89afce1b/docs/src/index.md#L27-L30",
+        "tree": "c290ddd361912279fa13cd19452cb86e1eda3966",
+        "version": "0.6.6"
+      },
+      "46757867-2c16-5918-afeb-47bfcb05e46a": {
+        "blob": "7f932a988999e34c519387ab0952651773a37d51",
+        "name": "NetworkLayout",
+        "passage": "1c9db0bdaaa562d4283267b64bbf507e75f6eeb6a7cbacb8618e05ce5291e695",
+        "path": "src/spring.jl",
+        "proof_lines": [
+          4,
+          18
+        ],
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "role": "Compute node coordinates using the Fruchterman–Reingold spring and repulsion model.",
+        "tree": "4d0e23083a6f884c60a9ec61a97e1098cc524be2",
+        "version": "0.4.11",
+        "source": "https://storage.julialang.net/package/46757867-2c16-5918-afeb-47bfcb05e46a/4d0e23083a6f884c60a9ec61a97e1098cc524be2"
+      }
+    },
+    "reviewed_on": "2026-12-11",
+    "task": "Draw graph edges with a force-directed layout",
+    "title": "Compare Julia tools for force-directed graph layout"
   }
 }

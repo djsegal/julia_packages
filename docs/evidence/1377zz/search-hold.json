@@ -1,0 +1,16 @@
+[
+  {"query":"Example.jl","intent":"identity","expected":["Example"]},
+  {"query":"OptimizationAuglag.jl","intent":"identity","expected":["OptimizationAuglag"]},
+  {"query":"SphericalHarmonicArrays.jl","intent":"identity","expected":["SphericalHarmonicArrays"]},
+  {"query":"CSV.read","intent":"symbol","expected":["CSV"]},
+  {"query":"Graphs.dijkstra_shortest_paths","intent":"symbol","expected":["Graphs"]},
+  {"query":"DataFrames.groupby","intent":"symbol","expected":["DataFrames"]},
+  {"query":"read a CSV with missing values","intent":"task","expected":["CSV","CSVFiles","DelimitedFiles"]},
+  {"query":"solve a stiff ODE with events","intent":"task","expected":["OrdinaryDiffEq","OrdinaryDiffEqBDF","DifferentialEquations","Sundials"]},
+  {"query":"fit a linear mixed-effects model","intent":"task","expected":["MixedModels","RegressionFormulae","MixedModelsSim"]},
+  {"query":"sparse matrix refactorization on a GPU","intent":"task","expected":["CUSOLVERRF","CUDA","CUSOLVER","cuDSS"]},
+  {"query":"solve a nonlinear program with inequality constraints","intent":"task","expected":["Ipopt","MadNLP","MadNCL","OptimizationAuglag","NonlinearSolve"]},
+  {"query":"optimize an efficient frontier portfolio","intent":"task","expected":["PortfolioOptim","PortfolioOptimiser","PortfolioOptimization","AssetAllocation"]},
+  {"query":"compare packages for sparse nearest-neighbor search","intent":"alternatives","expected":["NearestNeighbors","SimilaritySearch","HNSW","Faiss"]},
+  {"query":"forecast next week's rain in Berlin","intent":"control","expected":[]}
+]

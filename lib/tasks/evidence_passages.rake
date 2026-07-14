@@ -18,7 +18,11 @@ namespace :catalog do
       %w[1377j/guided-passages 1377k/guided-passages 1377y/task-passages 1377z/task-passages
          1377zb/task-passages 1377zc/task-passages 1377zd/task-passages 1377ze/task-passages 1377zf/task-passages
          1377zh/task-passages 1377zi/task-passages 1377zj/task-passages 1377zl/task-passages
-         1377zn/nonstandard-passages 1377zo/task-passages 1377zo/selected-source-passages].map do |shard|
+         1377zn/nonstandard-passages 1377zo/task-passages 1377zo/selected-source-passages
+         1377zv/public-bindings 1377zv/task-passages 1377zx/searchgraph-declarations
+         1377zy/pinned-passages 1377zy/frontier-passages
+         1377zz/prepared-passages 1377zz/checked-passages 1377zzd/task-passages
+         1377zzg/arrow-docstrings 1377zzg/tensoralgebra-passages].map do |shard|
         [Rails.root.join("docs/evidence", "#{shard}.jsonl"), nil]
       end
     end
@@ -50,7 +54,7 @@ namespace :catalog do
                 unless [uuid, registry].all? { |key| PackageSearch::UUID.match?(key) } &&
                        [tree, blob].all? { |hash| /\A[a-f0-9]{40}\z/.match?(hash) } &&
                        /\A\d[\w.+-]{0,62}\z/.match?(version) &&
-                       %w[declaration example export heading paragraph].include?(kind) &&
+                       %w[declaration example export heading paragraph public].include?(kind) &&
                        source_path.is_a?(String) && source_path.split("/", -1).none? { |part| ["", ".", ".."].include?(part) } &&
                        first_line.is_a?(Integer) && last_line.is_a?(Integer) && first_line.positive? && last_line >= first_line &&
                        excerpt.is_a?(String) && evidence.fetch("sha256") == Digest::SHA256.hexdigest(excerpt)
@@ -65,6 +69,18 @@ namespace :catalog do
                   identity.concat([first, last])
                 end
                 locator = evidence.except("uuid", "tree", "kind", "symbol", "excerpt")
+                if locator["source_role"] == "qualified_docstring" &&
+                   !(kind == "paragraph" && evidence["name"].present? && source_path.start_with?("src/") &&
+                     evidence["symbol"].to_s.start_with?("#{evidence['name']}.") &&
+                     EvidencePassage::QUALIFIED_SYMBOL.match?(evidence["symbol"]) && evidence.key?("start_byte"))
+                  raise ArgumentError, "Invalid qualified docstring"
+                end
+                if (scope = locator["declaration_namespace"])
+                  unless kind == "declaration" && evidence["name"].present? &&
+                         /\A#{Regexp.escape(evidence["name"])}(?:\.[\p{L}_][\p{L}\p{N}_]*)*\z/.match?(scope)
+                    raise ArgumentError, "Invalid declaration namespace"
+                  end
+                end
                 if locator["source"].to_s.start_with?("https://gitlab.com/") && locator["commit"] &&
                    !EvidencePassage.explicit_gitlab_locator?(locator)
                   raise ArgumentError, "Invalid pinned GitLab file locator"
@@ -132,15 +148,45 @@ namespace :catalog do
           AND evidence_passages.locator->>'commit' = EXCLUDED.locator->>'commit'
           AND evidence_passages.locator->>'source' = EXCLUDED.locator->>'source'
         SQL
+        archived_directory_upgrade = <<~SQL.squish
+          evidence_passages.locator->>'source_scope' IN ('exact_local_archive', 'exact_bare_tree')
+          AND evidence_passages.locator->>'commit' IS NULL
+          AND EXCLUDED.locator->>'source_scope' = 'verified_software_heritage_directory'
+          AND EXCLUDED.locator->>'source' = 'https://archive.softwareheritage.org/api/1/directory/' || EXCLUDED.tree || '/'
+          AND EXISTS (
+            SELECT 1 FROM packages
+            WHERE packages.uuid = EXCLUDED.package_uuid AND packages.canonical_package_id IS NULL
+              AND packages.catalog_metadata->'release_observations' @> jsonb_build_array(jsonb_build_object(
+                'registry', EXCLUDED.locator->>'registry', 'version', EXCLUDED.locator->>'version', 'tree', EXCLUDED.tree,
+                'status', 'verified_exact_tree', 'acquisition', 'verified_software_heritage_directory',
+                'source', EXCLUDED.locator->>'source'))
+          )
+        SQL
+        namespace_upgrade = <<~SQL.squish
+          evidence_passages.locator->>'declaration_namespace' IS NULL
+          AND EXCLUDED.locator->>'declaration_namespace' IS NOT NULL
+        SQL
+        docstring_upgrade = <<~SQL.squish
+          evidence_passages.locator->>'source_role' IS NULL
+          AND EXCLUDED.locator->>'source_role' = 'qualified_docstring'
+        SQL
+        locator_upgrade = [pinned_file_upgrade, reviewed_task_upgrade, archived_directory_upgrade].map { |check| "(#{check})" }.join(" OR ")
         <<~SQL
           INSERT INTO evidence_passages (#{columns}) SELECT #{columns} FROM eligible
           ON CONFLICT (id) DO UPDATE SET symbol = COALESCE(EXCLUDED.symbol, evidence_passages.symbol),
-            locator = CASE WHEN (#{pinned_file_upgrade}) OR (#{reviewed_task_upgrade}) THEN evidence_passages.locator || EXCLUDED.locator
+            locator = CASE WHEN (#{archived_directory_upgrade}) AND evidence_passages.locator->>'source_scope' = 'exact_bare_tree'
+                           THEN evidence_passages.locator || EXCLUDED.locator || jsonb_build_object(
+                             'source_observation', 'exact_bare_tree', 'bare_tree_source', evidence_passages.locator->'source')
+                           WHEN #{locator_upgrade} THEN evidence_passages.locator || EXCLUDED.locator
+                           WHEN #{docstring_upgrade} THEN evidence_passages.locator || jsonb_build_object(
+                             'source_role', EXCLUDED.locator->'source_role')
+                           WHEN #{namespace_upgrade} THEN evidence_passages.locator || jsonb_build_object(
+                             'declaration_namespace', EXCLUDED.locator->'declaration_namespace')
                            ELSE evidence_passages.locator END
           WHERE evidence_passages.locator->'parser' IS NOT DISTINCT FROM EXCLUDED.locator->'parser'
             AND evidence_passages.excerpt = EXCLUDED.excerpt
             AND ((EXCLUDED.symbol IS NOT NULL AND evidence_passages.symbol IS DISTINCT FROM EXCLUDED.symbol)
-                 OR (#{pinned_file_upgrade}) OR (#{reviewed_task_upgrade}))
+                 OR #{locator_upgrade} OR #{namespace_upgrade} OR #{docstring_upgrade})
           RETURNING id, (xmax = 0) AS new_row
         SQL
       end

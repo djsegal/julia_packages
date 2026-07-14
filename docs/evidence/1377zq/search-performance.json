@@ -1,0 +1,445 @@
+{
+  "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+  "medians": {
+    "name": {
+      "api_ms": 7.74,
+      "mcp_ms": 4.31,
+      "native_ms": 45.95,
+      "count": 9
+    },
+    "symbol": {
+      "api_ms": 14.96,
+      "mcp_ms": 11.3,
+      "native_ms": 31.97,
+      "count": 12
+    },
+    "missing_evidence": {
+      "api_ms": 31.77,
+      "mcp_ms": 33.09,
+      "native_ms": 62.5,
+      "count": 9
+    },
+    "task": {
+      "api_ms": 27.81,
+      "mcp_ms": 26.39,
+      "native_ms": 54.19,
+      "count": 12
+    },
+    "alternative": {
+      "api_ms": 46.89,
+      "mcp_ms": 45.59,
+      "native_ms": 70.27,
+      "count": 9
+    }
+  },
+  "records": [
+    {
+      "query": "ONLINESTATS.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 14.03,
+      "mcp_ms": 4.31,
+      "native_ms": 81.38
+    },
+    {
+      "query": "DataFrames.stack",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 12.9,
+      "mcp_ms": 14.18,
+      "native_ms": 404.26
+    },
+    {
+      "query": "prove reproducible task inference from a nonexistent package SaffronKeyEel",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 35.3,
+      "mcp_ms": 33.2,
+      "native_ms": 62.5
+    },
+    {
+      "query": "write a table to columnar parquet storage",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 32.71,
+      "mcp_ms": 26.71,
+      "native_ms": 60.48
+    },
+    {
+      "query": "CSV.Rows",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 14.83,
+      "mcp_ms": 10.18,
+      "native_ms": 35.46
+    },
+    {
+      "query": "PARQUET2.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 3.15,
+      "mcp_ms": 7.35,
+      "native_ms": 92.96
+    },
+    {
+      "query": "incrementally estimate quantiles from a stream",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 25.43,
+      "mcp_ms": 25.88,
+      "native_ms": 55.42
+    },
+    {
+      "query": "Graphs.connected_components",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 22.88,
+      "mcp_ms": 11.17,
+      "native_ms": 36.99
+    },
+    {
+      "query": "prove reproducible task inference from a nonexistent package SaffronKeyEel",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 31.77,
+      "mcp_ms": 33.09,
+      "native_ms": 64.46
+    },
+    {
+      "query": "MONTECARLOMEASUREMENTS.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 10.5,
+      "mcp_ms": 9.57,
+      "native_ms": 125.11
+    },
+    {
+      "query": "PARQUET2.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 7.99,
+      "mcp_ms": 5.46,
+      "native_ms": 35.32
+    },
+    {
+      "query": "unmeasured NeonBison.attach_numpy fingerprint",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 17.19,
+      "mcp_ms": 16.07,
+      "native_ms": 32.26
+    },
+    {
+      "query": "incrementally estimate quantiles from a stream",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 22.92,
+      "mcp_ms": 22.92,
+      "native_ms": 43.8
+    },
+    {
+      "query": "CSV.Rows",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 16.99,
+      "mcp_ms": 11.44,
+      "native_ms": 33.28
+    },
+    {
+      "query": "Graphs.connected_components",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 19.87,
+      "mcp_ms": 12.81,
+      "native_ms": 30.66
+    },
+    {
+      "query": "unmeasured NeonBison.attach_numpy fingerprint",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 20.15,
+      "mcp_ms": 19.09,
+      "native_ms": 45.27
+    },
+    {
+      "query": "propagate uncertainty in a Monte Carlo particle calculation",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 35.84,
+      "mcp_ms": 34.54,
+      "native_ms": 63.3
+    },
+    {
+      "query": "write a table to columnar parquet storage",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 31.84,
+      "mcp_ms": 25.52,
+      "native_ms": 62.01
+    },
+    {
+      "query": "Tables.columntable",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 15.1,
+      "mcp_ms": 9.56,
+      "native_ms": 30.07
+    },
+    {
+      "query": "Graphs.connected_components",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 10.85,
+      "mcp_ms": 11.49,
+      "native_ms": 24.41
+    },
+    {
+      "query": "ONLINESTATS.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 6.55,
+      "mcp_ms": 3.88,
+      "native_ms": 41.13
+    },
+    {
+      "query": "replace missing measurements with a rolling median",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 23.74,
+      "mcp_ms": 24.55,
+      "native_ms": 39.97
+    },
+    {
+      "query": "replace missing measurements with a rolling median",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 27.25,
+      "mcp_ms": 27.33,
+      "native_ms": 54.28
+    },
+    {
+      "query": "DataFrames.stack",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 18.48,
+      "mcp_ms": 12.71,
+      "native_ms": 33.66
+    },
+    {
+      "query": "propagate uncertainty in a Monte Carlo particle calculation",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 33.95,
+      "mcp_ms": 32.22,
+      "native_ms": 54.09
+    },
+    {
+      "query": "alternatives for automatic differentiation over array programs",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 850.97,
+      "mcp_ms": 1122.32,
+      "native_ms": 858.08
+    },
+    {
+      "query": "propagate uncertainty in a Monte Carlo particle calculation",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 40.09,
+      "mcp_ms": 35.6,
+      "native_ms": 62.8
+    },
+    {
+      "query": "CSV.Rows",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 17.81,
+      "mcp_ms": 11.57,
+      "native_ms": 36.94
+    },
+    {
+      "query": "write a table to columnar parquet storage",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 26.86,
+      "mcp_ms": 26.08,
+      "native_ms": 49.45
+    },
+    {
+      "query": "alternatives for automatic differentiation over array programs",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 846.58,
+      "mcp_ms": 839.15,
+      "native_ms": 862.27
+    },
+    {
+      "query": "incrementally estimate quantiles from a stream",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 24.95,
+      "mcp_ms": 24.41,
+      "native_ms": 48.58
+    },
+    {
+      "query": "alternatives for parsing command line argument flags",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 43.5,
+      "mcp_ms": 45.59,
+      "native_ms": 64.41
+    },
+    {
+      "query": "alternatives for out of core disk backed arrays",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 32.66,
+      "mcp_ms": 35.79,
+      "native_ms": 54.09
+    },
+    {
+      "query": "alternatives for out of core disk backed arrays",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 33.51,
+      "mcp_ms": 31.86,
+      "native_ms": 56.22
+    },
+    {
+      "query": "alternatives for out of core disk backed arrays",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 31.84,
+      "mcp_ms": 31.61,
+      "native_ms": 49.67
+    },
+    {
+      "query": "PARQUET2.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 7.74,
+      "mcp_ms": 3.68,
+      "native_ms": 39.7
+    },
+    {
+      "query": "DataFrames.stack",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 12.15,
+      "mcp_ms": 11.16,
+      "native_ms": 23.15
+    },
+    {
+      "query": "MONTECARLOMEASUREMENTS.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 10.65,
+      "mcp_ms": 3.58,
+      "native_ms": 39.29
+    },
+    {
+      "query": "Tables.columntable",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 8.75,
+      "mcp_ms": 9.21,
+      "native_ms": 24.01
+    },
+    {
+      "query": "prove reproducible task inference from a nonexistent package SaffronKeyEel",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 29.65,
+      "mcp_ms": 32.26,
+      "native_ms": 58.51
+    },
+    {
+      "query": "recover the original CSV compression from a DataFrames groupby result",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 76.52,
+      "mcp_ms": 74.35,
+      "native_ms": 97.25
+    },
+    {
+      "query": "alternatives for parsing command line argument flags",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 49.89,
+      "mcp_ms": 56.79,
+      "native_ms": 74.63
+    },
+    {
+      "query": "MONTECARLOMEASUREMENTS.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 6.01,
+      "mcp_ms": 4.21,
+      "native_ms": 46.98
+    },
+    {
+      "query": "recover the original CSV compression from a DataFrames groupby result",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 73.34,
+      "mcp_ms": 72.54,
+      "native_ms": 95.78
+    },
+    {
+      "query": "alternatives for parsing command line argument flags",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 46.89,
+      "mcp_ms": 43.29,
+      "native_ms": 70.27
+    },
+    {
+      "query": "ONLINESTATS.JL",
+      "kind": "name",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 7.48,
+      "mcp_ms": 4.49,
+      "native_ms": 45.95
+    },
+    {
+      "query": "Tables.columntable",
+      "kind": "symbol",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 8.86,
+      "mcp_ms": 9.58,
+      "native_ms": 21.19
+    },
+    {
+      "query": "recover the original CSV compression from a DataFrames groupby result",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 73.73,
+      "mcp_ms": 73.26,
+      "native_ms": 99.44
+    },
+    {
+      "query": "replace missing measurements with a rolling median",
+      "kind": "task",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 28.37,
+      "mcp_ms": 28.48,
+      "native_ms": 51.47
+    },
+    {
+      "query": "unmeasured NeonBison.attach_numpy fingerprint",
+      "kind": "missing_evidence",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 22.76,
+      "mcp_ms": 20.0,
+      "native_ms": 45.02
+    },
+    {
+      "query": "alternatives for automatic differentiation over array programs",
+      "kind": "alternative",
+      "catalog": "b64a92e3402b8f81f4a0c8d853bac84ad516d33eeb171d85f4f76862be6dd850",
+      "api_ms": 845.05,
+      "mcp_ms": 837.64,
+      "native_ms": 855.35
+    }
+  ]
+}

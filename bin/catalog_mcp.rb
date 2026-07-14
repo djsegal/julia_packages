@@ -8,11 +8,11 @@ PROTOCOL = "2025-11-25"
 ORIGIN = "http://127.0.0.1:3777"
 UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
 TOOLS = {
-  "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Use an evidence scope for release passages or shipped manual anchors. Narrow evidence by package name or UUID.", %w[query], %w[scope version package topic registration depth julia_version]],
+  "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Use an evidence scope for release passages or verified manual anchors. Narrow evidence by package name or UUID.", %w[query], %w[scope version package topic registration depth julia_version]],
   "get_package" => ["Read release, registry, build, and evidence fields for a Julia package.", %w[uuid]],
   "get_release" => ["Read an exact registry release, including declared Pkg apps, and optionally compare runtime and artifact evidence.", %w[uuid registry version], %w[tree julia_version platform compare_version compare_tree]],
   "get_release_dependents" => ["Read same-registry dependent releases whose declared bounds include this version, optionally with exact downstream static use evidence.", %w[uuid registry version], %w[tree symbol after snapshot]],
-  "get_example" => ["Read the release-pinned usage example, if available.", %w[uuid]],
+  "get_example" => ["Read a documented usage example. Supply registry and version together for an exact release, with an optional tree pin.", %w[uuid], %w[registry version tree]],
   "list_comparisons" => ["Read the available evidence-backed comparison guides.", []],
   "compare" => ["Compare two packages by name, UUID, or /p/ path for an optional task or Julia runtime version.", %w[left right], %w[task topic julia_version]],
   "list_topics" => ["Read reviewed topic slugs and distinct package counts for the search topic filter.", []],
@@ -22,7 +22,8 @@ TOOLS = {
 def tool_list
   TOOLS.map do |name, (description, keys, optional)|
     { name:, description:, inputSchema: { type: "object", properties: (keys + Array(optional)).to_h { |key|
-      [key, { type: "string", minLength: 1, maxLength: (key == "after" ? 1024 : 200) }]
+      [key, { type: "string", minLength: (name == "search" && %w[scope version julia_version].include?(key) ? 0 : 1),
+              maxLength: (key == "after" ? 1024 : 200) }]
     }, required: keys, additionalProperties: false } }
   end
 end
@@ -58,20 +59,22 @@ def call_tool(params)
     raise ArgumentError, "Unknown tool or invalid arguments"
   end
 
-  unless arguments.all? { |key, value| value.is_a?(String) && value.strip.length.between?(1, key == "after" ? 1024 : 200) }
-    raise ArgumentError, "Arguments must be nonempty strings within their schema limits"
+  unless arguments.all? { |key, value|
+    minimum = name == "search" && %w[scope version julia_version].include?(key) ? 0 : 1
+    value.is_a?(String) && value.length <= (key == "after" ? 1024 : 200) && value.strip.length >= minimum
+  }
+    raise ArgumentError, "Arguments must be strings within their schema limits"
   end
-  data = case name
+  route = name == "get_example" && arguments.size == 1 ? "get_package" : name
+  data = case route
   when "search"
     if arguments["scope"] || arguments["version"] || arguments["package"]
-      scope = arguments.fetch("scope", "all")
-      raise ArgumentError, "Expected scope all, documentation, definitions, or uses" unless %w[all documentation definitions uses].include?(scope)
       if arguments.key?("depth")
         raise ArgumentError, "Depth filters package search"
       end
 
-      read_catalog("/api/v1/evidence", { search: arguments.fetch("query"), scope: scope }
-        .merge(arguments.slice("version", "package", "topic", "registration", "julia_version")))
+      read_catalog("/api/v1/evidence", { search: arguments.fetch("query") }
+        .merge(arguments.slice("scope", "version", "package", "topic", "registration", "julia_version")))
     else
       read_catalog("/api/v1/search", { search: arguments.fetch("query") }.merge(arguments.slice("topic", "registration", "depth", "julia_version")))
     end
@@ -83,18 +86,25 @@ def call_tool(params)
     read_catalog("/api/v1/topics")
   when "coverage"
     read_catalog("/api/v1/coverage")
-  when "get_release", "get_release_dependents"
+  when "get_release", "get_release_dependents", "get_example"
     uuid, registry, version = arguments.values_at("uuid", "registry", "version")
-    unless UUID.match?(uuid) && UUID.match?(registry) && version.match?(/\A[0-9][0-9A-Za-z.+-]*\z/)
+    unless UUID.match?(uuid) && UUID.match?(registry) && /\A[0-9][0-9A-Za-z.+-]*\z/.match?(version)
       raise ArgumentError, "Expected package and registry UUIDs and a release version"
     end
     path = "/api/v1/releases/#{uuid.downcase}/#{registry.downcase}/#{version}"
     if name == "get_release_dependents"
       read_catalog("#{path}/dependents", arguments.slice("tree", "symbol", "after", "snapshot"))
+    elsif name == "get_example"
+      if arguments.key?("tree") && !/\A[0-9a-f]{40}\z/.match?(arguments["tree"])
+        raise ArgumentError, "Expected an exact release tree hash"
+      end
+
+      read_catalog(path, arguments.slice("tree")).slice("schema_version", "catalog_revision", "uuid",
+                                                      "registry", "version", "source_tree", "documented_example")
     else
       read_catalog(path, arguments.slice("tree", "julia_version", "platform", "compare_version", "compare_tree"))
     end
-  when "get_package", "get_example"
+  when "get_package"
     uuid = arguments.fetch("uuid")
     raise ArgumentError, "Expected a package UUID" unless UUID.match?(uuid)
 

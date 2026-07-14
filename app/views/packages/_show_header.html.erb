@@ -7,8 +7,11 @@
     </nav>
 
     <div class="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-      <h1 class="break-all text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl"><%= @package.name %>.jl</h1>
-      <% if (stdlib = @package.stdlib) %>
+      <h1 class="break-all text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl"><%= @package.julia_runtime? ? "Julia runtime" : "#{@package.name}.jl" %></h1>
+      <% stdlib = @package.stdlib %>
+      <% if @package.julia_runtime? %>
+        <span class="rounded-md bg-indigo-50 px-2 py-1 text-sm font-semibold text-indigo-800">Last General source version · <%= @package.catalog_metadata["latest_version"] %></span>
+      <% elsif stdlib %>
         <span class="rounded-md bg-indigo-50 px-2 py-1 text-sm font-semibold text-indigo-800">Standard library · Julia <%= stdlib["julia_version"] %></span>
       <% elsif @package.uuid && @package.catalog_metadata["latest_version"].present? %>
         <span class="rounded-md bg-indigo-50 px-2 py-1 font-mono text-sm text-indigo-800"><%= @package.catalog_metadata["latest_version"] %></span>

@@ -1,0 +1,295 @@
+{
+  "catalog": "93660e1797eb2f29f07697703042523b3efeafb994acaabd41e1d6f910d5ed21",
+  "independent": {
+    "counts": {
+      "task": 7,
+      "identity": 1,
+      "symbol": 2,
+      "unrelated": 2
+    },
+    "hits": {
+      "task": 7,
+      "identity": 1,
+      "symbol": 2,
+      "unrelated": 2
+    },
+    "prior_hits": {
+      "task": 7,
+      "identity": 1,
+      "symbol": 2,
+      "unrelated": 2
+    },
+    "median_ms": 35.004999999999995,
+    "prior_median_ms": 78.16499999999999,
+    "cases": [
+      {
+        "intent": "task",
+        "query": "align two time series with dynamic time warping",
+        "expected": [
+          "DynamicAxisWarping",
+          "DTW",
+          "TimeWarp"
+        ],
+        "hit": true,
+        "names": [
+          "TemporalMixtureModels",
+          "ElasticFDA",
+          "MemoryKernelFitting",
+          "DynamicAxisWarping"
+        ],
+        "elapsed_ms": 59.3,
+        "prior_hit": true,
+        "prior_elapsed_ms": 240.02
+      },
+      {
+        "intent": "task",
+        "query": "model a queue using discrete event simulation",
+        "expected": [
+          "ConcurrentSim",
+          "SimJulia",
+          "DiscreteEvents",
+          "DiscreteEventSim"
+        ],
+        "hit": true,
+        "names": [
+          "Catalyst",
+          "Agents",
+          "Mango",
+          "ConcurrentSim",
+          "HetaImporter"
+        ],
+        "elapsed_ms": 66.18,
+        "prior_hit": true,
+        "prior_elapsed_ms": 311.92
+      },
+      {
+        "intent": "task",
+        "query": "find the shortest path on a weighted graph",
+        "expected": [
+          "Graphs",
+          "LightGraphs",
+          "SimpleWeightedGraphs",
+          "Pathfinding"
+        ],
+        "hit": true,
+        "names": [
+          "Graphs",
+          "AStarGridSearch",
+          "OptimalTransmissionRouting",
+          "LinearSegmentation",
+          "FiniteStateAutomata"
+        ],
+        "elapsed_ms": 31.96,
+        "prior_hit": true,
+        "prior_elapsed_ms": 74.03
+      },
+      {
+        "intent": "task",
+        "query": "numerically calculate an inverse Laplace transform",
+        "expected": [
+          "InverseLaplace",
+          "LaplaceTransforms"
+        ],
+        "hit": true,
+        "names": [
+          "InverseLaplace",
+          "LightPropagation",
+          "MeanFieldHomogenization",
+          "JointSurvivalModels",
+          "ILT"
+        ],
+        "elapsed_ms": 43.87,
+        "prior_hit": true,
+        "prior_elapsed_ms": 82.3
+      },
+      {
+        "intent": "task",
+        "query": "load BigWig file data from genome tracks",
+        "expected": [
+          "BBI",
+          "BigWig",
+          "BigWigs"
+        ],
+        "hit": true,
+        "names": [
+          "BigWig"
+        ],
+        "elapsed_ms": 31.26,
+        "prior_hit": true,
+        "prior_elapsed_ms": 107.99
+      },
+      {
+        "intent": "task",
+        "query": "parse astronomical units from FITS headers",
+        "expected": [
+          "VOUnits",
+          "UnitfulAstro",
+          "FITSIO",
+          "AstroIO"
+        ],
+        "hit": true,
+        "names": [
+          "FITSHeaders",
+          "FITSFiles",
+          "CamiFITS",
+          "AstroFITS",
+          "FITSIO"
+        ],
+        "elapsed_ms": 47.5,
+        "prior_hit": true,
+        "prior_elapsed_ms": 122.94
+      },
+      {
+        "intent": "task",
+        "query": "read an Apache Parquet file into a Julia table",
+        "expected": [
+          "Parquet",
+          "Parquet2",
+          "Dagger",
+          "DataFrames"
+        ],
+        "hit": true,
+        "names": [
+          "Parquet2",
+          "ParquetFiles",
+          "Parquet",
+          "AustralianElectricityMarkets",
+          "WRDSMerger"
+        ],
+        "elapsed_ms": 48.61,
+        "prior_hit": true,
+        "prior_elapsed_ms": 120.95
+      },
+      {
+        "intent": "identity",
+        "query": "ForestMensuration.jl",
+        "expected": [
+          "ForestMensuration"
+        ],
+        "hit": true,
+        "names": [
+          "ForestMensuration"
+        ],
+        "elapsed_ms": 8.07,
+        "prior_hit": true,
+        "prior_elapsed_ms": 12.84
+      },
+      {
+        "intent": "symbol",
+        "query": "Graphs.dijkstra_shortest_paths",
+        "expected": [
+          "Graphs"
+        ],
+        "hit": true,
+        "names": [
+          "Graphs",
+          "IndexedGraphs"
+        ],
+        "elapsed_ms": 18.39,
+        "prior_hit": true,
+        "prior_elapsed_ms": 33.64
+      },
+      {
+        "intent": "symbol",
+        "query": "DSP.conv",
+        "expected": [
+          "DSP"
+        ],
+        "hit": true,
+        "names": [
+          "DSP"
+        ],
+        "elapsed_ms": 14.86,
+        "prior_hit": true,
+        "prior_elapsed_ms": 34.84
+      },
+      {
+        "intent": "unrelated",
+        "query": "find the collection counter for a restaurant reservation",
+        "expected": [],
+        "hit": true,
+        "names": [],
+        "elapsed_ms": 25.7,
+        "prior_hit": true,
+        "prior_elapsed_ms": 34.94
+      },
+      {
+        "intent": "unrelated",
+        "query": "remove wax from a cotton rain jacket with an ice cube",
+        "expected": [],
+        "hit": true,
+        "names": [],
+        "elapsed_ms": 38.05,
+        "prior_hit": true,
+        "prior_elapsed_ms": 35.79
+      }
+    ]
+  },
+  "development": [
+    {
+      "intent": "task",
+      "query": "iterate chunks of disk backed arrays without loading the complete dataset",
+      "expected": [
+        "DiskArrays",
+        "Zarr",
+        "Dagger",
+        "ChunkedArrays"
+      ],
+      "hit": true,
+      "names": [
+        "DiskArrays",
+        "Zarr",
+        "NeoKCT",
+        "WFDBX"
+      ],
+      "elapsed_ms": 34.96,
+      "prior_hit": false,
+      "prior_elapsed_ms": 176.77,
+      "guide": "chunked-array-access"
+    },
+    {
+      "intent": "task",
+      "query": "draw graph edges with a force directed layout",
+      "expected": [
+        "GraphMakie",
+        "NetworkLayout",
+        "GraphPlot",
+        "GraphRecipes",
+        "Graphs"
+      ],
+      "hit": true,
+      "names": [
+        "GraphMakie",
+        "NetworkLayout",
+        "LargeGraphs",
+        "KPlanarMin",
+        "Ties"
+      ],
+      "elapsed_ms": 30.31,
+      "prior_hit": false,
+      "prior_elapsed_ms": 158.85,
+      "guide": "force-directed-graphs"
+    },
+    {
+      "intent": "task",
+      "query": "compute matrix vectorization and duplication operators",
+      "expected": [
+        "VectorizationTransformations",
+        "MatrixCalculus",
+        "MatrixEquations"
+      ],
+      "hit": true,
+      "names": [
+        "VectorizationTransformations",
+        "CS1NeuralNetworks",
+        "OutputSignatures",
+        "RiemannThetaNumerics",
+        "StreamingKNN"
+      ],
+      "elapsed_ms": 36.65,
+      "prior_hit": false,
+      "prior_elapsed_ms": 1222.56,
+      "guide": null
+    }
+  ]
+}

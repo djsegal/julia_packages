@@ -1,0 +1,433 @@
+{
+  "summary": {
+    "evidence_top_five": 11,
+    "package_top_five": 11,
+    "evidence_ms": 35.81,
+    "package_ms": 43.715
+  },
+  "rows": [
+    {
+      "query": "write an Excel workbook with a named worksheet",
+      "owners": [
+        "XLSX"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "XLSX",
+        "SorptionModels",
+        "PollisExcel",
+        "PollisSpreadsheets",
+        "PrettyTables"
+      ],
+      "package_owners": [
+        "XLSX",
+        "SorptionModels",
+        "PollisExcel",
+        "PollisSpreadsheets",
+        "PrettyTables"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "XLSX",
+        "path": "docs/src/api/files.md",
+        "version": "0.13.5",
+        "tree": "b25a67a3a766bb15af05aa0cb0e076eb780b82b2",
+        "blob": "abce03ca3c70c2f724008416b64cf36296538336",
+        "first_line": 24,
+        "last_line": 26,
+        "symbol": null,
+        "excerpt": "Guide: [Writing large files](@ref). [`XLSX.writetable`](@ref) streams a whole table with\n`streaming=true`; `XLSX.addsheet!` adds a sheet to a `StreamWriter`, empty or with a\ntable's rows.",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 41.55,
+      "package_ms": 43.32
+    },
+    {
+      "query": "write Parquet with a Snappy codec",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Parquet"
+      ],
+      "package_owners": [
+        "Parquet",
+        "Parquet3"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 4,
+      "first_expected_passage": {
+        "name": "Parquet",
+        "path": "src/writer.jl",
+        "version": "0.8.6",
+        "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+        "first_line": 453,
+        "last_line": 458,
+        "symbol": "write_parquet",
+        "excerpt": "    Write a parquet file from a Tables.jl compatible table e.g DataFrame\n\nio                  -   A writable IO stream\ntbl                 -   A Tables.jl columnaccessible table e.g. a DataFrame\ncompression_code    -   Default \"SNAPPY\". The compression codec. The supported\n                        values are \"UNCOMPRESSED\", \"SNAPPY\", \"ZSTD\", \"GZIP\"",
+        "evidence_role": "api_documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 30.07,
+      "package_ms": 25.96
+    },
+    {
+      "query": "save a column table in parquet with zstd compression",
+      "owners": [
+        "Parquet",
+        "Parquet2",
+        "Parquet3"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Parquet",
+        "Parquet2",
+        "QuansiftMarketData"
+      ],
+      "package_owners": [
+        "Parquet",
+        "Parquet2",
+        "QuansiftMarketData",
+        "MacroEnergy",
+        "MotorTemperatureSciML"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 18,
+      "first_expected_passage": {
+        "name": "Parquet",
+        "path": "src/writer.jl",
+        "version": "0.8.6",
+        "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+        "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+        "first_line": 453,
+        "last_line": 458,
+        "symbol": "write_parquet",
+        "excerpt": "    Write a parquet file from a Tables.jl compatible table e.g DataFrame\n\nio                  -   A writable IO stream\ntbl                 -   A Tables.jl columnaccessible table e.g. a DataFrame\ncompression_code    -   Default \"SNAPPY\". The compression codec. The supported\n                        values are \"UNCOMPRESSED\", \"SNAPPY\", \"ZSTD\", \"GZIP\"",
+        "evidence_role": "api_documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 60.5,
+      "package_ms": 71.39
+    },
+    {
+      "query": "export records to an Apache Arrow stream",
+      "owners": [
+        "Arrow"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Arrow"
+      ],
+      "package_owners": [
+        "Arrow"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 18,
+      "first_expected_passage": {
+        "name": "Arrow",
+        "path": "docs/src/manual.md",
+        "version": "2.8.1",
+        "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+        "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+        "first_line": 220,
+        "last_line": 220,
+        "symbol": null,
+        "excerpt": "In addition to just writing out a single \"table\" of data as a single arrow record batch, `Arrow.write` also supports writing out multiple record batches when the input supports the `Tables.partitions` functionality. One immediate, though perhaps not incredibly useful example, is `Arrow.Stream`. `Arrow.Stream` implements `Tables.partitions` in that it iterates \"tables\" (specifically `Arrow.Table`), and as such, `Arrow.write` will iterate an `Arrow.Stream`, and write out each `Arrow.Table` as a separate record batch. Another important point for why this example works is because an `Arrow.Stream` iterates `Arrow.Table`s that all have the same schema. This is important because when writing arrow data, a \"schema\" message is always written first, with all subsequent record batches written with",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 42.88,
+      "package_ms": 57.37
+    },
+    {
+      "query": "write an HDF5 group containing a dataset",
+      "owners": [
+        "HDF5"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "HDF5"
+      ],
+      "package_owners": [
+        "HDF5",
+        "Fabio",
+        "MUST",
+        "BlockVIEM",
+        "JLD"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 11,
+      "first_expected_passage": {
+        "name": "HDF5",
+        "path": "src/highlevel.jl",
+        "version": "0.17.5",
+        "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+        "blob": "67242780e5d582e836ecbb8d77bfdc58e4095bdb",
+        "first_line": 3,
+        "last_line": 3,
+        "symbol": "h5write",
+        "excerpt": "function h5write(filename, name::AbstractString, data; pv...)",
+        "evidence_role": "declaration"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 50.68,
+      "package_ms": 64.23
+    },
+    {
+      "query": "write NetCDF variable values from a matrix",
+      "owners": [
+        "NetCDF",
+        "NCDatasets"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "NetCDF"
+      ],
+      "package_owners": [
+        "NetCDF",
+        "Linopy2Plasmo",
+        "GeoArrays",
+        "QDOASJulia",
+        "SyntheticReefDomain"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 11,
+      "first_expected_passage": {
+        "name": "NetCDF",
+        "path": "src/NetCDF.jl",
+        "version": "0.12.2",
+        "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+        "blob": "24ec82a76a9e062766a607c91a364f596e0b9f4a",
+        "first_line": 593,
+        "last_line": 602,
+        "symbol": "putvar",
+        "excerpt": "    NetCDF.putvar(v::NcVar,vals::Array;start::Vector=ones(Int,length(size(vals))),count::Vector=[size(vals)...])\n\nWrites the values from the array `vals` to a NetCDF file. `v` is the `NcVar` handle of the respective variable and `vals` is an array\nwith the same dimension as the variable in the NetCDF file.\n\n### Keyword arguments\n\n* `start` Vector of length `ndim(v)` setting the starting index for each dimension\n* `count` Vector of length `ndim(v)` setting the count of values to be read along each dimension. The value -1 is treated as a special case to read all values from this dimension\n",
+        "evidence_role": "api_documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 21.62,
+      "package_ms": 33.4
+    },
+    {
+      "query": "export a CSV table with a semicolon delimiter",
+      "owners": [
+        "CSV"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "CSV"
+      ],
+      "package_owners": [
+        "CSV",
+        "IncCSV",
+        "ASVAtlas"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "CSV",
+        "path": "docs/src/writing.md",
+        "version": "1.3.0",
+        "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+        "blob": "fa077a550af953144dba00a66e239e509c45d459",
+        "first_line": 4,
+        "last_line": 18,
+        "symbol": null,
+        "excerpt": "or `IO` and returns the sink.\n\n```@example writing\nusing CSV\n\ntable = (name=[\"Ada\", \"Grace\"], score=[9.5, missing])\noutput = IOBuffer()\nCSV.write(output, table)\nString(take!(output))\n```\n\nColumn tables render in parallel on up to `ntasks` tasks (`Threads.nthreads()`\nby default); the output is the same for every `ntasks` value. Row tables are\nwritten sequentially without being collected.\nThe writer works in bounded blocks of rows, so its memory use does not grow",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 47.5,
+      "package_ms": 58.13
+    },
+    {
+      "query": "save sparse arrays with a coordinate mask to HDF5",
+      "owners": [
+        "HDF5",
+        "JLD",
+        "JLD2"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "HDF5"
+      ],
+      "package_owners": [
+        "HDF5",
+        "DiskArrays",
+        "PotentialFrameWork"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 1,
+      "first_expected_passage": {
+        "name": "HDF5",
+        "path": "src/highlevel.jl",
+        "version": "0.17.5",
+        "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+        "blob": "67242780e5d582e836ecbb8d77bfdc58e4095bdb",
+        "first_line": 3,
+        "last_line": 3,
+        "symbol": "h5write",
+        "excerpt": "function h5write(filename, name::AbstractString, data; pv...)",
+        "evidence_role": "declaration"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 58.51,
+      "package_ms": 70.42
+    },
+    {
+      "query": "write to NetCDF and HDF5 without data conversion",
+      "owners": [],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "Rasters",
+        "GeoData",
+        "Circuitscape"
+      ],
+      "package_owners": [
+        "Rasters",
+        "GeoData",
+        "Circuitscape",
+        "QDOASJulia"
+      ],
+      "evidence_top_five": false,
+      "package_top_five": false,
+      "n_evidence": 4,
+      "first_expected_passage": null,
+      "reviewed_claims": 0,
+      "evidence_ms": 29.1,
+      "package_ms": 40.5
+    },
+    {
+      "query": "export an MP4 video from RGB frames",
+      "owners": [
+        "VideoIO",
+        "FFMPEG",
+        "Makie"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "VideoIO",
+        "ProjecturedVideo",
+        "MultiGridBarrier3d",
+        "Montage",
+        "AstroPlot"
+      ],
+      "package_owners": [
+        "VideoIO",
+        "ProjecturedVideo",
+        "MultiGridBarrier3d",
+        "Montage",
+        "AstroPlot"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "VideoIO",
+        "path": "docs/src/writing.md",
+        "version": "1.10.1",
+        "tree": "88b9af98754c5f0e60ebc732da21c7cac5f2e393",
+        "blob": "f90047dbfbc4fb0b60f58903f5c038cc6a9ff798",
+        "first_line": 37,
+        "last_line": 62,
+        "symbol": null,
+        "excerpt": "An example saving a series of png files as a video:\n\n```julia\nusing VideoIO, ProgressMeter, FileIO\n\ndir = \"\" #path to directory holding images\nimgnames = filter(x->occursin(\".png\",x), readdir(dir)) # Populate list of all .pngs\nintstrings =  map(x->split(x,\".\")[1], imgnames) # Extract index from filenames\np = sortperm(parse.(Int, intstrings)) #sort files numerically\nimgnames = imgnames[p]\n\nencoder_options = (crf=23, preset=\"medium\")\n\nfirstimg = load(joinpath(dir, imgnames[1]))\nopen_video_out(\"video.mp4\", firstimg, framerate=24, encoder_options=encoder_options) do writer\n    @showprogress \"Encoding video frames..\" for i in eachindex(imgnames)\n        img = load(joinpath(dir, imgnames[i]))\n        write(writer, img)\n    end\nend\n```\n\n```@docs\nVideoIO.open_video_out\n```\n",
+        "evidence_role": "documentation"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 21.34,
+      "package_ms": 44.11
+    },
+    {
+      "query": "CSV.write",
+      "owners": [
+        "CSV"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "CSV",
+        "Anime"
+      ],
+      "package_owners": [
+        "CSV",
+        "Anime"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 20,
+      "first_expected_passage": {
+        "name": "CSV",
+        "path": "src/write.jl",
+        "version": "1.3.0",
+        "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+        "blob": "6cd0dec26d1165d9512b74795a7bb013f9242063",
+        "first_line": 1737,
+        "last_line": 1737,
+        "symbol": "write",
+        "excerpt": "write(sink; kw...) = table -> write(sink, table; kw...)",
+        "evidence_role": "declaration"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 9.8,
+      "package_ms": 13.44
+    },
+    {
+      "query": "HDF5.h5write",
+      "owners": [
+        "HDF5"
+      ],
+      "catalog": "bc1a3be9fd98db27836691f438fa008a86a235256e9abbdce6b1ec7a76b1dcbf",
+      "catalog_matches": true,
+      "evidence_owners": [
+        "HDF5",
+        "HDF5Helpers"
+      ],
+      "package_owners": [
+        "HDF5",
+        "HDF5Helpers"
+      ],
+      "evidence_top_five": true,
+      "package_top_five": true,
+      "n_evidence": 3,
+      "first_expected_passage": {
+        "name": "HDF5",
+        "path": "src/highlevel.jl",
+        "version": "0.17.5",
+        "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+        "blob": "67242780e5d582e836ecbb8d77bfdc58e4095bdb",
+        "first_line": 3,
+        "last_line": 3,
+        "symbol": "h5write",
+        "excerpt": "function h5write(filename, name::AbstractString, data; pv...)",
+        "evidence_role": "declaration"
+      },
+      "reviewed_claims": 0,
+      "evidence_ms": 11.08,
+      "package_ms": 23.25
+    }
+  ]
+}

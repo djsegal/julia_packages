@@ -21,7 +21,7 @@
   <% if conflict && conflict["revision"] == @package.readme.revision %>
     <p class="mt-3 text-sm text-gray-700"><%= conflict["rationale"] %></p>
   <% else %>
-    <div class="markdown-body mt-3">
+    <div class="markdown-body mt-3 overflow-x-auto focus-visible:outline-2" tabindex="0" role="region" aria-label="README content">
       <%= package_readme(@package) %>
     </div>
   <% end %>

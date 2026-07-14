@@ -4,7 +4,7 @@
   default_option = if package_query.present?
     ["Relevance", ""]
   elsif @package_header == "Most requested"
-    ["Most requested", ""]
+    ["Request count", ""]
   elsif @trend
     ["Request increase", ""]
   end
@@ -20,13 +20,19 @@
     <% filters.each do |key, value| %>
       <%= hidden_field_tag key, value, id: nil %>
     <% end %>
-    <%= label_tag :sort, "Sort packages", class: "sr-only" %>
-    <%= select_tag :sort, options_for_select(sort_options, sort),
-                   class: "min-w-0 flex-1 rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
-    <%= label_tag :order, "Sort direction", class: "sr-only" %>
-    <%= select_tag :order, options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]),
-                   class: "max-w-32 rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
-    <%= submit_tag "Apply", name: nil, class: "rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm hover:bg-gray-50" %>
+    <% controls = [
+      [:sort, "Sort packages", options_for_select(sort_options, sort), "basis-full"],
+      [:order, "Sort direction", options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]), "shrink-0"]
+    ] %>
+    <% controls.each do |field, label, options, size| %>
+      <%= label_tag field, label, class: "sr-only" %>
+      <div class="grid min-w-0 grid-cols-1 <%= size %>">
+        <%= select_tag field, options,
+                       class: "col-start-1 row-start-1 min-h-11 w-full appearance-none rounded-md border border-panel-boundary bg-white py-2 pl-2 pr-8 text-sm forced-colors:appearance-auto" %>
+        <span aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-3 size-2 -translate-y-0.5 rotate-45 self-center justify-self-end border-r border-b border-current text-gray-600 forced-colors:hidden"></span>
+      </div>
+    <% end %>
+    <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white px-3 py-2 text-sm hover:bg-gray-50" %>
   <% end %>
 
   <nav aria-label="Sort packages" class="hidden flex-wrap gap-1 sm:flex">

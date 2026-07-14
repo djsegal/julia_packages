@@ -1,0 +1,6 @@
+<% if @feed_filter[:snapshot] %>
+  <p class="mt-2 text-sm text-gray-700">
+    Snapshot recorded <time datetime="<%= @revision[:catalog_loaded_at] %>"><%= @revision[:catalog_loaded_at].first(10) %></time>
+    · <%= link_to "Snapshot manifest", "/api/v1/snapshots/#{@feed_filter[:snapshot]}", class: "text-indigo-700 underline" %>
+  </p>
+<% end %>

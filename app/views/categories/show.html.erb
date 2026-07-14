@@ -26,7 +26,7 @@
         </section>
       <% end %>
 
-      <%= render partial: 'layouts/index_list', locals: { package_header: @category.name } %>
+      <%= render partial: 'layouts/index_list', locals: { package_header: @category.name, heading: :h1 } %>
 
       <div id="div_next_link">
         <%= render partial: 'layouts/next_link' %>

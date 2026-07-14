@@ -61,4 +61,50 @@ class LegacyPackageAliasTest < ActionDispatch::IntegrationTest
     get "/api/v1/search", params: { search: "FormerName" }
     assert_equal [namesake.uuid, canonical.uuid], response.parsed_body.fetch("packages").pluck("uuid")
   end
+  test "a distinct publisher route points to registered history and keeps both records' evidence" do
+    owner = users(:one)
+    canonical = Package.create!(name: "HistoricalRegistered", user: owner, registered: true,
+      uuid: "20000000-0000-0000-0000-000000000003", repository_url: "https://github.com/history/Registered.jl")
+    other = Package.create!(name: "CurrentPublisher", user: owner, registered: true,
+      uuid: "20000000-0000-0000-0000-000000000002", repository_url: "https://github.com/publisher/Fixture.jl",
+      description: "Publisher's own description")
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    version = "1.0.0"
+    tree = "a" * 40
+    blob = "b" * 40
+    canonical.update!(registered: true, description: nil, catalog_metadata: {
+      "registrations" => [{ "registry" => { "uuid" => registry }, "versions" => { version => { "git-tree-sha1" => tree } } }],
+      "readme_source_conflict" => {
+        "status" => "different_publisher_uuid", "publisher_project" => { "uuid" => other.uuid },
+        "release_identity" => { "project" => { "blob" => blob } }
+      }
+    })
+    legacy = Package.create!(name: canonical.name, slug: "old-publisher", user: canonical.user,
+      github_url: other.repository_url, description: "Historical publisher description")
+    category = Category.create!(name: "Historical publisher category")
+    legacy.labels.create!(category: category)
+    Dependency.create!(depender: other, dependee: legacy, shallow: true)
+    claim = { slug: legacy.slug, uuid: canonical.uuid, legacy_name: legacy.name,
+              legacy_repository: legacy.github_url, canonical_repository: canonical.repository_url,
+              historical_registration: { registry: registry, version: version, tree: tree,
+                                         project_blob: blob, distinct_publisher_uuid: other.uuid } }
+
+    Tempfile.create do |file|
+      file.puts claim.to_json
+      file.flush
+      assert_difference "Package.count", -1 do
+        2.times { LegacyPackageAliases.apply(file.path) }
+      end
+    end
+
+    assert_nil canonical.reload.description
+    assert_empty canonical.labels.where(category: category)
+    assert_equal "Publisher's own description", other.reload.description
+    assert_includes legacy.reload.categories, category
+    assert_includes legacy.dependents, other
+    get "/p/old-publisher", params: { section: "tests" }
+    assert_redirected_to "/p/#{canonical.slug}?section=tests"
+    get "/api/v1/packages/old-publisher"
+    assert_equal canonical.uuid, response.parsed_body.fetch("uuid")
+  end
 end

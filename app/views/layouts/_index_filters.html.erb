@@ -1,5 +1,7 @@
 <% keys = %i[registration registered depth min_stars since topic build julia_version] %>
-<% controls = "w-full rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
+<% controls = "min-h-11 min-w-0 w-full rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
+<% select_controls = "#{controls} appearance-none pr-8 forced-colors:appearance-auto" %>
+<% select_arrow = "relative after:pointer-events-none after:absolute after:right-3 after:top-1/2 after:size-2 after:-translate-y-3/4 after:rotate-45 after:border-r after:border-b after:border-current after:text-gray-600 forced-colors:after:hidden" %>
 <% scope = params[:registered] == "true" ? "registered" : params[:registration] %>
 <% scopes = [["All identities", ""], ["Registered", "registered"], ["Standard library", "stdlib"],
              ["Verified unregistered", "unregistered"], ["Legacy", "legacy"]] %>
@@ -9,7 +11,7 @@
 <% topics = Category.where(id: Label.where.not(catalog_evidence: nil).select(:category_id)).order(:name).pluck(:name, :slug) %>
 <% applied = [] %>
 <% applied << scopes.find { |_, value| value == scope }&.first if scope.present? %>
-<% applied << "Shallow search" if params[:depth] == "shallow" %>
+<% applied << "Names and summaries only" if params[:depth] == "shallow" %>
 <% applied << "More than #{params[:min_stars]} stars" if Integer(params[:min_stars], exception: false) %>
 <% applied << "Updated since #{params[:since]}" if params[:since].to_s.match?(/\A(?:0[1-9]|1[0-2])-\d{4}\z/) %>
 <% applied << (topics.find { |_, value| value == params[:topic] }&.first || "Unavailable topic") if params[:topic].present? %>
@@ -30,11 +32,15 @@
     <% end %>
     <div>
       <%= form.label :registration, "Package scope", class: "mb-1 block" %>
-      <%= form.select :registration, options_for_select(scopes, scope), {}, class: controls %>
+      <div class="<%= select_arrow %>">
+        <%= form.select :registration, options_for_select(scopes, scope), {}, class: select_controls %>
+      </div>
     </div>
-    <div>
-      <%= form.label :depth, "Search depth", class: "mb-1 block" %>
-      <%= form.select :depth, options_for_select([["Deep", "deep"], ["Shallow", "shallow"]], params[:depth]), {}, class: controls %>
+    <div class="col-span-full sm:col-span-1">
+      <%= form.label :depth, "Search in", class: "mb-1 block" %>
+      <div class="<%= select_arrow %>">
+        <%= form.select :depth, options_for_select([["Include README and source", "deep"], ["Names and summaries", "shallow"]], params[:depth]), {}, class: select_controls %>
+      </div>
     </div>
     <div>
       <%= form.label :min_stars, "More than this many stars", class: "mb-1 block" %>
@@ -46,12 +52,16 @@
     </div>
     <div>
       <%= form.label :topic, "Reviewed topic", class: "mb-1 block" %>
-      <%= form.select :topic, options_for_select(topics, params[:topic]),
-                      { include_blank: "All topics" }, class: controls %>
+      <div class="<%= select_arrow %>">
+        <%= form.select :topic, options_for_select(topics, params[:topic]),
+                      { include_blank: "All topics" }, class: select_controls %>
+      </div>
     </div>
     <div>
       <%= form.label :build, "Local build", class: "mb-1 block" %>
-      <%= form.select :build, options_for_select(builds, params[:build]), {}, class: controls %>
+      <div class="<%= select_arrow %>">
+        <%= form.select :build, options_for_select(builds, params[:build]), {}, class: select_controls %>
+      </div>
     </div>
     <div>
       <%= form.label :julia_version, "Declared Julia version", class: "mb-1 block" %>
@@ -59,7 +69,7 @@
                           placeholder: "1.13.5", class: controls %>
     </div>
     <div class="col-span-2 flex flex-wrap items-end gap-3">
-      <%= form.submit "Apply filters", name: nil, class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
+      <%= form.submit "Apply filters", name: nil, class: "min-h-11 rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
       <% if applied.any? %>
         <%= link_to "Clear filters", public_send(cur_path, request.query_parameters.except(*keys.map(&:to_s), "page").merge(id: cur_id).compact),
                     class: "rounded-md px-2 py-2 text-indigo-700 underline" %>

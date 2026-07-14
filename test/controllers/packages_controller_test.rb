@@ -36,6 +36,46 @@ class PackagesControllerTest < ActionDispatch::IntegrationTest
     assert_equal %w[Alpha Zoo], response.parsed_body.pluck("name")
   end
 
+  test "exact names precede publisher aliases by default and explicit sorts take priority" do
+    exact, publisher = packages(:one), packages(:two)
+    exact.update!(name: "Alpha", stars: 1)
+    publisher.update!(name: "Zoo", stars: 4, catalog_metadata: { "publisher_alias" => { "name" => "Alpha" } })
+
+    get packages_url(format: :json), params: { search: "Alpha.jl" }
+    assert_response :success
+    assert_equal [exact.id, publisher.id], response.parsed_body.pluck("id")
+
+    %w[name stars].each do |sort|
+      get packages_url(format: :json), params: { search: "Alpha.jl", sort: sort, order: "desc" }
+      assert_response :success
+      assert_equal [publisher.id, exact.id], response.parsed_body.pluck("id")
+    end
+  end
+
+  test "browse keeps unknown observations after measured zero in both directions" do
+    unknown, zero = packages(:one), packages(:two)
+    unknown.update!(stars: nil, updated: nil)
+    zero.update!(stars: 0, updated: Time.utc(2026, 1, 1))
+    expected = [zero.id, unknown.id]
+
+    [{}, { sort: "stars", order: "asc" }, { sort: "stars", order: "desc" },
+     { sort: "updated", order: "asc" }, { sort: "updated", order: "desc" }].each do |params|
+      get packages_url(format: :json), params: params
+      assert_response :success
+      assert_equal expected, response.parsed_body.pluck("id")
+    end
+  end
+
+  test "matching case breaks ties between names with the same authority" do
+    namesake, exact = packages(:one), packages(:two)
+    namesake.update!(name: "aoc2026", registered: false)
+    exact.update!(name: "AoC2026", registered: false, uuid: "20000000-0000-0000-0000-000000000001")
+
+    get "/api/v1/search", params: { search: "AoC2026.JL" }
+    assert_response :success
+    assert_equal [exact.uuid, namesake.uuid], response.parsed_body.fetch("packages").pluck("uuid")
+  end
+
   test "filters the same package evidence in website and catalog search" do
     package = packages(:one)
     package.update!(catalog_metadata: { "latest_version" => "0.5.5", "build" => { "load" => true } })

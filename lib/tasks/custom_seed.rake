@@ -58,6 +58,7 @@ namespace :custom_seed do
 
     root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
     current = Readme.pluck(:package_id, :revision, :source_url, :is_empty).to_h { |id, oid, source, empty| [id, [oid, source, empty]] }
+    escaped_tables = Readme.where("html LIKE ?", "%&lt;table%").pluck(:package_id).to_set
     targets = Hash.new { |hash, key| hash[key] = [] }
     Package.where("catalog_metadata->'readme'->>'oid' IS NOT NULL")
       .where.not(PackageSearch::STDLIB)
@@ -68,20 +69,21 @@ namespace :custom_seed do
         source, oid = evidence.values_at("source", "oid")
         next unless (source&.end_with?("/README.md") || evidence["source_kind"] == "release_tree")
         cached_oid, cached_source, cached_empty = current[id]
-        if [oid, source] == [cached_oid, cached_source]
+        same_readme = [oid, source] == [cached_oid, cached_source]
+        if same_readme
           if oid == disputed || cached_empty
             Package.where(id: id).update_all(search: [name, description].compact.join(" ")) unless search_missing
             next
           end
-          next unless search_missing
+          next unless search_missing || escaped_tables.include?(id)
         end
 
-        targets[oid] << [id, name, description, source, disputed]
+        targets[oid] << [id, name, description, source, disputed, !same_readme || search_missing]
       end
 
     count = 0
     plain_text = 0
-    patterns = %w[github-readmes github-projects github-code-projects reviewed-release-readmes release-readmes].map do |directory|
+    patterns = %w[github-readmes github-projects github-code-projects reviewed-publisher-readmes reviewed-release-readmes release-readmes].map do |directory|
       File.join(root, "raw", directory, "*.json")
     end
     Dir.glob(patterns).each do |path|
@@ -102,12 +104,14 @@ namespace :custom_seed do
         plain_text += 1
         "<pre>#{ERB::Util.html_escape(text)}</pre>"
       end
-      targets.delete(oid).each do |id, name, description, source, disputed|
+      targets.delete(oid).each do |id, name, description, source, disputed, reindex|
         Readme.transaction do
           readme = Readme.find_or_initialize_by(package_id: id)
           readme.update!(revision: oid, source_url: source, html: html, is_empty: text.blank?)
-          searchable_readme = text unless oid == disputed || text.blank?
-          Package.where(id: id).update_all(search: [name, description, searchable_readme].compact.join(" "))
+          if reindex
+            searchable_readme = text unless oid == disputed || text.blank?
+            Package.where(id: id).update_all(search: [name, description, searchable_readme].compact.join(" "))
+          end
         end
         count += 1
       end

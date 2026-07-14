@@ -142,10 +142,15 @@ class EvidencePassage < ApplicationRecord
                                    /\A(?!.*\b(?:webgl|dashboard|browser)\b)/i],
     "memory_map_nifti" => [/\A(?:memory[- ]map|mmap) (?:a )?(?:brain scan in \.nii format|(?:uncompressed )?NIfTI (?:file|image))[.?!]?\z/i],
     "cancel_repeated_measurement" => [/\A(?:show )?uncertainty cancellation when the same measured variable appears twice[.?!]?\z/i],
-    "parse_bibtex_buffer" => [/\A(?:convert a BibTeX text buffer into structured bibliography records|parse a BibTeX text buffer)[.?!]?\z/i]
+    "parse_bibtex_buffer" => [/\A(?:convert a BibTeX text buffer into structured bibliography records|parse a BibTeX text buffer)[.?!]?\z/i],
+    "median_substitution" => [/\A(?:substitute|replace|impute|fill) missing values (?:with|using) (?:the )?median[.?!]?\z/i],
+    "rolling_median" => [/\A(?:calculate|compute|find) (?:a |the )?(?:rolling|moving|sliding[- ]window) median[.?!]?\z/i],
+    "iterate_disk_backed_chunks" => [/\Aiterate (?:the )?chunks of (?:a )?disk[- ]backed arrays?(?: without loading the complete dataset)?[.?!]?\z/i],
+    "draw_force_directed_graph" => [/\Adraw (?:the )?graph edges with a force[- ]directed layout[.?!]?\z/i],
+    "matrix_duplication" => [/\A(?:compute|construct) (?:a |the )?matrix (?:vectorization and duplication operators|duplication operator)[.?!]?\z/i]
   }.freeze
   COORDINATE_FIELDS = %w[uuid registry tree blob kind path first_line last_line].freeze
-  REVIEWED_TASK_IDS = %w[1377y 1377z 1377za 1377zb 1377zc 1377zd 1377ze 1377zf 1377zh 1377zi 1377zj 1377zl 1377zo].flat_map { |lane| Rails.root.join("docs/evidence", lane, "task-passages.jsonl").readlines }
+  REVIEWED_TASK_IDS = %w[1377y 1377z 1377za 1377zb 1377zc 1377zd 1377ze 1377zf 1377zh 1377zi 1377zj 1377zl 1377zo 1377zv 1377zzd].flat_map { |lane| Rails.root.join("docs/evidence", lane, "task-passages.jsonl").readlines }
     .map { |line| JSON.parse(line) }.select { |row| row.key?("task") }.group_by { |row| row.fetch("task") }
     .transform_values { |rows| rows.map { |row| Digest::SHA256.hexdigest(row.values_at(*COORDINATE_FIELDS).to_json) } }.freeze
   # Query wording varies from release documentation. Keep these expansions small and auditable.
@@ -212,6 +217,24 @@ class EvidencePassage < ApplicationRecord
     /\b(?:custom table|tabular interface|table source)\b/ => "(table | tabular)",
     /\b(?:row\w* (?:iteration|access)|iterate rows|row interface)\b/ => "(row | rowaccess | rows)"
   }.freeze
+
+  FILE_WRITER_FORMATS = {
+    /\bparquet\b/ => "parquet",
+    /\bnetcdf\b/ => "netcdf",
+    /\bhdf5\b/ => "hdf5",
+    /\b(?:apache arrow|arrow (?:ipc|files?|streams?|record batches?))\b/ => "arrow",
+    /\b(?:xlsx|excel)\b/ => "xlsx",
+    /\bzarr\b/ => "zarr",
+    /\bcsv\b/ => "csv"
+  }.freeze
+  FILE_WRITE_INTENT = /\A(?:writ(?:e|es|ing)|export\w*|sav(?:e|es|ing)|serializ\w*)\b/
+
+  def self.writer_search_format(normalized)
+    return unless FILE_WRITE_INTENT.match?(normalized)
+
+    formats = FILE_WRITER_FORMATS.filter_map { |pattern, name| name if pattern.match?(normalized) }
+    formats.first if formats.one?
+  end
 
   def self.task_concepts(normalized)
     TASK_CONCEPTS.filter_map { |pattern, expression| expression if pattern.match?(normalized) }
@@ -281,7 +304,8 @@ class EvidencePassage < ApplicationRecord
       SQL
   end
 
-  def self.search(query, version: nil, packages: Package.all, distinct_packages: false, package_uuids: nil, runtime: nil)
+  def self.search(query, version: nil, packages: Package.all, distinct_packages: false, package_uuids: nil, runtime: nil,
+                  documentation: false)
     packages = packages.except(:select, :order, :limit, :offset)
     uuids_for_name = lambda do |name|
       ids = packages.where("lower(packages.name) = ?", name).where.not(uuid: nil).distinct.pluck(:uuid)
@@ -295,13 +319,32 @@ class EvidencePassage < ApplicationRecord
     matches = "lower(symbol) = #{token}"
     owner_match = "false"
     owner_symbol_match = "false"
+    owner_exact_spelling = "false"
+    owner_namespace_match = "false"
+    other_namespace = "false"
+    qualified_docstring = "false"
     if (qualified = QUALIFIED_SYMBOL.match(normalized))
-      namespace, symbol = qualified.captures
-      exported = "(kind = 'export' AND #{literal_match(symbol)})"
+      owner_name, tail = qualified.captures
+      nested, separator, leaf = tail.start_with?(":") ? ["", "", tail] : tail.rpartition(".")
+      symbol = separator.empty? ? tail : leaf
+      namespace = separator.empty? ? owner_name : "#{owner_name}.#{nested}"
+      scoped_namespace = "lower(locator->>'declaration_namespace')"
+      namespace_match = "#{scoped_namespace} = #{connection.quote(namespace)}"
+      api_binding = "(kind IN ('export', 'public') AND #{literal_match(symbol)})"
       own_symbol = "(#{matches} OR lower(symbol) = #{connection.quote(symbol)})"
-      owner = uuids_for_name.call(namespace)
+      owner = uuids_for_name.call(owner_name)
+      if documentation
+        qualified_docstring = "(#{owner} AND #{matches} AND locator->>'source_role' = 'qualified_docstring')"
+      end
+      owner_namespace_match = "(#{owner} AND #{namespace_match} AND #{own_symbol})"
+      other_namespace = "(#{owner} AND #{scoped_namespace} <> #{connection.quote(namespace)} AND #{own_symbol})"
+      own_symbol = "(#{own_symbol} AND #{namespace_match})" unless separator.empty?
       owner_symbol_match = "(#{owner} AND #{own_symbol})"
-      owner_match = "(#{owner} AND (#{own_symbol} OR #{exported} OR #{literal_match(normalized)}))"
+      original_symbol = query.split(".", 2).last
+      spellings = [query, original_symbol].map { |value| connection.quote(value) }.join(", ")
+      owner_exact_spelling = "(#{owner} AND symbol IN (#{spellings}))"
+      owner_entries = separator.empty? ? "#{own_symbol} OR #{api_binding}" : own_symbol
+      owner_match = "(#{owner} AND (#{owner_entries} OR #{literal_match(normalized)}))"
       matches = "(#{matches} OR #{owner_match})"
     elsif normalized.match?(/\A(?:@[\p{L}_][\p{L}\p{N}_]*|[\p{L}_][\p{L}\p{N}_]*!)\z/)
       matches = "(#{matches} OR #{literal_match(normalized)})"
@@ -368,6 +411,22 @@ class EvidencePassage < ApplicationRecord
        (normalized.match?(/\A[\p{L}\p{N}_.!@]+\z/) && normalized.match?(/[.!@]/))
       prose = "false"
     end
+    direct_format_writer = "false"
+    if (format = writer_search_format(normalized))
+      writer_names = [format, *2.upto(9).map { |number| "#{format}#{number}" }]
+      writer_ids = packages.where(registered: true).where("lower(packages.name) IN (?)", writer_names)
+        .where.not(uuid: nil).distinct.limit(40).pluck(:uuid)
+      if writer_ids.any?
+        owners = writer_ids.map { |uuid| connection.quote(uuid) }.join(", ")
+        writer_symbol = "(?:write(?:file|table|_#{format})?!?|save(?:file|as)?!?|h5write|ncwrite|putvar|zcreate|rowwriter)"
+        own_method = "lower(symbol) ~ #{connection.quote("^#{writer_symbol}$")}"
+        reference = "(^|[^[:alnum:]_!])(?:#{writer_names.join('|')})\\.#{writer_symbol}($|[^[:alnum:]_!])"
+        own_documentation = "lower(excerpt) ~ #{connection.quote(reference)} AND locator->>'path' ~ '(^docs/|^README)'"
+        direct_format_writer = "evidence_passages.package_uuid IN (#{owners}) AND (#{own_method} OR (#{own_documentation})) " \
+          "AND kind IN ('paragraph', 'example', 'declaration')"
+        prose = "(#{prose} OR (#{direct_format_writer}))"
+      end
+    end
     with_current_release = release_scope(packages, version, runtime: runtime)
     if package_names
       owners = packages.where("lower(packages.name) IN (?)", package_names).reselect(:uuid)
@@ -376,12 +435,19 @@ class EvidencePassage < ApplicationRecord
     with_current_release = with_current_release.where(evidence_passages: { package_uuid: package_uuids }) if package_uuids
     priority = <<~SQL.squish
         CASE WHEN kind = 'declaration' AND lower(locator->>'path') ~ '#{DEPRECATION_PATH}' THEN 9
+             WHEN #{owner_match} AND kind = 'public' THEN -4
+             WHEN #{qualified_docstring} AND kind = 'paragraph' THEN -3.25
              WHEN #{owner_symbol_match} AND kind = 'paragraph' THEN -3
+             WHEN #{other_namespace} AND kind = 'declaration' THEN 0.5
+             WHEN #{owner_namespace_match} AND kind = 'declaration' THEN -2.75
+             WHEN #{owner_exact_spelling} AND kind = 'declaration' THEN -2.5
              WHEN #{owner_match} AND kind = 'declaration' THEN -2
              WHEN #{owner_match} AND kind = 'export' THEN -1
              WHEN #{owner_match} AND kind IN ('heading', 'paragraph') THEN 0
              WHEN #{matches} AND kind = 'declaration' THEN 1
              WHEN #{matches} THEN 2
+             WHEN #{direct_format_writer} AND kind = 'paragraph' THEN 3
+             WHEN #{direct_format_writer} THEN 4
              WHEN #{memory_view} THEN 3
              WHEN #{preferred} AND locator->>'path' LIKE '%reading%' THEN 3
              WHEN #{preferred} THEN 4 WHEN #{near} THEN 5 ELSE 6 END
@@ -443,7 +509,7 @@ class EvidencePassage < ApplicationRecord
   end
 
   def exact_bare_tree?
-    locator["source_scope"] == "exact_bare_tree"
+    locator["source_scope"] == "exact_bare_tree" || locator["source_observation"] == "exact_bare_tree"
   end
 
   def corrected_documentation?
@@ -478,17 +544,21 @@ class EvidencePassage < ApplicationRecord
     elsif locator["source_scope"] == "verified_public_archive" &&
           ["", ".tar.zst"].any? { |suffix| source == "https://storage.julialang.net/package/#{package_uuid}/#{tree}#{suffix}" }
       source
+    elsif locator["source_scope"] == "verified_software_heritage_directory" &&
+          source == "https://archive.softwareheritage.org/api/1/directory/#{tree}/"
+      source
     end
   end
 
   def source_scope
-    return locator["commit"] ? "pinned_forge_file" : "verified_public_archive" if public_source
+    return locator["commit"] ? "pinned_forge_file" : locator.fetch("source_scope") if public_source
 
     locator["source_scope"].presence_in(%w[exact_local_archive exact_bare_tree]) || "exact_release_locator"
   end
 
   def evidence_role
     return locator.fetch("source_role") if locator.key?("source_role")
+    return "public_binding" if kind == "public"
     return evidence_symbol ? "api_documentation" : "documentation" if corrected_documentation?
 
     if (syntax_kind = locator.dig("parser", "kind")).in?(%w[function type])

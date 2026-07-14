@@ -1,4 +1,4 @@
-<div class="mt-4 border-t border-gray-200 pt-4" aria-labelledby="usage-example">
+<section class="mt-4 border-t border-gray-200 pt-4" aria-labelledby="usage-example">
   <h3 id="usage-example" class="font-semibold text-gray-900"><%= example["name"] || "Example for version #{example['version']}" %></h3>
   <% if example["prerequisite"].present? %>
     <p class="mt-2 text-sm text-gray-700"><%= example["prerequisite"] %></p>
@@ -16,8 +16,8 @@
       <% end %>
     </ul>
   <% end %>
-  <pre class="mt-2 overflow-x-auto rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="usage-command"><%= example["code"] %></code></pre>
-  <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="usage-command">Copy example</button>
+  <pre class="mt-2 overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="usage-command"><%= example["code"] %></code></pre>
+  <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="usage-command" data-copy-exact>Copy example</button>
   <p class="mt-2 text-sm text-gray-700">
     Output <code><%= example["expected"] %></code>.
     <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Upstream release source", example["source"], class: "text-indigo-700 underline") %>
@@ -33,4 +33,4 @@
   <% else %>
     <p class="mt-1 text-sm text-gray-700">Documented output.</p>
   <% end %>
-</div>
+</section>

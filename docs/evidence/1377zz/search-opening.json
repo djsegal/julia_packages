@@ -1,0 +1,237 @@
+[
+  {
+    "query": "Example.jl",
+    "intent": "identity",
+    "expected": [
+      "Example"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "Example",
+      "Example",
+      "Example",
+      "Example",
+      "Example"
+    ],
+    "guide": false,
+    "milliseconds": 47.49
+  },
+  {
+    "query": "OptimizationAuglag.jl",
+    "intent": "identity",
+    "expected": [
+      "OptimizationAuglag"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "OptimizationAuglag"
+    ],
+    "guide": false,
+    "milliseconds": 18.71
+  },
+  {
+    "query": "SphericalHarmonicArrays.jl",
+    "intent": "identity",
+    "expected": [
+      "SphericalHarmonicArrays"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "SphericalHarmonicArrays"
+    ],
+    "guide": false,
+    "milliseconds": 33.92
+  },
+  {
+    "query": "CSV.read",
+    "intent": "symbol",
+    "expected": [
+      "CSV"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "CSV",
+      "DataStreams",
+      "StatFEMEUCLID"
+    ],
+    "guide": false,
+    "milliseconds": 71.25
+  },
+  {
+    "query": "Graphs.dijkstra_shortest_paths",
+    "intent": "symbol",
+    "expected": [
+      "Graphs"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "Graphs",
+      "IndexedGraphs"
+    ],
+    "guide": false,
+    "milliseconds": 28.67
+  },
+  {
+    "query": "DataFrames.groupby",
+    "intent": "symbol",
+    "expected": [
+      "DataFrames"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "DataFrames",
+      "IndividualDisplacements"
+    ],
+    "guide": false,
+    "milliseconds": 39.21
+  },
+  {
+    "query": "read a CSV with missing values",
+    "intent": "task",
+    "expected": [
+      "CSV",
+      "CSVFiles",
+      "DelimitedFiles"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "CSV",
+      "ReadWriteDlm2",
+      "Nanocsv",
+      "CrimeAnalytics",
+      "EvoTraits"
+    ],
+    "guide": false,
+    "milliseconds": 109.61
+  },
+  {
+    "query": "solve a stiff ODE with events",
+    "intent": "task",
+    "expected": [
+      "OrdinaryDiffEq",
+      "OrdinaryDiffEqBDF",
+      "DifferentialEquations",
+      "Sundials"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "Sundials",
+      "ParameterizedFunctions",
+      "OrdinaryDiffEq",
+      "SciMLWorkshop",
+      "ODINN"
+    ],
+    "guide": false,
+    "milliseconds": 110.82
+  },
+  {
+    "query": "fit a linear mixed-effects model",
+    "intent": "task",
+    "expected": [
+      "MixedModels",
+      "RegressionFormulae",
+      "MixedModelsSim"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "MixedModels",
+      "MixedModelsExtras",
+      "MixedAnova",
+      "AnovaBase",
+      "HighDimMixedModels"
+    ],
+    "guide": false,
+    "milliseconds": 182.65
+  },
+  {
+    "query": "sparse matrix refactorization on a GPU",
+    "intent": "task",
+    "expected": [
+      "CUSOLVERRF",
+      "CUDA",
+      "CUSOLVER",
+      "cuDSS"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "CUSOLVERRF",
+      "ModularEIT",
+      "CUDSS",
+      "MomentumED",
+      "Krylov"
+    ],
+    "guide": false,
+    "milliseconds": 76.54
+  },
+  {
+    "query": "solve a nonlinear program with inequality constraints",
+    "intent": "task",
+    "expected": [
+      "Ipopt",
+      "MadNLP",
+      "MadNCL",
+      "OptimizationAuglag",
+      "NonlinearSolve"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "NonconvexTOBS",
+      "SequentialQuadraticProgramming",
+      "Enlsip",
+      "Complementarity",
+      "Penopt"
+    ],
+    "guide": false,
+    "milliseconds": 103.16
+  },
+  {
+    "query": "optimize an efficient frontier portfolio",
+    "intent": "task",
+    "expected": [
+      "PortfolioOptim",
+      "PortfolioOptimiser",
+      "PortfolioOptimization",
+      "AssetAllocation"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "PortfolioAnalytics",
+      "PortfolioOpt",
+      "Peccon",
+      "LightenQP",
+      "EfficientFrontier"
+    ],
+    "guide": false,
+    "milliseconds": 44.55
+  },
+  {
+    "query": "compare packages for sparse nearest-neighbor search",
+    "intent": "alternatives",
+    "expected": [
+      "NearestNeighbors",
+      "SimilaritySearch",
+      "HNSW",
+      "Faiss"
+    ],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "Shrike",
+      "InvertedFiles",
+      "SimilaritySearchEngine",
+      "SimilaritySearch"
+    ],
+    "guide": false,
+    "milliseconds": 43.56
+  },
+  {
+    "query": "forecast next week's rain in Berlin",
+    "intent": "control",
+    "expected": [],
+    "catalog": "adea5b19663abaa7e415e69651fd00f69e07643ade005cfed2bd5f3c0360da18",
+    "first_five": [
+      "Forecast"
+    ],
+    "guide": false,
+    "milliseconds": 59.33
+  }
+]

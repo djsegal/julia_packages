@@ -1,0 +1,979 @@
+{
+  "catalog": "cd40d478bd30e3abe834f95b8a92856ad3a8a4f604716c26ac06cbba339897e5",
+  "totals": {
+    "name": {
+      "n": 9,
+      "median_ms": 525.96,
+      "p90_ms": 594.05,
+      "max_ms": 688.039
+    },
+    "symbol": {
+      "n": 12,
+      "median_ms": 21.29,
+      "p90_ms": 22.41,
+      "max_ms": 22.641
+    },
+    "missing_evidence": {
+      "n": 9,
+      "median_ms": 41.92,
+      "p90_ms": 92.07,
+      "max_ms": 93.018
+    },
+    "task": {
+      "n": 12,
+      "median_ms": 34.13,
+      "p90_ms": 39.58,
+      "max_ms": 42.565
+    },
+    "alternative": {
+      "n": 9,
+      "median_ms": 55.64,
+      "p90_ms": 825.73,
+      "max_ms": 826.94
+    }
+  },
+  "measurements": [
+    {
+      "kind": "name",
+      "query": "ONLINESTATS.JL",
+      "owners": [
+        "OnlineStats"
+      ],
+      "repeat": 2,
+      "latency_ms": 412.084,
+      "names": [
+        "OnlineStats"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "DataFrames.stack",
+      "owners": [
+        "DataFrames"
+      ],
+      "repeat": 2,
+      "latency_ms": 20.895,
+      "names": [
+        "DataFrames"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "prove reproducible task inference from a nonexistent package SaffronKeyEel",
+      "owners": [],
+      "repeat": 0,
+      "latency_ms": 43.093,
+      "names": [],
+      "expected_hit": false,
+      "empty": true
+    },
+    {
+      "kind": "task",
+      "query": "write a table to columnar parquet storage",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "repeat": 0,
+      "latency_ms": 33.634,
+      "names": [
+        "TypedTables",
+        "OutputVault",
+        "Onda",
+        "DataSets"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "CSV.Rows",
+      "owners": [
+        "CSV"
+      ],
+      "repeat": 1,
+      "latency_ms": 21.415,
+      "names": [
+        "CSV"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "PARQUET2.JL",
+      "owners": [
+        "Parquet2"
+      ],
+      "repeat": 1,
+      "latency_ms": 532.221,
+      "names": [
+        "Parquet2"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "incrementally estimate quantiles from a stream",
+      "owners": [
+        "OnlineStats"
+      ],
+      "repeat": 1,
+      "latency_ms": 31.068,
+      "names": [
+        "OnlineStats",
+        "StreamHistogram"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "Graphs.connected_components",
+      "owners": [
+        "Graphs"
+      ],
+      "repeat": 0,
+      "latency_ms": 17.8,
+      "names": [
+        "Graphs",
+        "PlasmoData",
+        "SimpleWeightedGraphs"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "prove reproducible task inference from a nonexistent package SaffronKeyEel",
+      "owners": [],
+      "repeat": 1,
+      "latency_ms": 37.199,
+      "names": [],
+      "expected_hit": false,
+      "empty": true
+    },
+    {
+      "kind": "name",
+      "query": "MONTECARLOMEASUREMENTS.JL",
+      "owners": [
+        "MonteCarloMeasurements"
+      ],
+      "repeat": 0,
+      "latency_ms": 525.961,
+      "names": [
+        "MonteCarloMeasurements"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "PARQUET2.JL",
+      "owners": [
+        "Parquet2"
+      ],
+      "repeat": 0,
+      "latency_ms": 286.156,
+      "names": [
+        "Parquet2"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "unmeasured NeonBison.attach_numpy fingerprint",
+      "owners": [],
+      "repeat": 0,
+      "latency_ms": 27.22,
+      "names": [],
+      "expected_hit": false,
+      "empty": true
+    },
+    {
+      "kind": "task",
+      "query": "incrementally estimate quantiles from a stream",
+      "owners": [
+        "OnlineStats"
+      ],
+      "repeat": 0,
+      "latency_ms": 31.002,
+      "names": [
+        "OnlineStats",
+        "StreamHistogram"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "CSV.Rows",
+      "owners": [
+        "CSV"
+      ],
+      "repeat": 2,
+      "latency_ms": 22.418,
+      "names": [
+        "CSV"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "Graphs.connected_components",
+      "owners": [
+        "Graphs"
+      ],
+      "repeat": 2,
+      "latency_ms": 20.677,
+      "names": [
+        "Graphs",
+        "PlasmoData",
+        "SimpleWeightedGraphs"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "unmeasured NeonBison.attach_numpy fingerprint",
+      "owners": [],
+      "repeat": 1,
+      "latency_ms": 23.247,
+      "names": [],
+      "expected_hit": false,
+      "empty": true
+    },
+    {
+      "kind": "task",
+      "query": "propagate uncertainty in a Monte Carlo particle calculation",
+      "owners": [
+        "MonteCarloMeasurements"
+      ],
+      "repeat": 1,
+      "latency_ms": 39.597,
+      "names": [
+        "MonteCarloMeasurements",
+        "LegendSpecFits",
+        "SubsidenceChron",
+        "MarsHotO",
+        "PopulationBalanceModels",
+        "DiffPumas"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "write a table to columnar parquet storage",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "repeat": 2,
+      "latency_ms": 38.531,
+      "names": [
+        "TypedTables",
+        "OutputVault",
+        "Onda",
+        "DataSets"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "Tables.columntable",
+      "owners": [
+        "Tables"
+      ],
+      "repeat": 1,
+      "latency_ms": 22.641,
+      "names": [
+        "Tables",
+        "JSONLines",
+        "MixedModels"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "Graphs.connected_components",
+      "owners": [
+        "Graphs"
+      ],
+      "repeat": 1,
+      "latency_ms": 18.769,
+      "names": [
+        "Graphs",
+        "PlasmoData",
+        "SimpleWeightedGraphs"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "ONLINESTATS.JL",
+      "owners": [
+        "OnlineStats"
+      ],
+      "repeat": 0,
+      "latency_ms": 287.965,
+      "names": [
+        "OnlineStats"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "replace missing measurements with a rolling median",
+      "owners": [
+        "Impute",
+        "RollingFunctions"
+      ],
+      "repeat": 1,
+      "latency_ms": 35.711,
+      "names": [
+        "Hammerhead",
+        "SatelliteGridding",
+        "Loki",
+        "LlamaChat"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "replace missing measurements with a rolling median",
+      "owners": [
+        "Impute",
+        "RollingFunctions"
+      ],
+      "repeat": 2,
+      "latency_ms": 33.985,
+      "names": [
+        "Hammerhead",
+        "SatelliteGridding",
+        "Loki",
+        "LlamaChat"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "DataFrames.stack",
+      "owners": [
+        "DataFrames"
+      ],
+      "repeat": 1,
+      "latency_ms": 22.384,
+      "names": [
+        "DataFrames"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "propagate uncertainty in a Monte Carlo particle calculation",
+      "owners": [
+        "MonteCarloMeasurements"
+      ],
+      "repeat": 0,
+      "latency_ms": 42.565,
+      "names": [
+        "MonteCarloMeasurements",
+        "LegendSpecFits",
+        "SubsidenceChron",
+        "MarsHotO",
+        "PopulationBalanceModels",
+        "DiffPumas"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for automatic differentiation over array programs",
+      "owners": [
+        "Enzyme",
+        "Zygote",
+        "ForwardDiff",
+        "ReverseDiff"
+      ],
+      "repeat": 2,
+      "latency_ms": 825.432,
+      "names": [
+        "ForwardDiff",
+        "CharacteristicInvFourier",
+        "QuantumGradientGenerators",
+        "Mooncake",
+        "IFTDuals",
+        "Decapodes",
+        "UTDKernels",
+        "MessagePassingRulesTestUtils",
+        "ScientificFitting",
+        "SatelliteToolboxPropagators",
+        "RootSolvers",
+        "FinancialFFT",
+        "ReplicateBE",
+        "RiskAdjustedLinearizations",
+        "SphericalFunctions",
+        "NLsolve",
+        "SciMLStyle",
+        "NL2sol",
+        "Reactant",
+        "NLopt"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "propagate uncertainty in a Monte Carlo particle calculation",
+      "owners": [
+        "MonteCarloMeasurements"
+      ],
+      "repeat": 2,
+      "latency_ms": 39.437,
+      "names": [
+        "MonteCarloMeasurements",
+        "LegendSpecFits",
+        "SubsidenceChron",
+        "MarsHotO",
+        "PopulationBalanceModels",
+        "DiffPumas"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "CSV.Rows",
+      "owners": [
+        "CSV"
+      ],
+      "repeat": 0,
+      "latency_ms": 21.433,
+      "names": [
+        "CSV"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "write a table to columnar parquet storage",
+      "owners": [
+        "Parquet",
+        "Parquet2"
+      ],
+      "repeat": 1,
+      "latency_ms": 34.271,
+      "names": [
+        "TypedTables",
+        "OutputVault",
+        "Onda",
+        "DataSets"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for automatic differentiation over array programs",
+      "owners": [
+        "Enzyme",
+        "Zygote",
+        "ForwardDiff",
+        "ReverseDiff"
+      ],
+      "repeat": 1,
+      "latency_ms": 812.556,
+      "names": [
+        "ForwardDiff",
+        "CharacteristicInvFourier",
+        "QuantumGradientGenerators",
+        "Mooncake",
+        "IFTDuals",
+        "Decapodes",
+        "UTDKernels",
+        "MessagePassingRulesTestUtils",
+        "ScientificFitting",
+        "SatelliteToolboxPropagators",
+        "RootSolvers",
+        "FinancialFFT",
+        "ReplicateBE",
+        "RiskAdjustedLinearizations",
+        "SphericalFunctions",
+        "NLsolve",
+        "SciMLStyle",
+        "NL2sol",
+        "Reactant",
+        "NLopt"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "incrementally estimate quantiles from a stream",
+      "owners": [
+        "OnlineStats"
+      ],
+      "repeat": 2,
+      "latency_ms": 30.043,
+      "names": [
+        "OnlineStats",
+        "StreamHistogram"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for parsing command line argument flags",
+      "owners": [
+        "ArgParse",
+        "Comonicon",
+        "ArgMacros"
+      ],
+      "repeat": 0,
+      "latency_ms": 55.641,
+      "names": [
+        "PetscWrap",
+        "SignalingDimension",
+        "ArgParse",
+        "SimpleArgParse",
+        "PipeWireAORTC",
+        "ParallelTestRunner",
+        "DiffMoM",
+        "OptParse",
+        "ExplicitImports",
+        "Fallout",
+        "VariantPrioritiser",
+        "LlamaChat",
+        "GuillotineModels",
+        "BayesianRegressionReports",
+        "FissionTemperatureRatio",
+        "PipeWireAO",
+        "MSTMforCAS",
+        "Runic",
+        "War1gusAI",
+        "Oxygen"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for out of core disk backed arrays",
+      "owners": [
+        "DiskArrays",
+        "Zarr",
+        "HDF5"
+      ],
+      "repeat": 2,
+      "latency_ms": 40.154,
+      "names": [
+        "H5Sparse",
+        "DiskArrayEngine",
+        "PlasmaCore",
+        "Torrent",
+        "PowerFull",
+        "LlamaChat",
+        "SparsifyAndSweep",
+        "JuliassicPark",
+        "PmSpectrum",
+        "SandboxedBuildkiteAgent"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for out of core disk backed arrays",
+      "owners": [
+        "DiskArrays",
+        "Zarr",
+        "HDF5"
+      ],
+      "repeat": 1,
+      "latency_ms": 41.151,
+      "names": [
+        "H5Sparse",
+        "DiskArrayEngine",
+        "PlasmaCore",
+        "Torrent",
+        "PowerFull",
+        "LlamaChat",
+        "SparsifyAndSweep",
+        "JuliassicPark",
+        "PmSpectrum",
+        "SandboxedBuildkiteAgent"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for out of core disk backed arrays",
+      "owners": [
+        "DiskArrays",
+        "Zarr",
+        "HDF5"
+      ],
+      "repeat": 0,
+      "latency_ms": 44.785,
+      "names": [
+        "H5Sparse",
+        "DiskArrayEngine",
+        "PlasmaCore",
+        "Torrent",
+        "PowerFull",
+        "LlamaChat",
+        "SparsifyAndSweep",
+        "JuliassicPark",
+        "PmSpectrum",
+        "SandboxedBuildkiteAgent"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "PARQUET2.JL",
+      "owners": [
+        "Parquet2"
+      ],
+      "repeat": 2,
+      "latency_ms": 553.9,
+      "names": [
+        "Parquet2"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "DataFrames.stack",
+      "owners": [
+        "DataFrames"
+      ],
+      "repeat": 0,
+      "latency_ms": 21.356,
+      "names": [
+        "DataFrames"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "MONTECARLOMEASUREMENTS.JL",
+      "owners": [
+        "MonteCarloMeasurements"
+      ],
+      "repeat": 1,
+      "latency_ms": 570.548,
+      "names": [
+        "MonteCarloMeasurements"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "Tables.columntable",
+      "owners": [
+        "Tables"
+      ],
+      "repeat": 2,
+      "latency_ms": 21.219,
+      "names": [
+        "Tables",
+        "JSONLines",
+        "MixedModels"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "prove reproducible task inference from a nonexistent package SaffronKeyEel",
+      "owners": [],
+      "repeat": 2,
+      "latency_ms": 41.92,
+      "names": [],
+      "expected_hit": false,
+      "empty": true
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "recover the original CSV compression from a DataFrames groupby result",
+      "owners": [],
+      "repeat": 2,
+      "latency_ms": 93.018,
+      "names": [
+        "CitrusAPI",
+        "Kora",
+        "LatexLH",
+        "SquareModels",
+        "FilesLH",
+        "TulipaBuilder",
+        "BoxLeastSquares",
+        "PowerTableDataParser",
+        "BiweightStats",
+        "TeXLayout",
+        "SubpixelRegistration",
+        "OnlinePCA",
+        "RuleMiner",
+        "ArchimedLight",
+        "JLD2"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for parsing command line argument flags",
+      "owners": [
+        "ArgParse",
+        "Comonicon",
+        "ArgMacros"
+      ],
+      "repeat": 2,
+      "latency_ms": 57.152,
+      "names": [
+        "PetscWrap",
+        "SignalingDimension",
+        "ArgParse",
+        "SimpleArgParse",
+        "PipeWireAORTC",
+        "ParallelTestRunner",
+        "DiffMoM",
+        "OptParse",
+        "ExplicitImports",
+        "Fallout",
+        "VariantPrioritiser",
+        "LlamaChat",
+        "GuillotineModels",
+        "BayesianRegressionReports",
+        "FissionTemperatureRatio",
+        "PipeWireAO",
+        "MSTMforCAS",
+        "Runic",
+        "War1gusAI",
+        "Oxygen"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "MONTECARLOMEASUREMENTS.JL",
+      "owners": [
+        "MonteCarloMeasurements"
+      ],
+      "repeat": 2,
+      "latency_ms": 688.039,
+      "names": [
+        "MonteCarloMeasurements"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "recover the original CSV compression from a DataFrames groupby result",
+      "owners": [],
+      "repeat": 0,
+      "latency_ms": 91.839,
+      "names": [
+        "CitrusAPI",
+        "Kora",
+        "LatexLH",
+        "SquareModels",
+        "FilesLH",
+        "TulipaBuilder",
+        "BoxLeastSquares",
+        "PowerTableDataParser",
+        "BiweightStats",
+        "TeXLayout",
+        "SubpixelRegistration",
+        "OnlinePCA",
+        "RuleMiner",
+        "ArchimedLight",
+        "JLD2"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for parsing command line argument flags",
+      "owners": [
+        "ArgParse",
+        "Comonicon",
+        "ArgMacros"
+      ],
+      "repeat": 1,
+      "latency_ms": 51.606,
+      "names": [
+        "PetscWrap",
+        "SignalingDimension",
+        "ArgParse",
+        "SimpleArgParse",
+        "PipeWireAORTC",
+        "ParallelTestRunner",
+        "DiffMoM",
+        "OptParse",
+        "ExplicitImports",
+        "Fallout",
+        "VariantPrioritiser",
+        "LlamaChat",
+        "GuillotineModels",
+        "BayesianRegressionReports",
+        "FissionTemperatureRatio",
+        "PipeWireAO",
+        "MSTMforCAS",
+        "Runic",
+        "War1gusAI",
+        "Oxygen"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "name",
+      "query": "ONLINESTATS.JL",
+      "owners": [
+        "OnlineStats"
+      ],
+      "repeat": 1,
+      "latency_ms": 303.656,
+      "names": [
+        "OnlineStats"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "symbol",
+      "query": "Tables.columntable",
+      "owners": [
+        "Tables"
+      ],
+      "repeat": 0,
+      "latency_ms": 20.506,
+      "names": [
+        "Tables",
+        "JSONLines",
+        "MixedModels"
+      ],
+      "expected_hit": true,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "recover the original CSV compression from a DataFrames groupby result",
+      "owners": [],
+      "repeat": 1,
+      "latency_ms": 78.334,
+      "names": [
+        "CitrusAPI",
+        "Kora",
+        "LatexLH",
+        "SquareModels",
+        "FilesLH",
+        "TulipaBuilder",
+        "BoxLeastSquares",
+        "PowerTableDataParser",
+        "BiweightStats",
+        "TeXLayout",
+        "SubpixelRegistration",
+        "OnlinePCA",
+        "RuleMiner",
+        "ArchimedLight",
+        "JLD2"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "task",
+      "query": "replace missing measurements with a rolling median",
+      "owners": [
+        "Impute",
+        "RollingFunctions"
+      ],
+      "repeat": 0,
+      "latency_ms": 27.892,
+      "names": [
+        "Hammerhead",
+        "SatelliteGridding",
+        "Loki",
+        "LlamaChat"
+      ],
+      "expected_hit": false,
+      "empty": false
+    },
+    {
+      "kind": "missing_evidence",
+      "query": "unmeasured NeonBison.attach_numpy fingerprint",
+      "owners": [],
+      "repeat": 2,
+      "latency_ms": 20.133,
+      "names": [],
+      "expected_hit": false,
+      "empty": true
+    },
+    {
+      "kind": "alternative",
+      "query": "alternatives for automatic differentiation over array programs",
+      "owners": [
+        "Enzyme",
+        "Zygote",
+        "ForwardDiff",
+        "ReverseDiff"
+      ],
+      "repeat": 0,
+      "latency_ms": 826.94,
+      "names": [
+        "ForwardDiff",
+        "CharacteristicInvFourier",
+        "QuantumGradientGenerators",
+        "Mooncake",
+        "IFTDuals",
+        "Decapodes",
+        "UTDKernels",
+        "MessagePassingRulesTestUtils",
+        "ScientificFitting",
+        "SatelliteToolboxPropagators",
+        "RootSolvers",
+        "FinancialFFT",
+        "ReplicateBE",
+        "RiskAdjustedLinearizations",
+        "SphericalFunctions",
+        "NLsolve",
+        "SciMLStyle",
+        "NL2sol",
+        "Reactant",
+        "NLopt"
+      ],
+      "expected_hit": true,
+      "empty": false
+    }
+  ]
+}

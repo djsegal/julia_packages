@@ -12,6 +12,9 @@ class PackagesController < ApplicationController
       package_scope = Package.find_permalink!(params[:dependee]).dependents
     else
       package_scope = Package
+      if package_query.blank? && package_navigation_params.except("sort", "order", "view").empty?
+        package_scope = package_scope.where.not(uuid: Package::JULIA_RUNTIME_UUID).or(Package.where(uuid: nil))
+      end
     end
 
     set_packages package_scope
@@ -94,9 +97,11 @@ class PackagesController < ApplicationController
     def set_package
       record = Package.permalink_record(params[:id])
       if (status = record&.excluded_project_status)
-        message = status == "historical_application_environment" ?
-          "This historical listing referred to a repository benchmark environment." :
-          "This historical listing referred to a Julia test fixture."
+        message = case status
+        when "historical_application_environment" then "This historical listing referred to a repository benchmark environment."
+        when "historical_generated_sample" then "This historical listing referred to a generated repository sample."
+        else "This historical listing referred to a Julia test fixture."
+        end
         return render plain: message, status: :gone
       end
 

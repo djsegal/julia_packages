@@ -1,6 +1,6 @@
 xml.instruct!
 xml.feed xmlns: "http://www.w3.org/2005/Atom" do
-  xml.id changes_url(uuid: @feed_filter[:uuid])
+  xml.id changes_url(**@feed_filter)
   xml.title [@feed_package&.name, "JuliaPackages source releases"].compact.join(" · ")
   xml.author { xml.name "JuliaPackages" }
   xml.link rel: "self", href: changes_url(format: :atom, **@feed_filter)

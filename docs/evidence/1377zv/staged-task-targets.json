@@ -1,0 +1,252 @@
+{
+  "catalog": "abcaf8597c47c2e4872f4298b6b9663bb638b353b64d94f62370faef471137d9",
+  "aliases": [
+    {
+      "slug": "arrow-julia",
+      "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+      "native": "/p/arrow-529cc45a-7292-4014-9039-217f7d492f16",
+      "exact_queries": [
+        "Arrow-julia",
+        "arrow-julia",
+        "/p/arrow-julia"
+      ]
+    },
+    {
+      "slug": "coordinatesplittingptrees",
+      "uuid": "768c9593-c1e5-5107-8576-9ed3f4373482",
+      "native": "/p/coordinatesplittingptrees-9209ed0a-29cc-4764-959b-21337bee8ce4",
+      "exact_queries": [
+        "CoordinateSplittingPTrees",
+        "coordinatesplittingptrees",
+        "/p/coordinatesplittingptrees"
+      ]
+    },
+    {
+      "slug": "dash-core-components",
+      "uuid": "1b08a953-4be3-4667-9a23-9da06441d987",
+      "native": "/p/dashcorecomponents",
+      "exact_queries": [
+        "Dash-core-components",
+        "dash-core-components",
+        "/p/dash-core-components"
+      ]
+    },
+    {
+      "slug": "dash-html-components",
+      "uuid": "1b08a953-4be3-4667-9a23-24100242a84a",
+      "native": "/p/dashhtmlcomponents",
+      "exact_queries": [
+        "Dash-html-components",
+        "dash-html-components",
+        "/p/dash-html-components"
+      ]
+    },
+    {
+      "slug": "dash-table",
+      "uuid": "1b08a953-4be3-4667-9a23-f0e2ba4deb9a",
+      "native": "/p/dashtable",
+      "exact_queries": [
+        "Dash-table",
+        "dash-table",
+        "/p/dash-table"
+      ]
+    },
+    {
+      "slug": "dash-vtk",
+      "uuid": "1b08a953-4be3-4667-9a23-818b1eccd4c7",
+      "native": "/p/dashvtk",
+      "exact_queries": [
+        "Dash-vtk",
+        "dash-vtk",
+        "/p/dash-vtk"
+      ]
+    },
+    {
+      "slug": "fastice",
+      "uuid": "e0de9f13-a007-490e-b696-b07d031015ca",
+      "native": "/p/fastice-7248b8bd-99a1-44df-9a58-d765a38e9565",
+      "exact_queries": [
+        "FastIce",
+        "fastice",
+        "/p/fastice"
+      ]
+    },
+    {
+      "slug": "juliareport",
+      "uuid": "44d3d7a6-8a23-5bf8-98c5-b353f8df5ec9",
+      "native": "/p/weave",
+      "exact_queries": [
+        "JuliaReport",
+        "juliareport",
+        "/p/juliareport"
+      ]
+    },
+    {
+      "slug": "tinykernels",
+      "uuid": "f7cbc414-f748-44bf-86e6-e44e9a55e39d",
+      "native": "/p/tinykernels-c5eaf7c7-4ced-435c-8c73-596c036ee043",
+      "exact_queries": [
+        "TinyKernels",
+        "tinykernels",
+        "/p/tinykernels"
+      ]
+    }
+  ],
+  "uuid_controls": {
+    "AeroMDAO": "ae1513eb-aba2-415b-9b88-80f66c7c7c76",
+    "AeroFuse": "477c59f4-51f5-487f-bf1e-8db39645b227",
+    "AbstractPDEInterfaces": "db474457-f03d-4fd7-b196-5f323c96c803",
+    "CalculustCore": "d7326954-f021-11ed-2a08-d10e464848f1"
+  },
+  "symbols": {
+    "RollingFunctions.rollmedian": {
+      "cited": {
+        "kind": "export",
+        "evidence_role": "export",
+        "path": "src/RollingFunctions.jl",
+        "first_line": 7,
+        "url": "/evidence/d42ea7701eb4f585b7a6abcae1561256f8636413675deb091426ac82587d86a8",
+        "tree": "4c67c9d97498ca54c14b02bb051721272f56cede",
+        "version": "0.8.1"
+      },
+      "all": 2,
+      "definitions": 0,
+      "documentation": 1
+    },
+    "FastIdentifiers.idchecksum": {
+      "cited": {
+        "kind": "public",
+        "evidence_role": "public_binding",
+        "path": "src/FastIdentifiers.jl",
+        "first_line": 8,
+        "url": "/evidence/d07102542fd05e1f2f004183d04957385b774a4eaea197e7b8054a269fdd4abf",
+        "tree": "73fc8fc93f129b4b91821d32be6f255aba2afc14",
+        "version": "1.2.1"
+      },
+      "all": 3,
+      "definitions": 1,
+      "documentation": 1
+    },
+    "FastIdentifiers.purlprefix": {
+      "cited": {
+        "kind": "public",
+        "evidence_role": "public_binding",
+        "path": "src/FastIdentifiers.jl",
+        "first_line": 8,
+        "url": "/evidence/d07102542fd05e1f2f004183d04957385b774a4eaea197e7b8054a269fdd4abf",
+        "tree": "73fc8fc93f129b4b91821d32be6f255aba2afc14",
+        "version": "1.2.1"
+      },
+      "all": 3,
+      "definitions": 1,
+      "documentation": 1
+    },
+    "Impute.substitute": {
+      "cited": {
+        "kind": "paragraph",
+        "evidence_role": "api_documentation",
+        "path": "src/functional.jl",
+        "first_line": 535,
+        "url": "/evidence/5f99a6045fee3fa02ea85b58dc2264b8adcfbec484786336969cfda9af445346",
+        "tree": "f5c8a65a680ba12bb11e653f58b1d3e58c5e6bb5",
+        "version": "0.7.1"
+      },
+      "all": 17,
+      "definitions": 3,
+      "documentation": 14
+    }
+  },
+  "tasks": [
+    {
+      "query": "Substitute missing values with the median",
+      "status": "reviewed_task_evidence",
+      "reviewed_citations": [
+        "/evidence/5f99a6045fee3fa02ea85b58dc2264b8adcfbec484786336969cfda9af445346",
+        "/evidence/0e1bdece9aa0d8d9798c0c71e93fb68cdafaf1e30a9357e211afc6d5ff9c3f45"
+      ],
+      "retrieved": [
+        {
+          "name": "Impute",
+          "path": "src/functional.jl",
+          "first_line": 535,
+          "url": "/evidence/5f99a6045fee3fa02ea85b58dc2264b8adcfbec484786336969cfda9af445346",
+          "version": "0.7.1"
+        },
+        {
+          "name": "Impute",
+          "path": "src/imputors/substitute.jl",
+          "first_line": 115,
+          "url": "/evidence/0e1bdece9aa0d8d9798c0c71e93fb68cdafaf1e30a9357e211afc6d5ff9c3f45",
+          "version": "0.7.1"
+        }
+      ]
+    },
+    {
+      "query": "Calculate a rolling median",
+      "status": "reviewed_task_evidence",
+      "reviewed_citations": [
+        "/evidence/1665623f3aac57be6b1782d0c673f85ac091f75e84910c26ef8a2f56eb7a7937",
+        "/evidence/03796688476c300b8c4000d8318df8fdff5c29ab45bdeff6a89aae540b74730f"
+      ],
+      "retrieved": [
+        {
+          "name": "RollingFunctions",
+          "path": "README.md",
+          "first_line": 99,
+          "url": "/evidence/1665623f3aac57be6b1782d0c673f85ac091f75e84910c26ef8a2f56eb7a7937",
+          "version": "0.8.1"
+        },
+        {
+          "name": "RollingFunctions",
+          "path": "src/roll/rollstats.jl",
+          "first_line": 4,
+          "url": "/evidence/03796688476c300b8c4000d8318df8fdff5c29ab45bdeff6a89aae540b74730f",
+          "version": "0.8.1"
+        }
+      ]
+    },
+    {
+      "query": "Impute missing values using a rolling median",
+      "status": "indexed_matches",
+      "reviewed_citations": [],
+      "retrieved": [
+        {
+          "name": "TSML",
+          "path": "docs/src/tutorial/aggregators.md",
+          "first_line": 100,
+          "url": "/evidence/ab61987b9856f4811bc795a467dfc861fb74cdb596c4ef5c4bdf47e9a8031a1f",
+          "version": "2.8.0"
+        },
+        {
+          "name": "EvoTrees",
+          "path": "docs/src/overview.md",
+          "first_line": 151,
+          "url": "/evidence/f211fe818cdc0c422b1ac3312dd75f7e49267e6ef66063b664aa631413697f6c",
+          "version": "0.20.1"
+        },
+        {
+          "name": "EvoTrees",
+          "path": "docs/src/overview.md",
+          "first_line": 158,
+          "url": "/evidence/c21dfa9c5b1989788c8f270072310e2f27a44ec552b6a68a8a29fefcffd68ddd",
+          "version": "0.20.1"
+        },
+        {
+          "name": "TSML",
+          "path": "docs/src/man/imputation.md",
+          "first_line": 106,
+          "url": "/evidence/1c66b1f6c2395a5077fabbb70196ea71615273c5412e7ebf381aa210ad2ba6fb",
+          "version": "2.8.0"
+        },
+        {
+          "name": "KaosCleaner",
+          "path": "README.md",
+          "first_line": 33,
+          "url": "/evidence/52df962714b246b22b8176e06184d2528f83976b4281034ed09124a8624b040a",
+          "version": "0.7.0"
+        }
+      ]
+    }
+  ],
+  "mcp_checks": {}
+}

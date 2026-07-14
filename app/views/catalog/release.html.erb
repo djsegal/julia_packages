@@ -4,7 +4,10 @@
     <%= link_to @package.name, pkg_path(@package, anchor: "versions"), class: "underline" %>
     <%= link_to "Release JSON", "/api/v1#{request.path}?#{request.query_parameters.merge('tree' => @tree, 'compare_tree' => @compare_tree).compact.to_query}", class: "underline" %>
   </nav>
-  <h1 class="text-3xl font-semibold text-gray-900"><%= @package.name %> <%= @version %></h1>
+  <h1 class="wrap-anywhere text-3xl font-semibold text-gray-900"><%= @package.julia_runtime? ? "Julia runtime source" : @package.name %> <%= @version %></h1>
+  <% if @package.julia_runtime? %>
+    <p class="mt-2 text-sm text-gray-700">Historical registry source. <%= link_to "Install Julia", Package::JULIA_INSTALL_URL, class: "font-medium text-indigo-700 underline" %>.</p>
+  <% end %>
   <p class="mt-2 text-gray-700"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
   <% if (identity = @release_identity_conflict || @release_fields&.fetch("project_identity", nil)) %>
     <details id="release-project-identity" class="mt-4 rounded-lg border border-panel-boundary px-4 py-3">
@@ -82,7 +85,50 @@
       <%= link_to "Package-server archive", @archive, class: "text-indigo-700 underline" %>
     <% end %>
     <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations %>
+    <div class="mt-4 border-t border-list-divider pt-3 text-sm">
+      <h2 class="font-semibold">Publisher file</h2>
+      <% if @publisher_file %>
+        <%= link_to "#{@publisher_file['path']}:#{@publisher_file['first_line']}", @publisher_file["source"],
+                    class: "break-all text-indigo-700 underline" %>
+        <%= link_to "Indexed passage", @publisher_file["url"], class: "ml-2 inline-block text-indigo-700 underline" %>
+        <p class="mt-1 break-all">Git blob <code><%= @publisher_file["blob"] %></code></p>
+      <% elsif !@reviewed_readme_locator %>
+        <p class="mt-1">Publisher file verification pending for this release.</p>
+      <% end %>
+      <% if @reviewed_readme_locator %>
+        <p class="mt-1"><%= link_to "Verified publisher README", @reviewed_readme_locator.fetch("source"), class: "text-indigo-700 underline" %></p>
+        <p class="break-all">Git blob <code><%= @reviewed_readme_locator["blob"] %></code></p>
+      <% end %>
+    </div>
   </details>
+  <% if @release_source_review %>
+    <p class="mt-3 break-words text-sm text-gray-700"><%= @release_source_review["rationale"] %></p>
+    <% if @release_source_review["files"].present? %>
+      <ul class="mt-2 space-y-1 text-sm">
+        <% @release_source_review["files"].each do |file| %>
+          <li><%= link_to file["path"], file["source"], class: "break-all text-indigo-700 underline" %> · Public Git blob</li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% end %>
+  <% if @reviewed_topics.present? %>
+    <details class="mt-5 rounded-lg border border-panel-boundary px-4 py-3">
+      <summary class="cursor-pointer font-semibold">Topic sources</summary>
+      <ul class="mt-2 space-y-3 text-sm text-gray-700">
+        <% @reviewed_topics.each do |claim| %>
+          <li>
+            <strong><%= claim["subcategory"] %></strong> ·
+            <% if claim["source"].to_s.start_with?("https://") %>
+              <%= link_to claim.dig("evidence", "path"), claim["source"], class: "break-all text-indigo-700 underline" %>
+            <% else %>
+              Checked local release · <code class="break-all"><%= claim.dig("evidence", "path") %></code>
+            <% end %>
+            <%= render "catalog/wrapped_upstream_purpose", claim: claim %>
+          </li>
+        <% end %>
+      </ul>
+    </details>
+  <% end %>
   <%= render "catalog/pkgeval", pkgeval: @pkgeval %>
   <%= render "catalog/upstream_ci", observations: [@upstream_ci].compact %>
   <% if @documented_example %>
@@ -94,7 +140,7 @@
       <% @examples.each do |example| %>
         <div class="mt-3">
           <%= link_to "#{example.locator['path']}:#{example.locator['first_line']}", evidence_path(example.id), class: "break-all text-sm text-indigo-700 underline" %>
-          <pre class="mt-1 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="example-<%= example.id %>"><%= example.excerpt %></code></pre>
+          <pre class="mt-1 overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="example-<%= example.id %>"><%= example.excerpt %></code></pre>
           <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="example-<%= example.id %>">Copy example from <%= example.locator['path'] %>, line <%= example.locator['first_line'] %></button>
         </div>
       <% end %>
@@ -149,6 +195,12 @@
     </section>
   <% end %>
   <% if @release_fields %>
+    <% if (observation = @release_fields["binary_artifact_observation"]) && observation["status"] == "jll_manifest_size_limit" %>
+      <p class="mt-7 border-l border-list-divider pl-4 text-sm">
+        <code>JLL.toml</code> is <%= number_with_delimiter(observation["bytes"]) %> bytes.
+        The manifest reader limit is <%= number_with_delimiter(observation["limit"]) %> bytes.
+      </p>
+    <% end %>
     <% if (artifacts = @release_fields["binary_artifacts"]) %>
       <section class="mt-7" aria-labelledby="binary-artifacts">
         <h2 id="binary-artifacts" class="text-xl font-semibold text-gray-900">Declared binary artifacts</h2>

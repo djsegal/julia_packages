@@ -73,6 +73,38 @@ class CatalogReadmeTest < ActiveSupport::TestCase
     assert_includes package.install_command, package.uuid
   end
 
+  test "catalog import preserves registry observations without adopting redirected forge metadata" do
+    package = packages(:one)
+    repository = "https://github.com/registry/example"
+    redirected = "https://github.com/other/example"
+    source = "#{redirected}/blob/#{'a' * 40}/README.md"
+    package.update!(repository_url: redirected, description: "Redirect target prose",
+                    catalog_metadata: { "readme" => { "oid" => "b" * 40, "source" => source } })
+    package.readme.update!(revision: "b" * 40, source_url: source, is_empty: false)
+    observation = { "repo" => redirected, "status" => "current_project_differs" }
+    historical = { "type" => "partial_registry_package_observation", "versions" => {} }
+    record = { "uuid" => package.uuid, "name" => package.name, "registrations" => [{}], "repository" => repository,
+               "historical_registry_observation" => historical, "registry_origin_redirects" => [observation] }
+
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "catalog.jsonl")
+      File.write(path, JSON.generate(record) + "\n")
+      metadata = File.join(dir, "raw", "github-registered")
+      FileUtils.mkdir_p(metadata)
+      File.write(File.join(metadata, "retained.json"), JSON.generate(
+        "registry/example" => { "url" => redirected, "nameWithOwner" => "other/example", "description" => "Redirect target prose" }
+      ))
+      CatalogImport.new(registry_path: path, legacy_path: File.join(dir, "absent.csv")).call
+    end
+
+    assert_equal repository, package.reload.repository_url
+    assert_nil package.description
+    assert_empty package.catalog_metadata["forge"]
+    assert_equal [observation], package.catalog_metadata["registry_origin_redirects"]
+    assert_equal historical, package.catalog_metadata["historical_registry_observation"]
+    assert package.readme.reload.is_empty?
+  end
+
   test "ordinary README rebuild restores checked lexical text once and honors conflicts and empty blobs" do
     Rails.application.load_tasks unless Rake::Task.task_defined?("custom_seed:catalog_readmes")
     task = Rake::Task["custom_seed:catalog_readmes"]
@@ -105,6 +137,21 @@ class CatalogReadmeTest < ActiveSupport::TestCase
       matches = PackageSearch.call(Package.all, "electrostatic", shallow: false, sorted: false)
       assert_includes matches.pluck(:id), package.id
       assert_includes run.call, "reindexed 0"
+
+      markup = "<table><tr><td>Observed</td></tr></table>\n\n```html\n<table>Example</table>\n```\n\n&lt;table&gt;Literal&lt;/table&gt;"
+      markup_oid = select.call(markup)
+      package.readme.update!(revision: markup_oid, source_url: source, html: "<pre>&lt;table&gt;cached</pre>")
+      original_search = "#{base} #{markup}"
+      package.update!(search: original_search)
+      assert_includes run.call, "reindexed 1"
+      html = Nokogiri::HTML.fragment(package.readme.reload.html)
+      assert_equal ["Observed"], html.css("table").map(&:text)
+      assert_includes html.text, "<table>Example</table>"
+      assert_includes html.text, "<table>Literal</table>"
+      assert_equal original_search, package.reload.search
+      sanitized = Nokogiri::HTML.fragment(ApplicationController.helpers.package_readme(package))
+      assert_equal ["Observed"], sanitized.css("table").map(&:text)
+      assert_includes sanitized.text, "<table>Literal</table>"
 
       select.call(text, conflict: true)
       run.call

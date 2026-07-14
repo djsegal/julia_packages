@@ -1,0 +1,17 @@
+[
+  {"intent":"task","query":"align two time series with dynamic time warping","expected":["DynamicAxisWarping","DTW","TimeWarp"]},
+  {"intent":"task","query":"iterate chunks of disk backed arrays without loading the complete dataset","expected":["DiskArrays","Zarr","Dagger","ChunkedArrays"]},
+  {"intent":"task","query":"model a queue using discrete event simulation","expected":["ConcurrentSim","SimJulia","DiscreteEvents","DiscreteEventSim"]},
+  {"intent":"task","query":"draw graph edges with a force directed layout","expected":["GraphMakie","NetworkLayout","GraphPlot","GraphRecipes","Graphs"]},
+  {"intent":"task","query":"find the shortest path on a weighted graph","expected":["Graphs","LightGraphs","SimpleWeightedGraphs","Pathfinding"]},
+  {"intent":"task","query":"numerically calculate an inverse Laplace transform","expected":["InverseLaplace","LaplaceTransforms"]},
+  {"intent":"task","query":"load BigWig file data from genome tracks","expected":["BBI","BigWig","BigWigs"]},
+  {"intent":"task","query":"parse astronomical units from FITS headers","expected":["VOUnits","UnitfulAstro","FITSIO","AstroIO"]},
+  {"intent":"task","query":"compute matrix vectorization and duplication operators","expected":["VectorizationTransformations","MatrixCalculus","MatrixEquations"]},
+  {"intent":"task","query":"read an Apache Parquet file into a Julia table","expected":["Parquet","Parquet2","Dagger","DataFrames"]},
+  {"intent":"identity","query":"ForestMensuration.jl","expected":["ForestMensuration"]},
+  {"intent":"symbol","query":"Graphs.dijkstra_shortest_paths","expected":["Graphs"]},
+  {"intent":"symbol","query":"DSP.conv","expected":["DSP"]},
+  {"intent":"unrelated","query":"find the collection counter for a restaurant reservation","expected":[]},
+  {"intent":"unrelated","query":"remove wax from a cotton rain jacket with an ice cube","expected":[]}
+]

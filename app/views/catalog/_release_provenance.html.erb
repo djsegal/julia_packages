@@ -8,17 +8,35 @@
       <% stamp = Time.iso8601(observation["source_observed_at"] || observation.fetch("observed_at")).utc %>
       <% if observation["status"] == "verified_exact_tree" %>
         <% label = { "verified_bare_mirror" => "Verified local mirror tree",
+                     "verified_alternate_bare_mirror" => "Verified alternate publisher mirror",
+                     "assembled_public_git_objects" => "Public Git tree used to assemble the local archive",
+                     "verified_software_heritage_directory" => "Verified Software Heritage directory",
                      "verified_public_archive" => "Verified package-server archive" }.fetch(observation["acquisition"], "Verified cached source archive") %>
         <p><%= link_to label,
                        observation["source"], class: "text-indigo-700 underline" %> ·
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
         <p class="mt-1 break-all">Source archive SHA-256 <code><%= observation["archive_sha256"] %></code></p>
+        <% if observation["acquisition"] == "verified_alternate_bare_mirror" %>
+          <p class="mt-1 break-all">Publisher revision <code><%= observation.dig("publisher_scope", "revision") %></code></p>
+        <% end %>
+        <% if observation["swhid"] %>
+          <p class="mt-1 break-all">Software Heritage ID <code><%= observation["swhid"] %></code></p>
+          <% project_version = observation.dig("publisher_scope", "project_version") %>
+          <% if project_version && project_version != observation["version"] %>
+            <p class="mt-1">Project.toml declares <%= project_version %>. The registry lists this release as <%= observation["version"] %>.</p>
+          <% end %>
+        <% end %>
         <% if observation["archive_codec"] == "zstd" %>
           <p class="mt-1">Zstandard archive · <%= number_with_delimiter(observation["archive_bytes"]) %> wire bytes ·
             <%= number_with_delimiter(observation["archive_tar_bytes"]) %> expanded tar bytes</p>
         <% end %>
-        <% if observation["package_server_outcome"] == "http_404" %>
-          <p class="mt-1">Package-server observation returned HTTP 404.</p>
+        <% if observation["custody_bound"] == "reviewed_local_bare_mirror_24_mib" %>
+          <p class="mt-1">Reviewed local custody · 24 MiB compressed limit.</p>
+        <% end %>
+        <% if (status = observation["package_server_outcome"].to_s[/\Ahttp_(\d{3})\z/, 1]) %>
+          <p class="mt-1">Package-server observation returned HTTP <%= status %>.</p>
+        <% elsif observation["package_server_outcome"] == "compressed_size_limit" %>
+          <p class="mt-1">Package-server response exceeded the compressed archive limit.</p>
         <% end %>
       <% elsif (failure = { "http_404" => "Package-server observation returned HTTP 404.",
                            "compressed_size_limit" => "Package-server response exceeded the compressed archive limit.",

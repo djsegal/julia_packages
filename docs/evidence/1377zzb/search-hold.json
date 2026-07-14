@@ -1,0 +1,15 @@
+[
+  {"intent":"identity","query":"RingGrids.jl","target":["RingGrids"]},
+  {"intent":"identity","query":"DelaunayTriangulation.jl","target":["DelaunayTriangulation"]},
+  {"intent":"symbol","query":"JuMP.set_optimizer","target":["JuMP"]},
+  {"intent":"symbol","query":"ForwardDiff.jacobian","target":["ForwardDiff"]},
+  {"intent":"task","query":"fit a cubic spline through unevenly spaced observations","target":["Dierckx","Interpolations","DataInterpolations","BSplineKit","BasicInterpolators"]},
+  {"intent":"task","query":"measure the structural similarity between two images","target":["ImageQualityIndexes","Images"]},
+  {"intent":"task","query":"group geographic polygons by spatial intersection","target":["GeoInterface","GeometryOps","ArchGDAL","GeoDataFrames","LibGEOS"]},
+  {"intent":"task","query":"dispatch independent jobs across multiple compute processes","target":["Distributed","DistributedNext","Dagger","ClusterManagers","MPI","Transducers"]},
+  {"intent":"task","query":"filter simulated crop growth by soil moisture","target":["SimpleCrop","Cropbox","Wflow","AgroHydro"]},
+  {"intent":"alternatives","query":"compare packages for reading tabular arrow IPC files","target":["Arrow","ArrowTypes"]},
+  {"intent":"alternatives","query":"alternatives for writing publication plots with LaTeX fonts","target":["PGFPlotsX","CairoMakie","Makie","Plots","Gadfly","PGFPlots"]},
+  {"intent":"unrelated","query":"renew a library card at the municipal counter","target":[]},
+  {"intent":"unrelated","query":"remove red wine stains from upholstery without detergent","target":[]}
+]

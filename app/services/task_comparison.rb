@@ -42,9 +42,30 @@ class TaskComparison
     end&.merge("role" => claim["role"], "reviewed_on" => guide["reviewed_on"])
   end
 
-  def self.available
-    packages = Package.where(uuid: GUIDES.values.flat_map { |guide| guide.fetch("packages").keys }).index_by(&:uuid)
-    GUIDES.filter_map do |slug, guide|
+  def self.for_search(query, scope)
+    intent = query.downcase.squish.delete_suffix("?")
+    guide = case intent
+    when /\A(?:(?:compare |alternatives for |julia (?:packages|tools) for ))?automatic differentiation(?: (?:over|for|of) array programs)?(?: in julia)?\z/
+      "automatic-differentiation"
+    when /\Acompare parquet (?:table )?writers(?: in julia)?\z/
+      "parquet-writing"
+    when /\Acompare (?:exact and approximate )?nearest[- ]neighbor search(?: packages)?(?: in julia)?\z/
+      "nearest-neighbor-search"
+    when /\A(?:fit|construct|compare tools for) (?:a )?cubic spline(?: interpolation| through unevenly spaced observations)?(?: in julia)?\z/
+      "cubic-spline-interpolation"
+    when /\A(?:dispatch|run) independent (?:jobs|tasks) across (?:multiple )?(?:compute |julia )?processes\z/
+      "parallel-worker-dispatch"
+    when /\Aiterate (?:the )?chunks of (?:a )?disk[- ]backed arrays?(?: without loading the complete dataset)?\z/
+      "chunked-array-access"
+    when /\Adraw (?:the )?graph edges with a force[- ]directed layout\z/
+      "force-directed-graphs"
+    end
+    available(scope, GUIDES.slice(guide)).first if guide
+  end
+
+  def self.available(scope = Package.all, guides = GUIDES)
+    packages = scope.where(uuid: guides.values.flat_map { |guide| guide.fetch("packages").keys }).index_by(&:uuid)
+    guides.filter_map do |slug, guide|
       members = guide.fetch("packages").filter_map do |uuid, claim|
         proof = evidence(packages[uuid], guide) if packages[uuid]
         { uuid: uuid, name: claim["name"], evidence: proof } if proof

@@ -1,6 +1,8 @@
 require "uri"
 
 module PackagesHelper
+  README_TABLE_TAGS = %w[table caption thead tbody tfoot tr th td colgroup col].freeze
+
   def ordered_registry_versions(versions)
     RegistryRelease.ordered_versions(versions)
   end
@@ -36,7 +38,7 @@ module PackagesHelper
           node.replace(Nokogiri::XML::Text.new(node["alt"].to_s, node.document))
         end
       end
-      return sanitize(html.to_html)
+      return sanitize_readme(html)
     end
     repository = package.repository_url.presence || package.github_url
     match = %r{\Ahttps://github\.com/([\w.-]+/[\w.-]+?)(?:\.git)?/?\z}.match(repository.to_s)
@@ -61,6 +63,14 @@ module PackagesHelper
         end
       end
     end
-    sanitize(html.to_html)
+    sanitize_readme(html)
+  end
+
+  private
+
+  def sanitize_readme(html)
+    sanitizer = ActionView::Base.safe_list_sanitizer.class
+    sanitize(html.to_html, tags: sanitizer.allowed_tags.to_a + README_TABLE_TAGS,
+             attributes: sanitizer.allowed_attributes.to_a + %w[scope colspan rowspan])
   end
 end

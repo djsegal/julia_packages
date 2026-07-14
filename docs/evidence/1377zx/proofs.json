@@ -1,0 +1,94 @@
+[
+  {
+    "archive_sha256": "d5f8f69ca6067eae855613f726ba53913c116a5c2024c1bf50c9550c198c20ae",
+    "catalog": "2c4ced6645ca3ca40e972d0b806b9d2d533046a6e27b1efa2ab746a916f8589a",
+    "lines": [
+      23,
+      30
+    ],
+    "name": "NearestNeighbors",
+    "passage": "c6ab6037aeb8c81de098428458750f5829718c6b3ebab1faf53008c6bf59bb2c",
+    "path": "README.md",
+    "source": "https://storage.julialang.net/package/b8a86587-4115-5ab1-83bc-aa920d37bbce/a39bf5ba9803e2020ded3073881f67bf81f8532b",
+    "source_text": [
+      "using NearestNeighbors",
+      "",
+      "data = rand(3, 10^4)                     # 10^4 points in 3D, one point per column",
+      "tree = KDTree(data)                      # or BallTree(data), BruteTree(data)",
+      "",
+      "point = rand(3)",
+      "idxs, dists = knn(tree, point, 5)        # the 5 nearest neighbors, closest first",
+      "idxs = inrange(tree, point, 0.1)         # all points within a distance of 0.1"
+    ],
+    "uuid": "b8a86587-4115-5ab1-83bc-aa920d37bbce",
+    "version": "1.0.0"
+  },
+  {
+    "archive_sha256": "03ff8a5d1469e1385e05ad4bc799eeab0341af008451da98f3b807bb3861ccbe",
+    "catalog": "2c4ced6645ca3ca40e972d0b806b9d2d533046a6e27b1efa2ab746a916f8589a",
+    "lines": [
+      6,
+      6
+    ],
+    "name": "ParallelNeighbors",
+    "passage": "172f32951f4486d30020b1afea814c930801cdb9c21e476dec71a2b4a0d62fb1",
+    "path": "README.md",
+    "source": "https://github.com/davnn/ParallelNeighbors.jl/blob/2dcfa936e9b5ac0608ead395156afe7b140f05c4/README.md#L6-L6",
+    "source_text": [
+      "`ParallelNeighbors.jl` is a Julia package to perform high-performance exact nearest neighbor searches in high-dimensionsal spaces. Unlike [NearestNeighbors.jl](https://github.com/KristofferC/NearestNeighbors.jl), this package solely focuses on massively-parallel brute-force search, which becomes necessary once the data dimensionality becomes large."
+    ],
+    "uuid": "195f4218-6b04-4c05-a00e-4e57ae4ff715",
+    "version": "0.3.0"
+  },
+  {
+    "archive_sha256": "3638c64f3c1ab439aef09ddf1725027fea899493ed83fce2665008612f94fc9a",
+    "catalog": "2c4ced6645ca3ca40e972d0b806b9d2d533046a6e27b1efa2ab746a916f8589a",
+    "lines": [
+      12,
+      15
+    ],
+    "name": "SimilaritySearch",
+    "passage": "9af2e287fbb2205016ac87a5aec18e3bf63e4b284031f8f5823298c6b029860c",
+    "path": "README.md",
+    "source": null,
+    "source_text": [
+      "- `ParallelExhaustiveSearch`: A brute force search index where each query is solved using all available threads.",
+      "- `ExhaustiveSearch`: A brute force search index, each query is solved using a single thread.",
+      "- `SearchGraph`: An approximate search index with parallel construction.",
+      "- `InvertedFiles.InvertedFile`: An inverted-index structure for sparse vectors, Maximum Inner Product Search (MIPS), and set search (Jaccard, Dice, Intersection, CosineSet, RogersTanimoto, and any other distance via a direct-evaluate fallback)."
+    ],
+    "uuid": "053f045d-5466-53fd-b400-a066f88fe02a",
+    "version": "1.6.14"
+  },
+  {
+    "archive_sha256": "297e5634b10862478b3e81d9fc1eec20f3e6ee781974e269275c7dc5d836296b",
+    "catalog": "2c4ced6645ca3ca40e972d0b806b9d2d533046a6e27b1efa2ab746a916f8589a",
+    "lines": [
+      86,
+      100
+    ],
+    "name": "HNSW",
+    "passage": "5a7512a9f50f88c69530a9716410eb44f8d21b22d8e60b6bc7b6b1960ce5ae6a",
+    "path": "src/algorithm.jl",
+    "source": null,
+    "source_text": [
+      "    knn_search(hnsw, query, k) -> (indices, distances)",
+      "",
+      "Search for the `k` approximate nearest neighbors of `query` in the HNSW index.",
+      "",
+      "# Arguments",
+      "- `hnsw::HierarchicalNSW`: The HNSW index to search",
+      "- `query`: A single query point or a vector of query points",
+      "- `k::Integer`: Number of nearest neighbors to return",
+      "",
+      "# Returns",
+      "- `indices`: Indices of the k nearest neighbors",
+      "- `distances`: Distances to the k nearest neighbors",
+      "",
+      "If `query` is a vector of points, returns vectors of indices and distances.",
+      "\"\"\""
+    ],
+    "uuid": "540f64fa-c57e-11e8-081c-41422cda4629",
+    "version": "0.1.6"
+  }
+]

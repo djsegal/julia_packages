@@ -1,0 +1,14 @@
+module CatalogHelper
+  def archive_observation_label(method)
+    case method
+    when "verified_exact_tree" then "Verified release source tree"
+    when /\Ahttp_(\d{3})\z/ then "Archive request returned HTTP #{Regexp.last_match(1)}"
+    when "compressed_size_limit" then "Archive exceeded the compressed size limit"
+    when "uncompressed_size_limit" then "Archive exceeded the expanded size limit"
+    when "member_limit" then "Archive exceeded the file count limit"
+    when "unsupported_member" then "Archive contains an unsupported file entry"
+    else
+      "Release archive check#{": #{method.to_s.humanize}" if method.present?}"
+    end
+  end
+end

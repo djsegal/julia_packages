@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "intent": "readme",
+      "query": "B-spline based Galerkin and collocation methods",
+      "target": [
+        "BSplineKit"
+      ],
+      "first_five": [
+        "Interpolations",
+        "BSplineKit"
+      ],
+      "hit": true,
+      "milliseconds": 126.19,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "readme",
+      "query": "out-of-core and parallel execution",
+      "target": [
+        "Dagger"
+      ],
+      "first_five": [
+        "Dagger",
+        "MoreMaps",
+        "JACC",
+        "ModelSelection",
+        "LoopVectorization"
+      ],
+      "hit": true,
+      "milliseconds": 66.47,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "readme",
+      "query": "in-process analytical database",
+      "target": [
+        "DuckDB"
+      ],
+      "first_five": [
+        "DuckDB",
+        "Onda",
+        "SurrealDB",
+        "OdinJuliaAnalysis"
+      ],
+      "hit": true,
+      "milliseconds": 39.46,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "symbol",
+      "query": "Dates.firstdayofmonth",
+      "target": [
+        "Dates"
+      ],
+      "first_five": [
+        "Dates",
+        "YearMonths",
+        "PeriodicalDates",
+        "NanoDates",
+        "MonthlyDates"
+      ],
+      "hit": true,
+      "milliseconds": 22.66,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "symbol",
+      "query": "Tables.rowtable",
+      "target": [
+        "Tables"
+      ],
+      "first_five": [
+        "Tables",
+        "DataFrames",
+        "InMemoryDatasets",
+        "JSONLines"
+      ],
+      "hit": true,
+      "milliseconds": 21.73,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "symbol",
+      "query": "Graphs.connected_components",
+      "target": [
+        "Graphs"
+      ],
+      "first_five": [
+        "Graphs",
+        "PlasmoData",
+        "SimpleWeightedGraphs"
+      ],
+      "hit": true,
+      "milliseconds": 21.87,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "task",
+      "query": "interpolate observations sampled at irregular timestamps",
+      "target": [
+        "Dierckx",
+        "BSplineKit",
+        "DataInterpolations",
+        "Interpolations"
+      ],
+      "first_five": [
+        "ApplicationDrivenLearning",
+        "TimeRecords",
+        "AssaySentinel",
+        "Tonari",
+        "PVlib"
+      ],
+      "hit": false,
+      "milliseconds": 70.0,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "task",
+      "query": "spread independent calculations over Julia worker processes",
+      "target": [
+        "Distributed",
+        "Dagger"
+      ],
+      "first_five": [
+        "SurvivorModel",
+        "Loki",
+        "CoherentSearch",
+        "GEMSPaper",
+        "GrugBot420"
+      ],
+      "hit": false,
+      "milliseconds": 82.96,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "task",
+      "query": "compute the dominant eigenvalues of a sparse linear operator",
+      "target": [
+        "Arpack",
+        "KrylovKit",
+        "ArnoldiMethod"
+      ],
+      "first_five": [
+        "KrylovKit",
+        "FewMolecules",
+        "HybridPlasmaPIC",
+        "JDyn"
+      ],
+      "hit": true,
+      "milliseconds": 33.2,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "task",
+      "query": "read geographic raster cells from a TIFF image",
+      "target": [
+        "ArchGDAL",
+        "GeoTIFF",
+        "Rasters"
+      ],
+      "first_five": [],
+      "hit": false,
+      "milliseconds": 53.4,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "task",
+      "query": "parse many BibTeX entries into Julia records",
+      "target": [
+        "BibTeX",
+        "Bibliography"
+      ],
+      "first_five": [
+        "Bibliography"
+      ],
+      "hit": true,
+      "milliseconds": 26.65,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "unrelated",
+      "query": "nephrite orchestra batik paperweight",
+      "target": [],
+      "first_five": [],
+      "hit": true,
+      "milliseconds": 42.21,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    },
+    {
+      "intent": "unrelated",
+      "query": "engrave crescent copper hinges",
+      "target": [],
+      "first_five": [],
+      "hit": true,
+      "milliseconds": 38.51,
+      "catalog": "b5b9fb333dabcbe51de96006ddbac930d5e4fe2e1b6f5dccbc64801534dc60b8"
+    }
+  ],
+  "counts": {
+    "readme": 3,
+    "symbol": 3,
+    "task": 5,
+    "unrelated": 2
+  },
+  "hits": {
+    "readme": 3,
+    "symbol": 3,
+    "task": 2,
+    "unrelated": 2
+  },
+  "median_ms": 39.46,
+  "guides": {
+    "cubic-spline-interpolation": null,
+    "parallel-worker-dispatch": null
+  }
+}

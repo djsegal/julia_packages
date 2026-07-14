@@ -27,6 +27,12 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Package < ApplicationRecord
+  JULIA_RUNTIME_UUID = "1222c4b2-2114-5bfd-aeef-88e4692bbb3e"
+  JULIA_INSTALL_URL = "https://julialang.org/downloads/"
+
+  def julia_runtime?
+    uuid == JULIA_RUNTIME_UUID
+  end
   # Retired rows retain their historical slug and source metadata.
   default_scope { where(canonical_package_id: nil, fixture_excluded: false) }
 
@@ -91,8 +97,11 @@ class Package < ApplicationRecord
     exclusions = catalog_metadata["fixture_exclusion"]
     return if exclusions.blank?
 
-    exclusions.all? { |record| record["disposition"] == "repository_benchmark_environment" } ?
-      "historical_application_environment" : "historical_fixture"
+    case exclusions.map { |record| record["disposition"] }.uniq
+    when ["repository_benchmark_environment"] then "historical_application_environment"
+    when ["repository_generated_sample"] then "historical_generated_sample"
+    else "historical_fixture"
+    end
   end
 
   def self.find_permalink!(value)
@@ -100,16 +109,82 @@ class Package < ApplicationRecord
   end
 
   def repository_activity
+    sources = activity_sources
+    self.class.repository_activity_at(*sources) if sources
+  end
+
+  def activity_sources
+    return if stdlib || unresolved_source? || publisher_identity_differs?
+
+    source = activity_repository(catalog_metadata.fetch("publisher_repository", repository_url))
+    alternate = activity_repository(catalog_metadata.dig("forge", "url"))
+    [source, alternate].compact.uniq.select { |url| source&.casecmp?(url) }.presence
+  end
+
+  def historical_repository_activity
+    return [] if stdlib
+
+    current = activity_repository(catalog_metadata.fetch("publisher_repository", repository_url))
+    registrations = catalog_metadata.values_at("registrations", "historical_registrations").compact.flatten
+    registrations.filter_map do |registration|
+      source = activity_repository(registration["repository"])
+      next if !source || source.casecmp?(current.to_s)
+
+      self.class.repository_activity_at(source)&.merge("registry" => registration.fetch("registry"))
+    end.uniq
+  end
+
+  def self.activity_repository(value)
+    url = value.to_s.sub(%r{/+\z}, "").delete_suffix(".git")
+    uri = URI.parse(url)
+    url if uri.is_a?(URI::HTTPS) && uri.host.present? && uri.path.count("/") >= 2 &&
+      [uri.userinfo, uri.query, uri.fragment].all?(&:nil?)
+  rescue URI::InvalidURIError
+    nil
+  end
+
+  delegate :activity_repository, to: :class
+
+  def publisher_identity_differs?
+    catalog_metadata["readme_source_conflict"].present? ||
+      catalog_metadata.dig("registry_source_observation", "status") == "current_project_differs"
+  end
+
+  def self.repository_activity_at(source, alternate = nil)
+    return unless source
+
     root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
-    catalog_metadata.fetch("registrations", []).each do |registration|
-      url = registration["repository"].to_s.sub(%r{/+\z}, "").delete_suffix(".git")
-      next unless url.start_with?("https://")
+    [source, activity_repository(alternate)].compact.uniq.each do |url|
+      next unless source.casecmp?(url)
 
       path = File.join(root, "repository-activity", "#{Digest::SHA256.hexdigest(url)}.json")
-      return JSON.parse(File.read(path)) if File.file?(path)
+      next unless File.file?(path)
+
+      payload = File.binread(path, 4097)
+      next if payload.bytesize > 4096
+
+      row = JSON.parse(payload)
+      next unless row.is_a?(Hash)
+      # Older mirror receipts use the normalized source digest as their key.
+      recorded_source = activity_repository(row.fetch("source", url))
+      next unless recorded_source&.casecmp?(url) && row["revision"].to_s.match?(/\A[a-f0-9]{40}\z/)
+
+      start, finish, observed = row.values_at("start", "end_exclusive", "observed_at")
+      next unless [start, finish, observed].all? { |value| value.is_a?(String) }
+      first = Date.iso8601(start)
+      ending = Date.iso8601(finish)
+      next unless first.monday? && ending == first + 84 && Time.iso8601(observed).utc.to_date >= ending
+
+      weeks = row["weekly_commits"]
+      next unless weeks.is_a?(Array) && weeks.size == 12 && weeks.all? { |count| count.is_a?(Integer) && count >= 0 }
+
+      return row.merge("source" => url)
+    rescue JSON::ParserError, ArgumentError, Errno::ENOENT
+      next
     end
     nil
   end
+  private :activity_repository, :publisher_identity_differs?
 
   def registry_deprecations
     catalog_metadata.fetch("registrations", []).filter_map do |registration|
@@ -149,7 +224,7 @@ class Package < ApplicationRecord
   end
 
   def verified_install_command(build = catalog_build)
-    return if stdlib || reviewed_release_blocks_install?
+    return if julia_runtime? || stdlib || reviewed_release_blocks_install?
     return unless build&.fetch("install", false) && build["version"] == catalog_metadata["latest_version"]
     return unless registered? && uuid
 
@@ -162,9 +237,14 @@ class Package < ApplicationRecord
     add = "Pkg.add(" + arguments.join(", ") + ")"
     return add if registrations.any? { |record| record.dig("registry", "name") == "General" }
 
-    if (url = registrations.first&.dig("registry", "url")).present?
-      "Pkg.Registry.add(url=" + julia_literal(url) + ")\n" + add
+    registry = build_registrations(build["version"]).first&.fetch("registry")
+    return unless registry && build_source_scope(build) == "exact_tree_matched"
+
+    runtime = runtime_observations(build["version"], registry: registry["uuid"], tree: trees.first).find do |entry|
+      entry["runtime_status"] == "verified" && entry["environment_current"] &&
+        build["platform"].present? && entry.values_at("julia", "platform") == build.values_at("julia", "platform")
     end
+    "#{registry_setup(registry)}\n#{add}" if runtime && registry["url"].present?
   end
 
   def unresolved_source?
@@ -190,6 +270,8 @@ class Package < ApplicationRecord
   end
 
   def support_scope
+    return "Julia runtime" if julia_runtime?
+
     paths = build_registrations(catalog_metadata["latest_version"]).pluck("subdir").uniq
     return unless paths.one?
 
@@ -288,7 +370,7 @@ class Package < ApplicationRecord
   end
 
   def install_command
-    return if reviewed_release_blocks_install?
+    return if julia_runtime? || reviewed_release_blocks_install?
 
     if (shipped = stdlib)
       return "julia --startup-file=no -e '@assert VERSION == v\"#{shipped.fetch('julia_version')}\"; empty!(LOAD_PATH); push!(LOAD_PATH, \"@stdlib\"); using #{name}'"
@@ -299,8 +381,8 @@ class Package < ApplicationRecord
     return "Pkg.add(name=" + julia_literal(name) + ", uuid=" + julia_literal(uuid) + ")" if general && uuid
     return "Pkg.add(" + julia_literal(name) + ")" if registered && registrations.empty?
 
-    if (registry_url = registrations.first&.dig("registry", "url")).present?
-      return "Pkg.Registry.add(url=" + julia_literal(registry_url) + ")\nPkg.add(name=" + julia_literal(name) + ", uuid=" + julia_literal(uuid) + ")"
+    if (registry = registrations.first&.fetch("registry", nil)) && registry["url"].present?
+      return "#{registry_setup(registry)}\nPkg.add(name=#{julia_literal(name)}, uuid=#{julia_literal(uuid)})"
     end
 
     recipe = source_install_recipe
@@ -309,6 +391,17 @@ class Package < ApplicationRecord
     arguments = recipe.slice("name", "uuid", "url", "rev", "subdir").compact.map { |key, value| "#{key}=#{julia_literal(value)}" }
     "Pkg.add(Pkg.PackageSpec(" + arguments.join(", ") + "))"
   end
+
+  def registry_setup(registry)
+    url = julia_literal(registry.fetch("url"))
+    # GenAstro's published installation instructions add General for dependencies.
+    if registry["uuid"] == "ddc933a4-c310-44a3-8ada-c87ff420b2dd"
+      return "Pkg.Registry.add([Pkg.RegistrySpec(name=\"General\"), Pkg.RegistrySpec(url=#{url})])"
+    end
+
+    "Pkg.Registry.add(url=#{url})"
+  end
+  private :registry_setup
 
   def release_apps(fields, registration)
     declaration = fields&.fetch("pkg_apps", nil)
@@ -340,7 +433,7 @@ class Package < ApplicationRecord
   end
 
   def source_install_recipe
-    return if registered? || stdlib || fixture_excluded? || catalog_metadata.key?("fixture_exclusion")
+    return if julia_runtime? || registered? || stdlib || fixture_excluded? || catalog_metadata.key?("fixture_exclusion")
     return if unresolved_source? || catalog_metadata.dig("project_declarations", "scope") == "verified_workspace_commit"
     origin = repository_url.to_s.match(%r{\Ahttps://([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/([a-zA-Z0-9_~./-]+)\z})
     return if !origin || origin[1].downcase.end_with?(".local", ".internal", ".localhost") ||

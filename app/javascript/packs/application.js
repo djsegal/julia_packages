@@ -38,7 +38,7 @@ document.addEventListener("click", async event => {
   if (!code) return;
 
   try {
-    await navigator.clipboard.writeText(code.textContent.trim());
+    await navigator.clipboard.writeText(button.hasAttribute("data-copy-exact") ? code.textContent : code.textContent.trim());
     button.textContent = "Copied";
   } catch {
     const selection = window.getSelection();

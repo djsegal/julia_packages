@@ -20,12 +20,37 @@ class LegacyPackageAliases
         raise ArgumentError, "Legacy identity changed for #{legacy.slug}"
       end
 
-      merge(legacy, canonical, claim)
+      if claim.key?("historical_registration")
+        link_registered_history(legacy, canonical, claim)
+      else
+        merge(legacy, canonical, claim)
+      end
     end
   end
 
   def self.repository_key(url)
     url.to_s.downcase.sub(%r{/+\z}, "").delete_suffix(".git")
+  end
+
+  def self.link_registered_history(legacy, canonical, claim)
+    proof = claim.fetch("historical_registration")
+    metadata = canonical.catalog_metadata
+    conflict = metadata.fetch("readme_source_conflict")
+    publisher = conflict.fetch("publisher_project")
+    other = Package.find_by(uuid: proof.fetch("distinct_publisher_uuid"))
+    registered = metadata.fetch("registrations").any? do |registration|
+      registration.dig("registry", "uuid") == proof.fetch("registry") &&
+        registration.dig("versions", proof.fetch("version"), "git-tree-sha1") == proof.fetch("tree")
+    end
+    unless canonical.registered? && canonical.name == legacy.name && registered && other&.registered? && other != canonical &&
+        repository_key(other.repository_url) == repository_key(claim.fetch("legacy_repository")) &&
+        conflict["status"] == "different_publisher_uuid" && publisher["uuid"] == other.uuid &&
+        conflict.dig("release_identity", "project", "blob") == proof.fetch("project_blob")
+      raise ArgumentError, "Historical registration changed for #{legacy.slug}"
+    end
+
+    legacy.update!(canonical_package: canonical, catalog_metadata: legacy.catalog_metadata.merge("alias_evidence" => claim))
+    User.update_counters(legacy.user_id, packages_count: -1)
   end
 
   def self.merge(legacy, canonical, claim)
