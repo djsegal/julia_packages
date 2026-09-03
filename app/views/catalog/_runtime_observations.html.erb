@@ -21,6 +21,28 @@
               <li><%= phase.humanize %> <%= row.dig("phases", phase, "status")&.humanize || "unmeasured" %><%= " (reused)" if row.dig("phases", phase, "evidence") == "reused" %></li>
             <% end %>
           </ul>
+          <% if (subset = row["publisher_test_subset"]) %>
+            <p class="mt-1">Publisher test subset <%= subset.fetch("status").humanize %> · <code class="break-all"><%= subset.fetch("path") %></code></p>
+            <p class="mt-1 break-all">Subset receipt <code><%= subset.fetch("receipt_sha256") %></code></p>
+          <% end %>
+          <% if (warm = row["warm_import"]) %>
+            <details class="mt-1">
+              <summary class="cursor-pointer">Warm import samples</summary>
+              <p class="mt-1">Exact UUID import in fresh offline processes using existing compiled modules and package images.</p>
+              <p class="mt-1"><%= warm["samples"].first.values_at("hardware", "platform").join(" · ") %></p>
+              <table class="mt-1 w-full text-left tabular-nums">
+                <thead>
+                  <tr><th scope="col">Sample</th><th scope="col">Import (ms)</th><th scope="col">Whole process (s)</th></tr>
+                </thead>
+                <tbody class="divide-y divide-panel-boundary">
+                  <% warm["samples"].each_with_index do |sample, index| %>
+                    <tr><th scope="row"><%= index + 1 %></th><td><%= format("%.3f", sample["require_ns"] / 1_000_000.0) %></td><td><%= format("%.3f", sample["process_wall_s"]) %></td></tr>
+                  <% end %>
+                </tbody>
+              </table>
+              <p class="mt-1 break-all">Measurement receipt <code><%= warm["receipt_sha256"] %></code></p>
+            </details>
+          <% end %>
           <% if (diagnostic = row["diagnostic"]) %>
             <p class="mt-1"><%= diagnostic.fetch("detail") %></p>
           <% end %>

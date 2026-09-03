@@ -1,0 +1,23 @@
+{
+  "tasks": [
+    {"query":"slice a chunked compressed Zarr array on disk without reading the whole dataset","expected":["Zarr"],"sources":["https://juliaio.github.io/Zarr.jl/stable/UserGuide/operations"]},
+    {"query":"load an STL mesh file through the Julia FileIO interface","expected":["MeshIO"],"sources":["https://github.com/JuliaIO/MeshIO.jl"]},
+    {"query":"compute an analytic signal from a real array using the Hilbert transform","expected":["DSP"],"sources":["https://docs.juliadsp.org/stable/util/#DSP.Util.hilbert"]},
+    {"query":"read polygon coordinates from an ESRI shapefile through GeoInterface","expected":["Shapefile"],"sources":["https://github.com/JuliaGeo/Shapefile.jl"]},
+    {"query":"compute a Jacobian using automatic differentiation in reverse mode","expected":["Enzyme"],"sources":["https://enzyme.mit.edu/index.fcgi/julia/stable/"]},
+    {"query":"solve a fixed point problem using Anderson acceleration","expected":["FixedPointAcceleration","NonlinearSolve","NLsolve"],"sources":["https://docs.sciml.ai/NonlinearSolve/v3.8/solvers/fixed_point_solvers/"]},
+    {"query":"save a Julia dictionary with compressed data in a JLD2 file","expected":["JLD2"],"sources":["https://juliaio.github.io/JLD2.jl/stable/basic_usage/","https://juliaio.github.io/JLD2.jl/stable/compression/"]},
+    {"query":"get zero-copy access to columns of a memory-mapped Apache Arrow file","expected":["Arrow"],"sources":["https://arrow.apache.org/julia/stable/manual/"]}
+  ],
+  "negatives": [
+    "read a Zarr dataset with a Hilbert transform to decode each ESRI shapefile",
+    "save an STL mesh with Anderson acceleration to parse Arrow column metadata",
+    "pqlxjtdrwx"
+  ],
+  "names": [
+    {"query":"MeshIO.jl","expected":["MeshIO"]},
+    {"query":"Enzyme.jl","expected":["Enzyme"]},
+    {"query":"Shapefile.jl","expected":["Shapefile"]},
+    {"query":"FixedPointAcceleration.jl","expected":["FixedPointAcceleration"]}
+  ]
+}

@@ -1,0 +1,46 @@
+<details id="publisher-source-tests" class="mt-3 text-sm text-gray-700">
+  <summary class="cursor-pointer">Publisher source tests</summary>
+  <p class="mt-2">Source-only execution · <%= tests.fetch("name") %> <%= tests.fetch("version") %></p>
+  <dl class="mt-1 break-all">
+    <dt class="inline font-medium">UUID</dt> <dd class="inline"><code><%= tests["uuid"] %></code></dd><br>
+    <dt class="inline font-medium">Commit</dt> <dd class="inline"><code><%= tests["commit"] %></code></dd><br>
+    <dt class="inline font-medium">Tree</dt> <dd class="inline"><code><%= tests["tree"] %></code></dd>
+  </dl>
+  <% if (project = tests.dig("source_files", "project")) %>
+    <%= link_to project.fetch("path"), project.fetch("source"), class: "text-indigo-700 underline" %>
+  <% end %>
+  <ul class="mt-3 grid gap-3 md:grid-cols-2">
+    <% tests.fetch("runtimes").each do |julia, run| %>
+      <li class="min-w-0 rounded-md border border-panel-boundary p-3">
+        <p class="font-medium">Julia <%= julia %> · <%= tests.fetch("platform") %></p>
+        <ul class="mt-1 space-y-1">
+          <% if run["observations"] %>
+            <% run["observations"].each do |row| %>
+              <li>
+                <%= { "named_load" => "Named load", "publisher_file" => "Publisher test file",
+                      "publisher_entrypoint" => "Original test entry point" }.fetch(row["operation"], row["operation"].humanize) %>
+                · <%= link_to row["path"], row["source"], class: "break-all text-indigo-700 underline" %>
+                · <%= row["assertions_passed"] ? pluralize(row["assertions_passed"], "assertion") + " passed" : row["status"].humanize %>
+              </li>
+            <% end %>
+          <% else %>
+            <li>Named load · <%= run.fetch("named_load").humanize %></li>
+            <% Array(run["publisher_files"]).each do |file| %>
+              <li>Publisher test file · <code class="break-all"><%= file["path"] %></code> · <%= file["status"].humanize %></li>
+            <% end %>
+          <% end %>
+        </ul>
+        <%= link_to "Execution receipt", run["receipt_url"], class: "mt-2 inline-block text-indigo-700 underline" if run["receipt_url"] %>
+      </li>
+    <% end %>
+  </ul>
+  <p class="mt-2"><%= link_to "Publisher tests at the checked commit", tests.fetch("source"), class: "text-indigo-700 underline" %></p>
+  <% if tests["aggregate_suite_status"] == "unavailable_testitemrunner" %>
+    <% aggregate = Array(tests["untested"]).find { |row| row["combination"] == "original_aggregate_suite" } %>
+    <p class="mt-1">The original aggregate TestItemRunner suite was unavailable<% if aggregate %> (<%= link_to aggregate["path"], aggregate["source"], class: "text-indigo-700 underline" %>)<% end %>.</p>
+  <% end %>
+  <% if Array(tests["untested"]).any? { |row| row["combination"] == "pkg_test_resolution" } %>
+    <p class="mt-1">Pkg.test dependency resolution was untested.</p>
+  <% end %>
+  <p class="mt-1">Other platform and Julia version combinations were untested.</p>
+</details>

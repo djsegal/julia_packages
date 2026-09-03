@@ -20,7 +20,8 @@
   <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="usage-command" data-copy-exact>Copy example</button>
   <p class="mt-2 text-sm text-gray-700">
     Output <code><%= example["expected"] %></code>.
-    <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Upstream release source", example["source"], class: "text-indigo-700 underline") %>
+    <% source = !on_release && example["source"] == package.documentation_url ? "#official-manual" : example["source"] %>
+    <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Upstream release source", source, class: "text-indigo-700 underline") %>
     <% if example["scope"] != "shipped_runtime" %>
       <code><%= example["path"] %></code>, lines <%= example["lines"].join("–") %>.
     <% end %>

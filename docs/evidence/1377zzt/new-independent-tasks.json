@@ -1,0 +1,21 @@
+{
+  "positive": [
+    {"query":"Logarithmic color scale for a heatmap with a matching color bar", "likely":["Makie","CairoMakie","GLMakie"], "action":"Use a heatmap plotting operation, log color scale, and a color bar connected to the same plot or scale."},
+    {"query":"After an optimization time limit read the incumbent objective and solver bound", "likely":["JuMP","MathOptInterface"], "action":"Retrieve the primal solution's objective when present and the solver's objective bound, keeping time-limit status and solution availability separate."},
+    {"query":"Build package manual links that resolve across docstrings and Markdown pages", "likely":["Documenter"], "action":"Link a documented object in the same manual through an @ref cross-reference with the actual required docstring binding."},
+    {"query":"Fix a named random variable in a probabilistic model and undo the conditioning", "likely":["DynamicPPL","Turing"], "action":"Specify a named variable and distinguish reversible conditioning from observing data supplied in the model signature."},
+    {"query":"Read a gzipped CSV with comment rows using memory instead of a temporary decompression file", "likely":["CSV"], "action":"Open gzip-supported input with buffer_in_memory and a comment filter, with the input and memory implications documented."},
+    {"query":"Convert named table data to a named tuple of columns", "likely":["Tables"], "action":"Return named columns using the Tables interface, with the documented column-based shape."},
+    {"query":"Deterministic random streams for tests across Julia releases", "likely":["StableRNGs"], "action":"Use a package RNG with a cross-version stream guarantee in its stated scope."},
+    {"query":"Create a simple graph from a sparse adjacency matrix and retain isolated vertices", "likely":["Graphs","LightGraphs"], "action":"Create the graph from matrix dimensions and edges, zero rows or columns do not erase their vertices."},
+    {"query":"Write NetCDF arrays with an explicit fill value and read a variable lazily", "likely":["NCDatasets","CommonDataModel"], "action":"Use a writer's fill-value control and a documented read interface whose data access scope is clear."},
+    {"query":"Invert a coordinate reference system transform with longitude always first", "likely":["Proj"], "action":"Construct and invert a CRS transform with the declared always_xy input-axis policy when applicable."},
+    {"query":"Throttle high frequency reactive observable updates", "likely":["Observables"], "action":"Produce an observable limited to a documented update interval."},
+    {"query":"Compute pairwise edit distances between Unicode strings with a transposition cost", "likely":["StringDistances","Distances"], "action":"Use a transposition-capable distance with Unicode semantics supported by exact source and describe the actual unit."}
+  ],
+  "negative": [
+    "intergalactic neutrino lattice bubblegum authentication",
+    "portable woodblock cubemap chronometer with invisible factorial",
+    "Julia universal interpolation guarantees all sparse input operations allocate zero GPU memory"
+  ]
+}

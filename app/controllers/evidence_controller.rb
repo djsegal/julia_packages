@@ -32,27 +32,34 @@ class EvidenceController < ApplicationController
       @scoped_package = candidates.first if uuids.one? && PackageSearch::UUID.match?(@package_scope)
     end
     @evidence_packages = candidates
+    @definition_callee = EvidencePassage.call_callee(@query) if @scope == "definitions"
     @linked_evidence = linked_evidence
-    if %w[all documentation definitions].include?(@scope) && (runtime = RuntimeManual.lookup(@query, version: @julia_version || @version))
-      @linked_evidence.unshift(runtime) if !@package_scope && runtime_manual_in_scope?
+    if %w[all documentation definitions].include?(@scope)
+      manual_query = @definition_callee || @query
+      manual_query = "#{@scoped_package.name}.#{manual_query}" if @definition_callee && @scoped_package && !manual_query.include?(".")
+      runtime = RuntimeManual.lookup(manual_query, version: @julia_version || @version)
+      if runtime && (runtime["uuid"] ? candidates.exists?(uuid: runtime["uuid"]) : !@package_scope && runtime_manual_in_scope?)
+        @linked_evidence.unshift(runtime)
+      end
     end
     @passages = if @query.present? && @scope != "uses" && !RuntimeManual.operator?(@query) && !RuntimeManual.malformed_qualification?(@query) &&
-                   !(runtime && !@package_scope && RuntimeManual.qualified?(@query))
-      named = PackageSearch.named_evidence_packages(candidates, @query) unless @package_scope || @scope == "definitions"
+                   !(runtime && !@package_scope && (RuntimeManual.qualified?(@query) || runtime["finding"]))
+      named = PackageSearch.named_evidence_packages(candidates, @query) unless @package_scope || @scope == "definitions" || EvidencePassage.reviewed_task_ids(@query).any?
       rows = evidence_passages(candidates.where(uuid: named), named) if named.present?
       rows.presence || evidence_passages(candidates, uuids)
-    elsif @query.blank? && @scoped_package && @scope == "all" && !@version && !@julia_version
+    elsif @query.blank? && @scoped_package && %w[all documentation].include?(@scope) && !@version && !@julia_version
       @package_evidence_preview = true
-      EvidencePassage.release_scope(candidates, nil)
+      preview = @scoped_package.registered? ? EvidencePassage.release_scope(candidates, nil) : EvidencePassage.publisher_readmes(candidates)
+      preview
         .where(package_uuid: @scoped_package.uuid, kind: %w[example heading paragraph])
-        .order(Arel.sql("CASE evidence_passages.kind WHEN 'example' THEN 0 WHEN 'heading' THEN 1 ELSE 2 END"),
+        .order(Arel.sql("CASE WHEN locator->>'searchable' = 'false' THEN 3 WHEN evidence_passages.kind = 'example' THEN 0 WHEN evidence_passages.kind = 'heading' THEN 1 ELSE 2 END"),
                :id).limit(6).to_a
     else
       []
     end
     @reviewed_task_ids = @query.present? && @passages.any? ? EvidencePassage.reviewed_task_ids(@query) : []
     if @query.present? && @scope == "documentation"
-      @documentation_status = if @passages.any? { |passage| @reviewed_task_ids.include?(passage.id) }
+      @documentation_status = if @passages.any? { |passage| @reviewed_task_ids.include?(passage.id) && (!passage.locator.key?("composition") || passage.current_composition) }
         "reviewed_task_evidence"
       elsif @linked_evidence.any? || @passages.any?
         "indexed_matches"
@@ -67,6 +74,8 @@ class EvidenceController < ApplicationController
           (@version ? "explicit_version" : "current_release"),
         passages: @linked_evidence + @passages.map { |passage| passage.evidence(reviewed_task_ids: @reviewed_task_ids) })
         .merge(@julia_version ? { julia_version: @julia_version } : {})
+        .merge(@definition_callee ? { definition_lookup: { callee: @definition_callee, dispatch: "unevaluated" } } : {})
+        .merge(@passages.any?(&:source_only?) ? { release_scope: "current_publisher_commit" } : {})
         .merge(@documentation_status ? { documentation_status: @documentation_status } : {}) }
     end
   end
@@ -79,6 +88,9 @@ class EvidenceController < ApplicationController
 
     passages = @julia_version ? EvidencePassage.release_scope(Package.all, nil, runtime: @julia_version) : EvidencePassage.attributable
     @passage = passages.find(params[:id])
+    if @passage.source_only? && !EvidencePassage.current_source_passages(Package.all).exists?(id: @passage.id)
+      raise ActiveRecord::RecordNotFound
+    end
     respond_to do |format|
       format.html
       format.json { render json: revision.merge(@passage.evidence) }
@@ -107,9 +119,25 @@ class EvidenceController < ApplicationController
   end
 
   def evidence_passages(packages, uuids)
+    if @definition_callee
+      return [] if !@package_scope && !@definition_callee.include?(".")
+
+      return EvidencePassage.call_definitions(@definition_callee, packages: packages, version: @version, runtime: @julia_version)
+        .limit(20 - @linked_evidence.size).to_a
+    end
+    if !@package_scope && !@version && @scope != "definitions" && evidence_filter_params.empty? &&
+       EvidencePassage.unsupported_task?(@query)
+      return []
+    end
+
     if @scope != "definitions"
       reviewed = EvidencePassage.reviewed_task(@query, version: @version, packages: packages, runtime: @julia_version)
-      return reviewed if reviewed.present?
+      return reviewed if reviewed.present? || EvidencePassage::POINT_DISTANCE_TASK.match?(@query)
+    end
+    if @package_scope && @scope == "documentation" && !@version && !@julia_version
+      readmes = EvidencePassage.search(@query, packages: packages, package_uuids: uuids,
+        documentation: true, publisher_readme: true).limit(20 - @linked_evidence.size).to_a
+      return readmes if readmes.present?
     end
     rows = EvidencePassage.search(@query, version: @version, packages: packages, package_uuids: uuids,
       runtime: @julia_version, documentation: @scope == "documentation")

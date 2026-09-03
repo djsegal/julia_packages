@@ -72,7 +72,15 @@ class PackageSearch
     UUID.match?(query) || query.start_with?("/p/")
   end
 
-  def self.call(scope, query, shallow:, sorted:, runtime: nil)
+  def self.join_matching_ids(scope, predicates, extra_sources: [])
+    sources = predicates.reject { |predicate| predicate == "false" }.map do |predicate|
+      Package.unscoped.where(predicate).select(:id).to_sql
+    end
+    joined = (sources + extra_sources).join(" UNION ALL ")
+    scope.joins("INNER JOIN (SELECT DISTINCT id FROM (#{joined}) AS hits) AS package_matches ON package_matches.id = packages.id")
+  end
+
+  def self.call(scope, query, shallow:, sorted:, runtime: nil, filtered: false)
     return identity(scope, query) if explicit_identity?(query)
     return scope.none if RuntimeManual.malformed_qualification?(query)
 
@@ -138,32 +146,38 @@ class PackageSearch
       end
     end
 
+    unsupported_task = !filtered && EvidencePassage.unsupported_task?(query)
     passages = if !shallow && (token.match?(/\s/) || token.match?(/[.!@]/))
-      evidence_candidates(scope, query, runtime: runtime)
+      evidence_candidates(scope, query, runtime: runtime, abstain: unsupported_task)
     else
       []
     end
     evidence_match = "false"
+    source_match = "false"
     if passages.any?
       passages = EvidencePassage.prefer_concrete_examples(passages, token)
       ids = passages.map { |passage| connection.quote(passage.package_uuid) }
       evidence_match = "packages.uuid IN (#{ids.join(", ")})"
+      source_ids = passages.select(&:source_only?).map { |passage| connection.quote(passage.package_uuid) }
+      source_match = "packages.uuid IN (#{source_ids.join(", ")})" if source_ids.any?
       passage_cases = passages.map { |entry| "WHEN #{connection.quote(entry.package_uuid)} THEN #{connection.quote(entry.id)}" }
       scope = scope.select("packages.*", "CASE packages.uuid #{passage_cases.join(" ")} END AS search_passage_id")
     end
     symbol = manual_uuid || EvidencePassage::QUALIFIED_SYMBOL.match?(token) ||
       (token.match?(/\A[\p{L}\p{N}_.!@]+\z/) && token.match?(/[.!@]/))
     if !shallow
-      matches = if symbol && (passages.any? || manual_uuid)
+      # For an exact operation described in prose, a metadata mention alone
+      # cannot establish the requested precision.
+      exact_operation = token.match?(/\A\p{L}+\s.+\b(?:as an? exact|exactly as)\b/)
+      matches = if EvidencePassage::POINT_DISTANCE_TASK.match?(query) || unsupported_task || exact_operation
+        scope.where(evidence_match)
+      elsif symbol && (passages.any? || manual_uuid)
         scope.where("#{evidence_match} OR #{manual_match}")
       else
         predicates = [exact, claim, alias_match, publisher_match, name_prefix, component_match,
                       typo, "#{VECTOR} @@ #{terms}", evidence_match]
-        predicates = predicates.reject { |predicate| predicate == "false" }
         if NAME_OR_SLUG.match?(token)
-          id_sources = predicates.map { |predicate| Package.unscoped.where(predicate).select(:id).to_sql }
-          joined = id_sources.join(" UNION ALL ")
-          scope.joins("INNER JOIN (SELECT DISTINCT id FROM (#{joined}) AS hits) AS package_matches ON package_matches.id = packages.id")
+          join_matching_ids(scope, predicates)
         else
           scope.where("#{exact} OR #{claim} OR #{alias_match} OR #{publisher_match} OR #{name_prefix} OR #{component_match} OR #{typo} OR #{text_match} OR #{evidence_match}")
         end
@@ -171,8 +185,8 @@ class PackageSearch
     end
     if shallow
       narrow = Package.shallow_search(query).reorder(nil).select(:id)
-      matches = scope.where(exact).or(scope.where(claim)).or(scope.where(alias_match))
-        .or(scope.where(publisher_match)).or(scope.where(component_match)).or(scope.where(id: narrow))
+      matches = join_matching_ids(scope, [exact, claim, alias_match, publisher_match, component_match],
+                                  extra_sources: [narrow.to_sql])
     end
     reason = <<~SQL.squish
       CASE WHEN #{exact} THEN 'Exact name'
@@ -181,6 +195,7 @@ class PackageSearch
            WHEN #{alias_match} THEN 'Package permalink'
            WHEN #{name_prefix} THEN 'Name prefix'
            WHEN #{manual_match} THEN 'Official Julia manual'
+           WHEN #{source_match} THEN 'Pinned publisher source'
            WHEN #{evidence_match} THEN 'Pinned release evidence'
            WHEN #{component_match} THEN 'Name component'
            WHEN #{description} THEN 'Description match'
@@ -229,6 +244,9 @@ class PackageSearch
     SQL
   end
   def self.named_evidence_packages(scope, query)
+    # JSON Lines is a format name. Keep the requested Tables workflow across package owners.
+    return [] if EvidencePassage::REVIEWED_TASKS.fetch("json_lines_table").all? { |pattern| pattern.match?(query) }
+
     name = query[/\A(?:read|write|load|open) (?:an? )?([A-Z][A-Za-z0-9_]{2,62})(?= )/i, 1]
     return [] unless name&.match?(/\A[A-Z]/) && !query.match?(/\b(?:alternatives?|compare|versus|vs\.?|or)\b/i)
     return [] if name.casecmp?("NetCDF") && query.match?(/\bcalendar\b/i)
@@ -237,11 +255,12 @@ class PackageSearch
       .where.not(uuid: nil).distinct.limit(5).pluck(:uuid)
   end
 
-  def self.evidence_candidates(scope, query, runtime: nil)
+  def self.evidence_candidates(scope, query, runtime: nil, abstain: false)
+    return [] if abstain
+
     uuids = named_evidence_packages(scope, query)
-    reviewed_scope = uuids.any? ? scope.where(uuid: uuids) : scope
-    reviewed = EvidencePassage.reviewed_task(query, version: nil, packages: reviewed_scope.reorder(nil), runtime: runtime)
-    return reviewed if reviewed.any?
+    reviewed = EvidencePassage.reviewed_task(query, version: nil, packages: scope.reorder(nil), runtime: runtime)
+    return reviewed if reviewed.any? || EvidencePassage::POINT_DISTANCE_TASK.match?(query)
 
     if uuids.any?
       matches = EvidencePassage.search(query, packages: scope.where(uuid: uuids), package_uuids: uuids,

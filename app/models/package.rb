@@ -446,7 +446,11 @@ class Package < ApplicationRecord
     proof = catalog_metadata["project_declarations"]
     revision = proof["revision"] if proof.is_a?(Hash) && proof["scope"] == "verified_repository_commit" &&
       proof.values_at("repository", "subdir") == [repository_url, subdir] && proof["revision"].to_s.match?(/\A(?:[0-9a-f]{40}|[0-9a-f]{64})\z/)
-    { "name" => name, "uuid" => uuid, "url" => repository_url, "rev" => revision, "subdir" => subdir,
+    url = repository_url
+    if revision && url.match?(%r{\Ahttps://gitlab\.emse\.fr/pierrat/[a-zA-Z0-9_-]+\.jl\z})
+      url += ".git"
+    end
+    { "name" => name, "uuid" => uuid, "url" => url, "rev" => revision, "subdir" => subdir,
       "status" => revision ? "verified_commit" : "moving_checkout" }
   end
 

@@ -1,0 +1,762 @@
+{
+  "frozen_sha256": "b72cda42fa26df3de41dfe811fa111912a2a4eb57adf146de64c73392eed45d9",
+  "checked": 12,
+  "manuals": [
+    {
+      "name": "SciMLBase",
+      "uuid": "0bca4576-84f4-4d90-8ffe-ffa030f20462",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "3.59.0",
+      "tree": "4b60fbc135ed36f3eb2d59f4859354d1f25e51fa",
+      "channel": "stable",
+      "deployed_release": null,
+      "manual": "https://docs.sciml.ai/SciMLBase/stable/",
+      "source": "https://docs.sciml.ai/SciMLBase/stable/search_index.js",
+      "observed_at": "2026-12-12T06:49:37.678517+00:00",
+      "status": 200,
+      "hosted_bytes": 778983,
+      "hosted_sha256": "cf4c6b578803e86a0d436feed4a97ea1eaa3d9b97c9284168b6fac4ef5bf73b8",
+      "fetch_parse_seconds": 0.549,
+      "hosted_sections": 799,
+      "local_sections": 229,
+      "queries": [
+        {
+          "query": "How do I determine whether a solver return code indicates success?",
+          "locator_pattern": "retcode|return.code|successful",
+          "local": {
+            "leads": [
+              [
+                "Return Code Traits",
+                "docs/src/interfaces/Solutions.md"
+              ],
+              [
+                "Solver Code-Generation Utilities",
+                "docs/src/interfaces/Developer_API.md"
+              ],
+              [
+                "Specific Return Codes",
+                "docs/src/interfaces/Solutions.md"
+              ],
+              [
+                "Generic Usage Rules",
+                "docs/src/interfaces/Solutions.md"
+              ],
+              [
+                "Solver-Author Flow",
+                "docs/src/interfaces/Symbolic_SaveIdxs.md"
+              ]
+            ],
+            "rank_ms": 3.982,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "SciMLBase.ReturnCode.Success",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Solutions/#SciMLBase.ReturnCode.Success"
+              ],
+              [
+                "SciMLBase.ReturnCode",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Solutions/#SciMLBase.ReturnCode"
+              ],
+              [
+                "SciMLBase.PDENoTimeSolution",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/PDE/#SciMLBase.PDENoTimeSolution"
+              ],
+              [
+                "SciMLBase.ReturnCode.Default",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Solutions/#SciMLBase.ReturnCode.Default"
+              ],
+              [
+                "SciMLBase.NonlinearSolution",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Solution_Types/#SciMLBase.NonlinearSolution"
+              ]
+            ],
+            "rank_ms": 17.135,
+            "matching_locator": false
+          }
+        },
+        {
+          "query": "How can I pass the parameters of an existing problem to a remade problem?",
+          "locator_pattern": "remak",
+          "local": {
+            "leads": [
+              [
+                "Default Parameters",
+                "docs/src/interfaces/Problems.md"
+              ],
+              [
+                "Example 2: Solving an SDE with Different Parameters",
+                "docs/src/interfaces/Ensembles.md"
+              ],
+              [
+                "Remake",
+                "docs/src/interfaces/Problems.md"
+              ],
+              [
+                "[Differential Equation Problem Types](@id differential_equation_problem_types)",
+                "docs/src/interfaces/Differential_Equation_Problem_Types.md"
+              ],
+              [
+                "[Problem Traits](@id problem_traits)",
+                "docs/src/interfaces/Problem_Traits.md"
+              ]
+            ],
+            "rank_ms": 3.614,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "SciMLBase.remake",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Problems/#SciMLBase.remake"
+              ],
+              [
+                "SciMLBase.BVProblem",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Delay_Boundary_and_Noise_Problem_Types/#SciMLBase.BVProblem"
+              ],
+              [
+                "SciMLBase.SecondOrderBVProblem",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Delay_Boundary_and_Noise_Problem_Types/#SciMLBase.SecondOrderBVProblem"
+              ],
+              [
+                "Example 2: Solving an SDE with Different Parameters",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Ensembles/#Example-2:-Solving-an-SDE-with-Different-Parameters"
+              ],
+              [
+                "Remake",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Problems/#Remake"
+              ]
+            ],
+            "rank_ms": 16.381,
+            "matching_locator": true
+          }
+        },
+        {
+          "query": "How do I request that an ensemble solve stop collecting after a convergence condition?",
+          "locator_pattern": "ensemble",
+          "local": {
+            "leads": [
+              [
+                "[Parallel Ensemble Simulations Interface](@id ensemble)",
+                "docs/src/interfaces/Ensembles.md"
+              ],
+              [
+                "Linear ODE which starts at 0.5 and solves from t=0.0 to t=1.0",
+                "docs/src/interfaces/Ensembles.md"
+              ],
+              [
+                "Ensemble RNG redesign (#1252)",
+                "README.md"
+              ],
+              [
+                "Linear ODE which starts at 0.5 and solves from t=0.0 to t=1.0",
+                "docs/src/interfaces/Ensembles.md"
+              ],
+              [
+                "Analyzing an Ensemble Experiment",
+                "docs/src/interfaces/Ensembles.md"
+              ]
+            ],
+            "rank_ms": 3.71,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Random Initial Conditions",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Ensembles/#Random-Initial-Conditions"
+              ],
+              [
+                "SciMLBase.__solve",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Ensembles/#SciMLBase.__solve-Tuple{SciMLBase.AbstractEnsembleProblem, Any, SciMLBase.BasicEnsembleAlgorithm}"
+              ],
+              [
+                "Example 3: Using the Reduction to Halt When Estimator is Within Tolerance",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Ensembles/#Example-3:-Using-the-Reduction-to-Halt-When-Estimator-is-Within-Tolerance"
+              ],
+              [
+                "SciMLBase.calculate_ensemble_errors",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Ensembles/#SciMLBase.calculate_ensemble_errors"
+              ],
+              [
+                "SciMLBase.ContinuousCallback",
+                "https://docs.sciml.ai/SciMLBase/stable/interfaces/Callbacks/#SciMLBase.ContinuousCallback"
+              ]
+            ],
+            "rank_ms": 16.555,
+            "matching_locator": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "JuMP",
+      "uuid": "4076af6c-e467-56ae-b986-b466b2749572",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.32.1",
+      "tree": "c21108220410d7b77d0385c487259abb7e5c97db",
+      "channel": "stable",
+      "deployed_release": null,
+      "manual": "https://jump.dev/JuMP.jl/stable/",
+      "source": "https://jump.dev/JuMP.jl/stable/search_index.js",
+      "observed_at": "2026-12-12T06:49:38.304780+00:00",
+      "status": 200,
+      "hosted_bytes": 3464815,
+      "hosted_sha256": "fc229622f4495ae2b3697b6f551c4944ed179f2275f04cdf21c84802ebd23b70",
+      "fetch_parse_seconds": 0.962,
+      "hosted_sections": 4849,
+      "local_sections": 770,
+      "queries": [
+        {
+          "query": "How do I obtain shadow prices after solving a linear program?",
+          "locator_pattern": "shadow.price|duality",
+          "local": {
+            "leads": [
+              [
+                "[Duality](@id constraint_duality)",
+                "docs/src/manual/constraints.md"
+              ],
+              [
+                "Dual solution values",
+                "docs/src/manual/solutions.md"
+              ],
+              [
+                "Linear/quadratic/conic programming",
+                "docs/src/changelog.md"
+              ],
+              [
+                "Limitations",
+                "docs/src/manual/variables.md"
+              ],
+              [
+                "Add a linear constraint",
+                "docs/src/manual/constraints.md"
+              ]
+            ],
+            "rank_ms": 14.613,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Sensitivity analysis of a linear program",
+                "https://jump.dev/JuMP.jl/stable/tutorials/linear/lp_sensitivity/#Sensitivity-analysis-of-a-linear-program"
+              ],
+              [
+                "JuMP.shadow_price",
+                "https://jump.dev/JuMP.jl/stable/api/JuMP/#JuMP.shadow_price"
+              ],
+              [
+                "Computing the duals of a mixed-integer program",
+                "https://jump.dev/JuMP.jl/stable/tutorials/linear/mip_duality/#Computing-the-duals-of-a-mixed-integer-program"
+              ],
+              [
+                "Theory",
+                "https://jump.dev/JuMP.jl/stable/tutorials/algorithms/benders_decomposition/#Theory"
+              ],
+              [
+                "Duality",
+                "https://jump.dev/JuMP.jl/stable/manual/constraints/#constraint_duality"
+              ]
+            ],
+            "rank_ms": 79.725,
+            "matching_locator": true
+          }
+        },
+        {
+          "query": "How can I diagnose conflicts among infeasible constraints?",
+          "locator_pattern": "conflict|infeasib",
+          "local": {
+            "leads": [
+              [
+                "Conflicts",
+                "docs/src/manual/solutions.md"
+              ],
+              [
+                "changes in printing order will cause the doctest to fail.",
+                "docs/src/manual/solutions.md"
+              ],
+              [
+                "[Lazy constraints](@id manual_lazy_constraints)",
+                "docs/src/manual/callbacks.md"
+              ],
+              [
+                "Recommended workflow",
+                "docs/src/manual/solutions.md"
+              ],
+              [
+                "Accessing constraints from a model",
+                "docs/src/manual/constraints.md"
+              ]
+            ],
+            "rank_ms": 13.886,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Conflicts (IIS)",
+                "https://jump.dev/JuMP.jl/stable/packages/MiniZinc/#Conflicts-(IIS)"
+              ],
+              [
+                "Conflicts",
+                "https://jump.dev/JuMP.jl/stable/manual/solutions/#Conflicts"
+              ],
+              [
+                "Checking feasibility of solutions",
+                "https://jump.dev/JuMP.jl/stable/manual/solutions/#Checking-feasibility-of-solutions"
+              ],
+              [
+                "Problem is optimal, solution is infeasible",
+                "https://jump.dev/JuMP.jl/stable/tutorials/getting_started/tolerances/#Problem-is-optimal,-solution-is-infeasible"
+              ],
+              [
+                "Debugging an infeasible model",
+                "https://jump.dev/JuMP.jl/stable/tutorials/getting_started/debugging/#Debugging-an-infeasible-model"
+              ]
+            ],
+            "rank_ms": 78.274,
+            "matching_locator": true
+          }
+        },
+        {
+          "query": "Can I enumerate solutions to an integer model using a solution pool?",
+          "locator_pattern": "solution.pool|multiple.solution",
+          "local": {
+            "leads": [
+              [
+                "[Heuristic solutions](@id manual_heuristic_solutions)",
+                "docs/src/manual/callbacks.md"
+              ],
+              [
+                "Multiple solutions",
+                "docs/src/manual/solutions.md"
+              ],
+              [
+                "Solutions summary",
+                "docs/src/manual/solutions.md"
+              ],
+              [
+                "Integer variables",
+                "docs/src/manual/variables.md"
+              ],
+              [
+                "Check if an optimal solution exists",
+                "docs/src/manual/solutions.md"
+              ]
+            ],
+            "rank_ms": 14.218,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Finding multiple feasible solutions",
+                "https://jump.dev/JuMP.jl/stable/tutorials/linear/multiple_solutions/#Finding-multiple-feasible-solutions"
+              ],
+              [
+                "JuMP model",
+                "https://jump.dev/JuMP.jl/stable/tutorials/linear/multiple_solutions/#JuMP-model"
+              ],
+              [
+                "Looking at the solution",
+                "https://jump.dev/JuMP.jl/stable/tutorials/algorithms/cutting_stock_column_generation/#Looking-at-the-solution"
+              ],
+              [
+                "Heuristic solutions",
+                "https://jump.dev/JuMP.jl/stable/manual/callbacks/#manual_heuristic_solutions"
+              ],
+              [
+                "Solution",
+                "https://jump.dev/JuMP.jl/stable/tutorials/linear/multi_objective_project_planning/#Solution"
+              ]
+            ],
+            "rank_ms": 79.246,
+            "matching_locator": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Manifolds",
+      "uuid": "1cead3c2-87b3-11e9-0ccd-23c62b72b94e",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.11.38",
+      "tree": "3f360b10f11c04383f659958f494982b95f26c25",
+      "channel": "stable",
+      "deployed_release": null,
+      "manual": "https://juliamanifolds.github.io/Manifolds.jl/stable/",
+      "source": "https://juliamanifolds.github.io/Manifolds.jl/stable/search_index.js",
+      "observed_at": "2026-12-12T06:49:39.596366+00:00",
+      "status": 200,
+      "hosted_bytes": 1133997,
+      "hosted_sha256": "c49b3f8b41142ae2bab3249114b6a5c0ea8b810c67c0aa6b5d1068d2a0a09c80",
+      "fetch_parse_seconds": 0.25,
+      "hosted_sections": 1781,
+      "local_sections": 192,
+      "queries": [
+        {
+          "query": "How do I transport a tangent vector along a geodesic?",
+          "locator_pattern": "parallel.transport|vector.transport",
+          "local": {
+            "leads": [
+              [
+                "Values for the geodesic",
+                "docs/src/tutorials/working-in-charts.md"
+              ],
+              [
+                "Notation overview",
+                "docs/src/misc/notation.md"
+              ],
+              [
+                "[Visualization of the Hyperboloid](@id hyperboloid_plot)",
+                "docs/src/manifolds/hyperbolic.md"
+              ],
+              [
+                "[Visualization of the Poincar\u00e9 ball](@id poincare_ball_plot)",
+                "docs/src/manifolds/hyperbolic.md"
+              ],
+              [
+                "Jacobi fields and differentials in charts",
+                "docs/src/tutorials/working-in-charts.md"
+              ]
+            ],
+            "rank_ms": 3.159,
+            "matching_locator": false
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Fixed",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/misc/NEWS/#Fixed-5"
+              ],
+              [
+                "Values for the geodesic",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/tutorials/working-in-charts/#Values-for-the-geodesic"
+              ],
+              [
+                "Manifolds.Test.test_vector_transport",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/misc/testsuite/#Manifolds.Test.test_vector_transport"
+              ],
+              [
+                "ManifoldsBase.vector_transport_to",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/veronese/#ManifoldsBase.vector_transport_to-Tuple{Veronese, Any, Any, Any, ProjectionTransport}"
+              ],
+              [
+                "ManifoldsBase.parallel_transport_to",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/symmetricpositivedefinite/#ManifoldsBase.parallel_transport_to-Tuple{MetricManifold{\u211d, <:SymmetricPositiveDefinite, LogCholeskyMetric}, Any, Any, Any}"
+              ]
+            ],
+            "rank_ms": 23.484,
+            "matching_locator": true
+          }
+        },
+        {
+          "query": "How do I project a point from ambient space onto a sphere?",
+          "locator_pattern": "project|sphere",
+          "local": {
+            "leads": [
+              [
+                "two random point on the shape space",
+                "docs/src/manifolds/shapespace.md"
+              ],
+              [
+                "[Sphere and unit norm arrays](@id SphereSection)",
+                "docs/src/manifolds/sphere.md"
+              ],
+              [
+                "Metric manifold",
+                "docs/src/manifolds/metric.md"
+              ],
+              [
+                "Notation overview",
+                "docs/src/misc/notation.md"
+              ],
+              [
+                "Cotangent space and musical isomorphisms",
+                "docs/src/features/atlases.md"
+              ]
+            ],
+            "rank_ms": 3.099,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Fixed",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/misc/NEWS/#Fixed-5"
+              ],
+              [
+                "ManifoldsBase.project",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/vector_bundle/#ManifoldsBase.project-Tuple{VectorBundle{\ud835\udd3d} where \ud835\udd3d, Any}"
+              ],
+              [
+                "ManifoldsBase.project",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/vector_bundle/#ManifoldsBase.project-Tuple{VectorBundle{\ud835\udd3d} where \ud835\udd3d, Any, Any}"
+              ],
+              [
+                "ManifoldsBase.project",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/veronese/#ManifoldsBase.project-Tuple{Veronese, Any, Any}"
+              ],
+              [
+                "Manifolds.Sphere",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/sphere/#Manifolds.Sphere"
+              ]
+            ],
+            "rank_ms": 23.179,
+            "matching_locator": true
+          }
+        },
+        {
+          "query": "How do I compute the Riemannian logarithm at a point?",
+          "locator_pattern": "logarithm|exponential.map|manifold.*log",
+          "local": {
+            "leads": [
+              [
+                "Notation overview",
+                "docs/src/misc/notation.md"
+              ],
+              [
+                "Differentials and adjoints of the logarithmic map",
+                "docs/src/tutorials/working-in-charts.md"
+              ],
+              [
+                "Values for the geodesic",
+                "docs/src/tutorials/working-in-charts.md"
+              ],
+              [
+                "Jacobi fields and differentials in charts",
+                "docs/src/tutorials/working-in-charts.md"
+              ],
+              [
+                "Base point variation",
+                "docs/src/tutorials/working-in-charts.md"
+              ]
+            ],
+            "rank_ms": 3.066,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Fixed",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/misc/NEWS/#Fixed-5"
+              ],
+              [
+                "Literature",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/misc/references/#Literature"
+              ],
+              [
+                "Notation overview",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/misc/notation/#Notation-overview"
+              ],
+              [
+                "ManifoldDiff.riemannian_gradient",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/symplecticgrassmann/#ManifoldDiff.riemannian_gradient-Tuple{SymplecticGrassmann, Any, Any}"
+              ],
+              [
+                "ManifoldDiff.riemannian_gradient",
+                "https://juliamanifolds.github.io/Manifolds.jl/stable/manifolds/symplecticstiefel/#ManifoldDiff.riemannian_gradient-Tuple{SymplecticStiefel, Any, Any}"
+              ]
+            ],
+            "rank_ms": 23.223,
+            "matching_locator": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "MonteCarloMeasurements",
+      "uuid": "0987c9cc-fe09-11e8-30f0-b96dd679fdca",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.3",
+      "tree": "e955b71fead377ea4300a2fb89709aec33551e05",
+      "channel": "stable",
+      "deployed_release": null,
+      "manual": "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/",
+      "source": "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/search_index.js",
+      "observed_at": "2026-12-12T06:49:40.008632+00:00",
+      "status": 200,
+      "hosted_bytes": 78027,
+      "hosted_sha256": "b58715b4f50ef97b8ed186031ea3778d4db5c6146bd3673cb0ce6bce49fb9dda",
+      "fetch_parse_seconds": 0.209,
+      "hosted_sections": 96,
+      "local_sections": 62,
+      "queries": [
+        {
+          "query": "How do I reuse the same particles to preserve correlation in repeated calculations?",
+          "locator_pattern": "correl|particle",
+          "local": {
+            "leads": [
+              [
+                "Why a package",
+                "docs/src/index.md"
+              ],
+              [
+                "[![MonteCarloMeasurements.jl logo](assets/logo.svg)](@id MonteCarloMeasurements)",
+                "docs/src/index.md"
+              ],
+              [
+                "README.md",
+                "README.md"
+              ],
+              [
+                "Examples",
+                "docs/src/index.md"
+              ],
+              [
+                "Basic Examples",
+                "docs/src/index.md"
+              ]
+            ],
+            "rank_ms": 1.688,
+            "matching_locator": false
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Why a package",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#Why-a-package"
+              ],
+              [
+                "(Image: MonteCarloMeasurements.jl logo)",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#MonteCarloMeasurements"
+              ],
+              [
+                "MonteCarloMeasurements.transform_moments",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/api/#MonteCarloMeasurements.transform_moments-Tuple{Any, Any, Any}"
+              ],
+              [
+                "MonteCarloMeasurements.MonteCarloMeasurements",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/api/#MonteCarloMeasurements.MonteCarloMeasurements"
+              ],
+              [
+                "Examples",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#Examples"
+              ]
+            ],
+            "rank_ms": 1.853,
+            "matching_locator": false
+          }
+        },
+        {
+          "query": "How do I extract a quantile from particles representing uncertainty?",
+          "locator_pattern": "quantile|statistics",
+          "local": {
+            "leads": [
+              [
+                "Comparison between linear uncertainty propagation and Monte-Carlo sampling",
+                "docs/src/comparison.md"
+              ],
+              [
+                "[![MonteCarloMeasurements.jl logo](assets/logo.svg)](@id MonteCarloMeasurements)",
+                "docs/src/index.md"
+              ],
+              [
+                "README.md",
+                "README.md"
+              ],
+              [
+                "Plotting",
+                "docs/src/index.md"
+              ],
+              [
+                "[How MC uncertainty propagation works](https://github.com/baggepinnen/MonteCarloMeasurements.jl/blob/master/examples/transformed_densities.jl)",
+                "docs/src/examples.md"
+              ]
+            ],
+            "rank_ms": 1.643,
+            "matching_locator": false
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Comparison between linear uncertainty propagation and Monte-Carlo sampling",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/comparison/#Comparison-between-linear-uncertainty-propagation-and-Monte-Carlo-sampling"
+              ],
+              [
+                "(Image: MonteCarloMeasurements.jl logo)",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#MonteCarloMeasurements"
+              ],
+              [
+                "Plotting",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#Plotting"
+              ],
+              [
+                "MonteCarloMeasurements.MonteCarloMeasurements",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/api/#MonteCarloMeasurements.MonteCarloMeasurements"
+              ],
+              [
+                "Robust probabilistic optimization",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/examples/#[Robust-probabilistic-optimization](https://github.com/baggepinnen/MonteCarloMeasurements.jl/blob/master/examples/robust_controller_opt.jl)"
+              ]
+            ],
+            "rank_ms": 1.827,
+            "matching_locator": false
+          }
+        },
+        {
+          "query": "When must I explicitly enable uncertain comparisons and branch decisions?",
+          "locator_pattern": "comparison|branch|unsafe",
+          "local": {
+            "leads": [
+              [
+                "Difficult cases",
+                "docs/src/overloading.md"
+              ],
+              [
+                "Comparison mode",
+                "docs/src/index.md"
+              ],
+              [
+                "desired computation: y = f(obj), obj contains uncertain parameters inside",
+                "docs/src/overloading.md"
+              ],
+              [
+                "Limitations",
+                "docs/src/index.md"
+              ],
+              [
+                "Comparison between linear uncertainty propagation and Monte-Carlo sampling",
+                "docs/src/comparison.md"
+              ]
+            ],
+            "rank_ms": 1.62,
+            "matching_locator": true
+          },
+          "hosted": {
+            "leads": [
+              [
+                "Difficult cases",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/overloading/#Difficult-cases"
+              ],
+              [
+                "MonteCarloMeasurements.unsafe_comparisons",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/api/#MonteCarloMeasurements.unsafe_comparisons"
+              ],
+              [
+                "Comparison mode",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#Comparison-mode"
+              ],
+              [
+                "MonteCarloMeasurements.with_workspace",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/api/#MonteCarloMeasurements.with_workspace-Tuple{Any, Any}"
+              ],
+              [
+                "Limitations",
+                "https://baggepinnen.github.io/MonteCarloMeasurements.jl/stable/#Limitations"
+              ]
+            ],
+            "rank_ms": 1.8,
+            "matching_locator": true
+          }
+        }
+      ]
+    }
+  ],
+  "locator_hits": {
+    "local": 9,
+    "hosted": 8
+  }
+}

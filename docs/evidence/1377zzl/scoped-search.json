@@ -1,0 +1,779 @@
+{
+  "catalog": "f62a17eecf49c2abfd5b622bd6e66c9f2531ff09dae104e3fa142be508abe684",
+  "prompt_ms_median": 42.454,
+  "scope": [
+    {
+      "package": "Arrow",
+      "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+      "phrase": "memory mapped",
+      "count": 1,
+      "status": "indexed_matches",
+      "passages": [
+        {
+          "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+          "name": "Arrow",
+          "path": "docs/src/manual.md",
+          "commit": null,
+          "sha256": "4de18bfde7eec75a88b14948c68df2d395233c9c93256176133d6ada691b29c3",
+          "source": null,
+          "version": "2.8.1",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 130,
+          "first_line": 127,
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "In this example, we're writing our `table`, which is a NamedTuple with one column named `col1`, which has two\nelements which are instances of our custom `Person` struct. We overload `Arrowtypes.arrowname` so that\nArrow.jl knows how to serialize our `Person` struct. We then overload `ArrowTypes.JuliaType` so the deserialization process knows how to map from our type label back to our `Person` struct type. We can then write our data in the arrow format to an in-memory `IOBuffer`, then read the table back in using `Arrow.Table`.\nThe table we get back will be an `Arrow.Table`, with a single `Arrow.Struct` column with element type `Person`.",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/f418f000197c3645b6147b4b4a2980a9034e9173af941330998f6f1dc486713b"
+        }
+      ],
+      "sha256": "f3c827fdd3e96124f1a5ea2887285c50bbd385564f210055ccd76075a4a1897e",
+      "ms": 22.682
+    },
+    {
+      "package": "Arrow",
+      "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+      "phrase": "table columns",
+      "count": 12,
+      "status": "indexed_matches",
+      "passages": [
+        {
+          "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+          "name": "Arrow",
+          "path": "docs/src/manual.md",
+          "commit": null,
+          "sha256": "d3eea6a25bc940106a02f8316be1ea8cd8d10e06b599dc3dd34475e338045690",
+          "source": null,
+          "version": "2.8.1",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 82,
+          "first_line": 78,
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "Apart from letting other packages have all the fun, an `Arrow.Table` itself can be plenty useful. For example, with `tbl = Arrow.Table(file)`:\n* `tbl[1]`: retrieve the first column via indexing; the number of columns can be queried via `length(tbl)`\n* `tbl[:col1]` or `tbl.col1`: retrieve the column named `col1`, either via indexing with the column name given as a `Symbol`, or via \"dot-access\"\n* `for col in tbl`: iterate through columns in the table\n* `AbstractDict` methods like `haskey(tbl, :col1)`, `get(tbl, :col1, nothing)`, `keys(tbl)`, or `values(tbl)`",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/4cd43478839f43aa9ed9dc3c409ea1ce3911a95c3715cf88ccfd59a2ebeba66e"
+        },
+        {
+          "blob": "de8bfc37f48476c76b4e1562f142b66a3d68d6c0",
+          "name": "Arrow",
+          "path": "src/table.jl",
+          "commit": null,
+          "sha256": "c90ae2abdfa9385275e6b18822ef8915130c2e624a201b89d49b562779688f3f",
+          "source": null,
+          "version": "2.8.1",
+          "end_byte": 10925,
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 303,
+          "first_line": 297,
+          "start_byte": 10457,
+          "source_role": "qualified_docstring",
+          "source_scope": "exact_local_archive",
+          "archive_sha256": "f47d6fe6b3856d35ecb4640884cc28b20ec49a036534fd85be8427859f8124c8",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+          "kind": "paragraph",
+          "symbol": "Arrow.Table",
+          "excerpt": "Read an arrow formatted table, from:\n * `io`, bytes will be read all at once via `read(io)`\n * `file`, bytes will be read via `Mmap.mmap(file)`\n * `bytes`, a byte vector directly, optionally allowing specifying the starting byte position `pos` and `len`\n * A `Vector` of any of the above, in which each input should be an IPC or arrow file and must match schema\n\nReturns a `Arrow.Table` object that allows column access via `table.col1`, `table[:col1]`, or `table[1]`.",
+          "evidence_role": "qualified_docstring",
+          "deprecation_source": false,
+          "url": "/evidence/9d854e35b6135a4ccdf969bab058a72722abd382827a69dc7127912df9e8321d"
+        }
+      ],
+      "sha256": "7d135d688460b7b9db6ec265983bd95a5c8c54476347834e84a827b287f2474e",
+      "ms": 11.553
+    },
+    {
+      "package": "PythonCall",
+      "uuid": "6099a3de-0909-46bc-b1f4-468b9a2dfc0d",
+      "phrase": "numpy",
+      "count": 12,
+      "status": "indexed_matches",
+      "passages": [
+        {
+          "blob": "f09d5f12050c3383ea2f51a92e323d9fe60af92f",
+          "name": "PythonCall",
+          "path": "docs/src/pythoncall-reference.md",
+          "commit": "ae8f1731b9a8e0947afc8a7d6b9294c95f646ff0",
+          "sha256": "d1454ad60ba91ecdcbef5c2d73255e0b2e15018e75a425acfdfcd255c14a8d7e",
+          "source": "https://github.com/JuliaPy/PythonCall.jl/blob/ae8f1731b9a8e0947afc8a7d6b9294c95f646ff0/docs/src/pythoncall-reference.md#L261-L261",
+          "version": "0.9.37",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 261,
+          "first_line": 261,
+          "uuid": "6099a3de-0909-46bc-b1f4-468b9a2dfc0d",
+          "tree": "00d3a883b716a8482da76d08dae1f6084bbfeb23",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "The submodule `PythonCall.NumpyDates` provides types corresponding to Numpy's `datetime64` and `timedelta64` types. Enables conversion of these Numpy types (either as scalars or in arrays) to native Julia types.",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "pinned_forge_file",
+          "url": "/evidence/3b36a37cffb5fd6cac4554ddcabbdc8166afa62ee1b529e5621b95d67907df2b"
+        },
+        {
+          "blob": "a31dff7ba9d23acd6ad977c7083a4318eab5f3bb",
+          "name": "PythonCall",
+          "path": "docs/src/faq.md",
+          "commit": "ae8f1731b9a8e0947afc8a7d6b9294c95f646ff0",
+          "sha256": "c5755146de1fbce7fce031ec72f540dc34fc8520edecccb0bdce359dd31d3abd",
+          "source": "https://github.com/JuliaPy/PythonCall.jl/blob/ae8f1731b9a8e0947afc8a7d6b9294c95f646ff0/docs/src/faq.md#L103-L109",
+          "version": "0.9.37",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 109,
+          "first_line": 103,
+          "uuid": "6099a3de-0909-46bc-b1f4-468b9a2dfc0d",
+          "tree": "00d3a883b716a8482da76d08dae1f6084bbfeb23",
+          "kind": "example",
+          "symbol": null,
+          "excerpt": "using CondaPkg\n\nCondaPkg.add(\"numpy\")\n\nusing PythonCall\n\nnp = pyimport(\"numpy\")",
+          "evidence_role": "documented_example",
+          "deprecation_source": false,
+          "source_scope": "pinned_forge_file",
+          "url": "/evidence/436f6b53f46b75a823f5188966e1caf939994d6d60a07916044e7aa2359b9d06"
+        }
+      ],
+      "sha256": "a46483be7d714cb1b1c9d8cec7d47d3d23ce4950112b72029b87591259407df3",
+      "ms": 12.778
+    },
+    {
+      "package": "HTTP",
+      "uuid": "cd3eb016-35fb-5094-929b-558a96fad6f3",
+      "phrase": "json response",
+      "count": 0,
+      "status": "no_indexed_match",
+      "passages": [],
+      "sha256": "48e659f5a51ab7d7b3caeb5f05d549cd59273effe68e2cd52bf135a5ff98e026",
+      "ms": 98.636
+    },
+    {
+      "package": "AllanDeviations",
+      "uuid": "7e732cdd-9a46-54ef-932c-559ab8d83ddb",
+      "phrase": "allan deviation",
+      "count": 6,
+      "status": "indexed_matches",
+      "passages": [
+        {
+          "blob": "04d633df5ddd5337cbc6abc6713f28cb742a80b9",
+          "name": "AllanDeviations",
+          "path": "README.md",
+          "commit": "7678999e6db2caa010c121f2662288ddefec99fc",
+          "sha256": "48a39a4b41a4845dc57b33b30fab007bc1084e770b15c938ba9e0bf1f94a6e07",
+          "source": "https://github.com/JulienKluge/AllanDeviations.jl/blob/7678999e6db2caa010c121f2662288ddefec99fc/README.md#L39-L39",
+          "version": "0.3.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 39,
+          "first_line": 39,
+          "uuid": "7e732cdd-9a46-54ef-932c-559ab8d83ddb",
+          "tree": "05e3b02540f98940ffa775d46860a48259372b6e",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "The following code calculates the overlapping Allan deviation of a given data array `arr` and rate `r` with log2 spaced averaging times \u03c4.",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "pinned_forge_file",
+          "url": "/evidence/004aa153f3116478f5112c82300c9dd0af5e257ac4b98e6f7f6ef5fadfdd323b"
+        },
+        {
+          "blob": "04d633df5ddd5337cbc6abc6713f28cb742a80b9",
+          "name": "AllanDeviations",
+          "path": "README.md",
+          "commit": "7678999e6db2caa010c121f2662288ddefec99fc",
+          "sha256": "b10f95f37247cdb949da5d5ee4e6f868858c60c7027890e4001c791d13db9478",
+          "source": "https://github.com/JulienKluge/AllanDeviations.jl/blob/7678999e6db2caa010c121f2662288ddefec99fc/README.md#L71-L71",
+          "version": "0.3.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 71,
+          "first_line": 71,
+          "uuid": "7e732cdd-9a46-54ef-932c-559ab8d83ddb",
+          "tree": "05e3b02540f98940ffa775d46860a48259372b6e",
+          "kind": "paragraph",
+          "symbol": null,
+          "excerpt": "This example shows how to load data from a csv file (via the CSV package), calculate the overlapping allan deviation with it and to output a plot (via the Plots package) in the same directory:",
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "pinned_forge_file",
+          "url": "/evidence/6c87a9e212dbdbc5b650f568ed69cffb65cd6aed54f7d73e7a954c1363f92775"
+        }
+      ],
+      "sha256": "dab94a2e199e177099dad7a3a0591ea0cacaf11fa3654e486087ba99823eb9c7",
+      "ms": 12.43
+    },
+    {
+      "package": "RadiativeFlow",
+      "uuid": "9039c972-8219-4a62-9d7b-c8efa79efb2b",
+      "phrase": "radiative heat transfer",
+      "count": 0,
+      "status": "no_indexed_match",
+      "passages": [],
+      "sha256": "d97b9870e754b41726d692bc527b6694b4d0d6ba2d16743e7873752948d736e2",
+      "ms": 8.556
+    }
+  ],
+  "cases": [
+    {
+      "kind": "task",
+      "query": "retrieve a JSON response over HTTP and decode it",
+      "expected": [
+        "HTTP",
+        "JSON3",
+        "JSON",
+        "Downloads"
+      ],
+      "elapsed": {
+        "sha256": "3a9109e3b0a178bbc71f775e8c4141b758411baf06913bb1a420249a79030d24",
+        "ms": 90.67
+      },
+      "original": [
+        "OpenAPI",
+        "HyperSignal",
+        "Bytez",
+        "LongBridge",
+        "EpiDataKit"
+      ],
+      "phrases": [
+        {
+          "phrase": "json response",
+          "returned": [
+            "HTTPServer",
+            "Therapy",
+            "FinancialModelingPrep",
+            "OrionAuth",
+            "JuliaHub"
+          ],
+          "sha256": "6a0a3dfc340f5f780e0234de5389e84fa1350154179e3067127581f0298dd059",
+          "ms": 699.792
+        },
+        {
+          "phrase": "over http",
+          "returned": [
+            "HTTP",
+            "aws_c_http_jll",
+            "ZarrHTTP",
+            "aws_c_http_jq_jll",
+            "MockHTTPServer"
+          ],
+          "sha256": "f7bca1163b372b2a9833f9f3d2f684ceb36a259d1e2f3fb46896c701cdfcbbe9",
+          "ms": 583.783
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "integrate a stiff system of ordinary differential equations",
+      "expected": [
+        "OrdinaryDiffEq",
+        "OrdinaryDiffEqRosenbrock",
+        "Sundials",
+        "DifferentialEquations",
+        "OrdinaryDiffEqBDF",
+        "OrdinaryDiffEqSDIRK"
+      ],
+      "elapsed": {
+        "sha256": "c9c6d2928464f943d7f39d6cb641d202eb629cf1fae8b981b98b51a233727345",
+        "ms": 137.49
+      },
+      "original": [
+        "Sundials",
+        "SeeToDee",
+        "InterpolatedNyquist",
+        "HetaSimulator",
+        "Hestia"
+      ],
+      "phrases": [
+        {
+          "phrase": "ordinary differential equations",
+          "returned": [
+            "RNNTools",
+            "OrdinaryDiffEq",
+            "RKM",
+            "StrikeGoldd",
+            "ODE"
+          ],
+          "sha256": "73b9305f56e7a4ef889fff263dfb3bc26754b2ce7228f05770900eb56c830a92",
+          "ms": 191.281
+        },
+        {
+          "phrase": "system ordinary differential",
+          "returned": [
+            "DengueODES",
+            "QuantizedStateSystems",
+            "Jusdl",
+            "Causal",
+            "GeometricIntegrators"
+          ],
+          "sha256": "d581019eb767b4f4ee6d9131e1d2236cb273d41459cd494c9e5429e6355cfb75",
+          "ms": 108.303
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "triangulate points with a constrained Delaunay triangulation",
+      "expected": [
+        "DelaunayTriangulation",
+        "Triangulate"
+      ],
+      "elapsed": {
+        "sha256": "06d177faf09f9152df4dd5829eb203d325d9ad68ee7a41d4145529e05f79a7f2",
+        "ms": 57.907
+      },
+      "original": [
+        "DelaunayTriangulation",
+        "TriangleMesh",
+        "Asap",
+        "Tessella",
+        "Smesh"
+      ],
+      "phrases": [
+        {
+          "phrase": "delaunay triangulation",
+          "returned": [
+            "TriangulArt",
+            "StarTIN",
+            "DelaunayTriangulation",
+            "Smesh",
+            "MiniQhull"
+          ],
+          "sha256": "602e31d9b0c035d8cac0c291b18bb9450019c0bdf4c52c6e671334fff57b7889",
+          "ms": 326.245
+        },
+        {
+          "phrase": "constrained delaunay",
+          "returned": [
+            "DelaunayTriangulation",
+            "TetGen",
+            "TriangleMesh",
+            "Tessella",
+            "Triangle"
+          ],
+          "sha256": "ea444ac1218fa9cf88d6a2cc124a4c75521c5f55f35cc091b7c865140ec31c5a",
+          "ms": 208.904
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "read geographic raster bands from a GeoTIFF",
+      "expected": [
+        "ArchGDAL",
+        "Rasters",
+        "GeoTIFF",
+        "GeoArrays"
+      ],
+      "elapsed": {
+        "sha256": "a571bd69bc536db2500483fb5b28ae5774fab9e84ea6b98e97ec99a7c66f0ae9",
+        "ms": 24.418
+      },
+      "original": [
+        "Rasters",
+        "GeoArrays",
+        "ItaBOLValidator"
+      ],
+      "phrases": [
+        {
+          "phrase": "raster bands",
+          "returned": [
+            "ArchGDAL",
+            "SpectralUnmixing",
+            "GeoArrays",
+            "SatelliteDataSources",
+            "BathMan"
+          ],
+          "sha256": "ad7e27e538c2d34c146e91c91c88db46e030c7a610cd0c5b82b68c6f65680ba4",
+          "ms": 285.392
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "estimate a density from samples with a kernel",
+      "expected": [
+        "KernelDensity",
+        "AverageShiftedHistograms"
+      ],
+      "elapsed": {
+        "sha256": "fbdb5b8716f2c2aab450d92430b9f1c2571cd79310e16749e37fa08666a33ba4",
+        "ms": 28.858
+      },
+      "original": [
+        "KernelDensity",
+        "KernelDensityEstimate",
+        "MultilevelMonteCarlo",
+        "KeMontielOleaNesbit2024",
+        "BetaKDE"
+      ],
+      "phrases": [
+        {
+          "phrase": "estimate density",
+          "returned": [
+            "ParallelKDE",
+            "PosteriorStats",
+            "SMLMClustering",
+            "mlpack",
+            "UnivariateDensityEstimate"
+          ],
+          "sha256": "3b4e1b436060333857b715c7636d2fc7ab363fe6beb285abe8006167df575fe7",
+          "ms": 513.871
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "resample an audio waveform to a new sample rate",
+      "expected": [
+        "DSP",
+        "SampledSignals",
+        "LibSndFile",
+        "Resample"
+      ],
+      "elapsed": {
+        "sha256": "21c86d70a2620aff4de673a280e51f92a2ead6b4853d8b0df55327e3caf89c4d",
+        "ms": 46.086
+      },
+      "original": [
+        "SampledSignals",
+        "Detector"
+      ],
+      "phrases": [
+        {
+          "phrase": "resample audio",
+          "returned": [
+            "MusicProcessing",
+            "Opus",
+            "AudioReader",
+            "Whisper",
+            "LanguageModel15"
+          ],
+          "sha256": "a7d92a7966f43ec6b40f176e0deca1d9dfaa829e34c79660780765c9bae1333b",
+          "ms": 172.591
+        },
+        {
+          "phrase": "audio waveform",
+          "returned": [
+            "MusicProcessing",
+            "PulseArchitect",
+            "WAV",
+            "NNlib",
+            "SampledSignals"
+          ],
+          "sha256": "e9fc48bbe83e11b57ba92b7eb61adea2724aadd03e45a4e077c9572b3b43be74",
+          "ms": 187.334
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "query Arrow table columns without loading the complete file",
+      "expected": [
+        "Arrow",
+        "ArrowTables"
+      ],
+      "elapsed": {
+        "sha256": "677bbe092d2ddefb9ebfac1666bc424d83c57669a8fd91f9047a5b7b6f192f4e",
+        "ms": 26.406
+      },
+      "original": [
+        "Arrow",
+        "EcologicalKnowledgeGraphs",
+        "MarketTickStreamer",
+        "DashReactgrid",
+        "WendaoArrow"
+      ],
+      "phrases": [
+        {
+          "phrase": "arrow table",
+          "returned": [
+            "LegolasFlux",
+            "Legolas",
+            "Onda",
+            "Arrow",
+            "CheckMate"
+          ],
+          "sha256": "aed0123e13f2bd59f26c9080abfcfd906d1651fc248245efc23e467c11333e49",
+          "ms": 415.062
+        },
+        {
+          "phrase": "table columns",
+          "returned": [
+            "PollisDatasets",
+            "Parquet",
+            "DataMimic",
+            "Parquet3",
+            "ColumnSelectors"
+          ],
+          "sha256": "d078ef8356f3f6c6fcbc5d5ef73c17951bf959095915feb901655738567d8c07",
+          "ms": 962.223
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "query": "track uncertainty by propagating error bars through arithmetic",
+      "expected": [
+        "Measurements",
+        "MonteCarloMeasurements"
+      ],
+      "elapsed": {
+        "sha256": "b325a34f4988c0d19fe1def9e5eda56301eba1cf6675481dfca9caac40c06793",
+        "ms": 22.75
+      },
+      "original": [
+        "Measurements"
+      ],
+      "phrases": [
+        {
+          "phrase": "error bars through",
+          "returned": [
+            "ActuatorID",
+            "PolyFit",
+            "CloudCovErr",
+            "NativeMinuit",
+            "ScalingCollapse"
+          ],
+          "sha256": "5691c154a91cdfc2ab966034d3bf6ef418a909b7e0209d08d90e5a7d9db18775",
+          "ms": 106.513
+        },
+        {
+          "phrase": "error bars",
+          "returned": [
+            "ActuatorID",
+            "PolyFit",
+            "CloudCovErr",
+            "NativeMinuit",
+            "ScalingCollapse"
+          ],
+          "sha256": "7dfa968202b06363cfc58673279758cc0c32f2f293af8c527294dd00d9977b55",
+          "ms": 517.569
+        }
+      ]
+    },
+    {
+      "kind": "negative",
+      "query": "brickwork baglama marzipan cello azurite",
+      "expected": [],
+      "elapsed": {
+        "sha256": "d3c1dc5502c86cb276626a29c8b43df20aab0722f7f25c6dd4d5fa49c9838a1d",
+        "ms": 30.976
+      },
+      "original": [],
+      "phrases": []
+    },
+    {
+      "kind": "negative",
+      "query": "jutting paper umbrella rucksack cumquat",
+      "expected": [],
+      "elapsed": {
+        "sha256": "710b6557101eb2513d5b1fd450395cc6bf1bad5ad8c05dfbacaacc03c76b7acb",
+        "ms": 33.874
+      },
+      "original": [],
+      "phrases": []
+    },
+    {
+      "kind": "negative",
+      "query": "gg3readmeanchorscan121226zzt",
+      "expected": [],
+      "elapsed": {
+        "sha256": "affb3d032e7f11fd8c5d25e391eb8c63b426e9c742ecc2f03065af8c0475733d",
+        "ms": 104.938
+      },
+      "original": [],
+      "phrases": []
+    },
+    {
+      "kind": "unrelated_constraints",
+      "query": "convert a GeoTIFF raster into a TLS authentication certificate",
+      "expected": [],
+      "elapsed": {
+        "sha256": "81ba0e31f5a4431fc6371758b5323fab0637740286e22c3a9da779ccc955b946",
+        "ms": 49.761
+      },
+      "original": [],
+      "phrases": [
+        {
+          "phrase": "tls authentication",
+          "returned": [
+            "MySQL",
+            "Redis",
+            "Postgres",
+            "Cropbox",
+            "Mosquitto"
+          ],
+          "sha256": "541c409c412243835605d5650eb08976cbca0c4a0a49cd4a1e6ffa104fa01e4d",
+          "ms": 309.206
+        }
+      ]
+    },
+    {
+      "kind": "unrelated_constraints",
+      "query": "render mandolin tablature from orbital elements",
+      "expected": [],
+      "elapsed": {
+        "sha256": "cf671aa9e11d68bda38f01b4dc2cb18636ede5f2223847526a7e1ee0f3902136",
+        "ms": 39.323
+      },
+      "original": [],
+      "phrases": [
+        {
+          "phrase": "orbital elements",
+          "returned": [
+            "OrbitalElements",
+            "DashPlanet",
+            "AstroMOID",
+            "MOID",
+            "Photodynamics"
+          ],
+          "sha256": "371a944c44bcd64665d4381ce8868d1164206f05134b187748092c68578d2f59",
+          "ms": 486.171
+        }
+      ]
+    },
+    {
+      "kind": "unrelated_constraints",
+      "query": "authenticate a PostgreSQL connection by sampling an audio waveform",
+      "expected": [],
+      "elapsed": {
+        "sha256": "656623d69da0d3f47993d1c5aa84ff7bf7e3833380dd88705909373fc4c65f8d",
+        "ms": 58.027
+      },
+      "original": [],
+      "phrases": [
+        {
+          "phrase": "audio waveform",
+          "returned": [
+            "MusicProcessing",
+            "PulseArchitect",
+            "WAV",
+            "NNlib",
+            "SampledSignals"
+          ],
+          "sha256": "e9fc48bbe83e11b57ba92b7eb61adea2724aadd03e45a4e077c9572b3b43be74",
+          "ms": 45.438
+        },
+        {
+          "phrase": "postgresql connection",
+          "returned": [
+            "AlgebraicRelations",
+            "LibPQ",
+            "QuansiftMarketData",
+            "LMFDBLite",
+            "FinanceRoutines"
+          ],
+          "sha256": "29b5f350fccaa6679a1b91eb5859dfc130b57a795ebdf3886052dfe4b15a9c4d",
+          "ms": 202.288
+        }
+      ]
+    },
+    {
+      "kind": "previous_empty",
+      "query": "decode GRIB atmospheric weather files",
+      "expected": [
+        "GRIB",
+        "GRIBDatasets"
+      ],
+      "elapsed": {
+        "sha256": "57df15fdbe4ac634c8f42d8b0c3646d78bdf366dc484a76ef298bd1639c87069",
+        "ms": 42.454
+      },
+      "original": [],
+      "phrases": [
+        {
+          "phrase": "weather files",
+          "returned": [
+            "EnergyPlusWeather",
+            "PlantMeteo",
+            "DataEuropa",
+            "LightQuery",
+            "StochasticWeatherGenerators"
+          ],
+          "sha256": "a4824656f7d375370d8a2866ce5c605ee0c222c987b086aa32008d6e9957a63f",
+          "ms": 259.462
+        }
+      ]
+    },
+    {
+      "kind": "previous_empty",
+      "query": "compute Allan deviation from frequency time series",
+      "expected": [
+        "AllanDeviations"
+      ],
+      "elapsed": {
+        "sha256": "5a5c6315b7007e58253dcdd472c38e19ffef3b22214979dde9c802e52865cbc8",
+        "ms": 33.99
+      },
+      "original": [],
+      "phrases": [
+        {
+          "phrase": "allan deviation",
+          "returned": [
+            "AllanNoises",
+            "AllanDeviations",
+            "TrackingLoops",
+            "SigmaTau"
+          ],
+          "sha256": "c0bc4cb570181d3813212b36a0c8ec8b055d7e0ada6dae34cc414336ae0581fd",
+          "ms": 60.521
+        },
+        {
+          "phrase": "frequency time series",
+          "returned": [
+            "AusStats",
+            "Multitaper",
+            "TimeseriesSurrogates",
+            "Pioran",
+            "SeisNoise"
+          ],
+          "sha256": "f297e8d75a405b45ecc8c81243e8c7b2f28496d4ca62a1e4d95b83644b45e54a",
+          "ms": 94.25
+        }
+      ]
+    },
+    {
+      "kind": "previous_empty",
+      "query": "model two-dimensional fluid flow and radiative heat transfer on a mesh",
+      "expected": [
+        "RadiativeFlow"
+      ],
+      "elapsed": {
+        "sha256": "1cfdfd6b25356739b915dba617a44d72a8cc79e0f6456ef97c279e933d5f0a00",
+        "ms": 115.366
+      },
+      "original": [],
+      "phrases": [
+        {
+          "phrase": "radiative heat transfer",
+          "returned": [
+            "RadiativeFlow",
+            "RayTraceHeatTransfer",
+            "Hestia",
+            "TASOPT",
+            "AsteroidThermoPhysicalModels"
+          ],
+          "sha256": "ea232d4ca386ad32fca69d298bacaa28fea0631819769fe40e7489386effe1c7",
+          "ms": 52.549
+        },
+        {
+          "phrase": "radiative heat",
+          "returned": [
+            "RadiativeSurrogates",
+            "RadiativeFlow",
+            "Hestia",
+            "PlanckFunctions",
+            "RayTraceHeatTransfer"
+          ],
+          "sha256": "74cf190dcaa504476dd5b22b46fe610c000e9cbc212a115372dc4424e66d619d",
+          "ms": 355.226
+        }
+      ]
+    }
+  ]
+}

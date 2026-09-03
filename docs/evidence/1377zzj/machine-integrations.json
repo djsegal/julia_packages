@@ -1,0 +1,41 @@
+{
+  "application": "e49d030a9ed3a87159cad00eec0e8c32970cee48",
+  "catalog": "c4735e395806946fce78d65c086d92977b23089a185eb4a37fd96752d19b74a8",
+  "sdk": "1.26.0",
+  "protocol": "2025-11-25",
+  "cross_language_relations": 27,
+  "cross_language_locations": 29,
+  "accepted_answers": 11,
+  "checks": [
+    {
+      "tool": "get_package",
+      "request": "/api/v1/packages/b10e1436-1925-4c36-93d0-25dc9f56f811",
+      "sha256": "672dcb0ebc5f78e353c3719235fca119ea583858f4f18a5aeb43fc51b5ee82f5"
+    },
+    {
+      "tool": "get_release",
+      "request": "/api/v1/releases/2ff7fb67-0b19-4596-a253-8a4967e84b26/23338594-aafe-5451-b93e-139f81909106/0.1.0?tree=3633786aa751f95ae541db9c6063f6f47d050087",
+      "sha256": "f96051b4c28e01a44b8385f5a61be6cdd6c6387a96084d81be9e0415e38e0664"
+    },
+    {
+      "tool": "get_package",
+      "request": "/api/v1/packages/b16dfd50-4035-11e9-28d4-9dfe17e6779b",
+      "sha256": "aad45e89a398052c34db7fee4a47978f54eb8b4f14c45d779989f2303374ab8e"
+    },
+    {
+      "tool": "search",
+      "request": "/api/v1/evidence?search=GRIB.Message&scope=uses&package=GRIBDatasets",
+      "sha256": "ca6674bbb0e160123c9b11f1a1f0f3150ba1b05d5a3018cc83efa48d1be15fc1"
+    },
+    {
+      "tool": "search",
+      "request": "/api/v1/search?search=Mathematica",
+      "sha256": "bbfb43e2425398b399c23c0c0cf583916c0287bfeb586236626673469df83386"
+    },
+    {
+      "tool": "search",
+      "request": "/api/v1/search?search=MetadataTools.jl",
+      "sha256": "15dbf0d8072580156cb7a5d69a8ffcc113e87ad063cdca3a569e71575fdcab99"
+    }
+  ]
+}

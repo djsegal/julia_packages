@@ -1,7 +1,8 @@
 <%
   init_params = {
     min_stars: params[:min_stars], since: params[:since],
-    depth: params[:depth], registered: params[:registered]
+    depth: params[:depth], registered: params[:registered], registration: params[:registration],
+    build: params[:build], julia_version: params[:julia_version]
   }
 
   if request.path != "/suggestions"

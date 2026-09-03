@@ -1,0 +1,81 @@
+{
+  "positive": [
+    {
+      "query": "Choose the second occurrence of an ambiguous local timestamp when daylight saving time ends",
+      "likely": [
+        "TimeZones"
+      ]
+    },
+    {
+      "query": "Open an Arrow file as a table through memory mapping without eagerly copying all the column buffers",
+      "likely": [
+        "Arrow"
+      ]
+    },
+    {
+      "query": "Represent a logically impossible derivative for a non-differentiable argument in a reverse-mode pullback",
+      "likely": [
+        "ChainRulesCore"
+      ]
+    },
+    {
+      "query": "Group data by two columns and omit groups whose grouping key contains missing values",
+      "likely": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "Label separate foreground image components and treat corner-touching pixels as connected",
+      "likely": [
+        "ImageMorphology"
+      ]
+    },
+    {
+      "query": "Find the conflicting constraints in a model that the solver reports as infeasible",
+      "likely": [
+        "MathOptInterface"
+      ]
+    },
+    {
+      "query": "Tell whether the solution stopped successfully without comparing the return code to the old Success symbol",
+      "likely": [
+        "SciMLBase"
+      ]
+    },
+    {
+      "query": "Convert an absolute temperature in degrees Celsius to Kelvin and keep offsets distinct from temperature differences",
+      "likely": [
+        "Unitful"
+      ]
+    },
+    {
+      "query": "Build a multipart POST containing a named file from an in-memory stream with an explicit media type",
+      "likely": [
+        "HTTP"
+      ]
+    },
+    {
+      "query": "Get the six affine georeferencing coefficients from a GDAL raster dataset",
+      "likely": [
+        "ArchGDAL"
+      ]
+    },
+    {
+      "query": "Run derivative-free optimization with a different lower and upper search bound for each parameter",
+      "likely": [
+        "BlackBoxOptim"
+      ]
+    },
+    {
+      "query": "Sample a Bayesian model using Hamiltonian Monte Carlo with four independent chains on threads",
+      "likely": [
+        "Turing"
+      ]
+    }
+  ],
+  "negative": [
+    "Invert a boolean UUID as an exact Linux arithmetic ordering",
+    "Synchronize nvquantum-smithereen with an extensional plutonium polytype",
+    "Obtain a guaranteed identical optimizer result across every floating point architecture and random seed"
+  ]
+}

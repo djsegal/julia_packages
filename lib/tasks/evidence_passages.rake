@@ -22,7 +22,11 @@ namespace :catalog do
          1377zv/public-bindings 1377zv/task-passages 1377zx/searchgraph-declarations
          1377zy/pinned-passages 1377zy/frontier-passages
          1377zz/prepared-passages 1377zz/checked-passages 1377zzd/task-passages
-         1377zzg/arrow-docstrings 1377zzg/tensoralgebra-passages].map do |shard|
+         1377zzg/arrow-docstrings 1377zzg/tensoralgebra-passages 1377zzm/task-passages
+         1377zzn/task-passages 1377zzn/source-passages 1377zzo/task-passages 1377zzp/task-passages
+         1377zzq/publisher-readmes 1377zzq/task-passages 1377zzr/task-passages
+         1377zzs/publisher-readmes 1377zzs/task-passages 1377zzt/publisher-readmes 1377zzt/task-passages
+         1377zzu/workflow-passages 1377zzw/workflow-passages].map do |shard|
         [Rails.root.join("docs/evidence", "#{shard}.jsonl"), nil]
       end
     end
@@ -50,15 +54,36 @@ namespace :catalog do
                 identity = evidence.values_at(*EvidencePassage::COORDINATE_FIELDS)
                 uuid, registry, tree, blob, kind, source_path, first_line, last_line = identity
                 excerpt = evidence.fetch("excerpt")
-                version = evidence.fetch("version")
-                unless [uuid, registry].all? { |key| PackageSearch::UUID.match?(key) } &&
+                version = evidence["version"]
+                source_only = evidence["source_scope"] == "verified_publisher_commit"
+                package_readme = source_only && evidence["review_scope"] == "package_readme"
+                valid_scope = if source_only
+                  repository, commit, project_blob, readme_blob = evidence.values_at("repository", "commit", "project_blob", "readme_blob")
+                  registry.nil? && version.nil? && (package_readme || evidence["task"].present?) &&
+                    [commit, project_blob, readme_blob].all? { |value| /\A[a-f0-9]{40}\z/.match?(value) } &&
+                    ((repository.to_s.match?(%r{\Ahttps://github\.com/[\w.-]+/[\w.-]+\z}) &&
+                      evidence["source"] == "#{repository}/blob/#{commit}/#{source_path}#L#{first_line}-L#{last_line}") ||
+                      (package_readme && (EvidencePassage.explicit_gitlab_locator?(evidence) || EvidencePassage.codeberg_readme_locator?(evidence))))
+                else
+                  PackageSearch::UUID.match?(registry) && /\A\d[\w.+-]{0,62}\z/.match?(version)
+                end
+                unless PackageSearch::UUID.match?(uuid) && valid_scope &&
                        [tree, blob].all? { |hash| /\A[a-f0-9]{40}\z/.match?(hash) } &&
-                       /\A\d[\w.+-]{0,62}\z/.match?(version) &&
                        %w[declaration example export heading paragraph public].include?(kind) &&
                        source_path.is_a?(String) && source_path.split("/", -1).none? { |part| ["", ".", ".."].include?(part) } &&
                        first_line.is_a?(Integer) && last_line.is_a?(Integer) && first_line.positive? && last_line >= first_line &&
                        excerpt.is_a?(String) && evidence.fetch("sha256") == Digest::SHA256.hexdigest(excerpt)
                   raise ArgumentError, "Invalid release passage coordinate or excerpt"
+                end
+                if package_readme
+                  unless %w[example heading paragraph].include?(kind) && File.basename(source_path) == "README.md" &&
+                         source_path.match?(%r{\A[\w./-]+\z}) && blob == evidence["readme_blob"] &&
+                         /\A[a-f0-9]{40}\z/.match?(evidence["module_blob"]) &&
+                         [true, false].include?(evidence["searchable"]) &&
+                         (evidence.keys & %w[registry version julia_version compat task composition symbol source_role]).empty?
+                    raise ArgumentError, "Invalid package README passage"
+                  end
+                  identity.concat(["package_readme", commit])
                 end
                 if evidence.key?("start_byte") || evidence.key?("end_byte")
                   first, last = evidence.values_at("start_byte", "end_byte")
@@ -112,10 +137,14 @@ namespace :catalog do
               AND registration->'versions'->coordinates.version->>'git-tree-sha1' = coordinates.tree
               AND registration->'versions'->coordinates.version->>'yanked' IS DISTINCT FROM 'true'
           )
+          UNION ALL
+          SELECT DISTINCT intake.package_uuid, intake.tree, NULL, NULL, true
+          FROM passage_intake AS intake JOIN packages ON packages.uuid = intake.package_uuid
+          WHERE #{EvidencePassage.source_commit_match_sql("packages", "intake")}
         ), eligible AS (
           SELECT CASE
                    WHEN versioned.id IS NOT NULL THEN intake.versioned_id
-                   WHEN legacy.locator->>'version' = releases.version THEN intake.id
+                   WHEN legacy.id IS NOT NULL AND legacy.locator->>'version' IS NOT DISTINCT FROM releases.version THEN intake.id
                    WHEN legacy.id IS NULL AND row_number() OVER (PARTITION BY intake.id ORDER BY releases.version) = 1
                      THEN intake.id
                    ELSE intake.versioned_id
@@ -123,9 +152,14 @@ namespace :catalog do
                  intake.package_uuid, intake.tree, intake.kind, intake.symbol, intake.excerpt, intake.locator, releases.current
           FROM passage_intake AS intake JOIN releases
             ON intake.package_uuid = releases.package_uuid AND intake.tree = releases.tree
-           AND intake.locator->>'registry' = releases.registry AND intake.locator->>'version' = releases.version
+           AND intake.locator->>'registry' IS NOT DISTINCT FROM releases.registry
+           AND intake.locator->>'version' IS NOT DISTINCT FROM releases.version
           LEFT JOIN evidence_passages AS legacy ON legacy.id = intake.id
           LEFT JOIN evidence_passages AS versioned ON versioned.id = intake.versioned_id
+          WHERE releases.registry IS NOT NULL OR EXISTS (
+            SELECT 1 FROM packages WHERE packages.uuid = intake.package_uuid
+              AND #{EvidencePassage.source_commit_match_sql("packages", "intake")}
+          )
         )
       SQL
       insert = if ENV["JULIAPACKAGES_PASSAGE_AUDIT"] == "1"
@@ -232,7 +266,12 @@ namespace :catalog do
 
   desc "Count exact source passages and their registered release coverage"
   task passage_coverage: :environment do
-    counts = EvidencePassage.connection.select_value(Rails.root.join("db/passage_coverage.sql").read)
-    puts counts
+    counts = JSON.parse(EvidencePassage.connection.select_value(Rails.root.join("db/passage_coverage.sql").read))
+    readmes = EvidencePassage.publisher_readmes(Package.all)
+    measures = ["count(*)", "count(DISTINCT evidence_passages.package_uuid)", "COALESCE(sum(octet_length(excerpt)), 0)",
+                "count(*) FILTER (WHERE locator->>'searchable' = 'true')"]
+    current, owners, bytes, searchable = readmes.pick(*measures.map { |sql| Arel.sql(sql) })
+    puts counts.merge(publisher_readmes: { current_passages: current, current_uuids: owners,
+      excerpt_bytes: bytes, searchable_passages: searchable }).to_json
   end
 end

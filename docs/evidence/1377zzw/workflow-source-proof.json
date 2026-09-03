@@ -1,0 +1,281 @@
+{
+  "catalog": "6fe704394a71494583c946c356c3d30236772e1b9ccbfda5066668890f762ce5",
+  "records": [
+    {
+      "name": "NamedArrays",
+      "uuid": "86f7a689-2022-50b4-a561-43c23ac3c673",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.10.5",
+      "tree": "33d258318d9e049d26c02ca31b4843b2c851c0b0",
+      "archive_sha256": "595d3ac0d4c09a2de1142c0bd03dc6f4171916edda6c93dcb106a4c78c1c97e3",
+      "project_blob": "3092546e96340c6ad6a7c9718ab2d8838e5533e3",
+      "query": "Select a matrix element by row and column names instead of numeric positions",
+      "finding": "Use the named index mappings of a NamedArray and index with a string or symbol for each dimension. Numeric indices have their ordinary indexing role unless wrapped explicitly as named indices.",
+      "source_spans": [
+        {
+          "path": "README.md",
+          "first_line": 181,
+          "last_line": 205,
+          "blob": "36a3b6d0854764cbfa3ec557eaa8cdf31e79a5c6",
+          "sha256": "4607a658748172be00b1e4707836fe32af5eae0df93c9fd31abccbc46fbc535b"
+        }
+      ]
+    },
+    {
+      "name": "StatsBase",
+      "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.34.14",
+      "tree": "85faad09701372d7cbd37f3d1acdc06986d495dc",
+      "archive_sha256": "c4b69680baecb3a2c02cae6a2c7a05478d398851af2c8d114faa3fb9a56808db",
+      "project_blob": "ab2f037a6183b4d4ce1caa7b9b91eb68e834fa53",
+      "query": "Take a weighted sample without repeating items and return the selected items in their original order",
+      "finding": "Pass AbstractWeights to sample and choose replace=false and ordered=true for an ordered weighted sample without replacement. The requested size must be feasible.",
+      "source_spans": [
+        {
+          "path": "src/sampling.jl",
+          "first_line": 537,
+          "last_line": 554,
+          "blob": "040c1286cb68d354b1093060b7df38604ad0f1e2",
+          "sha256": "e5cef45abb1a8b4b8a20c837f17529018c756e37e7c239104433b5c29631529e"
+        }
+      ]
+    },
+    {
+      "name": "ForwardDiff",
+      "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.1",
+      "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+      "archive_sha256": "ea7a353a5191e38f5ea0ee3ab434599e992b60bf0531adaa9962b397556c97cd",
+      "project_blob": "df8b5bd5d88dbc7928d8e903d8f80245c5607f34",
+      "query": "Reuse a gradient configuration when calling automatic differentiation repeatedly on vectors of the same type",
+      "finding": "Construct the GradientConfig for the same function and appropriate input shape and type. Pass it to gradient or gradient! and keep the normal tag checks.",
+      "source_spans": [
+        {
+          "path": "src/config.jl",
+          "first_line": 102,
+          "last_line": 122,
+          "blob": "3c6c97e30e408f854e0a606917085686b75d021a",
+          "sha256": "535d4aab331374d9eafd05b0e6eef8df7fc593cd000f473ccbdd7bcccef1f3e9"
+        },
+        {
+          "path": "src/gradient.jl",
+          "first_line": 5,
+          "last_line": 21,
+          "blob": "a5ef3dac0a7aaac51de193776fa0be0be33ca9b3",
+          "sha256": "72729fb4e3d05bb9aa5373ec1faf85afd8b351e4139ec897d5af4df7c1610cac"
+        },
+        {
+          "path": "docs/src/user/advanced.md",
+          "first_line": 47,
+          "last_line": 57,
+          "blob": "69468751a8d5b25d8d75599a2b1029354028187e",
+          "sha256": "1bedca1f294cd0ae3c91238afd42fc839226c7752021d653859911a45dbf0ffa"
+        }
+      ]
+    },
+    {
+      "name": "SQLite",
+      "uuid": "0aa819cd-b072-5ff4-a722-6bc24af294d9",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.11.0",
+      "tree": "0393b6a3322096e1e269df61ef205a4acfb5a801",
+      "archive_sha256": "a493ab198e19d561913d5632e0e317d9accba70ea898c254f8ddab02ca1c7c77",
+      "project_blob": "6cd27c6a803580ecb8810f3a1dc5f1adeb2fd164",
+      "query": "Load a Julia table into a new temporary in-memory SQLite database",
+      "finding": "Open SQLite.DB() for an in-memory connection and call SQLite.load!(source, db, tablename) on a Tables.jl input. The temp flag separately selects the connection-local temporary table namespace.",
+      "source_spans": [
+        {
+          "path": "src/SQLite.jl",
+          "first_line": 43,
+          "last_line": 56,
+          "blob": "3456105c3e7dc495065f75e09c2c8e4b8ba42e0e",
+          "sha256": "fd5336573de1fecf5c78431a5baf1db811149c32a0893b3b69c1ea84cff5757e"
+        },
+        {
+          "path": "src/tables.jl",
+          "first_line": 242,
+          "last_line": 263,
+          "blob": "4105d71612c05686efec4e8148b85905800dabdc",
+          "sha256": "3405f455b562ae86a4d0a45d73b931f165d6a6ef906fbd1cdce295780fdfcb52"
+        }
+      ]
+    },
+    {
+      "name": "DataStructures",
+      "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.19.7",
+      "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+      "archive_sha256": "93db90168b6a2c679d8a1056d491cd731532997b66281e33a3baffa712af2916",
+      "project_blob": "939e997ec12ef50cee59eb44805a54aedf01f16d",
+      "query": "Use a double-ended queue and take elements from both the front and back",
+      "finding": "Use Deque{T}. Add at the front with pushfirst! and at the back with push!. Remove and return elements with popfirst! and pop!, respectively.",
+      "source_spans": [
+        {
+          "path": "docs/src/deque.md",
+          "first_line": 31,
+          "last_line": 45,
+          "blob": "4b1a8467f8d24ecc0afdde5547621afd86ac1dfb",
+          "sha256": "46b98e2b87811526843e812d838993774fb61b6526cb6a91543b25b30f3020ba"
+        }
+      ]
+    },
+    {
+      "name": "CoordinateTransformations",
+      "uuid": "150eb455-5306-5404-9cee-2592286d6298",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.6.4",
+      "tree": "a692f5e257d332de1e554e4566a4e5a8a72de2b2",
+      "archive_sha256": "413ad6eb6f5630801eddf3a68307cd217a01e9e542e04716a5fedf562dde7d69",
+      "project_blob": "359ea16a23941b90daaea312f91a687fc71b8901",
+      "query": "Combine two affine coordinate transformations and invert the result",
+      "finding": "Compose two AffineMap values in application order using compose. Invert the composed mapping with inv when the linear map is invertible.",
+      "source_spans": [
+        {
+          "path": "src/affine.jl",
+          "first_line": 147,
+          "last_line": 170,
+          "blob": "dcfa5330bf53a6de329ac5dc026270de6d0f7723",
+          "sha256": "5d07ec6c4e0952547dbf18d05ad8f46583ee0d8044a5a2a75efa7dfb0e2c1294"
+        }
+      ]
+    },
+    {
+      "name": "ImageTransformations",
+      "uuid": "02fcd773-0e25-5acc-982a-7f6622650795",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.10.3",
+      "tree": "d48ebb91ef84ce0c091f2161c5d29c119d8c7833",
+      "archive_sha256": "da6f4ada8fffaae4b9572a278f6a3833690fd729e70b329c2017a0a2970c02a0",
+      "project_blob": "22ccf33f1eefa8e544f6326612799fbe5c566bf1",
+      "query": "Rotate an image by an angle in radians and specify the output axes explicitly",
+      "finding": "Use imrotate(img, theta, indices) for an angle in radians, positive clockwise. Supply axes(img) as the indices when retaining the original output axes.",
+      "source_spans": [
+        {
+          "path": "src/warp.jl",
+          "first_line": 187,
+          "last_line": 206,
+          "blob": "87c8295e472e60f026cf28d8992e2de2433cc8f5",
+          "sha256": "a32234af4a342bedc6b1dc856397a7d466648fc1c9eedc412523333fef759edf"
+        },
+        {
+          "path": "src/warp.jl",
+          "first_line": 123,
+          "last_line": 126,
+          "blob": "87c8295e472e60f026cf28d8992e2de2433cc8f5",
+          "sha256": "ab380cc2dafd6180b554d9f0fb7c54a643583ec8ffd24318dc9fdb4d4b96350c"
+        }
+      ]
+    },
+    {
+      "name": "LoggingExtras",
+      "uuid": "e6f89c97-d47a-5376-807f-9c37f3926c36",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.3.0",
+      "tree": "0edd032d77e7582cb40e13f6873d1bdb1c0fd013",
+      "archive_sha256": "e11c5be16539363058cc043f2ebe0d3cfa71591b86bf484a5782b31450a53342",
+      "project_blob": "dee715ef3e5e954c0495be17ee259438cab9dcf7",
+      "query": "Send the same Julia log messages to two loggers that each apply their own filtering",
+      "finding": "Build a TeeLogger from two independently wrapped loggers. Use EarlyFilteredLogger for metadata filters or ActiveFilteredLogger when the message text is required.",
+      "source_spans": [
+        {
+          "path": "README.md",
+          "first_line": 13,
+          "last_line": 17,
+          "blob": "ca1175612a0e31ada2f3c00dc60a51b8c58c755c",
+          "sha256": "0737d37432784660a90c6a574cf4fe6cf6dba3762ebd7d6cde2db1ffa09d08e1"
+        },
+        {
+          "path": "README.md",
+          "first_line": 72,
+          "last_line": 79,
+          "blob": "ca1175612a0e31ada2f3c00dc60a51b8c58c755c",
+          "sha256": "2831f324ac564b1a66fa00513841c575ef07f58ab20852b3055f455a220eb251"
+        }
+      ]
+    },
+    {
+      "name": "StructTypes",
+      "uuid": "856f2bd8-1eba-4b0a-8007-ebc267875bd4",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.11.1",
+      "tree": "fd6a55e88450cb4256e49103a5a243f065c7b781",
+      "archive_sha256": "b3f98d31318648675db78e3f8f9dbf7871c9bc7d24befbe7bbcdc71a81f9bb03",
+      "project_blob": "c5cdd094e74a0315571c083367db91ce70ba1fd6",
+      "query": "Rename a Julia struct field to a different property name when producing JSON",
+      "finding": "Implement StructTypes.names for the concrete Julia type and map Julia field symbols to serialized key symbols. A serializer that uses the StructTypes interface can apply the mapping.",
+      "source_spans": [
+        {
+          "path": "src/StructTypes.jl",
+          "first_line": 153,
+          "last_line": 161,
+          "blob": "e1b73257cf1e3542bc654713ac590d6912a578b8",
+          "sha256": "7f3ac13dea6293e5534debd1dbd9195e19c69f557ceb07c63d3f117d2da492ea"
+        }
+      ]
+    },
+    {
+      "name": "StructArrays",
+      "uuid": "09ab397b-f2b6-538f-b94a-2f83cf4a842a",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.7.5",
+      "tree": "991e1707f2480103934b68046f0f6d826b744e7e",
+      "archive_sha256": "ce10fe12a21b28b37a60d22af8c322e0e26193fee902bc941190032bf6408ed2",
+      "project_blob": "e91e109a721a9e0b3e215ef408790a262a6e0526",
+      "query": "Convert a vector of structured values to an array whose component fields are available as separate arrays",
+      "finding": "Construct a StructArray from the original array of objects. Its fields are stored in component arrays, which can be selected as properties.",
+      "source_spans": [
+        {
+          "path": "docs/src/index.md",
+          "first_line": 61,
+          "last_line": 83,
+          "blob": "13e037d698622db8dacf156bee7de5d8bedbffdc",
+          "sha256": "f845d74ccc42706d35987773bf46511d4f46cd18122f2ff0c2e2c1a1f4062174"
+        }
+      ]
+    },
+    {
+      "name": "IterTools",
+      "uuid": "c8e1da08-722c-5040-9ed9-7db0dc04731e",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.11.0",
+      "tree": "123311cf9834c6ee6a8347bba9af68f255615391",
+      "archive_sha256": "21cd5f5bdb857f018f558aabf78b850b10757256d7f605bef0febd03d23ceaeb",
+      "project_blob": "de58ab1c2f7b78d0f8358042c0bc6cf004d6a62c",
+      "query": "Group consecutive iterable elements by a key function while keeping equal keys in disconnected runs separate",
+      "finding": "Use groupby(key, items) to produce consecutive runs with equal keys. A later disconnected run remains separate.",
+      "source_spans": [
+        {
+          "path": "src/IterTools.jl",
+          "first_line": 389,
+          "last_line": 401,
+          "blob": "e7417c27cd204432269d8163908516b83e5498da",
+          "sha256": "43ae483ba1ef392e9d168e731e5f0d06013bfb022937e76a76c8da67f28dac35"
+        }
+      ]
+    },
+    {
+      "name": "Missings",
+      "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.2.1",
+      "tree": "d9d20d6eb2a3290ba5c70a1c013b45305cc39c9e",
+      "archive_sha256": "4cf6794aff38f011beac7c6f3bddf7da6b2e3c9ad74171b10979b3b183afbdb9",
+      "project_blob": "a651dd5fba64a2a6affdd7db490f45ecb44466a8",
+      "query": "Skip the same positions across two vectors when either has a missing value",
+      "finding": "Pass the iterables together to skipmissings. Each filtered iterator omits a position whenever any input returns missing there.",
+      "source_spans": [
+        {
+          "path": "src/Missings.jl",
+          "first_line": 233,
+          "last_line": 251,
+          "blob": "0a22a15477f3347da0942e3319dfb7b81c38b276",
+          "sha256": "06941ae5bf65b807a6e7c1107ec04fd438e30749d4db94005634dcb7617a3196"
+        }
+      ]
+    }
+  ],
+  "passages": 20
+}

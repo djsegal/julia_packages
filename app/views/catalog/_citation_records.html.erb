@@ -2,20 +2,27 @@
   <h2 id="citation-records" class="text-lg font-semibold text-gray-900">Cite this package</h2>
   <% citations.each do |citation| %>
     <p class="mt-2 text-sm text-gray-700">
-      Version <%= citation["version"] %> · <%= link_to citation["path"], citation["source"], class: "text-indigo-700 underline" %> in the verified archive
+      Package release <%= citation["version"] %> · <%= link_to citation["path"], citation["source"], class: "text-indigo-700 underline" %> in the verified archive
+      <% if citation["citation_observed_at"] %>
+        · Citation file checked <time datetime="<%= citation["citation_observed_at"] %>"><%= citation["citation_observed_at"].first(10) %></time>
+      <% end %>
     </p>
     <ul class="mt-2 space-y-2 text-sm">
       <% citation["records"].each do |record| %>
         <li>
           <%= link_to record["title"], "https://doi.org/#{record["doi"]}", class: "text-indigo-700 underline" %>
-          · <%= record["record_type"].tr("-", " ").capitalize %>
+          · <%= { "software_concept" => "Software concept DOI", "software_release" => "Software release DOI",
+                  "publisher_cited_publication" => "Author-cited research work" }.fetch(record["doi_scope"], record["record_type"].tr("-", " ").capitalize) %>
           <% if record["role"] == "preferred_citation" %> · Preferred citation<% end %>
           <% if record["published_year"] %> · <%= record["published_year"] %><% end %>
           <% if record["version"] %>
             · DOI version <%= record["version"] %><% if record["release_version_match"] == false %> differs from package version <%= citation["version"] %><% end %>
+          <% elsif record["provider_version"] %>
+            · Provider metadata version <%= record["provider_version"] %>
           <% end %>
           · <%= link_to "Metadata", record["metadata_source"], class: "text-indigo-700 underline" %>
-          · <time datetime="<%= citation["metadata_observed_at"] %>"><%= citation["metadata_observed_at"].first(10) %></time>
+          <% observed = record["metadata_observed_at"] || citation["metadata_observed_at"] %>
+          · Checked <time datetime="<%= observed %>"><%= observed.first(10) %></time>
         </li>
       <% end %>
     </ul>

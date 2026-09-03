@@ -1,0 +1,22 @@
+{
+  "positive": [
+    {"query":"compute contour lines from scalar values at nodes of an unstructured triangular mesh", "likely":["TriplotBase","Makie","GMT"], "requires":"contours from a triangular mesh, with the input explicitly supported"},
+    {"query":"compute the Smith normal form of an integer matrix with unimodular transformation matrices", "likely":["Nemo","AbstractAlgebra","SmithNormalForm"], "requires":"Smith form over integers and both transformation matrices"},
+    {"query":"make a weighted 1D histogram with user specified bin edges", "likely":["StatsBase","FHist","OnlineStats"], "requires":"observation weights and arbitrary explicit bin edges in one documented operation"},
+    {"query":"configure the Julia MPI package to use the system installed MPI library", "likely":["MPIPreferences","MPI"], "requires":"system MPI selection in Julia rather than a bundled binary selection"},
+    {"query":"read one JSON object per line and expose the records as a Julia table", "likely":["JSONLines","JSONTables","JSON3"], "requires":"JSON lines support and a Tables.jl-accessible result"},
+    {"query":"inspect CPU SIMD instruction support at runtime", "likely":["CpuId","HostCPUFeatures","VectorizationBase"], "requires":"query actual host CPU SIMD features, with static target traits alone insufficient"},
+    {"query":"convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates", "likely":["Geodesy","SatelliteToolboxTransformations","CoordRefSystems"], "requires":"geodetic WGS84 inputs and Earth-fixed Cartesian output"},
+    {"query":"read an Apache Arrow IPC stream with null values and produce Julia table columns", "likely":["Arrow","ArrowTypes"], "requires":"Arrow IPC streaming input and missing/null-aware extracted columns"},
+    {"query":"choose a unitary weight initializer for a neural network layer", "likely":["WeightInitializers","Lux","Flux"], "requires":"unitary or documented orthogonal initialization with applicable input/or shape"},
+    {"query":"reuse a workspace when repeatedly doing LAPACK QR factorization", "likely":["FastLapackInterface","LinearAlgebra","LinearAlgebraX"], "requires":"preallocated workspace is usable on more than one QR factorization"},
+    {"query":"query julia package requests over time using package server logs", "likely":["PkgServerLogAnalysis","PkgDownloads","JuliaPackageDownloads"], "requires":"dated package server observations, not stars or unique-user claims"},
+    {"query":"add a custom input widget to a Pluto notebook with Julia showing its initial value", "likely":["AbstractPlutoDingetjes","PlutoUI","Pluto"], "requires":"widget integration and supported initial value behavior in Pluto"}
+  ],
+  "negative": [
+    {"query":"zxqp chromatic souffle pulsar package with violet quartz axle"},
+    {"query":"weighted histogram that exactly recovers every original floating point sample solely from its counts"},
+    {"query":"read a quantum cheddar public registry from frozen magnesium pencil telemetry"}
+  ],
+  "exact": ["FastLapackInterface.jl","MPIPreferences.jl","TriplotBase.jl","LinearAlgebra.norm"]
+}

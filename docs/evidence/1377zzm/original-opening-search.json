@@ -1,0 +1,1097 @@
+{
+  "catalog": "592f2ba7bc3a03ede7fa1fce8f66d19146fde36832cf01fb5187f3f7d61c0bb1",
+  "frozen_sha256": "2a8afd9c00f659d3776b04e83c6bf02eaaf7fd2d9b1319ac9ef1efb9d0f42abb",
+  "deep_top_five": 7,
+  "deep_median_ms": 28.085,
+  "records": [
+    {
+      "kind": "tasks",
+      "query": "retrieve a JSON response over HTTP and decode it",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 72.46,
+      "result_count": 0,
+      "response_sha256": "9bd047d1cf6f8669fb3d02898e7e24ed450e8cbad4089c58d3dd4998df6c7660",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "retrieve a JSON response over HTTP and decode it",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 41.31,
+      "result_count": 5,
+      "response_sha256": "56319bcee5064ad1df18336bd284a99245e12e672e9c1a2b9709238d1cd345df",
+      "expected_hit": false,
+      "top_five": [
+        {
+          "uuid": "d5e62ea6-ddf3-4d43-8e4c-ad5e6c8bfd7d",
+          "name": "OpenAPI",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "09e3cb6499c6cd8720439b84a9f4be99d51e1e45",
+            "name": "OpenAPI",
+            "path": "docs/src/streaming.md",
+            "commit": "b549b1932d50c32cba8686444b32c92d7a0be679",
+            "sha256": "bddf31f421f512aed3de9f0882e799b9fe65bb50418a40f91b1324005ea93d4f",
+            "source": "https://github.com/JuliaComputing/OpenAPI.jl/blob/b549b1932d50c32cba8686444b32c92d7a0be679/docs/src/streaming.md#L16-L25",
+            "version": "1.3.1",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 25,
+            "first_line": 16,
+            "uuid": "d5e62ea6-ddf3-4d43-8e4c-ad5e6c8bfd7d",
+            "tree": "dd059ef634992729862509d9e07bc15414e1f42b",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "The call returns as soon as the response head arrives (the channel itself, or\nan `ApiResponse` whose body is the channel with `with_http_info = true`), and a\nbackground task decodes items onto the channel. `application/json` bodies split\ninto consecutive JSON documents, each decoded against the documented response\nschema \u2014 the convention used by Kubernetes-style watch endpoints. JSON Lines\nand NDJSON bodies decode each line to the documented array's element type, and\nJSON text sequences split on RFC 7464 record separators. `text/*` yields lines\nand any other media type yields raw byte chunks. The channel closes when the\nresponse ends, closes with the error when decoding or validation fails, and\nclosing it from the consumer side aborts the transfer. Error statuses still",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "pinned_forge_file",
+            "url": "/evidence/c0a11a7291105479e85543b282545387bbcd8eeca8f505c89dd8a1cabb00d814"
+          }
+        },
+        {
+          "uuid": "0aa5b41a-51a1-41e7-8512-17ccb31a7c30",
+          "name": "HyperSignal",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "992983589a610ef5e7993c6edf55bc973a7ca448",
+            "name": "HyperSignal",
+            "path": "README.md",
+            "commit": "44199dece070687f080491ad035f1b3601a6ffec",
+            "sha256": "9e770b2678cac7dc17d534a032fa6152dd9da1903f366e843772233496921c26",
+            "source": "https://github.com/AIRCentre/HyperSignal.jl/blob/44199dece070687f080491ad035f1b3601a6ffec/README.md#L312-L327",
+            "version": "0.5.2",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 327,
+            "first_line": 312,
+            "uuid": "0aa5b41a-51a1-41e7-8512-17ccb31a7c30",
+            "tree": "f4d2409b9ef34f14fe9b4b7d8ea3f98bfb6ee32a",
+            "kind": "example",
+            "symbol": null,
+            "excerpt": "using HyperSignal, HTTP\nHyperSignal.@using_tags\n\n# Encode: seed several signals from a NamedTuple. The lib JSON-encodes it\n# once; the renderer's attribute escape handles the `\"`.\ndiv(ds_signals((showDetails=false, count=0)),\n    span(ds_show(:showDetails), \"Details\u2026\"))\n# \u2192 <div data-signals=\"{&quot;showDetails&quot;:false,&quot;count&quot;:0}\">\u2026</div>\n#   (the attribute is double-quoted and the JSON's \" is escaped to &quot;;\n#    Datastar decodes the entities back to \" before reading the JSON)\n\n# Decode: parse the JSON body of a non-form action, get a Dict back.\nfunction handle_increment(req::HTTP.Request)\n    sig = parse_signals(req)        # Dict{String, Any}\n    n = Int(get(sig, \"count\", 0)) + 1\n    fragment_response(div(id=\"counter\", n), \"#counter\")",
+            "evidence_role": "documented_example",
+            "deprecation_source": false,
+            "source_scope": "pinned_forge_file",
+            "url": "/evidence/5565d37c0ace814b284030cd0a43b4d9a8ea47629b3e102279923e934e5385fc"
+          }
+        },
+        {
+          "uuid": "aeec0939-83cf-4f14-8c49-2dc7569399f2",
+          "name": "Bytez",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "d6178d20-a635-452c-a447-f7a195f79261",
+          "name": "LongBridge",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "9350bdd5-99b5-4ff7-90d3-477c4c1035bf",
+          "name": "EpiDataKit",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "integrate a stiff system of ordinary differential equations",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 60.27,
+      "result_count": 0,
+      "response_sha256": "2b284befe041e8af9c520a372ed8c03de0c095e49f3246ac10434a1652a1c90d",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "integrate a stiff system of ordinary differential equations",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 101.47,
+      "result_count": 20,
+      "response_sha256": "a12f24c9538c406870fd8e0817eb69ee0d6a2afea2d593a602886c278ca3065e",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+          "name": "Sundials",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "c11a3334db013dc70e1cd28ac418f90a4cdd986e",
+            "name": "Sundials",
+            "path": "README.md",
+            "commit": null,
+            "sha256": "c075693c45be1a0123c599f73483cb8b864a36295026b36168e77f9a6de8fee2",
+            "source": null,
+            "version": "6.8.1",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 28,
+            "first_line": 17,
+            "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+            "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "* *CVODES* - for integration and sensitivity analysis of ODEs.\n          CVODES treats stiff and nonstiff ODE systems of the form\n          `y' = f(t,y,p), y(t0) = y0(p)`,\n          where `p` is a set of parameters.\n* *ARKStep* - for integration of non-stiff, stiff, and mixed mode\n          ODEs via split, linearly-implicit form, implicit, and IMEX Runge-Kutta\n          methods on ODEs of the form `My' = f_E(t,y,p) + f_i(t,y,p), y(t0) = y0(p)`\n          for a set of parameters `p`.\n* *ERKStep* - for integration of non-stiff, stiff, and mixed mode\n          ODEs via split, linearly-implicit form, implicit, and IMEX Runge-Kutta\n          methods on ODEs of the form `y' = f(t,y,p), y(t0) = y0(p)`\n          for a set of parameters `p`.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "exact_release_locator",
+            "url": "/evidence/49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d"
+          }
+        },
+        {
+          "uuid": "1c904df7-48cd-41e7-921b-d889ed9a470c",
+          "name": "SeeToDee",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "4e2142f0f97d7bb142e68c7b0278014250258d63",
+            "name": "SeeToDee",
+            "path": "docs/src/index.md",
+            "commit": "001a2f8ca47a00cb6ce10c4c11ebd1d370db536d",
+            "sha256": "d42e625bea0cf02255e628682a0734fec2cf946b826e53385c95016d7cf6170b",
+            "source": "https://github.com/baggepinnen/SeeToDee.jl/blob/001a2f8ca47a00cb6ce10c4c11ebd1d370db536d/docs/src/index.md#L32-L34",
+            "version": "1.13.0",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 34,
+            "first_line": 32,
+            "uuid": "1c904df7-48cd-41e7-921b-d889ed9a470c",
+            "tree": "71ada7647c3cec4ef4f6789ca10e9541dc5dac86",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "- [`SeeToDee.ForwardEuler`](@ref) An explicit 1st order Runge-Kutta integrator with ZoH input. Supports non-stiff differential equations only. If called with StaticArrays, this method is allocation free.\n- [`SeeToDee.RKC2`](@ref) A 2nd order stabilized explicit Runge-Kutta-Chebyshev integrator with ZoH input. Supports mildly stiff differential equations with real stiff poles (e.g., parabolic PDEs). If called with StaticArrays, the method is allocation free.\n- [`SeeToDee.ETDRK2`](@ref) A 2nd-order exponential Runge-Kutta integrator for semilinear stiff systems ``\\dot{x} = Lx + N(x,u,p,t)``. Integrates the linear part exactly via the matrix exponential; no stability restriction from ``L``. If called with StaticArrays, this method is allocation free.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "pinned_forge_file",
+            "url": "/evidence/f6d49e6ada62b97bd619bf4402f014876c1b49c17e16be042e1bc634aad24d9a"
+          }
+        },
+        {
+          "uuid": "1b0c7da8-4eb4-4bd5-bd5a-0bb1b0f4bca1",
+          "name": "InterpolatedNyquist",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "a2ebb356d34c72988fde37c2d17335905b2649b8",
+            "name": "InterpolatedNyquist",
+            "path": "docs/src/index.md",
+            "commit": "3d039ffecc20c58ad48f04c7c9309fbb2192d1b5",
+            "sha256": "5ca077942f7ecf79f9977adfa45544363fda0353a2c8e74a27f2fa54a0fc23bd",
+            "source": "https://github.com/bachrathyd/InterpolatedNyquist.jl/blob/3d039ffecc20c58ad48f04c7c9309fbb2192d1b5/docs/src/index.md#L51-L54",
+            "version": "0.1.0",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 54,
+            "first_line": 51,
+            "uuid": "1b0c7da8-4eb4-4bd5-bd5a-0bb1b0f4bca1",
+            "tree": "f4504e3abffd100dd0be0dcd9b8070b1ddc65564",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "The package provides three main integration-based solvers:\n1. `calculate_unstable_roots_direct`: Uses `DifferentialEquations.jl` (Stiff-ODE). Most robust.\n2. `calculate_unstable_roots_quadgk`: Uses `QuadGK.jl` (Adaptive Quadrature). Fast for smooth paths.\n3. `calculate_unstable_roots_fixed_step`: Trapezoidal integration. Ultra-fast for real-time visualization.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "pinned_forge_file",
+            "url": "/evidence/782be5381a8e5dd4d9ed3fe1aa7382731f57b6db8b3b6e89646df6daedbd6e84"
+          }
+        },
+        {
+          "uuid": "630b40c4-2f38-41ff-bcb3-b2c7232fed0d",
+          "name": "HetaSimulator",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "a691a7ad1df62e550ec394d89f44b7d07199c81c",
+            "name": "HetaSimulator",
+            "path": "docs/src/basics/solvers.md",
+            "commit": null,
+            "sha256": "0943790ef7e537e233e2e2d5e44c87f9b96694bf07d3a3830d2628f42b11907c",
+            "source": null,
+            "version": "0.8.10",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 65,
+            "first_line": 59,
+            "source_scope": "exact_local_archive",
+            "uuid": "630b40c4-2f38-41ff-bcb3-b2c7232fed0d",
+            "tree": "29c2206204502d63bbd562a4a2892372fc7af581",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "The following [DiffEq Docs page](https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/) provides general advice on how to choose a solver suitable for your ODE system. \nFor many ODE systems the following simplified guideline is sufficient:\n1. If your system is small (~10 ODEs) go with the default `AutoTsit5(Rosenbrock23())` solver\n2. If your system is medium-sized (~50 ODEs) choose `Rodas5P()`\n3. If the system is large and stiff choose `FBDF()` or `QNDF()`\n4. If `FBDF() / QNDF()` fails to solve the system check the model and try it again :)\n5. If `FBDF() / QNDF()` still fails to solve the system or the integration takes too long try using `CVODE_BDF()` from `Sundials.jl`*.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "url": "/evidence/a2032fa04b43bdeee4a095888ea6173b2c41a1631bc4aea5341cc2951df9d1a5"
+          }
+        },
+        {
+          "uuid": "75036a29-a2ca-4eb4-a964-4c35e636f9a9",
+          "name": "Hestia",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "dd984ce775d2ecc9492b648fac7ef388b67f48fc",
+            "name": "Hestia",
+            "path": "docs/src/tutorials/plate_2d.md",
+            "commit": null,
+            "sha256": "52dd33156a43a1a448a3fe7b0c671c628724d613dc6ff090e5d8cc9d2e8713c8",
+            "source": null,
+            "version": "0.3.1",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 148,
+            "first_line": 136,
+            "source_scope": "exact_local_archive",
+            "uuid": "75036a29-a2ca-4eb4-a964-4c35e636f9a9",
+            "tree": "44d321629c600461d575e8234a6dad9744d7a3a5",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "In this section, we define our heat conduction problem as an ordinary differential equation (ODE) that can be solved with `OrdinaryDiffEq.jl` or `DifferentialEquations.jl`. We specifiy the constant input signal $u_{1}(t)=u_{2}(t)=u_{3}(t)=2\\cdot 10^{5}$ and develop function `heat_conduction!` as an interface for the ODE solver. \n\n```julia\nfunction heat_conduction!(d\u03b8, \u03b8, param, t)\n    u_in = 2e5 * ones(3)    # heat input\n    diffusion!(d\u03b8, \u03b8, plate, property, boundary, actuation, u_in)\nend\n```\n\nThe inital temperature $\\theta(0,x,y)=300$ Kelvin and the final simulation time is set to $300$ seconds. We use the numerical integration algorithm `KenCarp5` because it can handle stiff differential equations, and save the result for each second. \n\n```julia\nusing OrdinaryDiffEq",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "url": "/evidence/c1d0bd050e197bb8b4953fd2784d94b852e4642ea2e5e0c730ae3c6e0985f104"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "triangulate points with a constrained Delaunay triangulation",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 72.6,
+      "result_count": 0,
+      "response_sha256": "3192dba9fcbf561f6094bdbb029a67540b584d30190b7b780b6c3dc065e8d29e",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "triangulate points with a constrained Delaunay triangulation",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 50.91,
+      "result_count": 16,
+      "response_sha256": "b5ff4bc8fc663a234949bcb855778b1dd1796d2e7093c1bf75fdcef18b67b3fc",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "927a84f5-c5f4-47a5-9785-b46e178433df",
+          "name": "DelaunayTriangulation",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "b58d7a42e63eab909818d46dd1b08492a5ba57fb",
+            "name": "DelaunayTriangulation",
+            "path": "docs/src/index.md",
+            "commit": null,
+            "sha256": "52e9e5d6819728defac223d87c30b3f0f1008a51ab51f13f8dab29f5adafe8ba",
+            "source": null,
+            "version": "1.7.0",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 21,
+            "first_line": 11,
+            "source_scope": "exact_local_archive",
+            "uuid": "927a84f5-c5f4-47a5-9785-b46e178433df",
+            "tree": "e1e28f37cbdca4b594ad86ecfe2ee8f25796ebff",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "- Unconstrained and constrained Delaunay triangulations, supporting many types of domains.\n- Weighted Delaunay triangulations.\n- Computation of Voronoi tessellations, clipped Voronoi tessellations where the Voronoi tiles get clipped to a convex polygon, and centroidal Voronoi tessellations where each Voronoi tile's generator is the tile's centroid.\n- Power diagrams.\n- Mesh refinement, with support for custom angle and area constraints, as well as refinement of curve-bounded domains.\n- Dynamic point insertion, point deletion, and segment insertion, amongst many other operations.\n- Computation of convex hulls.\n- Triangulation of convex polygons.\n- Point location.\n- Computation of the pole of inaccessibility.\n- The interface for defining geometric primitives is fully customisable.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "url": "/evidence/67b1d2586514b56f430e6c8fb409ebd15420d267870ed56ffd8f95b9d9dc5f94"
+          }
+        },
+        {
+          "uuid": "e5719326-7e34-5a7d-b19a-3e86f2e9acf7",
+          "name": "TriangleMesh",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "b7b8349d5a8a95b5ddea99cf1caad589bab3320e",
+            "name": "TriangleMesh",
+            "path": "src/TriangleMesh_create_mesh.jl",
+            "commit": null,
+            "sha256": "ff06d10e33ee2474c0038f03a24b7912ef80220644f9494a832f7f65eebebf83",
+            "source": null,
+            "version": "1.1.3",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 270,
+            "first_line": 261,
+            "source_scope": "exact_local_archive",
+            "uuid": "e5719326-7e34-5a7d-b19a-3e86f2e9acf7",
+            "tree": "fb6df4003cb65831e8b4603fda10eb136fda2631",
+            "kind": "paragraph",
+            "symbol": "create_mesh",
+            "excerpt": "- `delaunay :: Bool = false`: If true this option ensures that the mesh is Delaunay\n                            instead of only constrained Delaunay. You can also set\n                            it true if you want to ensure that all Voronoi vertices\n                            are within the triangulation. \n- `output_edges :: Bool = true`: If true gives an edge list.\n- `output_cell_neighbors :: Bool = true`: If true outputs a list of neighboring triangles\n                                        for each triangle\n- `quality_meshing :: Bool = true`: If true avoids triangles with angles smaller that 20 degrees\n- `prevent_steiner_points_boundary :: Bool = false`: If true no Steiner points are added on\n                                                    boundary segnents.",
+            "evidence_role": "api_documentation",
+            "deprecation_source": false,
+            "url": "/evidence/2221698283f8deab374c4802a86b02b6377793d245a7537925cc6c1e9aaca6c4"
+          }
+        },
+        {
+          "uuid": "763a8c06-ba23-41fc-b385-b3b57b52403a",
+          "name": "Asap",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "29e1d43b3b99630af1de565bd38a33001b86c3d0",
+            "name": "Asap",
+            "path": "docs/src/guide/shells.md",
+            "commit": null,
+            "sha256": "12f9f648a35b8639a2c4adfc18333dd7d1ce341650f0e01d92c19ec5ff787426",
+            "source": null,
+            "version": "1.7.0",
+            "end_byte": 793,
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 43,
+            "first_line": 43,
+            "start_byte": 0,
+            "uuid": "763a8c06-ba23-41fc-b385-b3b57b52403a",
+            "tree": "9c6f6da9931800850a0aecdc723511fe020996a0",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "For any other outline, [`mesh_polygon`](@ref) triangulates a polygon with polygonal holes (constrained Delaunay with quality refinement; load DelaunayTriangulation.jl to enable it). Put a vertex wherever a support or a load starts or ends (or pass the point in `points`: a point on an edge splits that edge, so it stays on it even on a sloped edge, where rounding puts it a hair off the line), and use [`circle_polygon`](@ref) for round openings. Meshes from any other mesher (points and triangle/quad cells) become elements through [`shell_mesh`](@ref), and Gmsh files (MSH 4.1 ASCII) through [`read_gmsh`](@ref), which keeps Gmsh's physical groups as named node and element sets ([`group_nodes`](@ref), [`group_elements`](@ref)) and reads curved surfaces as spatial meshes. `mesh_polygon` is",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "exact_release_locator",
+            "url": "/evidence/a3d9cb71ce164cefdee94a7d4da0376f4fc5cee8116b8d2a533a3768c9583f0f"
+          }
+        },
+        {
+          "uuid": "b6a9d00f-e4b0-4f2d-b0cf-3bfe84a413e6",
+          "name": "Tessella",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "d8896ddf2d8890823db350e84124fc9409f954d6",
+            "name": "Tessella",
+            "path": "src/Tessella.jl",
+            "commit": null,
+            "sha256": "e2f12b40387f07231f617baadb39973bfccc370f7e5addf3455c9b06174c14f9",
+            "source": null,
+            "version": "0.1.3",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 370,
+            "first_line": 361,
+            "source_scope": "exact_local_archive",
+            "uuid": "b6a9d00f-e4b0-4f2d-b0cf-3bfe84a413e6",
+            "tree": "205d2155b4a0f20b7918461d7026ace7ff469260",
+            "kind": "paragraph",
+            "symbol": "mesh_planar",
+            "excerpt": "Quality 2-D triangle mesh of the planar straight-line graph (points `(xs,ys)` +\nconstraint `segments`, `(i,j)` index pairs): constrained-Delaunay triangulate,\nRuppert-refine to the angle/area bound and optional [`AbstractSizeField`](@ref),\nkeep the interior of the constrained domain, and return a validated 2-D\n[`Mesh`](@ref) (nodes carry `z = 0`). The domain boundary must be closed\nconstrained loops. Coordinates may use any finite real element type and are\nconverted to owned `Float64` vectors; Boolean coordinates are rejected.\n`entity` classifies interior field queries. `boundary_entities`\ncan separately classify each input constraint as one entity tuple, a vector or\ndictionary keyed by segment index, or a callable `(index, p, q) -> entity`; this",
+            "evidence_role": "api_documentation",
+            "deprecation_source": false,
+            "url": "/evidence/0c570ef4c17e8165d714b0d3800d53cbd50f81ac0b5230e2b5e9e6bf08f09a05"
+          }
+        },
+        {
+          "uuid": "e2b06280-edec-413c-a3a2-1b4e389db7bf",
+          "name": "Smesh",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "3f45a9f817312b77049e168373f7e3d8755b2670",
+            "name": "Smesh",
+            "path": "src/Smesh.jl",
+            "commit": null,
+            "sha256": "6943ab53f2bf89ee599a8b8b36c73b3bda3925e9f01cc03c5f5057b232379a8d",
+            "source": null,
+            "version": "0.1.3",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 51,
+            "first_line": 40,
+            "source_scope": "exact_local_archive",
+            "uuid": "e2b06280-edec-413c-a3a2-1b4e389db7bf",
+            "tree": "468f06564310613dda3a584c4508d709fa1de025",
+            "kind": "paragraph",
+            "symbol": "delaunay_compute_neighbors",
+            "excerpt": "    delaunay_compute_neighbors(data_points, vertices; periodicity = (false, false))\n\nCalculates the neighbor connectivity for a delaunay triangulation created with\n`build_delaunay_triangulation`.\n- `data_points` is an array of size 2 \u00d7 (number of points) with `[coordinate, point]`.\n- `vertices` of size 3 \u00d7 (number of triangles) describes the triangulation with the\nstructure `[point_index, triangle_index]`\n- `periodicity` indicates whether the mesh is periodic in x or y direction.\n\nNote: The feature of periodic meshes is experimental. Right now, it only supports straight\nboundaries which are parallel to the specific axis.\n\"\"\"",
+            "evidence_role": "api_documentation",
+            "deprecation_source": false,
+            "url": "/evidence/b2821279f79fa8f1f1a500249c3766abf5f1f9ac6eb8ee5a72fc70fb39162ef5"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "read geographic raster bands from a GeoTIFF",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 59.66,
+      "result_count": 0,
+      "response_sha256": "da34f5e4fa10f2262eeb239ecf8621da34faeaf2eed79fec22b3df6eb9e7081f",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "read geographic raster bands from a GeoTIFF",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 20.6,
+      "result_count": 3,
+      "response_sha256": "69f4e9f5526ec4e7802041c72d3b5244e25ade18d4068bd6d1200009e3d5115d",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "a3a2b9e3-a471-40c9-b274-f788e487c689",
+          "name": "Rasters",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "61e3ffb25321b3115eccf59b894f3133ebb03fb9",
+            "name": "Rasters",
+            "path": "README.md",
+            "task": "read_geotiff_raster",
+            "commit": null,
+            "sha256": "1578bdecd13447de0c66e01ce638c6389ceb04f1c3ec30e35964e496c93b3d44",
+            "source": null,
+            "version": "0.15.0",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 21,
+            "first_line": 17,
+            "source_scope": "exact_release_locator",
+            "archive_sha256": "e0bf2504e504f1a7006e7e101050240c9cce72cedfe3e701bcc23de2c3a8901b",
+            "evidence_purpose": "archgdal_extension",
+            "uuid": "a3a2b9e3-a471-40c9-b274-f788e487c689",
+            "tree": "8e300b3139f30c7dafc085f10c1fa8c13efc5673",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "- **Intuitive Spatial Indexing**: By extending [DimensionalData.jl](https://rafaqz.github.io/DimensionalData.jl/dev/), Rasters.jl enables intuitive spatial indexing with named dimensions (e.g., `X`, `Y`, `Time`). This allows for selecting data by specific values (e.g., `ras[Ti=At(DateTime(2001))]`) rather than just numerical indices. \n- **Performance and Optimization**: The package is optimized for high-performance operations on spatial data and includes features like **lazy loading** for handling large datasets efficiently.\n- **Comprehensive Support**: It supports a wide range of raster formats, multi-layered stacks, and time series. It also includes built-in support for Coordinate Reference Systems (CRS), with automatic projection conversions via `reproject`.\n- **Extensible Functionality**: While the core package is lightweight, it has extensions on other Julia packages (e.g., ArchGDAL for GDAL backend, CairoMakie for plotting) that add more functionality.  For example, to load a raster, you can simply `import ArchGDAL` or `import NCDatasets` (for `.nc` files), and then call `Raster(\"myfile.tiff\")`.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "url": "/evidence/259daa32e6d0b5ff3f7467e361b7af6159a878a17b27520e4ece02365394e8c7"
+          }
+        },
+        {
+          "uuid": "2fb1d81b-e6a0-5fc5-82e6-8e06903437ab",
+          "name": "GeoArrays",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "3a19dfbc-08ea-4c68-9e6b-508fc9ed0689",
+          "name": "ItaBOLValidator",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "estimate a density from samples with a kernel",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 56.21,
+      "result_count": 0,
+      "response_sha256": "0f9fff7785e29fcd61be118159544ab182280d4237b3dc9775a8735933e34866",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "estimate a density from samples with a kernel",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 29.69,
+      "result_count": 20,
+      "response_sha256": "43a4049a00542d41d6bb76e9ad1590182f8587542f3bf6b7590f52cdb1349daa",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "5ab0869b-81aa-558d-bb23-cbf5423bbe9b",
+          "name": "KernelDensity",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "bbe9aab520f9fc7b9aa82e3d6cfa029a10fe038d",
+            "name": "KernelDensity",
+            "path": "src/univariate.jl",
+            "commit": null,
+            "sha256": "b10e1a118a9d823d93480011ab25f25bc51d1dae96df765b714e012ad48fc3b5",
+            "source": "https://storage.julialang.net/package/5ab0869b-81aa-558d-bb23-cbf5423bbe9b/19fa81989298fc2fb103fee29b03c5284f17e8a5",
+            "version": "0.6.13",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 163,
+            "first_line": 152,
+            "source_scope": "verified_public_archive",
+            "uuid": "5ab0869b-81aa-558d-bb23-cbf5423bbe9b",
+            "tree": "19fa81989298fc2fb103fee29b03c5284f17e8a5",
+            "kind": "paragraph",
+            "symbol": "kde",
+            "excerpt": "\n\tkde(data; kwargs...)\n\tkde((xdata, ydata); kwargs...)\n\nKernel density estimation method. Returns 1D or 2D KDE object. The grid used and the values of the estimated density can be obtained from fields `.x` and `.density` respectively. To obtain kde values at points different than the initial grid use the `pdf` method.\n\nThe keyword arguments are\n* `boundary`: the lower and upper limits of the kde, tuple in 1D case, tuple of tuples in 2D case, \n* `npoints`: the number of interpolation points to use,\n* `kernel = Normal`: the distributional family from [Distributions.jl](https://github.com/JuliaStats/Distributions.jl),\n* `bandwidth`: the bandwidth of the kernel; default is calculated using Silverman's rule. \n\"\"\"",
+            "evidence_role": "api_documentation",
+            "deprecation_source": false,
+            "url": "/evidence/9ba8b45882f31212a07d674006eecf882740f57ecd8e0dabedde1a270b308203"
+          }
+        },
+        {
+          "uuid": "2472808a-b354-52ea-a80e-1658a3c6056d",
+          "name": "KernelDensityEstimate",
+          "match_reason": "Description match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "c73a3db1-9a87-42fb-a757-1624f5fe552c",
+          "name": "MultilevelMonteCarlo",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "7910306a-e9c1-4799-8892-8a3b0c1683a8",
+          "name": "KeMontielOleaNesbit2024",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "510de360-7fee-4af5-ad83-2adfbc793e05",
+          "name": "BetaKDE",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "resample an audio waveform to a new sample rate",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 57.92,
+      "result_count": 0,
+      "response_sha256": "9991a57202fdf77431ebbd1baf2b543d521c6ab323b7b8becd01e2acfe844b3c",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "resample an audio waveform to a new sample rate",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 24.44,
+      "result_count": 2,
+      "response_sha256": "67752157a4740316e12f7507473986002b346456f0f333d15b22d4c15cd47ba7",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "bd7594eb-a658-542f-9e75-4c4d8908c167",
+          "name": "SampledSignals",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "33b60a62e9231ddc0497b2465cf00eeb24d8beff",
+            "name": "SampledSignals",
+            "path": "README.md",
+            "commit": "96bbfe5f84bee110312447b2834858ec0a4cb7f4",
+            "sha256": "e50e219a39e82f5bdab13e641b0043ed39415935315abc42feca1e90be42b19d",
+            "source": "https://github.com/JuliaAudio/SampledSignals.jl/blob/96bbfe5f84bee110312447b2834858ec0a4cb7f4/README.md#L136-L136",
+            "version": "2.1.5",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 136,
+            "first_line": 136,
+            "uuid": "bd7594eb-a658-542f-9e75-4c4d8908c167",
+            "tree": "4ae5809332457256d41e504c46a7c61ae50b1037",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "The `ResampleSink` wrapper type wraps around a sink. Writing to this wrapper sink will resample the given data and pass it to the original sink. It maintains state between writes so that the interpolation is correct across the boundaries of multiple writes.",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "pinned_forge_file",
+            "url": "/evidence/6bc451354e183f2df9a792b08dbb68c66bdbd17fc73bcda4652a67f463ee9a67"
+          }
+        },
+        {
+          "uuid": "82ba68a1-f779-4cc2-aaaa-53af9af8d852",
+          "name": "Detector",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "query Arrow table columns without loading the complete file",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 56.72,
+      "result_count": 0,
+      "response_sha256": "208408e78945063158dcc862b8f641804193bce9f602949e8754064378bad93c",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "query Arrow table columns without loading the complete file",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 26.48,
+      "result_count": 7,
+      "response_sha256": "044c97545da579a817d4d722c54678a9ad3d46bcadf0ae4d6370eb6e80f7fe1f",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "name": "Arrow",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+            "name": "Arrow",
+            "path": "docs/src/manual.md",
+            "commit": null,
+            "sha256": "481f2b780dab62d3bf5b895442fc502cbf81af856bd5f46df997315be70a1aa2",
+            "source": null,
+            "version": "2.8.1",
+            "end_byte": 1201,
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 53,
+            "first_line": 53,
+            "start_byte": 402,
+            "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "\"swapped\" into RAM as different regions of a file are requested. Once \"mmapped\", `Arrow.Table` then inspected the metadata in the file to determine the number of columns, their names and types, at which byte offset each column begins in the file data, and even how many \"batches\" are included in this file (arrow tables may be partitioned into one or more \"record batches\" each containing portions of the data). Armed with all the appropriate metadata, `Arrow.Table` then created custom array objects ([`Arrow.ArrowVector`](@ref)), which act as \"views\" into the raw arrow memory bytes. This is a significant point in that no extra memory is allocated for \"data\" when reading arrow data. This is in contrast to if we wanted to read data from a csv file as columns into Julia structures; we would need",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "exact_release_locator",
+            "url": "/evidence/12b24d6b5d29c0cbbbfff44b636cdcf237c17a8e6aa3dc5c466ff5d60d0d6161"
+          }
+        },
+        {
+          "uuid": "35b5beb2-7309-4924-8a38-ba25f0a14f42",
+          "name": "EcologicalKnowledgeGraphs",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "57360e3f-416d-4026-814a-7f453c6dc1fa",
+          "name": "MarketTickStreamer",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "1b08a953-4be3-4667-9a23-19324f574885",
+          "name": "DashReactgrid",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        },
+        {
+          "uuid": "561c8d8d-4bcf-4807-873b-a6b7d1e55843",
+          "name": "WendaoArrow",
+          "match_reason": "Package text match",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "tasks",
+      "query": "track uncertainty by propagating error bars through arithmetic",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 58.55,
+      "result_count": 0,
+      "response_sha256": "21f014836b66ba45fe5f2011857a7ecba599b6d7173ac4412eaec78789e331eb",
+      "expected_hit": false,
+      "top_five": []
+    },
+    {
+      "kind": "tasks",
+      "query": "track uncertainty by propagating error bars through arithmetic",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 21.41,
+      "result_count": 1,
+      "response_sha256": "93cb611376734665750a42b88ca9fe77df9b75218686812e2249fccc37a644f7",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+          "name": "Measurements",
+          "match_reason": "Pinned release evidence",
+          "match_evidence": {
+            "blob": "92b05fbca74f23b6ecbbe8cfae6ef5d578eefb89",
+            "name": "Measurements",
+            "path": "README.md",
+            "commit": "d175f23730dba534452e7b3dce3bb05e4a033a5d",
+            "sha256": "1dfd327af79a42b10e25ef718b0560f0837a7b2974c1ef16ca85cbb176397f64",
+            "source": "https://github.com/JuliaPhysics/Measurements.jl/blob/d175f23730dba534452e7b3dce3bb05e4a033a5d/README.md#L17-L27",
+            "version": "2.14.1",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "last_line": 27,
+            "first_line": 17,
+            "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+            "tree": "cb47f69a1cab9dcec7ff4a5d6e163410d6905866",
+            "kind": "paragraph",
+            "symbol": null,
+            "excerpt": "Physical measures are typically reported with an error, a quantification of the\n[uncertainty](https://en.wikipedia.org/wiki/Measurement_uncertainty) of the\naccuracy of the measurement.  Whenever you perform mathematical operations\ninvolving these quantities you have also to [propagate the\nuncertainty](https://en.wikipedia.org/wiki/Propagation_of_uncertainty), so that\nthe resulting number will also have an attached error to quantify the confidence\nabout its accuracy.\n[Measurements.jl](https://github.com/JuliaPhysics/Measurements.jl) relieves you\nfrom the hassle of propagating uncertainties coming from physical measurements,\nwhen performing mathematical operations involving them.  The [linear error\npropagation",
+            "evidence_role": "documentation",
+            "deprecation_source": false,
+            "source_scope": "pinned_forge_file",
+            "url": "/evidence/65ee9646f7f0f22f1db8a867a9a47771991dde1906b72c8b01d9664d416987b8"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "negatives",
+      "query": "brickwork baglama marzipan cello azurite",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 57.27,
+      "result_count": 0,
+      "response_sha256": "d84ba6d9e079e4335c95ec90c35e1217fb1e58cb04b9e2885d93149c78f4ca33",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "negatives",
+      "query": "brickwork baglama marzipan cello azurite",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 21.19,
+      "result_count": 0,
+      "response_sha256": "d84ba6d9e079e4335c95ec90c35e1217fb1e58cb04b9e2885d93149c78f4ca33",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "negatives",
+      "query": "jutting paper umbrella rucksack cumquat",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 56.05,
+      "result_count": 0,
+      "response_sha256": "215460316287fe738533ca15430e0d62932e2c1e5d7e50872c5e02089bcb4b2f",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "negatives",
+      "query": "jutting paper umbrella rucksack cumquat",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 23.96,
+      "result_count": 0,
+      "response_sha256": "215460316287fe738533ca15430e0d62932e2c1e5d7e50872c5e02089bcb4b2f",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "negatives",
+      "query": "gg3readmeanchorscan121226zzt",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 118.0,
+      "result_count": 0,
+      "response_sha256": "04d7569de0f3bd492f226b086b21d639b4a69f5c3d9053a72b3bdbea2beb4fbc",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "negatives",
+      "query": "gg3readmeanchorscan121226zzt",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 61.94,
+      "result_count": 0,
+      "response_sha256": "04d7569de0f3bd492f226b086b21d639b4a69f5c3d9053a72b3bdbea2beb4fbc",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "names",
+      "query": "DelaunayTriangulation.jl",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 6.88,
+      "result_count": 1,
+      "response_sha256": "1e9903c0647577f843e915dd54c36a5f1806efbccfd6fa756df52cf08a483a33",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "927a84f5-c5f4-47a5-9785-b46e178433df",
+          "name": "DelaunayTriangulation",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "DelaunayTriangulation.jl",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 5.49,
+      "result_count": 1,
+      "response_sha256": "1e9903c0647577f843e915dd54c36a5f1806efbccfd6fa756df52cf08a483a33",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "927a84f5-c5f4-47a5-9785-b46e178433df",
+          "name": "DelaunayTriangulation",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "aRrOw.jL",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 5.75,
+      "result_count": 1,
+      "response_sha256": "a698d62436e20b0a5150740e34d59bb7b9af1c175dce319d624947465454d280",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "name": "Arrow",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "aRrOw.jL",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 5.23,
+      "result_count": 1,
+      "response_sha256": "a698d62436e20b0a5150740e34d59bb7b9af1c175dce319d624947465454d280",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "name": "Arrow",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "Measurements",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 5.57,
+      "result_count": 1,
+      "response_sha256": "9ae0c72fd31f2c03f97fb75663232a0462cf142ffb7b37f5c8a43e47f5a6943a",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+          "name": "Measurements",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "Measurements",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 10.97,
+      "result_count": 1,
+      "response_sha256": "9ae0c72fd31f2c03f97fb75663232a0462cf142ffb7b37f5c8a43e47f5a6943a",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+          "name": "Measurements",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "DSP.jl",
+      "options": {
+        "depth": "shallow"
+      },
+      "elapsed_ms": 11.96,
+      "result_count": 2,
+      "response_sha256": "fc043c0cd17a007377c18310905e62f36cce656aa9f7c9f11e60cd6ea918ad9e",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2",
+          "name": "DSP",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        },
+        {
+          "uuid": "f78f2366-c8db-5655-aef8-7bbe22c7f314",
+          "name": "DSP",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "names",
+      "query": "DSP.jl",
+      "options": {
+        "depth": "deep"
+      },
+      "elapsed_ms": 11.49,
+      "result_count": 2,
+      "response_sha256": "fc043c0cd17a007377c18310905e62f36cce656aa9f7c9f11e60cd6ea918ad9e",
+      "expected_hit": null,
+      "top_five": [
+        {
+          "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2",
+          "name": "DSP",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        },
+        {
+          "uuid": "f78f2366-c8db-5655-aef8-7bbe22c7f314",
+          "name": "DSP",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "filter",
+      "query": "Measurements",
+      "options": {
+        "registration": "registered",
+        "sort": "name"
+      },
+      "elapsed_ms": 9.38,
+      "result_count": 1,
+      "response_sha256": "9ae0c72fd31f2c03f97fb75663232a0462cf142ffb7b37f5c8a43e47f5a6943a",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+          "name": "Measurements",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "filter",
+      "query": "Measurements",
+      "options": {
+        "registration": "stdlib",
+        "sort": "name"
+      },
+      "elapsed_ms": 374.09,
+      "result_count": 0,
+      "response_sha256": "eace24f493c0927dd2161b506062627e90a875bff325e98617ae6a217c39ae7a",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "filter",
+      "query": "DSP.jl",
+      "options": {
+        "registration": "registered",
+        "sort": "name"
+      },
+      "elapsed_ms": 3.11,
+      "result_count": 1,
+      "response_sha256": "9dac14e2a412cbeff018c33fd5bf4a3b352f183315bcc5c38f380a1e7c4ffccc",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2",
+          "name": "DSP",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "filter",
+      "query": "DSP.jl",
+      "options": {
+        "registration": "registered",
+        "julia_version": "1.13.5",
+        "sort": "name"
+      },
+      "elapsed_ms": 4.94,
+      "result_count": 1,
+      "response_sha256": "4b8d47221b9463b1c7a4a23d132f9ef7b81c6a45fb4badf530a21ef59a571807",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2",
+          "name": "DSP",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "filter",
+      "query": "Arrow.jl",
+      "options": {
+        "registration": "registered",
+        "sort": "stars"
+      },
+      "elapsed_ms": 4.25,
+      "result_count": 1,
+      "response_sha256": "df0b122d125ec713d4fa20876000565c4695a8c5193ce9bc9a9c0eb7211414b0",
+      "expected_hit": true,
+      "top_five": [
+        {
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "name": "Arrow",
+          "match_reason": "Exact name",
+          "match_evidence": null
+        }
+      ]
+    },
+    {
+      "kind": "filter",
+      "query": "Arrow.jl",
+      "options": {
+        "registration": "stdlib",
+        "sort": "stars"
+      },
+      "elapsed_ms": 349.3,
+      "result_count": 0,
+      "response_sha256": "afcf5bbaa216fb7049af747e7701670f544f7ffc8f557d5fb90d165e80e331fd",
+      "expected_hit": null,
+      "top_five": []
+    },
+    {
+      "kind": "filter",
+      "query": "query Arrow table columns without loading the complete file",
+      "options": {
+        "registration": "stdlib",
+        "sort": "name"
+      },
+      "elapsed_ms": 174.16,
+      "result_count": 0,
+      "response_sha256": "208408e78945063158dcc862b8f641804193bce9f602949e8754064378bad93c",
+      "expected_hit": null,
+      "top_five": []
+    }
+  ]
+}

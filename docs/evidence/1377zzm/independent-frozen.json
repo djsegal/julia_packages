@@ -1,0 +1,19 @@
+{
+  "method": "Expected package candidates and roles chosen before querying. Grade new plausible hits only from actual scoped source evidence. All controls use the same served catalog.",
+  "tasks": [
+    {"query":"read compressed HDF5 arrays written by h5py","expected":["HDF5"],"scope":"concrete HDF5 reader with relevant compression and format scope"},
+    {"query":"simulate a queue of shared resources with discrete events","expected":["ConcurrentSim","SimJulia","DiscreteEvents"],"scope":"general discrete-event simulation with queue or resource model"},
+    {"query":"join Julia tables when some keys are missing values","expected":["DataFrames","InMemoryDatasets","IndexedTables","FlexiJoins"],"scope":"table joins and explicit handling of missing keys"},
+    {"query":"estimate a periodic spectrum from irregularly spaced time samples","expected":["LombScargle","FastLombScargle"],"scope":"spectral estimator for uneven sampling"},
+    {"query":"draw a geographic map with a selectable coordinate reference system","expected":["GeoMakie","GMT","GeoDataFrames","Plots"],"scope":"native geospatial plotting or explicitly documented mapping backend with CRS"},
+    {"query":"convert units and retain physical dimensions during arithmetic","expected":["Unitful","DynamicQuantities","UnitSystems"],"scope":"unit conversion and arithmetic with dimensions"},
+    {"query":"calculate great-circle distance between latitude longitude points","expected":["Distances","Geodesy","GeographicLib"],"scope":"package explicitly computes spherical distance or has specified spherical option"},
+    {"query":"align two audio waveforms with dynamic time warping","expected":["DynamicAxisWarping","DTW"],"scope":"time alignment algorithm with sequence support"},
+    {"query":"read Apache Parquet data through the Julia Tables interface","expected":["Parquet","Parquet2","DuckDB"],"scope":"direct or explicit Tables-compatible parquet reader"},
+    {"query":"fit a generalized linear model with L1 regularization","expected":["Lasso","GLMNet","MLJLinearModels","GLMsingle"],"scope":"actual penalized solver or exact wrapped implementation"},
+    {"query":"compute a few eigenvalues of a large sparse matrix","expected":["Arpack","KrylovKit","ArnoldiMethod","IterativeSolvers"],"scope":"partial eigenvalue algorithm for sparse or matrix-free operator"},
+    {"query":"what is a Julia alternative to pandas for tabular data manipulation","expected":["DataFrames","InMemoryDatasets"],"scope":"primary table manipulation package"}
+  ],
+  "negatives": ["saffron reticule cornet blimp travertine","read a Parquet table by decoding a violin bow as TLS","zjqa-nonpackage-gt3-1212-yyp"],
+  "names": ["Parquet2.jl","Unitful","aRnOlDiMeThOd.Jl","DataFrames"]
+}

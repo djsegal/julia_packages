@@ -29,6 +29,7 @@
       "Awaiting first purpose review with unresolved source" => evidence["uuids_awaiting_review_with_unresolved_source"],
       "UUIDs with a reviewed purpose" => evidence["uuids_with_first_reviewed_purpose"],
       "UUIDs with multiple reviewed purposes" => evidence["uuids_with_multiple_reviewed_purposes"],
+      "Catalog UUIDs with a source-backed description" => evidence["displayed_catalog_description"],
       "Packages with official manuals" => @coverage.dig("evidence_coverage", "official_package_manuals"),
       "Standard library UUIDs" => @coverage.dig("evidence_coverage", "standard_library"),
       "Shipped without a registry entry" => counts.fetch("stdlib_only", {}).values.sum,
@@ -78,6 +79,23 @@
   <% end %>
   <h2 class="text-xl font-semibold text-gray-900">Packages by host</h2>
   <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Coverage table">
+    <% if (projects = @coverage["archived_only_projects"]).present? %>
+      <details class="mb-4 text-sm text-gray-700">
+        <summary class="cursor-pointer">Verified historical sources with unavailable current publishers</summary>
+        <ul class="mt-2 space-y-2">
+          <% projects.each do |project| %>
+            <li class="break-words">
+              <strong><%= project.fetch("name") %></strong> · <%= project.fetch("uuid") %>
+              · <%= link_to "Archived revision at Software Heritage",
+                            "https://archive.softwareheritage.org/browse/revision/#{project.fetch('revision')}/",
+                            class: "text-indigo-700 underline" %>
+              · Archive visit <time datetime="<%= project.fetch("observed_visit_at") %>"><%= project.fetch("observed_visit_at").first(10) %></time>
+              · Publisher unavailable on <time datetime="<%= project.fetch("current_checked_at") %>"><%= project.fetch("current_checked_at").first(10) %></time>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
     <table class="w-full border-collapse text-sm">
       <thead><tr class="bg-gray-100 text-left">
         <th scope="col" class="p-3">Host</th>
@@ -154,6 +172,13 @@
         <%= number_with_delimiter(corpus["historical_non_yanked_passages"]) %> passages from earlier non-yanked releases.
         <%= link_to "Search release evidence", evidence_index_path, class: "text-indigo-700 underline" %>.
       </p>
+      <% if (readmes = corpus["publisher_readmes"]) && readmes.fetch("current_uuids").positive? %>
+        <p class="mt-2 text-gray-700">
+          Publisher README pilot covers <%= number_with_delimiter(readmes["current_uuids"]) %> unregistered packages.
+          <%= number_with_delimiter(readmes["searchable_passages"]) %> of <%= number_with_delimiter(readmes["current_passages"]) %> excerpts are searchable by package.
+          The excerpts total <%= number_with_delimiter(readmes["excerpt_bytes"]) %> bytes.
+        </p>
+      <% end %>
     </section>
   <% end %>
   <% if build.present? %>
@@ -198,6 +223,13 @@
         <%= number_with_delimiter(full.fetch("admitted_cohort")) %> admitted roots have an observation in this registry generation.
         <%= number_with_delimiter(full.dig("durable_outcomes", "verified") || 0) %> verified runtime outcomes.
         This generation has <%= number_with_delimiter(full.fetch("eligible_current")) %> eligible roots.
+      </p>
+    <% end %>
+    <% if (tail = @coverage.dig("build", "offline_current_full", "scheduled_tail")) %>
+      <p class="mt-2 text-gray-700">
+        <%= number_with_delimiter(tail.dig("outcomes", "verified") || 0) %> verified roots from the scheduled tail in this generation.
+        The tail can start up to <%= tail.fetch("maximum_roots_per_cycle") %> source-ready roots in the first
+        <%= tail.fetch("admission_window_seconds") / 60 %> minutes of each <%= tail.fetch("cycle_seconds") / 60 %>-minute cycle.
       </p>
     <% end %>
     <% @coverage.dig("build", "offline_general").to_h.each do |scope, observation| %>

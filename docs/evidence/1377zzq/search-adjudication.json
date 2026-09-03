@@ -1,0 +1,204 @@
+{
+  "catalog": "bf6a534fd16e9ade320313f502aeb6e78da2f0ef0f156cddefc48295627dd57b",
+  "observed_at": "2026-12-12T04:44:02.754343+00:00",
+  "records": [
+    {
+      "name": "BigFloatLinearAlgebra",
+      "uuid": "44d352a4-380e-4c6a-9c2a-31e5bfe329aa",
+      "grade": "related",
+      "judgment": "Describes pivoted QR and workspace reuse for solves without an explicit repeated LAPACK QR workspace recipe.",
+      "observed": [
+        "pre"
+      ],
+      "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+      "locator": "/evidence/95bbe7f78471d5436ac802a46204717b8a7b24a7cbf9ab0e62fc7aaeac576b42",
+      "path": "README.md",
+      "lines": [
+        41,
+        48
+      ],
+      "tree": "3c0a9a17baf56455dc832bd9125c01fb43f7886b",
+      "version": "0.2.2",
+      "archive_sha256": "906cce23ddddb5810304fb9cb49c7c3ac782eb4cd3db16d9a1dbec71c34e4bf0",
+      "blob": "ab709e9314f402f99c8eab5c3a5ac5fb0da32180",
+      "literal_span_sha256": "47e84a9a7d6ab56475d7c92d04962da76d2bece994e7b1273ab1b7146baa7c71"
+    },
+    {
+      "name": "CStarSurfaces",
+      "uuid": "42ef8a1c-faf6-41db-96e1-562c4470a736",
+      "grade": "direct",
+      "judgment": "Integer input and both transforms are explicit. The function mutates its input.",
+      "observed": [
+        "pre",
+        "live"
+      ],
+      "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+      "locator": "/evidence/dce9966eeb5ea3e722b7e1882af61004ba1b476fd24ab0c2e4089231e7788c7f",
+      "path": "src/snf.jl",
+      "lines": [
+        296,
+        304
+      ],
+      "tree": "abe9c814765b3f54300c6e058022d5156204c311",
+      "version": "1.0.0",
+      "archive_sha256": "ca0962f6502376749356ab8aee8efe72177bc45c8981b74c57e66f32942950d4",
+      "blob": "b0bd7d43ee29b4df5cef51a806133830aadeacad",
+      "literal_span_sha256": "47e3a83af041f98429bfdc6759938a9639b1c758aa6f19bdc1664e4e6fdcc0fb"
+    },
+    {
+      "name": "CompactLES",
+      "uuid": "b1f6c1e2-4a83-4c5f-9d2e-7c3a1e5b8f10",
+      "grade": "pointer",
+      "judgment": "Links to the MPI instructions without supplying the preference operation.",
+      "observed": [
+        "pre"
+      ],
+      "query": "configure the Julia MPI package to use the system installed MPI library",
+      "locator": "/evidence/18d743a5739d5d72251ab8bc040dda7daf96fdf1baa06785eadf174fc16a5a6e",
+      "path": "README.md",
+      "lines": [
+        116,
+        126
+      ],
+      "tree": "6cfe56bb91e6cc22adea7c63c6b97bc323dce142",
+      "version": "0.1.0",
+      "archive_sha256": "e91a6ca40f6415bc60077e1e0b3a75dac100212e0e89d51097489d18ecf590df",
+      "blob": "b32e40f3cfaae05e7865cfa7c2c5cceafbf5804d",
+      "literal_span_sha256": "6ebde1ffe8ee25ca8bf957141077dedd0640420f55174edea31dfd8b0df02a8c"
+    },
+    {
+      "name": "Geodesy",
+      "uuid": "0ef565a4-170c-5f04-8de2-149903a85f3d",
+      "grade": "direct",
+      "judgment": "Documents geodetic LLA input and ECEF using the explicit WGS84 datum.",
+      "observed": [
+        "pre",
+        "live"
+      ],
+      "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+      "locator": "/evidence/92f5efe35e7a132ed49d8a85b781aeb6d4d45c31c6bad0ba7f52f8d4f8eca079",
+      "path": "README.md",
+      "lines": [
+        17,
+        26
+      ],
+      "tree": "d48fa6a8d49350670b5ba409dbe2ddec791b4808",
+      "version": "1.2.0",
+      "archive_sha256": "5d0122ef6ccd955e10c4fea35cc1ec8f7731b93041fbe13cddda0bae9078a70a",
+      "blob": "f9ad27192bf207a5803df480ac525c4b708cc7c9",
+      "literal_span_sha256": "59fb4844d83fd67a76ff3ddf1ec3b4e773b8bfacc77610bb3831432833204337"
+    },
+    {
+      "name": "MatInt",
+      "uuid": "f23b31af-f0ea-4208-b2e0-bbfc29c446c9",
+      "grade": "direct",
+      "judgment": "Integer matrix input and both unimodular transforms are explicit.",
+      "observed": [
+        "pre",
+        "pre",
+        "live",
+        "live"
+      ],
+      "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+      "locator": "/evidence/8b818d880076fc0b02a996800cbf65104eda0ac0c34c7353150a5c0aeb397654",
+      "path": "src/MatInt.jl",
+      "lines": [
+        673,
+        694
+      ],
+      "tree": "32b091bd9cf942312a3f0e3b812ffeffb3f927b1",
+      "version": "0.1.4",
+      "archive_sha256": "79920435adee8d2475aad0d5459c994b34fedc36a62a0602eff2bf6c87e55efd",
+      "blob": "f76a1fe70210b962c7b7c2044dcc4eae63ae530f",
+      "literal_span_sha256": "f1c8cbceddec9cdc3abde4676c3c742430d6c5c0dfacea4ca6ef0026c135c712"
+    },
+    {
+      "name": "NormalForms",
+      "uuid": "109d20d8-9763-411c-9b60-7eb2a068657f",
+      "grade": "related",
+      "judgment": "The matching passage discusses Smith form internals and factors without a callable workflow.",
+      "observed": [
+        "pre",
+        "live"
+      ],
+      "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+      "locator": "/evidence/549b253f09b62ee4f3b3a40d38efca0ddbdf1529ba3d63405eb9a65a56ea0290",
+      "path": "docs/src/notes.md",
+      "lines": [
+        88,
+        93
+      ],
+      "tree": "59d7b19f8958acbeab3707479608b0217d7bb3f5",
+      "version": "0.1.11",
+      "archive_sha256": "a5263a4aec129c68cf85b6472bb811bf5bb4a204934bf755601f11763cd5c3ff",
+      "blob": "02a6b9d8201e14f89eeea570d6f2a7edda2ee550",
+      "literal_span_sha256": "09204d3d017303e0673195da975cd050afe67918287388f729f5fc0492cb48f7"
+    },
+    {
+      "name": "ROS",
+      "uuid": "a492bfac-16cc-4d50-a8b6-f03352b6b563",
+      "grade": "unrelated",
+      "judgment": "The requests concern ROS message types instead of Julia package-server logs.",
+      "observed": [
+        "pre",
+        "live"
+      ],
+      "query": "query julia package requests over time using package server logs",
+      "locator": "/evidence/6e2e3487fe0d8140f164200d0af696a4af3668cff553475d3d03d436d199eda1",
+      "path": "docs/src/features.md",
+      "lines": [
+        2,
+        32
+      ],
+      "tree": "b0d92e48f2e89057b06f073f009e6ef74742d4ba",
+      "version": "0.2.4",
+      "archive_sha256": "47b0aae63f09bc3618f411bb57aa0a0fe0e5da30a43b3f43633b3a932b7fc3ae",
+      "blob": "a5d27bda80ffb7d4209115ac56aed976f9d6bdb7",
+      "literal_span_sha256": "3523a621b51eddb1ecf92ea60f3dabb9eabc7d0bfab01682f1030931295397b0"
+    },
+    {
+      "name": "Sophon",
+      "uuid": "077df616-1c15-4d29-b519-7542a62df138",
+      "grade": "related",
+      "judgment": "Discusses neural network initialization without a unitary or orthogonal initializer.",
+      "observed": [
+        "pre",
+        "live"
+      ],
+      "query": "choose a unitary weight initializer for a neural network layer",
+      "locator": "/evidence/40ab16708f8990b091b8263f87e8eb7bff8f4f7670523f90f098689c2e9928a8",
+      "path": "docs/src/tutorials/discontinuous.md",
+      "lines": [
+        156,
+        156
+      ],
+      "tree": "3573dbd2a8e1eb433f71c7c6d604fbd1f3ea9817",
+      "version": "0.5.0",
+      "archive_sha256": "78f124d8dc75851ecc5cac4622a6ba4b7131101885c8a7266abde8be94a31a65",
+      "blob": "f0ce1a570664822597cf9461a9c3dd882fad6ebc",
+      "literal_span_sha256": "310c2a6d449be915411872e42e99bc5d1c29c8bbaff1a637c6d4870af66af6f3"
+    },
+    {
+      "name": "ZebraPuzzles",
+      "uuid": "ea4507f1-c7b4-4539-82f8-989db771b95d",
+      "grade": "opposite_direction",
+      "judgment": "Writes puzzle records as JSON Lines and does not document reading them into a Tables.jl table.",
+      "observed": [
+        "pre",
+        "live"
+      ],
+      "query": "read one JSON object per line and expose the records as a Julia table",
+      "locator": "/evidence/12c34ef11e2c000b8508438738597b9da1f8c6f1c29f13e8ebc7309081886a2b",
+      "path": "docs/src/reference.md",
+      "lines": [
+        62,
+        74
+      ],
+      "tree": "52a6b74da5d0b72b7cfa7a002d9fd78d8abe94bd",
+      "version": "0.4.2",
+      "archive_sha256": "9e4ed908cba0088b5f3ba9e39c3b89a56304c8720dcb54b85084b41436ee24ff",
+      "blob": "7df6978c0fccba5cdb478e38408fede4ff17d91b",
+      "literal_span_sha256": "4a7225f1abbca9e645ae092ec6d7d1c717542c920e8d6e1c5e7ced41c6f6d633"
+    }
+  ]
+}

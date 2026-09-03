@@ -23,15 +23,22 @@
     <% if @package.description.present? %>
       <p class="mt-3 max-w-3xl text-base text-gray-700"><%= @package.description %></p>
     <% end %>
+    <% action_style = "inline-flex min-h-11 items-center rounded-md border border-panel-boundary px-3 text-sm font-medium text-indigo-700 hover:bg-gray-50 focus-visible:outline-2" %>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <%= link_to(stdlib ? "Usage" : package_action, "#install", class: action_style) %>
+      <% if manual_url %>
+        <% manual = @package.catalog_metadata.fetch("documentation_evidence", []).find { |entry| entry["url"] == manual_url } %>
+        <%= link_to "Official manual", manual_url, id: "official-manual", class: action_style, title: manual&.fetch("version_context") %>
+      <% end %>
+    </div>
     <%= render "show_stats" %>
     <div class="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
-      <%= link_to "Repository", @package.repository_url, class: "font-medium text-indigo-700 underline" if @package.repository_url.present? && !stdlib %>
-      <% if stdlib %>
-        <%= link_to(stdlib["documentation"] == stdlib["source"] ? "Official source" : "Official manual",
-                    stdlib["documentation"], class: "font-medium text-indigo-700 underline") %>
-      <% else %>
-        <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 underline" if @package.website.present? %>
-        <% @package.catalog_metadata.fetch("documentation_evidence", []).each do |entry| %>
+      <%= link_to "Repository", @package.repository_url, class: "font-medium text-indigo-700 underline" if @package.repository_url.present? && !stdlib && @package.repository_url != manual_url %>
+      <% if stdlib && stdlib["documentation"] == stdlib["source"] %>
+        <%= link_to "Official source", stdlib["source"], class: "font-medium text-indigo-700 underline" %>
+      <% elsif !stdlib %>
+        <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 underline" if @package.website.present? && @package.website != manual_url %>
+        <% @package.catalog_metadata.fetch("documentation_evidence", []).reject { |entry| entry["url"] == manual_url }.each do |entry| %>
           <%= link_to entry["role"] == "manual" ? "Official manual" : "Documentation example", entry["url"],
                       class: "font-medium text-indigo-700 underline", title: entry["version_context"] %>
         <% end %>
@@ -52,16 +59,23 @@
       <% end %>
     </div>
 
-    <% sections = [[stdlib ? "Usage" : (@package.unresolved_source? ? "Source claims" : (source_only ? "Source" : "Install")), "install"]] %>
+    <% sections = [] %>
+    <% sections << ["Documentation evidence", "documentation-evidence"] if @package.catalog_metadata["documentation_evidence"].present? %>
+    <% if (migration = @package.catalog_metadata.fetch("source_history", []).find { |entry| entry["kind"] == "publisher_package_migration" }) %>
+      <% sections << [migration["relationship_scope"] ? "Publisher platform history" : "Publisher migration", "related-sources"] %>
+    <% end %>
     <% sections << ["Versions", "versions"] if @package.catalog_metadata.fetch("registrations", []).any? %>
     <% sections << ["Activity", "activity"] if visible_sections[:activity] %>
     <% sections << ["Upstream tests", "pkgeval"] if @package.catalog_metadata["pkgeval"] %>
+    <% sections << ["Publisher source tests", "publisher-source-tests"] if @package.catalog_metadata["publisher_source_tests"] %>
     <% sections << ["README", "readme"] if visible_sections[:readme] %>
     <% sections << ["Dependencies", "dependencies"] if visible_sections[:dependencies] %>
-    <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-x-5 gap-y-3 pb-4 text-sm">
-      <% sections.each do |label, id| %>
-        <%= link_to label, "##{id}", class: "font-medium text-indigo-700 hover:underline" %>
-      <% end %>
-    </nav>
+    <% if sections.any? %>
+      <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-x-5 gap-y-3 pb-4 text-sm">
+        <% sections.each do |label, id| %>
+          <%= link_to label, "##{id}", class: "font-medium text-indigo-700 hover:underline" %>
+        <% end %>
+      </nav>
+    <% end %>
   </div>
 </header>

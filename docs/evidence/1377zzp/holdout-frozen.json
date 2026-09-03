@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {"query":"estimate the dominant frequency of unevenly spaced observations","expected":["LombScargle"]},
+    {"query":"convert Markdown into structured Julia syntax nodes","expected":["CommonMark","Markdown"]},
+    {"query":"extract a confidence interval from a nonlinear fit","expected":["LsqFit","NonlinearSolve"]},
+    {"query":"route an incoming request by its URL path","expected":["HTTP","Oxygen","Genie"]},
+    {"query":"take an eigendecomposition of a symmetric tridiagonal matrix","expected":["LinearAlgebra","GenericLinearAlgebra"]},
+    {"query":"read geographic coordinates from GPS exchange format","expected":["GPX","GPXReader"]}
+  ],
+  "negatives":["zznoneqltyx"],
+  "names":[{"query":"CSV.jl","expected":["CSV"]},{"query":"Pluto.jl","expected":["Pluto"]}]
+}

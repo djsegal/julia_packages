@@ -1,0 +1,444 @@
+{
+  "cohort_sha256": "021a650907dac54bc52589e8158b2dc46f037f288deb7ebe6391fec0d43fecb7",
+  "packages": [
+    {
+      "name": "DSP",
+      "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2",
+      "tree": "dd73b345b24e52d7b57550b69113261ef2d79c92",
+      "version": "0.8.7",
+      "status": "checked",
+      "archive_sha256": "6277297c02872892ddeb0ca8a6306763abbe3a60c87e297534d18e93f0777fa0",
+      "source_files": 20,
+      "source_bytes": 343294,
+      "gains": {
+        "declaration": 40,
+        "paragraph": 53,
+        "example": 1
+      },
+      "losses": {
+        "declaration": 16
+      },
+      "before_seconds": 0.006986291060457006,
+      "after_seconds": 0.013404500990873203
+    },
+    {
+      "name": "Enzyme",
+      "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9",
+      "tree": "1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+      "version": "0.13.221",
+      "status": "checked",
+      "archive_sha256": "05679a398b18180fcc3ba65496c8d94c8e6292f05fa9aa1a5023f313538d1edb",
+      "source_files": 47,
+      "source_bytes": 1180709,
+      "gains": {
+        "paragraph": 57,
+        "declaration": 249,
+        "example": 34
+      },
+      "losses": {},
+      "before_seconds": 0.03484200217644684,
+      "after_seconds": 0.07398320795618929
+    },
+    {
+      "name": "QuantumInfo",
+      "uuid": "bedefb8d-ef00-5401-aa81-ae9c3f6f84cc",
+      "version": "0.2.0",
+      "tree": "c3dddfedd1a37d5c08924ff12b558fd111bff7b8",
+      "status": "checked",
+      "archive_sha256": "0587a5c9f8ef09ad8affc33dd3c413a03cb03f667a16624773c950a09dd46445",
+      "source_files": 4,
+      "source_bytes": 17081,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0003915000124834478,
+      "after_seconds": 0.0007532509916927665
+    },
+    {
+      "name": "LogStatFunctions",
+      "uuid": "1b3c2205-da69-4893-b2df-717075b12251",
+      "version": "2.3.0",
+      "tree": "66120316c3c0371803757d3b21f9a8bf1db80b0c",
+      "status": "checked",
+      "archive_sha256": "c637c535597b3c3ef35bf685fff19fa0f7e6b0078749d6e5e384da2fcecaab4c",
+      "source_files": 1,
+      "source_bytes": 3130,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.00012366598821245134,
+      "after_seconds": 0.00018429200281389058
+    },
+    {
+      "name": "ReplicateBE",
+      "uuid": "671d9d50-c343-11e9-1a9c-fdd992682823",
+      "version": "1.0.15",
+      "tree": "09f1c81ae2d0da4f737a833571d21c56441beec2",
+      "status": "checked",
+      "archive_sha256": "a639930d97334843857d98f3f42e74608eade66b538a8d0267b80ed027dbad74",
+      "source_files": 11,
+      "source_bytes": 82617,
+      "gains": {
+        "declaration": 6
+      },
+      "losses": {
+        "paragraph": 5,
+        "declaration": 27
+      },
+      "before_seconds": 0.0023630419455002993,
+      "after_seconds": 0.0037827909691259265
+    },
+    {
+      "name": "JutulDarcy",
+      "uuid": "82210473-ab04-4dce-b31b-11573c4f8e0a",
+      "version": "0.4.2",
+      "tree": "b5b6f94b8dd442000bfcc2301d64a091a40809a8",
+      "status": "checked",
+      "archive_sha256": "7b5545bb5ef103799e98f416edd20844afbbceb87116bdd52552b3bec59da074",
+      "source_files": 185,
+      "source_bytes": 1788228,
+      "gains": {
+        "declaration": 129,
+        "paragraph": 1
+      },
+      "losses": {},
+      "before_seconds": 0.04816232417942956,
+      "after_seconds": 0.09780791596858762
+    },
+    {
+      "name": "E4ST",
+      "uuid": "15c74807-6cb5-473c-8677-542c31c16277",
+      "version": "0.1.3",
+      "tree": "ea5965d9a301e0ac821c957765d7f07d0aa96398",
+      "status": "checked",
+      "archive_sha256": "2fe30a0eada1489ebf4ba15afe1b1edb7224cc33803bbe2d4a02e33a22f6b7a6",
+      "source_files": 52,
+      "source_bytes": 539897,
+      "gains": {
+        "declaration": 1
+      },
+      "losses": {},
+      "before_seconds": 0.01026107810321264,
+      "after_seconds": 0.022435204009525478
+    },
+    {
+      "name": "AnnealingAPI",
+      "uuid": "ea73c536-af4e-4c29-9508-d79bc79c0161",
+      "version": "0.3.0",
+      "tree": "813402039d9defe00a9a6baa4d53e360bcf522e5",
+      "status": "checked",
+      "archive_sha256": "722092a0dd94f12ebea216703fdca5f6c6385d57788de256f4721307424d238b",
+      "source_files": 3,
+      "source_bytes": 3720,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.00013049898552708328,
+      "after_seconds": 0.00018716597696766257
+    },
+    {
+      "name": "SampledSignals",
+      "uuid": "bd7594eb-a658-542f-9e75-4c4d8908c167",
+      "version": "2.1.5",
+      "tree": "4ae5809332457256d41e504c46a7c61ae50b1037",
+      "status": "checked",
+      "archive_sha256": "a507612b1ef762f2e49adcc3d16bc55a01fb908636e4012a7c4a33332e478430",
+      "source_files": 6,
+      "source_bytes": 40799,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0008178329735528678,
+      "after_seconds": 0.0016922100039664656
+    },
+    {
+      "name": "Scheduling",
+      "uuid": "3046eef8-5348-48c9-b840-6c15f76662f3",
+      "version": "0.2.2",
+      "tree": "ae40e560edb9cdc02f81e433f4c099afb303b17f",
+      "status": "checked",
+      "archive_sha256": "5934cbdeceee495254c69b0cd3a16c597a6439b4cc0e65dc2b22a314890a975e",
+      "source_files": 22,
+      "source_bytes": 102861,
+      "gains": {
+        "paragraph": 3,
+        "declaration": 4,
+        "example": 1
+      },
+      "losses": {},
+      "before_seconds": 0.0029037099156994373,
+      "after_seconds": 0.005554583069169894
+    },
+    {
+      "name": "GaussianSplatting",
+      "uuid": "991e6b22-92f0-46ac-8b70-8a93e7beee5d",
+      "version": "2.0.0",
+      "tree": "4d6af3bdf295b6c04a62a39601ec80bd52176771",
+      "status": "checked",
+      "archive_sha256": "0ac028a3953136082ee024ece843b4ebaf660531996be0aaeb0c20118c6e83ea",
+      "source_files": 33,
+      "source_bytes": 369834,
+      "gains": {
+        "declaration": 13,
+        "paragraph": 4
+      },
+      "losses": {},
+      "before_seconds": 0.008257832960225642,
+      "after_seconds": 0.016779122030129656
+    },
+    {
+      "name": "RNAstructure",
+      "uuid": "daac0927-178b-45a3-8088-242e3d097d58",
+      "version": "0.6.5",
+      "tree": "ad9954eb557d5f5dad693edd0c1a7e9e52df16ae",
+      "status": "checked",
+      "archive_sha256": "be662a150504def0882f61cecdb2fdef2573b86d7c63ee9fe7ba3d755009e670",
+      "source_files": 6,
+      "source_bytes": 44582,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0011217499850317836,
+      "after_seconds": 0.0021378759993240237
+    },
+    {
+      "name": "EpochFolding",
+      "uuid": "d59dda0b-512f-44d1-9007-ebd7d520ecca",
+      "version": "0.0.1",
+      "tree": "eb183aae9a2adab3c75c5ef5ff59733d894de324",
+      "status": "checked",
+      "archive_sha256": "60d5dde4f0fcd77d579c691e04d6409c48f9ec049bff01af6132d9e9278e7b31",
+      "source_files": 1,
+      "source_bytes": 2996,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.00017487499280832708,
+      "after_seconds": 0.0002622499887365848
+    },
+    {
+      "name": "Makie",
+      "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+      "version": "0.24.17",
+      "tree": "8ff1cd11162828e9f517e32d83b49d2af63391c6",
+      "status": "checked",
+      "archive_sha256": "686d03975290f2788283ec694f0e44b155f65e1547f79909d4000794c430753a",
+      "source_files": 150,
+      "source_bytes": 2056439,
+      "gains": {
+        "declaration": 182,
+        "paragraph": 15
+      },
+      "losses": {
+        "declaration": 7,
+        "paragraph": 1
+      },
+      "before_seconds": 0.04455950696137734,
+      "after_seconds": 0.09419588002492674
+    },
+    {
+      "name": "FEniCS",
+      "uuid": "186dfeec-b415-5c13-8e76-5fbf19f56f9b",
+      "version": "1.5.0",
+      "tree": "a9838af0c5a470886a2eb4b620fc369877d064f9",
+      "status": "checked",
+      "archive_sha256": "b1853bb3e62388d8167c5a9a95d6de24462f605049a3e23526eab3d6dea638e7",
+      "source_files": 9,
+      "source_bytes": 79755,
+      "gains": {
+        "declaration": 12,
+        "export": 5,
+        "paragraph": 4,
+        "example": 2
+      },
+      "losses": {},
+      "before_seconds": 0.0016680840053595603,
+      "after_seconds": 0.003166248061461374
+    },
+    {
+      "name": "MultifractalTools",
+      "uuid": "d4a7d00b-0e68-4c54-830d-611b26b28009",
+      "version": "1.0.1",
+      "tree": "83e852f4f61ccedaee6887df27a17f81ccb8fd15",
+      "status": "checked",
+      "archive_sha256": "bb1f5a0eb823e5e3d604e8386b698c91bb9c02f467fc99131fcfb8f81fda22af",
+      "source_files": 1,
+      "source_bytes": 14377,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0005047080048825592,
+      "after_seconds": 0.0007136669883038849
+    },
+    {
+      "name": "Omniscape",
+      "uuid": "a38d70fc-99f5-11e9-1e3d-cbca093024c3",
+      "version": "0.6.5",
+      "tree": "4cd74b5809c6294456d1a1fa11fbf8f081fb7783",
+      "status": "checked",
+      "archive_sha256": "46c5ccb27646d6970a3431e85c1933226f91a24cfe23d81417eff42e61ea25ad",
+      "source_files": 8,
+      "source_bytes": 62362,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0017304169887211174,
+      "after_seconds": 0.0035316640278324485
+    },
+    {
+      "name": "HighLevelTypes",
+      "uuid": "66835562-f1c4-5586-a145-e564a3963a4b",
+      "version": "0.0.2",
+      "tree": "b6d30b8a0661f6e65bb70c9c81fd094ffc0d4ce8",
+      "status": "held_project_identity"
+    },
+    {
+      "name": "Cyclotomics",
+      "uuid": "da8f5974-afbb-4dc8-91d8-516d5257c83b",
+      "version": "0.3.2",
+      "tree": "dc2e5fd64c188399434e83fa5c10c6fa4eff962a",
+      "status": "checked",
+      "archive_sha256": "de6e3cc261d88a873d3041830178ff4aafff6cb67740f0bc930fa6411424e0b1",
+      "source_files": 8,
+      "source_bytes": 31061,
+      "gains": {
+        "declaration": 1
+      },
+      "losses": {},
+      "before_seconds": 0.0008754589944146574,
+      "after_seconds": 0.0016712509386707097
+    },
+    {
+      "name": "AdventOfCode",
+      "uuid": "7ef4cfdd-3fec-4d8b-b242-bcc5161d01d5",
+      "version": "1.3.1",
+      "tree": "ea26f3518b586b2a625a33dbd5977c1ba4e37648",
+      "status": "checked",
+      "archive_sha256": "d33bde2c29474e1dbf3c8589807f0d0f5bf7bf4ad850becec4db43e56625ddf3",
+      "source_files": 1,
+      "source_bytes": 3372,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0001168329908978194,
+      "after_seconds": 0.00019658301607705653
+    },
+    {
+      "name": "Mill",
+      "uuid": "1d0525e4-8992-11e8-313c-e310e1f6ddea",
+      "version": "2.12.2",
+      "tree": "acaa0eea6b3750cff6790c1f7296a25e2cb17b56",
+      "status": "checked",
+      "archive_sha256": "055ce72baaf9ab5ec86cf2fb4d7047bacdc0734c013029f923d1c4b6f2878311",
+      "source_files": 35,
+      "source_bytes": 150724,
+      "gains": {
+        "declaration": 10
+      },
+      "losses": {},
+      "before_seconds": 0.0035197089018765837,
+      "after_seconds": 0.0063727870874572545
+    },
+    {
+      "name": "JuliaScript",
+      "uuid": "eac5aaee-ac7f-40cd-ab88-b72e0a6c4bd0",
+      "version": "0.1.0",
+      "tree": "4617fd4ab150c2c3cec61f4c7db6e31eb4319f6a",
+      "status": "checked",
+      "archive_sha256": "89315ba6895ec54880d831b3b4642e40117fe4eeab718ea245c0329bcdd21e1d",
+      "source_files": 3,
+      "source_bytes": 10383,
+      "gains": {
+        "declaration": 1
+      },
+      "losses": {
+        "declaration": 2
+      },
+      "before_seconds": 0.0002736249880399555,
+      "after_seconds": 0.0005044159479439259
+    },
+    {
+      "name": "AxisKeys",
+      "uuid": "94b1ba4f-4ee9-5380-92f1-94cde586c3c5",
+      "version": "0.2.17",
+      "tree": "74f4672d77b0a98c808880a556768fe2ccf99b13",
+      "status": "checked",
+      "archive_sha256": "e7addb11958ab55790d57191fae7bdc2e59fe8eaf2699ac7b2effe54f2a04f26",
+      "source_files": 11,
+      "source_bytes": 77306,
+      "gains": {
+        "declaration": 55,
+        "paragraph": 5,
+        "example": 1
+      },
+      "losses": {
+        "declaration": 2
+      },
+      "before_seconds": 0.0014529999461956322,
+      "after_seconds": 0.0031253329652827233
+    },
+    {
+      "name": "DDEProblemLibrary",
+      "uuid": "f42792ee-6ffc-4e2a-ae83-8ee2f22de800",
+      "version": "0.1.10",
+      "tree": "a21d141cd53f98b7f9758ce091eb2df0e137f6ec",
+      "status": "checked",
+      "archive_sha256": "3208b30109f2285847fa23093527cde0ec4495d7d0ac5b5cd626bce8a000d14e",
+      "source_files": 5,
+      "source_bytes": 54860,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.001165499008493498,
+      "after_seconds": 0.0024568750231992453
+    },
+    {
+      "name": "QuantumToolboxVisual",
+      "uuid": "f2591f1c-fdd7-47fd-9d44-967f3caec145",
+      "version": "0.3.0",
+      "tree": "e41213bbbce20cd1eaa674caa688f45c28aec18d",
+      "status": "checked",
+      "archive_sha256": "9eaedd1ea73c723a567c3e40fbd5f4f295fc4fced3edc661c3f53d8a50f46bde",
+      "source_files": 7,
+      "source_bytes": 38244,
+      "gains": {},
+      "losses": {
+        "declaration": 2
+      },
+      "before_seconds": 0.0007227500027511269,
+      "after_seconds": 0.0012674990284722298
+    },
+    {
+      "name": "PiTelemetry",
+      "uuid": "ffbdd6f8-e0e2-4a7e-9036-3383cf8e3f07",
+      "version": "0.3.0",
+      "tree": "654e4da0b567a0d54a03d5e25b3c55b3cd60312f",
+      "status": "checked",
+      "archive_sha256": "8d3d1948f571723cb7a8ffd708be4334cce5d11ba8b2a0200c75820784c3d20e",
+      "source_files": 1,
+      "source_bytes": 27415,
+      "gains": {},
+      "losses": {},
+      "before_seconds": 0.0007102499948814511,
+      "after_seconds": 0.0013578750076703727
+    }
+  ],
+  "namespace_proofs": [
+    {
+      "name": "DSP",
+      "namespace": "DSP.Util",
+      "entry": "src/DSP.jl",
+      "entry_blob": "f92ac10d4dd5fd33d80cdd916f950d124f3d7636",
+      "proof": {
+        "1": "module DSP",
+        "16": "include(\"util.jl\")",
+        "26": "@reexport using .Util, .Windows, .Periodograms, .Filters, .LPC, .Unwrap, .Estimation"
+      },
+      "implementation": "src/util.jl",
+      "implementation_blob": "0be7ae85ebb8e68a3d331bdf9a99bbb2f44e1f3b"
+    },
+    {
+      "name": "Enzyme",
+      "namespace": "Enzyme",
+      "entry": "src/Enzyme.jl",
+      "entry_blob": "e63c8813942881bc240aed5be25aa7b30d1066d0",
+      "proof": {
+        "1": "module Enzyme",
+        "114": "export jacobian, gradient, gradient!, hvp, hvp!, hvp_and_gradient!",
+        "1631": "include(\"sugar.jl\")"
+      },
+      "implementation": "src/sugar.jl",
+      "implementation_blob": "2586b6ef750ff910b3217d5257bedaa825701fbd"
+    }
+  ]
+}

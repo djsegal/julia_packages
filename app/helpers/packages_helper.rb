@@ -11,6 +11,14 @@ module PackagesHelper
     html = Nokogiri::HTML.fragment(package.readme.html.to_s)
     html.css("script, style, iframe, object").remove
     html.css("img:not([alt])").each { |image| image["alt"] = "" }
+    normalize_readme_anchors(html)
+    levels = []
+    html.css("h1, h2, h3, h4, h5, h6").each do |heading|
+      original = heading.name.delete_prefix("h").to_i
+      levels.pop while levels.last && levels.last >= original
+      levels << original
+      heading.name = "h#{[levels.size + 2, 6].min}"
+    end
     html.css("a[href]").each do |link|
       next if link.text.strip.present? || link["aria-label"].present? || link["title"].present? ||
         link.css("img[alt]").any? { |image| image["alt"].present? }
@@ -68,9 +76,41 @@ module PackagesHelper
 
   private
 
+  def normalize_readme_anchors(html)
+    headings = %w[h1 h2 h3 h4 h5 h6]
+    original_ids = html.css(headings.map { |tag| "#{tag}[id]" }.join(",")).map { |node| [node, node["id"]] }
+    html.css("[id], a[name]").each do |node|
+      node.remove_attribute("id")
+      node.remove_attribute("name") if node.name == "a"
+    end
+    targets = {}
+    add_target = lambda do |heading, fragment|
+      next unless heading && fragment.valid_encoding? && fragment.bytesize <= 200 &&
+        fragment.match?(/\A[\p{L}\p{M}\p{N}_-]+\z/) && !targets.key?(fragment)
+
+      heading["id"] ||= "package-readme-#{fragment}"
+      targets[fragment] = "##{heading["id"]}"
+    end
+    original_ids.each { |heading, id| add_target.call(heading, id) }
+    html.css('a.anchor[href^="#"]').each do |link|
+      next if link.text.strip.present? || link.at_css("img")
+
+      heading = link.ancestors.find { |node| headings.include?(node.name) }
+      heading ||= link.previous_element if headings.include?(link.previous_element&.name)
+      next unless heading
+
+      add_target.call(heading, URI::DEFAULT_PARSER.unescape(link["href"].delete_prefix("#")))
+      link.remove
+    end
+    html.css('a[href^="#"]').each do |link|
+      fragment = URI::DEFAULT_PARSER.unescape(link["href"].delete_prefix("#"))
+      link["href"] = targets[fragment] if targets.key?(fragment)
+    end
+  end
+
   def sanitize_readme(html)
     sanitizer = ActionView::Base.safe_list_sanitizer.class
     sanitize(html.to_html, tags: sanitizer.allowed_tags.to_a + README_TABLE_TAGS,
-             attributes: sanitizer.allowed_attributes.to_a + %w[scope colspan rowspan])
+             attributes: sanitizer.allowed_attributes.to_a + %w[scope colspan rowspan id aria-label])
   end
 end

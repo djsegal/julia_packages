@@ -1,10 +1,10 @@
 <% content_for :page_title, "Compare Julia packages" %>
 <main class="mx-auto max-w-5xl px-4 py-8 sm:px-8">
-  <nav class="mb-6 flex gap-4 text-sm text-indigo-700">
+  <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-indigo-700">
     <%= link_to "JuliaPackages", root_path, class: "underline" %>
     <%= link_to "Packages", packages_path, class: "underline" %>
     <% if @comparison_topic %>
-      <% topic_filters = params.permit(:sort, :order, :search, :s, :since, :min_stars, :registration, :depth, :page).to_h %>
+      <% topic_filters = package_navigation_params.except("topic", "depender", "dependee").merge("page" => params[:page]).compact %>
       <%= link_to @comparison_topic.name, cat_path(@comparison_topic, **topic_filters.symbolize_keys), class: "underline" %>
     <% end %>
   </nav>

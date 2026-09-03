@@ -105,6 +105,43 @@ class CatalogReadmeTest < ActiveSupport::TestCase
     assert package.readme.reload.is_empty?
   end
 
+  test "catalog import supersedes publisher text with trailing whitespace" do
+    package = packages(:one)
+    repository = "https://github.com/owner/example"
+    package.update!(repository_url: repository, description: "Exact old summary ")
+    evidence = { "supersedes" => "Exact old summary", "excerpt" => "Reviewed package role" }
+    record = { "uuid" => package.uuid, "name" => package.name, "registrations" => [],
+               "repository" => repository, "description_evidence" => evidence }
+
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "catalog.jsonl")
+      File.write(path, JSON.generate(record) + "\n")
+      CatalogImport.new(registry_path: path, legacy_path: File.join(dir, "absent.csv")).call
+    end
+
+    assert_equal evidence, package.reload.catalog_metadata["description_evidence"]
+    assert_equal "Reviewed package role", package.description
+  end
+
+  test "catalog import retains source tests and earlier description review states" do
+    package = packages(:one)
+    review = { "state" => "earlier_release_only", "selected_version" => "2.0.0" }
+    tests = { "scope" => "verified_publisher_source_named_load_and_files",
+              "runtimes" => { "1.13.5" => { "named_load" => "verified" } } }
+    record = { "uuid" => package.uuid, "name" => package.name, "registrations" => [],
+               "repository" => "https://codeberg.org/owner/example", "description_review_status" => review,
+               "publisher_source_tests" => tests }
+
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "catalog.jsonl")
+      File.write(path, JSON.generate(record) + "\n")
+      CatalogImport.new(registry_path: path, legacy_path: File.join(dir, "absent.csv")).call
+    end
+
+    assert_equal tests, package.reload.catalog_metadata["publisher_source_tests"]
+    assert_equal review, package.catalog_metadata["description_review_status"]
+  end
+
   test "ordinary README rebuild restores checked lexical text once and honors conflicts and empty blobs" do
     Rails.application.load_tasks unless Rake::Task.task_defined?("custom_seed:catalog_readmes")
     task = Rake::Task["custom_seed:catalog_readmes"]

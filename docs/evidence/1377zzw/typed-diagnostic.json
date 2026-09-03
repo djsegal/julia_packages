@@ -1,0 +1,270 @@
+{
+  "catalog": "b34118339d5394bd65b02b800a167204733cdedc0c8ddc3559c1ff01133e636e",
+  "julia": [
+    {
+      "package": "LinearAlgebra",
+      "query": "LinearAlgebra.mul!",
+      "mode": "qualified",
+      "count": 20,
+      "top": [
+        {
+          "name": "cuSPARSE",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/interfaces.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "InvariantMeasures",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/GenericAssembler.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "MarkovModels",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/linalg.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "NKRoots",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/jacobian.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "AcceleratedDCTs",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/dct_batch.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "PauliOperators",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/type_PauliSum.jl",
+          "role": "qualified_method_declaration"
+        }
+      ],
+      "elapsed_ms": 504.144
+    },
+    {
+      "package": "LinearAlgebra",
+      "query": "LinearAlgebra.mul!(C::AbstractMatrix, A::AbstractMatrix, B::AbstractMatrix)",
+      "mode": "typed_call",
+      "count": 20,
+      "top": [
+        {
+          "name": "FactoredMatrices",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/mul.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "FactoredMatrices",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/mul.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "FactoredMatrices",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/mul.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "StandardPacked",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/linalg.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "FactoredMatrices",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/mul.jl",
+          "role": "qualified_method_declaration"
+        },
+        {
+          "name": "FactoredMatrices",
+          "symbol": "LinearAlgebra.mul!",
+          "path": "src/mul.jl",
+          "role": "qualified_method_declaration"
+        }
+      ],
+      "elapsed_ms": 74.119
+    },
+    {
+      "package": "DataFrames",
+      "query": "DataFrames.groupby",
+      "mode": "qualified",
+      "count": 1,
+      "top": [
+        {
+          "name": "DataFrames",
+          "symbol": "groupby",
+          "path": "src/groupeddataframe/groupeddataframe.jl",
+          "role": "declaration"
+        }
+      ],
+      "elapsed_ms": 25.921
+    },
+    {
+      "package": "DataFrames",
+      "query": "DataFrames.groupby(df::AbstractDataFrame, cols; skipmissing=true)",
+      "mode": "typed_call",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 56.494
+    },
+    {
+      "package": "Arrow",
+      "query": "Arrow.Table",
+      "mode": "qualified",
+      "count": 6,
+      "top": [
+        {
+          "name": "Arrow",
+          "symbol": "Table",
+          "path": "src/table.jl",
+          "role": "declaration"
+        },
+        {
+          "name": "Arrow",
+          "symbol": "Table",
+          "path": "src/table.jl",
+          "role": "declaration"
+        },
+        {
+          "name": "Arrow",
+          "symbol": "Table",
+          "path": "src/table.jl",
+          "role": "declaration"
+        },
+        {
+          "name": "Arrow",
+          "symbol": "Table",
+          "path": "src/table.jl",
+          "role": "declaration"
+        },
+        {
+          "name": "Arrow",
+          "symbol": "Table",
+          "path": "src/table.jl",
+          "role": "declaration"
+        },
+        {
+          "name": "Arrow",
+          "symbol": "Table",
+          "path": "src/FlatBuffers/table.jl",
+          "role": "declaration"
+        }
+      ],
+      "elapsed_ms": 25.124
+    },
+    {
+      "package": "Arrow",
+      "query": "Arrow.Table(path::String)",
+      "mode": "typed_call",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 31.936
+    },
+    {
+      "package": "ImageMorphology",
+      "query": "ImageMorphology.label_components",
+      "mode": "qualified",
+      "count": 1,
+      "top": [
+        {
+          "name": "ImageMorphology",
+          "symbol": "label_components",
+          "path": "src/connected.jl",
+          "role": "declaration"
+        }
+      ],
+      "elapsed_ms": 25.531
+    },
+    {
+      "package": "ImageMorphology",
+      "query": "ImageMorphology.label_components(A::AbstractArray, se)",
+      "mode": "typed_call",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 20.738
+    },
+    {
+      "package": "ArchGDAL",
+      "query": "ArchGDAL.getgeotransform",
+      "mode": "qualified",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 34.275
+    },
+    {
+      "package": "ArchGDAL",
+      "query": "ArchGDAL.getgeotransform(dataset::AbstractDataset)",
+      "mode": "typed_call",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 22.036
+    },
+    {
+      "package": "HTTP",
+      "query": "HTTP.Multipart",
+      "mode": "qualified",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 20.43
+    },
+    {
+      "package": "HTTP",
+      "query": "HTTP.Multipart(filename::String, data::IO, contenttype::String)",
+      "mode": "typed_call",
+      "count": 0,
+      "top": [],
+      "elapsed_ms": 21.54
+    }
+  ],
+  "hoogle": [
+    {
+      "query": "(a -> b) -> [a] -> [b] +base",
+      "elapsed_ms": 1317.375,
+      "items": [
+        {
+          "package": "base",
+          "module": "Prelude",
+          "identity": "https://hackage.haskell.org/package/base/docs/Prelude.html#v:map"
+        },
+        {
+          "package": "base",
+          "module": "Data.List",
+          "identity": "https://hackage.haskell.org/package/base/docs/Data-List.html#v:map"
+        },
+        {
+          "package": "base",
+          "module": "GHC.Base",
+          "identity": "https://hackage.haskell.org/package/base/docs/GHC-Base.html#v:map"
+        }
+      ]
+    },
+    {
+      "query": "(a -> b) -> [a] -> [b] -base",
+      "elapsed_ms": 1386.583,
+      "items": [
+        {
+          "package": "ghc",
+          "module": "GHC.Prelude.Basic",
+          "identity": "https://hackage.haskell.org/package/ghc/docs/GHC-Prelude-Basic.html#v:map"
+        },
+        {
+          "package": "ghc",
+          "module": "GHC.Utils.Misc",
+          "identity": "https://hackage.haskell.org/package/ghc/docs/GHC-Utils-Misc.html#v:strictMap"
+        },
+        {
+          "package": "base-compat",
+          "module": "Prelude.Compat",
+          "identity": "https://hackage.haskell.org/package/base-compat/docs/Prelude-Compat.html#v:map"
+        }
+      ]
+    }
+  ]
+}

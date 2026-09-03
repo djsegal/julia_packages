@@ -9,6 +9,7 @@
       <% if observation["status"] == "verified_exact_tree" %>
         <% label = { "verified_bare_mirror" => "Verified local mirror tree",
                      "verified_alternate_bare_mirror" => "Verified alternate publisher mirror",
+                     "verified_publisher_release_tag" => "Verified publisher release tree",
                      "assembled_public_git_objects" => "Public Git tree used to assemble the local archive",
                      "verified_software_heritage_directory" => "Verified Software Heritage directory",
                      "verified_public_archive" => "Verified package-server archive" }.fetch(observation["acquisition"], "Verified cached source archive") %>
@@ -16,8 +17,11 @@
                        observation["source"], class: "text-indigo-700 underline" %> ·
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
         <p class="mt-1 break-all">Source archive SHA-256 <code><%= observation["archive_sha256"] %></code></p>
-        <% if observation["acquisition"] == "verified_alternate_bare_mirror" %>
+        <% if observation["acquisition"].in?(%w[verified_alternate_bare_mirror verified_publisher_release_tag]) %>
           <p class="mt-1 break-all">Publisher revision <code><%= observation.dig("publisher_scope", "revision") %></code></p>
+        <% end %>
+        <% if observation["acquisition"] == "verified_publisher_release_tag" %>
+          <p class="mt-1 break-all">Repository tag <code><%= observation.dig("publisher_scope", "tag") %></code> · Shallow source archive</p>
         <% end %>
         <% if observation["swhid"] %>
           <p class="mt-1 break-all">Software Heritage ID <code><%= observation["swhid"] %></code></p>

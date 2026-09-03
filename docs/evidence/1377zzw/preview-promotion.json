@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-12-12T08:28:58.958131+00:00",
+  "locks": [
+    "maintenance/refresh-acquisition.lock",
+    "build-census/census.lock",
+    "maintenance/refresh.lock"
+  ],
+  "previous": "98d24f025a287d5c0056e4befddd79ea40db271c",
+  "candidate": "0d9c5e02e704bb4d1222b34f4cc87add68ab230c",
+  "sandia_free_bytes": 311140634624,
+  "julia_count": 0,
+  "immutable_reads_seconds": 0.025,
+  "before": {
+    "listener": "8727",
+    "catalog": "2db70b0a631c84fc2f7e13d51d01f8083c023c27ee4bc9edc3904a1d1c303645",
+    "coverage_sha256": "9afc0b055143b1a90978d8d458c6fd2ff26fdc20ffc4437d7dd43dec4c4d5b64",
+    "passage_sha256": "dea2f489d856c8a360beadf5d5ad636bf117ed90eb303ad68b0c37eab5ba4a4a",
+    "assets": {
+      "tailwind-df0b8a382f3194f7e3b3d464c1037e60144233fa13c665fceea5f4ef26c1e0bf.css": "66f5ed055de172b537b44e96ea77f6524c1c8f7c4dcc36818f1435c29d4772f7",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "probes": [
+    {
+      "seconds": 0.0,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.261,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.519,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.779,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.04,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.3,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.56,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.82,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 3.022,
+      "result": "ready"
+    }
+  ],
+  "result": "promoted",
+  "live": {
+    "listener": "21965",
+    "catalog": "2db70b0a631c84fc2f7e13d51d01f8083c023c27ee4bc9edc3904a1d1c303645",
+    "coverage_sha256": "9afc0b055143b1a90978d8d458c6fd2ff26fdc20ffc4437d7dd43dec4c4d5b64",
+    "passage_sha256": "dea2f489d856c8a360beadf5d5ad636bf117ed90eb303ad68b0c37eab5ba4a4a",
+    "assets": {
+      "tailwind-f8f6ed2f1ddda7fcb9c5560a3570b27eaefda962ef7917cea12ddd3ddae8318a.css": "dc273a9e11c6ffacfa38c5634c6686ce8e8c3ccc4075afec2d4652b582b31e12",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "elapsed_seconds": 4.54
+}

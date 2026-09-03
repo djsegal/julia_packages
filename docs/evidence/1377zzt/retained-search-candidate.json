@@ -1,0 +1,475 @@
+{
+  "catalog": "d82d79aab9048611ad7501cf99a9ee826468a820a6dcb0d9d8d269d914555537",
+  "fresh_controls": [
+    {
+      "path": "/api/v1/search",
+      "query": "Build a 1D histogram with observation weights and nonuniform bin edges",
+      "top": [
+        "FHist",
+        "StatsBase"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "FHist",
+        "StatsBase"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Build a 1D histogram with observation weights and nonuniform bin edges",
+      "top": [
+        "FHist",
+        "StatsBase"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "FHist",
+        "StatsBase"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Read JSON Lines as Tables.jl",
+      "top": [
+        "JSONLines",
+        "JSONTables",
+        "DataExtractor",
+        "SeqQC",
+        "TrimF1"
+      ],
+      "indexed": 20,
+      "reviewed": [
+        "JSONLines",
+        "JSONTables"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Read JSON Lines as Tables.jl",
+      "top": [
+        "JSONLines",
+        "JSONTables"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "JSONLines",
+        "JSONTables"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Check host CPU SIMD features at runtime",
+      "top": [
+        "CpuId",
+        "HostCPUFeatures"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "CpuId",
+        "HostCPUFeatures"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Check host CPU SIMD features at runtime",
+      "top": [
+        "CpuId",
+        "HostCPUFeatures"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "CpuId",
+        "HostCPUFeatures"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Find the Smith normal form for an integer matrix with left and right transformation matrices",
+      "top": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ],
+      "indexed": 5,
+      "reviewed": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Find the Smith normal form for an integer matrix with left and right transformation matrices",
+      "top": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ],
+      "indexed": 5,
+      "reviewed": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Fit a weighted 1D histogram with explicit bin edges on a GPU",
+      "top": [
+        "Batsrus",
+        "FHist",
+        "AShareCostDistributions",
+        "BroadLineRegions",
+        "HybridPlasmaPIC"
+      ],
+      "indexed": 5,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Fit a weighted 1D histogram with explicit bin edges on a GPU",
+      "top": [
+        "Batsrus",
+        "FHist",
+        "AShareCostDistributions",
+        "FHist",
+        "BroadLineRegions"
+      ],
+      "indexed": 5,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Read JSON Lines as Tables.jl without allocations",
+      "top": [
+        "Parquet2",
+        "ReactantServerClient",
+        "BufferIO",
+        "Arrow",
+        "MRITwixTools"
+      ],
+      "indexed": 17,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Read JSON Lines as Tables.jl without allocations",
+      "top": [
+        "Parquet2",
+        "ReactantServerClient",
+        "BufferIO",
+        "Arrow",
+        "Arrow"
+      ],
+      "indexed": 20,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Compare FHist and StatsBase for weighted histogram bin edges",
+      "top": [
+        "StatsBase",
+        "Cutaway"
+      ],
+      "indexed": 2,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Compare FHist and StatsBase for weighted histogram bin edges",
+      "top": [
+        "StatsBase",
+        "Cutaway"
+      ],
+      "indexed": 2,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Can I exactly reconstruct the original samples from histogram counts alone?",
+      "top": [],
+      "indexed": 0,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Can I exactly reconstruct the original samples from histogram counts alone?",
+      "top": [],
+      "indexed": 0,
+      "reviewed": []
+    }
+  ],
+  "shallow": [
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "Arrow.jl",
+        "depth": "shallow"
+      },
+      "sha256": "5044a10eb935de2be17c1430045af295b0e13ff6352116e73347a78f87d79bf2"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "DataFram",
+        "depth": "shallow"
+      },
+      "sha256": "dd4e88f9752126131eb5ea4589d66a9ac2bc8677ee009ffe4f9a33b5f30d55d9"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "LombScargl",
+        "depth": "shallow"
+      },
+      "sha256": "39027c4c6c97588cc41a031c8c79781517dfb3097f8f3ddce13ff2ecd8fd247b"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "kernel density",
+        "depth": "shallow"
+      },
+      "sha256": "ea6f38ecc035bc6e29eb93f13e53cd7096ffebc89733c5a20332d470d0ea41b0"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "package",
+        "depth": "shallow"
+      },
+      "sha256": "dd527c487d34b110c9d2d2060a27113b048d75864f0671eaa8c3b6121fa90db0"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "G\u00eet",
+        "depth": "shallow"
+      },
+      "sha256": "8f4dc245d8bdde3a503d87df83688452fa91f3f67e8ce5a9cb97b52a6cc31cb8"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "Julia-1.10",
+        "depth": "shallow"
+      },
+      "sha256": "039b1f3047c727650d897a2ec987076985768ba162ad4873f160c986db1ba91e"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "\u03b5-greedy",
+        "depth": "shallow"
+      },
+      "sha256": "3f17f5d3fbef133ea9b96ff0b18b9c89e7e2dd791d6b7de4ce2e701533167501"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "name/path",
+        "depth": "shallow"
+      },
+      "sha256": "84d6ae3b48954ef601632a0b2406f145a86878055a6a8f645faa10826f413f73"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "txtar!",
+        "depth": "shallow"
+      },
+      "sha256": "72e73027363632b03eb5cba609c9c02af2f4dc53ccd29506314ec3efa36af0fb"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "nothinglikepqlxjtdrwx",
+        "depth": "shallow"
+      },
+      "sha256": "e91ab1f3d628d7b5b2242aea0dc3d952c3e2907e7f87ee5b222fc884ea579019"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "Julia data",
+        "depth": "shallow"
+      },
+      "sha256": "93da93d83fb65ebf915594eeda6a9accb41d3e62d16fc1f258a9ba7a592e9130"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "read a Zarr dataset with a Hilbert transform",
+        "depth": "shallow"
+      },
+      "sha256": "9bbed7d05a89378efc0da20c268f3156c9e5b8c6478d9b089194a6a5a79b12c9"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "tensor decompos",
+        "depth": "shallow"
+      },
+      "sha256": "f673924e6af586bd476ffac38f2885f778d76f8872275a8775e9cfcad773686b"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "StableRNG",
+        "depth": "shallow"
+      },
+      "sha256": "b57ec55b59eea5fff834c43e72aa13c64ec743aa1e9d2629b49085a086ec9a5c"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "DelaunayTriang",
+        "depth": "shallow"
+      },
+      "sha256": "54d2c0bcefc7589f46c4b07cddf4d12a4c92c12ec50f45e934d5608794512186"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "nearest neighb",
+        "depth": "shallow"
+      },
+      "sha256": "98e6a4b3944231917f664b5a6e36285e49b2c44829d4b40f917834b8c38231d0"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "porezvqqtracker",
+        "depth": "shallow"
+      },
+      "sha256": "b527e6afc1e56f03cf55a4077b709139c23e89cacb30bed1f5e53f8353dc4fbe"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "zznoneqltyx",
+        "depth": "shallow"
+      },
+      "sha256": "cb4baacf65e46fef210fd09ee69b57263b9ae475269a043b59a5143e7ceac045"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "DataFram",
+        "depth": "shallow",
+        "registration": "registered",
+        "julia_version": "1.13.5"
+      },
+      "sha256": "545942c28683a8a2a7327e4661e971bcaa048a9302e6db50cf54fbcbeb4a84d9"
+    },
+    {
+      "path": "/api/v1/search",
+      "query": {
+        "search": "kernel density",
+        "depth": "shallow",
+        "registration": "registered",
+        "topic": "mathematics"
+      },
+      "sha256": "b0429e843771624d3d178b3770092267bcd6c1898f46acf46a0c03887d0d548b"
+    },
+    {
+      "path": "/api/v1/jump",
+      "query": {
+        "search": "DelaunayTriang"
+      },
+      "sha256": "b56a9ab35660cc1b0989a335926e01882131645456525b997515ed225fd9fffe"
+    },
+    {
+      "path": "/api/v1/jump",
+      "query": {
+        "search": "StableRNGs.jl"
+      },
+      "sha256": "ad64d9d276ad5368d23bf90b9f8203bfbcc36ac89d133ca02e3119ea7e69605e"
+    },
+    {
+      "path": "/packages",
+      "query": {
+        "search": "kernel density",
+        "depth": "shallow",
+        "registration": "registered",
+        "sort": "name"
+      },
+      "package_links": 9
+    }
+  ],
+  "feeds": [
+    {
+      "path": "/changes",
+      "options": {},
+      "entries": 40,
+      "identifiers_sha256": "299ca9dff455aec77e58545f3b9c29dff1ffe89cf4e21225eaaa60b3c465cfcf"
+    },
+    {
+      "path": "/observations",
+      "options": {},
+      "entries": 100,
+      "identifiers_sha256": "7b969bad14893656c337b3c97a57f313b6601115618e43848070fc3ad1065661"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "registry_addition"
+      },
+      "entries": 25,
+      "identifiers_sha256": "222476c110c20ecb98d9ff83823139ac46fd61e83dc6d2566e518a28b132c843"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "first_registration"
+      },
+      "entries": 2,
+      "identifiers_sha256": "08024d1886100227d2c199b99a55537b7a4872065cbfefa9fa55f230c36ecbf5"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "registry_yank"
+      },
+      "entries": 0,
+      "identifiers_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "mirror"
+      },
+      "entries": 25,
+      "identifiers_sha256": "5287941ef7b63399770892b7ed5139b7c2ce6dd9c6604519de2876bf2a31a884"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "release"
+      },
+      "entries": 25,
+      "identifiers_sha256": "316bf87325e124ee550532d342c56cfbd987f3185df1e2ff862812a0da3a6cef"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "runtime_observation"
+      },
+      "entries": 25,
+      "identifiers_sha256": "42c245ce6ab9ce1898edc1a56763a0329ff2c6fc9949f42a534ed7eee736d2dc"
+    }
+  ],
+  "comparison": {
+    "left": "FHist",
+    "right": "StatsBase"
+  },
+  "explicit_package_filter": "JSONLines"
+}

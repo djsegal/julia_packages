@@ -1,0 +1,19 @@
+{
+  "positive": [
+    {"query":"Draw a terminal line chart", "likely":["UnicodePlots"]},
+    {"query":"Read a NIfTI volume", "likely":["NIfTI"]},
+    {"query":"Find Dijkstra shortest paths in a directed graph with edge costs", "likely":["Graphs", "SimpleWeightedGraphs"]},
+    {"query":"Compute a Hilbert transform of a real vector to obtain an analytic signal", "likely":["DSP"]},
+    {"query":"Export a static plot to SVG", "likely":["CairoMakie"]},
+    {"query":"FFT plan reuse across matching array sizes", "likely":["FFTW", "AbstractFFTs"]},
+    {"query":"Make a heatmap with a log color scale and attached colorbar", "likely":["Makie"]},
+    {"query":"Get every pair of edit distances with DamerauLevenshtein", "likely":["StringDistances"]},
+    {"query":"Rate-limit observable events and retain the latest value", "likely":["Observables"]},
+    {"query":"Reverse a CRS transformation with always_xy", "likely":["Proj"]}
+  ],
+  "negative": [
+    {"query":"Plot a heatmap with a colorbar and guarantee universal zero allocation for every GPU operation"},
+    {"query":"Time limit with incumbent and objective bound guaranteed after arbitrary GPU failures"},
+    {"query":"Throttle observable updates with no drops"}
+  ]
+}

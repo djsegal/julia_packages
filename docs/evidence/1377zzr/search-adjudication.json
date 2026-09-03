@@ -1,0 +1,699 @@
+{
+  "catalog": "ec475a7cbc64f39ead06e43d15d5edc1f3207c1844daf6a06a346f38b4f1a80c",
+  "frozen_fixture_sha256": "dc3f756fc19dc2c39798d87b729b7ec13ce123d44f8f9b5f75a60760428bf820",
+  "arrow_release_source": {
+    "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+    "archive_sha256": "f47d6fe6b3856d35ecb4640884cc28b20ec49a036534fd85be8427859f8124c8",
+    "spans": [
+      {
+        "path": "docs/src/manual.md",
+        "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+        "lines": [
+          190,
+          195
+        ],
+        "literal_sha256": "148bf85d9ed5cfef305b51a0b9248a43519d4327afa824a16c7619ccf28b63bc"
+      },
+      {
+        "path": "test/runtests.jl",
+        "blob": "b068be192da0bd95b6b7f9a5c3743c8b25498ec8",
+        "lines": [
+          113,
+          141
+        ],
+        "literal_sha256": "c27e72310a3912e83d359c5005b238c7f3f9d0379c1884f297f407f57fecb982"
+      }
+    ]
+  },
+  "records": [
+    {
+      "query": "compute contour lines from scalar values at nodes of an unstructured triangular mesh",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "TriplotBase"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "TriplotBase"
+        ],
+        "source_adjudicated": [
+          "TriplotBase"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "TriplotBase"
+        ],
+        "source_adjudicated": [
+          "TriplotBase"
+        ]
+      }
+    },
+    {
+      "query": "compute contour lines from scalar values at nodes of an unstructured triangular mesh",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "TriplotBase"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "TriplotBase"
+        ],
+        "source_adjudicated": [
+          "TriplotBase"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "TriplotBase"
+        ],
+        "source_adjudicated": [
+          "TriplotBase"
+        ]
+      }
+    },
+    {
+      "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "AbstractAlgebra",
+        "CStarSurfaces",
+        "MatInt",
+        "Nemo",
+        "NormalForms"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms",
+          "GaussianIntegers",
+          "SparseElementaryDivisors"
+        ],
+        "source_adjudicated": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms",
+          "Nemo",
+          "AbstractAlgebra"
+        ],
+        "source_adjudicated": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms",
+          "Nemo",
+          "AbstractAlgebra"
+        ]
+      }
+    },
+    {
+      "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "AbstractAlgebra",
+        "CStarSurfaces",
+        "MatInt",
+        "Nemo",
+        "NormalForms"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms",
+          "GaussianIntegers",
+          "MatInt"
+        ],
+        "source_adjudicated": [
+          "MatInt",
+          "CStarSurfaces",
+          "MatInt"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms",
+          "Nemo",
+          "AbstractAlgebra"
+        ],
+        "source_adjudicated": [
+          "MatInt",
+          "CStarSurfaces",
+          "NormalForms",
+          "Nemo",
+          "AbstractAlgebra"
+        ]
+      }
+    },
+    {
+      "query": "make a weighted 1D histogram with user specified bin edges",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "FHist",
+        "StatsBase"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "FHist",
+          "StatsBase"
+        ],
+        "source_adjudicated": [
+          "FHist",
+          "StatsBase"
+        ]
+      }
+    },
+    {
+      "query": "make a weighted 1D histogram with user specified bin edges",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "FHist",
+        "StatsBase"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "FHist",
+          "StatsBase"
+        ],
+        "source_adjudicated": [
+          "FHist",
+          "StatsBase"
+        ]
+      }
+    },
+    {
+      "query": "configure the Julia MPI package to use the system installed MPI library",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "MPIPreferences"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "MPIPreferences",
+          "GridapTrilinos",
+          "WaitIO",
+          "CompactLES",
+          "EarthBox"
+        ],
+        "source_adjudicated": [
+          "MPIPreferences"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "MPIPreferences",
+          "GridapTrilinos",
+          "WaitIO",
+          "CompactLES",
+          "EarthBox"
+        ],
+        "source_adjudicated": [
+          "MPIPreferences"
+        ]
+      }
+    },
+    {
+      "query": "configure the Julia MPI package to use the system installed MPI library",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "MPIPreferences"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "MPIPreferences"
+        ],
+        "source_adjudicated": [
+          "MPIPreferences"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "MPIPreferences"
+        ],
+        "source_adjudicated": [
+          "MPIPreferences"
+        ]
+      }
+    },
+    {
+      "query": "read one JSON object per line and expose the records as a Julia table",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "JSONLines",
+        "JSONTables"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "ZebraPuzzles",
+          "ApplePerf",
+          "SlateAssess",
+          "AiresDB",
+          "LibItb3"
+        ],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "JSONLines",
+          "JSONTables",
+          "ApplePerf",
+          "SlateAssess",
+          "AiresDB"
+        ],
+        "source_adjudicated": [
+          "JSONLines",
+          "JSONTables"
+        ]
+      }
+    },
+    {
+      "query": "read one JSON object per line and expose the records as a Julia table",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "JSONLines",
+        "JSONTables"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "ZebraPuzzles"
+        ],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "JSONLines",
+          "JSONTables"
+        ],
+        "source_adjudicated": [
+          "JSONLines",
+          "JSONTables"
+        ]
+      }
+    },
+    {
+      "query": "inspect CPU SIMD instruction support at runtime",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "CpuId",
+        "HostCPUFeatures"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "CpuId",
+          "HostCPUFeatures"
+        ],
+        "source_adjudicated": [
+          "CpuId",
+          "HostCPUFeatures"
+        ]
+      }
+    },
+    {
+      "query": "inspect CPU SIMD instruction support at runtime",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "CpuId",
+        "HostCPUFeatures"
+      ],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "CpuId",
+          "HostCPUFeatures"
+        ],
+        "source_adjudicated": [
+          "CpuId",
+          "HostCPUFeatures"
+        ]
+      }
+    },
+    {
+      "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "Geodesy"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "Geodesy",
+          "Comrade",
+          "EverySingleStreet",
+          "SatelliteToolboxTransformations",
+          "SARkit"
+        ],
+        "source_adjudicated": [
+          "Geodesy"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "Geodesy",
+          "Comrade",
+          "EverySingleStreet",
+          "SatelliteToolboxTransformations",
+          "SARkit"
+        ],
+        "source_adjudicated": [
+          "Geodesy"
+        ]
+      }
+    },
+    {
+      "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "Geodesy"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "Geodesy",
+          "Comrade",
+          "EverySingleStreet",
+          "SatelliteToolboxTransformations",
+          "SARkit"
+        ],
+        "source_adjudicated": [
+          "Geodesy"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "Geodesy",
+          "Comrade",
+          "EverySingleStreet",
+          "SatelliteToolboxTransformations",
+          "SARkit"
+        ],
+        "source_adjudicated": [
+          "Geodesy"
+        ]
+      }
+    },
+    {
+      "query": "read an Apache Arrow IPC stream with null values and produce Julia table columns",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "Arrow"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "Arrow"
+        ],
+        "source_adjudicated": [
+          "Arrow"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "Arrow"
+        ],
+        "source_adjudicated": [
+          "Arrow"
+        ]
+      }
+    },
+    {
+      "query": "read an Apache Arrow IPC stream with null values and produce Julia table columns",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "Arrow"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "Arrow",
+          "Arrow",
+          "Arrow"
+        ],
+        "source_adjudicated": [
+          "Arrow",
+          "Arrow",
+          "Arrow"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "Arrow",
+          "Arrow",
+          "Arrow"
+        ],
+        "source_adjudicated": [
+          "Arrow",
+          "Arrow",
+          "Arrow"
+        ]
+      }
+    },
+    {
+      "query": "choose a unitary weight initializer for a neural network layer",
+      "path": "/api/v1/search",
+      "current_source_supported": [],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "Sophon",
+          "TopOpt",
+          "GeometricFlux",
+          "PauliPropagation"
+        ],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": false,
+        "order": [
+          "Sophon",
+          "TopOpt",
+          "GeometricFlux",
+          "PauliPropagation"
+        ],
+        "source_adjudicated": []
+      }
+    },
+    {
+      "query": "choose a unitary weight initializer for a neural network layer",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "Sophon",
+          "TopOpt",
+          "GeometricFlux"
+        ],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": false,
+        "order": [
+          "Sophon",
+          "TopOpt",
+          "GeometricFlux"
+        ],
+        "source_adjudicated": []
+      }
+    },
+    {
+      "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "FastLapackInterface"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "FastLapackInterface",
+          "SparseWithDenseRowColMatrices"
+        ],
+        "source_adjudicated": [
+          "FastLapackInterface"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "FastLapackInterface",
+          "SparseWithDenseRowColMatrices"
+        ],
+        "source_adjudicated": [
+          "FastLapackInterface"
+        ]
+      }
+    },
+    {
+      "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "FastLapackInterface"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "FastLapackInterface"
+        ],
+        "source_adjudicated": [
+          "FastLapackInterface"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "FastLapackInterface"
+        ],
+        "source_adjudicated": [
+          "FastLapackInterface"
+        ]
+      }
+    },
+    {
+      "query": "query julia package requests over time using package server logs",
+      "path": "/api/v1/search",
+      "current_source_supported": [],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "ROS",
+          "MonsieurPapin",
+          "PatternQ",
+          "SimilaritySearchEngine",
+          "CITiming"
+        ],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": false,
+        "order": [
+          "ROS",
+          "MonsieurPapin",
+          "PatternQ",
+          "SimilaritySearchEngine",
+          "CITiming"
+        ],
+        "source_adjudicated": []
+      }
+    },
+    {
+      "query": "query julia package requests over time using package server logs",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [],
+      "prior": {
+        "frozen_name_hit": false,
+        "order": [
+          "ROS"
+        ],
+        "source_adjudicated": []
+      },
+      "candidate": {
+        "frozen_name_hit": false,
+        "order": [
+          "ROS"
+        ],
+        "source_adjudicated": []
+      }
+    },
+    {
+      "query": "add a custom input widget to a Pluto notebook with Julia showing its initial value",
+      "path": "/api/v1/search",
+      "current_source_supported": [
+        "AbstractPlutoDingetjes"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "AbstractPlutoDingetjes"
+        ],
+        "source_adjudicated": [
+          "AbstractPlutoDingetjes"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "AbstractPlutoDingetjes"
+        ],
+        "source_adjudicated": [
+          "AbstractPlutoDingetjes"
+        ]
+      }
+    },
+    {
+      "query": "add a custom input widget to a Pluto notebook with Julia showing its initial value",
+      "path": "/api/v1/evidence",
+      "current_source_supported": [
+        "AbstractPlutoDingetjes"
+      ],
+      "prior": {
+        "frozen_name_hit": true,
+        "order": [
+          "AbstractPlutoDingetjes"
+        ],
+        "source_adjudicated": [
+          "AbstractPlutoDingetjes"
+        ]
+      },
+      "candidate": {
+        "frozen_name_hit": true,
+        "order": [
+          "AbstractPlutoDingetjes"
+        ],
+        "source_adjudicated": [
+          "AbstractPlutoDingetjes"
+        ]
+      }
+    }
+  ]
+}

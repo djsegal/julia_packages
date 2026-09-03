@@ -1,0 +1,29 @@
+<% title = @legacy_entries ? "#{@legacy_entries.first.fetch('name')} · Julia 0.x history" : "Julia 0.x package history" %>
+<% content_for :page_title, title %>
+<%= render "layouts/show_navbar" %>
+<main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+  <h1 class="text-2xl font-semibold text-gray-900"><%= title %></h1>
+  <% if @legacy_entries %>
+    <% @legacy_entries.each_with_index do |entry, index| %>
+      <%= render "legacy_registration", entry: entry, index: index, archive_detail: true %>
+    <% end %>
+    <%= link_to "Browse Julia 0.x registry records", package_history_index_path, class: "text-indigo-700 underline" %>
+  <% else %>
+    <p class="mt-2 text-gray-700">Reviewed names from the archived METADATA.jl registry. Each record links to the old release entry and identifies whether a named module was verified.</p>
+    <%= form_with url: package_history_index_path, method: :get, local: true, html: { role: "search" }, class: "mt-4 max-w-md" do |form| %>
+      <%= form.label :q, "Package name or prefix", class: "block text-sm font-medium text-gray-900" %>
+      <div class="mt-1 flex gap-2">
+        <%= form.search_field :q, value: @history_query, maxlength: 100, class: "min-w-0 flex-1 rounded-md border border-panel-boundary bg-white px-3 py-2 text-gray-900" %>
+        <%= form.submit "Find", class: "cursor-pointer rounded-md border border-panel-boundary bg-indigo-50 px-3 py-2 font-semibold text-indigo-700" %>
+      </div>
+    <% end %>
+    <% if @history_query.present? %>
+      <p class="mt-3 text-sm text-gray-700"><%= pluralize(@history_matches.size, "record") %> · <%= link_to "Clear search", package_history_index_path, class: "text-indigo-700 underline" %></p>
+    <% end %>
+    <ul class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <% @history_matches.each do |entry| %>
+        <li><%= link_to entry.fetch("name"), package_history_path(entry.fetch("name")), class: "inline-flex min-h-11 items-center break-all text-indigo-700 underline" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</main>

@@ -6,6 +6,11 @@
   --color-list-divider: var(--list-divider);
 }
 
+@utility native-select {
+  appearance: menulist-button;
+  height: --spacing(11);
+}
+
 :root {
   color-scheme: light;
   --page-text: #1f2937;
@@ -32,8 +37,15 @@ html :is(a, button, input, select, summary, [tabindex]):focus-visible {
   overflow-wrap: anywhere;
 }
 
-.markdown-body p a {
+.markdown-body a[href] {
   text-decoration: underline;
+  text-underline-offset: .13em;
+}
+
+@media (prefers-color-scheme: light) {
+  .markdown-body .highlight pre .pl-k {
+    color: #b31d28;
+  }
 }
 
 .markdown-body pre,

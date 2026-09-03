@@ -1,0 +1,4338 @@
+{
+  "catalog": "6fe704394a71494583c946c356c3d30236772e1b9ccbfda5066668890f762ce5",
+  "cohorts": {
+    "1377zzr": {
+      "fixture_sha256": "dc3f756fc19dc2c39798d87b729b7ec13ce123d44f8f9b5f75a60760428bf820",
+      "summary": {
+        "search": {
+          "baseline": {
+            "top_five_hits": 10,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 41.421,
+            "p95_ms": 320.758
+          },
+          "candidate": {
+            "top_five_hits": 10,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 23.972,
+            "p95_ms": 197.982
+          }
+        },
+        "evidence": {
+          "baseline": {
+            "top_five_hits": 10,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 19.862,
+            "p95_ms": 165.009
+          },
+          "candidate": {
+            "top_five_hits": 10,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 10.666,
+            "p95_ms": 160.197
+          }
+        }
+      },
+      "records": [
+        {
+          "query": "compute contour lines from scalar values at nodes of an unstructured triangular mesh",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "TriplotBase",
+            "Makie",
+            "GMT"
+          ],
+          "baseline": {
+            "names": [
+              "TriplotBase"
+            ],
+            "count": 1,
+            "ms": 52.672,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "TriplotBase"
+            ],
+            "count": 1,
+            "ms": 19.055,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "compute contour lines from scalar values at nodes of an unstructured triangular mesh",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "TriplotBase",
+            "Makie",
+            "GMT"
+          ],
+          "baseline": {
+            "names": [
+              "TriplotBase"
+            ],
+            "count": 1,
+            "ms": 16.418,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "TriplotBase"
+            ],
+            "count": 1,
+            "ms": 6.759,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Nemo",
+            "AbstractAlgebra",
+            "SmithNormalForm"
+          ],
+          "baseline": {
+            "names": [
+              "MatInt",
+              "CStarSurfaces",
+              "NormalForms",
+              "Nemo",
+              "AbstractAlgebra"
+            ],
+            "count": 6,
+            "ms": 40.949,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "MatInt",
+              "CStarSurfaces",
+              "NormalForms",
+              "Nemo",
+              "AbstractAlgebra"
+            ],
+            "count": 6,
+            "ms": 23.972,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Nemo",
+            "AbstractAlgebra",
+            "SmithNormalForm"
+          ],
+          "baseline": {
+            "names": [
+              "MatInt",
+              "CStarSurfaces",
+              "NormalForms",
+              "Nemo",
+              "AbstractAlgebra"
+            ],
+            "count": 5,
+            "ms": 21.091,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "MatInt",
+              "CStarSurfaces",
+              "NormalForms",
+              "Nemo",
+              "AbstractAlgebra"
+            ],
+            "count": 5,
+            "ms": 8.975,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "make a weighted 1D histogram with user specified bin edges",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "StatsBase",
+            "FHist",
+            "OnlineStats"
+          ],
+          "baseline": {
+            "names": [
+              "FHist",
+              "StatsBase"
+            ],
+            "count": 2,
+            "ms": 31.338,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "FHist",
+              "StatsBase"
+            ],
+            "count": 2,
+            "ms": 22.902,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "make a weighted 1D histogram with user specified bin edges",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "StatsBase",
+            "FHist",
+            "OnlineStats"
+          ],
+          "baseline": {
+            "names": [
+              "FHist",
+              "StatsBase"
+            ],
+            "count": 2,
+            "ms": 16.303,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "FHist",
+              "StatsBase"
+            ],
+            "count": 2,
+            "ms": 7.282,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "configure the Julia MPI package to use the system installed MPI library",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "MPIPreferences",
+            "MPI"
+          ],
+          "baseline": {
+            "names": [
+              "MPIPreferences",
+              "GridapTrilinos",
+              "WaitIO",
+              "CompactLES",
+              "EarthBox"
+            ],
+            "count": 20,
+            "ms": 41.421,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "MPIPreferences",
+              "GridapTrilinos",
+              "WaitIO",
+              "CompactLES",
+              "EarthBox"
+            ],
+            "count": 20,
+            "ms": 22.854,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "configure the Julia MPI package to use the system installed MPI library",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "MPIPreferences",
+            "MPI"
+          ],
+          "baseline": {
+            "names": [
+              "MPIPreferences"
+            ],
+            "count": 1,
+            "ms": 19.862,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "MPIPreferences"
+            ],
+            "count": 1,
+            "ms": 6.544,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "read one JSON object per line and expose the records as a Julia table",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "JSONLines",
+            "JSONTables",
+            "JSON3"
+          ],
+          "baseline": {
+            "names": [
+              "JSONLines",
+              "JSONTables",
+              "ApplePerf",
+              "SlateAssess",
+              "AiresDB"
+            ],
+            "count": 6,
+            "ms": 33.247,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "JSONLines",
+              "JSONTables",
+              "ApplePerf",
+              "SlateAssess",
+              "AiresDB"
+            ],
+            "count": 6,
+            "ms": 20.753,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "read one JSON object per line and expose the records as a Julia table",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "JSONLines",
+            "JSONTables",
+            "JSON3"
+          ],
+          "baseline": {
+            "names": [
+              "JSONLines",
+              "JSONTables"
+            ],
+            "count": 2,
+            "ms": 18.196,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "JSONLines",
+              "JSONTables"
+            ],
+            "count": 2,
+            "ms": 7.892,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "inspect CPU SIMD instruction support at runtime",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "CpuId",
+            "HostCPUFeatures",
+            "VectorizationBase"
+          ],
+          "baseline": {
+            "names": [
+              "CpuId",
+              "HostCPUFeatures"
+            ],
+            "count": 2,
+            "ms": 31.076,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "CpuId",
+              "HostCPUFeatures"
+            ],
+            "count": 2,
+            "ms": 18.497,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "inspect CPU SIMD instruction support at runtime",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "CpuId",
+            "HostCPUFeatures",
+            "VectorizationBase"
+          ],
+          "baseline": {
+            "names": [
+              "CpuId",
+              "HostCPUFeatures"
+            ],
+            "count": 2,
+            "ms": 17.152,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "CpuId",
+              "HostCPUFeatures"
+            ],
+            "count": 2,
+            "ms": 10.67,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Geodesy",
+            "SatelliteToolboxTransformations",
+            "CoordRefSystems"
+          ],
+          "baseline": {
+            "names": [
+              "Geodesy",
+              "Comrade",
+              "EverySingleStreet",
+              "SatelliteToolboxTransformations",
+              "SARkit"
+            ],
+            "count": 10,
+            "ms": 182.009,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Geodesy",
+              "Comrade",
+              "EverySingleStreet",
+              "SatelliteToolboxTransformations",
+              "SARkit"
+            ],
+            "count": 10,
+            "ms": 201.971,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Geodesy",
+            "SatelliteToolboxTransformations",
+            "CoordRefSystems"
+          ],
+          "baseline": {
+            "names": [
+              "Geodesy",
+              "Comrade",
+              "EverySingleStreet",
+              "SatelliteToolboxTransformations",
+              "SARkit"
+            ],
+            "count": 13,
+            "ms": 157.653,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "Geodesy",
+              "Comrade",
+              "EverySingleStreet",
+              "SatelliteToolboxTransformations",
+              "SARkit"
+            ],
+            "count": 13,
+            "ms": 155.198,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "read an Apache Arrow IPC stream with null values and produce Julia table columns",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Arrow",
+            "ArrowTypes"
+          ],
+          "baseline": {
+            "names": [
+              "Arrow"
+            ],
+            "count": 1,
+            "ms": 33.293,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Arrow"
+            ],
+            "count": 1,
+            "ms": 28.602,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "read an Apache Arrow IPC stream with null values and produce Julia table columns",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Arrow",
+            "ArrowTypes"
+          ],
+          "baseline": {
+            "names": [
+              "Arrow",
+              "Arrow",
+              "Arrow"
+            ],
+            "count": 3,
+            "ms": 14.294,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Arrow",
+              "Arrow",
+              "Arrow"
+            ],
+            "count": 3,
+            "ms": 12.623,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "choose a unitary weight initializer for a neural network layer",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "WeightInitializers",
+            "Lux",
+            "Flux"
+          ],
+          "baseline": {
+            "names": [
+              "Sophon",
+              "TopOpt",
+              "GeometricFlux",
+              "PauliPropagation"
+            ],
+            "count": 4,
+            "ms": 361.867,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Sophon",
+              "TopOpt",
+              "GeometricFlux",
+              "PauliPropagation"
+            ],
+            "count": 4,
+            "ms": 119.489,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "choose a unitary weight initializer for a neural network layer",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "WeightInitializers",
+            "Lux",
+            "Flux"
+          ],
+          "baseline": {
+            "names": [
+              "Sophon",
+              "TopOpt",
+              "GeometricFlux"
+            ],
+            "count": 3,
+            "ms": 89.865,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "Sophon",
+              "TopOpt",
+              "GeometricFlux"
+            ],
+            "count": 3,
+            "ms": 126.246,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "FastLapackInterface",
+            "LinearAlgebra",
+            "LinearAlgebraX"
+          ],
+          "baseline": {
+            "names": [
+              "FastLapackInterface",
+              "SparseWithDenseRowColMatrices"
+            ],
+            "count": 2,
+            "ms": 47.887,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "FastLapackInterface",
+              "SparseWithDenseRowColMatrices"
+            ],
+            "count": 2,
+            "ms": 38.476,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "FastLapackInterface",
+            "LinearAlgebra",
+            "LinearAlgebraX"
+          ],
+          "baseline": {
+            "names": [
+              "FastLapackInterface"
+            ],
+            "count": 1,
+            "ms": 21.94,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "FastLapackInterface"
+            ],
+            "count": 1,
+            "ms": 10.666,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "query julia package requests over time using package server logs",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "PkgServerLogAnalysis",
+            "PkgDownloads",
+            "JuliaPackageDownloads"
+          ],
+          "baseline": {
+            "names": [
+              "ROS",
+              "MonsieurPapin",
+              "PatternQ",
+              "SimilaritySearchEngine",
+              "CITiming"
+            ],
+            "count": 20,
+            "ms": 303.14,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "ROS",
+              "MonsieurPapin",
+              "PatternQ",
+              "SimilaritySearchEngine",
+              "CITiming"
+            ],
+            "count": 20,
+            "ms": 196.273,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "query julia package requests over time using package server logs",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "PkgServerLogAnalysis",
+            "PkgDownloads",
+            "JuliaPackageDownloads"
+          ],
+          "baseline": {
+            "names": [
+              "ROS"
+            ],
+            "count": 1,
+            "ms": 182.172,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "ROS"
+            ],
+            "count": 1,
+            "ms": 171.862,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "add a custom input widget to a Pluto notebook with Julia showing its initial value",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "AbstractPlutoDingetjes",
+            "PlutoUI",
+            "Pluto"
+          ],
+          "baseline": {
+            "names": [
+              "AbstractPlutoDingetjes"
+            ],
+            "count": 1,
+            "ms": 36.666,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "AbstractPlutoDingetjes"
+            ],
+            "count": 1,
+            "ms": 17.247,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "add a custom input widget to a Pluto notebook with Julia showing its initial value",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "AbstractPlutoDingetjes",
+            "PlutoUI",
+            "Pluto"
+          ],
+          "baseline": {
+            "names": [
+              "AbstractPlutoDingetjes"
+            ],
+            "count": 1,
+            "ms": 16.697,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "AbstractPlutoDingetjes"
+            ],
+            "count": 1,
+            "ms": 7.342,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "zxqp chromatic souffle pulsar package with violet quartz axle",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 146.186,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 118.264,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "zxqp chromatic souffle pulsar package with violet quartz axle",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 115.255,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 102.936,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "weighted histogram that exactly recovers every original floating point sample solely from its counts",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 12.294,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 4.929,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "weighted histogram that exactly recovers every original floating point sample solely from its counts",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 15.077,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 6.226,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "read a quantum cheddar public registry from frozen magnesium pencil telemetry",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 179.138,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 151.898,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "read a quantum cheddar public registry from frozen magnesium pencil telemetry",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 150.917,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 141.262,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        }
+      ]
+    },
+    "1377zzs": {
+      "fixture_sha256": "a947dbe04e4a4c31ce9c180466f19813f4f4dab73d6f6e918feef87cc393cfd6",
+      "summary": {
+        "search": {
+          "baseline": {
+            "top_five_hits": 8,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 92.638,
+            "p95_ms": 236.738
+          },
+          "candidate": {
+            "top_five_hits": 8,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 75.418,
+            "p95_ms": 182.809
+          }
+        },
+        "evidence": {
+          "baseline": {
+            "top_five_hits": 8,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 76.425,
+            "p95_ms": 183.517
+          },
+          "candidate": {
+            "top_five_hits": 8,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 66.379,
+            "p95_ms": 173.506
+          }
+        }
+      },
+      "records": [
+        {
+          "query": "compute the maximum flow of a directed graph with edge capacities in Julia",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "GraphsFlows",
+            "LightGraphsFlows",
+            "Graphs"
+          ],
+          "baseline": {
+            "names": [
+              "LightGraphsFlows",
+              "GraphsFlows",
+              "ParGOGraphs",
+              "GraphsOptim",
+              "Moonshine"
+            ],
+            "count": 9,
+            "ms": 221.382,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "LightGraphsFlows",
+              "GraphsFlows",
+              "ParGOGraphs",
+              "GraphsOptim",
+              "Moonshine"
+            ],
+            "count": 9,
+            "ms": 149.288,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "compute the maximum flow of a directed graph with edge capacities in Julia",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "GraphsFlows",
+            "LightGraphsFlows",
+            "Graphs"
+          ],
+          "baseline": {
+            "names": [
+              "LightGraphsFlows",
+              "GraphsFlows",
+              "LightGraphsFlows",
+              "LightGraphsFlows",
+              "GraphsFlows"
+            ],
+            "count": 20,
+            "ms": 149.356,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "LightGraphsFlows",
+              "GraphsFlows",
+              "LightGraphsFlows",
+              "LightGraphsFlows",
+              "GraphsFlows"
+            ],
+            "count": 20,
+            "ms": 136.788,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "inner join two tables using two key columns whose names differ on each side",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "DataFrames",
+            "FlexiJoins"
+          ],
+          "baseline": {
+            "names": [
+              "DataFrames",
+              "ObjectSim",
+              "TrimF1"
+            ],
+            "count": 3,
+            "ms": 70.553,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "DataFrames",
+              "ObjectSim",
+              "TrimF1"
+            ],
+            "count": 3,
+            "ms": 21.553,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "inner join two tables using two key columns whose names differ on each side",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "DataFrames",
+            "FlexiJoins"
+          ],
+          "baseline": {
+            "names": [
+              "DataFrames"
+            ],
+            "count": 1,
+            "ms": 17.294,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "DataFrames"
+            ],
+            "count": 1,
+            "ms": 6.554,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "summarize posterior draws with split R hat and effective sample size",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "MCMCDiagnosticTools",
+            "MCMCChains",
+            "ArviZ"
+          ],
+          "baseline": {
+            "names": [
+              "MCMCDiagnosticTools",
+              "BayesKNN",
+              "Assay",
+              "StatesDependency",
+              "NativeMinuit"
+            ],
+            "count": 5,
+            "ms": 48.3,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "MCMCDiagnosticTools",
+              "BayesKNN",
+              "Assay",
+              "StatesDependency",
+              "NativeMinuit"
+            ],
+            "count": 5,
+            "ms": 19.285,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "summarize posterior draws with split R hat and effective sample size",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "MCMCDiagnosticTools",
+            "MCMCChains",
+            "ArviZ"
+          ],
+          "baseline": {
+            "names": [
+              "MCMCDiagnosticTools"
+            ],
+            "count": 1,
+            "ms": 16.351,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "MCMCDiagnosticTools"
+            ],
+            "count": 1,
+            "ms": 8.602,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "parse Julia source into a syntax tree with original byte positions for each node",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "JuliaSyntax",
+            "CSTParser"
+          ],
+          "baseline": {
+            "names": [
+              "JuliaSyntax",
+              "Highlights",
+              "XML",
+              "SciMLStyle",
+              "LlamaChat"
+            ],
+            "count": 5,
+            "ms": 272.57,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "JuliaSyntax",
+              "Highlights",
+              "XML",
+              "SciMLStyle",
+              "LlamaChat"
+            ],
+            "count": 5,
+            "ms": 208.356,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "parse Julia source into a syntax tree with original byte positions for each node",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "JuliaSyntax",
+            "CSTParser"
+          ],
+          "baseline": {
+            "names": [
+              "JuliaSyntax",
+              "Highlights"
+            ],
+            "count": 2,
+            "ms": 199.581,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "JuliaSyntax",
+              "Highlights"
+            ],
+            "count": 2,
+            "ms": 191.287,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "compute a few eigenvalues of a large sparse matrix without densifying it",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Arpack",
+            "KrylovKit",
+            "ArnoldiMethod"
+          ],
+          "baseline": {
+            "names": [
+              "KrylovKit"
+            ],
+            "count": 1,
+            "ms": 34.852,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "KrylovKit"
+            ],
+            "count": 1,
+            "ms": 16.241,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "compute a few eigenvalues of a large sparse matrix without densifying it",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Arpack",
+            "KrylovKit",
+            "ArnoldiMethod"
+          ],
+          "baseline": {
+            "names": [
+              "KrylovKit",
+              "KrylovKit"
+            ],
+            "count": 2,
+            "ms": 16.359,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "KrylovKit",
+              "KrylovKit"
+            ],
+            "count": 2,
+            "ms": 5.884,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "render a DataFrame as a LaTeX longtable without a row number column",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "PrettyTables",
+            "Latexify"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 198.221,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 134.123,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "render a DataFrame as a LaTeX longtable without a row number column",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "PrettyTables",
+            "Latexify"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 137.255,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 125.757,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "read a georeferenced raster subset by longitude and latitude without loading the complete file",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Rasters",
+            "ArchGDAL",
+            "DimensionalData"
+          ],
+          "baseline": {
+            "names": [
+              "Rasters"
+            ],
+            "count": 1,
+            "ms": 49.628,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Rasters"
+            ],
+            "count": 1,
+            "ms": 18.266,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "read a georeferenced raster subset by longitude and latitude without loading the complete file",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Rasters",
+            "ArchGDAL",
+            "DimensionalData"
+          ],
+          "baseline": {
+            "names": [
+              "Rasters"
+            ],
+            "count": 1,
+            "ms": 19.051,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Rasters"
+            ],
+            "count": 1,
+            "ms": 8.231,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "build a regular expression from a literal string by escaping its metacharacters",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "RegexTools",
+            "RegexUtils",
+            "Regexes",
+            "PCRE2"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 37.563,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 3.134,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "build a regular expression from a literal string by escaping its metacharacters",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "RegexTools",
+            "RegexUtils",
+            "Regexes",
+            "PCRE2"
+          ],
+          "baseline": {
+            "names": [
+              null
+            ],
+            "count": 1,
+            "ms": 11.837,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              null
+            ],
+            "count": 1,
+            "ms": 4.794,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "write Unicode text to a compressed ZIP archive as an entry with a chosen filename",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "ZipFile",
+            "ZipArchives",
+            "ZipStreams"
+          ],
+          "baseline": {
+            "names": [
+              "ZipFile",
+              "ZipArchives"
+            ],
+            "count": 2,
+            "ms": 40.875,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "ZipFile",
+              "ZipArchives"
+            ],
+            "count": 2,
+            "ms": 17.594,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "write Unicode text to a compressed ZIP archive as an entry with a chosen filename",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "ZipFile",
+            "ZipArchives",
+            "ZipStreams"
+          ],
+          "baseline": {
+            "names": [
+              "ZipFile",
+              "ZipArchives"
+            ],
+            "count": 2,
+            "ms": 23.063,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "ZipFile",
+              "ZipArchives"
+            ],
+            "count": 2,
+            "ms": 6.877,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "export a graph with vertex and edge attributes to a GraphML file",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "GraphIO",
+            "MetaGraphs",
+            "MetaGraphsNext"
+          ],
+          "baseline": {
+            "names": [
+              "PlotGraphviz",
+              "AttributeGraphs",
+              "NetworkCore",
+              "BioNExt"
+            ],
+            "count": 4,
+            "ms": 154.866,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "PlotGraphviz",
+              "AttributeGraphs",
+              "NetworkCore",
+              "BioNExt"
+            ],
+            "count": 4,
+            "ms": 95.466,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "export a graph with vertex and edge attributes to a GraphML file",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "GraphIO",
+            "MetaGraphs",
+            "MetaGraphsNext"
+          ],
+          "baseline": {
+            "names": [
+              "PlotGraphviz",
+              "AttributeGraphs"
+            ],
+            "count": 2,
+            "ms": 97.324,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "PlotGraphviz",
+              "AttributeGraphs"
+            ],
+            "count": 2,
+            "ms": 86.629,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "run overlapping sliding window sums of an array without allocating each slice",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "RollingFunctions",
+            "WindowedFunctions",
+            "MovingWindowArrays",
+            "MovingAverage"
+          ],
+          "baseline": {
+            "names": [
+              "RollingFunctions"
+            ],
+            "count": 1,
+            "ms": 34.208,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "RollingFunctions"
+            ],
+            "count": 1,
+            "ms": 15.381,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "run overlapping sliding window sums of an array without allocating each slice",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "RollingFunctions",
+            "WindowedFunctions",
+            "MovingWindowArrays",
+            "MovingAverage"
+          ],
+          "baseline": {
+            "names": [
+              "RollingFunctions"
+            ],
+            "count": 1,
+            "ms": 16.126,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "RollingFunctions"
+            ],
+            "count": 1,
+            "ms": 6.763,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "estimate a delay by normalized cross correlation of two noisy signals",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "DSP",
+            "SignalAnalysis",
+            "CrossCorrelations"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 157.196,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 114.826,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "estimate a delay by normalized cross correlation of two noisy signals",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "DSP",
+            "SignalAnalysis",
+            "CrossCorrelations"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 115.839,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 105.837,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "qxvz nested molybdenum marshmallow wallpaper server puppy",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 92.638,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 75.418,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "qxvz nested molybdenum marshmallow wallpaper server puppy",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 76.425,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 66.379,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "recover the original eigenvectors exactly from only a sorted list of eigenvalues",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 116.693,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 83.271,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "recover the original eigenvectors exactly from only a sorted list of eigenvalues",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 83.025,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 72.31,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "compute the complete exact spectrum of every sparse matrix from its dimension alone",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 213.214,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 171.86,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "compute the complete exact spectrum of every sparse matrix from its dimension alone",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 176.633,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 165.886,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        }
+      ]
+    },
+    "1377zzt": {
+      "fixture_sha256": "662e3844501412405029b86b16296617d53d60b23a0a04091fc206466b4b2d10",
+      "summary": {
+        "search": {
+          "baseline": {
+            "top_five_hits": 12,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 30.999,
+            "p95_ms": 50.081
+          },
+          "candidate": {
+            "top_five_hits": 12,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 18.168,
+            "p95_ms": 40.144
+          }
+        },
+        "evidence": {
+          "baseline": {
+            "top_five_hits": 12,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 16.582,
+            "p95_ms": 41.752
+          },
+          "candidate": {
+            "top_five_hits": 12,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 6.53,
+            "p95_ms": 33.102
+          }
+        }
+      },
+      "records": [
+        {
+          "query": "Logarithmic color scale for a heatmap with a matching color bar",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Makie",
+            "CairoMakie",
+            "GLMakie"
+          ],
+          "baseline": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 32.111,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 28.697,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Logarithmic color scale for a heatmap with a matching color bar",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Makie",
+            "CairoMakie",
+            "GLMakie"
+          ],
+          "baseline": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 16.282,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 7.038,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "After an optimization time limit read the incumbent objective and solver bound",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "JuMP",
+            "MathOptInterface"
+          ],
+          "baseline": {
+            "names": [
+              "JuMP",
+              "MIPVerify",
+              "ModuleUnitCommitmentToolkit",
+              "GuillotineModels",
+              "PDDLica"
+            ],
+            "count": 8,
+            "ms": 35.633,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "JuMP",
+              "MIPVerify",
+              "ModuleUnitCommitmentToolkit",
+              "GuillotineModels",
+              "PDDLica"
+            ],
+            "count": 8,
+            "ms": 19.612,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "After an optimization time limit read the incumbent objective and solver bound",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "JuMP",
+            "MathOptInterface"
+          ],
+          "baseline": {
+            "names": [
+              "JuMP"
+            ],
+            "count": 1,
+            "ms": 16.582,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "JuMP"
+            ],
+            "count": 1,
+            "ms": 6.393,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Build package manual links that resolve across docstrings and Markdown pages",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Documenter"
+          ],
+          "baseline": {
+            "names": [
+              "Documenter",
+              "DocumenterFragments"
+            ],
+            "count": 2,
+            "ms": 28.033,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Documenter",
+              "DocumenterFragments"
+            ],
+            "count": 2,
+            "ms": 18.168,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Build package manual links that resolve across docstrings and Markdown pages",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Documenter"
+          ],
+          "baseline": {
+            "names": [
+              "Documenter"
+            ],
+            "count": 1,
+            "ms": 16.715,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Documenter"
+            ],
+            "count": 1,
+            "ms": 6.799,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Fix a named random variable in a probabilistic model and undo the conditioning",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "DynamicPPL",
+            "Turing"
+          ],
+          "baseline": {
+            "names": [
+              "DynamicPPL",
+              "PmSpectrum"
+            ],
+            "count": 2,
+            "ms": 28.915,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "DynamicPPL",
+              "PmSpectrum"
+            ],
+            "count": 2,
+            "ms": 17.949,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Fix a named random variable in a probabilistic model and undo the conditioning",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "DynamicPPL",
+            "Turing"
+          ],
+          "baseline": {
+            "names": [
+              "DynamicPPL"
+            ],
+            "count": 1,
+            "ms": 17.171,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "DynamicPPL"
+            ],
+            "count": 1,
+            "ms": 6.176,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Read a gzipped CSV with comment rows using memory instead of a temporary decompression file",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "CSV"
+          ],
+          "baseline": {
+            "names": [
+              "CSV"
+            ],
+            "count": 1,
+            "ms": 30.999,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "CSV"
+            ],
+            "count": 1,
+            "ms": 17.672,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Read a gzipped CSV with comment rows using memory instead of a temporary decompression file",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "CSV"
+          ],
+          "baseline": {
+            "names": [
+              "CSV",
+              "CSV",
+              "CSV"
+            ],
+            "count": 3,
+            "ms": 17.528,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "CSV",
+              "CSV",
+              "CSV"
+            ],
+            "count": 3,
+            "ms": 6.342,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Convert named table data to a named tuple of columns",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Tables"
+          ],
+          "baseline": {
+            "names": [
+              "Tables",
+              "OmniTools",
+              "RowTables",
+              "Stonks",
+              "CountryCodes"
+            ],
+            "count": 20,
+            "ms": 39.699,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Tables",
+              "OmniTools",
+              "RowTables",
+              "Stonks",
+              "CountryCodes"
+            ],
+            "count": 20,
+            "ms": 22.915,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Convert named table data to a named tuple of columns",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Tables"
+          ],
+          "baseline": {
+            "names": [
+              "Tables"
+            ],
+            "count": 1,
+            "ms": 16.101,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Tables"
+            ],
+            "count": 1,
+            "ms": 6.53,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Deterministic random streams for tests across Julia releases",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "StableRNGs"
+          ],
+          "baseline": {
+            "names": [
+              "StableRNGs",
+              "SequentialABC",
+              "FisherWright",
+              "LibItb3",
+              "Gaugefields"
+            ],
+            "count": 11,
+            "ms": 37.646,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "StableRNGs",
+              "SequentialABC",
+              "FisherWright",
+              "LibItb3",
+              "Gaugefields"
+            ],
+            "count": 11,
+            "ms": 19.113,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Deterministic random streams for tests across Julia releases",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "StableRNGs"
+          ],
+          "baseline": {
+            "names": [
+              "StableRNGs"
+            ],
+            "count": 1,
+            "ms": 16.31,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "StableRNGs"
+            ],
+            "count": 1,
+            "ms": 6.535,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Create a simple graph from a sparse adjacency matrix and retain isolated vertices",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Graphs",
+            "LightGraphs"
+          ],
+          "baseline": {
+            "names": [
+              "Graphs"
+            ],
+            "count": 1,
+            "ms": 27.343,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Graphs"
+            ],
+            "count": 1,
+            "ms": 15.848,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Create a simple graph from a sparse adjacency matrix and retain isolated vertices",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Graphs",
+            "LightGraphs"
+          ],
+          "baseline": {
+            "names": [
+              "Graphs"
+            ],
+            "count": 1,
+            "ms": 16.361,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Graphs"
+            ],
+            "count": 1,
+            "ms": 6.014,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Write NetCDF arrays with an explicit fill value and read a variable lazily",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "NCDatasets",
+            "CommonDataModel"
+          ],
+          "baseline": {
+            "names": [
+              "NCDatasets"
+            ],
+            "count": 1,
+            "ms": 26.859,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "NCDatasets"
+            ],
+            "count": 1,
+            "ms": 19.779,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Write NetCDF arrays with an explicit fill value and read a variable lazily",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "NCDatasets",
+            "CommonDataModel"
+          ],
+          "baseline": {
+            "names": [
+              "NCDatasets"
+            ],
+            "count": 1,
+            "ms": 16.354,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "NCDatasets"
+            ],
+            "count": 1,
+            "ms": 5.842,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Invert a coordinate reference system transform with longitude always first",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Proj"
+          ],
+          "baseline": {
+            "names": [
+              "Proj",
+              "Geodesy"
+            ],
+            "count": 2,
+            "ms": 26.292,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Proj",
+              "Geodesy"
+            ],
+            "count": 2,
+            "ms": 15.988,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Invert a coordinate reference system transform with longitude always first",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Proj"
+          ],
+          "baseline": {
+            "names": [
+              "Proj"
+            ],
+            "count": 1,
+            "ms": 15.594,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Proj"
+            ],
+            "count": 1,
+            "ms": 5.741,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Throttle high frequency reactive observable updates",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Observables"
+          ],
+          "baseline": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 26.001,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 16.0,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Throttle high frequency reactive observable updates",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Observables"
+          ],
+          "baseline": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 18.473,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 5.674,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Compute pairwise edit distances between Unicode strings with a transposition cost",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "StringDistances",
+            "Distances"
+          ],
+          "baseline": {
+            "names": [
+              "StringDistances",
+              "Liblevenshtein"
+            ],
+            "count": 2,
+            "ms": 32.491,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "StringDistances",
+              "Liblevenshtein"
+            ],
+            "count": 2,
+            "ms": 17.368,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Compute pairwise edit distances between Unicode strings with a transposition cost",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "StringDistances",
+            "Distances"
+          ],
+          "baseline": {
+            "names": [
+              "StringDistances"
+            ],
+            "count": 1,
+            "ms": 17.386,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "StringDistances"
+            ],
+            "count": 1,
+            "ms": 6.714,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "intergalactic neutrino lattice bubblegum authentication",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 49.126,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 37.777,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "intergalactic neutrino lattice bubblegum authentication",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 39.25,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 30.923,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "portable woodblock cubemap chronometer with invisible factorial",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 52.308,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 45.668,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "portable woodblock cubemap chronometer with invisible factorial",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 47.591,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 38.186,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "Julia universal interpolation guarantees all sparse input operations allocate zero GPU memory",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 10.588,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 3.232,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Julia universal interpolation guarantees all sparse input operations allocate zero GPU memory",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 11.283,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 7.902,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        }
+      ]
+    },
+    "1377zzu": {
+      "fixture_sha256": "f9d74b138b6512d130517ae8ea6a24c5f460008ef6728511c5e5b86884657bb0",
+      "summary": {
+        "search": {
+          "baseline": {
+            "top_five_hits": 2,
+            "positive_tasks": 12,
+            "negative_counts": [
+              1,
+              0,
+              0
+            ],
+            "median_ms": 88.86,
+            "p95_ms": 295.926
+          },
+          "candidate": {
+            "top_five_hits": 12,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 44.513,
+            "p95_ms": 73.028
+          }
+        },
+        "evidence": {
+          "baseline": {
+            "top_five_hits": 2,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 32.848,
+            "p95_ms": 225.974
+          },
+          "candidate": {
+            "top_five_hits": 12,
+            "positive_tasks": 12,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 26.018,
+            "p95_ms": 51.879
+          }
+        }
+      },
+      "records": [
+        {
+          "query": "Choose the second occurrence of an ambiguous local timestamp when daylight saving time ends",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "TimeZones"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 75.487,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "TimeZones"
+            ],
+            "count": 1,
+            "ms": 33.918,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Choose the second occurrence of an ambiguous local timestamp when daylight saving time ends",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "TimeZones"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 30.008,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "TimeZones",
+              "TimeZones",
+              "TimeZones",
+              "TimeZones",
+              "TimeZones"
+            ],
+            "count": 9,
+            "ms": 16.108,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Open an Arrow file as a table through memory mapping without eagerly copying all the column buffers",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Arrow"
+          ],
+          "baseline": {
+            "names": [
+              "Arrow"
+            ],
+            "count": 1,
+            "ms": 31.794,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Arrow"
+            ],
+            "count": 1,
+            "ms": 19.321,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Open an Arrow file as a table through memory mapping without eagerly copying all the column buffers",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Arrow"
+          ],
+          "baseline": {
+            "names": [
+              "Arrow"
+            ],
+            "count": 1,
+            "ms": 16.284,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Arrow"
+            ],
+            "count": 1,
+            "ms": 7.164,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Represent a logically impossible derivative for a non-differentiable argument in a reverse-mode pullback",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "ChainRulesCore"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 88.86,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "ChainRulesCore"
+            ],
+            "count": 1,
+            "ms": 45.427,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Represent a logically impossible derivative for a non-differentiable argument in a reverse-mode pullback",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "ChainRulesCore"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 32.848,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "ChainRulesCore",
+              "ChainRulesCore",
+              "ChainRulesCore",
+              "ChainRulesCore",
+              "ChainRulesCore"
+            ],
+            "count": 20,
+            "ms": 28.209,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Group data by two columns and omit groups whose grouping key contains missing values",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "DataFrames"
+          ],
+          "baseline": {
+            "names": [
+              "Taxodist",
+              "BigQuery",
+              "FilterGraphs",
+              "SatelliteGridding",
+              "Tidier"
+            ],
+            "count": 9,
+            "ms": 109.199,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "DataFrames",
+              "Taxodist",
+              "BigQuery",
+              "FilterGraphs",
+              "SatelliteGridding"
+            ],
+            "count": 10,
+            "ms": 58.159,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Group data by two columns and omit groups whose grouping key contains missing values",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "DataFrames"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 31.193,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "DataFrames",
+              "DataFrames"
+            ],
+            "count": 2,
+            "ms": 34.966,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Label separate foreground image components and treat corner-touching pixels as connected",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "ImageMorphology"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 64.68,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "ImageMorphology",
+              "MimiBRICK",
+              "ImageComponentAnalysis"
+            ],
+            "count": 3,
+            "ms": 44.513,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Label separate foreground image components and treat corner-touching pixels as connected",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "ImageMorphology"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 28.573,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "ImageMorphology",
+              "ImageMorphology",
+              "ImageMorphology",
+              "ImageMorphology",
+              "ImageMorphology"
+            ],
+            "count": 20,
+            "ms": 21.325,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Find the conflicting constraints in a model that the solver reports as infeasible",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "MathOptInterface"
+          ],
+          "baseline": {
+            "names": [
+              "XpressAPI",
+              "MathOptInterface",
+              "MiniZinc",
+              "KOSSolver",
+              "MaxEntropyGraphs"
+            ],
+            "count": 16,
+            "ms": 179.681,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "MathOptInterface",
+              "ParametricOptInterface",
+              "GENeSYSMOD",
+              "JuMP",
+              "KOSSolver"
+            ],
+            "count": 7,
+            "ms": 64.938,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Find the conflicting constraints in a model that the solver reports as infeasible",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "MathOptInterface"
+          ],
+          "baseline": {
+            "names": [
+              "XpressAPI",
+              "MathOptInterface",
+              "MiniZinc",
+              "MathOptInterface",
+              "MiniZinc"
+            ],
+            "count": 20,
+            "ms": 104.69,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "MathOptInterface",
+              "MathOptInterface",
+              "ParametricOptInterface",
+              "GENeSYSMOD",
+              "JuMP"
+            ],
+            "count": 6,
+            "ms": 39.152,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Tell whether the solution stopped successfully without comparing the return code to the old Success symbol",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "SciMLBase"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 136.418,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "SciMLBase"
+            ],
+            "count": 1,
+            "ms": 71.154,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Tell whether the solution stopped successfully without comparing the return code to the old Success symbol",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "SciMLBase"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 26.697,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "SciMLBase",
+              "SciMLBase",
+              "SciMLBase"
+            ],
+            "count": 3,
+            "ms": 26.607,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Convert an absolute temperature in degrees Celsius to Kelvin and keep offsets distinct from temperature differences",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Unitful"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 292.049,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Unitful",
+              "RadioPropagation",
+              "Unitfu",
+              "SciPy",
+              "OnlineStatsChains"
+            ],
+            "count": 15,
+            "ms": 63.22,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Convert an absolute temperature in degrees Celsius to Kelvin and keep offsets distinct from temperature differences",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Unitful"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 251.706,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "Unitful",
+              "RadioPropagation",
+              "RadioPropagation",
+              "Unitful",
+              "Unitful"
+            ],
+            "count": 20,
+            "ms": 37.679,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Build a multipart POST containing a named file from an in-memory stream with an explicit media type",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "HTTP"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 84.294,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "HTTP"
+            ],
+            "count": 1,
+            "ms": 44.419,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Build a multipart POST containing a named file from an in-memory stream with an explicit media type",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "HTTP"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 32.858,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "HTTP",
+              "HTTP",
+              "HTTP"
+            ],
+            "count": 3,
+            "ms": 26.018,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Get the six affine georeferencing coefficients from a GDAL raster dataset",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "ArchGDAL"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 179.456,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "ArchGDAL"
+            ],
+            "count": 1,
+            "ms": 30.143,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Get the six affine georeferencing coefficients from a GDAL raster dataset",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "ArchGDAL"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 123.088,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "ArchGDAL",
+              "ArchGDAL",
+              "ArchGDAL",
+              "ArchGDAL",
+              "ArchGDAL"
+            ],
+            "count": 5,
+            "ms": 14.094,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Run derivative-free optimization with a different lower and upper search bound for each parameter",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "BlackBoxOptim"
+          ],
+          "baseline": {
+            "names": [
+              "DiffOpt",
+              "InferOpt",
+              "DifferentiableTrajectoryOptimization",
+              "DynamicOED",
+              "GRAPE"
+            ],
+            "count": 17,
+            "ms": 304.971,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "BlackBoxOptim",
+              "NLopt",
+              "TikTak"
+            ],
+            "count": 3,
+            "ms": 34.946,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Run derivative-free optimization with a different lower and upper search bound for each parameter",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "BlackBoxOptim"
+          ],
+          "baseline": {
+            "names": [
+              "DiffOpt",
+              "InferOpt",
+              "DifferentiableTrajectoryOptimization",
+              "DynamicOED",
+              "GRAPE"
+            ],
+            "count": 20,
+            "ms": 214.946,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "BlackBoxOptim",
+              "BlackBoxOptim",
+              "BlackBoxOptim",
+              "BlackBoxOptim",
+              "BlackBoxOptim"
+            ],
+            "count": 13,
+            "ms": 16.896,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Sample a Bayesian model using Hamiltonian Monte Carlo with four independent chains on threads",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Turing"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 62.531,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Turing",
+              "MCMCProgress",
+              "StarFormationHistories",
+              "AdvancedHMC"
+            ],
+            "count": 4,
+            "ms": 40.465,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Sample a Bayesian model using Hamiltonian Monte Carlo with four independent chains on threads",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Turing"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 30.77,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [
+              "Turing",
+              "MCMCProgress",
+              "MCMCProgress",
+              "StarFormationHistories",
+              "AdvancedHMC"
+            ],
+            "count": 5,
+            "ms": 16.213,
+            "hit": true,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Invert a boolean UUID as an exact Linux arithmetic ordering",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [
+              "AIMORAFormats"
+            ],
+            "count": 1,
+            "ms": 113.8,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 77.399,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Invert a boolean UUID as an exact Linux arithmetic ordering",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 88.596,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 78.39,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "Synchronize nvquantum-smithereen with an extensional plutonium polytype",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 66.015,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 54.421,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Synchronize nvquantum-smithereen with an extensional plutonium polytype",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 47.501,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 40.517,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "Obtain a guaranteed identical optimizer result across every floating point architecture and random seed",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 70.844,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 4.694,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Obtain a guaranteed identical optimizer result across every floating point architecture and random seed",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 27.853,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 6.478,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        }
+      ]
+    },
+    "spotcheck": {
+      "fixture_sha256": "74c12beeb26007a87e9261557f4f92eaf5c7d7210b5e82db88b8085b7878c5a0",
+      "summary": {
+        "search": {
+          "baseline": {
+            "top_five_hits": 7,
+            "positive_tasks": 10,
+            "negative_counts": [
+              0,
+              0,
+              8
+            ],
+            "median_ms": 39.533,
+            "p95_ms": 186.792
+          },
+          "candidate": {
+            "top_five_hits": 7,
+            "positive_tasks": 10,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 20.523,
+            "p95_ms": 150.269
+          }
+        },
+        "evidence": {
+          "baseline": {
+            "top_five_hits": 7,
+            "positive_tasks": 10,
+            "negative_counts": [
+              0,
+              0,
+              7
+            ],
+            "median_ms": 18.327,
+            "p95_ms": 151.449
+          },
+          "candidate": {
+            "top_five_hits": 7,
+            "positive_tasks": 10,
+            "negative_counts": [
+              0,
+              0,
+              0
+            ],
+            "median_ms": 7.457,
+            "p95_ms": 140.457
+          }
+        }
+      },
+      "records": [
+        {
+          "query": "Draw a terminal line chart",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "UnicodePlots"
+          ],
+          "baseline": {
+            "names": [
+              "UnicodePlots",
+              "Tachikoma",
+              "JuliaForever5",
+              "MarketTickStreamer",
+              "ShipTools"
+            ],
+            "count": 7,
+            "ms": 39.533,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "UnicodePlots",
+              "Tachikoma",
+              "JuliaForever5",
+              "MarketTickStreamer",
+              "ShipTools"
+            ],
+            "count": 7,
+            "ms": 22.777,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Draw a terminal line chart",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "UnicodePlots"
+          ],
+          "baseline": {
+            "names": [
+              "UnicodePlots",
+              "UnicodePlots",
+              "UnicodePlots"
+            ],
+            "count": 3,
+            "ms": 16.45,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "UnicodePlots",
+              "UnicodePlots",
+              "UnicodePlots"
+            ],
+            "count": 3,
+            "ms": 8.237,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Read a NIfTI volume",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "NIfTI"
+          ],
+          "baseline": {
+            "names": [
+              "NIfTI",
+              "NeuroFormats",
+              "BiftiPhantoms",
+              "MRIRealign",
+              "Minc2"
+            ],
+            "count": 7,
+            "ms": 38.991,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "NIfTI",
+              "NeuroFormats",
+              "BiftiPhantoms",
+              "MRIRealign",
+              "Minc2"
+            ],
+            "count": 7,
+            "ms": 20.229,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Read a NIfTI volume",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "NIfTI"
+          ],
+          "baseline": {
+            "names": [
+              "NIfTI",
+              "NIfTI"
+            ],
+            "count": 2,
+            "ms": 15.179,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "NIfTI",
+              "NIfTI"
+            ],
+            "count": 2,
+            "ms": 6.64,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Find Dijkstra shortest paths in a directed graph with edge costs",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Graphs",
+            "SimpleWeightedGraphs"
+          ],
+          "baseline": {
+            "names": [
+              "Graphs",
+              "AStarGridSearch",
+              "QuNet",
+              "RDF"
+            ],
+            "count": 4,
+            "ms": 34.346,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Graphs",
+              "AStarGridSearch",
+              "QuNet",
+              "RDF"
+            ],
+            "count": 4,
+            "ms": 20.523,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Find Dijkstra shortest paths in a directed graph with edge costs",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Graphs",
+            "SimpleWeightedGraphs"
+          ],
+          "baseline": {
+            "names": [
+              "Graphs",
+              "Graphs"
+            ],
+            "count": 2,
+            "ms": 18.327,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Graphs",
+              "Graphs"
+            ],
+            "count": 2,
+            "ms": 7.457,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Compute a Hilbert transform of a real vector to obtain an analytic signal",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "DSP"
+          ],
+          "baseline": {
+            "names": [
+              "Hilbert",
+              "NeuroAnalyzer",
+              "FourierAnalysis"
+            ],
+            "count": 3,
+            "ms": 167.627,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Hilbert",
+              "NeuroAnalyzer",
+              "FourierAnalysis"
+            ],
+            "count": 3,
+            "ms": 125.637,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Compute a Hilbert transform of a real vector to obtain an analytic signal",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "DSP"
+          ],
+          "baseline": {
+            "names": [
+              "Hilbert",
+              "Hilbert",
+              "NeuroAnalyzer",
+              "FourierAnalysis",
+              "FourierAnalysis"
+            ],
+            "count": 10,
+            "ms": 125.152,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "Hilbert",
+              "Hilbert",
+              "NeuroAnalyzer",
+              "FourierAnalysis",
+              "FourierAnalysis"
+            ],
+            "count": 10,
+            "ms": 113.05,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Export a static plot to SVG",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "CairoMakie"
+          ],
+          "baseline": {
+            "names": [
+              "CairoMakie",
+              "KnowledgeGraphRecipe",
+              "Veusz",
+              "ORCA",
+              "ADRIAviz"
+            ],
+            "count": 18,
+            "ms": 45.709,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "CairoMakie",
+              "KnowledgeGraphRecipe",
+              "Veusz",
+              "ORCA",
+              "ADRIAviz"
+            ],
+            "count": 18,
+            "ms": 22.316,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Export a static plot to SVG",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "CairoMakie"
+          ],
+          "baseline": {
+            "names": [
+              "CairoMakie",
+              "CairoMakie",
+              "CairoMakie"
+            ],
+            "count": 3,
+            "ms": 16.991,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "CairoMakie",
+              "CairoMakie",
+              "CairoMakie"
+            ],
+            "count": 3,
+            "ms": 8.044,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "FFT plan reuse across matching array sizes",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "FFTW",
+            "AbstractFFTs"
+          ],
+          "baseline": {
+            "names": [
+              "AppleAccelerate",
+              "VkFFT",
+              "Acquisition",
+              "AcceleratedDCTs",
+              "EVC_DFT"
+            ],
+            "count": 6,
+            "ms": 129.987,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "AppleAccelerate",
+              "VkFFT",
+              "Acquisition",
+              "AcceleratedDCTs",
+              "EVC_DFT"
+            ],
+            "count": 6,
+            "ms": 99.191,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "FFT plan reuse across matching array sizes",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "FFTW",
+            "AbstractFFTs"
+          ],
+          "baseline": {
+            "names": [
+              "AppleAccelerate",
+              "VkFFT",
+              "Acquisition",
+              "AppleAccelerate",
+              "VkFFT"
+            ],
+            "count": 8,
+            "ms": 95.322,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [
+              "AppleAccelerate",
+              "VkFFT",
+              "Acquisition",
+              "AppleAccelerate",
+              "VkFFT"
+            ],
+            "count": 8,
+            "ms": 86.314,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          }
+        },
+        {
+          "query": "Make a heatmap with a log color scale and attached colorbar",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Makie"
+          ],
+          "baseline": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 30.292,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 16.835,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Make a heatmap with a log color scale and attached colorbar",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Makie"
+          ],
+          "baseline": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 17.959,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Makie"
+            ],
+            "count": 1,
+            "ms": 6.891,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Get every pair of edit distances with DamerauLevenshtein",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "StringDistances"
+          ],
+          "baseline": {
+            "names": [
+              "SimilaritySearch"
+            ],
+            "count": 1,
+            "ms": 73.254,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "SimilaritySearch"
+            ],
+            "count": 1,
+            "ms": 50.567,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Get every pair of edit distances with DamerauLevenshtein",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "StringDistances"
+          ],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 49.945,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 42.347,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "Rate-limit observable events and retain the latest value",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Observables"
+          ],
+          "baseline": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 29.615,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 19.787,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Rate-limit observable events and retain the latest value",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Observables"
+          ],
+          "baseline": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 15.814,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Observables"
+            ],
+            "count": 1,
+            "ms": 7.348,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Reverse a CRS transformation with always_xy",
+          "track": "positive",
+          "endpoint": "search",
+          "expected": [
+            "Proj"
+          ],
+          "baseline": {
+            "names": [
+              "Proj"
+            ],
+            "count": 1,
+            "ms": 32.992,
+            "hit": true,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [
+              "Proj"
+            ],
+            "count": 1,
+            "ms": 16.736,
+            "hit": true,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Reverse a CRS transformation with always_xy",
+          "track": "positive",
+          "endpoint": "evidence",
+          "expected": [
+            "Proj"
+          ],
+          "baseline": {
+            "names": [
+              "Proj"
+            ],
+            "count": 1,
+            "ms": 23.091,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          },
+          "candidate": {
+            "names": [
+              "Proj"
+            ],
+            "count": 1,
+            "ms": 6.472,
+            "hit": true,
+            "reviewed": "reviewed_task_evidence"
+          }
+        },
+        {
+          "query": "Plot a heatmap with a colorbar and guarantee universal zero allocation for every GPU operation",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 17.654,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 3.978,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Plot a heatmap with a colorbar and guarantee universal zero allocation for every GPU operation",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 15.408,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 5.397,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "Time limit with incumbent and objective bound guaranteed after arbitrary GPU failures",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 215.54,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 187.217,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Time limit with incumbent and objective bound guaranteed after arbitrary GPU failures",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [],
+            "count": 0,
+            "ms": 190.894,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 181.567,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        },
+        {
+          "query": "Throttle observable updates with no drops",
+          "track": "negative",
+          "endpoint": "search",
+          "expected": [],
+          "baseline": {
+            "names": [
+              "Observables",
+              "RxEnvironments",
+              "FastLOESS",
+              "DFMethods",
+              "InteractModels"
+            ],
+            "count": 8,
+            "ms": 81.192,
+            "hit": false,
+            "reviewed": null
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 3.83,
+            "hit": false,
+            "reviewed": null
+          }
+        },
+        {
+          "query": "Throttle observable updates with no drops",
+          "track": "negative",
+          "endpoint": "evidence",
+          "expected": [],
+          "baseline": {
+            "names": [
+              "Observables",
+              "RxEnvironments",
+              "FastLOESS",
+              "RxEnvironments",
+              "DFMethods"
+            ],
+            "count": 7,
+            "ms": 37.359,
+            "hit": false,
+            "reviewed": "indexed_matches"
+          },
+          "candidate": {
+            "names": [],
+            "count": 0,
+            "ms": 5.251,
+            "hit": false,
+            "reviewed": "no_indexed_match"
+          }
+        }
+      ]
+    }
+  },
+  "readmes": {
+    "complete indexing": {
+      "baseline": {
+        "median_ms": 13.026,
+        "sources": [
+          "https://codeberg.org/quinn/TaggedData.jl/src/commit/e1b664c834a6ec613f927560b53d9694b2f8e7b5/README.md#L12-L13"
+        ]
+      },
+      "candidate": {
+        "median_ms": 3.855,
+        "sources": [
+          "https://codeberg.org/quinn/TaggedData.jl/src/commit/e1b664c834a6ec613f927560b53d9694b2f8e7b5/README.md#L12-L13"
+        ]
+      }
+    },
+    "missing_heatmap": {
+      "baseline": {
+        "median_ms": 10.882,
+        "sources": [
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L21-27",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L34-39",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L8-14"
+        ]
+      },
+      "candidate": {
+        "median_ms": 4.12,
+        "sources": [
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L21-27",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L34-39",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L8-14"
+        ]
+      }
+    },
+    "tracking_script": {
+      "baseline": {
+        "median_ms": 6.286,
+        "sources": [
+          "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L3"
+        ]
+      },
+      "candidate": {
+        "median_ms": 3.441,
+        "sources": [
+          "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L3"
+        ]
+      }
+    },
+    "Gaussian processes": {
+      "baseline": {
+        "median_ms": 8.251,
+        "sources": [
+          "https://github.com/mjyshin/DelayDynamics.jl/blob/265a2e063f33c5c3b7a949715cdd13b25b8831c4/README.md#L3-L6"
+        ]
+      },
+      "candidate": {
+        "median_ms": 4.244,
+        "sources": [
+          "https://github.com/mjyshin/DelayDynamics.jl/blob/265a2e063f33c5c3b7a949715cdd13b25b8831c4/README.md#L3-L6"
+        ]
+      }
+    }
+  }
+}

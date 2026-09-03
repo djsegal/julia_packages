@@ -1,0 +1,1343 @@
+{
+  "catalog": "01063456f55615a6dba2dc8114095f6eeb2879b200b27ac6620a376a23019fc9",
+  "corpus_sha256": "ac9733f280f90d316d2b9acec552eee338379aa4c5014e0a8a62246c2f8dee68",
+  "suites": {
+    "holdout": {
+      "cases": [
+        {
+          "kind": "task",
+          "query": "run ensembles of differential equations in parallel on a GPU",
+          "expected": [
+            "DiffEqGPU"
+          ],
+          "excluded": [],
+          "baseline": [
+            "FindSteadyStates",
+            "LogicalEcologicalNetworks",
+            "WildlifeEpidemiology",
+            "Sirens",
+            "EcologicalKnowledgeGraphs"
+          ],
+          "candidate": [
+            "LockstepODE",
+            "FastSDE",
+            "FindSteadyStates",
+            "LogicalEcologicalNetworks",
+            "WildlifeEpidemiology"
+          ],
+          "baseline_count": 17,
+          "baseline_sha256": "2e4fc2fd96dc282c1a8bf0235159fc76cb3dcdafc2ccc829c91061ce86b559a1"
+        },
+        {
+          "kind": "task",
+          "query": "convert a Gmsh finite element mesh for Ferrite",
+          "expected": [
+            "FerriteGmsh"
+          ],
+          "excluded": [],
+          "baseline": [
+            "SymFEL",
+            "AirfoilGmsh",
+            "DelaunayTriangulation",
+            "FerriteGmsh",
+            "GridapGmsh"
+          ],
+          "candidate": [
+            "FerriteGmsh",
+            "FiniteElementMethod",
+            "FerriteIGA",
+            "Gmsh",
+            "SymFEL"
+          ],
+          "baseline_count": 15,
+          "baseline_sha256": "aa3877cbea41d322e5e107913fd3644c4ea2798f76b91cbf9cee394dafb2f916"
+        },
+        {
+          "kind": "task",
+          "query": "check that a Julia struct has concretely typed fields",
+          "expected": [
+            "CheckConcreteStructs"
+          ],
+          "excluded": [],
+          "baseline": [
+            "CheckConcreteStructs",
+            "Unityper",
+            "JuliaIR",
+            "Corset",
+            "ConcreteStructs"
+          ],
+          "candidate": [
+            "CheckConcreteStructs",
+            "Unityper",
+            "JuliaIR",
+            "Corset",
+            "ConcreteStructs"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "18bfc2d3b79c003452af78cfac3f32ab653811af39387ffcee272c52ae5d65f3"
+        },
+        {
+          "kind": "task",
+          "query": "render GitHub Flavored Markdown directly to a file",
+          "expected": [
+            "GithubMarkdown"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Hsm",
+            "GithubMarkdown",
+            "StaticMediaCompanion",
+            "ObsidianXranklin",
+            "TermInput"
+          ],
+          "candidate": [
+            "GithubMarkdown",
+            "ObsidianXranklin",
+            "StaticMediaCompanion",
+            "Hsm",
+            "TermInput"
+          ],
+          "baseline_count": 6,
+          "baseline_sha256": "ff7be9ef555ab99a05188c40866d08e4de887d9bdc98fd7b66387d1846256bd0"
+        },
+        {
+          "kind": "task",
+          "query": "fit delay coordinate embeddings and Gaussian processes for forecasting",
+          "expected": [
+            "DelayDynamics"
+          ],
+          "excluded": [],
+          "baseline": [
+            "RecurrenceAnalysis"
+          ],
+          "candidate": [
+            "RecurrenceAnalysis"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "33b974386b2deaa584e07baba0bff082f08d2da243e832e8a703202747741532"
+        },
+        {
+          "kind": "task",
+          "query": "load a BIDS dataset and process each participant with Unfold",
+          "expected": [
+            "UnfoldBIDS"
+          ],
+          "excluded": [],
+          "baseline": [
+            "UnfoldBIDS"
+          ],
+          "candidate": [
+            "UnfoldBIDS"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "c60f6df0713ae351ce3892f8d80daae6abbb57be1bc539a92aaa53270ff6aac7"
+        },
+        {
+          "kind": "task",
+          "query": "compile loops over sparse multidimensional arrays",
+          "expected": [
+            "Finch"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Finch",
+            "Latte",
+            "AlgebraicTensors",
+            "OptimizationReactant",
+            "PipeWireAORTC"
+          ],
+          "candidate": [
+            "Finch",
+            "Latte",
+            "AlgebraicTensors",
+            "OptimizationReactant",
+            "PipeWireAORTC"
+          ],
+          "baseline_count": 6,
+          "baseline_sha256": "56b7a4e6a9ed5931ecf8e085c66a4ce735ce9d87cb3a9793738123321a5c984c"
+        },
+        {
+          "kind": "task",
+          "query": "estimate a state-space model from time series input and output",
+          "expected": [
+            "ControlSystemIdentification"
+          ],
+          "excluded": [],
+          "baseline": [
+            "ModelingToolkit",
+            "ControlSystemsMTK",
+            "ReactionDiffusion",
+            "JitterTime",
+            "UniversalDiffEq"
+          ],
+          "candidate": [
+            "ModelingToolkit",
+            "ControlSystemsMTK",
+            "ReactionDiffusion",
+            "JitterTime",
+            "UniversalDiffEq"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "a70f6ab22782a9ddf9467ee5d5bf3b4201b916deb128c429efb9977ba94d53d8"
+        },
+        {
+          "kind": "task",
+          "query": "build a machine learning dataset from plink genotype files",
+          "expected": [
+            "SnpArrays"
+          ],
+          "excluded": [],
+          "baseline": [
+            "LearningHorse",
+            "PGENFiles",
+            "MendelIHT",
+            "FastaLoader",
+            "OrdinalGWAS"
+          ],
+          "candidate": [
+            "OrdinalGWAS",
+            "OpenADMIXTURE",
+            "TrajGWAS",
+            "LearningHorse",
+            "PGENFiles"
+          ],
+          "baseline_count": 7,
+          "baseline_sha256": "cb5cb0824f5e8ed2f913f2ae022eae36ca09dd6bcfab76e09d94a2651519b913"
+        },
+        {
+          "kind": "task",
+          "query": "read and write a mesh stored in a Gmsh file",
+          "expected": [
+            "Gmsh",
+            "FerriteGmsh"
+          ],
+          "excluded": [],
+          "baseline": [
+            "PlantGeom",
+            "AirfoilGmsh",
+            "CompScienceMeshes",
+            "BcubeGmsh",
+            "TreeAMR"
+          ],
+          "candidate": [
+            "AirfoilGmsh",
+            "StellaGmsh",
+            "Tessella",
+            "GeoGmsh",
+            "PlantGeom"
+          ],
+          "baseline_count": 19,
+          "baseline_sha256": "8b6fb1cd7868377ce9126d80a5abeff731486b3b4fd4ff7ef2022715801c4584"
+        },
+        {
+          "kind": "application",
+          "query": "create a static Pluto notebook page whose sliders still work",
+          "expected": [
+            "PlutoSliderServer"
+          ],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "e59faad9cdac7e70ff0e7343271f0cc1f8d2255d47d3eaf665771cd6f9e8998c"
+        },
+        {
+          "kind": "application",
+          "query": "generate static HTML with precomputed interactive Makie plots",
+          "expected": [
+            "MakieBake"
+          ],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "bd922496295ee57a26b0077714c1237419e41a7ff1cab258513fd812bf6e333c"
+        },
+        {
+          "kind": "application",
+          "query": "render a DataFrame as a LaTeX table",
+          "expected": [
+            "Latexify",
+            "PrettyTables"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Globtim",
+            "StyledTables",
+            "MacroEconometricModels",
+            "SummaryTables",
+            "RegressionTables"
+          ],
+          "candidate": [
+            "StyledTables",
+            "SummaryTables",
+            "LaTeXTabX",
+            "Globtim",
+            "MacroEconometricModels"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "471bcf5a121c24dbc68bfe281cccdcf27e0fd1c4bed37b791b4fba542fdff8d9"
+        },
+        {
+          "kind": "application",
+          "query": "generate spatially correlated random fields for lattice discrete particle models",
+          "expected": [
+            "LDPMRandomFields"
+          ],
+          "excluded": [],
+          "baseline": [
+            "LDPMRandomFields"
+          ],
+          "candidate": [
+            "LDPMRandomFields"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "4d892f3e7296c2611e5db6b223a7b60b71c64a2eca967d62620a236d345cfef9"
+        },
+        {
+          "kind": "application",
+          "query": "predict uncertainty of MLJ models using conformal prediction",
+          "expected": [
+            "ConformalPrediction",
+            "ConformalPredictionMLJ"
+          ],
+          "excluded": [],
+          "baseline": [
+            "ConformalPrediction",
+            "PartitionedLS",
+            "DoubleML"
+          ],
+          "candidate": [
+            "ConformalPrediction",
+            "PartitionedLS",
+            "DoubleML"
+          ],
+          "baseline_count": 3,
+          "baseline_sha256": "6970fdae69a2d27a46dbece61c17d2980a1267ea9dc2d73e7cdf6a2498136044"
+        },
+        {
+          "kind": "application",
+          "query": "build browser dashboards with dropdowns and Julia callbacks",
+          "expected": [
+            "Dash"
+          ],
+          "excluded": [],
+          "baseline": [
+            "TuringCallbacks"
+          ],
+          "candidate": [
+            "TuringCallbacks"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "e357b534f7dc7cd385564386f130fa0ba8b2ab3f21cd672c6d3d0e2a4fddf22b"
+        },
+        {
+          "kind": "application",
+          "query": "write a nonlinear optimization model with a deterministic global optimizer",
+          "expected": [
+            "EAGO",
+            "Alpine",
+            "BARON"
+          ],
+          "excluded": [],
+          "baseline": [
+            "DynamicBoundspODEsIneq",
+            "DynamicBounds",
+            "RiskAdjustedLinearizations",
+            "ClimateMARGO",
+            "MathProgIncidence"
+          ],
+          "candidate": [
+            "EAGO",
+            "DynamicBoundspODEsIneq",
+            "DynamicBounds",
+            "RiskAdjustedLinearizations",
+            "ClimateMARGO"
+          ],
+          "baseline_count": 14,
+          "baseline_sha256": "16a407efb678019ca7917ce23ce62c765ffb8e6d236aa4c161462e960c992fc4"
+        },
+        {
+          "kind": "application",
+          "query": "compute a spherical polygon area",
+          "expected": [
+            "SphericalGeometry",
+            "SphericalPolygons",
+            "GeometryOps"
+          ],
+          "excluded": [],
+          "baseline": [
+            "ConservativeRegridding",
+            "GeometryOps",
+            "GlobalRegridding",
+            "GeodeticOps",
+            "ManifoldMeshes"
+          ],
+          "candidate": [
+            "S2Geography",
+            "ManifoldMeshes",
+            "ConservativeRegridding",
+            "GeometryOps",
+            "GlobalRegridding"
+          ],
+          "baseline_count": 8,
+          "baseline_sha256": "798bacd3a30f91d7a7cb432895e94992ff9a3173df5cbe681c1e0e21d0a6d2c9"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to PETSc for solving sparse linear systems",
+          "expected": [
+            "IterativeSolvers",
+            "Krylov",
+            "KrylovKit",
+            "LinearSolve"
+          ],
+          "excluded": [
+            "PETSc"
+          ],
+          "baseline": [
+            "PETScDiffEq",
+            "BiGSTARS"
+          ],
+          "candidate": [
+            "PETScDiffEq",
+            "BiGSTARS"
+          ],
+          "baseline_count": 2,
+          "baseline_sha256": "38ec28812639db16c4606c3ca17df7a26213ee160dd4eb2e80664d7cfe00bc02"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to Pluto for Julia notebooks",
+          "expected": [
+            "IJulia",
+            "Olive",
+            "JupyterPlutoConverter"
+          ],
+          "excluded": [
+            "Pluto"
+          ],
+          "baseline": [
+            "PhyloNetworks",
+            "PlutoSliderServer",
+            "AccessorsExtra",
+            "NotebookToLaTeX",
+            "MIToS"
+          ],
+          "candidate": [
+            "PhyloNetworks",
+            "PlutoSliderServer",
+            "AccessorsExtra",
+            "NotebookToLaTeX",
+            "MIToS"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "7c5a40d69bd52ec0738477e1d490f7a8103f148e442d47bcefaf384073441ab5"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to Dash for interactive Julia web dashboards",
+          "expected": [
+            "Genie",
+            "GenieFramework",
+            "Stipple",
+            "Bonito",
+            "WGLMakie"
+          ],
+          "excluded": [
+            "Dash"
+          ],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "5a9e2148e108eafd536768049d823e60409f781e7999103dcf405f62caa35abe"
+        },
+        {
+          "kind": "negative",
+          "query": "stochastic bronze pineapple clock synthesis",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "678b13c41b520c39b432aac0274829f389cbacffc3c95bb6eb6a30363a0e2e3b"
+        },
+        {
+          "kind": "negative",
+          "query": "packagetteZyxV012991",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "4fcda260e706ead0138c9083302cf5d302afccc5202990f562405cef74c22ba6"
+        }
+      ],
+      "case_sha256": "35f0014a8e6ff6272a8ba71152ae58bd39ff85642409de88edceb3d193b6b401",
+      "baseline_top5": 8,
+      "candidate_top5": 9,
+      "positives": 21,
+      "negative_empty": 2
+    },
+    "confirmation": {
+      "cases": [
+        {
+          "kind": "task",
+          "query": "fit generalized linear mixed models with random slopes",
+          "expected": [
+            "MixedModels"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Metida",
+            "Margins",
+            "MixedModels",
+            "PyBayesianInference",
+            "PyBayesForge"
+          ],
+          "candidate": [
+            "MixedModels",
+            "Metida",
+            "Margins",
+            "PyBayesianInference",
+            "PyBayesForge"
+          ],
+          "baseline_count": 19,
+          "baseline_sha256": "1dff214ce832f754de51b78607398a5253b25e2e2a54e4ceddf57768d99d7e32"
+        },
+        {
+          "kind": "task",
+          "query": "parse timestamps that include named time zones",
+          "expected": [
+            "TimeZones",
+            "ZonedDateTimes"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Durations",
+            "TimeZones",
+            "InfrastructureTimeSeriesOpenAPIModels",
+            "InfraStore",
+            "Ecosons"
+          ],
+          "candidate": [
+            "TimeZones",
+            "Durations",
+            "InfrastructureTimeSeriesOpenAPIModels",
+            "InfraStore",
+            "Ecosons"
+          ],
+          "baseline_count": 8,
+          "baseline_sha256": "eac1fad589c70ec62a83fc8e83c6a17ae5de52c57a203166b76b9e1542212f69"
+        },
+        {
+          "kind": "task",
+          "query": "read compressed BGEN genotype data",
+          "expected": [
+            "BGEN"
+          ],
+          "excluded": [],
+          "baseline": [
+            "BGEN",
+            "Knockoffs",
+            "MendelImpute",
+            "TrajGWAS",
+            "PGENFiles"
+          ],
+          "candidate": [
+            "BGEN",
+            "MendelImpute",
+            "TrajGWAS",
+            "OrdinalGWAS",
+            "Knockoffs"
+          ],
+          "baseline_count": 6,
+          "baseline_sha256": "d7538721f42a1ab803230f97ea4d20bbba839ab012b09159ec058641353ad51e"
+        },
+        {
+          "kind": "task",
+          "query": "validate nested JSON against a schema",
+          "expected": [
+            "JSONSchema",
+            "JSONSchemaValidation"
+          ],
+          "excluded": [],
+          "baseline": [
+            "OpenAPI",
+            "CorvusJsonSchema",
+            "Harmonie",
+            "JSONSchema",
+            "VisualGeometryToolkitIO"
+          ],
+          "candidate": [
+            "JSONSchema",
+            "Harmonie",
+            "CorvusJsonSchema",
+            "OpenAPI",
+            "VisualGeometryToolkitIO"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "f632b64e83d12a2d5ff85c4f0fac08c87501967219dbf4d40068e86c82160dce"
+        },
+        {
+          "kind": "task",
+          "query": "render a scatter plot with Unicode characters in a terminal",
+          "expected": [
+            "UnicodePlots",
+            "WinstonTerminal"
+          ],
+          "excluded": [],
+          "baseline": [
+            "EvolvingDomains",
+            "MissingPatterns"
+          ],
+          "candidate": [
+            "EvolvingDomains",
+            "MissingPatterns"
+          ],
+          "baseline_count": 2,
+          "baseline_sha256": "588e8e639015fc0927e4b069185e1b0f3671a7a7a0c340b9892dba9bfac5fdd8"
+        },
+        {
+          "kind": "task",
+          "query": "watch the filesystem for changes to a directory",
+          "expected": [
+            "FileWatching",
+            "WatchPaths"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Revise",
+            "PlutoSliderServer",
+            "ReloadableMiddleware",
+            "Olive",
+            "XRootD"
+          ],
+          "candidate": [
+            "XRootD",
+            "BetterFileWatching",
+            "Revise",
+            "PlutoSliderServer",
+            "ReloadableMiddleware"
+          ],
+          "baseline_count": 15,
+          "baseline_sha256": "9dfc4119803db90caad452265fd53ece8d28ed3c444f3d35d80c9cbe7e320363"
+        },
+        {
+          "kind": "task",
+          "query": "load a model exchange FMU from the Functional Mock-up Interface",
+          "expected": [
+            "FMI",
+            "FMIImport",
+            "FMIBase"
+          ],
+          "excluded": [],
+          "baseline": [
+            "ModelingToolkit",
+            "FMI",
+            "Sunny",
+            "ClimaCoupler",
+            "FMIImport"
+          ],
+          "candidate": [
+            "FMIExchange",
+            "AeroPanels",
+            "FMIFlux",
+            "ModelingToolkit",
+            "FMI"
+          ],
+          "baseline_count": 12,
+          "baseline_sha256": "5f1eb7f1c99a0fb4e43ed78c5cc9814a40d2bd51a82acdf3e5e22afd21c32d29"
+        },
+        {
+          "kind": "application",
+          "query": "model two-dimensional fluid flow and radiative heat transfer on a mesh",
+          "expected": [
+            "RadiativeFlow"
+          ],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "1e04b9c63f4b96f995083e46765a4f1b06f16acaf458df748490d8d1ebb10308"
+        },
+        {
+          "kind": "application",
+          "query": "run stratified k-fold evaluation on a classifier",
+          "expected": [
+            "MLJ",
+            "MLBase",
+            "MLJBase",
+            "MacroCV",
+            "LearnAPI"
+          ],
+          "excluded": [],
+          "baseline": [
+            "NovaML"
+          ],
+          "candidate": [
+            "NovaML"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "4c40fb77bd5ebc47919c938b7d10ec5468ff6f68b29ac238fef784db11d10946"
+        },
+        {
+          "kind": "application",
+          "query": "make a document with Julia code outputs that can render as PDF through Pandoc",
+          "expected": [
+            "Books",
+            "Weave"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Weave",
+            "Books",
+            "Kanon",
+            "Playground"
+          ],
+          "candidate": [
+            "Weave",
+            "Books",
+            "Kanon",
+            "Playground"
+          ],
+          "baseline_count": 4,
+          "baseline_sha256": "4f1df56c5633a74edb2d179aa1013ec0bb6b138bb378cb8c8d093db2cc11e83f"
+        },
+        {
+          "kind": "application",
+          "query": "detect outliers in a signal and remove them before analysis",
+          "expected": [
+            "Buff",
+            "SignalAnalysis",
+            "OutlierDetection"
+          ],
+          "excluded": [],
+          "baseline": [
+            "JchemoData"
+          ],
+          "candidate": [
+            "JchemoData"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "22c040446637a84e0f16559382f8ee591d81431a0b8a06c6827cd7407a540ecd"
+        },
+        {
+          "kind": "application",
+          "query": "assemble an interactive notebook control from sliders and checkboxes",
+          "expected": [
+            "PlutoUI",
+            "Interact"
+          ],
+          "excluded": [],
+          "baseline": [
+            "MicroUI",
+            "Tk",
+            "DoECISORY"
+          ],
+          "candidate": [
+            "MicroUI",
+            "Tk",
+            "DoECISORY"
+          ],
+          "baseline_count": 3,
+          "baseline_sha256": "dc32b734353f354541cc3de27bb34d20b875ef9e75ba2a06744cb479a7e0ec79"
+        },
+        {
+          "kind": "application",
+          "query": "wrap a C library for distributed nonlinear and linear scientific solvers",
+          "expected": [
+            "PETSc"
+          ],
+          "excluded": [],
+          "baseline": [
+            "PETSc",
+            "SciMLStyle",
+            "ThrusterHelper"
+          ],
+          "candidate": [
+            "PETSc",
+            "SciMLStyle",
+            "ThrusterHelper"
+          ],
+          "baseline_count": 3,
+          "baseline_sha256": "05d0eae668464a9ef04114e53d7cd0cd86dd3fc0a2deed7037babc26750319bf"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to SQLite for local analytical SQL queries",
+          "expected": [
+            "DuckDB",
+            "DuckDB_jll",
+            "DataFusion",
+            "LibPQ",
+            "Dagger"
+          ],
+          "excluded": [
+            "SQLite"
+          ],
+          "baseline": [
+            "RDFLib"
+          ],
+          "candidate": [
+            "RDFLib"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "9ad188d84c9d060871a39d3968cb01e6bebbee9ab7471676c16fb35dd56998e7"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to CairoMakie for vector graphics without a display",
+          "expected": [
+            "Luxor",
+            "Plots",
+            "GR",
+            "Gadfly",
+            "Compose",
+            "VegaLite"
+          ],
+          "excluded": [
+            "CairoMakie"
+          ],
+          "baseline": [
+            "jEMach",
+            "ThreeBody3D"
+          ],
+          "candidate": [
+            "jEMach",
+            "ThreeBody3D"
+          ],
+          "baseline_count": 2,
+          "baseline_sha256": "2402458714703be19eebd0e58e57ca39e93dbc643a308106657e32075980654a"
+        },
+        {
+          "kind": "negative",
+          "query": "citrine alder atmospheric viola knitting package",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "78a96883af3c0f0ebd15e672cc75d21650b6bcf335b55c8a51bbdf7314d04877"
+        },
+        {
+          "kind": "negative",
+          "query": "uuidimaginary09aAz321",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "80605adf97e0ebc1918209bea6813599bd5aa6b329761c4d6ebe2df0a89981cb"
+        }
+      ],
+      "case_sha256": "f3923236f84c17578b446879db8e0f3a15824f0563c7a56c26c65fd7643ad8e3",
+      "baseline_top5": 7,
+      "candidate_top5": 7,
+      "positives": 15,
+      "negative_empty": 2
+    },
+    "conservative": {
+      "cases": [
+        {
+          "kind": "task",
+          "query": "fit a Cox proportional hazards survival model",
+          "expected": [
+            "Survival"
+          ],
+          "excluded": [],
+          "baseline": [
+            "Survival",
+            "BreslowCox",
+            "LSurvival",
+            "ModelZoo",
+            "SurvivalModels"
+          ],
+          "candidate": [
+            "Survival",
+            "LSurvival",
+            "BreslowCox",
+            "SurvivalModels",
+            "CoxDev"
+          ],
+          "baseline_count": 12,
+          "baseline_sha256": "f3466b6de45f86f4bbc5fd1a65303f6b035289897947c445cfa93e34ae159e55"
+        },
+        {
+          "kind": "task",
+          "query": "compute a sparse Jacobian with graph coloring",
+          "expected": [
+            "SparseDiffTools",
+            "SparseMatrixColorings",
+            "ADTypes",
+            "DifferentiationInterface"
+          ],
+          "excluded": [],
+          "baseline": [
+            "SparseDiffTools",
+            "SpAutoDiff",
+            "SparseMatrixColorings",
+            "ColPack",
+            "NonlinearEquations"
+          ],
+          "candidate": [
+            "SparseDiffTools",
+            "SparseMatrixColorings",
+            "SpAutoDiff",
+            "ColPack",
+            "SNOW"
+          ],
+          "baseline_count": 8,
+          "baseline_sha256": "531acd8c28a5631bb0d470818b06f35e18c37cb9b63be6cc35d50107030179cc"
+        },
+        {
+          "kind": "task",
+          "query": "interpolate elevation samples on a geographic grid",
+          "expected": [
+            "GeoStats",
+            "GeoStatsModels",
+            "Interpolations",
+            "GMT",
+            "NaturalNeighbours"
+          ],
+          "excluded": [],
+          "baseline": [
+            "TrackingLoops",
+            "JustPIC",
+            "IdentityByDescentDispersal",
+            "INLASPDERasters",
+            "GeoGmsh"
+          ],
+          "candidate": [
+            "TrackingLoops",
+            "JustPIC",
+            "IdentityByDescentDispersal",
+            "INLASPDERasters",
+            "GeoGmsh"
+          ],
+          "baseline_count": 10,
+          "baseline_sha256": "1e9ec34d479475fc01bdf70f98aaa286be019c2e59c8d5213a723055a6c03d3a"
+        },
+        {
+          "kind": "task",
+          "query": "decode GRIB atmospheric weather files",
+          "expected": [
+            "GRIB",
+            "GRIBDatasets"
+          ],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "a94d366fad26d68e9c2dee4fca6bd1c0e3eec4b0919510bfbf07ddfbe0b73b06"
+        },
+        {
+          "kind": "task",
+          "query": "translate MATLAB syntax into runnable Julia source",
+          "expected": [
+            "MATLABtoJulia",
+            "MatlabCompat",
+            "MATLAB"
+          ],
+          "excluded": [],
+          "baseline": [
+            "MarsHotO"
+          ],
+          "candidate": [
+            "MarsHotO"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "1d03ee6b2d23dd08320917aa06cb2ed58dd8cf2fafb73625804fc7376dc72b61"
+        },
+        {
+          "kind": "task",
+          "query": "measure memory allocations for a Julia function",
+          "expected": [
+            "BenchmarkTools",
+            "Chairmarks",
+            "Benchmarking",
+            "AllocCheck"
+          ],
+          "excluded": [],
+          "baseline": [
+            "AllocCheck",
+            "ParallelUtilities",
+            "ADOLC",
+            "FormulaCompiler",
+            "NonlinearEigenproblems"
+          ],
+          "candidate": [
+            "AllocCheck",
+            "ParallelUtilities",
+            "ADOLC",
+            "FormulaCompiler",
+            "NonlinearEigenproblems"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "9b7c58f25858d4e7dbde134b0a5b2c856669740399b8ea89b8a7d0e749ff2ae1"
+        },
+        {
+          "kind": "application",
+          "query": "build finite element meshes from gmsh and solve elasticity",
+          "expected": [
+            "FerriteGmsh",
+            "Ferrite",
+            "GridapGmsh",
+            "Gridap",
+            "JuAFEM",
+            "FinEtools"
+          ],
+          "excluded": [],
+          "baseline": [
+            "SpinDoctor",
+            "SymFEL",
+            "AirfoilGmsh",
+            "DelaunayTriangulation",
+            "AcousticScattering"
+          ],
+          "candidate": [
+            "SymFEL",
+            "GridapGmsh",
+            "AirfoilGmsh",
+            "SpinDoctor",
+            "DelaunayTriangulation"
+          ],
+          "baseline_count": 18,
+          "baseline_sha256": "1894f58a40563406c3b84651438fcb5104b05e928be1b56698de828d47b1e856"
+        },
+        {
+          "kind": "application",
+          "query": "compute Allan deviation from frequency time series",
+          "expected": [
+            "AllanDeviations",
+            "AllanDeviation"
+          ],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "a53eab1f951b7ba7764b5272d24fc01f3a4422801185a6469963d083b58a240b"
+        },
+        {
+          "kind": "application",
+          "query": "reduce texture seams when reprojecting aerial image tiles",
+          "expected": [
+            "GeoDataFrames",
+            "ArchGDAL",
+            "SatelliteToolbox",
+            "Rasters",
+            "MosaicViews"
+          ],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "abe90c9a5acf6aa05c217b4c0df804b06b0375b4805af392ef842e41c6b4680e"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to CSV for large delimited files with parallel parsing",
+          "expected": [
+            "DLMReader",
+            "ChunkedCSV",
+            "Parsers",
+            "TextParse"
+          ],
+          "excluded": [
+            "CSV"
+          ],
+          "baseline": [
+            "ChunkedCSV"
+          ],
+          "candidate": [
+            "ChunkedCSV"
+          ],
+          "baseline_count": 1,
+          "baseline_sha256": "41ed291afcad0edeb0bc24bb15de851a0544a4bea67c9f0cf4cd3acff6c7007f"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to Plots for grammars of statistical graphics",
+          "expected": [
+            "AlgebraOfGraphics",
+            "Gadfly",
+            "VegaLite",
+            "StatsMakie",
+            "Makie"
+          ],
+          "excluded": [
+            "Plots"
+          ],
+          "baseline": [
+            "DataFrames",
+            "LithoWaferPlots"
+          ],
+          "candidate": [
+            "DataFrames",
+            "LithoWaferPlots"
+          ],
+          "baseline_count": 2,
+          "baseline_sha256": "5990a5253495005d3268244aa4efc35337c893eed6b6fa218575eef5faae94b2"
+        },
+        {
+          "kind": "negative",
+          "query": "solstice protobuf aquifer bassoon caramel",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "1e4b6e0c958ae00cd22a24867247f5ca66c899ac4fdb606bf5714072ac1a419a"
+        },
+        {
+          "kind": "negative",
+          "query": "umbrella carp neuronal quintuple bourbon splice",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "1cb3c86c2ec0bbf538d7377c10ed46fad4619f51aba3237c3e0549c40d5c8a5c"
+        },
+        {
+          "kind": "negative",
+          "query": "xvphaseyellowtail947zw",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "05951bd8d0e4189913eaa63d82d897681267ab258458c2fc02fe8a410d021637"
+        }
+      ],
+      "case_sha256": "b9e07299fd862b7fb6e2dcda190d0ae6b4dd539bd85f801f91fa8204e033375f",
+      "baseline_top5": 4,
+      "candidate_top5": 5,
+      "positives": 11,
+      "negative_empty": 3
+    },
+    "independent": {
+      "cases": [
+        {
+          "kind": "task",
+          "query": "read Apache Arrow tables with nested columns",
+          "expected": [
+            "Arrow",
+            "ArrowTypes"
+          ],
+          "excluded": [],
+          "baseline": [
+            "FunSQL",
+            "Parquet3"
+          ],
+          "candidate": [
+            "Parquet3",
+            "FunSQL"
+          ],
+          "baseline_count": 2,
+          "baseline_sha256": "ec07039edfc6aa187fcadfeea60993e19ce89e8444f8caaa8e6cdb85c220ea2f"
+        },
+        {
+          "kind": "task",
+          "query": "compute nonuniform fast Fourier transforms for irregular sample points",
+          "expected": [
+            "NFFT",
+            "FINUFFT",
+            "NonuniformFFTs"
+          ],
+          "excluded": [],
+          "baseline": [
+            "NFFTOperators",
+            "FastTransforms",
+            "ScatteringTransforms"
+          ],
+          "candidate": [
+            "NFFTOperators",
+            "FastTransforms",
+            "ScatteringTransforms"
+          ],
+          "baseline_count": 3,
+          "baseline_sha256": "f7c6d1e817b70d0110684000a89846d4dcc9a2856f6883f947e22eb3d9af161c"
+        },
+        {
+          "kind": "task",
+          "query": "find an optimal assignment in a rectangular cost matrix",
+          "expected": [
+            "Hungarian",
+            "JonkerVolgenant"
+          ],
+          "excluded": [],
+          "baseline": [
+            "LinearAssignment",
+            "Munkres",
+            "OperationsResearchModels",
+            "Assignment"
+          ],
+          "candidate": [
+            "LinearAssignment",
+            "Munkres",
+            "OperationsResearchModels",
+            "Assignment"
+          ],
+          "baseline_count": 4,
+          "baseline_sha256": "8636cf9acb2889bd12bbba701b47cd0e132a46546f14caf763e6f5927976e2ca"
+        },
+        {
+          "kind": "task",
+          "query": "parse a Newick tree with branch lengths",
+          "expected": [
+            "NewickTree",
+            "Phylo",
+            "PhyloNetworks"
+          ],
+          "excluded": [],
+          "baseline": [
+            "TreeTools",
+            "Cladistics",
+            "PhylogenyIO",
+            "TreeKnit",
+            "PANDA"
+          ],
+          "candidate": [
+            "TreeTools",
+            "PhylogenyIO",
+            "MetaPhylo",
+            "Cladistics",
+            "TreeKnit"
+          ],
+          "baseline_count": 18,
+          "baseline_sha256": "86af3e2468971e11096e9cfd4ed6f82cb733b0df5f8a1a56989013748bf4009f"
+        },
+        {
+          "kind": "task",
+          "query": "calculate confidence intervals by resampling observations",
+          "expected": [
+            "Bootstrap"
+          ],
+          "excluded": [],
+          "baseline": [
+            "NeuroStats",
+            "MetidaStats",
+            "EffectSizes",
+            "SpinMonteCarlo",
+            "SideKicks"
+          ],
+          "candidate": [
+            "MetidaStats",
+            "EffectSizes",
+            "Bootstrap",
+            "Fitty",
+            "LinearRegressionKit"
+          ],
+          "baseline_count": 18,
+          "baseline_sha256": "191ea0d1ef3c365c419357c0b50f5be8a277c6a97a2fd22d291852527879f049"
+        },
+        {
+          "kind": "task",
+          "query": "allocate a fixed size vector on the stack",
+          "expected": [
+            "StaticArrays",
+            "StaticArraysCore"
+          ],
+          "excluded": [],
+          "baseline": [
+            "TinyEigvals",
+            "QuantumAlgebra",
+            "GravitationalWaveforms",
+            "AllocationViewer",
+            "Casacore"
+          ],
+          "candidate": [
+            "Bumper",
+            "StaticBitArrays",
+            "TinyEigvals",
+            "QuantumAlgebra",
+            "GravitationalWaveforms"
+          ],
+          "baseline_count": 20,
+          "baseline_sha256": "8bb6d77b831a4ed4441b015a0dfa817a0ac0d1d059461999888f86b939ca946f"
+        },
+        {
+          "kind": "task",
+          "query": "turn a LaTeX table into an SVG image",
+          "expected": [
+            "MathTeXEngine",
+            "LaTeXStrings",
+            "Latexify",
+            "tectonic_jll"
+          ],
+          "excluded": [],
+          "baseline": [
+            "PGFPlotsX",
+            "Pinax",
+            "PeriodicTable",
+            "BAYSOL",
+            "StatusWindows"
+          ],
+          "candidate": [
+            "PGFPlotsX",
+            "Pinax",
+            "PeriodicTable",
+            "BAYSOL",
+            "StatusWindows"
+          ],
+          "baseline_count": 7,
+          "baseline_sha256": "a9b5c3a6f9c0b009160036962343066c8251cda8fe056c1f876ac6f8a8fe7dd8"
+        },
+        {
+          "kind": "alternative",
+          "query": "alternatives to DataFrames for lazy tabular queries",
+          "expected": [
+            "Query",
+            "Queryverse",
+            "IndexedTables",
+            "DataFramesMeta",
+            "TableOperations"
+          ],
+          "excluded": [
+            "DataFrames"
+          ],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "101ad3de694f1d8d5d1048838e3e9b448c5879a07dfd2681047ce85ed6ed8a09"
+        },
+        {
+          "kind": "negative",
+          "query": "cinderblock lilac reindeer accordion pottery",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "a8f76ca386bdbc5f610233c90332adfc323b96b79c8e9a68bb7920dee146b39a"
+        },
+        {
+          "kind": "negative",
+          "query": "maple flugelhorn yuletide palindrome lantern",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "dab2f3a14593ac6d7faf3cf144a02384359b2c0887f59b97917d9cbb0beb714c"
+        },
+        {
+          "kind": "negative",
+          "query": "zzz1377independentwordxq",
+          "expected": [],
+          "excluded": [],
+          "baseline": [],
+          "candidate": [],
+          "baseline_count": 0,
+          "baseline_sha256": "b95237084eaa70a489bbe5d5f8f2aef6ef31a484c37fb9ef289c141b17bbfce0"
+        }
+      ],
+      "case_sha256": "03efe28069b1e7ae35a7829c8aaf333b208afcdbc3784718f957b2f3d34d247f",
+      "baseline_top5": 0,
+      "candidate_top5": 1,
+      "positives": 8,
+      "negative_empty": 3
+    }
+  }
+}

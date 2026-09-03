@@ -1,0 +1,1055 @@
+{
+  "origin": "http://127.0.0.1:3777",
+  "catalog": "2db70b0a631c84fc2f7e13d51d01f8083c023c27ee4bc9edc3904a1d1c303645",
+  "fixture_sha256": "c7bb82fe40c63be2c2a0c362bd4fece410c7cee80f443ae109c29fbe8d07b200",
+  "records": [
+    {
+      "track": "positive",
+      "query": {
+        "query": "Select a matrix element by row and column names instead of numeric positions",
+        "likely": [
+          "NamedArrays"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 42.295,
+      "response_sha256": "d6c4f7b394efd1eded8cfd76c316c1adc8b6f7015ee26da19eb41c0873153c4a",
+      "count": 17,
+      "status": null,
+      "results": [
+        {
+          "name": "NamedArrays",
+          "uuid": "86f7a689-2022-50b4-a561-43c23ac3c673",
+          "url": "/p/namedarrays",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.10.5",
+            "tree": "33d258318d9e049d26c02ca31b4843b2c851c0b0",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "In some cases, e.g., with contingency tables, it would be very handy to be able to use named Integer indices.  In this case, in order to circumvent the normal `AbstractArray` interpretation of the index, you can wrap the indexing argument in the type `Name()`\n```julia\njulia> dodgy[Name(1), Name(30)] == a[2, 3] ## true\ntrue\n```\n\n### Named indices\n\n```julia\njulia> n = NamedArray([1 2 3; 4 5 6], ([\"one\", \"two\"], [:a, :b, :c]))\n2\u00d73 Named Matrix{Int64}\nA \u2572 B \u2502 a  b  c\n\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\none   \u2502 1  2  3\ntwo   \u2502 4  5  6\n\n\njulia> n[\"one\", :a] == 1\ntrue\n\njulia> n[:, :b] == [2, 5]\ntrue\n\njulia> n[\"two\", [1, 3]] == [4, 6]\ntrue"
+          }
+        },
+        {
+          "name": "IntersecT",
+          "uuid": "b262a841-46b1-4418-b8a4-94cbac2a4e8a",
+          "url": "/p/intersect",
+          "evidence": null
+        },
+        {
+          "name": "SLCE",
+          "uuid": "854eb3e0-bd75-4c3b-927c-573f5c6d8b1d",
+          "url": "/p/slce",
+          "evidence": null
+        },
+        {
+          "name": "Prism",
+          "uuid": "3fea0f5b-4774-4b8c-bfb9-727f0d5ab437",
+          "url": "/p/prism-b5aa441c-9701-4b59-9410-b5827acf8ddb",
+          "evidence": null
+        },
+        {
+          "name": "AxisKeys",
+          "uuid": "94b1ba4f-4ee9-5380-92f1-94cde586c3c5",
+          "url": "/p/axiskeys",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Select a matrix element by row and column names instead of numeric positions",
+        "likely": [
+          "NamedArrays"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 14.536,
+      "response_sha256": "62a0d741bf89b62bbc3b226b8cfc53f33e997ccbea15ac159627fdf4466e20f1",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "NamedArrays",
+          "uuid": "86f7a689-2022-50b4-a561-43c23ac3c673",
+          "url": "/evidence/437f846e4917e6e1a344538e25082d401b4e6d9b2807d83a2662cb90767921a3",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.10.5",
+            "tree": "33d258318d9e049d26c02ca31b4843b2c851c0b0",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "In some cases, e.g., with contingency tables, it would be very handy to be able to use named Integer indices.  In this case, in order to circumvent the normal `AbstractArray` interpretation of the index, you can wrap the indexing argument in the type `Name()`\n```julia\njulia> dodgy[Name(1), Name(30)] == a[2, 3] ## true\ntrue\n```\n\n### Named indices\n\n```julia\njulia> n = NamedArray([1 2 3; 4 5 6], ([\"one\", \"two\"], [:a, :b, :c]))\n2\u00d73 Named Matrix{Int64}\nA \u2572 B \u2502 a  b  c\n\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\none   \u2502 1  2  3\ntwo   \u2502 4  5  6\n\n\njulia> n[\"one\", :a] == 1\ntrue\n\njulia> n[:, :b] == [2, 5]\ntrue\n\njulia> n[\"two\", [1, 3]] == [4, 6]\ntrue"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Take a weighted sample without repeating items and return the selected items in their original order",
+        "likely": [
+          "StatsBase"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 34.953,
+      "response_sha256": "2370e4306c1f2c4d242b6b5037bc01cd053563c745e5f1ef3ad10a4435fff5f5",
+      "count": 5,
+      "status": null,
+      "results": [
+        {
+          "name": "StatsBase",
+          "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+          "url": "/p/statsbase",
+          "evidence": {
+            "path": "src/sampling.jl",
+            "source": null,
+            "version": "0.34.14",
+            "tree": "85faad09701372d7cbd37f3d1acdc06986d495dc",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    sample([rng], a, [wv::AbstractWeights], n::Integer; replace=true, ordered=false)\n\nSelect a random, optionally weighted sample of size `n` from an array `a`\nusing a polyalgorithm. Sampling probabilities are proportional to the weights\ngiven in `wv`, if provided. `replace` dictates whether sampling is performed\nwith replacement. `ordered` dictates whether\nan ordered sample (also called a sequential sample, i.e. a sample where\nitems appear in the same order as in `a`) should be taken.\n\nOptionally specify a random number generator `rng` as the first argument\n(defaults to `Random.default_rng()`).\n\"\"\"\nfunction sample(rng::AbstractRNG, a::AbstractArray{T}, n::Integer;\n                replace::Bool=true, ordered::Bool=false) where T\n    sample!(rng, a, Vector{T}(undef, n); replace=replace, ordered=ordered)\nend\nsample(a::AbstractArray, n::Integer; replace::Bool=true, ordered::Bool=false) ="
+          }
+        },
+        {
+          "name": "SimilaritySearch",
+          "uuid": "053f045d-5466-53fd-b400-a066f88fe02a",
+          "url": "/p/similaritysearch",
+          "evidence": null
+        },
+        {
+          "name": "BayesianRegressionReports",
+          "uuid": "f8b23001-31aa-4cc1-90ce-13c1117ab315",
+          "url": "/p/bayesianregressionreports",
+          "evidence": null
+        },
+        {
+          "name": "OdinJuliaAnalysis",
+          "uuid": "b7c19df0-63a0-4bdd-b8e2-381f46e754e8",
+          "url": "/p/odinjuliaanalysis",
+          "evidence": null
+        },
+        {
+          "name": "ras_paper_eval",
+          "uuid": "0ac65fa4-4cdf-4411-b58d-a78bac28f594",
+          "url": "/p/ras_paper_eval",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Take a weighted sample without repeating items and return the selected items in their original order",
+        "likely": [
+          "StatsBase"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 9.215,
+      "response_sha256": "35973bcae8e97bd3debee1d15a6ba52e8aa23f0db43e8d24bb44a4628e260930",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "StatsBase",
+          "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+          "url": "/evidence/cde5181d54cfdadda57c466d048ca5c5ea600a17e9c8d9ee9aabd21d8b67d01e",
+          "evidence": {
+            "path": "src/sampling.jl",
+            "source": null,
+            "version": "0.34.14",
+            "tree": "85faad09701372d7cbd37f3d1acdc06986d495dc",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    sample([rng], a, [wv::AbstractWeights], n::Integer; replace=true, ordered=false)\n\nSelect a random, optionally weighted sample of size `n` from an array `a`\nusing a polyalgorithm. Sampling probabilities are proportional to the weights\ngiven in `wv`, if provided. `replace` dictates whether sampling is performed\nwith replacement. `ordered` dictates whether\nan ordered sample (also called a sequential sample, i.e. a sample where\nitems appear in the same order as in `a`) should be taken.\n\nOptionally specify a random number generator `rng` as the first argument\n(defaults to `Random.default_rng()`).\n\"\"\"\nfunction sample(rng::AbstractRNG, a::AbstractArray{T}, n::Integer;\n                replace::Bool=true, ordered::Bool=false) where T\n    sample!(rng, a, Vector{T}(undef, n); replace=replace, ordered=ordered)\nend\nsample(a::AbstractArray, n::Integer; replace::Bool=true, ordered::Bool=false) ="
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Reuse a gradient configuration when calling automatic differentiation repeatedly on vectors of the same type",
+        "likely": [
+          "ForwardDiff"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 30.413,
+      "response_sha256": "a40f114afe7b5eb4a79acb16a6de1ab4e371f48447b8c3203d7bab4dd6e633e9",
+      "count": 6,
+      "status": null,
+      "results": [
+        {
+          "name": "ForwardDiff",
+          "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+          "url": "/p/forwarddiff",
+          "evidence": {
+            "path": "src/config.jl",
+            "source": null,
+            "version": "1.5.1",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    ForwardDiff.GradientConfig(f, x::AbstractArray, chunk::Chunk = Chunk(x))\n\nReturn a `GradientConfig` instance based on the type of `f` and type/shape of the input\nvector `x`.\n\nThe returned `GradientConfig` instance contains all the work buffers required by\n`ForwardDiff.gradient` and `ForwardDiff.gradient!`.\n\nIf `f` is `nothing` instead of the actual target function, then the returned instance can\nbe used with any target function. However, this will reduce ForwardDiff's ability to catch\nand prevent perturbation confusion (see https://github.com/JuliaDiff/ForwardDiff.jl/issues/83).\n\nThis constructor does not store/modify `x`.\n\"\"\"\nfunction GradientConfig(f::F,\n                        x::AbstractArray{V},\n                        ::Chunk{N} = Chunk(x),\n                        ::T = Tag(f, V)) where {F,V,N,T}\n    seeds = construct_seeds(Partials{N,V})\n    duals = similar(x, Dual{T,V,N})"
+          }
+        },
+        {
+          "name": "TruncatedDistributions",
+          "uuid": "77af390e-3af4-4cd8-bbfa-7ab7569c172d",
+          "url": "/p/truncateddistributions-831750ba-ab95-4b13-bb0d-e51c7471209a",
+          "evidence": null
+        },
+        {
+          "name": "LatticeMatrices",
+          "uuid": "dd6a91e4-736f-4540-ac85-13822ca7b545",
+          "url": "/p/latticematrices",
+          "evidence": null
+        },
+        {
+          "name": "HyperHessians",
+          "uuid": "06b494a0-c8e0-40cc-ad32-d99506a00a6c",
+          "url": "/p/hyperhessians",
+          "evidence": null
+        },
+        {
+          "name": "CarbonateCalculator",
+          "uuid": "a2b7c4d9-8e12-4f33-b1a9-9c8d7e6f5a4b",
+          "url": "/p/carbonatecalculator",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Reuse a gradient configuration when calling automatic differentiation repeatedly on vectors of the same type",
+        "likely": [
+          "ForwardDiff"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 13.107,
+      "response_sha256": "2dd59e6c43da5693aaa49d92e3348a904ab5cd66dca22f83a2f54060c87ab1eb",
+      "count": 3,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "ForwardDiff",
+          "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+          "url": "/evidence/7d073af12b698f4f716f70c827fcf7c67a3b4a61400212a11308cfc5dfb54698",
+          "evidence": {
+            "path": "src/config.jl",
+            "source": null,
+            "version": "1.5.1",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    ForwardDiff.GradientConfig(f, x::AbstractArray, chunk::Chunk = Chunk(x))\n\nReturn a `GradientConfig` instance based on the type of `f` and type/shape of the input\nvector `x`.\n\nThe returned `GradientConfig` instance contains all the work buffers required by\n`ForwardDiff.gradient` and `ForwardDiff.gradient!`.\n\nIf `f` is `nothing` instead of the actual target function, then the returned instance can\nbe used with any target function. However, this will reduce ForwardDiff's ability to catch\nand prevent perturbation confusion (see https://github.com/JuliaDiff/ForwardDiff.jl/issues/83).\n\nThis constructor does not store/modify `x`.\n\"\"\"\nfunction GradientConfig(f::F,\n                        x::AbstractArray{V},\n                        ::Chunk{N} = Chunk(x),\n                        ::T = Tag(f, V)) where {F,V,N,T}\n    seeds = construct_seeds(Partials{N,V})\n    duals = similar(x, Dual{T,V,N})"
+          }
+        },
+        {
+          "name": "ForwardDiff",
+          "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+          "url": "/evidence/0357377a68488860e5a2d0b4ba8df12986e8efb9eaecf4cf7d3e29d9e5453ae2",
+          "evidence": {
+            "path": "src/gradient.jl",
+            "source": null,
+            "version": "1.5.1",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    ForwardDiff.gradient(f, x::AbstractArray, cfg::GradientConfig = GradientConfig(f, x), check=Val{true}())\n\nReturn `\u2207f` evaluated at `x`, assuming `f` is called as `f(x)`.\nThe array `\u2207f` has the same shape as `x`, and its elements are\n`\u2207f[j, k, ...] = \u2202f/\u2202x[j, k, ...]`.\n\nThis method assumes that `isa(f(x), Real)`.\n\nSet `check` to `Val{false}()` to disable tag checking. This can lead to perturbation confusion, so should be used with care.\n\"\"\"\nfunction gradient(f::F, x::AbstractArray, cfg::GradientConfig{T} = GradientConfig(f, x), ::Val{CHK}=Val{true}()) where {F, T, CHK}\n    require_one_based_indexing(x)\n    CHK && checktag(T, f, x)\n    if chunksize(cfg) == structural_length(x)\n        return vector_mode_gradient(f, x, cfg)\n    else"
+          }
+        },
+        {
+          "name": "ForwardDiff",
+          "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+          "url": "/evidence/789d4fe809f8766df510b19c5ae4a94b74cbdb10abbf276c3b1eece32ef56bc1",
+          "evidence": {
+            "path": "docs/src/user/advanced.md",
+            "source": null,
+            "version": "1.5.1",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "# input vector\njulia> x = rand(10000);\n\n# output buffer\njulia> out = similar(x);\n\n# construct GradientConfig with chunk size of 1\njulia> cfg1 = GradientConfig(rosenbrock, x, Chunk{1}());\n\n# construct GradientConfig with chunk size of 4\njulia> cfg4 = GradientConfig(rosenbrock, x, Chunk{4}());"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Load a Julia table into a new temporary in-memory SQLite database",
+        "likely": [
+          "SQLite"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 27.912,
+      "response_sha256": "78771af1cfda40280b15ea33c87781c1c3db6ab2b8faa0ac0609655bcd89e1b1",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "SQLite",
+          "uuid": "0aa819cd-b072-5ff4-a722-6bc24af294d9",
+          "url": "/p/sqlite",
+          "evidence": {
+            "path": "src/SQLite.jl",
+            "source": null,
+            "version": "1.11.0",
+            "tree": "0393b6a3322096e1e269df61ef205a4acfb5a801",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "    `SQLite.DB()` => in-memory SQLite database\n    `SQLite.DB(file)` => file-based SQLite database\n\nConstructors for a representation of an sqlite database, either backed by an on-disk file or in-memory.\n\n`SQLite.DB` requires the `file` string argument in the 2nd definition\nas the name of either a pre-defined SQLite database to be opened,\nor if the file doesn't exist, a database will be created.\nNote that only sqlite 3.x version files are supported.\n\nThe `SQLite.DB` object represents a single connection to an SQLite database.\nAll other SQLite.jl functions take an `SQLite.DB` as the first argument as context.\n\nTo create an in-memory temporary database, call `SQLite.DB()`."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Load a Julia table into a new temporary in-memory SQLite database",
+        "likely": [
+          "SQLite"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 13.377,
+      "response_sha256": "e42e7b0263a71458040569927dc2617ecf1f39293f98f8d08cd96b75929e63a9",
+      "count": 2,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "SQLite",
+          "uuid": "0aa819cd-b072-5ff4-a722-6bc24af294d9",
+          "url": "/evidence/42c35cec20efdedcc17c7d5229cb201ce7fb9f69ca891bbd1c2bf8f385b6f472",
+          "evidence": {
+            "path": "src/SQLite.jl",
+            "source": null,
+            "version": "1.11.0",
+            "tree": "0393b6a3322096e1e269df61ef205a4acfb5a801",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "    `SQLite.DB()` => in-memory SQLite database\n    `SQLite.DB(file)` => file-based SQLite database\n\nConstructors for a representation of an sqlite database, either backed by an on-disk file or in-memory.\n\n`SQLite.DB` requires the `file` string argument in the 2nd definition\nas the name of either a pre-defined SQLite database to be opened,\nor if the file doesn't exist, a database will be created.\nNote that only sqlite 3.x version files are supported.\n\nThe `SQLite.DB` object represents a single connection to an SQLite database.\nAll other SQLite.jl functions take an `SQLite.DB` as the first argument as context.\n\nTo create an in-memory temporary database, call `SQLite.DB()`."
+          }
+        },
+        {
+          "name": "SQLite",
+          "uuid": "0aa819cd-b072-5ff4-a722-6bc24af294d9",
+          "url": "/evidence/f8ec53a0cab66cc12bc8f531a1ff0d3c0bf846effae59d976519a545bc129d80",
+          "evidence": {
+            "path": "src/tables.jl",
+            "source": null,
+            "version": "1.11.0",
+            "tree": "0393b6a3322096e1e269df61ef205a4acfb5a801",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    source |> SQLite.load!(db::SQLite.DB, tablename::String; temp::Bool=false, ifnotexists::Bool=false, replace::Bool=false, on_conflict::Union{String, Nothing} = nothing, analyze::Bool=false)\n    SQLite.load!(source, db, tablename; temp=false, ifnotexists=false, replace::Bool=false, on_conflict::Union{String, Nothing} = nothing, analyze::Bool=false)\n\nLoad a Tables.jl input `source` into an SQLite table that will be named `tablename` (will be auto-generated if not specified).\nBy default, rows are appended to an existing table. The source column names must\nmatch the existing table, but their order may differ. Table constraints and the\nselected conflict resolution algorithm still apply.\n\n  * `temp=true` will create a temporary SQLite table that will be destroyed automatically when the database is closed\n  * `ifnotexists` is passed to `createtable!` when creating a table. It does not prevent appending to an existing table.\n  * `on_conflict=nothing` allows to specify an alternative [constraint conflict resolution algorithm](https://sqlite.org/lang_conflict.html): \"ABORT\", \"FAIL\", \"IGNORE\", \"REPLACE\", or \"ROLLBACK\".\n  * `replace=false` controls whether an `INSERT INTO ...` statement is generated or a `REPLACE INTO ...`. This keyword argument exists for backward compatibility, and is overridden if an algorithm is selected using the `on_conflict` keyword.\n  * `analyze=true` will execute `ANALYZE` at the end of the insert\n\n```jldoctest\njulia> db = SQLite.DB();\n\njulia> SQLite.load!((id = [1, 2],), db, \"items\");\n\njulia> SQLite.load!((id = [3],), db, \"items\");\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Use a double-ended queue and take elements from both the front and back",
+        "likely": [
+          "DataStructures"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 29.475,
+      "response_sha256": "8791f6a08233636cd4463112b1cdbfdc66ab19c1d109e380a1ad67db809663f8",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "DataStructures",
+          "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+          "url": "/p/datastructures",
+          "evidence": {
+            "path": "docs/src/deque.md",
+            "source": null,
+            "version": "0.19.7",
+            "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "\nThe `Deque` implements the following methods:\n\n- [`==(x::Deque, y::Deque)`](@ref)\n- [`empty!(d::Deque{T}) where T`](@ref)\n- [`first(d::Deque)`](@ref)\n- [`isempty(d::Deque)`](@ref)\n- [`last(d::Deque)`](@ref)\n- [`length(d::Deque)`](@ref)\n- [`pop!(d::Deque{T}) where T`](@ref)\n- [`popfirst!(d::Deque{T}) where T`](@ref)\n- [`push!(d::Deque{T}, x) where T`](@ref)\n- [`pushfirst!(d::Deque{T}, x) where T`](@ref)\n\n-------"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Use a double-ended queue and take elements from both the front and back",
+        "likely": [
+          "DataStructures"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 15.147,
+      "response_sha256": "1f27d5f26d705f56752db9fc32fc83114b7357cc7bb6a0504c24d84361e54842",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "DataStructures",
+          "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+          "url": "/evidence/4f5273c811d4d813a30c2e939658cccf44693b81caa2a2406ddbefde3d3477c0",
+          "evidence": {
+            "path": "docs/src/deque.md",
+            "source": null,
+            "version": "0.19.7",
+            "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "\nThe `Deque` implements the following methods:\n\n- [`==(x::Deque, y::Deque)`](@ref)\n- [`empty!(d::Deque{T}) where T`](@ref)\n- [`first(d::Deque)`](@ref)\n- [`isempty(d::Deque)`](@ref)\n- [`last(d::Deque)`](@ref)\n- [`length(d::Deque)`](@ref)\n- [`pop!(d::Deque{T}) where T`](@ref)\n- [`popfirst!(d::Deque{T}) where T`](@ref)\n- [`push!(d::Deque{T}, x) where T`](@ref)\n- [`pushfirst!(d::Deque{T}, x) where T`](@ref)\n\n-------"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Combine two affine coordinate transformations and invert the result",
+        "likely": [
+          "CoordinateTransformations"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 29.278,
+      "response_sha256": "13568dd30f122cbb73694fe6082cf5b5a930236daa4f49bed97accc2bfa7dba1",
+      "count": 3,
+      "status": null,
+      "results": [
+        {
+          "name": "CoordinateTransformations",
+          "uuid": "150eb455-5306-5404-9cee-2592286d6298",
+          "url": "/p/coordinatetransformations",
+          "evidence": {
+            "path": "src/affine.jl",
+            "source": null,
+            "version": "0.6.4",
+            "tree": "a692f5e257d332de1e554e4566a4e5a8a72de2b2",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "function compose(t1::AffineMap, t2::AffineMap)\n    AffineMap(t1.linear * t2.linear, t1.translation + t1.linear * t2.translation)\nend\n\nfunction compose(t1::AffineMap, t2::LinearMap)\n    AffineMap(t1.linear * t2.linear, t1.translation)\nend\n\nfunction compose(t1::LinearMap, t2::AffineMap)\n    AffineMap(t1.linear * t2.linear, t1.linear * t2.translation)\nend\n\nfunction compose(t1::AffineMap, t2::Translation)\n    AffineMap(t1.linear, t1.translation + t1.linear * t2.translation)\nend\n\nfunction compose(t1::Translation, t2::AffineMap)\n    AffineMap(t2.linear, t1.translation + t2.translation)\nend\n\nfunction Base.inv(trans::AffineMap)\n    m_inv = inv(trans.linear)\n    AffineMap(m_inv, m_inv * (-trans.translation))\nend"
+          }
+        },
+        {
+          "name": "Nomograms",
+          "uuid": "b6901a49-8fc0-5115-9fef-fa1fe4b11763",
+          "url": "/p/nomograms",
+          "evidence": null
+        },
+        {
+          "name": "Geodesy",
+          "uuid": "0ef565a4-170c-5f04-8de2-149903a85f3d",
+          "url": "/p/geodesy",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Combine two affine coordinate transformations and invert the result",
+        "likely": [
+          "CoordinateTransformations"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 14.481,
+      "response_sha256": "201be0375b3d74bc8e4cc4938d6ec706a9a430a66e53c57a9015ff0b5ee12ae0",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "CoordinateTransformations",
+          "uuid": "150eb455-5306-5404-9cee-2592286d6298",
+          "url": "/evidence/a97a9ceddcb0321fa4181f28b9f2f1e7929c1271f9b9eebcd14647e02998f99f",
+          "evidence": {
+            "path": "src/affine.jl",
+            "source": null,
+            "version": "0.6.4",
+            "tree": "a692f5e257d332de1e554e4566a4e5a8a72de2b2",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "function compose(t1::AffineMap, t2::AffineMap)\n    AffineMap(t1.linear * t2.linear, t1.translation + t1.linear * t2.translation)\nend\n\nfunction compose(t1::AffineMap, t2::LinearMap)\n    AffineMap(t1.linear * t2.linear, t1.translation)\nend\n\nfunction compose(t1::LinearMap, t2::AffineMap)\n    AffineMap(t1.linear * t2.linear, t1.linear * t2.translation)\nend\n\nfunction compose(t1::AffineMap, t2::Translation)\n    AffineMap(t1.linear, t1.translation + t1.linear * t2.translation)\nend\n\nfunction compose(t1::Translation, t2::AffineMap)\n    AffineMap(t2.linear, t1.translation + t2.translation)\nend\n\nfunction Base.inv(trans::AffineMap)\n    m_inv = inv(trans.linear)\n    AffineMap(m_inv, m_inv * (-trans.translation))\nend"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rotate an image by an angle in radians and specify the output axes explicitly",
+        "likely": [
+          "ImageTransformations"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 29.177,
+      "response_sha256": "ab292b75aba1bfb9e859a2660655057ebc7bb1d1faebcfc17467dde524ab1a4a",
+      "count": 2,
+      "status": null,
+      "results": [
+        {
+          "name": "ImageTransformations",
+          "uuid": "02fcd773-0e25-5acc-982a-7f6622650795",
+          "url": "/p/imagetransformations",
+          "evidence": {
+            "path": "src/warp.jl",
+            "source": null,
+            "version": "0.10.3",
+            "tree": "d48ebb91ef84ce0c091f2161c5d29c119d8c7833",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "    imrotate(img, \u03b8, [indices]; kwargs...) -> imgr\n\nRotate image `img` by `\u03b8`\u2208[0,2\u03c0) in a clockwise direction around its center point.\n\n# Arguments\n\n- `img::AbstractArray`: the original image that you need to rotate.\n- `\u03b8::Real`: the rotation angle in clockwise direction.\n  To rotate the image in conter-clockwise direction, use a negative value instead.\n  To rotate the image by `d` degree, use the formular `\u03b8=d*\u03c0/180`.\n- `indices` (Optional): specifies the output image axes. By default, rotated image `imgr` will not be\n  cropped, and thus `axes(imgr) == axes(img)` does not hold in general.\n\n# Parameters\n\n!!! info\n    To construct `method` and `fillvalue` values, you may need to load `Interpolations` package first.\n\n- `method::Union{Degree, InterpolationType}`: the interpolation method you want to use. By default it is\n  `Linear()`."
+          }
+        },
+        {
+          "name": "SIFTFeatures",
+          "uuid": "ffbe621a-46c8-4cd9-a338-7594868b69cf",
+          "url": "/p/siftfeatures",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rotate an image by an angle in radians and specify the output axes explicitly",
+        "likely": [
+          "ImageTransformations"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 15.089,
+      "response_sha256": "0270179b996619d04b4bd7ae13e19fd8047b00bc33256668f2945103ea812244",
+      "count": 2,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "ImageTransformations",
+          "uuid": "02fcd773-0e25-5acc-982a-7f6622650795",
+          "url": "/evidence/896847847b00bcb7c86352b1797afbe1d75aa2e5d16f7424d982901052707a52",
+          "evidence": {
+            "path": "src/warp.jl",
+            "source": null,
+            "version": "0.10.3",
+            "tree": "d48ebb91ef84ce0c091f2161c5d29c119d8c7833",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "    imrotate(img, \u03b8, [indices]; kwargs...) -> imgr\n\nRotate image `img` by `\u03b8`\u2208[0,2\u03c0) in a clockwise direction around its center point.\n\n# Arguments\n\n- `img::AbstractArray`: the original image that you need to rotate.\n- `\u03b8::Real`: the rotation angle in clockwise direction.\n  To rotate the image in conter-clockwise direction, use a negative value instead.\n  To rotate the image by `d` degree, use the formular `\u03b8=d*\u03c0/180`.\n- `indices` (Optional): specifies the output image axes. By default, rotated image `imgr` will not be\n  cropped, and thus `axes(imgr) == axes(img)` does not hold in general.\n\n# Parameters\n\n!!! info\n    To construct `method` and `fillvalue` values, you may need to load `Interpolations` package first.\n\n- `method::Union{Degree, InterpolationType}`: the interpolation method you want to use. By default it is\n  `Linear()`."
+          }
+        },
+        {
+          "name": "ImageTransformations",
+          "uuid": "02fcd773-0e25-5acc-982a-7f6622650795",
+          "url": "/evidence/edc841f9dcdd4622f9a6ecca632fc177b6b1f56f67898bee4550927eb9143ff7",
+          "evidence": {
+            "path": "src/warp.jl",
+            "source": null,
+            "version": "0.10.3",
+            "tree": "d48ebb91ef84ce0c091f2161c5d29c119d8c7833",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "julia> imgr = imrotate(img, \u03c0/4);\n\njulia> imgr_cropped = imrotate(img, \u03c0/4, axes(img));\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Send the same Julia log messages to two loggers that each apply their own filtering",
+        "likely": [
+          "LoggingExtras"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 31.389,
+      "response_sha256": "e41cd26a08016db4bcfd17185473dca8344a98b5caedd691cc0d8e322263019d",
+      "count": 3,
+      "status": null,
+      "results": [
+        {
+          "name": "LoggingExtras",
+          "uuid": "e6f89c97-d47a-5376-807f-9c37f3926c36",
+          "url": "/p/loggingextras",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "1.3.0",
+            "tree": "0edd032d77e7582cb40e13f6873d1bdb1c0fd013",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "Loggers break down into four types:\n - *Sinks*: Sinks are the endpoint of a log message journey. They write it to file or display it on the console or set off a red flashing light in the laboratory. A Sink should never decide what to accept, only what to do with it.\n - *Filters*: Filters wrap around other loggers and decide whether or not to pass on a message. When that decision occurs, they can be further broken down (See `ActiveFilteredLogger` vs `EarlyFilteredLogger`).\n - *Transformers*: Transformers modify the content of log messages before passing them on, including metadata, such as severity level. Unlike Filters, they can't block a log message, but they could drop its level down to say Debug so that usually no one would see it.\n - *Tee*: There is only one possible TeeLogger, and it is central to log routing. It acts as a hub that receives one log message and then sends copies to all its child loggers. Like in the diagram above, it can be composed with Filters to control what goes where."
+          }
+        },
+        {
+          "name": "Binance",
+          "uuid": "cea3082c-a500-42ba-b008-7fc426d310bc",
+          "url": "/p/binance-22c1387a-7485-414c-891e-f85d9e68fd8b",
+          "evidence": null
+        },
+        {
+          "name": "LlamaChat",
+          "uuid": "d59c0f6f-a029-4609-b84b-92a0c559e842",
+          "url": "/p/llamachat",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Send the same Julia log messages to two loggers that each apply their own filtering",
+        "likely": [
+          "LoggingExtras"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 15.274,
+      "response_sha256": "6c9d49d1c376b07ec151964c75d00bbe97d2baea15cde6aabf51c3ebe25a85a6",
+      "count": 2,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "LoggingExtras",
+          "uuid": "e6f89c97-d47a-5376-807f-9c37f3926c36",
+          "url": "/evidence/d6c7523010c2e664716a90205f1969a1c79f3ebaefc924f2ee4d8b42d4f7242c",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "1.3.0",
+            "tree": "0edd032d77e7582cb40e13f6873d1bdb1c0fd013",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "Loggers break down into four types:\n - *Sinks*: Sinks are the endpoint of a log message journey. They write it to file or display it on the console or set off a red flashing light in the laboratory. A Sink should never decide what to accept, only what to do with it.\n - *Filters*: Filters wrap around other loggers and decide whether or not to pass on a message. When that decision occurs, they can be further broken down (See `ActiveFilteredLogger` vs `EarlyFilteredLogger`).\n - *Transformers*: Transformers modify the content of log messages before passing them on, including metadata, such as severity level. Unlike Filters, they can't block a log message, but they could drop its level down to say Debug so that usually no one would see it.\n - *Tee*: There is only one possible TeeLogger, and it is central to log routing. It acts as a hub that receives one log message and then sends copies to all its child loggers. Like in the diagram above, it can be composed with Filters to control what goes where."
+          }
+        },
+        {
+          "name": "LoggingExtras",
+          "uuid": "e6f89c97-d47a-5376-807f-9c37f3926c36",
+          "url": "/evidence/d03726ce73ef21a260fcd184148092d4bce3f3320eec24e66ee636427e426f21",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "1.3.0",
+            "tree": "0edd032d77e7582cb40e13f6873d1bdb1c0fd013",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "the `TeeLogger`, the `TransformerLogger`, and three types of filtered logger, the `FileLogger`,\nthe `DatetimeRotatingFileLogger` and the `FormatLogger`.\nAll of them, except `FormatLogger`, just wrap existing loggers.\n - The `TeeLogger` sends the logs to multiple different loggers.\n - The filter loggers control whether to write a message or not.\n     - The `MinLevelLogger` only allows messages to pass above a given severity level.\n     - The `EarlyFilteredLogger` lets you write filter rules based on the log message's `level`, `module`, `group` and `id`.\n     - The `ActiveFilteredLogger` lets you filter based on the full content."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rename a Julia struct field to a different property name when producing JSON",
+        "likely": [
+          "StructTypes"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 28.666,
+      "response_sha256": "ccda7982b87bad62cb7548a3c23df3db8879570f4e68591468548d4a784339b5",
+      "count": 2,
+      "status": null,
+      "results": [
+        {
+          "name": "StructTypes",
+          "uuid": "856f2bd8-1eba-4b0a-8007-ebc267875bd4",
+          "url": "/p/structtypes",
+          "evidence": {
+            "path": "src/StructTypes.jl",
+            "source": null,
+            "version": "1.11.1",
+            "tree": "fd6a55e88450cb4256e49103a5a243f065c7b781",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    StructTypes.names(::Type{T}) = ((:juliafield1, :serializedfield1), (:juliafield2, :serializedfield2))\n\nProvides a mapping of Julia field name to expected serialized object key name.\nThis affects both reading and writing.\nWhen reading the `serializedfield1` key, the `juliafield1` field of `T` will be set.\nWhen writing the `juliafield2` field of `T`, the output key will be `serializedfield2`.\n\"\"\"\nfunction names end"
+          }
+        },
+        {
+          "name": "CohomologyTables",
+          "uuid": "9d6d1e6a-3d2f-4e2b-8a71-1f1d1a2c9b40",
+          "url": "/p/cohomologytables",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rename a Julia struct field to a different property name when producing JSON",
+        "likely": [
+          "StructTypes"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 18.938,
+      "response_sha256": "80d46349e0f9fa6eadab51a3a86c6b9220aab5d4a7526690d33ef2de2160e4dc",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "StructTypes",
+          "uuid": "856f2bd8-1eba-4b0a-8007-ebc267875bd4",
+          "url": "/evidence/d2d188bcdca6353b4129be8b279199414b0408afaaddeb2a4c719fa9bc286401",
+          "evidence": {
+            "path": "src/StructTypes.jl",
+            "source": null,
+            "version": "1.11.1",
+            "tree": "fd6a55e88450cb4256e49103a5a243f065c7b781",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    StructTypes.names(::Type{T}) = ((:juliafield1, :serializedfield1), (:juliafield2, :serializedfield2))\n\nProvides a mapping of Julia field name to expected serialized object key name.\nThis affects both reading and writing.\nWhen reading the `serializedfield1` key, the `juliafield1` field of `T` will be set.\nWhen writing the `juliafield2` field of `T`, the output key will be `serializedfield2`.\n\"\"\"\nfunction names end"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Convert a vector of structured values to an array whose component fields are available as separate arrays",
+        "likely": [
+          "StructArrays"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 33.94,
+      "response_sha256": "7b142eb8d05b9bf181f4ee150fdaf44400cd2516dc2aa38cd7c699a46b53a9d6",
+      "count": 6,
+      "status": null,
+      "results": [
+        {
+          "name": "StructArrays",
+          "uuid": "09ab397b-f2b6-538f-b94a-2f83cf4a842a",
+          "url": "/p/structarrays",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/JuliaArrays/StructArrays.jl/blob/4decf2e8e190758390bf3c513a1ec809d738cc03/docs/src/index.md#L61-L83",
+            "version": "0.7.5",
+            "tree": "991e1707f2480103934b68046f0f6d826b744e7e",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "Finally, it is possible to create a `StructArray` from an array-of-structs:\n\n```jldoctest; setup=:(using StructArrays)\njulia> aos = [1+2im, 3+4im]\n2-element Vector{Complex{Int64}}:\n 1 + 2im\n 3 + 4im\n\njulia> aos.re     # Vectors do not have fields, so this is an error\nERROR: type Array has no field re\n[...]\n\njulia> soa = StructArray(aos)\n2-element StructArray(::Vector{Int64}, ::Vector{Int64}) with eltype Complex{Int64}:\n 1 + 2im\n 3 + 4im\n\njulia> soa.re\n2-element Vector{Int64}:\n 1\n 3\n```\n"
+          }
+        },
+        {
+          "name": "ChebyshevHelmoltzSolvers",
+          "uuid": "9051723b-82e1-492c-809d-4ceeb94e2557",
+          "url": "/p/chebyshevhelmoltzsolvers",
+          "evidence": null
+        },
+        {
+          "name": "PLASIMO",
+          "uuid": "92f5d88a-8ada-4acf-978c-376fcdc77374",
+          "url": "/p/plasimo",
+          "evidence": null
+        },
+        {
+          "name": "Pounce",
+          "uuid": "d6936b32-5725-4fc7-a7f0-c49c9e481b84",
+          "url": "/p/pounce",
+          "evidence": null
+        },
+        {
+          "name": "LatticeMatrices",
+          "uuid": "dd6a91e4-736f-4540-ac85-13822ca7b545",
+          "url": "/p/latticematrices",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Convert a vector of structured values to an array whose component fields are available as separate arrays",
+        "likely": [
+          "StructArrays"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 12.337,
+      "response_sha256": "f48f7177d5b5d0a8c534724330ccaef4102678703d366e9e2ef72781aff246ec",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "StructArrays",
+          "uuid": "09ab397b-f2b6-538f-b94a-2f83cf4a842a",
+          "url": "/evidence/8c30bc5d6362affbcb534b97a21f7c4b5c58a503663d6bf3e16dc35d4785a300",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/JuliaArrays/StructArrays.jl/blob/4decf2e8e190758390bf3c513a1ec809d738cc03/docs/src/index.md#L61-L83",
+            "version": "0.7.5",
+            "tree": "991e1707f2480103934b68046f0f6d826b744e7e",
+            "kind": "paragraph",
+            "evidence_role": "publisher_documentation",
+            "excerpt": "Finally, it is possible to create a `StructArray` from an array-of-structs:\n\n```jldoctest; setup=:(using StructArrays)\njulia> aos = [1+2im, 3+4im]\n2-element Vector{Complex{Int64}}:\n 1 + 2im\n 3 + 4im\n\njulia> aos.re     # Vectors do not have fields, so this is an error\nERROR: type Array has no field re\n[...]\n\njulia> soa = StructArray(aos)\n2-element StructArray(::Vector{Int64}, ::Vector{Int64}) with eltype Complex{Int64}:\n 1 + 2im\n 3 + 4im\n\njulia> soa.re\n2-element Vector{Int64}:\n 1\n 3\n```\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Group consecutive iterable elements by a key function while keeping equal keys in disconnected runs separate",
+        "likely": [
+          "IterTools"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 27.51,
+      "response_sha256": "9e3eb7abcfcf9a4be645a4b10b3d0d62eafe7612b15e181cf69650ad96675f13",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "IterTools",
+          "uuid": "c8e1da08-722c-5040-9ed9-7db0dc04731e",
+          "url": "/p/itertools",
+          "evidence": {
+            "path": "src/IterTools.jl",
+            "source": null,
+            "version": "1.11.0",
+            "tree": "123311cf9834c6ee6a8347bba9af68f255615391",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "    groupby(f, xs)\n\nGroup consecutive values that share the same result of applying `f`.\n\n```jldoctest\njulia> for i in groupby(x -> x[1], [\"face\", \"foo\", \"bar\", \"book\", \"baz\", \"zzz\"])\n           @show i\n       end\ni = [\"face\", \"foo\"]\ni = [\"bar\", \"book\", \"baz\"]\ni = [\"zzz\"]\n```\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Group consecutive iterable elements by a key function while keeping equal keys in disconnected runs separate",
+        "likely": [
+          "IterTools"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 13.389,
+      "response_sha256": "27ab6edbfc12a6acb8358bc271fb57bf5f61159417699ed588ef06e8296d8d85",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "IterTools",
+          "uuid": "c8e1da08-722c-5040-9ed9-7db0dc04731e",
+          "url": "/evidence/8c51b59fb660657f1aa2ead9408a853cce05459a74bb2f7dbc85c302e0cf5d97",
+          "evidence": {
+            "path": "src/IterTools.jl",
+            "source": null,
+            "version": "1.11.0",
+            "tree": "123311cf9834c6ee6a8347bba9af68f255615391",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "    groupby(f, xs)\n\nGroup consecutive values that share the same result of applying `f`.\n\n```jldoctest\njulia> for i in groupby(x -> x[1], [\"face\", \"foo\", \"bar\", \"book\", \"baz\", \"zzz\"])\n           @show i\n       end\ni = [\"face\", \"foo\"]\ni = [\"bar\", \"book\", \"baz\"]\ni = [\"zzz\"]\n```\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Skip the same positions across two vectors when either has a missing value",
+        "likely": [
+          "Missings"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 40.344,
+      "response_sha256": "ebc6dde4f5de208e8861a61d442ebb0f786fd2c001eed595e5461f0eec31ff4c",
+      "count": 20,
+      "status": null,
+      "results": [
+        {
+          "name": "Missings",
+          "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+          "url": "/p/missings",
+          "evidence": {
+            "path": "src/Missings.jl",
+            "source": null,
+            "version": "1.2.1",
+            "tree": "d9d20d6eb2a3290ba5c70a1c013b45305cc39c9e",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    skipmissings(args...)\n\nReturn a tuple of iterators wrapping each of the iterators in `args`, but\nskipping elements at positions where at least one of the iterators returns `missing`\n(listwise deletion of missing values).\n\n# Examples\n```julia-repl\njulia> x = [1, 2, missing, 4]; y = [1, 2, 3, missing];\n\njulia> tx, ty = skipmissings(x, y);\n\njulia> tx\nMissings.SkipMissings{Vector{Union{Missing, Int64}}}(Union{Missing, Int64}[1, 2, missing, 4]) comprised of 2 iterators\n\njulia> ty\nMissings.SkipMissings{Vector{Union{Missing, Int64}}}(Union{Missing, Int64}[1, 2, 3, missing]) comprised of 2 iterators\n"
+          }
+        },
+        {
+          "name": "ColorScales",
+          "uuid": "31aba9d7-1b70-4d4a-aefa-a818fd040592",
+          "url": "/p/colorscales",
+          "evidence": null
+        },
+        {
+          "name": "OdinJuliaAnalysis",
+          "uuid": "b7c19df0-63a0-4bdd-b8e2-381f46e754e8",
+          "url": "/p/odinjuliaanalysis",
+          "evidence": null
+        },
+        {
+          "name": "XML",
+          "uuid": "72c71f33-b9b6-44de-8c94-c961784809e2",
+          "url": "/p/xml-e7aaee35-b20f-44c1-9029-a545b6281aba",
+          "evidence": null
+        },
+        {
+          "name": "SatelliteSim",
+          "uuid": "7a2c9e64-3f5d-4b21-9c4a-8e1d2f6b0a55",
+          "url": "/p/satellitesim",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Skip the same positions across two vectors when either has a missing value",
+        "likely": [
+          "Missings"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 12.915,
+      "response_sha256": "a65d796cd61f6dcf93f8a1125e3163235445e819a628dd800b4e11f76d85fb73",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "Missings",
+          "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+          "url": "/evidence/f8bbeb954777ae06b91ffe038b3532b2549c00d862dc349e684c975bcc11ccba",
+          "evidence": {
+            "path": "src/Missings.jl",
+            "source": null,
+            "version": "1.2.1",
+            "tree": "d9d20d6eb2a3290ba5c70a1c013b45305cc39c9e",
+            "kind": "paragraph",
+            "evidence_role": "package_source",
+            "excerpt": "\"\"\"\n    skipmissings(args...)\n\nReturn a tuple of iterators wrapping each of the iterators in `args`, but\nskipping elements at positions where at least one of the iterators returns `missing`\n(listwise deletion of missing values).\n\n# Examples\n```julia-repl\njulia> x = [1, 2, missing, 4]; y = [1, 2, 3, missing];\n\njulia> tx, ty = skipmissings(x, y);\n\njulia> tx\nMissings.SkipMissings{Vector{Union{Missing, Int64}}}(Union{Missing, Int64}[1, 2, missing, 4]) comprised of 2 iterators\n\njulia> ty\nMissings.SkipMissings{Vector{Union{Missing, Int64}}}(Union{Missing, Int64}[1, 2, 3, missing]) comprised of 2 iterators\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Compute a floating point hash that is cryptographically collision-free for every arbitrary input"
+      },
+      "path": "/api/v1/search",
+      "ms": 210.16,
+      "response_sha256": "29eef510ea469c99e1eef2a2eda723fa4486b752547e08310a4ea25e309c32e4",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Compute a floating point hash that is cryptographically collision-free for every arbitrary input"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 197.265,
+      "response_sha256": "71adfefac405ddad0824626d0c6036b9969ed961801e22c7c1545a168b6039f9",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Recombine nvquantum-smithereen into a deterministic arbitrary unversioned universal polytype"
+      },
+      "path": "/api/v1/search",
+      "ms": 109.337,
+      "response_sha256": "40f7033e6faaee7cb923d5b9d725847e404432bc6fd93d2334bbc2ad71472d0a",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Recombine nvquantum-smithereen into a deterministic arbitrary unversioned universal polytype"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 100.28,
+      "response_sha256": "b2baacc8359dc641db21d800ff03f85d26f384ae07f1c8aa25fc53330c1ad547",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Guarantee that every Julia log event reaches all file and network loggers when every destination is unavailable"
+      },
+      "path": "/api/v1/search",
+      "ms": 36.814,
+      "response_sha256": "73c904d69d80fadc27f2ba2ade6e4f8a10d708928fbe65bfb253af42529904cc",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Guarantee that every Julia log event reaches all file and network loggers when every destination is unavailable"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 29.691,
+      "response_sha256": "1ee664f2e8a90d9f7cb15d6885540818f7632f8883e7caf7c992dca965920eaa",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    }
+  ]
+}

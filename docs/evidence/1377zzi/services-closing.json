@@ -1,0 +1,52 @@
+{
+  "services": {
+    "preview": {
+      "state": "running",
+      "runs": "102",
+      "last exit code": "241"
+    },
+    "catalog-refresh": {
+      "state": "not running",
+      "runs": "28",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "discovery": {
+      "state": "not running",
+      "runs": "24",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "mirror": {
+      "state": "not running",
+      "runs": "98",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "unregistered-mirror": {
+      "state": "not running",
+      "runs": "91",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "manual-validation": {
+      "state": "not running",
+      "runs": "21",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "build-census": {
+      "state": "not running",
+      "runs": "193",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "build-census-general": {
+      "state": "not running",
+      "runs": "33",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    }
+  },
+  "julia_count": 0
+}

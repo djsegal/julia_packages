@@ -10,15 +10,15 @@
   <p class="mt-2 text-sm text-gray-700"><%= @registration.dig("registry", "name") %> registry · Git tree
     <code class="break-all"><%= @tree %></code>
   </p>
-  <p class="mt-3 text-gray-700">One non-yanked release per package in this registry. The selected version falls within its recorded dependency bounds. Resolver and downstream test results are unmeasured.</p>
+  <p class="mt-3 text-gray-700">One non-yanked release per package in this registry. The selected version falls within its recorded dependency bounds.</p>
 
   <%= form_with url: release_dependents_path(@release_params.except(:tree)), method: :get, local: true,
                 class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
     <%= form.hidden_field :tree, value: @tree %>
-    <div class="min-w-0 max-w-full">
+    <div class="w-full min-w-0 sm:w-96">
       <%= form.label :symbol, "Qualified symbol (optional)", class: "block text-sm font-medium" %>
-      <%= form.text_field :symbol, value: @symbol, placeholder: "#{@package.name}.method", maxlength: 200, size: 24,
-                          class: "max-w-full rounded-md border bg-white px-3 py-2" %>
+      <%= form.text_field :symbol, value: @symbol, placeholder: "#{@package.name}.method", maxlength: 200,
+                          class: "w-full rounded-md border border-panel-boundary bg-white px-3 py-2" %>
     </div>
     <%= form.submit "Find dependents", class: "rounded-md bg-indigo-600 px-4 py-2 text-white" %>
   <% end %>
@@ -29,6 +29,11 @@
       <p class="mt-3 text-gray-700"><%= @symbol ? "No indexed static uses matched this symbol and release context." : "No recorded dependency bounds matched this release context." %></p>
     <% else %>
       <% if @symbol %>
+        <% assertions = @page[:rows].sum { |row| Array(row[:selected_assertions]).size } %>
+        <% if assertions.positive? %>
+          <% uses = @page[:rows].sum { |row| row[:static_uses].size } %>
+          <p class="mt-2 text-sm font-medium text-gray-900"><%= pluralize(uses, "static use") %> · <%= pluralize(assertions, "verified selected assertion") %> on this page</p>
+        <% end %>
         <p class="mt-2 text-gray-700">These excerpts show code in the named downstream tree. The registry bounds allow the selected dependency version.</p>
       <% end %>
       <ul class="mt-3 divide-y divide-list-divider rounded-lg border border-panel-boundary">
@@ -39,6 +44,13 @@
             <% row[:declarations].each do |claim| %>
               <p class="mt-1 break-words text-sm text-gray-700"><%= claim[:kind].capitalize %> dependency ·
                 <%= claim[:name] %> <%= claim[:compatibility].flat_map { |bound| Array(bound[:value]) }.uniq.join(", ") %></p>
+            <% end %>
+            <% Array(row[:selected_assertions]).each do |check| %>
+              <p class="mt-2 break-words text-sm text-gray-700">
+                Selected downstream assertion passed on Julia <%= check["julia"] %> · <%= check["platform"] %>.
+                <code><%= check.dig("test_source", "path") %>:<%= check.dig("test_source", "assertion_line") %></code>.
+                Full upstream suite unmeasured.
+              </p>
             <% end %>
             <% row[:static_uses].each_with_index do |use, index| %>
               <% id = "static-use-#{row[:uuid]}-#{index}" %>

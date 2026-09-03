@@ -1,0 +1,1102 @@
+{
+  "origin": "http://127.0.0.1:3797",
+  "catalog": "6fe704394a71494583c946c356c3d30236772e1b9ccbfda5066668890f762ce5",
+  "fixture_sha256": "1eba0018397afd2e41327c320c3c18fd29187d6b3f164ea5f6bafe2ce808c380",
+  "records": [
+    {
+      "track": "positive",
+      "query": {
+        "query": "Merge Julia native coverage counts with LCOV trace files from tests and restrict the trace records to project directories",
+        "likely": [
+          "Coverage"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 195.065,
+      "response_sha256": "47b8003a61fb615b29f5d5b05bc2f1d8b8f110e4d4c6b533967b8c7a1538a6e3",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Merge Julia native coverage counts with LCOV trace files from tests and restrict the trace records to project directories",
+        "likely": [
+          "Coverage"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 30.182,
+      "response_sha256": "dba671589b898332d5caff0fc7579514f95393f29f3b941eedf2da7575443443",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Read one FITS header keyword by name without loading the complete header",
+        "likely": [
+          "FITSIO"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 624.284,
+      "response_sha256": "1627e67d98824ce1ae3abece8b2f6119b82aa3cb47aa27a3e70a9ad2f001b93d",
+      "count": 20,
+      "status": null,
+      "results": [
+        {
+          "name": "TestImages",
+          "uuid": "5e47fb64-e119-507b-a336-dd2b206d9990",
+          "url": "/p/testimages",
+          "evidence": {
+            "path": "src/TestImages.jl",
+            "source": null,
+            "version": "1.9.0",
+            "tree": "fc32a2c7972e2829f34cf7ef10bbcb11c9b0a54c",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    img = testimage(filename; download_only=false, [ops...])\n\nLoad test image that partially matches `filename`, the first match is used if there're more\nthan one.\n\nIf `download_only=true`, the full filepath is returned.\nAny other keyword arguments `ops` will be passed to image IO backend through `FileIO.load`.\n\n# Example\n\n```julia\njulia> using TestImages\njulia> img = testimage(\"cameraman.tif\"); # fullname\njulia> img = testimage(\"cameraman\"); # without extension works\njulia> img = testimage(\"c\"); # with only partial name also works\n```\n\n# Extended help\n\nThe following is a complete list of testimages, you can also check them at\nhttps://testimages.juliaimages.org/\n\n$(reduce((x, y)->join([x, \"\\n - \\`\\\"\", splitext(y)[1], \"\\\"\\`\"]), sort(remotefiles); init=\"\"))\n\"\"\""
+          }
+        },
+        {
+          "name": "MuRAT",
+          "uuid": "5f0c2a9e-8f1d-4b7a-9c3e-2d6b1a4e7f10",
+          "url": "/p/murat",
+          "evidence": null
+        },
+        {
+          "name": "RINEXParser",
+          "uuid": "28565f2c-cea1-4611-871d-1d57561f65b6",
+          "url": "/p/rinexparser",
+          "evidence": null
+        },
+        {
+          "name": "DashReactgrid",
+          "uuid": "1b08a953-4be3-4667-9a23-19324f574885",
+          "url": "/p/dashreactgrid",
+          "evidence": null
+        },
+        {
+          "name": "WaitIO",
+          "uuid": "d19786dc-c986-4b1d-9838-faa08bcbccac",
+          "url": "/p/waitio",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Read one FITS header keyword by name without loading the complete header",
+        "likely": [
+          "FITSIO"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 272.262,
+      "response_sha256": "ea1e74e576d4a0d81f5e8641a8a476e15cf5d1d7065702d457b1c406135f2d55",
+      "count": 2,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "TestImages",
+          "uuid": "5e47fb64-e119-507b-a336-dd2b206d9990",
+          "url": "/evidence/0fcbdd19e86ffd1d294e88d800db45712628cd991ed40089c31e98ebca488ecf",
+          "evidence": {
+            "path": "src/TestImages.jl",
+            "source": null,
+            "version": "1.9.0",
+            "tree": "fc32a2c7972e2829f34cf7ef10bbcb11c9b0a54c",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    img = testimage(filename; download_only=false, [ops...])\n\nLoad test image that partially matches `filename`, the first match is used if there're more\nthan one.\n\nIf `download_only=true`, the full filepath is returned.\nAny other keyword arguments `ops` will be passed to image IO backend through `FileIO.load`.\n\n# Example\n\n```julia\njulia> using TestImages\njulia> img = testimage(\"cameraman.tif\"); # fullname\njulia> img = testimage(\"cameraman\"); # without extension works\njulia> img = testimage(\"c\"); # with only partial name also works\n```\n\n# Extended help\n\nThe following is a complete list of testimages, you can also check them at\nhttps://testimages.juliaimages.org/\n\n$(reduce((x, y)->join([x, \"\\n - \\`\\\"\", splitext(y)[1], \"\\\"\\`\"]), sort(remotefiles); init=\"\"))\n\"\"\""
+          }
+        },
+        {
+          "name": "TestImages",
+          "uuid": "5e47fb64-e119-507b-a336-dd2b206d9990",
+          "url": "/evidence/ed8f89cb60362d8b5e715932948d10ac70bb4953a2a7bd56aa1e59fec847ee4f",
+          "evidence": {
+            "path": "src/TestImages.jl",
+            "source": "https://github.com/JuliaImages/TestImages.jl/blob/e9f084cbd990b7724b540a2ab05dd4d255f1620a/src/TestImages.jl#L96-L118",
+            "version": "1.9.0",
+            "tree": "fc32a2c7972e2829f34cf7ef10bbcb11c9b0a54c",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    img = testimage(filename; download_only=false, [ops...])\n\nLoad test image that partially matches `filename`, the first match is used if there're more\nthan one.\n\nIf `download_only=true`, the full filepath is returned.\nAny other keyword arguments `ops` will be passed to image IO backend through `FileIO.load`.\n\n# Example\n\n```julia\njulia> using TestImages\njulia> img = testimage(\"cameraman.tif\"); # fullname\njulia> img = testimage(\"cameraman\"); # without extension works\njulia> img = testimage(\"c\"); # with only partial name also works\n```\n\n# Extended help\n\nThe following is a complete list of testimages, you can also check them at\nhttps://testimages.juliaimages.org/\n\n$(reduce((x, y)->join([x, \"\\n - \\`\\\"\", splitext(y)[1], \"\\\"\\`\"]), sort(remotefiles); init=\"\"))"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Accumulate two separate sums at once inside one parallel Julia loop",
+        "likely": [
+          "FLoops"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 302.363,
+      "response_sha256": "541ae733821909bbc5f0325c6ed992e89e65924d7866996f8c4a06990fabcae2",
+      "count": 9,
+      "status": null,
+      "results": [
+        {
+          "name": "HouseholdStages",
+          "uuid": "0c98d319-5992-4fdc-b5ff-08915dacd05b",
+          "url": "/p/householdstages",
+          "evidence": null
+        },
+        {
+          "name": "SatelliteSim",
+          "uuid": "7a2c9e64-3f5d-4b21-9c4a-8e1d2f6b0a55",
+          "url": "/p/satellitesim",
+          "evidence": null
+        },
+        {
+          "name": "PotentialFrameWork",
+          "uuid": "069ed237-161a-43fa-b820-4bdfd41b3db4",
+          "url": "/p/potentialframework",
+          "evidence": null
+        },
+        {
+          "name": "ChebyshevHelmoltzSolvers",
+          "uuid": "9051723b-82e1-492c-809d-4ceeb94e2557",
+          "url": "/p/chebyshevhelmoltzsolvers",
+          "evidence": null
+        },
+        {
+          "name": "JuliassicPark",
+          "uuid": "f1e977c7-1234-4567-b89a-aabbccddeeff",
+          "url": "/p/juliassicpark",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Accumulate two separate sums at once inside one parallel Julia loop",
+        "likely": [
+          "FLoops"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 256.22,
+      "response_sha256": "d7f3f6d637d1cf108a806cfe73d1c6ad21eccb210ada8d69abb8cb5fb4e8d7eb",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "List wildcard filename matches relative to a supplied directory instead of prefixing each result with that path",
+        "likely": [
+          "Glob"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 90.832,
+      "response_sha256": "30bdf938c53cb177a9ba8da478dcfef3972a356bb37779f286d5c5fd39328b55",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "OdinJuliaAnalysis",
+          "uuid": "b7c19df0-63a0-4bdd-b8e2-381f46e754e8",
+          "url": "/p/odinjuliaanalysis",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "List wildcard filename matches relative to a supplied directory instead of prefixing each result with that path",
+        "likely": [
+          "Glob"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 24.785,
+      "response_sha256": "1057a07067128115cf443b070d149a9a9ef82096f882f4163a7a56afe8019573",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Run an independent two-sample t-test from both groups\u2019 means, variances, and sample counts assuming a common population variance",
+        "likely": [
+          "HypothesisTests"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 648.584,
+      "response_sha256": "3202bc7794df5016d8e5991cd66c6b6e383bd3ed57092eeabb040bc31c2563c5",
+      "count": 15,
+      "status": null,
+      "results": [
+        {
+          "name": "MetaCommunityMetrics",
+          "uuid": "3ccb93f7-bd98-4150-a201-b30c241572df",
+          "url": "/p/metacommunitymetrics",
+          "evidence": {
+            "path": "docs/src/Example.md",
+            "source": "https://github.com/cralibe/MetaCommunityMetrics.jl/blob/fd2af743865a196c74d9aeeb3b93bed16b6a18ed/docs/src/Example.md#L94-L104",
+            "version": "1.3.0",
+            "tree": "98fd3f576c8e881ee83a9bb29235fb89dd7ab01e",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "```\nNow, we will use `DNCI_plot_groups()` to visualize the grouping at `Sampling_date_order` = 60:\n```julia\njulia> DNCI_plot_groups(grouping_result[60].Latitude, grouping_result[60].Longitude, \n         grouping_result[60].Group; output_file = \"groups.svg\")\n```\n![A plot showing the location of sites and their groups. Different colors represent different groups at `Sampling_date_order` = 60.](assets/groups.svg)\n\n\nWe can then join the data `df` with `grouping_result[60]` to obtain the matrix and group assignment column for calculating DNCI at `Sampling_date_order` = 60.\n```julia"
+          }
+        },
+        {
+          "name": "NeuroStats",
+          "uuid": "d956cd15-f295-4116-b825-311938cf4aeb",
+          "url": "/p/neurostats",
+          "evidence": {
+            "path": "src/functions/power.jl",
+            "source": "https://storage.julialang.net/package/d956cd15-f295-4116-b825-311938cf4aeb/ca8c7c2679997cda7042c0fc665e2550e2cec844",
+            "version": "0.2.5",
+            "tree": "ca8c7c2679997cda7042c0fc665e2550e2cec844",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    size_c2g(; <keyword arguments>)\n\nCalculate required sample size for a continuous variable (group 1 vs group 2).\n\n# Arguments\n\n- `m1::Real`: study group 1 mean\n- `s1::Real`: study group 1 standard deviation\n- `m2::Real`: study group 2 mean (expected)\n- `r::Int64=1`: enrollment ratio -- the ratio of group 2 to group 1 enrollment\n- `alpha::Float64=0.05`: the probability of type I error\n- `power::Float64=0.8`: the ability to detect a difference between groups (power = 1 - beta, where beta is the probability of type II error)\n\n# Returns\n\nNamed tuple containing:\n- `n1::Int64`: group 1 sample size\n- `n2::Int64`: group 2 sample size\n\"\"\""
+          }
+        },
+        {
+          "name": "OndaEDF",
+          "uuid": "e3ed2cd1-99bf-415e-bb8f-38f4b42a544e",
+          "url": "/p/ondaedf",
+          "evidence": {
+            "path": "src/import_edf.jl",
+            "source": null,
+            "version": "0.14.3",
+            "tree": "5ad16d90484f40e470f2c82661f938a429922c21",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    plan_edf_to_onda_samples_groups(plan_rows; extra_onda_signal_groupby=())\n\nGroup together `plan_rows` based on the values of the `:sensor_type`,\n`:sample_unit`, `:sample_rate`, and `extra_onda_signal_groupby` columns,\ncreating a unique `:sensor_label` per group and and promoting the Onda encodings\nfor each group using [`OndaEDF.promote_encodings`](@ref).  All rows with the\nsame `:sensor_label` will be combined into a single Onda Samples by\n[`edf_to_onda_samples`](@ref).\n\nIf the `:edf_signal_index` column is not present or otherwise missing, it will\nbe filled in based on the order of the input rows.\n\nThe updated rows are returned, sorted first by the grouping columns and second\nby order of occurrence within the input rows.\n\"\"\""
+          }
+        },
+        {
+          "name": "SingleCellProjections",
+          "uuid": "03d38035-ed2f-4a36-82eb-797f1727ab2e",
+          "url": "/p/singlecellprojections",
+          "evidence": {
+            "path": "src/SCPCore/mannwhitney.jl",
+            "source": "https://github.com/BioJulia/SingleCellProjections.jl/blob/4797608c4252da6ea37348d2269fb3baef6e4d26/src/SCPCore/mannwhitney.jl#L2-L11",
+            "version": "0.5.5",
+            "tree": "e564a7c526f9441592baeb6fa072d392bc9bb5b3",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "\tustatistic_single(X, j, groups, n1, n2)\n\nNB: Assumes all sparse non-zeros are positive.\n\n`X` is a sparse matrix where each column is a variable.\n`j` is the current variable.\n`groups` is a vector with values: `1` for each sample in group 1, `2` for each sample in group 2 and `0` for samples in neither group.\n`n1` number of elements in group 1 (precomputed from `groups`)\n`n2` number of elements in group 2 (precomputed from `groups`)\n\"\"\""
+          }
+        },
+        {
+          "name": "PrettyTables",
+          "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+          "url": "/p/prettytables",
+          "evidence": {
+            "path": "docs/src/man/docx/docx_backend.md",
+            "source": null,
+            "version": "3.5.1",
+            "tree": "eeac4c9337f876c3c32b8da732141953567f57c9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "    the specified row indices (e.g., `[1, 3]` draws after rows 1 and 3). The line after the\n    last data row is only drawn if `horizontal_line_after_data_rows` is `true`.\n- `horizontal_line_after_data_rows::Bool`: Draw a line under the data table section.\n- `horizontal_line_before_row_group_label::Bool`: Draw a line above each row group divider.\n- `horizontal_line_after_row_group_label::Bool`: Draw a line below each row group divider.\n- `horizontal_line_before_summary_rows::Bool`: Draw a line between the data rows and the\n    summary rows.\n- `horizontal_line_after_summary_rows::Bool`: Draw a line under the last summary row.\n- `vertical_line_at_beginning::Bool`: Draw a vertical line on the left side of the content\n    area (excludes title/subtitle and footnotes)."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Run an independent two-sample t-test from both groups\u2019 means, variances, and sample counts assuming a common population variance",
+        "likely": [
+          "HypothesisTests"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 746.958,
+      "response_sha256": "e2eacdd8b04f05e4773b9f650384e9368ae2630d70cb94221bc9624e0698a978",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "MetaCommunityMetrics",
+          "uuid": "3ccb93f7-bd98-4150-a201-b30c241572df",
+          "url": "/evidence/987b5c1464c3ba848585511fa024816fc038e2322a35071b7631be7de0083202",
+          "evidence": {
+            "path": "docs/src/Example.md",
+            "source": "https://github.com/cralibe/MetaCommunityMetrics.jl/blob/fd2af743865a196c74d9aeeb3b93bed16b6a18ed/docs/src/Example.md#L94-L104",
+            "version": "1.3.0",
+            "tree": "98fd3f576c8e881ee83a9bb29235fb89dd7ab01e",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "```\nNow, we will use `DNCI_plot_groups()` to visualize the grouping at `Sampling_date_order` = 60:\n```julia\njulia> DNCI_plot_groups(grouping_result[60].Latitude, grouping_result[60].Longitude, \n         grouping_result[60].Group; output_file = \"groups.svg\")\n```\n![A plot showing the location of sites and their groups. Different colors represent different groups at `Sampling_date_order` = 60.](assets/groups.svg)\n\n\nWe can then join the data `df` with `grouping_result[60]` to obtain the matrix and group assignment column for calculating DNCI at `Sampling_date_order` = 60.\n```julia"
+          }
+        },
+        {
+          "name": "NeuroStats",
+          "uuid": "d956cd15-f295-4116-b825-311938cf4aeb",
+          "url": "/evidence/2811f8ca9085360245caeff75c7a0d81652d99d83d888c484e9dfab539cb7605",
+          "evidence": {
+            "path": "src/functions/power.jl",
+            "source": "https://storage.julialang.net/package/d956cd15-f295-4116-b825-311938cf4aeb/ca8c7c2679997cda7042c0fc665e2550e2cec844",
+            "version": "0.2.5",
+            "tree": "ca8c7c2679997cda7042c0fc665e2550e2cec844",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    size_c2g(; <keyword arguments>)\n\nCalculate required sample size for a continuous variable (group 1 vs group 2).\n\n# Arguments\n\n- `m1::Real`: study group 1 mean\n- `s1::Real`: study group 1 standard deviation\n- `m2::Real`: study group 2 mean (expected)\n- `r::Int64=1`: enrollment ratio -- the ratio of group 2 to group 1 enrollment\n- `alpha::Float64=0.05`: the probability of type I error\n- `power::Float64=0.8`: the ability to detect a difference between groups (power = 1 - beta, where beta is the probability of type II error)\n\n# Returns\n\nNamed tuple containing:\n- `n1::Int64`: group 1 sample size\n- `n2::Int64`: group 2 sample size\n\"\"\""
+          }
+        },
+        {
+          "name": "OndaEDF",
+          "uuid": "e3ed2cd1-99bf-415e-bb8f-38f4b42a544e",
+          "url": "/evidence/1a0f84ec2748cceba3c15cd6971baf281a19f0683e8963e5ad1034628355a2a2",
+          "evidence": {
+            "path": "src/import_edf.jl",
+            "source": null,
+            "version": "0.14.3",
+            "tree": "5ad16d90484f40e470f2c82661f938a429922c21",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    plan_edf_to_onda_samples_groups(plan_rows; extra_onda_signal_groupby=())\n\nGroup together `plan_rows` based on the values of the `:sensor_type`,\n`:sample_unit`, `:sample_rate`, and `extra_onda_signal_groupby` columns,\ncreating a unique `:sensor_label` per group and and promoting the Onda encodings\nfor each group using [`OndaEDF.promote_encodings`](@ref).  All rows with the\nsame `:sensor_label` will be combined into a single Onda Samples by\n[`edf_to_onda_samples`](@ref).\n\nIf the `:edf_signal_index` column is not present or otherwise missing, it will\nbe filled in based on the order of the input rows.\n\nThe updated rows are returned, sorted first by the grouping columns and second\nby order of occurrence within the input rows.\n\"\"\""
+          }
+        },
+        {
+          "name": "SingleCellProjections",
+          "uuid": "03d38035-ed2f-4a36-82eb-797f1727ab2e",
+          "url": "/evidence/9786de4e0e3ce6c0dbe2ae53d28db3f69d57ed283f49bd46a79bebb56c7dbdaf",
+          "evidence": {
+            "path": "src/SCPCore/mannwhitney.jl",
+            "source": "https://github.com/BioJulia/SingleCellProjections.jl/blob/4797608c4252da6ea37348d2269fb3baef6e4d26/src/SCPCore/mannwhitney.jl#L2-L11",
+            "version": "0.5.5",
+            "tree": "e564a7c526f9441592baeb6fa072d392bc9bb5b3",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "\tustatistic_single(X, j, groups, n1, n2)\n\nNB: Assumes all sparse non-zeros are positive.\n\n`X` is a sparse matrix where each column is a variable.\n`j` is the current variable.\n`groups` is a vector with values: `1` for each sample in group 1, `2` for each sample in group 2 and `0` for samples in neither group.\n`n1` number of elements in group 1 (precomputed from `groups`)\n`n2` number of elements in group 2 (precomputed from `groups`)\n\"\"\""
+          }
+        },
+        {
+          "name": "NeuroStats",
+          "uuid": "d956cd15-f295-4116-b825-311938cf4aeb",
+          "url": "/evidence/a5f082135ab5063dab7ee3abbbf696f770bf82b015d505393f42a05e5ddc385a",
+          "evidence": {
+            "path": "src/functions/power.jl",
+            "source": "https://storage.julialang.net/package/d956cd15-f295-4116-b825-311938cf4aeb/ca8c7c2679997cda7042c0fc665e2550e2cec844",
+            "version": "0.2.5",
+            "tree": "ca8c7c2679997cda7042c0fc665e2550e2cec844",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    size_p2g(; <keyword arguments>)\n\nCalculate required sample size for a proportion (group 1 vs group 2).\n\n# Arguments\n\n- `p1::Float64`: study group 1 proportion\n- `p2::Float64`: study group 2 proportion\n- `r::Int64=1`: enrollment ratio -- the ratio of group 2 to group 1 enrollment\n- `alpha::Float64=0.05`: the probability of type I error\n- `power::Float64=0.8`: the ability to detect a difference between groups (power = 1 - beta, where beta is the probability of type II error)\n\n# Returns\n\nNamed tuple containing:\n- `n1::Int64`: group 1 sample size\n- `n2::Int64`: group 2 sample size\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Install a separate Jupyter kernel entry for Julia that starts with four threads",
+        "likely": [
+          "IJulia"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 458.702,
+      "response_sha256": "4651e5059f3c67910fb12f69f38816a6cde2873660e3cf31ec592e0a8ba1270c",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "SimilaritySearch",
+          "uuid": "053f045d-5466-53fd-b400-a066f88fe02a",
+          "url": "/p/similaritysearch",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Install a separate Jupyter kernel entry for Julia that starts with four threads",
+        "likely": [
+          "IJulia"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 214.563,
+      "response_sha256": "7324a518791a8d3218aac6f93767fb985564028f9f4a328f2dd4a56bf271bcfb",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Run an image filter with reflected boundary pixels instead of circular padding",
+        "likely": [
+          "ImageFiltering"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 350.69,
+      "response_sha256": "34a8051c5d684b426ac9d48f2216acd4da800ac63cf4ebc98bbf1cc75f3a41e4",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "ImageLab",
+          "uuid": "f9c4e8d0-0a5b-4e3a-9d2f-3b7e1c4a6f81",
+          "url": "/p/imagelab",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Run an image filter with reflected boundary pixels instead of circular padding",
+        "likely": [
+          "ImageFiltering"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 386.173,
+      "response_sha256": "c91498c731059b1427aaf4c174ea45928652b098501ed2fbcbe5ab32aaf9c67d",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Pass an array with shifted indices to a routine that requires indexing starting at one",
+        "likely": [
+          "OffsetArrays"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 331.271,
+      "response_sha256": "4e29019a7d7ceab11c2022f0ebacd433014525ccf556815e3d203c5d38994e36",
+      "count": 6,
+      "status": null,
+      "results": [
+        {
+          "name": "PMFRG",
+          "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+          "url": "/p/pmfrg",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "2.2.0",
+            "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+            "kind": "heading",
+            "evidence_role": "documentation",
+            "excerpt": "Usage on SLURM Clusters To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository. Since Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`.  One can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+          }
+        },
+        {
+          "name": "SIMD",
+          "uuid": "fdea26ae-647d-5447-a871-4b548cad5224",
+          "url": "/p/simd",
+          "evidence": null
+        },
+        {
+          "name": "MSTMforCAS",
+          "uuid": "e8a1f2c3-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+          "url": "/p/mstmforcas",
+          "evidence": null
+        },
+        {
+          "name": "SatelliteGridding",
+          "uuid": "986037c4-474a-4191-bd0c-7c001f38d1cc",
+          "url": "/p/satellitegridding",
+          "evidence": null
+        },
+        {
+          "name": "DynamicalCorrelators",
+          "uuid": "7abe38c7-550a-49b0-ba99-33d1b5164ede",
+          "url": "/p/dynamicalcorrelators",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Pass an array with shifted indices to a routine that requires indexing starting at one",
+        "likely": [
+          "OffsetArrays"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 255.709,
+      "response_sha256": "019b2faf6af07c56301a1067fee25a49442f31857fe3b3c95237c9256bea90c9",
+      "count": 2,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "PMFRG",
+          "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+          "url": "/evidence/09832da7efce79dfd2c335578ef0dbcf0efd24336db1d995b8e526354cde1af2",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "2.2.0",
+            "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+            "kind": "heading",
+            "evidence_role": "documentation",
+            "excerpt": "Usage on SLURM Clusters To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository. Since Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`.  One can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+          }
+        },
+        {
+          "name": "PMFRG",
+          "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+          "url": "/evidence/0d3f437221ee9494e32efe25f909761856b3db833b95dcac8a56e0ca3b106c8b",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "2.2.0",
+            "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository.\nSince Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`. \nOne can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Fit a high-degree polynomial without directly relying on an ill-conditioned Vandermonde system",
+        "likely": [
+          "Polynomials"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 57.48,
+      "response_sha256": "61c506a6df6f25e56784d67f6e5511da1f6b7019b823af1912580f931ef1aea2",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Fit a high-degree polynomial without directly relying on an ill-conditioned Vandermonde system",
+        "likely": [
+          "Polynomials"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 22.257,
+      "response_sha256": "9401c0e9cc6fda8b9da11fcd00c7692c31d8f6ebad841d6bebcef9a0d7e179e7",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Automatically choose the smallest signed reference integer for repeated values in a Julia array",
+        "likely": [
+          "PooledArrays"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 72.925,
+      "response_sha256": "d8f4c4ff7939fbb318a186fc23b43d62fd86bda93b42cfb840b553d42e00a503",
+      "count": 2,
+      "status": null,
+      "results": [
+        {
+          "name": "WormWeaver",
+          "uuid": "55455b0f-d63c-424c-82c8-0dbcc200f54b",
+          "url": "/p/wormweaver",
+          "evidence": null
+        },
+        {
+          "name": "FFNOInversion",
+          "uuid": "5f657311-4af4-4e09-9b93-d21004ee51b8",
+          "url": "/p/ffnoinversion",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Automatically choose the smallest signed reference integer for repeated values in a Julia array",
+        "likely": [
+          "PooledArrays"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 24.8,
+      "response_sha256": "ed6be2d9874757141d13ba62d345bdd5aa5a28cda812884a7754eff22de96547",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Lazily read a compressed homogeneous TIFF without asking for direct memory mapping",
+        "likely": [
+          "TiffImages"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 332.13,
+      "response_sha256": "d771f6b67f49134290aa1f77b43050e673238b78b07dfe5ce01b62b8733d6a01",
+      "count": 15,
+      "status": null,
+      "results": [
+        {
+          "name": "CSV",
+          "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "url": "/p/csv",
+          "evidence": {
+            "path": "docs/src/reading.md",
+            "source": null,
+            "version": "1.3.0",
+            "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Large regular local files are memory-mapped. Small local files, `IO` objects,\ncommands, URLs, and non-`Vector{UInt8}` byte containers are read into memory.\n`buffer_in_memory=true` also copies a local file into memory. Gzip is detected\nfrom its magic bytes for every source type and is fully decompressed into\nmemory before parsing. Other compression formats must be decompressed before\nthey are passed to CSV.jl."
+          }
+        },
+        {
+          "name": "BSONqs",
+          "uuid": "d4e7598c-6ff7-5b24-8fdc-8d1c0c33c9cf",
+          "url": "/p/bsonqs",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.6.4",
+            "tree": "c3a56cea5528522d57b06a4edbe970fcf2e5a5ce",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "document member.\n\n```julia\nimport Mmap\n\nopen(\"a_file.bson\") do fio\n  io = IOBuffer(Mmap.mmap(fio))\n  doc = Document(io, DefaultMemberType)\n\n  # Get a doc member, parsing it as the DefaultMemberType\n  val = doc[:a_member_key]\n  # Get a doc member, parsing it as T\n  val = doc[T, :a_member_key]\n\n  # iterate over all the members, parsing them as DefaultMemberType\n  for (k, v) in doc\n    ...\n  end\n\n# Load the entire document into a Dict, again using DefaultMemberType\n  Dict(doc)\nend\n```\n\nLazy or partial loading could be useful if you have a large document with many\nlarge members. I have used the word 'partial', because calling `Document` will\nscan the input stream and build an index which may not be considered lazy\nenough. Note that there is no automatic caching of parsed results."
+          }
+        },
+        {
+          "name": "JLD2",
+          "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+          "url": "/p/jld2",
+          "evidence": {
+            "path": "src/JLD2.jl",
+            "source": "https://github.com/JuliaIO/JLD2.jl/blob/9a16160d29097ae021ee3d4d78a0cf51312f42c9/src/JLD2.jl#L279-L289",
+            "version": "0.6.7",
+            "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    jldopen(file, mode::AbstractString; iotype=MmapIO, compress=false, typemap=JLD2.default_typemap)\n\nOpens a JLD2 file at path `file`. Alternatively `file` may be a suitable IO object.\n\nOptions for `mode`:\n- `\"r\"`: Open for reading only, failing if no file exists\n- `\"r+\"`: Open for reading and writing, failing if no file exists\n- `\"w\"`/`\"w+\"`: Open for reading and writing, overwriting the file if it already exists\n- `\"a\"`/`\"a+\"`: Open for reading and writing, creating a new file if none exists, but\n                preserving the existing file if one is present\n\"\"\""
+          }
+        },
+        {
+          "name": "Parquet2",
+          "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+          "url": "/p/parquet2",
+          "evidence": {
+            "path": "docs/src/faq.md",
+            "source": null,
+            "version": "0.2.37",
+            "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "One should also bear in mind that it is not possible to choose default settings\nwhich are optimal in all situations, some options the user might want to consider experimenting with\nwhen reading include:\n- `use_mmap`: Memory mapping is enabled by default and should always be strictly the better option\n    where available.\n- `parallel_page_loading`: Whether pages are loaded on parallel threads.  This has not been\n    implemented for strings.  Non-string columns with very many pages may benefit from turning this\n    on (many pages are more likely if there are a huge number of values per row group, certain\n    parquet writers are also extremely page-happy).\n- `parallel_column_loading`: This is enabled by default (if you are running Julia with multiple"
+          }
+        },
+        {
+          "name": "TiffImages",
+          "uuid": "731e570b-9d59-4bfa-96dc-6df516fadf69",
+          "url": "/p/tiffimages",
+          "evidence": {
+            "path": "src/load.jl",
+            "source": null,
+            "version": "0.11.10",
+            "tree": "caba7c595e8a8c4e9fb72c9b08c14f7a131b7a58",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    $(SIGNATURES)\n\nLoads a TIFF image. Optional flags `verbose`, `lazyio`, and `mmap` are set to\ntrue, false, and false by default, respectively. Setting `verbose` to false\nwill hide the loading bar, while setting either `lazyio` or `mmap` to true\ndefer loading until the data are needed (by either of two mechanisms).\n\nParallelism is enabled by default, but can be disabled by setting\n`JULIA_IMAGES_PARALLEL`=false in your environment\n\nLoading images with a large number of channels may result in a noticeable delay\non the first load (up to several minutes for hundreds or thousands of channels)\n\nSee [Lazy TIFFs](@ref) for more details about memory-mapping and lazy I/O."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Lazily read a compressed homogeneous TIFF without asking for direct memory mapping",
+        "likely": [
+          "TiffImages"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 193.712,
+      "response_sha256": "26b9cef79d14bf9bd57c5a219e1c4cadfb33295a037808acad0f4de244829584",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "CSV",
+          "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "url": "/evidence/3df0e112daea9095611010b56eef05d92e482d19c9a0186173a59e96302dbda7",
+          "evidence": {
+            "path": "docs/src/reading.md",
+            "source": null,
+            "version": "1.3.0",
+            "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Large regular local files are memory-mapped. Small local files, `IO` objects,\ncommands, URLs, and non-`Vector{UInt8}` byte containers are read into memory.\n`buffer_in_memory=true` also copies a local file into memory. Gzip is detected\nfrom its magic bytes for every source type and is fully decompressed into\nmemory before parsing. Other compression formats must be decompressed before\nthey are passed to CSV.jl."
+          }
+        },
+        {
+          "name": "BSONqs",
+          "uuid": "d4e7598c-6ff7-5b24-8fdc-8d1c0c33c9cf",
+          "url": "/evidence/0e910b2ddfcf3ba4e2afa9883cc8866a59e46a53141e0b6a697cd5367301faf6",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.6.4",
+            "tree": "c3a56cea5528522d57b06a4edbe970fcf2e5a5ce",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "document member.\n\n```julia\nimport Mmap\n\nopen(\"a_file.bson\") do fio\n  io = IOBuffer(Mmap.mmap(fio))\n  doc = Document(io, DefaultMemberType)\n\n  # Get a doc member, parsing it as the DefaultMemberType\n  val = doc[:a_member_key]\n  # Get a doc member, parsing it as T\n  val = doc[T, :a_member_key]\n\n  # iterate over all the members, parsing them as DefaultMemberType\n  for (k, v) in doc\n    ...\n  end\n\n# Load the entire document into a Dict, again using DefaultMemberType\n  Dict(doc)\nend\n```\n\nLazy or partial loading could be useful if you have a large document with many\nlarge members. I have used the word 'partial', because calling `Document` will\nscan the input stream and build an index which may not be considered lazy\nenough. Note that there is no automatic caching of parsed results."
+          }
+        },
+        {
+          "name": "JLD2",
+          "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+          "url": "/evidence/190a4d0ba28fdd4a154974a2c04e83bcb51d93da2e74f216b0d9b32b1536c2e0",
+          "evidence": {
+            "path": "src/JLD2.jl",
+            "source": "https://github.com/JuliaIO/JLD2.jl/blob/9a16160d29097ae021ee3d4d78a0cf51312f42c9/src/JLD2.jl#L279-L289",
+            "version": "0.6.7",
+            "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    jldopen(file, mode::AbstractString; iotype=MmapIO, compress=false, typemap=JLD2.default_typemap)\n\nOpens a JLD2 file at path `file`. Alternatively `file` may be a suitable IO object.\n\nOptions for `mode`:\n- `\"r\"`: Open for reading only, failing if no file exists\n- `\"r+\"`: Open for reading and writing, failing if no file exists\n- `\"w\"`/`\"w+\"`: Open for reading and writing, overwriting the file if it already exists\n- `\"a\"`/`\"a+\"`: Open for reading and writing, creating a new file if none exists, but\n                preserving the existing file if one is present\n\"\"\""
+          }
+        },
+        {
+          "name": "JLD2",
+          "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+          "url": "/evidence/1da07200f0e8fed0da22b2dfb43a5399d1f6fec51a069cf215fb60516775626f",
+          "evidence": {
+            "path": "src/JLD2.jl",
+            "source": "https://github.com/JuliaIO/JLD2.jl/blob/9a16160d29097ae021ee3d4d78a0cf51312f42c9/src/JLD2.jl#L279-L288",
+            "version": "0.6.7",
+            "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    jldopen(file, mode::AbstractString; iotype=MmapIO, compress=false, typemap=JLD2.default_typemap)\n\nOpens a JLD2 file at path `file`. Alternatively `file` may be a suitable IO object.\n\nOptions for `mode`:\n- `\"r\"`: Open for reading only, failing if no file exists\n- `\"r+\"`: Open for reading and writing, failing if no file exists\n- `\"w\"`/`\"w+\"`: Open for reading and writing, overwriting the file if it already exists\n- `\"a\"`/`\"a+\"`: Open for reading and writing, creating a new file if none exists, but\n                preserving the existing file if one is present"
+          }
+        },
+        {
+          "name": "BSONqs",
+          "uuid": "d4e7598c-6ff7-5b24-8fdc-8d1c0c33c9cf",
+          "url": "/evidence/66ad828a060092b5825e02e4295dc61f52301b533fba1511093c0af6f57e7151",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.6.4",
+            "tree": "c3a56cea5528522d57b06a4edbe970fcf2e5a5ce",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "of the `parse` function.\n\n```julia\nparse(x::Union{IO, String})\nparse(x::Union{IO, String}, ctx::ParseCtx; mmap=false)\n```\n\nThe later provides the best performance in most circumstances and is the least\ncompatible. It should be noted that `load(x; args...) = parse(x, ParseCtx();\nargs...)`, but that `parse(x)` is not the same as `load_compat(x)`.\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Convert parsecs into astronomical units using the exact small-angle definition",
+        "likely": [
+          "UnitfulAstro"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 274.562,
+      "response_sha256": "35ec536440f128d6973d82213c3ae50adf1da8da52424b58e0ae8d8617f002ec",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Convert parsecs into astronomical units using the exact small-angle definition",
+        "likely": [
+          "UnitfulAstro"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 183.237,
+      "response_sha256": "fdf0f498d85a5914ee94c27dfca5c78d4c6d140864355a9a1f4a9cc349a31bad",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Keep arbitrary exact decimal digits through a lossless conversion into one IEEE Float32 value",
+        "likely": []
+      },
+      "path": "/api/v1/search",
+      "ms": 42.586,
+      "response_sha256": "642cef7c272dc8b27246f701f35facab7468b05b434c3b68b221dda13b7131ef",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Keep arbitrary exact decimal digits through a lossless conversion into one IEEE Float32 value",
+        "likely": []
+      },
+      "path": "/api/v1/evidence",
+      "ms": 20.729,
+      "response_sha256": "1f861bb592b771fe7f265320349dde83ff83ab55da7ce08d32193c7d06a930ca",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Make weighted sample order match the input while also promising a completely independent random order for the same returned list",
+        "likely": []
+      },
+      "path": "/api/v1/search",
+      "ms": 683.538,
+      "response_sha256": "eb8c3f6e07769effea4cd3e3bb23909fbbb29731d2b04eaf955e34ac4c044eda",
+      "count": 15,
+      "status": null,
+      "results": [
+        {
+          "name": "PSIS",
+          "uuid": "ce719bf2-d5d0-4fb9-925d-10a81b42ad04",
+          "url": "/p/psis",
+          "evidence": {
+            "path": "src/core.jl",
+            "source": null,
+            "version": "0.9.10",
+            "tree": "554bfcb2e56a9928b793a3c99f1d16e324c79ee0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "  - `log_weights`: un-normalized Pareto-smoothed log weights\n  - `weights`: normalized Pareto-smoothed weights (allocates a copy)\n  - `pareto_shape`: Pareto ``k=\u03be`` shape parameter\n  - `nparams`: number of parameters in `log_weights`\n  - `ndraws`: number of draws in `log_weights`\n  - `nchains`: number of chains in `log_weights`\n  - `reff`: the ratio of the effective sample size of the inverse of the unsmoothed\n    importance ratios and the actual sample size.\n  - `ess`: estimated effective sample size of estimate of mean using smoothed importance\n    samples (see [`ess_is`](@ref))\n  - `tail_length`: length of the upper tail of `log_weights` that was smoothed\n  - `tail_dist`: the generalized Pareto distribution that was fit to the tail of"
+          }
+        },
+        {
+          "name": "Merzbild",
+          "uuid": "de01fcb4-c117-45a4-a951-7e39b0f12516",
+          "url": "/p/merzbild",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.8.6",
+            "tree": "b094c0dd6b13bade961236ad6fcccae4db307f5a",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "    Fnum = 5e12\n\n    # set timestep\n    \u0394t = 2.5e-3\n\n    # set simulation volume (we're doing a 0D simulation)\n    V = 1.0\n\n    # create struct for particle indexing\n    pia = ParticleIndexerArray([0, 0])\n\n    # sample particles\n    particles = [ParticleVector(n_particles_Ar), ParticleVector(n_particles_He)]\n    sample_particles_equal_weight!(rng, particles[1], pia, 1, 1, n_particles_Ar, species_data[1].mass, T0_Ar, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n    sample_particles_equal_weight!(rng, particles[2], pia, 1, 2, n_particles_He, species_data[2].mass, T0_He, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n"
+          }
+        },
+        {
+          "name": "AtlasUtilities",
+          "uuid": "020ba7bf-05d8-4817-8da0-aeeb372d76a1",
+          "url": "/p/atlasutilities",
+          "evidence": {
+            "path": "src/extractHistogram.jl",
+            "source": "https://storage.julialang.net/package/020ba7bf-05d8-4817-8da0-aeeb372d76a1/b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "version": "0.5.1",
+            "tree": "b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "An atlas whose `\"map weights\"` parameter is `\"logarithmic\"` records each map's log\nweight (see [`mapWeightScale`](@ref)); `log_weights = true` reads an atlas without the\nparameter that way too. Each map then counts `exp(logw - shift)`, with `shift` the\nlargest log weight among the maps read, so every weight is at most 1; it is found in\nthe same single pass, scaling down what was accumulated (StreamHistogram's\n`scaleWeights!`) whenever a larger log weight arrives. The weighted statistics and\nthe effective sample size are those of the weights `exp(logw)`; `totalweight` is\nrelative to the shift. A log weight must be a number below `Inf`. For such an atlas\nthe dict also holds `\"$(LOG_WEIGHT_FIELD)\"`, a histogram of the log weights themselves"
+          }
+        },
+        {
+          "name": "DistanceDependentCRP",
+          "uuid": "de57f43c-cd6e-4458-91da-1920171fba1c",
+          "url": "/p/distancedependentcrp",
+          "evidence": {
+            "path": "docs/src/extending.md",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "57954e739716de6692f5e3bb6ebc89007c59f58d",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "**`sample_birth_params`** \u2014 Sample new cluster parameters for a birth move, given the moving set `S_i`. Return `(params_nt, log_q)` where `params_nt` is a `NamedTuple` of sampled values and `log_q` is the log proposal density.\n\n```julia\nfunction sample_birth_params(\n    model::MyModel,\n    proposal::BirthProposal,\n    S_i::Vector{Int},\n    state::MyModelState,\n    data::AbstractObservedData,\n    priors::MyModelPriors\n)\n    \u03b8_new, log_q = sample_birth_param(model, Val(:\u03b8), proposal, S_i, state, data, priors)\n    return (\u03b8 = \u03b8_new,), log_q\nend\n```\n\n**`birth_params_logpdf`** \u2014 Log-density of the birth proposal at given parameter values. Used when computing the reverse (death) proposal probability.\n\n```julia\nfunction birth_params_logpdf("
+          }
+        },
+        {
+          "name": "GenParticleFilters",
+          "uuid": "56b76ac4-72ef-411e-b419-6d312ed86a6f",
+          "url": "/p/genparticlefilters",
+          "evidence": {
+            "path": "src/resize.jl",
+            "source": null,
+            "version": "0.2.3",
+            "tree": "2e2f07b5c5d3fbe10868895a76b5f523743f6ddc",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    pf_multinomial_resize!(state::ParticleFilterState, n_particles::Int;\n                           kwargs...)\n\nResizes a particle filter through multinomial resampling (i.e. simple random\nresampling) of existing particles until `n_particles` are sampled. Each trace\n(i.e. particle) is resampled with probability proportional to its weight.\n\n# Keyword Arguments\n\n- `priority_fn = nothing`: An optional function that maps particle weights to\n  custom log priority scores (e.g. `w -> w/2` for less aggressive pruning).\n- `check = :warn`: Set to `true` to throw an error for invalid normalized\n   weights (all NaNs or zeros), `:warn` to issue warnings, or `false` to\n   suppress checks. In the latter two cases, zero weights will be renormalized\n   to uniform weights for resampling.\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Make weighted sample order match the input while also promising a completely independent random order for the same returned list",
+        "likely": []
+      },
+      "path": "/api/v1/evidence",
+      "ms": 344.552,
+      "response_sha256": "ee2d77c31f79286a15031ae5395cdec1496ead9f76905789c520746837a4c27f",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "PSIS",
+          "uuid": "ce719bf2-d5d0-4fb9-925d-10a81b42ad04",
+          "url": "/evidence/ee70c222889832ca3564d2d17a359ab0219d0ab70bfc09d9ed71caeb320f4731",
+          "evidence": {
+            "path": "src/core.jl",
+            "source": null,
+            "version": "0.9.10",
+            "tree": "554bfcb2e56a9928b793a3c99f1d16e324c79ee0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "  - `log_weights`: un-normalized Pareto-smoothed log weights\n  - `weights`: normalized Pareto-smoothed weights (allocates a copy)\n  - `pareto_shape`: Pareto ``k=\u03be`` shape parameter\n  - `nparams`: number of parameters in `log_weights`\n  - `ndraws`: number of draws in `log_weights`\n  - `nchains`: number of chains in `log_weights`\n  - `reff`: the ratio of the effective sample size of the inverse of the unsmoothed\n    importance ratios and the actual sample size.\n  - `ess`: estimated effective sample size of estimate of mean using smoothed importance\n    samples (see [`ess_is`](@ref))\n  - `tail_length`: length of the upper tail of `log_weights` that was smoothed\n  - `tail_dist`: the generalized Pareto distribution that was fit to the tail of"
+          }
+        },
+        {
+          "name": "Merzbild",
+          "uuid": "de01fcb4-c117-45a4-a951-7e39b0f12516",
+          "url": "/evidence/819c6a881807fd7006dd8f41036701887abf698988386e79073c1821b9097757",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.8.6",
+            "tree": "b094c0dd6b13bade961236ad6fcccae4db307f5a",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "    Fnum = 5e12\n\n    # set timestep\n    \u0394t = 2.5e-3\n\n    # set simulation volume (we're doing a 0D simulation)\n    V = 1.0\n\n    # create struct for particle indexing\n    pia = ParticleIndexerArray([0, 0])\n\n    # sample particles\n    particles = [ParticleVector(n_particles_Ar), ParticleVector(n_particles_He)]\n    sample_particles_equal_weight!(rng, particles[1], pia, 1, 1, n_particles_Ar, species_data[1].mass, T0_Ar, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n    sample_particles_equal_weight!(rng, particles[2], pia, 1, 2, n_particles_He, species_data[2].mass, T0_He, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n"
+          }
+        },
+        {
+          "name": "Merzbild",
+          "uuid": "de01fcb4-c117-45a4-a951-7e39b0f12516",
+          "url": "/evidence/67d56267285deb84eec89fef56d81965d1ffb877c0a1a4e8f53106f1710042b0",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "0.8.6",
+            "tree": "b094c0dd6b13bade961236ad6fcccae4db307f5a",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "\n    # sample particles\n    particles = [ParticleVector(n_particles_Ar), ParticleVector(n_particles_He)]\n    sample_particles_equal_weight!(rng, particles[1], pia, 1, 1, n_particles_Ar, species_data[1].mass, T0_Ar, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n    sample_particles_equal_weight!(rng, particles[2], pia, 1, 2, n_particles_He, species_data[2].mass, T0_He, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n\n    # create struct for computation of physical properties\n    phys_props = PhysProps(pia)\n    compute_props!(particles, pia, species_data, phys_props)\n\n    # print properties at t=0\n    println(phys_props.n)\n    println(phys_props.v)\n    println(phys_props.T)\n\n    # create struct for output to netCDF file"
+          }
+        },
+        {
+          "name": "AtlasUtilities",
+          "uuid": "020ba7bf-05d8-4817-8da0-aeeb372d76a1",
+          "url": "/evidence/b9ca7a8188c4d76dafac3a2c8aa388c6931733789337102dab22fee1ba190602",
+          "evidence": {
+            "path": "src/extractHistogram.jl",
+            "source": "https://storage.julialang.net/package/020ba7bf-05d8-4817-8da0-aeeb372d76a1/b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "version": "0.5.1",
+            "tree": "b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "An atlas whose `\"map weights\"` parameter is `\"logarithmic\"` records each map's log\nweight (see [`mapWeightScale`](@ref)); `log_weights = true` reads an atlas without the\nparameter that way too. Each map then counts `exp(logw - shift)`, with `shift` the\nlargest log weight among the maps read, so every weight is at most 1; it is found in\nthe same single pass, scaling down what was accumulated (StreamHistogram's\n`scaleWeights!`) whenever a larger log weight arrives. The weighted statistics and\nthe effective sample size are those of the weights `exp(logw)`; `totalweight` is\nrelative to the shift. A log weight must be a number below `Inf`. For such an atlas\nthe dict also holds `\"$(LOG_WEIGHT_FIELD)\"`, a histogram of the log weights themselves"
+          }
+        },
+        {
+          "name": "DistanceDependentCRP",
+          "uuid": "de57f43c-cd6e-4458-91da-1920171fba1c",
+          "url": "/evidence/4eff6259b7520c788eb4365abe3a6874b775fc7c6c374c109017420be51ec4fa",
+          "evidence": {
+            "path": "docs/src/extending.md",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "57954e739716de6692f5e3bb6ebc89007c59f58d",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "**`sample_birth_params`** \u2014 Sample new cluster parameters for a birth move, given the moving set `S_i`. Return `(params_nt, log_q)` where `params_nt` is a `NamedTuple` of sampled values and `log_q` is the log proposal density.\n\n```julia\nfunction sample_birth_params(\n    model::MyModel,\n    proposal::BirthProposal,\n    S_i::Vector{Int},\n    state::MyModelState,\n    data::AbstractObservedData,\n    priors::MyModelPriors\n)\n    \u03b8_new, log_q = sample_birth_param(model, Val(:\u03b8), proposal, S_i, state, data, priors)\n    return (\u03b8 = \u03b8_new,), log_q\nend\n```\n\n**`birth_params_logpdf`** \u2014 Log-density of the birth proposal at given parameter values. Used when computing the reverse (death) proposal probability.\n\n```julia\nfunction birth_params_logpdf("
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Read a FITS keyword from a header that was never written and guarantee the exact original unknown value",
+        "likely": []
+      },
+      "path": "/api/v1/search",
+      "ms": 72.356,
+      "response_sha256": "be843ac93ff73154e66042c98348f2a88f743cca8983a28e292007e07f86af0a",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Read a FITS keyword from a header that was never written and guarantee the exact original unknown value",
+        "likely": []
+      },
+      "path": "/api/v1/evidence",
+      "ms": 35.312,
+      "response_sha256": "997e3843d8e677e1fd4d5d17858d5dd45a5be8646689f6b1f55770b9595e6bcb",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    }
+  ]
+}

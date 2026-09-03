@@ -5,13 +5,15 @@ require "net/http"
 require "uri"
 
 PROTOCOL = "2025-11-25"
-ORIGIN = "http://127.0.0.1:3777"
+PORT = Integer(ENV.fetch("JULIAPACKAGES_MCP_PORT", "3777"), 10)
+raise ArgumentError, "Expected a local catalog port" unless (1024..65_535).cover?(PORT)
+ORIGIN = "http://127.0.0.1:#{PORT}"
 UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
 TOOLS = {
-  "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Use an evidence scope for release passages or verified manual anchors. Narrow evidence by package name or UUID.", %w[query], %w[scope version package topic registration depth julia_version]],
+  "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Choose an evidence scope for release passages, publisher READMEs, or verified manual anchors. An empty query with a package UUID previews its evidence. Pass summary=compact to omit the stdlib symbol map from package search results.", %w[query], %w[scope version package topic registration depth julia_version summary]],
   "get_package" => ["Read release, registry, build, and evidence fields for a Julia package.", %w[uuid]],
   "get_release" => ["Read an exact registry release, including declared Pkg apps, and optionally compare runtime and artifact evidence.", %w[uuid registry version], %w[tree julia_version platform compare_version compare_tree]],
-  "get_release_dependents" => ["Read same-registry dependent releases whose declared bounds include this version, optionally with exact downstream static use evidence.", %w[uuid registry version], %w[tree symbol after snapshot]],
+  "get_release_dependents" => ["Read same-registry dependent releases whose declared bounds include this version, optionally with exact downstream static references and selected assertion receipts.", %w[uuid registry version], %w[tree symbol after snapshot]],
   "get_example" => ["Read a documented usage example. Supply registry and version together for an exact release, with an optional tree pin.", %w[uuid], %w[registry version tree]],
   "list_comparisons" => ["Read the available evidence-backed comparison guides.", []],
   "compare" => ["Compare two packages by name, UUID, or /p/ path for an optional task or Julia runtime version.", %w[left right], %w[task topic julia_version]],
@@ -22,7 +24,7 @@ TOOLS = {
 def tool_list
   TOOLS.map do |name, (description, keys, optional)|
     { name:, description:, inputSchema: { type: "object", properties: (keys + Array(optional)).to_h { |key|
-      [key, { type: "string", minLength: (name == "search" && %w[scope version julia_version].include?(key) ? 0 : 1),
+      [key, { type: "string", minLength: (name == "search" && %w[query scope version julia_version].include?(key) ? 0 : 1),
               maxLength: (key == "after" ? 1024 : 200) }]
     }, required: keys, additionalProperties: false } }
   end
@@ -60,7 +62,8 @@ def call_tool(params)
   end
 
   unless arguments.all? { |key, value|
-    minimum = name == "search" && %w[scope version julia_version].include?(key) ? 0 : 1
+    preview_query = key == "query" && UUID.match?(arguments["package"].to_s)
+    minimum = name == "search" && (preview_query || %w[scope version julia_version].include?(key)) ? 0 : 1
     value.is_a?(String) && value.length <= (key == "after" ? 1024 : 200) && value.strip.length >= minimum
   }
     raise ArgumentError, "Arguments must be strings within their schema limits"
@@ -73,10 +76,12 @@ def call_tool(params)
         raise ArgumentError, "Depth filters package search"
       end
 
+      raise ArgumentError, "Summary mode applies to package search" if arguments.key?("summary")
+
       read_catalog("/api/v1/evidence", { search: arguments.fetch("query") }
         .merge(arguments.slice("scope", "version", "package", "topic", "registration", "julia_version")))
     else
-      read_catalog("/api/v1/search", { search: arguments.fetch("query") }.merge(arguments.slice("topic", "registration", "depth", "julia_version")))
+      read_catalog("/api/v1/search", { search: arguments.fetch("query") }.merge(arguments.slice("topic", "registration", "depth", "julia_version", "summary")))
     end
   when "compare"
     read_catalog("/api/v1/compare", arguments)

@@ -9,6 +9,7 @@ window.$ = $;
 require("alpinejs")
 
 import './package_jump.js';
+import './catalog_navigation.js';
 
 document.addEventListener("ajax:beforeSend", event => {
   const link = event.target;

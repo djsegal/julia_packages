@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_160900) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_042300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -146,6 +146,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_160900) do
     t.index "((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint) DESC NULLS LAST, updated DESC, id", name: "index_packages_on_request_rank", where: "((catalog_metadata ->> 'downloads'::text) IS NOT NULL)"
     t.index "(((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\")))", name: "index_packages_on_search_vector", using: :gin
     t.index "((jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"dependencies\".*.*'::jsonpath) || jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"weak_dependencies\".*.*'::jsonpath)))", name: "index_packages_on_release_dependency_uuids", where: "registered", using: :gin
+    t.index "((setweight(to_tsvector('simple'::regconfig, COALESCE((name)::text, ''::text)), 'A'::\"char\") || setweight(to_tsvector('simple'::regconfig, COALESCE((description)::text, ''::text)), 'B'::\"char\")))", name: "index_packages_on_shallow_search", using: :gin
     t.index "lower((catalog_metadata #>> '{publisher_alias,name}'::text[]))", name: "index_packages_on_publisher_alias_name", where: "(catalog_metadata ? 'publisher_alias'::text)"
     t.index "lower((name)::text) gin_trgm_ops", name: "index_packages_on_name_trigrams", using: :gin
     t.index "lower((name)::text)", name: "index_packages_on_lower_name"

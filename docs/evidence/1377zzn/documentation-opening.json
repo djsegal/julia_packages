@@ -1,0 +1,1174 @@
+{
+  "catalog": "1ba2726dc76d9fe47f678e1817a41582e409b4e95c3ce44d27fcef7a87f9e0cc",
+  "controls_sha256": "de4dd4749edb52a8a0fbc01c2b900b224d5a6afec5a49bde5b2caea50f35871c",
+  "records": [
+    {
+      "depth": "shallow",
+      "elapsed_ms": 88.714,
+      "expected": [
+        "Zarr"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "slice a chunked compressed Zarr array on disk without reading the whole dataset",
+      "receipt_sha256": "caff4f6e53b4e71e428c8aeeaee46daef553701b7dd56715ab851aae06ba8efb",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 93.777,
+      "expected": [
+        "Zarr"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "slice a chunked compressed Zarr array on disk without reading the whole dataset",
+      "receipt_sha256": "de657b968a61a25ffc8dca639caf57a6c4f03b9580305d180271836b89483e86",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "SatelliteGridding",
+          "uuid": "986037c4-474a-4191-bd0c-7c001f38d1cc"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 77.996,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "load an STL mesh file through the Julia FileIO interface",
+      "receipt_sha256": "3f24bb260e60e7c994a0910153392a856edba06630f52d2bdf08c7548e35d95c",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 113.209,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "load an STL mesh file through the Julia FileIO interface",
+      "receipt_sha256": "85572f4adb25cab3fa44efadfdee8cb370fec869cbd7e1727cddea5105cce75f",
+      "result_count": 16,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "ba29048ce54541521db462587a90cfd587daddc4",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    load_mesh(filename, type = Float64)\n\nImport a mesh from a file given by `filename`. Supported formats include stl,\nply, obj and msh. By default, this will generate a `Mesh` object that uses\ndouble floating-point precision. However, a lower precision can be specified by\npassing the relevant data type as in `load_mesh(filename, Float32)`.\n\n# Arguments\n- `filename`: The path to the file containing the mesh.\n- `type`: The floating-point precision type for the mesh data (default is `Float64`).\n\n# Example\n```julia\njulia> mesh = load_mesh(\"path/to/mesh.obj\");\n\njulia> mesh = load_mesh(\"path/to/mesh.obj\", Float32);\n```\n\"\"\"",
+            "first_line": 69,
+            "kind": "paragraph",
+            "last_line": 86,
+            "name": "PlantGeomPrimitives",
+            "path": "src/Mesh/MeshIO.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "fedaa575ef6620455cda21a9c0021e8445cc1a197cf21ce70f3cf568807c44cc",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "load_mesh",
+            "tree": "bd032eedcfbaece781142bc85d83a3cc1a655eb3",
+            "url": "/evidence/05fc96ef9384240ffbe2fae85ea5ebda85a76fc1a806c2bee3898e2c8aff35f4",
+            "uuid": "7eef3cc5-4580-4ff0-8f6f-933507db6664",
+            "version": "1.0.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "PlantGeomPrimitives",
+          "uuid": "7eef3cc5-4580-4ff0-8f6f-933507db6664"
+        },
+        {
+          "match_evidence": {
+            "blob": "4a835e9da3e7d471ef44bb468f0aaadac86cb60b",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Using the tools of NBodySimulator, one can export the results of a simulation into a [Protein Database File](https://en.wikipedia.org/wiki/Protein_Data_Bank_(file_format)). [VMD](http://www.ks.uiuc.edu/Research/vmd/) is a well-known tool for visualizing molecular dynamics, which can read data from PDB files.\n\n```julia\nsave_to_pdb(result, \"path_to_a_new_pdb_file.pdb\")\n```\n\nIn the future, it will be possible to export results via the FileIO interface and its `save` function.\nUsing Plots.jl, one can draw the positions of particles at any time of simulation or create an animation of moving particles, molecules of water:\n\n```julia",
+            "first_line": 387,
+            "kind": "paragraph",
+            "last_line": 396,
+            "name": "NBodySimulator",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "9e0b3865d5f7184419ceb8e0f41f1a92cfc50b46eab563d3d50e235666f6897e",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "986280b4b6c94cb7bc2c26419971ebc376891a7f",
+            "url": "/evidence/587cf412abd2db35e00acc45efe6b62e24f97d0f29dd4334f4c73a72367ea74f",
+            "uuid": "0e6f8da7-a7fc-5c8b-a220-74e902c310f9",
+            "version": "1.16.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NBodySimulator",
+          "uuid": "0e6f8da7-a7fc-5c8b-a220-74e902c310f9"
+        },
+        {
+          "match_evidence": {
+            "blob": "eecfc6e5348a96fae36a9b249f5d4d8bd71e2805",
+            "commit": "80ac89643e3ad87545e48f4d361a00a29cdf4e2f",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "interface to `save` and `load` files. However this means that the user needs to\nexplicitly request for the JLD format to be used while saving a new file.\n```julia\nsave(\"/tmp/foo\",\"bar\",0.0) # ambiguous\nsave(\"/tmp/foo.jld\",\"bar\",0.0) # JLD format is inferred from the file extension\nusing FileIO; save(File(format\"JLD\",\"/tmp/foo\"),\"bar\",0.0) # JLD format explicitly requested using FileIO\n```\nThis problem is not encountered while loading a JLD file because FileIO can use\nmagic bytes at the beginning of the file to infer its data format.\n\nThere are also convenience macros `@save` and `@load` that work on the\nvariables themselves.",
+            "first_line": 66,
+            "kind": "paragraph",
+            "last_line": 77,
+            "name": "JLD",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "72d4934fbe3f3f30024d7a08ab6263282db6806d163d86705172b3e192946e42",
+            "source": "https://github.com/JuliaIO/JLD.jl/blob/80ac89643e3ad87545e48f4d361a00a29cdf4e2f/README.md#L66-L77",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "e42f32690d41f758e126a48ee43459ef91179d1f",
+            "url": "/evidence/64f1a499544407fab5006e0464172a4a5a069b7a8d242328b6f34a2b3d1774cb",
+            "uuid": "4138dd39-2aa7-5051-a626-17a0bb65d9c8",
+            "version": "0.13.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "JLD",
+          "uuid": "4138dd39-2aa7-5051-a626-17a0bb65d9c8"
+        },
+        {
+          "match_evidence": {
+            "blob": "bd798ba76d085c5adde9440046cde0118a5afcb7",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "An MeshFileGeometry represents a mesh which is stored as the raw contents\nof a file, rather than as a collection of points and vertices. This is useful for\ntransparently passing mesh files which we can't load in Julia directly to meshcat.\n\nSupported formats:\n    * .stl (ASCII and binary)\n    * .obj\n    * .dae (Collada)\n\nFor .obj and .dae files, only a single mesh geometry will be loaded, and any\nmaterial or texture properties will be ignored. To load an entire collection of\nobjects (complete with materials and textures) from an .obj or .dae file, see\nMeshFileObject instead.\n\"\"\"",
+            "first_line": 3,
+            "kind": "paragraph",
+            "last_line": 16,
+            "name": "MeshCat",
+            "path": "src/mesh_files.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "8ddf8adb82eb6cf5a7613415f721cf84c6893381a01c76b0825991a0e2ab313c",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "MeshFileGeometry",
+            "tree": "a7bce76bd505262f7c8b0c40eb26960f58c3a975",
+            "url": "/evidence/728470d997dd8e40e45b4fdad23c2fea46fd9132b811a2a148bc2e23f420a694",
+            "uuid": "283c5d60-a78f-5afe-a0af-af636b173e11",
+            "version": "1.1.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "MeshCat",
+          "uuid": "283c5d60-a78f-5afe-a0af-af636b173e11"
+        },
+        {
+          "match_evidence": {
+            "blob": "686ef54cb8631cdd76dd7642b6a1dbbeac615543",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Loading works over the [FileIO](https://github.com/JuliaIO/FileIO.jl) interface.\nThis means loading a mesh is as simple as this:\n```Julia\nusing FileIO\nmesh = load(\"path/to/mesh.obj\")\n```\nThe result will usually be a [GeometryBasics](https://github.com/JuliaGeometry/GeometryBasics.jl) `Mesh`.\nThe exception are `obj` files with non-vertex data such as material data or \"group\" tags, which return a `MetaMesh`.\n\nDisplaying a mesh can be achieved with [Makie](https://github.com/JuliaPlots/Makie.jl).\n",
+            "first_line": 19,
+            "kind": "paragraph",
+            "last_line": 29,
+            "name": "MeshIO",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "99412ee5062348a7aa2bb2bc60e0c77e78966a6ad44a87ccea319497c69d7c22",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "9b77b95be61c88dfaec00c0acfe39a6157131cdf",
+            "url": "/evidence/c6926d98e208ab2912a380327079be0d43634d3890a2ec07b46c25d87600078d",
+            "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118",
+            "version": "0.5.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "MeshIO",
+          "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 78.46,
+      "expected": [
+        "DSP"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute an analytic signal from a real array using the Hilbert transform",
+      "receipt_sha256": "6900d92667387e63fed8c2e08ee058dfabf46127dd7c56ae464490ffcaa5cc4e",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 162.593,
+      "expected": [
+        "DSP"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute an analytic signal from a real array using the Hilbert transform",
+      "receipt_sha256": "60a80544ce4868fd40e84374d883ef21f397a2a943e2190f642841082f27839c",
+      "result_count": 5,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "7fa33ee25eccbad6a6ddf47ba44fc36265e627b8",
+            "commit": "119b9637e0580e025c1167e469e813b6a424cd2d",
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    hilbert(x)\n    hilbert(x, n)\nAnalytic signal, computed using the Hilbert transform.\n`y = hilbert(x)` gives the analytic signal `y = x + i*xi` where `xi` is the\nHilbert transform of vector `x`. If `x` is complex, only the real part is used.\nIf `x` is a matrix, then `hilbert` operates along columns. If n is provided, the\nn-point Hilbert transform is computed.\n\n**Example**\n```julia\nx = randn(10,10)\ny = hilbert(x)\n```",
+            "first_line": 8,
+            "kind": "paragraph",
+            "last_line": 20,
+            "name": "Hilbert",
+            "path": "src/Hilbert.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "b726b97191524eedd88e27f9d76835324d7bc5b97a684c32b4237a54ff9a0779",
+            "source": "https://github.com/fpreiswerk/Hilbert.jl/blob/119b9637e0580e025c1167e469e813b6a424cd2d/src/Hilbert.jl#L8-L20",
+            "source_scope": "pinned_forge_file",
+            "symbol": "hilbert",
+            "tree": "fb7869aaecd505b9d415079ce280f75a4e2da939",
+            "url": "/evidence/09497ced42884623260a2c8dd1b535f55f171e486532d802049b4bc84de7bacc",
+            "uuid": "5befdd30-5572-5129-8422-0c92d957d47a",
+            "version": "0.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Hilbert",
+          "uuid": "5befdd30-5572-5129-8422-0c92d957d47a"
+        },
+        {
+          "match_evidence": {
+            "blob": "f7cef4cb3ac69b0f58dffd00528353b4569af77f",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    frqinst(s)\n\nEstimate the instantaneous frequency of a signal via the Hilbert transform for a 1-D signal vector:\n\n1. Compute the analytic signal with htransform().\n2. Extract the instantaneous phase (index 3 of htransform output).\n3. Unwrap the phase to remove 2\u03c0 discontinuities.\n4. Differentiate to obtain d\u03c6/dt in radians per sample.\n5. Divide by 2\u03c0 to convert to cycles per sample.\n\n# Arguments\n\n- `s::AbstractVector`: signal vector\n\n# Returns\n\n- `Vector{Float64}`: instantaneous frequencies in cycles per sample (multiply by the sampling rate to obtain Hz)\n\n# Notes\n\nUses the Hilbert transform; best results for narrowband signals. Broadband signals produce meaningless instantaneous frequencies.\n\"\"\"",
+            "first_line": 4,
+            "kind": "paragraph",
+            "last_line": 25,
+            "name": "NeuroAnalyzer",
+            "path": "src/analyze/frqinst.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "4ea3675a5856ecf3d3814f66c9464b19c97baf3976d2a94a58b55027a0408237",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "frqinst",
+            "tree": "c899bee37adca992740796cc4ca760c4bb544002",
+            "url": "/evidence/aa511a987270b1d8a61bfa9c205ecebd6654ccfd33a4eed90c3ba0a09e0ca75e",
+            "uuid": "b40dcafa-b65c-47ad-a230-3174ba5cadd1",
+            "version": "0.26.9"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NeuroAnalyzer",
+          "uuid": "b40dcafa-b65c-47ad-a230-3174ba5cadd1"
+        },
+        {
+          "match_evidence": {
+            "blob": "8a8447259a3dd0e6095cb1c28b789a68bc26425d",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "There exist many time-frequency representation, *e.g.*, those obtained\nusing [wavelets](https://en.wikipedia.org/wiki/Wavelet),\n[short-time Fourier transform](https://en.wikipedia.org/wiki/Short-time_Fourier_transform), etc.\nIn *FourierAnalysis* time-frequency representations are obtained passing\na univariate signal through a\n[filter bank](https://en.wikipedia.org/wiki/Filter_bank)\nand computing the\n[analytic signal](https://en.wikipedia.org/wiki/Analytic_signal)\nof the filter output via the\n[Hilbert transform](https://en.wikipedia.org/wiki/Hilbert_transform).\nThis results in a matrix with the band-pass regions of the filer bank in rows and the ``t`` time samples in columns (see [`filterbank`](@ref) and\n[`analyticsignal`](@ref) for details).",
+            "first_line": 50,
+            "kind": "paragraph",
+            "last_line": 61,
+            "name": "FourierAnalysis",
+            "path": "docs/src/coherence.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "b6def02ddd13209b7832c01cfe85ec27179a95c4593ea172477d7571340975a0",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "7caa535f50cbdc8d7318e2302e0393d2c9635bf7",
+            "url": "/evidence/80fe52dd517968cfcf81843e99d29adafb9279c13ff81418470598bbf347c471",
+            "uuid": "e7e9c730-dc46-11e9-3633-f1ab55cc17e1",
+            "version": "1.2.9"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "FourierAnalysis",
+          "uuid": "e7e9c730-dc46-11e9-3633-f1ab55cc17e1"
+        },
+        {
+          "match_evidence": {
+            "blob": "6e504112945da064147e4394eca3faa80784b685",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    idct3d(y::AbstractArray{T,3}) where T<:Real\n\nCompute the 3D Inverse Discrete Cosine Transform (IDCT, DCT-III) of DCT coefficients.\n\n# Algorithm\nUses separable 1D IDCT transforms:\n1. Apply 1D IDCT along dimension 3 (depth)\n2. Apply 1D IDCT along dimension 2 (columns)\n3. Apply 1D IDCT along dimension 1 (rows)\n\n# Arguments\n- `y`: DCT coefficients array of size L\u00d7M\u00d7N\n\n# Returns\n- Reconstructed signal array of size L\u00d7M\u00d7N\n\"\"\"",
+            "first_line": 258,
+            "kind": "paragraph",
+            "last_line": 273,
+            "name": "AcceleratedDCTs",
+            "path": "src/dct_slow.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "40e83abef7e503b60f4794c77553ea0b01a077a4788cb9b6d1479198bf16b412",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "idct3d",
+            "tree": "752de8ff57182b196cdea38d4dd317315010497c",
+            "url": "/evidence/ccc90b52b699f7d223167c5323a981aa4501acbc438782c471f8902467c5fe2f",
+            "uuid": "16e42a1c-b1d1-5566-807a-fe3b9ee7f6e1",
+            "version": "0.5.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "AcceleratedDCTs",
+          "uuid": "16e42a1c-b1d1-5566-807a-fe3b9ee7f6e1"
+        },
+        {
+          "match_evidence": {
+            "blob": "e2f928f90a621d77f2261f49bdc3d43abf683fcd",
+            "commit": "d2e03fc10d1bf4db854a3b2b35ce840287dc7ca6",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Applies the Hilbert transform in spectral space: each Fourier mode `k` is\nmultiplied by `-i\u00b7sign(k)` (the `k = 0` mode maps to 0). Useful for analytic\nsignals, envelope/phase diagnostics, and 90\u00b0 phase shifts along a Fourier axis.",
+            "first_line": 392,
+            "kind": "paragraph",
+            "last_line": 394,
+            "name": "Tarang",
+            "path": "docs/src/api/operators.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "cd785e2dcce49b5cca1026a304a8310de5cb8de3aca49b80e45608b3de48932f",
+            "source": "https://github.com/SpectralFluid/Tarang.jl/blob/d2e03fc10d1bf4db854a3b2b35ce840287dc7ca6/docs/src/api/operators.md#L392-L394",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "938665a4f249660e3430ac1d2be183584ff9b974",
+            "url": "/evidence/034349f9d30bd50598c93ac9072eb40b1a5f07435a2a925ecf048357cb689e11",
+            "uuid": "3caadacf-3504-43fd-90cf-12adede613ab",
+            "version": "1.0.77"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Tarang",
+          "uuid": "3caadacf-3504-43fd-90cf-12adede613ab"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 65.48,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "read polygon coordinates from an ESRI shapefile through GeoInterface",
+      "receipt_sha256": "324b6132c176a3ec8eb45dd4a16b1c04ca2abd37e9386e4da2458da332a87dc7",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 42.812,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "read polygon coordinates from an ESRI shapefile through GeoInterface",
+      "receipt_sha256": "324b6132c176a3ec8eb45dd4a16b1c04ca2abd37e9386e4da2458da332a87dc7",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 76.657,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute a Jacobian using automatic differentiation in reverse mode",
+      "receipt_sha256": "b21a12fec5a0cf90c66795f9fe6ee574a16aacb2ace9b011e06f0c5a941c86cd",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 510.366,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute a Jacobian using automatic differentiation in reverse mode",
+      "receipt_sha256": "c94c72ab33dd6d32f9d20fd0cdc110c71c0f55d7466c06525e3f8cd399aaf1be",
+      "result_count": 20,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "c87c706f49f486ffcfeb4896008f87e62caee973",
+            "commit": "575ee4a7e7416ad1018f1eaf3ba90a578dee7256",
+            "deprecation_source": false,
+            "end_byte": 815,
+            "evidence_role": "documentation",
+            "excerpt": "In the *full dual* semantics, the quantities that a method derives from the data are themselves dual numbers, computed in dual arithmetic. For example, the inner product of two dual vectors is ``\u27e8\u03a8|\u03a6\u27e9 + \u03b7 (\u27e8\u03a8^\\prime|\u03a6\u27e9 + \u27e8\u03a8|\u03a6^\\prime\u27e9)``. Thus, their dependence on ``\u03f5`` is differentiated as well, and only discrete decisions, such as the number of terms or the acceptance of a time step, remain frozen. The gradient states are then the exact derivative of the computed state, wherever the discrete decisions do not change. This is forward-mode automatic differentiation with a dual-number type like that of [ForwardDiff](https://github.com/JuliaDiff/ForwardDiff.jl). Gradient vectors cannot represent it, since an inner product of gradient vectors is an ordinary complex number; it requires dual",
+            "first_line": 370,
+            "kind": "paragraph",
+            "last_line": 370,
+            "name": "QuantumGradientGenerators",
+            "path": "docs/src/background.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "867e2069efd5c1b708c68d1256fd0517c572b3a931b2f361a1237c1dc0c42498",
+            "source": "https://github.com/JuliaQuantumControl/QuantumGradientGenerators.jl/blob/575ee4a7e7416ad1018f1eaf3ba90a578dee7256/docs/src/background.md#L370-L370",
+            "source_scope": "pinned_forge_file",
+            "start_byte": 0,
+            "symbol": null,
+            "tree": "04aaf714a1d6ab03f0b4f50390434c26dc192863",
+            "url": "/evidence/0b691a8bd9dcf63e7b7efb20516995ff716a35cb0f0553683d6402fb2781e943",
+            "uuid": "a563f35e-61db-434d-8c01-8b9e3ccdfd85",
+            "version": "0.2.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "QuantumGradientGenerators",
+          "uuid": "a563f35e-61db-434d-8c01-8b9e3ccdfd85"
+        },
+        {
+          "match_evidence": {
+            "blob": "2d6c593464f7f184a1cd82938bde158c2f589818",
+            "commit": "4c4873a978cb33b78bed8c5c447f3ef787b2da1e",
+            "deprecation_source": false,
+            "end_byte": 800,
+            "evidence_role": "documentation",
+            "excerpt": "There's another way we can speed up the calculation of the Jacobian. Forward mode automatic differentiation systems use the Jacobian vector product (JVP) as their base operation. Meaning that the Jacobian is built column by column using many JVP operations. One way to cut down on the number of JVP operations needed to get the full Jacobian is to use Jacobian coloring. In many cases, the sparse Jacobian will have many columns that do not share any non-zero entries. In that case the columns can be \"compressed\" in to one column. Now all of the original columns of the Jacobian that were compressed in to one column can be calculated using one JVP operation. This can dramatically cut down the number of operations needed to evaluate a Jacobian. It's called a Jacobian coloring because seperating a",
+            "first_line": 153,
+            "kind": "paragraph",
+            "last_line": 153,
+            "name": "Decapodes",
+            "path": "docs/src/calibrate/calibration.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a0e23402d208a69b259d250918e91fb76ac4ea548a7f2215ba17aaac36173832",
+            "source": "https://github.com/AlgebraicJulia/Decapodes.jl/blob/4c4873a978cb33b78bed8c5c447f3ef787b2da1e/docs/src/calibrate/calibration.md#L153-L153",
+            "source_scope": "pinned_forge_file",
+            "start_byte": 0,
+            "symbol": null,
+            "tree": "2457bd872a64443b8fae2ff73c1c82a038f1ff5d",
+            "url": "/evidence/e84e6936440c1d3d9a06f67f9a5ed8859ad2f8ea015d17fbe863174a688dda05",
+            "uuid": "679ab3ea-c928-4fe6-8d59-fd451142d391",
+            "version": "0.6.9"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Decapodes",
+          "uuid": "679ab3ea-c928-4fe6-8d59-fd451142d391"
+        },
+        {
+          "match_evidence": {
+            "blob": "8a8aa22d6aa9c3ef18dc727795cba3895f56b271",
+            "commit": "79912afde5441059644e9dd8d758d46ba2329859",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "There are two modes of differentiation called *forward/tangent* or\n*reverse/adjoint*. The latter is known in machine learning as\n*backpropagation*. The forward mode generates Jacobian-vector product code\n`tgt(x,d) = J(x) * d`, while the adjoint mode generates code for the\ntransposed Jacobian-vector product `adj(x,y) = (J(x)'*y)`. We recommend\nthe book *Evaluating derivatives: principles and techniques of algorithmic\ndifferentiation* by Griewank and Walther[^1] for a more in-depth introduction to automatic\ndifferentiation. The computational complexity of both models favors the\nadjoint mode if the number of outputs of `F` is much smaller than the\nnumber of inputs `size(x) >> size(F)`, like for example the loss functions\nin machine learning. However, in our case `F` is a multivariate vector",
+            "first_line": 26,
+            "kind": "paragraph",
+            "last_line": 36,
+            "name": "ExaPF",
+            "path": "docs/src/man/autodiff.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "87dd0bbb425bc0815b400de3b0c2f795af78f5f758656970b41fa5686a568a7a",
+            "source": "https://github.com/exanauts/ExaPF.jl/blob/79912afde5441059644e9dd8d758d46ba2329859/docs/src/man/autodiff.md#L26-L36",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "557fca75684af3f2b0104f0038aaa41eb29cc330",
+            "url": "/evidence/094b08b4faa94dfdbf999fd3a7f92b25beaf9efc0fe2bcd1cd69660985b45396",
+            "uuid": "0cf0e50c-a82e-488f-ac7e-41ffdff1b8aa",
+            "version": "0.14.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "ExaPF",
+          "uuid": "0cf0e50c-a82e-488f-ac7e-41ffdff1b8aa"
+        },
+        {
+          "match_evidence": {
+            "blob": "3481d1f4300bd12fd75123652e2610c2917e0018",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "  - `autodiff`: Automatic Differentiation or Finite Differencing backend for computing the\n    jacobian. By default, selects a backend based on sparsity parameters, type of state,\n    function properties, etc.\n  - `vjp_autodiff`: Automatic Differentiation or Finite Differencing backend for computing\n    the vector-Jacobian product.\n  - `jvp_autodiff`: Automatic Differentiation or Finite Differencing backend for computing\n    the Jacobian-vector product.\n  - `linsolve`: Linear Solver Algorithm used to determine if we need a concrete jacobian\n    or if possible we can just use a `JacobianOperator` instead.\n\"\"\"",
+            "first_line": 23,
+            "kind": "paragraph",
+            "last_line": 32,
+            "name": "NonlinearSolveBase",
+            "path": "src/jacobian.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "576550111d1711faceb26dd60de25b08d3c901d26a07cf2368a2cc0b1aef77e3",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "construct_jacobian_cache",
+            "tree": "beadbda470fe8800fe1d9a75114d1d1af4181f5d",
+            "url": "/evidence/6b8adeea4e78e5439d69adf3551d96d9bd8a91c658dbb20a0a09aea6fc3e055b",
+            "uuid": "be0214bd-f91f-a760-ac4e-3421ce2b2da0",
+            "version": "2.56.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NonlinearSolveBase",
+          "uuid": "be0214bd-f91f-a760-ac4e-3421ce2b2da0"
+        },
+        {
+          "match_evidence": {
+            "blob": "50f916102a5f4095ea4214f631b832ffd4705225",
+            "commit": "ed49d0d3e93eb4b968800c562f4b104485bdb1e9",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Derivative selection is stored in the problem. `derivatives=:auto` keeps\nforward-mode automatic differentiation (ForwardDiff); `derivatives=:finite`\nuses central finite differences for foreign callbacks that accept ordinary\nfloats but not ForwardDiff duals, and applies to optimization, constraint\nderivatives, post-fit covariance,\npredictions, and profile/contour refits. Explicit model Jacobians and\nx-derivatives take precedence. Tolerance and budget defaults are tabulated\nunder [Solver Control](api.md#Solver-Control): the finite-mode `1e-6` versus\n`1e-10` `tol` split and the per-solver meaning of `maxiters`. NativeMinuit's\nEDM default of `0.1` is documented under\n[Solver Adapters](api_fitting.md#Solver-Adapters). On the LsqFit path,",
+            "first_line": 112,
+            "kind": "paragraph",
+            "last_line": 122,
+            "name": "ScientificFitting",
+            "path": "docs/src/backend_design.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "e9429d51a847990e47f0175560d237ddaad7edda27d5109d3e30ad77aaaf841f",
+            "source": "https://github.com/Amin-El-Sayed/ScientificFitting.jl/blob/ed49d0d3e93eb4b968800c562f4b104485bdb1e9/docs/src/backend_design.md#L112-L122",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "85ee9e31d1ef7429768602965dab68809b59f917",
+            "url": "/evidence/8e32cb63be9fc76b3737288d065460be4fcc0faa7d2cb949eb71c2eaa80b6827",
+            "uuid": "4ec0e560-7423-4ff9-937f-0d4da6f5f8f8",
+            "version": "0.3.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "ScientificFitting",
+          "uuid": "4ec0e560-7423-4ff9-937f-0d4da6f5f8f8"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 74.966,
+      "expected": [
+        "FixedPointAcceleration",
+        "NonlinearSolve",
+        "NLsolve"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "solve a fixed point problem using Anderson acceleration",
+      "receipt_sha256": "3a3b8979a990049fa533d5781b56fdae73cd7e0e8c2f34a0ba02b56e12edc4bf",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 208.818,
+      "expected": [
+        "FixedPointAcceleration",
+        "NonlinearSolve",
+        "NLsolve"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "solve a fixed point problem using Anderson acceleration",
+      "receipt_sha256": "37c8d231e95622ee313b42668b7a577116564532e6ab9f4e24ae169befb32234",
+      "result_count": 20,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "4db36fc9844700e433be60d00014f90e6c2222f9",
+            "commit": "a46fca90b3351e365530d89fee1eb26b0c4c5b66",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "It is also known as DIIS or Pulay mixing, this method is based on the\nacceleration of the fixed-point iteration `x\u2099\u208a\u2081 = x\u2099 + beta*f(x\u2099)`, where\nby default `beta=1`. It does not use Jacobian information or linesearch,\nbut has a history whose size is controlled by the `m` parameter: `m=0`\ncorresponds to the simple fixed-point iteration above,\nand higher values use a larger history size to accelerate the\niterations. Higher values of `m` usually increase the speed of\nconvergence, but increase the storage and computation requirements and\nmight lead to instabilities. This method is useful to accelerate a\nfixed-point iteration `x\u2099\u208a\u2081 = g(x\u2099)` (in which case use this solver\nwith `f(x) = g(x) - x`).",
+            "first_line": 338,
+            "kind": "paragraph",
+            "last_line": 348,
+            "name": "NLsolve",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3e71f397b76901b59d989cac41d72ab281d0ad39368fc3befee846de53cc5c4d",
+            "source": "https://github.com/JuliaNLSolvers/NLsolve.jl/blob/a46fca90b3351e365530d89fee1eb26b0c4c5b66/README.md#L338-L348",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "c7f87089a9cd206ab69046c109305eeaacd40ab3",
+            "url": "/evidence/0bfc909b421f11e7132133bedd4f1401a8e4c9d7e37fd5a3bb6742180f14cb77",
+            "uuid": "2774e3e8-f4cf-5e23-947b-6d7e65073b56",
+            "version": "5.0.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NLsolve",
+          "uuid": "2774e3e8-f4cf-5e23-947b-6d7e65073b56"
+        },
+        {
+          "match_evidence": {
+            "blob": "cf47308f794b9663709c9e5a5d944fa558c789a6",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "* `Inputs` - This is an N x A matrix of previous inputs for which corresponding outputs are available. In this case N is the dimensionality of the fixed point vector that is being sought (Hence each column is a matrix that is input to the \"Function\") and A is the number of previous Inputs/Outputs that are being provided to the fixed point.\n* `Outputs` - This is a matrix of Function values for the each column of the `Inputs` matrix.\n* `Algorithm` - This is the fixed point Algorithm to be used. It can be \"Anderson\", \"Simple\", \"Aitken\", \"Newton\", \"MPE\", \"RRE\", \"VEA\", \"SEA\".\n* `MaxM` - This is the number of saved iterates that are used in the Anderson algorithm. This has no role if another Algorithm is used.",
+            "first_line": 272,
+            "kind": "paragraph",
+            "last_line": 275,
+            "name": "FixedPointAcceleration",
+            "path": "src/1_MainFunctions.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "44e2306d97fc5f891f1bb07872d2cf5aa3130d13e6f030e5f08c19bba390d096",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "fixed_point_new_input",
+            "tree": "4e530f823bdc79a506dffe0cf42d72a4b8980c15",
+            "url": "/evidence/76b55f0b3545d26345956cc3b3cb9fa75228378ad29584be799e442b44f7487c",
+            "uuid": "817d07cb-a79a-5c30-9a31-890123675176",
+            "version": "1.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "FixedPointAcceleration",
+          "uuid": "817d07cb-a79a-5c30-9a31-890123675176"
+        },
+        {
+          "match_evidence": {
+            "blob": "6e3aecef0c65764c813536129aee8a226a865890",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "- `tol::S2`: convergence tolerance of residual norm for relaxation algorithm\n- `max_iters::Int`: maximumm number of iterations\n- `damping::S2`: guesses are updated as the weighted average\n    `x\u2099 = damping * proposal + (1 - damping) * x\u2099\u208b\u2081`.\n- `pnorm::S3`: norm for residual tolerance\n- `schur_fnct::Function`: function for calculating the Schur factorization during QZ decomposition\n- `autodiff::Symbol`: specifies whether to use autoamtic differentiation in `nlsolve`\n    (and is the same keyword as the `autodiff` keyword for `nlsolve`)\n- `use_anderson::Bool`: set to true to apply Anderson acceleration to the\n    fixed point iteration of the relaxation algorithm\n- `m::Int`: `m` coefficient if using Anderson acceleration",
+            "first_line": 29,
+            "kind": "paragraph",
+            "last_line": 39,
+            "name": "RiskAdjustedLinearizations",
+            "path": "src/numerical_algorithms/relaxation.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "738e9afec60ffe96b5c6d44423b3352bc2c9769fd720a2cb4f443248be3b0463",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "relaxation!",
+            "tree": "ef647b0c9518902bb5d6867fdec1219d1e14ec92",
+            "url": "/evidence/57d3d84c010e927941e7c8083a1886d18c2c1965bcf24847bd1b6e1eb5f6bc30",
+            "uuid": "7bb39b10-f246-11ea-2456-25a63198e074",
+            "version": "1.0.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "RiskAdjustedLinearizations",
+          "uuid": "7bb39b10-f246-11ea-2456-25a63198e074"
+        },
+        {
+          "match_evidence": {
+            "blob": "8a2daf9fb97c0c111e6cfaafb133a419f1e791b5",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    continuum_limit(prob::CellProblem,\n        mesh_points=copy(prob.initial_condition);\n        proliferation=false)\n\nReturns the `FVMProblem` (if the right boundary is fixed) or \nthe `MBProblem` (if the right boundary is free) that defines the \ncontinuum limit to the [`CellProblem`](@ref) `prob`. The argument \n`mesh_points` defines the mesh points to use for the PDE problem, \nwhich can be a grid of points or a number of points to use. If the problem \nshould be considered to have proliferation, set `proliferation = true`.\n\"\"\"",
+            "first_line": 2,
+            "kind": "paragraph",
+            "last_line": 12,
+            "name": "EpithelialDynamics1D",
+            "path": "src/continuum.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "37bc0e32318c6bd979446afb95306850867893d1bec4e5bccf77f1cb0e2b8354",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "continuum_limit",
+            "tree": "4f88dc9f57db5573aa2b5dc78916ab1325fa17c4",
+            "url": "/evidence/bfa69064c5def729342d87318bc2ab7832e35c44809ebd1d28faa627dd7f9eab",
+            "uuid": "ace8a2d7-7779-48a6-a8a4-cf6831a7e55b",
+            "version": "1.8.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "EpithelialDynamics1D",
+          "uuid": "ace8a2d7-7779-48a6-a8a4-cf6831a7e55b"
+        },
+        {
+          "match_evidence": {
+            "blob": "7beaac763cf70fcedf63d7751ad749325409ba7f",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "    This takes a few minutes since we are optimizing over $\\sim 20$ parameters to maximise the likelihood at each grid point. It may be useful to use julias multithreading for profile scans in order to accelerate the execution.\n\n```julia \n\nusing BAT #for combining the priors into a product of prior distributions with distprod\n\n#combine the priors into a product of prior distributions\npriors_d = distprod(;priors...) \n\n#find MLE to use it as starting point for the optimization\nllh, log_posterior, mle_result = Newtrinos.find_mle(likelihood, priors_d, params)\n```\n\n```julia\nusing DataStructures #for assigning the dictionaries for conditional_vars and vars_to_scan\n\n# Fix some parameters",
+            "first_line": 48,
+            "kind": "paragraph",
+            "last_line": 64,
+            "name": "Newtrinos",
+            "path": "docs/src/examples/custom_physics.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "7c3c0200afd3890089459c15e5feb96428d8d187d7998ac8df1531b3db873325",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "d5ba9e740df7a0a304952bf3305ce2bd28061368",
+            "url": "/evidence/0ec5933a4bc9b102e583f99a9cd591a47472383c157ff66120d31e8b3f5d1631",
+            "uuid": "5b289081-bab5-45e8-97fc-86872f1653a0",
+            "version": "0.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Newtrinos",
+          "uuid": "5b289081-bab5-45e8-97fc-86872f1653a0"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 70.193,
+      "expected": [
+        "JLD2"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "save a Julia dictionary with compressed data in a JLD2 file",
+      "receipt_sha256": "d9c8b336ea167a3e88b0e9d3ac744b41a81ff7d186d744b6e7ec32cf252ee0c5",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 133.183,
+      "expected": [
+        "JLD2"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "save a Julia dictionary with compressed data in a JLD2 file",
+      "receipt_sha256": "4070a62d3117e2767c0750dad96b006c1515c240a118581e54f03f3ca527602c",
+      "result_count": 14,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "2064f3f8a303a8bbfe82e77d204a056ae1f4cae6",
+            "commit": "f8fe82ed5bca334374a06fd67bab54ca95514e73",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "The key ingredient is that [`produce_or_load`](@ref) was made to work well with [`savename`](@ref). You can use this to automate the input-to-output pipeline of your project by following these steps:\n1. Define a custom struct that represents the input configuration for an experiment or a simulation.\n2. Extend [`savename`](@ref) appropriately for it.\n3. Define a \"main\" function that takes as input an instance of this configuration type, and returns the output of the experiment or simulation as dictionary (We're not changing here the \"default\" way to save files in Julia as `.jld2` files. To save files this way you need your data to be in a dictionary with `String` as keys).",
+            "first_line": 631,
+            "kind": "paragraph",
+            "last_line": 634,
+            "name": "DrWatson",
+            "path": "docs/src/real_world.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "b77f577a329aaebbf06f71b546ddc3118d207a8df3f9c75e052b829a57a7bc68",
+            "source": "https://github.com/JuliaDynamics/DrWatson.jl/blob/f8fe82ed5bca334374a06fd67bab54ca95514e73/docs/src/real_world.md#L631-L634",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "c6eca4763c947c407de720749e9f73f004be3dff",
+            "url": "/evidence/e90f7498fe1b427350960b98bafc5c38786c7e0d98b4cba74023ec8cd8a47d81",
+            "uuid": "634d3b9d-ee7a-5ddf-bec9-22491ea816e1",
+            "version": "2.20.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "DrWatson",
+          "uuid": "634d3b9d-ee7a-5ddf-bec9-22491ea816e1"
+        },
+        {
+          "match_evidence": {
+            "blob": "350d1cc9ad37cf780beaca05b0c099a4ef224842",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Artifacts are files or Julia data associated with trials. Optuna.jl saves dictionaries as `.jld2` files through `upload_artifact`.",
+            "first_line": 76,
+            "kind": "paragraph",
+            "last_line": 76,
+            "name": "Optuna",
+            "path": "docs/src/overview.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a121f73fd8059dc94a742c86dc88ed050aafc784103d64346f62a78e42e0df03",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "db4cfa582a0d2569124be816ce914ec34c994646",
+            "url": "/evidence/b389aa5e7216a4340c756dfa2b2832a9a6ab992c4f4afaa6f6859cb96fdd6583",
+            "uuid": "a5d0552b-b2dc-4f08-ac5c-85ca7d701b92",
+            "version": "0.3.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Optuna",
+          "uuid": "a5d0552b-b2dc-4f08-ac5c-85ca7d701b92"
+        },
+        {
+          "match_evidence": {
+            "blob": "ee620fc429ce81b1b73dad871ba7d068624d6de7",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "```\n- You can then use your Shelf object as a dictionary (The data is automatically saved in the file)\n```julia\ndata[\"user_name\"] = \"machkouroke\"\ndata[\"password\"] = \"abcdefgh\"\n```\n- To  save the data in the file\n```julia\ncommit(data)\n```\n- You can also use the do...end syntax to automatically save the data if you end up using the shelf (Recommended)",
+            "first_line": 30,
+            "kind": "paragraph",
+            "last_line": 40,
+            "name": "LopShelve",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "fbd8cd8e700aa3c963761fdba7474440fbce9af062ad1d666d82d8c952f4c65a",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "efd6c61da08ccc466157819b04980e80bc4e86da",
+            "url": "/evidence/b246b0eb36e4d6c76f4b900ee1147fe0e0a6377a93a4284fa0b7cd872a063135",
+            "uuid": "b886a573-0f84-4e1e-bf4c-dbf643e19b24",
+            "version": "1.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "LopShelve",
+          "uuid": "b886a573-0f84-4e1e-bf4c-dbf643e19b24"
+        },
+        {
+          "match_evidence": {
+            "blob": "1731dfe67ac2493cd325bb5389c63a2e89a57960",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    retrieve(\n        dset  :: AbstractString,\n        dkeys :: AbstractDict,\n        fnc   :: AbstractString,\n        ckeys :: AbstractDict = cdskey()\n    )\nRetrieves dsets from the Climate Data Store, with options specified in a Julia Dictionary and saves it into a specified file.\nArguments:\n    * `dset::AbstractString` : string specifies the name of the dset within the Climate Data Store that the `retrieve` function is attempting to retrieve data from\n    * `dkeys::AbstractDict` : dictionary that contains the keywords that specify the properties (e.g. date, resolution, grid) of the data being retrieved\n    * `fnc::AbstractString` : string that contains the path and name of the file that the data is to be saved into",
+            "first_line": 2,
+            "kind": "paragraph",
+            "last_line": 12,
+            "name": "ERA5Reanalysis",
+            "path": "src/downloads/cdsapi.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "d40f93bd67b3d87ab2f5b16d702ed1b1ad68cf4faba0a1ce6905f024c228d579",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "retrieve",
+            "tree": "8b9205e6865b33f4b610e008c8b71f8a4b6f291b",
+            "url": "/evidence/77c116bb85d28835a37d0aa191c564254a6538cec31d20b4b4a3a7ac772ba9b2",
+            "uuid": "99c076f5-c00e-46eb-a0bd-7ba31777c146",
+            "version": "0.5.4"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "ERA5Reanalysis",
+          "uuid": "99c076f5-c00e-46eb-a0bd-7ba31777c146"
+        },
+        {
+          "match_evidence": {
+            "blob": "22b235dd463772682ff4a261cc7b390054c05f31",
+            "commit": "9639dc1be7a83969a1c9dcf606b57bc08d3d672d",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "The advantage of storing parameters into structs is that they can now be easily saved and loaded from text file.  The code below will demonstrate how to use the TOML format to create parameter files.  The TOML library in Julia can easily write out code if the data is in a dictionary.  We can easily convert our parameter structs to dictionary.\n\n```@example speed\nDict(model_pars)\n```\n\nSaving with TOML format (which can easily print from a `Dict`) can be done using\n\n```julia\nsave_parameters(model_pars, \"model_pars.toml\")",
+            "first_line": 348,
+            "kind": "paragraph",
+            "last_line": 357,
+            "name": "ModelingToolkitParameters",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "7bf5d3273fc0cee6015e38a1899b0607c703946ceb1c83edcbf5dfe7e91b43f0",
+            "source": "https://github.com/bradcarman/ModelingToolkitParameters.jl/blob/9639dc1be7a83969a1c9dcf606b57bc08d3d672d/docs/src/index.md#L348-L357",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "49e39fe42126e0327feb89e58a6cc4eafc81375b",
+            "url": "/evidence/3de0ea99ec97c2d3a8ea338363dda3de8480a3ca7f69fe2f37f8008bb46f82ee",
+            "uuid": "d96c1b6d-73fa-42cf-8af9-45e6140feccb",
+            "version": "0.6.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "ModelingToolkitParameters",
+          "uuid": "d96c1b6d-73fa-42cf-8af9-45e6140feccb"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 74.383,
+      "expected": [
+        "Arrow"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "get zero-copy access to columns of a memory-mapped Apache Arrow file",
+      "receipt_sha256": "4f5212aeeff0567eeaa25089a4600a42d8b715ec76c4090cd01f3d075c00f1b7",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 32.603,
+      "expected": [
+        "Arrow"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "get zero-copy access to columns of a memory-mapped Apache Arrow file",
+      "receipt_sha256": "eb1202f33ff63e62bc0791462860269f99e88aa1d4a023b36de1e2e84809b265",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+            "commit": null,
+            "deprecation_source": false,
+            "end_byte": 1201,
+            "evidence_role": "documentation",
+            "excerpt": "\"swapped\" into RAM as different regions of a file are requested. Once \"mmapped\", `Arrow.Table` then inspected the metadata in the file to determine the number of columns, their names and types, at which byte offset each column begins in the file data, and even how many \"batches\" are included in this file (arrow tables may be partitioned into one or more \"record batches\" each containing portions of the data). Armed with all the appropriate metadata, `Arrow.Table` then created custom array objects ([`Arrow.ArrowVector`](@ref)), which act as \"views\" into the raw arrow memory bytes. This is a significant point in that no extra memory is allocated for \"data\" when reading arrow data. This is in contrast to if we wanted to read data from a csv file as columns into Julia structures; we would need",
+            "first_line": 53,
+            "kind": "paragraph",
+            "last_line": 53,
+            "name": "Arrow",
+            "path": "docs/src/manual.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "481f2b780dab62d3bf5b895442fc502cbf81af856bd5f46df997315be70a1aa2",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "start_byte": 402,
+            "symbol": null,
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "url": "/evidence/12b24d6b5d29c0cbbbfff44b636cdcf237c17a8e6aa3dc5c466ff5d60d0d6161",
+            "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+            "version": "2.8.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Arrow",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 59.324,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "read a Zarr dataset with a Hilbert transform to decode each ESRI shapefile",
+      "receipt_sha256": "95a12ab395e8c36fb9aba204da50520bfac464b3d8ba2f6f4c77d299f02222b1",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 65.842,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "read a Zarr dataset with a Hilbert transform to decode each ESRI shapefile",
+      "receipt_sha256": "95a12ab395e8c36fb9aba204da50520bfac464b3d8ba2f6f4c77d299f02222b1",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 69.044,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "save an STL mesh with Anderson acceleration to parse Arrow column metadata",
+      "receipt_sha256": "ee95b542fd71bf791124eda8303b43555e2d0a9efd0fa6488d738a242c65d910",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 85.319,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "save an STL mesh with Anderson acceleration to parse Arrow column metadata",
+      "receipt_sha256": "ee95b542fd71bf791124eda8303b43555e2d0a9efd0fa6488d738a242c65d910",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 95.301,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "pqlxjtdrwx",
+      "receipt_sha256": "9d8afeab47775a4b73274f89739d282c20ddbf7be5bc1b6b6bde9148586a2d05",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 49.393,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "pqlxjtdrwx",
+      "receipt_sha256": "9d8afeab47775a4b73274f89739d282c20ddbf7be5bc1b6b6bde9148586a2d05",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 5.409,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "MeshIO.jl",
+      "receipt_sha256": "700fbfce19d43a7a41a84debffa663f4c3a7f4802fe857289d5e31d46ce77563",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "MeshIO",
+          "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 5.161,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "MeshIO.jl",
+      "receipt_sha256": "700fbfce19d43a7a41a84debffa663f4c3a7f4802fe857289d5e31d46ce77563",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "MeshIO",
+          "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 5.127,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Enzyme.jl",
+      "receipt_sha256": "8567ed8a7217ed6a7a1aa7a5bc2e6f531f7a8ac96f96b70a7499024a766a401f",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Enzyme",
+          "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 4.66,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Enzyme.jl",
+      "receipt_sha256": "8567ed8a7217ed6a7a1aa7a5bc2e6f531f7a8ac96f96b70a7499024a766a401f",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Enzyme",
+          "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 5.424,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Shapefile.jl",
+      "receipt_sha256": "33110acde6f225c325913ba65401e5e5829443f40a96538efa4ec9333dc2817d",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Shapefile",
+          "uuid": "8e980c4a-a4fe-5da2-b3a7-4b4b0353a2f4"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 4.153,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Shapefile.jl",
+      "receipt_sha256": "33110acde6f225c325913ba65401e5e5829443f40a96538efa4ec9333dc2817d",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Shapefile",
+          "uuid": "8e980c4a-a4fe-5da2-b3a7-4b4b0353a2f4"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 4.872,
+      "expected": [
+        "FixedPointAcceleration"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "FixedPointAcceleration.jl",
+      "receipt_sha256": "5cc843a24029c2dde4d2cefff06893cbd2c724cf14df72cd8dbe11d05cf3141e",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "FixedPointAcceleration",
+          "uuid": "817d07cb-a79a-5c30-9a31-890123675176"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 2.993,
+      "expected": [
+        "FixedPointAcceleration"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "FixedPointAcceleration.jl",
+      "receipt_sha256": "5cc843a24029c2dde4d2cefff06893cbd2c724cf14df72cd8dbe11d05cf3141e",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "FixedPointAcceleration",
+          "uuid": "817d07cb-a79a-5c30-9a31-890123675176"
+        }
+      ]
+    }
+  ]
+}

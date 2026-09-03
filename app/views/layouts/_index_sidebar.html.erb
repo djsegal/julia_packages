@@ -1,35 +1,23 @@
-<!-- Off-canvas menu for mobile -->
-<div x-show="sidebarOpen" class="md:hidden" style="display: none;">
-  <div @click="sidebarOpen = false" x-show="sidebarOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 z-30 transition-opacity ease-linear duration-300">
-    <div class="absolute inset-0 bg-gray-600 opacity-75"></div>
-  </div>
-  <div class="fixed inset-0 flex z-40">
-    <div x-show="sidebarOpen" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="flex-1 flex flex-col max-w-xs w-full pt-5 pb-4 bg-white transform ease-in-out duration-300 ">
-      <div class="absolute top-0 right-0 -mr-14 p-1">
-        <button x-show="sidebarOpen" @click="sidebarOpen = false" class="flex items-center justify-center h-12 w-12 rounded-full focus:outline-none focus:bg-gray-600">
-          <svg class="h-6 w-6 text-white" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+<dialog id="catalog-navigation" aria-label="Catalog navigation"
+        class="m-0 h-dvh max-h-none w-72 max-w-[calc(100%-2rem)] border-r border-panel-boundary bg-white text-gray-900 backdrop:bg-black/50 md:hidden">
+  <div class="flex min-h-full flex-col px-2 py-4">
+    <div class="flex items-center justify-between gap-2 px-2">
+      <%= link_to root_path do %>
+        <%= render "layouts/brand_mark" %>
+      <% end %>
+      <form method="dialog">
+        <button type="submit" autofocus aria-label="Close navigation" class="grid size-11 place-items-center rounded-md border border-panel-boundary hover:bg-gray-50">
+          <svg aria-hidden="true" class="size-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-      </div>
-      <div class="flex-shrink-0 flex items-center px-4">
-        <%= link_to root_path do %>
-          <%= render "layouts/brand_mark" %>
-        <% end %>
-      </div>
-      <div class="mt-5 flex-1 h-0 overflow-y-auto">
-        <nav class="px-2 cs-sidebar-nav__mobile">
-
-          <%= render partial: "layouts/index_sidebar_list" %>
-
-        </nav>
-      </div>
+      </form>
     </div>
-    <div class="flex-shrink-0 w-14">
-      <!-- Force sidebar to shrink to fit close icon -->
-    </div>
+    <nav aria-label="Catalog" class="mt-4 cs-sidebar-nav__mobile">
+      <%= render "layouts/index_sidebar_list" %>
+    </nav>
   </div>
-</div>
+</dialog>
 
 <!-- Static sidebar for desktop -->
 <aside class="hidden md:flex md:flex-shrink-0" aria-label="Catalog sidebar">

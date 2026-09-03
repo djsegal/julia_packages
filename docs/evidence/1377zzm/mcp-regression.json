@@ -1,0 +1,768 @@
+{
+  "application": "b6c5ccd8af97a1b8038be715c27101dca3a85585",
+  "catalog": "1ba2726dc76d9fe47f678e1817a41582e409b4e95c3ce44d27fcef7a87f9e0cc",
+  "sdk": "1.26.0",
+  "protocol": "2025-11-25",
+  "checks": [
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "ba1c0fb4-2954-4367-b0f7-9594136526c1"
+      },
+      "request": "/api/v1/packages/ba1c0fb4-2954-4367-b0f7-9594136526c1",
+      "status": 200,
+      "bytes": 5943,
+      "http_sha256": "18b22f0770405d3619c2409ad4eb3b41d77ade88cb295f7c0e1acdc676e45fe3",
+      "mcp_structured_sha256": "b15c9badff189e060bc17fa8031bf404511956ea226e3ccea08286d3c4676093"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "c5b7b928-ea15-451c-ad6f-a331a0f3e4b7"
+      },
+      "request": "/api/v1/packages/c5b7b928-ea15-451c-ad6f-a331a0f3e4b7",
+      "status": 200,
+      "bytes": 16015,
+      "http_sha256": "f54b9d2cf472272c33aa37c631c6922fb0ebf0071ffa2f3c04600bdbac34bf20",
+      "mcp_structured_sha256": "b7f9a172f2e7ad2d19f765e890187a3f3600705030981f80e0048e3f42389f96"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "e5fb2512-507e-11e9-3018-95af41067f06"
+      },
+      "request": "/api/v1/packages/e5fb2512-507e-11e9-3018-95af41067f06",
+      "status": 200,
+      "bytes": 9066,
+      "http_sha256": "941a4e31c6f56a6a75fcb4a5452dc7ab610ab7486b6fe94a94efea2d9887e8f3",
+      "mcp_structured_sha256": "d31e82da4cfe6db1f2a7771200f6b53aaa0c76da652d22c251b9abd36dc507ea"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "4fc0fe0c-91a9-4fbc-93bb-1977969e636e"
+      },
+      "request": "/api/v1/packages/4fc0fe0c-91a9-4fbc-93bb-1977969e636e",
+      "status": 200,
+      "bytes": 4327,
+      "http_sha256": "be0b74d1500627248083747aef75c2ab4108ed402824b23590f675a591f18fad",
+      "mcp_structured_sha256": "a59dc1830c99f30597425c0710051843382196b3132cc693f1131a2777f882cd"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "d675d913-ccd6-4348-b2aa-96021284e7df"
+      },
+      "request": "/api/v1/packages/d675d913-ccd6-4348-b2aa-96021284e7df",
+      "status": 200,
+      "bytes": 4641,
+      "http_sha256": "b6fd08ce726fc95790d9b182e3cd03decdb0caa4ba15a0e9015a2eba7a5f1310",
+      "mcp_structured_sha256": "4ca0a0d01e3d8690b3a02239ad0af755ca77f7f065ad8eeca8b7e77e2de053c9"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "79a023d6-834f-4e8e-abee-f28b05062a28"
+      },
+      "request": "/api/v1/packages/79a023d6-834f-4e8e-abee-f28b05062a28",
+      "status": 200,
+      "bytes": 4344,
+      "http_sha256": "fa44a3c84d14fd277dd399660eaa502a7f7a551ac0a115f3376fbe6b1307f445",
+      "mcp_structured_sha256": "8ac0c39e1a1b2326240ed91576edaf064454325550ca8283d4def1ac4646be8d"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "9b0cda1b-512d-4e6e-9b30-63a9b611bfba"
+      },
+      "request": "/api/v1/packages/9b0cda1b-512d-4e6e-9b30-63a9b611bfba",
+      "status": 200,
+      "bytes": 3856,
+      "http_sha256": "5d6a49dd783b8365ceb0112f80e61d7353c678206bac78c255c140dd6b6939a9",
+      "mcp_structured_sha256": "83dc1d6cc7c9c4c0e64ab347859998a47fafef3ec44bd4694bf2e967283ebaf3"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "d3aac2a4-f011-4350-a40c-e4e1a2b7092e"
+      },
+      "request": "/api/v1/packages/d3aac2a4-f011-4350-a40c-e4e1a2b7092e",
+      "status": 200,
+      "bytes": 4301,
+      "http_sha256": "55a76f9e17b89a587b83e471355f54050655dfd6086cf5055571e53a7df0efeb",
+      "mcp_structured_sha256": "8236435a65b574c60e1982be59471d5e5c83999eb5c587c2c60cf0c510352266"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "3ef73bbf-0321-4d3b-9a2e-5fbebc8e35da"
+      },
+      "request": "/api/v1/packages/3ef73bbf-0321-4d3b-9a2e-5fbebc8e35da",
+      "status": 200,
+      "bytes": 4706,
+      "http_sha256": "40a4427e29c2b489aed516ead53b0c115d354dd690bcbd55e9816fa70078aa22",
+      "mcp_structured_sha256": "f32516bf2732eaf32ad1d4c316305e021aa0e47f65e507cdfec826a43271e97d"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "4140a7b2-00d5-4ecf-8adb-c63b9db3f1fd"
+      },
+      "request": "/api/v1/packages/4140a7b2-00d5-4ecf-8adb-c63b9db3f1fd",
+      "status": 200,
+      "bytes": 4443,
+      "http_sha256": "c2c135b866cbd6ba900d668da9f7480c56bf9e36afd299191509280a43e18863",
+      "mcp_structured_sha256": "bacb47ef3e8f5ee4b425aa1fa125fc24ca5800c9d75e33e41891fe90c5d9bb23"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "7f2d596f-d764-40ee-883d-fa5ff5538bc6"
+      },
+      "request": "/api/v1/packages/7f2d596f-d764-40ee-883d-fa5ff5538bc6",
+      "status": 200,
+      "bytes": 4158,
+      "http_sha256": "180b8e97218b918cb440dddffc1b50a2aed0c8b5f1fcd926fed8cf212657c049",
+      "mcp_structured_sha256": "187c463328dca151e5a9e060b4b235fbd192db0144e11b2d293475ec7cb276f8"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "8b7125e8-6aee-4379-b6e3-77d6f04efc19"
+      },
+      "request": "/api/v1/packages/8b7125e8-6aee-4379-b6e3-77d6f04efc19",
+      "status": 200,
+      "bytes": 3882,
+      "http_sha256": "1bc32ba1a37323b8864782c11f6375ca7fc97f1c8c96f4e3d69354d5abf43c26",
+      "mcp_structured_sha256": "5b865909b47cabdec2dd1304e3eac85e184ae55e38e216410372911446ac8a31"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "a432c2a9-f71e-4781-b754-ac4575dbe514"
+      },
+      "request": "/api/v1/packages/a432c2a9-f71e-4781-b754-ac4575dbe514",
+      "status": 200,
+      "bytes": 3840,
+      "http_sha256": "5931f2dcf409020cc6173bbf3a33b1a0ecaa31461286bf3926d66fe80523f3e9",
+      "mcp_structured_sha256": "4b9272e5608f5758e3a43c2de1a1d45484a3771831f846e1c59e0c0f1718d889"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "23650315-cf0e-40ae-b0b6-19b6bca81e0e"
+      },
+      "request": "/api/v1/packages/23650315-cf0e-40ae-b0b6-19b6bca81e0e",
+      "status": 200,
+      "bytes": 4148,
+      "http_sha256": "0fb26174662cda8e2b8ed815c863d962b6f60865f4d75e67855b946cac70eb2d",
+      "mcp_structured_sha256": "8f9daab8a1ef1a616dfa70714ba26be269995eeb874d48db55057c18c6408250"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "009596ad-96f7-51b1-9f1b-5ce2d5e8a71e"
+      },
+      "request": "/api/v1/packages/009596ad-96f7-51b1-9f1b-5ce2d5e8a71e",
+      "status": 200,
+      "bytes": 16504,
+      "http_sha256": "0268607978eeafd79b372eed3914a328ce32684e23d7ad09c4ae00cb568d122c",
+      "mcp_structured_sha256": "a40f9fd0a3e1de1a99ae306e8e24d51804a66dcfd40da2ed84787bd32707279b"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "8e53e030-5e6c-5a89-a30b-be5b7263a166"
+      },
+      "request": "/api/v1/packages/8e53e030-5e6c-5a89-a30b-be5b7263a166",
+      "status": 200,
+      "bytes": 19882,
+      "http_sha256": "8e192cd9e59dcbbf1ef57d59b09610c0e3c0b44e05694ad7e99b1af0c11eefef",
+      "mcp_structured_sha256": "bf0f52879af6cac58d6e161d4fd8aabd9b2f4a6b6653f63d6ca0c045b9a936ce"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "a65dc6b1-eb27-53a1-bb3e-dea574b5389e"
+      },
+      "request": "/api/v1/packages/a65dc6b1-eb27-53a1-bb3e-dea574b5389e",
+      "status": 200,
+      "bytes": 20454,
+      "http_sha256": "eabd4c9fbd652c3c32252588fc775fe011a384e376e1b7b0c9ca0f203b291e72",
+      "mcp_structured_sha256": "5d4499f8c6bc576c231d5274879e8ca00d29d1f286c5acac4cb243cbd4293826"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "cc61e674-0454-545c-8b26-ed2c68acab7a"
+      },
+      "request": "/api/v1/packages/cc61e674-0454-545c-8b26-ed2c68acab7a",
+      "status": 200,
+      "bytes": 19139,
+      "http_sha256": "18682cfaf6f16b4ae583506aa3a68aba4b05b489271fba48fe56565be4fb0f9c",
+      "mcp_structured_sha256": "516549a7070737a8744614e977611ccf966fcb1c0bdd7f9434fa7a26f90aab1e"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "e920d4aa-a673-5f3a-b3d7-f755a4d47c43"
+      },
+      "request": "/api/v1/packages/e920d4aa-a673-5f3a-b3d7-f755a4d47c43",
+      "status": 200,
+      "bytes": 18034,
+      "http_sha256": "3faa3ecfca390b11fda0c72d553c6943079265879dd85b4696480be7cf509b91",
+      "mcp_structured_sha256": "f1b62b79aff8c61dbb410ebd44d97e93860806b734155da80f24604c826894c3"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "6099a3de-0909-46bc-b1f4-468b9a2dfc0d"
+      },
+      "request": "/api/v1/packages/6099a3de-0909-46bc-b1f4-468b9a2dfc0d",
+      "status": 200,
+      "bytes": 35965,
+      "http_sha256": "97c37f7a12035ff53aed82ce103a784e83a620668071c8c21b99c74a2b5acd46",
+      "mcp_structured_sha256": "30496bdb087de6ad9d79e71e85d582eb998995ec514f20a4da8e3052df0ba901"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "458c3c95-2e84-50aa-8efc-19380b2a3a95"
+      },
+      "request": "/api/v1/packages/458c3c95-2e84-50aa-8efc-19380b2a3a95",
+      "status": 200,
+      "bytes": 20526,
+      "http_sha256": "23c058afb8f7a3d49a6b2f363fffee2ee7b446ad60916c262f8d6e2166288bac",
+      "mcp_structured_sha256": "bed9efa722cbe0b611106b2b81576a5e8da2496ed379ffcbe83fe1f32214d6c4"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "0c46a032-eb83-5123-abaf-570d42b7fbaa"
+      },
+      "request": "/api/v1/packages/0c46a032-eb83-5123-abaf-570d42b7fbaa",
+      "status": 200,
+      "bytes": 42398,
+      "http_sha256": "6c1f4000adec3ab609178033035f78ac153cd3323654ab0fa64c5fbe369bce76",
+      "mcp_structured_sha256": "51daad43b46c414e33a15df371a149197bf3a7a61fcb98c98de27312caf9d30a"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+      },
+      "request": "/api/v1/packages/1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+      "status": 200,
+      "bytes": 92992,
+      "http_sha256": "01a1cf22572468ce4b104352789ec62fb2a49f2988cc66f86ff0125d290fba6a",
+      "mcp_structured_sha256": "10d5667b0bb087204af2b3ea3572a52ced34774983a0850e0e61c923450072cd"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "50262376-6c5a-4cf5-baba-aaf4f84d72d7"
+      },
+      "request": "/api/v1/packages/50262376-6c5a-4cf5-baba-aaf4f84d72d7",
+      "status": 200,
+      "bytes": 22573,
+      "http_sha256": "b7642662c911e4277b3ef1baab768d10cf9f76a030485a6f6076d71adf48dd8b",
+      "mcp_structured_sha256": "5f4c9dbae69a8484b04d23f22b2c735ce77259fb72c495e56adf7d44894e157d"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "789caeaf-c7a9-5a7d-9973-96adeb23e2a0"
+      },
+      "request": "/api/v1/packages/789caeaf-c7a9-5a7d-9973-96adeb23e2a0",
+      "status": 200,
+      "bytes": 59041,
+      "http_sha256": "a4628e021125102f6d653972ef62bee3afa0c4b5770442552649819099d0b074",
+      "mcp_structured_sha256": "8fbf62482b64c4e136f13139981d7d30b8472743a8db9feb9cc7f12b30132a55"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "bcd4f6db-9728-5f36-b5f7-82caef46ccdb"
+      },
+      "request": "/api/v1/packages/bcd4f6db-9728-5f36-b5f7-82caef46ccdb",
+      "status": 200,
+      "bytes": 49388,
+      "http_sha256": "43498133310513c38f28c5581a53314df490bf4362e0fe010e68c42320c034c5",
+      "mcp_structured_sha256": "501d2926d16f89ad84f0fefa8e5e3351a24f83a1f5c7c7458723e519a6ce3017"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4"
+      },
+      "request": "/api/v1/packages/c3572dad-4567-51f8-b174-8c6c989267f4",
+      "status": 200,
+      "bytes": 38621,
+      "http_sha256": "6c62c4c50c57b5cd026c8217395f2ce91b517ac40305e02f88e667a289a60c30",
+      "mcp_structured_sha256": "9d83cc0122a669c416edd32aaa50fc996ac9092d62d18413438f08edf6403be2"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "459566f4-90b8-5000-8ac3-15dfb0a30def"
+      },
+      "request": "/api/v1/packages/459566f4-90b8-5000-8ac3-15dfb0a30def",
+      "status": 200,
+      "bytes": 39852,
+      "http_sha256": "14c10e6ae864adfc5cd411101ed274fc98e9db5f60d79ee6416356ec8e8d6633",
+      "mcp_structured_sha256": "abbd15b52d3a62ca71fda1846998fa10194f66a4a2b36b21cf1e391aa6366fc5"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "961ee093-0014-501f-94e3-6117800e7a78"
+      },
+      "request": "/api/v1/packages/961ee093-0014-501f-94e3-6117800e7a78",
+      "status": 200,
+      "bytes": 143160,
+      "http_sha256": "c73cd13faa7631633b91bcac8e1221d36243a1d9e823a504459f829e1fe32fef",
+      "mcp_structured_sha256": "09711a7909fb43a39e2b155d78485099c04c8a28fd24639fa27177c0308778a6"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "8254be44-1295-4e6a-a16d-46603ac705cb"
+      },
+      "request": "/api/v1/packages/8254be44-1295-4e6a-a16d-46603ac705cb",
+      "status": 200,
+      "bytes": 78161,
+      "http_sha256": "aa33651568eb3800c81e3a090242ece6acaa293a1dc2acc3ea4c182e7b89d4a2",
+      "mcp_structured_sha256": "c3edd907b8d7c83b5da87407e5070f3875274eed2afb4f5f2be09416bdf04688"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+      },
+      "request": "/api/v1/packages/9e88b42a-f829-5b0c-bbe9-9e923198166b",
+      "status": 200,
+      "bytes": 11217,
+      "http_sha256": "9d27aee7f24d740981ff0161bb9118967f1887e7276f1acee3fa33f06169fb97",
+      "mcp_structured_sha256": "1404c4d563896ca79a8dce833ddb5b361308b7a53c8d606e9d55128c69769887"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "6f49c342-dc21-5d91-9882-a32aef131414"
+      },
+      "request": "/api/v1/packages/6f49c342-dc21-5d91-9882-a32aef131414",
+      "status": 200,
+      "bytes": 26369,
+      "http_sha256": "a65244b540ffb2493b0530850d9f3c916cb2cd05348dcab9e8806aaf0b06addc",
+      "mcp_structured_sha256": "8ce7f0fd3b72344ab43bb090e3f130c38450669f871656f90c68c310ffd22f90"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "587475ba-b771-5e3f-ad9e-33799f191a9c"
+      },
+      "request": "/api/v1/packages/587475ba-b771-5e3f-ad9e-33799f191a9c",
+      "status": 200,
+      "bytes": 56363,
+      "http_sha256": "45bf4db0a23605e4f9c094e24c136adb2f3432a428ee1aabeaeca99dfc080cea",
+      "mcp_structured_sha256": "153daa5c63b78af1c49875e091c4068236b9459e7aebe1c97e8f48c17500b80f"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "ce6b1742-4840-55fa-b093-852dadbb1d8b"
+      },
+      "request": "/api/v1/packages/ce6b1742-4840-55fa-b093-852dadbb1d8b",
+      "status": 200,
+      "bytes": 20869,
+      "http_sha256": "e8ee69f08487e28224d75b9f9f9c093a90b61b2caea72e2e7daf99bf5825f8a6",
+      "mcp_structured_sha256": "fe3e350eb739f8f06ba78ee49f504c1c84134c9a2facc7a0cefd321c3fb2d7dd"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "6deec6e2-d858-57c5-ab9b-e6ca5bd20e43"
+      },
+      "request": "/api/v1/packages/6deec6e2-d858-57c5-ab9b-e6ca5bd20e43",
+      "status": 200,
+      "bytes": 25595,
+      "http_sha256": "87f92f7c092d81b7eaef52eb6063b6bc35d045ca69213699d35a70ca5734b293",
+      "mcp_structured_sha256": "49ce3a419ee7600db292ab5f3b3bb23bc008a11b2668ba34b85eca7b8fc045d9"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "8782c2a4-92bb-4214-98d7-3150cbd7a677"
+      },
+      "request": "/api/v1/packages/8782c2a4-92bb-4214-98d7-3150cbd7a677",
+      "status": 200,
+      "bytes": 19662,
+      "http_sha256": "ecf5841c9a9eb8a116dd6ee11906a836a41aa943b204d4fadbca03f14e49bbf2",
+      "mcp_structured_sha256": "134e82b1478f50a0bc72bd7fdbf25f56c19d86daea3735c5ff68aa59bec536ee"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "31c24e10-a181-5473-b8eb-7969acd0382f"
+      },
+      "request": "/api/v1/packages/31c24e10-a181-5473-b8eb-7969acd0382f",
+      "status": 200,
+      "bytes": 63067,
+      "http_sha256": "b11f30d306f178745c9f3eb1272a470e50bc5387312322f6717ef5dc6224bfd6",
+      "mcp_structured_sha256": "a672f8cd96c4a1be3c3be495712e38e928a708beea9b7de81f084b1faf905341"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "c2416e8a-86ea-414a-9a91-c37c770c1547"
+      },
+      "request": "/api/v1/packages/c2416e8a-86ea-414a-9a91-c37c770c1547",
+      "status": 200,
+      "bytes": 22637,
+      "http_sha256": "73864821c2761b2dbcea97ebf910e3ce3cdc943b3f8cfb8a1baa7f5e3e0de361",
+      "mcp_structured_sha256": "4cd89e0665c539a415ee8d94185bca9ef6ba970b26d298390e6ec982e2986318"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+      },
+      "request": "/api/v1/packages/a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+      "status": 200,
+      "bytes": 62162,
+      "http_sha256": "abc827cf998b356be9337b9530a0bb74788c264c917d9b82604427c8ba0af090",
+      "mcp_structured_sha256": "30de2f0bafee1782b0850a32a2a5dbe6772f83c240a33ab44ea0641ee45fd113"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+      },
+      "request": "/api/v1/packages/9a3f8284-a2c9-5f02-9a11-845980a1fd5c",
+      "status": 200,
+      "bytes": 29179,
+      "http_sha256": "54776f08f02e6e277bc4f1580751834e33c613447e75561e80516638a512a841",
+      "mcp_structured_sha256": "9071e710436c2540ac7e347f16af68986e55931c15b0e21ec6ede10c64d96ec8"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "2b7a1792-8151-5239-925d-e2b8fdfa3201"
+      },
+      "request": "/api/v1/packages/2b7a1792-8151-5239-925d-e2b8fdfa3201",
+      "status": 200,
+      "bytes": 27460,
+      "http_sha256": "3b73bc78f7a3b85fb30a2f2751ee2e44aa2a70cf53ce52680485f8986bab6d38",
+      "mcp_structured_sha256": "52008438ed8b9430e2c61be2da938532beae55f365304ed1e350b164aa34983b"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "a38d70fc-99f5-11e9-1e3d-cbca093024c3"
+      },
+      "request": "/api/v1/packages/a38d70fc-99f5-11e9-1e3d-cbca093024c3",
+      "status": 200,
+      "bytes": 21641,
+      "http_sha256": "f92f86d4b9066e1686054d5f11700e97866cd82db9ebde5ec6fe03fc110017a9",
+      "mcp_structured_sha256": "2b25e27363cb2a1a3ea679054ae33808ae9e9a8bd915a9573c3d6e46c8423d31"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "9b87118b-4619-50d2-8e1e-99f35a4d4d9d"
+      },
+      "request": "/api/v1/packages/9b87118b-4619-50d2-8e1e-99f35a4d4d9d",
+      "status": 200,
+      "bytes": 29810,
+      "http_sha256": "84a29c186b49d776d3b7b8205751afc5f40739ef1aacc68ae3be21f2f76d5699",
+      "mcp_structured_sha256": "000359ff6e1314189347409c9e62ca19909ef71a615ee1f148e18e38774adc3a"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "1fa38f19-a742-5d3f-a2b9-30dd87b9d5f8"
+      },
+      "request": "/api/v1/packages/1fa38f19-a742-5d3f-a2b9-30dd87b9d5f8",
+      "status": 200,
+      "bytes": 18722,
+      "http_sha256": "6977f78cb485dfc25c1faa10ecb2ea7c7caabbeec425017c1ae4154bf1983393",
+      "mcp_structured_sha256": "0a397656f61d42c13efbbec63ca7f125e6bb4f36b3a9635608564d05eaa4897a"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "23fbe1c1-3f47-55db-b15f-69d7ec21a316"
+      },
+      "request": "/api/v1/packages/23fbe1c1-3f47-55db-b15f-69d7ec21a316",
+      "status": 200,
+      "bytes": 36535,
+      "http_sha256": "8ab5d585ffab16c916de1fedeb215fcefba7b588f614c11252010c7acdc4c6a2",
+      "mcp_structured_sha256": "d985bb520ba710f2517e0dab5a5435b55eca9d7bfec7b33f7b842b35801f95c8"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6"
+      },
+      "request": "/api/v1/packages/86223c79-3864-5bf0-83f7-82e725a168b6",
+      "status": 200,
+      "bytes": 45790,
+      "http_sha256": "0e4a7d0ef963745de700360a7fdc4b789a2c10fd1d758f2b70032c3516c5c910",
+      "mcp_structured_sha256": "20e22e4ce5653977a5c8771e330ccbe56761524b8996aab4a9675566fcfbf128"
+    },
+    {
+      "tool": "get_release_dependents",
+      "arguments": {
+        "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "1.15.0",
+        "tree": "dbb2b976f605b220dfe139d6db9f3859680da09e",
+        "symbol": "Graphs.dijkstra_shortest_paths"
+      },
+      "request": "/api/v1/releases/86223c79-3864-5bf0-83f7-82e725a168b6/23338594-aafe-5451-b93e-139f81909106/1.15.0/dependents?symbol=Graphs.dijkstra_shortest_paths&tree=dbb2b976f605b220dfe139d6db9f3859680da09e",
+      "status": 200,
+      "bytes": 10738,
+      "http_sha256": "a7d22a68e555703024291aeb4dcb77484f2c510268cdad59cffb1d18f71aadd2",
+      "mcp_structured_sha256": "c7073e10d5ffd195f4aa50c9b64b6eaa2a59bcad224eec6a28597005726efb38"
+    },
+    {
+      "tool": "get_release",
+      "arguments": {
+        "uuid": "133052f7-5177-44e4-ab05-826656cf3c53",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "1.1.1",
+        "tree": "a3f4f8f31a582a0607aeee9b70a31ab268cc4b18"
+      },
+      "request": "/api/v1/releases/133052f7-5177-44e4-ab05-826656cf3c53/23338594-aafe-5451-b93e-139f81909106/1.1.1?tree=a3f4f8f31a582a0607aeee9b70a31ab268cc4b18",
+      "status": 200,
+      "bytes": 11581,
+      "http_sha256": "56973ea361bd41879aacfe34d83af8ff4175e5a94c52035b26e78442ebfda3fe",
+      "mcp_structured_sha256": "3fe90bf3f914b1a937f6c11f48560d084c3cb5695073b585df3f23da5f15a03a"
+    },
+    {
+      "tool": "get_release",
+      "arguments": {
+        "uuid": "bac558e1-5e72-5ebc-8fee-abe8a469f55d",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "2.0.3",
+        "tree": "b079a6affebde167dad8ffe0d670b53917fbcb68",
+        "julia_version": "1.13.5"
+      },
+      "request": "/api/v1/releases/bac558e1-5e72-5ebc-8fee-abe8a469f55d/23338594-aafe-5451-b93e-139f81909106/2.0.3?tree=b079a6affebde167dad8ffe0d670b53917fbcb68&julia_version=1.13.5",
+      "status": 200,
+      "bytes": 13141,
+      "http_sha256": "fb80798672c9b28f4e16dad23a7c4110fd89587f583534884f70a7c7f2824640",
+      "mcp_structured_sha256": "76ae80dc6e9fd728d7400225dbcdda17041dbc12d9190ff926976e371e7f3aec"
+    },
+    {
+      "tool": "get_example",
+      "arguments": {
+        "uuid": "a4e569a6-e804-4fa4-b0f3-eef7a1d5b13e"
+      },
+      "request": "/api/v1/packages/a4e569a6-e804-4fa4-b0f3-eef7a1d5b13e",
+      "status": 200,
+      "bytes": 20679,
+      "http_sha256": "a545df035cbf2c8157d87f367025c4b2d0eaa665a18ed06cc70374728b9772cf",
+      "mcp_structured_sha256": "9fa0706cba1ea561df2155160c9cda751bf9467e90703e229d1046ddf32eee2c"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Graphs.dijkstra_shortest_paths",
+        "scope": "definitions",
+        "package": "Graphs"
+      },
+      "request": "/api/v1/evidence?search=Graphs.dijkstra_shortest_paths&scope=definitions&package=Graphs",
+      "status": 200,
+      "bytes": 2733,
+      "http_sha256": "7ffa32e86d69dd89485b49b9c47fac8d97680e3e5e0d294670663f7589b2f9d6",
+      "mcp_structured_sha256": "55ba7bd4ab4f012131270e2e9f098f53d53c7e34e62bf3edd62dc505fd62f5c5"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Graphs.dijkstra_shortest_paths",
+        "scope": "uses",
+        "package": "GlobalRegridding"
+      },
+      "request": "/api/v1/evidence?search=Graphs.dijkstra_shortest_paths&scope=uses&package=GlobalRegridding",
+      "status": 200,
+      "bytes": 1322,
+      "http_sha256": "08daf0da3b0cabed6830c1fc3b834e33d0ff6671ceb1fe548b2dcdac32569d69",
+      "mcp_structured_sha256": "92191ca8c7966eeb081b562f6f34ff0f8a078629903ed95dbe0b8ce4ae4d2035"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Graphs.Parallel.dijkstra_shortest_paths",
+        "scope": "definitions",
+        "package": "Graphs"
+      },
+      "request": "/api/v1/evidence?search=Graphs.Parallel.dijkstra_shortest_paths&scope=definitions&package=Graphs",
+      "status": 200,
+      "bytes": 1134,
+      "http_sha256": "3f5e2909344db942e54b2a0f10c28058aa5e9f475f0bc9dd98f84af298de30c6",
+      "mcp_structured_sha256": "e47e475fe8f2ed3dd0fc6342714fda91d9e6be931e14d8a25eb7e7d07380c8ca"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Arrow.Table",
+        "scope": "documentation",
+        "package": "Arrow"
+      },
+      "request": "/api/v1/evidence?search=Arrow.Table&scope=documentation&package=Arrow",
+      "status": 200,
+      "bytes": 24071,
+      "http_sha256": "00eff28d4b6fcd44f03a5576574363962187235b28b6c0c26f7c8b85a970fb95",
+      "mcp_structured_sha256": "f32e276c0fd2aa4b84185ed5e383e722f6870efc300a1621c4af1d454265b633"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "HTTP.request",
+        "scope": "documentation",
+        "package": "HTTP"
+      },
+      "request": "/api/v1/evidence?search=HTTP.request&scope=documentation&package=HTTP",
+      "status": 200,
+      "bytes": 25394,
+      "http_sha256": "b464bd6417f3b6c655d99a4a5c34a63b82f2b52b0e7a9a10cdbf99a68a426b50",
+      "mcp_structured_sha256": "eda80140bd698b9e913a8c157123359745904f41cede1082a944853c89322621"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "deterministic global optimization",
+        "scope": "documentation",
+        "package": "EAGO"
+      },
+      "request": "/api/v1/evidence?search=deterministic+global+optimization&scope=documentation&package=EAGO",
+      "status": 200,
+      "bytes": 4820,
+      "http_sha256": "a4b905f0dedd5ee5555eeb2deb0e0d3d62e586ac497983dfd48129e6b6b93974",
+      "mcp_structured_sha256": "cf47bcf7d38af0591da172488ec63e6ed15a30f973c9f919d3981356299e279f"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Gmsh",
+        "scope": "documentation",
+        "package": "GridapGmsh"
+      },
+      "request": "/api/v1/evidence?search=Gmsh&scope=documentation&package=GridapGmsh",
+      "status": 200,
+      "bytes": 4805,
+      "http_sha256": "555299c89f625edd737da508bffa7b0ba0436c9f3f89f0bb4013c98aadb5c818",
+      "mcp_structured_sha256": "c021c13dafcad958d48e27be8a7b11647c997bdfb221fcd97621ba5db3b3493d"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "bootstrap confidence intervals",
+        "scope": "documentation",
+        "package": "Bootstrap"
+      },
+      "request": "/api/v1/evidence?search=bootstrap+confidence+intervals&scope=documentation&package=Bootstrap",
+      "status": 200,
+      "bytes": 3337,
+      "http_sha256": "bafc74ea8aab40e49acf81ff921f4c715d9e6f3dfb377c54b941a6780114e549",
+      "mcp_structured_sha256": "318819817c45de294d989b974a2be9bd057833d440f228a206d3e450af60dc8c"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "GRIB",
+        "scope": "documentation",
+        "package": "GRIB"
+      },
+      "request": "/api/v1/evidence?search=GRIB&scope=documentation&package=GRIB",
+      "status": 200,
+      "bytes": 13193,
+      "http_sha256": "578a7d08d6629cbfaf7061d03b9fe0ba37917203a79463f288638e68c558f865",
+      "mcp_structured_sha256": "cbf7613c40da41afe4cab442435c21dd2e30c516e024eeb25501945e07d5a7f7"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Allan deviation",
+        "scope": "documentation",
+        "package": "AllanDeviations"
+      },
+      "request": "/api/v1/evidence?search=Allan+deviation&scope=documentation&package=AllanDeviations",
+      "status": 200,
+      "bytes": 5820,
+      "http_sha256": "87e3518dbda0ed84786fe58afa276a60ae5334be42bf931778eb2a1a5cf1ef25",
+      "mcp_structured_sha256": "69a6c198fc998a8651ef4fe30f50ed324564cd62e79442bd84cf73eadb9e92bb"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "app:argus"
+      },
+      "request": "/api/v1/search?search=app%3Aargus",
+      "status": 200,
+      "bytes": 219,
+      "http_sha256": "3636ae40eecae0b1602ae1b48be1daf42a4ab47675119f4bdcb2328df14bfc0e",
+      "mcp_structured_sha256": "d2fd394a0b499430d210d034464e999aad919092e34fef372b8262a1254e87e8"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "Distributoins"
+      },
+      "request": "/api/v1/search?search=Distributoins",
+      "status": 200,
+      "bytes": 52654,
+      "http_sha256": "ae561c20c69cb6eff1f3a44db3e220f8b95451b3dfcfde0f57dac0d1711cb2a9",
+      "mcp_structured_sha256": "2e1a0613d79f1f8acda3e5f47a9f12e2d1aaa14dc5d5cfe202f43617455eb11d"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "LinearAlgebra",
+        "registration": "stdlib"
+      },
+      "request": "/api/v1/search?search=LinearAlgebra&registration=stdlib",
+      "status": 200,
+      "bytes": 255146,
+      "http_sha256": "5bcdd7b640fb99aa5d5ca145ce8c4813b778c5616059807a01b82b5bf050f4d1",
+      "mcp_structured_sha256": "931581409a36ce10ccfd5127c6a5d27585d124b42c4ffd3d11b0f3253fd1e1b2"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "image registration",
+        "depth": "shallow"
+      },
+      "request": "/api/v1/search?search=image+registration&depth=shallow",
+      "status": 200,
+      "bytes": 18474,
+      "http_sha256": "6567ba6b96904f9c1f087e971cecd0e9768504c996bcf2a5eb503851d0dd76db",
+      "mcp_structured_sha256": "4f0567aa42a0bdb957bf06988164f5294aad9663ac3fc8e7dd56dab97276b509"
+    },
+    {
+      "tool": "search",
+      "arguments": {
+        "query": "damped signals",
+        "depth": "shallow"
+      },
+      "request": "/api/v1/search?search=damped+signals&depth=shallow",
+      "status": 200,
+      "bytes": 2412,
+      "http_sha256": "640092604e3a9f25e842b6a626f18b1686c1f466ae713bcccf8504fe443b1be7",
+      "mcp_structured_sha256": "f9691f3307bce29ebf44f1c78caa4406d619de5e281fe0b3f84a4f398eec7cbd"
+    },
+    {
+      "tool": "get_package",
+      "arguments": {
+        "uuid": "8f48e19f-e635-4f73-a158-ff8d9f6f5c07"
+      },
+      "request": "/api/v1/packages/8f48e19f-e635-4f73-a158-ff8d9f6f5c07",
+      "status": 410,
+      "bytes": 1654,
+      "http_sha256": "36cc8de5a83fbe3283c336529ba0ff3c3fbf592528641c002faee01907c01e7b",
+      "mcp_structured_sha256": "d6cf47c4d2cbb0f4ead1dedfd12990001389903e8b24f3c8d39887da673ec9e0"
+    }
+  ]
+}

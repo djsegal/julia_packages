@@ -4,7 +4,7 @@
   <p class="mt-2 text-gray-700">This historical listing referred to a repository with separate Julia packages.</p>
   <% tree = "#{@workspace.fetch('repository')}/tree/#{@workspace.fetch('revision')}" %>
   <%= link_to "Pinned workspace source", tree, class: "mt-3 inline-block text-indigo-700 underline" %>
-  <ul class="mt-4 divide-y divide-gray-200 rounded-xl border border-panel-boundary bg-white px-4">
+  <ul class="mt-4 divide-y divide-list-divider rounded-xl border border-panel-boundary bg-white px-4">
     <% @workspace.fetch("members").each do |member| %>
       <li class="py-3">
         <% package = @members[member.fetch("uuid")] %>

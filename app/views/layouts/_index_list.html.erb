@@ -1,12 +1,13 @@
 <%
-  is_unscoped = false unless defined? :is_unscoped
+  is_unscoped = local_assigns.fetch(:is_unscoped, false)
+  empty_search = local_assigns[:search_recovery] && @packages.empty? && @excluded_identities.blank?
 %>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
   <div class="py-4 mb-2">
 
     <div class="overflow-hidden rounded-md border border-panel-boundary bg-white" data-package-list-panel>
-      <div class="bg-white px-4 py-5 sm:px-6">
+      <div class="bg-white px-4 py-3 sm:px-6 sm:py-5">
         <div class="-ml-4 -mt-2 flex items-center justify-between flex-wrap sm:flex-no-wrap">
           <div class="ml-4 mt-2">
             <% heading = local_assigns.fetch(:heading, :h2) %>
@@ -24,6 +25,18 @@
         <div class="px-6 pt-1 pb-5">
           <div class="pb-0.5 text-gray-500">
             <p>No packages found.</p>
+            <% if empty_search %>
+              <% navigation = package_navigation_params %>
+              <% filters = %w[registration registered topic build min_stars since julia_version depender dependee] %>
+              <p class="mt-2 text-sm text-gray-700">
+                <% if navigation.slice(*filters).any? %>
+                  <%= link_to "Search without filters", packages_path(navigation.except(*filters)), class: "font-medium text-indigo-700 underline" %>
+                <% else %>
+                  <%= link_to "Edit your search", "#search", class: "font-medium text-indigo-700 underline" %>
+                  with an exact package name or a qualified symbol.
+                <% end %>
+              </p>
+            <% end %>
           </div>
         </div>
       <% elsif @packages.present? %>
@@ -54,7 +67,7 @@
         </section>
       <% end %>
 
-      <% unless is_unscoped %>
+      <% unless is_unscoped || empty_search %>
         <% init_params = package_navigation_params.except("search", "s", "depender", "dependee") %>
 
         <%= link_to packages_path(init_params), class: "block border-t border-list-divider bg-gray-50 transition hover:bg-white focus:bg-white" do %>

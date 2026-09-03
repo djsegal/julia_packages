@@ -8,6 +8,7 @@
     <%= link_to "Atom feed", changes_path(format: :atom, **@feed_filter), class: "underline" %>
     <%= link_to "Release events JSON", changes_path(format: :json, **@feed_filter), class: "underline" %>
     <%= link_to "Release and mirror observations", observations_path(**@feed_filter), class: "underline" %>
+    <%= link_to "First observed registrations", observations_path(**@feed_filter, kind: "first_registration"), class: "underline" %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900"><%= title %></h1>
   <%= render "feed_snapshot" %>

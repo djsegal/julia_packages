@@ -1,7 +1,8 @@
 xml.instruct!
 xml.feed xmlns: "http://www.w3.org/2005/Atom" do
   xml.id observations_url(**@feed_filter)
-  xml.title [@feed_package&.name, "JuliaPackages release, mirror, and runtime observations"].compact.join(" · ")
+  title = @feed_filter[:kind] == "first_registration" ? "JuliaPackages first observed registrations" : "JuliaPackages release, mirror, and runtime observations"
+  xml.title [@feed_package&.name, title].compact.join(" · ")
   xml.author { xml.name "JuliaPackages" }
   xml.link rel: "self", href: observations_url(format: :atom, **@feed_filter)
   xml.updated(@observations.first&.fetch("observed_at") || @revision[:catalog_loaded_at])
@@ -20,6 +21,11 @@ xml.feed xmlns: "http://www.w3.org/2005/Atom" do
         event.fetch("source")
       end
       xml.link rel: "related", href: event["source"] if event["registry"] && event["source"].present?
+      if event["registry_transitions"].present?
+        xml.summary event["registry_transitions"].map { |transition|
+          "#{transition.fetch('observed_at')} · #{transition.fetch('registry_before')} to #{transition.fetch('registry_after')}"
+        }.join("\n")
+      end
       xml.updated event.fetch("observed_at")
     end
   end

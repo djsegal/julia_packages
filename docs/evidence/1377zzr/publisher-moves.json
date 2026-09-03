@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Cantera",
+    "uuid": "c8cccd67-5bbd-4b73-b352-8d151246ed36",
+    "repository": "https://github.com/Cantera/cantera",
+    "old_catalog_commit": "10b4cf797902a0c52bc200fddc7b6cadd8f7a55b",
+    "old_readme_blob": "b052fc6d6005573750649048195d0d7178621dd1",
+    "status": "verified_exact_current_head",
+    "upstream_commit": "82259a8420b1d1cc88678a264379957479f7f4df",
+    "unchanged_package_tree": false,
+    "package_tree": "3eca6bb614cd9ee6b63433431ce6570e935e7a62",
+    "public_tree_sha256": "215788f270f22d9eaa52d76d85fbcc13e414438c713037267bc6197963edc954",
+    "readme_blob": "b052fc6d6005573750649048195d0d7178621dd1",
+    "files": {
+      "interfaces/julia/Project.toml": {
+        "blob": "834f6d99111d27ffdf0b4f52bea3549b0b49a1b1",
+        "sha256": "1d94ec14b798ff43ecd119d77405004961fb79c259db29f4d8d7354b93b91d82",
+        "bytes": 318
+      },
+      "interfaces/julia/README.md": {
+        "blob": "b052fc6d6005573750649048195d0d7178621dd1",
+        "sha256": "ea4b216d50444b50f7528b3e6ab7a7cac70e7ec1a0d26e2cf4348f3f6dcbc0fb",
+        "bytes": 1330
+      },
+      "interfaces/julia/src/Cantera.jl": {
+        "blob": "d0a694d76516a5141513a2e8f9a985216a70ecb9",
+        "sha256": "5a98f819ee58f6acc642642ff091213482ac0a892700ef39db3cb3e29bcfc65d",
+        "bytes": 1199
+      }
+    }
+  },
+  {
+    "name": "aima",
+    "uuid": "612ccbfe-b13c-4390-9928-c3f746904518",
+    "repository": "https://github.com/aimacode/aima-julia",
+    "old_catalog_commit": "d374ecc80cd1b14f89b8d5b9be3466916fdc059a",
+    "old_readme_blob": "883ce4ff21629addfe12cee8ffeaf921130676bb",
+    "status": "verified_exact_current_head",
+    "upstream_commit": "602caa1e43b8b32b635643f96a9f6f70673fd7db",
+    "unchanged_package_tree": false,
+    "package_tree": "602caa1e43b8b32b635643f96a9f6f70673fd7db",
+    "public_tree_sha256": "443f252bd86956c115a833a3259a8ce4d4d0fa756432d8fbaa2303a07cb0e69f",
+    "readme_blob": "883ce4ff21629addfe12cee8ffeaf921130676bb",
+    "files": {
+      "Project.toml": {
+        "blob": "9b02cd0d928728efa0334bb68971feab3127602b",
+        "sha256": "7512539e1508b92c830de6d0d5c8f521d87c619b14f37256110c61d4a93ef4cc",
+        "bytes": 596
+      },
+      "README.md": {
+        "blob": "883ce4ff21629addfe12cee8ffeaf921130676bb",
+        "sha256": "f84b6ea3c36bb3dbe0ac190ce0320fd75dc6912ce63ddf5f2d89aadfa2cce852",
+        "bytes": 70309
+      },
+      "src/aima.jl": {
+        "blob": "9f85e45e11204652a0bbfddaaaa0c48dc1d86b0d",
+        "sha256": "e4d90966ac07a67da832fa9916fef88daa43be8acf429d5a4192760584582169",
+        "bytes": 565
+      }
+    }
+  }
+]

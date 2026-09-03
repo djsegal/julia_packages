@@ -1,0 +1,58 @@
+{
+  "matched_response_bytes": 192,
+  "catalog": "102ee00e1f96207a2923167ae6e578772dfdcb1d33b74679af495386f15c93c8",
+  "statuses": {
+    "200": 188,
+    "404": 4
+  },
+  "warm_all": [
+    {
+      "requests": 117,
+      "median_ms": 73.055
+    },
+    {
+      "requests": 117,
+      "median_ms": 50.906
+    }
+  ],
+  "warm_native": [
+    {
+      "requests": 57,
+      "median_ms": 79.096
+    },
+    {
+      "requests": 57,
+      "median_ms": 51.863
+    }
+  ],
+  "warm_api": [
+    {
+      "requests": 60,
+      "median_ms": 67.197
+    },
+    {
+      "requests": 60,
+      "median_ms": 50.0215
+    }
+  ],
+  "warm_native_sorted": [
+    {
+      "requests": 9,
+      "median_ms": 508.393
+    },
+    {
+      "requests": 9,
+      "median_ms": 103.307
+    }
+  ],
+  "warm_native_pages": [
+    {
+      "requests": 6,
+      "median_ms": 456.226
+    },
+    {
+      "requests": 6,
+      "median_ms": 91.239
+    }
+  ]
+}

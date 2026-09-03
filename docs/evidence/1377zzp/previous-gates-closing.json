@@ -1,0 +1,629 @@
+{
+  "catalog": "2359ed629ec7b1105528fc06d3b429ea282015fb9e824c5f7cfdb346a819c8ca",
+  "origin": "http://127.0.0.1:3777",
+  "revision": "ba2595814a0bdd9573e216a67804de0d7eb07cc7",
+  "registry_generation": "ed8e0d1f324e470b32ab051988bd5c67d786f2faf77d1521188521f9ede214ae",
+  "coverage_sha256": "e30020cf98fb2d335a0261a69a5fa37b035851d904ba74ba84b2f63b480a4a8e",
+  "shard_sha256": "9f676baa274b920735c7cbaa418fc62f924aef62eb6156b486c158a766bd8b07",
+  "assets": {
+    "tailwind-eaa4143c4563c3aac76b66720f3453df8fb1edcf3e2724037ea3221eac1cb5f4.css": "33a507bd7110be6ac84865d9dd0c82ad107edc9986e1829f269f645d0a8989c6",
+    "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+  },
+  "responses": {
+    "/api/v1/catalog.sha256": {
+      "sha256": "3eef71a062eec98b2e57ff8cb2c61567efde55459e06a7721ee9199c79b3b3e4",
+      "bytes": 83,
+      "wire_bytes": 83,
+      "content_encoding": null
+    },
+    "/coverage.json": {
+      "sha256": "e30020cf98fb2d335a0261a69a5fa37b035851d904ba74ba84b2f63b480a4a8e",
+      "bytes": 124566,
+      "wire_bytes": 124566,
+      "content_encoding": null
+    },
+    "/api/v1/catalog.jsonl.gz": {
+      "sha256": "2359ed629ec7b1105528fc06d3b429ea282015fb9e824c5f7cfdb346a819c8ca",
+      "bytes": 45975935,
+      "wire_bytes": 45975935,
+      "content_encoding": null
+    },
+    "/api/v1/packages/486d5c5b-f9c9-4403-b5ad-3dca32c22aa2": {
+      "sha256": "3ea117856b498cb15d9e5f6c6e4938d453d4a7936784effcc8a52f2067a16440",
+      "bytes": 6408,
+      "wire_bytes": 6408,
+      "content_encoding": null
+    },
+    "/p/meshporetracker": {
+      "sha256": "a62350c872c8826d6d5873642fa671127259436eb8443b312418feff90c9b120",
+      "bytes": 32268,
+      "wire_bytes": 32268,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=MeshPoreTracker.jl": {
+      "sha256": "2405d36669ee0517c8be4ed10ee206969a57d02871743489f59eb9afca5f042e",
+      "bytes": 2785,
+      "wire_bytes": 2785,
+      "content_encoding": null
+    },
+    "/api/v1/packages/0f089cde-a4e5-430d-9c37-7e1e6f8286ff": {
+      "sha256": "698a91e09bffc0cff47fbcc034edb6cccd210190d71f54ca89cae5d483594fd5",
+      "bytes": 6858,
+      "wire_bytes": 6858,
+      "content_encoding": null
+    },
+    "/p/endobeams-6bd419d5-b5a2-40c3-984c-363357f02364": {
+      "sha256": "96507b55ebf5a29ed84db665637ff0a65bca73339a4ce8badaf2a5fc1eb1043b",
+      "bytes": 31704,
+      "wire_bytes": 31704,
+      "content_encoding": null
+    },
+    "/api/v1/releases/8ec809b2-7a8c-4a4f-9b1b-13e219bd12cd/23338594-aafe-5451-b93e-139f81909106/1.0.0?tree=f6aa1fd1e765ba3a11c42212cff96e6f39c720ec": {
+      "sha256": "72b88fed90ac97d4cef48f4a75e1aa54429e002719d4c8bc2b1e30772b4bdc5c",
+      "bytes": 5682,
+      "wire_bytes": 5682,
+      "content_encoding": null
+    },
+    "/releases/8ec809b2-7a8c-4a4f-9b1b-13e219bd12cd/23338594-aafe-5451-b93e-139f81909106/1.0.0?tree=f6aa1fd1e765ba3a11c42212cff96e6f39c720ec": {
+      "sha256": "34efd52c4bcace5f40cb7de826de0223f1709e8d44bab35a3abdbc212479ec1f",
+      "bytes": 21422,
+      "wire_bytes": 21422,
+      "content_encoding": null
+    },
+    "/api/v1/releases/73c92db5-9da6-4938-911a-6443a7e94a58/23338594-aafe-5451-b93e-139f81909106/0.1.2?tree=2622b38ecbed8e6c7dacfecc4f1a1e07f6bdff09": {
+      "sha256": "71962ee48ce5bf25a91d5223e443fba402a4e4d8c798a5bec46dc914a1e9af7f",
+      "bytes": 14978,
+      "wire_bytes": 14978,
+      "content_encoding": null
+    },
+    "/api/v1/packages/73c92db5-9da6-4938-911a-6443a7e94a58": {
+      "sha256": "bdef43709e69b9f7872a1cf0448fa30908a838a71eb25b60cc2a8ce2b30044c4",
+      "bytes": 17336,
+      "wire_bytes": 17336,
+      "content_encoding": null
+    },
+    "/releases/73c92db5-9da6-4938-911a-6443a7e94a58/23338594-aafe-5451-b93e-139f81909106/0.1.2?tree=2622b38ecbed8e6c7dacfecc4f1a1e07f6bdff09": {
+      "sha256": "c8f01ee1b63344adc6ed8feed0431ea460db06110c0a9121f24135663ef6699a",
+      "bytes": 25170,
+      "wire_bytes": 25170,
+      "content_encoding": null
+    },
+    "/api/v1/releases/73d1964e-ddff-49b5-b01c-23c02cc88402/23338594-aafe-5451-b93e-139f81909106/0.1.1?tree=d62c3e2170e12a62fa319ad94778a3b890631718": {
+      "sha256": "d1139ff5d84047b4052ec5103be66145cb9d16ad7c5cf49269c824ab263421a0",
+      "bytes": 6758,
+      "wire_bytes": 6758,
+      "content_encoding": null
+    },
+    "/api/v1/packages/73d1964e-ddff-49b5-b01c-23c02cc88402": {
+      "sha256": "93f4395d9c0872e89f77a46e38dabdfdf38d301077cab345126a9e5fb23675b5",
+      "bytes": 6586,
+      "wire_bytes": 6586,
+      "content_encoding": null
+    },
+    "/releases/73d1964e-ddff-49b5-b01c-23c02cc88402/23338594-aafe-5451-b93e-139f81909106/0.1.1?tree=d62c3e2170e12a62fa319ad94778a3b890631718": {
+      "sha256": "c2b6f31280aae5682e7d4d0f999c583f16f418d551110ddafff407e2ea56ca4c",
+      "bytes": 20106,
+      "wire_bytes": 20106,
+      "content_encoding": null
+    },
+    "/api/v1/releases/73d362c4-b7ec-495f-a538-f22f12d4d8ae/23338594-aafe-5451-b93e-139f81909106/0.1.1?tree=b5a88fc613c295ab62a38332687497b2b9f933d6": {
+      "sha256": "0bad9fd03f5fd67cd99617a040fd73b3d1374921ee51117b228926d0cbcd5d16",
+      "bytes": 8420,
+      "wire_bytes": 8420,
+      "content_encoding": null
+    },
+    "/api/v1/packages/73d362c4-b7ec-495f-a538-f22f12d4d8ae": {
+      "sha256": "81565529b5ce70977813cdea77ab9dff6349d6120354f77d6c69208a9e88a3fc",
+      "bytes": 11610,
+      "wire_bytes": 11610,
+      "content_encoding": null
+    },
+    "/releases/73d362c4-b7ec-495f-a538-f22f12d4d8ae/23338594-aafe-5451-b93e-139f81909106/0.1.1?tree=b5a88fc613c295ab62a38332687497b2b9f933d6": {
+      "sha256": "b73744392d736fc01a8e7cba4fc081a7669ff4ce5ef53ac9246ab502d5fd841b",
+      "bytes": 20855,
+      "wire_bytes": 20855,
+      "content_encoding": null
+    },
+    "/api/v1/releases/73d3c89d-d1cf-438e-a490-8441131c5e9d/23338594-aafe-5451-b93e-139f81909106/1.0.0?tree=4d1968cac23d834efa17c4d07269beacec6ae2ec": {
+      "sha256": "0da3c5a3cb7f03497c78039057c01dcb44f20bc98d876b03a05900b827faa40d",
+      "bytes": 5902,
+      "wire_bytes": 5902,
+      "content_encoding": null
+    },
+    "/api/v1/packages/73d3c89d-d1cf-438e-a490-8441131c5e9d": {
+      "sha256": "823be4878aabb98e8a1843e6dc89c00f59ac8304bd500b13129be5f9d3f1c7ea",
+      "bytes": 7240,
+      "wire_bytes": 7240,
+      "content_encoding": null
+    },
+    "/releases/73d3c89d-d1cf-438e-a490-8441131c5e9d/23338594-aafe-5451-b93e-139f81909106/1.0.0?tree=4d1968cac23d834efa17c4d07269beacec6ae2ec": {
+      "sha256": "4140582272634ba6486d48bde40840d05b938271ac1e099ef5c6cafcdfd19d9f",
+      "bytes": 19092,
+      "wire_bytes": 19092,
+      "content_encoding": null
+    },
+    "/api/v1/releases/9e064dca-da72-4c7f-9df9-c28c42900063/76d15e20-ac82-11ea-2d25-771ae7017780/0.1.6?tree=7b5ca51c6cfe1a13109af8efdbb542be40d3203a": {
+      "sha256": "ff1b9c8237c22f40b11ae4233de23d5eb14b7531c384d5afb5685d8d4301c197",
+      "bytes": 2609,
+      "wire_bytes": 2609,
+      "content_encoding": null
+    },
+    "/api/v1/releases/5faf8420-954d-11ea-1ef5-31742fe3d6f6/76d15e20-ac82-11ea-2d25-771ae7017780/0.2.4?tree=84473fdad0c4b7f70f167862b4444758b7cf4d84": {
+      "sha256": "1425d058b4206db489ebe1a875b0e446c3d58efbc1a5f02bd0f8542a907f0972",
+      "bytes": 3437,
+      "wire_bytes": 3437,
+      "content_encoding": null
+    },
+    "/api/v1/releases/bc95435f-373a-49fe-86c5-1d6f8d4e4aed/76d15e20-ac82-11ea-2d25-771ae7017780/0.1.23?tree=cbb66ba9122a32533804278ccafec928bfd8ca79": {
+      "sha256": "4ae304f270deddde072cf92862491beccb1dbf67ac061330b3a516fe44dcc1e9",
+      "bytes": 3095,
+      "wire_bytes": 3095,
+      "content_encoding": null
+    },
+    "/api/v1/releases/191fdcea-f9f2-43e0-b922-d33f71e2abc3/76d15e20-ac82-11ea-2d25-771ae7017780/0.4.0?tree=3064b9660627539a6ae0609099ede7099e044d3a": {
+      "sha256": "91455b19da97f3619cbd991aeb648259f803ab073e9d72747784d66d3155b4cc",
+      "bytes": 2831,
+      "wire_bytes": 2831,
+      "content_encoding": null
+    },
+    "/api/v1/releases/2c9a651f-6452-4ace-a6ac-809f4280fbb4/c4d53e37-7e0e-4be9-ba6f-c27e01f48020/0.10.40?tree=17765c1d665dac3c623c962ee0c1422302abefd2": {
+      "sha256": "d73998826c6f47c3b15cacbaa8395c5e64edf21092ca6dabf6460a63a7e91332",
+      "bytes": 19154,
+      "wire_bytes": 19154,
+      "content_encoding": null
+    },
+    "/releases/2c9a651f-6452-4ace-a6ac-809f4280fbb4/c4d53e37-7e0e-4be9-ba6f-c27e01f48020/0.10.40?tree=17765c1d665dac3c623c962ee0c1422302abefd2": {
+      "sha256": "f713de59ce66e9987055a0dc9fea6aed61cb385fe78cf1b1ac1615c4bd66b8dc",
+      "bytes": 44187,
+      "wire_bytes": 44187,
+      "content_encoding": null
+    },
+    "/api/v1/packages/1cd9fe4f-12e7-416c-96b3-4d0d30c148a1": {
+      "sha256": "91f5947dbd7e5ba3277d38e7f6b47557d3b3315eead709644a5fa5479db88fab",
+      "bytes": 1579,
+      "wire_bytes": 1579,
+      "content_encoding": null
+    },
+    "/api/v1/packages/0111afdc-3403-4a5b-b898-bde92f712d1e": {
+      "sha256": "18399a8ddbe8daef188ad6b652f74c0f5206072b4ea15493ab67cd63d7c37d61",
+      "bytes": 1520,
+      "wire_bytes": 1520,
+      "content_encoding": null
+    },
+    "/api/v1/packages/9a0face7-e73e-4b6e-9bc7-8ad310ea8d40": {
+      "sha256": "7f163847561bfe217d4669134213c1af4827e3fb49bfe460e14d1fdbc1a20bcb",
+      "bytes": 1196,
+      "wire_bytes": 1196,
+      "content_encoding": null
+    },
+    "/api/v1/packages/f0b151fc-d999-45c6-9da0-b821fe7d5dd2": {
+      "sha256": "f931f471053b89ca2c5a54b0bd1246d37249635431cda558dc6bc066ae33090c",
+      "bytes": 1196,
+      "wire_bytes": 1196,
+      "content_encoding": null
+    },
+    "/api/v1/packages/8511a1f3-dca3-435d-93e4-1d2a197ccd46": {
+      "sha256": "fcddec1601420df6cd07fbd51993e1c39a118aefe780009b878354cbf51d483f",
+      "bytes": 1199,
+      "wire_bytes": 1199,
+      "content_encoding": null
+    },
+    "/api/v1/packages/3bfbc0c2-ba70-4542-811e-072c7d3fc0b9": {
+      "sha256": "8c2158945a4e39f1eec01ee36d024b84eefa54185ffad28f150b21c1c0d29d0e",
+      "bytes": 1199,
+      "wire_bytes": 1199,
+      "content_encoding": null
+    },
+    "/api/v1/packages/815ff08c-3270-42f0-bee3-9a9bbd848886": {
+      "sha256": "98579b62d78322d16279f2ce10bdbe444b0fcaf8c1513155c11f4f2cf4bf9d67",
+      "bytes": 1194,
+      "wire_bytes": 1194,
+      "content_encoding": null
+    },
+    "/api/v1/packages/c74ca053-65a1-4eb3-b079-b2335fe26f54": {
+      "sha256": "b5664517a2adf02bc81bea16c1fbb6c7a1a1cdda622b0490ddaece257780c9ec",
+      "bytes": 1191,
+      "wire_bytes": 1191,
+      "content_encoding": null
+    },
+    "/api/v1/packages/1ca3dba4-94b8-4d99-a83c-6c1097f23eac": {
+      "sha256": "1e0936f830d71fe38828c4063fb1ed93b64dcd6564be65bd65eb48114c1f25b1",
+      "bytes": 1194,
+      "wire_bytes": 1194,
+      "content_encoding": null
+    },
+    "/api/v1/packages/fdf0381d-ca04-46e1-a338-238ed0611e79": {
+      "sha256": "d339e83a3b767819e81e9d4bcc77bcdfd4f85a982ed59ebc7e1a9ab6b3d1169b",
+      "bytes": 1191,
+      "wire_bytes": 1191,
+      "content_encoding": null
+    },
+    "/api/v1/packages/b10e1436-1925-4c36-93d0-25dc9f56f811": {
+      "sha256": "d25a8cad46131145f915a5a51fdf784a2fbc5cb14ffd22ed9b782d0230dab689",
+      "bytes": 3605,
+      "wire_bytes": 3605,
+      "content_encoding": null
+    },
+    "/api/v1/packages/6deec6e2-d858-57c5-ab9b-e6ca5bd20e43": {
+      "sha256": "fbed0c10b9a3b06b3212f7c41d1ee550dd03d96b53f0dd5662e0c06ec35ca9ff",
+      "bytes": 25595,
+      "wire_bytes": 25595,
+      "content_encoding": null
+    },
+    "/api/v1/releases/b3488794-c894-449d-b321-82abcc233a35/26045736-7e80-4ac7-98eb-0bc7322925ae/0.1.0?tree=7e0ccb61b2125cee6fe53a7d0740758ecf1ebbb0": {
+      "sha256": "ff6ccb7dd8c8aca46b98078578492ce9c37c2305de64e0ee558b356e79478023",
+      "bytes": 3701,
+      "wire_bytes": 3701,
+      "content_encoding": null
+    },
+    "/api/v1/releases/b3488794-c894-449d-b321-82abcc233a35/26045736-7e80-4ac7-98eb-0bc7322925ae/0.1.1?tree=6fd99d7b729e199bc4356f9a55e10c1f9eda27ff": {
+      "sha256": "89693ceb764a69e3d7b50f4a1798e16a14e99e480b5caf04483631c9bbb58805",
+      "bytes": 3876,
+      "wire_bytes": 3876,
+      "content_encoding": null
+    },
+    "/api/v1/releases/b3488794-c894-449d-b321-82abcc233a35/26045736-7e80-4ac7-98eb-0bc7322925ae/0.1.2?tree=69504bb995b358b36ac40a4c5eadfbb9dd3bfd60": {
+      "sha256": "5abb97c6931c534d6d3f61104d261f6f92d4ffd6f06694a7ffcd247e9a002fd4",
+      "bytes": 7531,
+      "wire_bytes": 7531,
+      "content_encoding": null
+    },
+    "/p/devil": {
+      "sha256": "9b9bb30657e6110e3814f03f64dfed73ae765f27a9cc2f9778f931fac896eb48",
+      "bytes": 33524,
+      "wire_bytes": 33524,
+      "content_encoding": null
+    },
+    "/p/hyperspecialize": {
+      "sha256": "c727eff71f7c635c8e04df598332a3c224ea8167eed8f64a4c37a4f985c74515",
+      "bytes": 50517,
+      "wire_bytes": 50517,
+      "content_encoding": null
+    },
+    "/p/dfols": {
+      "sha256": "1aed7eae212bf3bb4c7f11460ae78c6422f028feb03688955894fa892f15b815",
+      "bytes": 47811,
+      "wire_bytes": 47811,
+      "content_encoding": null
+    },
+    "/p/googlecloudobjectstores": {
+      "sha256": "3c37199ff005850c4021168b29d67bb9eec12a1b8b3bbb19256bc3ce82fc83f8",
+      "bytes": 63769,
+      "wire_bytes": 63769,
+      "content_encoding": null
+    },
+    "/history/Accumulo": {
+      "sha256": "20a329d021d0b9d2441c7093459da3216d33d20f74e6d86139253099971aa365",
+      "bytes": 24688,
+      "wire_bytes": 24688,
+      "content_encoding": null
+    },
+    "/p/mathematica": {
+      "sha256": "0301c4ed293f1186584671a61cb473d4a2728db16b0d74f4418e24611b249452",
+      "bytes": 41046,
+      "wire_bytes": 41046,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset&depth=deep": {
+      "sha256": "d5f50c7643fea039b59eed3da8f670faa824c3be63d03b35c09770a1815a32ae",
+      "bytes": 13949,
+      "wire_bytes": 13949,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset&scope=documentation&package=0a941bbe-ad1d-11e8-39d9-ab76183a1d99": {
+      "sha256": "3dfcb4c235db52c67564c7fa37728e3ed21e75182a4cb3059ef2a0e91ba54656",
+      "bytes": 10403,
+      "wire_bytes": 10403,
+      "content_encoding": null
+    },
+    "/evidence?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset&scope=documentation&package=0a941bbe-ad1d-11e8-39d9-ab76183a1d99": {
+      "sha256": "49ebf43b31233594ac86e42468f1c9f06fe2d6bed1b5b5ea571824d6216555d7",
+      "bytes": 15351,
+      "wire_bytes": 15351,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset+with+no+decompression&depth=deep": {
+      "sha256": "5757df1834cbb00deb90e9aa35de256c04057fb3a875d9017d0db37fe0d770a6",
+      "bytes": 311,
+      "wire_bytes": 311,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset+and+encrypt+it&depth=deep": {
+      "sha256": "a534108c8e7c8ed8b819d8fd87772bbd87c360114f414d7ba5c19a100c373d4d",
+      "bytes": 304,
+      "wire_bytes": 304,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset+with+a+guarantee+of+zero+allocations&depth=deep": {
+      "sha256": "81fe08378e44bc604b5534e085de1a2f7ca1ad7a4842a10e8a2bc3d6d1ea258b",
+      "bytes": 326,
+      "wire_bytes": 326,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset&scope=uses&package=0a941bbe-ad1d-11e8-39d9-ab76183a1d99": {
+      "sha256": "75e17c646ab4b4f01ce3c55b73d34a351b56b3b8f9f9371643820978f2bfb190",
+      "bytes": 472,
+      "wire_bytes": 472,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=slice+a+chunked+compressed+Zarr+array+on+disk+without+reading+the+whole+dataset&scope=documentation&version=0.0.1&package=0a941bbe-ad1d-11e8-39d9-ab76183a1d99": {
+      "sha256": "21f82ab2bf2379ec141f422d04c5dff42b7fcf833a9a94388bcd421d23c95645",
+      "bytes": 514,
+      "wire_bytes": 514,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file&depth=deep": {
+      "sha256": "073a37bd305f5f8fcac3ee2d98ce4884b3e32dc4184c8ac3298d7ddf23405645",
+      "bytes": 17191,
+      "wire_bytes": 17191,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file&scope=documentation&package=033835bb-8acc-5ee8-8aae-3f567f8a3819": {
+      "sha256": "7b2f7a644d52f0b17543318b7a6cd989ec6a8471e7598e70ca6b4cb602c09ed2",
+      "bytes": 4558,
+      "wire_bytes": 4558,
+      "content_encoding": null
+    },
+    "/evidence?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file&scope=documentation&package=033835bb-8acc-5ee8-8aae-3f567f8a3819": {
+      "sha256": "f4361a8f37d4a4e4af33ffe93f7ed34ae7f7bc572cc46f927fd37b67f5e7e9dd",
+      "bytes": 13640,
+      "wire_bytes": 13640,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file+with+no+decompression&depth=deep": {
+      "sha256": "386708f6857db6d573434bb98d8da9f3c54e04977bafe1456263d8b1b41fb113",
+      "bytes": 8809,
+      "wire_bytes": 8809,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file+and+encrypt+it&depth=deep": {
+      "sha256": "8a14a06299e88dfe786b25f64026f26cbf33d93180d4919b4b9c1395c3a19f6e",
+      "bytes": 6934,
+      "wire_bytes": 6934,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file+with+a+guarantee+of+zero+allocations&depth=deep": {
+      "sha256": "e1e66ebf861eec6bcbf614ba09f9d3d8f9cd3c8117ba1603bdae526665e39e87",
+      "bytes": 1659,
+      "wire_bytes": 1659,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file&scope=uses&package=033835bb-8acc-5ee8-8aae-3f567f8a3819": {
+      "sha256": "801363f51458c02f29b162563b79feb661bf0c2f7a63d996204f9ecabf484dcd",
+      "bytes": 452,
+      "wire_bytes": 452,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=save+a+Julia+dictionary+with+compressed+data+in+a+JLD2+file&scope=documentation&version=0.0.1&package=033835bb-8acc-5ee8-8aae-3f567f8a3819": {
+      "sha256": "1c942d05aa642bea286831e871dc7cd8cbe16bd232c33b014f68b308f862db0b",
+      "bytes": 494,
+      "wire_bytes": 494,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=LinearAlgebra.jl&depth=shallow": {
+      "sha256": "c9f19d784e36ed08369ac748261061717c0dc128518a1f6fb5125d09e9217840",
+      "bytes": 259328,
+      "wire_bytes": 259328,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=LinearAlgebra.jl&depth=shallow&summary=compact": {
+      "sha256": "c406fb001b8b752be9ca242ec644415b6cfe6c5fb42a46fdf33ac3b9b2bbe5e1",
+      "bytes": 7089,
+      "wire_bytes": 7089,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=LinearAlgebra.norm&depth=deep": {
+      "sha256": "3edddaa1882e66e2fac7af58fd6f45846d8b53d3c5c5736428fdcf97f537fa19",
+      "bytes": 294556,
+      "wire_bytes": 294556,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=LinearAlgebra.norm&depth=deep&summary=compact": {
+      "sha256": "5b9fef8235ebd45bc245579c0a97d90f7889d025cf20260336ff179fbb256c79",
+      "bytes": 42317,
+      "wire_bytes": 42317,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=DataFrames.jl&depth=shallow&registration=registered&julia_version=1.13.5": {
+      "sha256": "1ca811d3208f1ea3617a57d7993c9bee55b59085bcb2aa06b30e1cf2648fe70b",
+      "bytes": 7415,
+      "wire_bytes": 7415,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=DataFrames.jl&depth=shallow&registration=registered&julia_version=1.13.5&summary=compact": {
+      "sha256": "1ca811d3208f1ea3617a57d7993c9bee55b59085bcb2aa06b30e1cf2648fe70b",
+      "bytes": 7415,
+      "wire_bytes": 7415,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=zznoneqltyx&depth=shallow": {
+      "sha256": "bc0cc1737c7abfeb9e620e4e458f8f7ace1fcc47df7e50c44a0e1472a59184b7",
+      "bytes": 221,
+      "wire_bytes": 221,
+      "content_encoding": null
+    },
+    "/api/v1/search?search=zznoneqltyx&depth=shallow&summary=compact": {
+      "sha256": "bc0cc1737c7abfeb9e620e4e458f8f7ace1fcc47df7e50c44a0e1472a59184b7",
+      "bytes": 221,
+      "wire_bytes": 221,
+      "content_encoding": null
+    },
+    "/api/v1/packages?registration=stdlib": {
+      "sha256": "6f967c159564badda7d422ba18f6a5ee4c7751cc8d51528108f2a4aad865c5e8",
+      "bytes": 933486,
+      "wire_bytes": 933486,
+      "content_encoding": null
+    },
+    "/api/v1/packages?registration=stdlib&summary=compact": {
+      "sha256": "0965925f2286da1315b8b0c92b58dba2dfbd5739b09ec7b0c57fbf19792c22c5",
+      "bytes": 171616,
+      "wire_bytes": 171616,
+      "content_encoding": null
+    },
+    "/api/v1/packages": {
+      "sha256": "66cbb41a448450b3a42393d45ce1134fc2334b86c6acecf828c387056845c684",
+      "bytes": 150575,
+      "wire_bytes": 150575,
+      "content_encoding": null
+    },
+    "/api/v1/packages?summary=compact": {
+      "sha256": "66cbb41a448450b3a42393d45ce1134fc2334b86c6acecf828c387056845c684",
+      "bytes": 150575,
+      "wire_bytes": 150575,
+      "content_encoding": null
+    },
+    "/api/v1/packages?after=0090f474-c28d-4577-9e1b-9155814dbffa&summary=compact": {
+      "sha256": "4557e639ecde3f3abf5aac6d69b0943d6d609361e40b18b4df612065e97c8aae",
+      "bytes": 147042,
+      "wire_bytes": 147042,
+      "content_encoding": null
+    },
+    "/api/v1/packages/37e2e46d-f89d-539d-b4ee-838fcccc9c8e": {
+      "sha256": "46470b316ccc79f4ebed5f3d29b4f2373a332abfa634047b7b1ce85462c0e4b6",
+      "bytes": 262253,
+      "wire_bytes": 262253,
+      "content_encoding": null
+    },
+    "/api/v1/evidence?search=LinearAlgebra.norm&scope=documentation": {
+      "sha256": "4737f85edb693f9bd74c247e69d07a5cefbd5b26075ad6fb7926760d89512131",
+      "bytes": 11345,
+      "wire_bytes": 11345,
+      "content_encoding": null
+    },
+    "/": {
+      "sha256": "7f248e60c5501e741a0cf4583f455ec2f0130dbd2feeb60e10e9c9631126084f",
+      "bytes": 88623,
+      "wire_bytes": 88623,
+      "content_encoding": null
+    },
+    "/assets/tailwind-eaa4143c4563c3aac76b66720f3453df8fb1edcf3e2724037ea3221eac1cb5f4.css": {
+      "sha256": "33a507bd7110be6ac84865d9dd0c82ad107edc9986e1829f269f645d0a8989c6",
+      "bytes": 49040,
+      "wire_bytes": 49040,
+      "content_encoding": null
+    },
+    "/assets/catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": {
+      "sha256": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada",
+      "bytes": 171497,
+      "wire_bytes": 171497,
+      "content_encoding": null
+    }
+  },
+  "compact": [
+    {
+      "query": {
+        "search": "LinearAlgebra.jl",
+        "depth": "shallow"
+      },
+      "path": "/api/v1/search",
+      "full": {
+        "sha256": "c9f19d784e36ed08369ac748261061717c0dc128518a1f6fb5125d09e9217840",
+        "bytes": 259328,
+        "wire_bytes": 259328,
+        "content_encoding": null
+      },
+      "compact": {
+        "sha256": "c406fb001b8b752be9ca242ec644415b6cfe6c5fb42a46fdf33ac3b9b2bbe5e1",
+        "bytes": 7089,
+        "wire_bytes": 7089,
+        "content_encoding": null
+      }
+    },
+    {
+      "query": {
+        "search": "LinearAlgebra.norm",
+        "depth": "deep"
+      },
+      "path": "/api/v1/search",
+      "full": {
+        "sha256": "3edddaa1882e66e2fac7af58fd6f45846d8b53d3c5c5736428fdcf97f537fa19",
+        "bytes": 294556,
+        "wire_bytes": 294556,
+        "content_encoding": null
+      },
+      "compact": {
+        "sha256": "5b9fef8235ebd45bc245579c0a97d90f7889d025cf20260336ff179fbb256c79",
+        "bytes": 42317,
+        "wire_bytes": 42317,
+        "content_encoding": null
+      }
+    },
+    {
+      "query": {
+        "search": "DataFrames.jl",
+        "depth": "shallow",
+        "registration": "registered",
+        "julia_version": "1.13.5"
+      },
+      "path": "/api/v1/search",
+      "full": {
+        "sha256": "1ca811d3208f1ea3617a57d7993c9bee55b59085bcb2aa06b30e1cf2648fe70b",
+        "bytes": 7415,
+        "wire_bytes": 7415,
+        "content_encoding": null
+      },
+      "compact": {
+        "sha256": "1ca811d3208f1ea3617a57d7993c9bee55b59085bcb2aa06b30e1cf2648fe70b",
+        "bytes": 7415,
+        "wire_bytes": 7415,
+        "content_encoding": null
+      }
+    },
+    {
+      "query": {
+        "search": "zznoneqltyx",
+        "depth": "shallow"
+      },
+      "path": "/api/v1/search",
+      "full": {
+        "sha256": "bc0cc1737c7abfeb9e620e4e458f8f7ace1fcc47df7e50c44a0e1472a59184b7",
+        "bytes": 221,
+        "wire_bytes": 221,
+        "content_encoding": null
+      },
+      "compact": {
+        "sha256": "bc0cc1737c7abfeb9e620e4e458f8f7ace1fcc47df7e50c44a0e1472a59184b7",
+        "bytes": 221,
+        "wire_bytes": 221,
+        "content_encoding": null
+      }
+    },
+    {
+      "query": {
+        "registration": "stdlib"
+      },
+      "path": "/api/v1/packages",
+      "full": {
+        "sha256": "6f967c159564badda7d422ba18f6a5ee4c7751cc8d51528108f2a4aad865c5e8",
+        "bytes": 933486,
+        "wire_bytes": 933486,
+        "content_encoding": null
+      },
+      "compact": {
+        "sha256": "0965925f2286da1315b8b0c92b58dba2dfbd5739b09ec7b0c57fbf19792c22c5",
+        "bytes": 171616,
+        "wire_bytes": 171616,
+        "content_encoding": null
+      }
+    },
+    {
+      "query": {},
+      "path": "/api/v1/packages",
+      "full": {
+        "sha256": "66cbb41a448450b3a42393d45ce1134fc2334b86c6acecf828c387056845c684",
+        "bytes": 150575,
+        "wire_bytes": 150575,
+        "content_encoding": null
+      },
+      "compact": {
+        "sha256": "66cbb41a448450b3a42393d45ce1134fc2334b86c6acecf828c387056845c684",
+        "bytes": 150575,
+        "wire_bytes": 150575,
+        "content_encoding": null
+      }
+    }
+  ],
+  "mcp_protocol": "2025-11-25",
+  "sdk_version": "1.26.0",
+  "mcp_checks": 44
+}

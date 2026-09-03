@@ -1,0 +1,1744 @@
+{
+  "index": {
+    "bytes": 6184960,
+    "valid": true,
+    "definition": "CREATE INDEX index_packages_on_shallow_search ON public.packages USING gin (((setweight(to_tsvector('simple'::regconfig, COALESCE((name)::text, ''::text)), 'A'::\"char\") || setweight(to_tsvector('simple'::regconfig, COALESCE((description)::text, ''::text)), 'B'::\"char\"))))"
+  },
+  "rows": [
+    [
+      "DataFram",
+      "pg_search",
+      0.259,
+      "75e2c92353c0ba4bb6e3e77bb631db4c536c3803b6b76dee53b4988dc7a8b85f",
+      85,
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Relation Name": "packages",
+        "Actual Rows": 85.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 62,
+        "Shared Read Blocks": 25,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Index Name": "index_packages_on_shallow_search",
+            "Actual Rows": 85.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2,
+            "Shared Read Blocks": 2,
+            "Plans": []
+          }
+        ]
+      }
+    ],
+    [
+      "DataFram",
+      "http_search",
+      1.697,
+      "f6e6aa1d0daccd934616137f0d595e741f9e275dfde6d473b2c9e8a400346eb7",
+      20,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 20.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 385,
+        "Shared Read Blocks": 43,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 20.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 385,
+            "Shared Read Blocks": 43,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 20.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 345,
+                "Shared Read Blocks": 16,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 84.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 336,
+                    "Shared Read Blocks": 16,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 85.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 96,
+                        "Shared Read Blocks": 1,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 85.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 96,
+                            "Shared Read Blocks": 1,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 1,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 2,
+                                "Shared Read Blocks": 1,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 2,
+                                    "Shared Read Blocks": 1,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 85.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 87,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 85.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0.99,
+                        "Actual Loops": 85,
+                        "Shared Hit Blocks": 240,
+                        "Shared Read Blocks": 15,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "DataFram",
+      "sorted_registered",
+      42.656,
+      "c70b14713c8b31155e92afe177e4c7ebc28b163bcf81069e0713e1f6a2f63ef7",
+      20,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 20.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 51336,
+        "Shared Read Blocks": 3812,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 20.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 51336,
+            "Shared Read Blocks": 3812,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 20.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 51268,
+                "Shared Read Blocks": 3784,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 33.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 51265,
+                    "Shared Read Blocks": 3784,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 85.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 51010,
+                        "Shared Read Blocks": 3784,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 85.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 51010,
+                            "Shared Read Blocks": 3784,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 50913,
+                                "Shared Read Blocks": 3784,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Function Scan",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 940,
+                                    "Shared Hit Blocks": 26,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 1,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 85.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 87,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 85.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0.39,
+                        "Actual Loops": 85,
+                        "Shared Hit Blocks": 255,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Function Scan",
+                "Actual Rows": 0,
+                "Actual Loops": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Plans": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "DelaunayTriang",
+      "pg_search",
+      0.017,
+      "b7d2b1860451247d70bc73c472a94943f6f029b66459e36f743dafcfe8974be3",
+      2,
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Relation Name": "packages",
+        "Actual Rows": 2.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 5,
+        "Shared Read Blocks": 1,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Index Name": "index_packages_on_shallow_search",
+            "Actual Rows": 2.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 3,
+            "Shared Read Blocks": 1,
+            "Plans": []
+          }
+        ]
+      }
+    ],
+    [
+      "DelaunayTriang",
+      "http_search",
+      0.09,
+      "b7d2b1860451247d70bc73c472a94943f6f029b66459e36f743dafcfe8974be3",
+      2,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 2.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 28,
+        "Shared Read Blocks": 1,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 2.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 28,
+            "Shared Read Blocks": 1,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 2.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 21,
+                "Shared Read Blocks": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 2.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 21,
+                    "Shared Read Blocks": 1,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 2.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 15,
+                        "Shared Read Blocks": 1,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 2.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 15,
+                            "Shared Read Blocks": 1,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 1,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 2,
+                                "Shared Read Blocks": 1,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 2,
+                                    "Shared Read Blocks": 1,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 2.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 6,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 2.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 1.0,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 6,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "DelaunayTriang",
+      "sorted_registered",
+      41.547,
+      "70e8d52a9b4616e728112408ceca7abd9507e93f30e958ecb09f6ea607d99d06",
+      1,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 1.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 51142,
+        "Shared Read Blocks": 3584,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 1.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 51142,
+            "Shared Read Blocks": 3584,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 1.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 51135,
+                "Shared Read Blocks": 3584,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 1.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 51135,
+                    "Shared Read Blocks": 3584,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 2.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 51129,
+                        "Shared Read Blocks": 3584,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 2.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 51129,
+                            "Shared Read Blocks": 3584,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 51113,
+                                "Shared Read Blocks": 3584,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Function Scan",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 940,
+                                    "Shared Hit Blocks": 26,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 1,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 2.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 6,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 2.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0.5,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 6,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Function Scan",
+                "Actual Rows": 0,
+                "Actual Loops": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Plans": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "zznoneqltyx",
+      "pg_search",
+      0.017,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0,
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Relation Name": "packages",
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 2,
+        "Shared Read Blocks": 2,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Index Name": "index_packages_on_shallow_search",
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2,
+            "Shared Read Blocks": 2,
+            "Plans": []
+          }
+        ]
+      }
+    ],
+    [
+      "zznoneqltyx",
+      "http_search",
+      0.048,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 13,
+        "Shared Read Blocks": 1,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 13,
+            "Shared Read Blocks": 1,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 0.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 13,
+                "Shared Read Blocks": 1,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 0.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 13,
+                    "Shared Read Blocks": 1,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 0.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 13,
+                        "Shared Read Blocks": 1,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 0.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 13,
+                            "Shared Read Blocks": 1,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 1,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 2,
+                                "Shared Read Blocks": 1,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 2,
+                                    "Shared Read Blocks": 1,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 4,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0,
+                        "Actual Loops": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "zznoneqltyx",
+      "sorted_registered",
+      42.125,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 51315,
+        "Shared Read Blocks": 3396,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 51315,
+            "Shared Read Blocks": 3396,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 0.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 51315,
+                "Shared Read Blocks": 3396,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 0.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 51315,
+                    "Shared Read Blocks": 3396,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 0.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 51315,
+                        "Shared Read Blocks": 3396,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 0.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 51315,
+                            "Shared Read Blocks": 3396,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 51301,
+                                "Shared Read Blocks": 3396,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Function Scan",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 940,
+                                    "Shared Hit Blocks": 26,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 1,
+                                "Shared Read Blocks": 0,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 3,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 4,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0,
+                        "Actual Loops": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Function Scan",
+                "Actual Rows": 0,
+                "Actual Loops": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Plans": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "kernel density",
+      "pg_search",
+      0.047,
+      "00c910887ed369752d7dc4d2c7a32a54d78ed60ebf4ddba0d975acf1b29407be",
+      14,
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Relation Name": "packages",
+        "Actual Rows": 14.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 22,
+        "Shared Read Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Index Name": "index_packages_on_shallow_search",
+            "Actual Rows": 15.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 7,
+            "Shared Read Blocks": 0,
+            "Plans": []
+          }
+        ]
+      }
+    ],
+    [
+      "kernel density",
+      "http_search",
+      0.231,
+      "6ba4f6b9f034daebba104310478c8a0e18450aaa38b2553c18f2478f69752134",
+      13,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 13.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 67,
+        "Shared Read Blocks": 3,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 13.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 67,
+            "Shared Read Blocks": 3,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 13.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 67,
+                "Shared Read Blocks": 3,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 13.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 67,
+                    "Shared Read Blocks": 3,
+                    "Plans": [
+                      {
+                        "Node Type": "Unique",
+                        "Actual Rows": 14.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 28,
+                        "Shared Read Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Sort",
+                            "Actual Rows": 14.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 28,
+                            "Shared Read Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Append",
+                                "Actual Rows": 14.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 28,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "packages",
+                                    "Index Name": "index_packages_on_lower_name",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "packages",
+                                    "Index Name": "index_packages_on_slug",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  },
+                                  {
+                                    "Node Type": "Bitmap Heap Scan",
+                                    "Relation Name": "packages",
+                                    "Actual Rows": 14.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 22,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Bitmap Index Scan",
+                                        "Index Name": "index_packages_on_shallow_search",
+                                        "Actual Rows": 15.0,
+                                        "Actual Loops": 1,
+                                        "Shared Hit Blocks": 7,
+                                        "Shared Read Blocks": 0,
+                                        "Plans": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0.93,
+                        "Actual Loops": 14,
+                        "Shared Hit Blocks": 39,
+                        "Shared Read Blocks": 3,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "kernel density",
+      "sorted_registered",
+      0.096,
+      "a30ff756dc97b2ee82559dd93e03f69dc40dd33e132a95fc51040e7497e259dc",
+      9,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 9.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 70,
+        "Shared Read Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 9.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 70,
+            "Shared Read Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Incremental Sort",
+                "Actual Rows": 9.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 70,
+                "Shared Read Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 9.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 70,
+                    "Shared Read Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Unique",
+                        "Actual Rows": 14.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 28,
+                        "Shared Read Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Sort",
+                            "Actual Rows": 14.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 28,
+                            "Shared Read Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Append",
+                                "Actual Rows": 14.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 28,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "packages",
+                                    "Index Name": "index_packages_on_lower_name",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "packages",
+                                    "Index Name": "index_packages_on_slug",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  },
+                                  {
+                                    "Node Type": "Bitmap Heap Scan",
+                                    "Relation Name": "packages",
+                                    "Actual Rows": 14.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 22,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Bitmap Index Scan",
+                                        "Index Name": "index_packages_on_shallow_search",
+                                        "Actual Rows": 15.0,
+                                        "Actual Loops": 1,
+                                        "Shared Hit Blocks": 7,
+                                        "Shared Read Blocks": 0,
+                                        "Plans": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0.64,
+                        "Actual Loops": 14,
+                        "Shared Hit Blocks": 42,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "package",
+      "pg_search",
+      5.236,
+      "583f30d4ad40ede20680861e7f8432dd45d8f5cf632f572d7e744c923bd90153",
+      4358,
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Relation Name": "packages",
+        "Actual Rows": 4358.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 2431,
+        "Shared Read Blocks": 1115,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Index Name": "index_packages_on_shallow_search",
+            "Actual Rows": 4421.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 3,
+            "Shared Read Blocks": 2,
+            "Plans": []
+          }
+        ]
+      }
+    ],
+    [
+      "package",
+      "http_search",
+      61.76,
+      "ffcabb26e1b128a589b92fca14f6510419cfabe239e4f1d6c3be796a2f4c2432",
+      1,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 1.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 75354,
+        "Shared Read Blocks": 9755,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Relation Name": "packages",
+            "Index Name": "packages_pkey",
+            "Actual Rows": 1.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 75354,
+            "Shared Read Blocks": 9755,
+            "Plans": [
+              {
+                "Node Type": "Function Scan",
+                "Actual Rows": 0.0,
+                "Actual Loops": 939,
+                "Shared Hit Blocks": 26,
+                "Shared Read Blocks": 0,
+                "Plans": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "package",
+      "sorted_registered",
+      57.491,
+      "c68e4a8aad7caaea8a76ca6cd5a86e8550dab450a72fce7db1d865f9e15c22a9",
+      20,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 20.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 66029,
+        "Shared Read Blocks": 6394,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 20.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 66029,
+            "Shared Read Blocks": 6394,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 20.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 65983,
+                "Shared Read Blocks": 6324,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 1969.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 65983,
+                    "Shared Read Blocks": 6324,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 4578.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 52427,
+                        "Shared Read Blocks": 6146,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 4687.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 52427,
+                            "Shared Read Blocks": 6146,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 0,
+                                "Shared Read Blocks": 3,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 1.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 49180,
+                                "Shared Read Blocks": 5517,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Function Scan",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 940,
+                                    "Shared Hit Blocks": 26,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 0,
+                                "Shared Read Blocks": 3,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_publisher_alias_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 0,
+                                "Shared Read Blocks": 1,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 328.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 269,
+                                "Shared Read Blocks": 54,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_name_components",
+                                    "Actual Rows": 328.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 1,
+                                    "Shared Read Blocks": 2,
+                                    "Plans": []
+                                  }
+                                ]
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 4358.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 2978,
+                                "Shared Read Blocks": 568,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 4421.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 0,
+                                    "Shared Read Blocks": 5,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0.43,
+                        "Actual Loops": 4578,
+                        "Shared Hit Blocks": 13556,
+                        "Shared Read Blocks": 178,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Function Scan",
+                "Actual Rows": 0,
+                "Actual Loops": 0,
+                "Shared Hit Blocks": 0,
+                "Shared Read Blocks": 0,
+                "Plans": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "name/path",
+      "pg_search",
+      0.02,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0,
+      {
+        "Node Type": "Bitmap Heap Scan",
+        "Relation Name": "packages",
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 2,
+        "Shared Read Blocks": 2,
+        "Plans": [
+          {
+            "Node Type": "Bitmap Index Scan",
+            "Index Name": "index_packages_on_shallow_search",
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 2,
+            "Shared Read Blocks": 2,
+            "Plans": []
+          }
+        ]
+      }
+    ],
+    [
+      "name/path",
+      "http_search",
+      0.046,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 8,
+        "Shared Read Blocks": 2,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 8,
+            "Shared Read Blocks": 2,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Actual Rows": 0.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 8,
+                "Shared Read Blocks": 2,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 0.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 8,
+                    "Shared Read Blocks": 2,
+                    "Plans": [
+                      {
+                        "Node Type": "Aggregate",
+                        "Actual Rows": 0.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 8,
+                        "Shared Read Blocks": 2,
+                        "Plans": [
+                          {
+                            "Node Type": "Append",
+                            "Actual Rows": 0.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 8,
+                            "Shared Read Blocks": 2,
+                            "Plans": [
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_lower_name",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 2,
+                                "Shared Read Blocks": 1,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Index Scan",
+                                "Relation Name": "packages",
+                                "Index Name": "index_packages_on_slug",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 2,
+                                "Shared Read Blocks": 1,
+                                "Plans": []
+                              },
+                              {
+                                "Node Type": "Bitmap Heap Scan",
+                                "Relation Name": "packages",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 4,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Bitmap Index Scan",
+                                    "Index Name": "index_packages_on_shallow_search",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0,
+                        "Actual Loops": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    [
+      "name/path",
+      "sorted_registered",
+      0.023,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      0,
+      {
+        "Node Type": "Limit",
+        "Actual Rows": 0.0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 10,
+        "Shared Read Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Result",
+            "Actual Rows": 0.0,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 10,
+            "Shared Read Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Incremental Sort",
+                "Actual Rows": 0.0,
+                "Actual Loops": 1,
+                "Shared Hit Blocks": 10,
+                "Shared Read Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Actual Rows": 0.0,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 10,
+                    "Shared Read Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Unique",
+                        "Actual Rows": 0.0,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 10,
+                        "Shared Read Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Sort",
+                            "Actual Rows": 0.0,
+                            "Actual Loops": 1,
+                            "Shared Hit Blocks": 10,
+                            "Shared Read Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Append",
+                                "Actual Rows": 0.0,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 10,
+                                "Shared Read Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "packages",
+                                    "Index Name": "index_packages_on_lower_name",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  },
+                                  {
+                                    "Node Type": "Index Scan",
+                                    "Relation Name": "packages",
+                                    "Index Name": "index_packages_on_slug",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 3,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": []
+                                  },
+                                  {
+                                    "Node Type": "Bitmap Heap Scan",
+                                    "Relation Name": "packages",
+                                    "Actual Rows": 0.0,
+                                    "Actual Loops": 1,
+                                    "Shared Hit Blocks": 4,
+                                    "Shared Read Blocks": 0,
+                                    "Plans": [
+                                      {
+                                        "Node Type": "Bitmap Index Scan",
+                                        "Index Name": "index_packages_on_shallow_search",
+                                        "Actual Rows": 0.0,
+                                        "Actual Loops": 1,
+                                        "Shared Hit Blocks": 4,
+                                        "Shared Read Blocks": 0,
+                                        "Plans": []
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Relation Name": "packages",
+                        "Index Name": "packages_pkey",
+                        "Actual Rows": 0,
+                        "Actual Loops": 0,
+                        "Shared Hit Blocks": 0,
+                        "Shared Read Blocks": 0,
+                        "Plans": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  ]
+}

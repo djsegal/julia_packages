@@ -1,0 +1,204 @@
+[
+  {
+    "query": "Index a named array using row and column labels",
+    "expected": "NamedArrays",
+    "status": "reviewed_task_evidence",
+    "response_sha256": "b08014b8869c61080d012374e54b7d229207fbff847b7dd1d58c07bc14fd5078",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "86f7a689-2022-50b4-a561-43c23ac3c673",
+        "name": "NamedArrays",
+        "path": "README.md",
+        "version": "0.10.5",
+        "tree": "33d258318d9e049d26c02ca31b4843b2c851c0b0",
+        "evidence_role": "publisher_documentation"
+      }
+    ]
+  },
+  {
+    "query": "Do an ordered weighted sample without replacement",
+    "expected": "StatsBase",
+    "status": "reviewed_task_evidence",
+    "response_sha256": "6f6db454e9eaca000ff5156bb9e272ac975c795c8b88bbd3aa51ca4183348e02",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+        "name": "StatsBase",
+        "path": "src/sampling.jl",
+        "version": "0.34.14",
+        "tree": "85faad09701372d7cbd37f3d1acdc06986d495dc",
+        "evidence_role": "package_source"
+      }
+    ]
+  },
+  {
+    "query": "Compose affine maps and take the inverse",
+    "expected": "CoordinateTransformations",
+    "status": "reviewed_task_evidence",
+    "response_sha256": "a8e32dc0a6dcbc47d8faa80535ab6c67000d70dfa57d8525ca282b0ebca2abac",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "150eb455-5306-5404-9cee-2592286d6298",
+        "name": "CoordinateTransformations",
+        "path": "src/affine.jl",
+        "version": "0.6.4",
+        "tree": "a692f5e257d332de1e554e4566a4e5a8a72de2b2",
+        "evidence_role": "package_source"
+      }
+    ]
+  },
+  {
+    "query": "Rotate images in radians on custom indices",
+    "expected": "ImageTransformations",
+    "status": "reviewed_task_evidence",
+    "response_sha256": "76161162426ef586d55a2f74dad1d481fc4be3fcdf3f7811eba71b9e02c7db42",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 2,
+    "top_five": [
+      {
+        "uuid": "02fcd773-0e25-5acc-982a-7f6622650795",
+        "name": "ImageTransformations",
+        "path": "src/warp.jl",
+        "version": "0.10.3",
+        "tree": "d48ebb91ef84ce0c091f2161c5d29c119d8c7833",
+        "evidence_role": "package_source"
+      },
+      {
+        "uuid": "02fcd773-0e25-5acc-982a-7f6622650795",
+        "name": "ImageTransformations",
+        "path": "src/warp.jl",
+        "version": "0.10.3",
+        "tree": "d48ebb91ef84ce0c091f2161c5d29c119d8c7833",
+        "evidence_role": "package_source"
+      }
+    ]
+  },
+  {
+    "query": "Use a deque to pop from the head and tail",
+    "expected": "DataStructures",
+    "status": "reviewed_task_evidence",
+    "response_sha256": "296dd66f35aa3e5c522afbbbe3b754ae100b71137a2d1a4223858317ac0fc8f8",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+        "name": "DataStructures",
+        "path": "docs/src/deque.md",
+        "version": "0.19.7",
+        "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+        "evidence_role": "publisher_documentation"
+      }
+    ]
+  },
+  {
+    "query": "Skip aligned missing indices across multiple iterables",
+    "expected": "Missings",
+    "status": "reviewed_task_evidence",
+    "response_sha256": "14d217736914689a806ee0133ba2306636b7aee98937b99170cdd08cde454faf",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+        "name": "Missings",
+        "path": "src/Missings.jl",
+        "version": "1.2.1",
+        "tree": "d9d20d6eb2a3290ba5c70a1c013b45305cc39c9e",
+        "evidence_role": "package_source"
+      }
+    ]
+  },
+  {
+    "query": "Invert a singular affine transform after composing two affine maps",
+    "expected": null,
+    "status": "indexed_matches",
+    "response_sha256": "a6ecd810c213a08276fd50963c8760065049708bbeb9332a964e73d48ab7193b",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "0f38d63d-e18c-4973-acfc-eb502c230362",
+        "name": "CubatureRules",
+        "path": "docs/src/design/claims.md",
+        "version": "0.1.0",
+        "tree": "47891e8839ef38c847b2086dfc1b73c0257dec4d",
+        "evidence_role": "documentation"
+      }
+    ]
+  },
+  {
+    "query": "Group sorted consecutive values by a key and merge disconnected runs",
+    "expected": null,
+    "status": "indexed_matches",
+    "response_sha256": "c2574214d13bb8eecb001f8fa34211e58e972f1b0a5c363187a6180e6df16719",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 1,
+    "top_five": [
+      {
+        "uuid": "4051f461-4a5e-492e-9237-10b01d865883",
+        "name": "HomotopyGetsReal",
+        "path": "src/Clustering.jl",
+        "version": "0.2.2",
+        "tree": "07eff6b12eca368c766de66ac4f368b8d03a337c",
+        "evidence_role": "api_documentation"
+      }
+    ]
+  },
+  {
+    "query": "Guarantee ordered weighted sampling without replacement for arbitrary sizes",
+    "expected": null,
+    "status": "indexed_matches",
+    "response_sha256": "48698fd2b4fcb88758bb375d58f4b95398a6fc65ae1e2fb167c090b6b365b75b",
+    "catalog": "5cacdc83c0c6de6e8720a10920ff8dfaa68cc3dad99b1417aeeda10c58ecb454",
+    "count": 20,
+    "top_five": [
+      {
+        "uuid": "2083aeaf-6258-5d07-89fc-32cf5060c837",
+        "name": "DynamicSampling",
+        "path": "README.md",
+        "version": "0.4.6",
+        "tree": "66c527f5df292377bc90dc571adaade3fc2c8925",
+        "evidence_role": "documented_example"
+      },
+      {
+        "uuid": "ef79a3d2-ae9f-5cd2-ab61-e13847810a6e",
+        "name": "IteratorSampling",
+        "path": "src/IteratorSampling.jl",
+        "version": "0.2.11",
+        "tree": "77b746b1a0e4a4441072d665c1368704f3b22d85",
+        "evidence_role": "api_documentation"
+      },
+      {
+        "uuid": "ef79a3d2-ae9f-5cd2-ab61-e13847810a6e",
+        "name": "IteratorSampling",
+        "path": "src/IteratorSampling.jl",
+        "version": "0.2.11",
+        "tree": "77b746b1a0e4a4441072d665c1368704f3b22d85",
+        "evidence_role": "api_documentation"
+      },
+      {
+        "uuid": "b1d3bc72-d0e7-4279-b92f-7fa5d6d2d454",
+        "name": "Pathfinder",
+        "path": "docs/src/examples/resampling.md",
+        "version": "0.10.9",
+        "tree": "f84ebb3483b885288b30e549255362211903a9e8",
+        "evidence_role": "documentation"
+      },
+      {
+        "uuid": "c7f686f2-ff18-58e9-bc7b-31028e88f75d",
+        "name": "MCMCChains",
+        "path": "src/sampling.jl",
+        "version": "8.0.0",
+        "tree": "d5f5622c82c674ce6fd5a9a81b6fffecfee430fa",
+        "evidence_role": "api_documentation"
+      }
+    ]
+  }
+]

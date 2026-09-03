@@ -1,0 +1,114 @@
+{
+  "catalog": "ea5ad86b9fe319a857896f3ccc285e896eca1cf07f8d0a3de4d93a650e8fc324",
+  "proof_sha256": "4c9641c2ffe7b0f94aaa1b6d40675807d183f0fdfc081be95140d924ba09fa6f",
+  "records": [
+    {
+      "name": "MatInt",
+      "uuid": "f23b31af-f0ea-4208-b2e0-bbfc29c446c9",
+      "version": "0.1.4",
+      "tree": "32b091bd9cf942312a3f0e3b812ffeffb3f927b1",
+      "source_spans": 1,
+      "roles": "direct_integer_left_and_right",
+      "archive_sha256": "79920435adee8d2475aad0d5459c994b34fedc36a62a0602eff2bf6c87e55efd"
+    },
+    {
+      "name": "CStarSurfaces",
+      "uuid": "42ef8a1c-faf6-41db-96e1-562c4470a736",
+      "version": "1.0.0",
+      "tree": "abe9c814765b3f54300c6e058022d5156204c311",
+      "source_spans": 2,
+      "roles": "direct_integer_left_and_right",
+      "archive_sha256": "ca0962f6502376749356ab8aee8efe72177bc45c8981b74c57e66f32942950d4"
+    },
+    {
+      "name": "NormalForms",
+      "uuid": "109d20d8-9763-411c-9b60-7eb2a068657f",
+      "version": "0.1.11",
+      "tree": "59d7b19f8958acbeab3707479608b0217d7bb3f5",
+      "source_spans": 1,
+      "roles": "direct_integer_left_and_right",
+      "archive_sha256": "a5263a4aec129c68cf85b6472bb811bf5bb4a204934bf755601f11763cd5c3ff"
+    },
+    {
+      "name": "Nemo",
+      "uuid": "2edaba10-b0f1-5616-af89-8c11ac63239a",
+      "version": "0.58.0",
+      "tree": "35b8b32094c4e8f92d6381a35d19891ba2111f7f",
+      "source_spans": 1,
+      "roles": "direct_integer_left_and_right",
+      "archive_sha256": "4705a658a280cbb5e812db7f24a8e063fefe085b3500138fec5586dc1b887759"
+    },
+    {
+      "name": "AbstractAlgebra",
+      "uuid": "c3fe647b-3220-5bb0-a1ea-a7954cac585d",
+      "version": "0.52.0",
+      "tree": "a9ccacb521f082bc61a99e245f99dd2981f11d9c",
+      "source_spans": 1,
+      "roles": "direct_supported_ring_left_and_right",
+      "archive_sha256": "2be288e5003b5dcdbf54622b4107db81d19020754f6130788fea7eec7fa55dae"
+    },
+    {
+      "name": "FHist",
+      "uuid": "68837c9b-b678-4cd5-9925-8a54edc8f695",
+      "version": "0.11.21",
+      "tree": "e46f0862b0f15c4830802ea52d45f2639e9ecb2b",
+      "source_spans": 2,
+      "roles": "direct_observation_weights_and_explicit_nonuniform_edges",
+      "archive_sha256": "5be595293fd366bfc6f49ee66eddb290ce632a62173626e95ad3b879566d3cbe"
+    },
+    {
+      "name": "StatsBase",
+      "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+      "version": "0.34.14",
+      "tree": "85faad09701372d7cbd37f3d1acdc06986d495dc",
+      "source_spans": 1,
+      "roles": "direct_observation_weights_and_explicit_edges",
+      "archive_sha256": "c4b69680baecb3a2c02cae6a2c7a05478d398851af2c8d114faa3fb9a56808db"
+    },
+    {
+      "name": "JSONLines",
+      "uuid": "24c2b838-1c8b-4567-aca0-d45e60436bb9",
+      "version": "2.0.1",
+      "tree": "78b3adf109ed44c0b8f1bcbc4a4e100ff16881a4",
+      "source_spans": 2,
+      "roles": "direct_json_lines_with_tables_interface",
+      "archive_sha256": "4509d791a25c9e1ca52e3a8120630f76ccf80862a0897f051b2ff9568ff69b7a"
+    },
+    {
+      "name": "JSONTables",
+      "uuid": "b9914132-a727-11e9-1322-f18e41205b0b",
+      "version": "1.1.0",
+      "tree": "1e79ad1d96bc190ba88c32f3c3c04e250ef67917",
+      "source_spans": 2,
+      "roles": "jsonl_composition_via_dependency_keyword_forwarding",
+      "archive_sha256": "248ee8db6f60e6c4410e71947df3747442c5e959e0799864d5192f2917aa9ed6"
+    },
+    {
+      "name": "JSON",
+      "uuid": "682c06a0-de6a-54ab-a142-c8b1cf79cde6",
+      "version": "1.13.4",
+      "tree": "06d90f699285d055e34f0b014636a75a17ff2252",
+      "source_spans": 1,
+      "roles": "jsonl_parser_for_jsontables_composition",
+      "archive_sha256": "e0315911b0cbf417aa334780d7a77b3d9d18b6ed8f052f162fcb6eff6073f4b4"
+    },
+    {
+      "name": "CpuId",
+      "uuid": "adafc99b-e345-5852-983c-f28acb93d879",
+      "version": "0.3.3",
+      "tree": "5dbd5150b96f29553fc3b553c6bfb0eadf7ac204",
+      "source_spans": 3,
+      "roles": "direct_x86_host_feature_query",
+      "archive_sha256": "0590deccd575687b98bafe694f709c830077b29965e4a11647d7090186159417"
+    },
+    {
+      "name": "HostCPUFeatures",
+      "uuid": "3e5b6fbb-0976-4d2c-9146-d79de83f2fb0",
+      "version": "0.1.18",
+      "tree": "af9ab7d1f70739a47f03be78771ebda38c3c71bf",
+      "source_spans": 2,
+      "roles": "direct_host_llvm_feature_query",
+      "archive_sha256": "3d952d48f95ce1bae1840709cacb71511d5f3ee02cd09a8ce499f0681b34e4df"
+    }
+  ]
+}

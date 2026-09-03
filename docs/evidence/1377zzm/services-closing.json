@@ -1,0 +1,57 @@
+{
+  "observed_at": "2026-12-12T02:52:32.258833+00:00",
+  "services": {
+    "preview": {
+      "state": "running",
+      "runs": "109",
+      "pid": "94123",
+      "last exit code": "241"
+    },
+    "catalog-refresh": {
+      "state": "not running",
+      "runs": "30",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "discovery": {
+      "state": "not running",
+      "runs": "26",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "mirror": {
+      "state": "not running",
+      "runs": "113",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "unregistered-mirror": {
+      "state": "not running",
+      "runs": "104",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "manual-validation": {
+      "state": "not running",
+      "runs": "24",
+      "last exit code": "0",
+      "run interval": "3600 seconds"
+    },
+    "build-census": {
+      "state": "not running",
+      "runs": "209",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    },
+    "build-census-general": {
+      "state": "not running",
+      "runs": "44",
+      "last exit code": "0",
+      "run interval": "600 seconds"
+    }
+  },
+  "julia_count": 0,
+  "sandia_free_bytes": 349655502848,
+  "active": "ca7801e4e3ad59b602dfeb7995e477287bb765ae91ff655a0a3adce704dc493d",
+  "desired": "ca7801e4e3ad59b602dfeb7995e477287bb765ae91ff655a0a3adce704dc493d"
+}

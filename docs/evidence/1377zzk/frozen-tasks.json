@@ -1,0 +1,15 @@
+{
+  "method": "Expected package candidates chosen before reading results. Grade current releases and the specific task from package-local artifacts. Expected sets are anchors and need not be exhaustive.",
+  "tasks": [
+    {"query":"retrieve a JSON response over HTTP and decode it","expected":["HTTP","JSON3","JSON","Downloads"],"scope":"client request or JSON decoding constituent, label each contribution"},
+    {"query":"integrate a stiff system of ordinary differential equations","expected":["OrdinaryDiffEq","OrdinaryDiffEqRosenbrock","Sundials","DifferentialEquations","OrdinaryDiffEqBDF","OrdinaryDiffEqSDIRK"],"scope":"numerical solver or facade with a documented stiff algorithm"},
+    {"query":"triangulate points with a constrained Delaunay triangulation","expected":["DelaunayTriangulation","Triangulate"],"scope":"implementation or wrapper with constrained triangulation"},
+    {"query":"read geographic raster bands from a GeoTIFF","expected":["ArchGDAL","Rasters","GeoTIFF","GeoArrays"],"scope":"GeoTIFF raster read support including multiple bands where documented"},
+    {"query":"estimate a density from samples with a kernel","expected":["KernelDensity","AverageShiftedHistograms"],"scope":"implementation with documented kernel density estimate"},
+    {"query":"resample an audio waveform to a new sample rate","expected":["DSP","SampledSignals","LibSndFile","Resample"],"scope":"waveform sample rate conversion, source may disqualify loaders"},
+    {"query":"query Arrow table columns without loading the complete file","expected":["Arrow","ArrowTables"],"scope":"Arrow random or mapped access documented by the selected release"},
+    {"query":"track uncertainty by propagating error bars through arithmetic","expected":["Measurements","MonteCarloMeasurements"],"scope":"documented analytic or sample-based measurement propagation"}
+  ],
+  "negatives": ["brickwork baglama marzipan cello azurite","jutting paper umbrella rucksack cumquat","gg3readmeanchorscan121226zzt"],
+  "names": ["DelaunayTriangulation.jl","aRrOw.jL","Measurements","DSP.jl"]
+}

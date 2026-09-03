@@ -1,0 +1,1139 @@
+{
+  "catalog": "5b36aeaa9feef82d13e40c0c243f76518aace6351c925a49e7d052a5822ca193",
+  "controls_sha256": "de4dd4749edb52a8a0fbc01c2b900b224d5a6afec5a49bde5b2caea50f35871c",
+  "records": [
+    {
+      "depth": "shallow",
+      "elapsed_ms": 25.685,
+      "expected": [
+        "Zarr"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "slice a chunked compressed Zarr array on disk without reading the whole dataset",
+      "receipt_sha256": "8bc4d17d6c2384ce8079033985607ffb1c1b49d6287a5daa6d444c4fe03cdb04",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 40.824,
+      "expected": [
+        "Zarr"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "slice a chunked compressed Zarr array on disk without reading the whole dataset",
+      "receipt_sha256": "8bffacf8698f090094d15f537d6f38d8ca32b1f9adc33c29e05cd1d9ccbbbf04",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "270d035f26ecaa0cf1bbe5d5f0240a0b4edc3e015f0ea7149a3a9f137b40d464",
+            "blob": "23c9498f075357d04ab578b555979d9fe93b5ec5",
+            "composition": {
+              "execution": "unmeasured",
+              "finding": "For ordinary range indexing, Zarr reexports ZarrCore's array API. ZarrCore converts the requested ranges to intersecting chunk coordinates, reads and decodes those chunks, and copies their overlap into the output. A range covering every chunk reads every chunk.",
+              "publisher_documentation": [
+                "https://juliaio.github.io/Zarr.jl/stable/UserGuide/operations"
+              ],
+              "references": [
+                {
+                  "archive_sha256": "270d035f26ecaa0cf1bbe5d5f0240a0b4edc3e015f0ea7149a3a9f137b40d464",
+                  "blob": "23c9498f075357d04ab578b555979d9fe93b5ec5",
+                  "excerpt": "\"\"\"\n    Zarr.REEXPORTED_MODULES\n\nSubpackages re-exported by `Zarr`. Earlier modules win name collisions.\n\"\"\"\nconst REEXPORTED_MODULES = (ZarrCore, ZarrHTTP, ZarrGCS, ZarrS3, ZarrZip, ZarrBlosc, ZarrZlib, ZarrZstd)",
+                  "first_line": 12,
+                  "kind": "paragraph",
+                  "last_line": 17,
+                  "name": "Zarr",
+                  "path": "src/Zarr.jl",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "6b94a66f452f9267f02eb73b5782ab4f26a149b690760d25ffdf24610df3b904",
+                  "source": "https://storage.julialang.net/package/0a941bbe-ad1d-11e8-39d9-ab76183a1d99/b89985d618d9de2759761863ac2dd4735cdafc65",
+                  "source_role": "reexport_order",
+                  "source_scope": "verified_public_archive",
+                  "tree": "b89985d618d9de2759761863ac2dd4735cdafc65",
+                  "uuid": "0a941bbe-ad1d-11e8-39d9-ab76183a1d99",
+                  "version": "0.11.2"
+                },
+                {
+                  "archive_sha256": "270d035f26ecaa0cf1bbe5d5f0240a0b4edc3e015f0ea7149a3a9f137b40d464",
+                  "blob": "aa72af0a842ef890f0f4c4e624377c36daae3df1",
+                  "excerpt": "The facade package for reading and writing chunked, compressed Zarr v2 and v3\narrays. Loading `Zarr` loads all the codec and storage packages in this repository.",
+                  "first_line": 3,
+                  "kind": "paragraph",
+                  "last_line": 4,
+                  "name": "Zarr",
+                  "path": "README.md",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "187da779a743aa3dc19f38531d62a0abbbabf25cda7e43b60898e0ce2539d3f3",
+                  "source": "https://storage.julialang.net/package/0a941bbe-ad1d-11e8-39d9-ab76183a1d99/b89985d618d9de2759761863ac2dd4735cdafc65",
+                  "source_role": "publisher_documentation",
+                  "source_scope": "verified_public_archive",
+                  "tree": "b89985d618d9de2759761863ac2dd4735cdafc65",
+                  "uuid": "0a941bbe-ad1d-11e8-39d9-ab76183a1d99",
+                  "version": "0.11.2"
+                },
+                {
+                  "archive_sha256": "7f00f35b480d56f4de1fca202e93681cba13c63fdf593ea8c47e502dd99535f0",
+                  "blob": "11dec2f3baee63caff91cc8f570ac6a1d1cfc18e",
+                  "excerpt": "# User-facing exports. Extension APIs are declared in public_names_core.jl.\n\nexport ZArray, ZGroup, zopen, zzeros, zcreate, zgroup, zarrcache,\n  storagesize, storageratio, zinfo,\n  DirectoryStore",
+                  "first_line": 34,
+                  "kind": "paragraph",
+                  "last_line": 38,
+                  "name": "ZarrCore",
+                  "path": "src/ZarrCore.jl",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "080d0f40fdc8f2402b2fa80fdd8c5790ffc025180b6193d97321a893446ab690",
+                  "source": "https://storage.julialang.net/package/77f5b75c-4c08-499f-ba13-550b0a0af171/554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "source_role": "publisher_export",
+                  "source_scope": "verified_public_archive",
+                  "tree": "554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "uuid": "77f5b75c-4c08-499f-ba13-550b0a0af171",
+                  "version": "0.11.2"
+                },
+                {
+                  "archive_sha256": "7f00f35b480d56f4de1fca202e93681cba13c63fdf593ea8c47e502dd99535f0",
+                  "blob": "c318ed95f4bb7b3e79be5aec8e60ce39487c686e",
+                  "excerpt": "function readblock!(aout::AbstractArray{<:Any,N}, z::ZArray{<:Any, N}, r::CartesianIndices{N}) where {N}\n\n  output_base_offsets = map(i->first(i)-1,r.indices)\n  # Determines which chunks are affected\n  blockr = CartesianIndices(map(trans_ind, r.indices, z.metadata.chunks))\n  # Fast path: single-chunk full-read decodes directly into `aout`, skipping the readtask channel and scratch buffer.\n  bI = singlechunk_fastpath(aout, z, blockr)\n  if bI !== nothing\n    chunk_compressed = store_readchunk(z.storage, z.path, bI, z.metadata.chunk_key_encoding)\n    uncompress_raw!(aout, z, chunk_compressed)\n    return aout",
+                  "first_line": 249,
+                  "kind": "paragraph",
+                  "last_line": 259,
+                  "name": "ZarrCore",
+                  "path": "src/ZArray.jl",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "4975f6b6e9aef944f8d890300ac23243565e0ad6158a3dd2ef3bfc9685fbd7b1",
+                  "source": "https://storage.julialang.net/package/77f5b75c-4c08-499f-ba13-550b0a0af171/554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "source_role": "requested_chunk_range",
+                  "source_scope": "verified_public_archive",
+                  "tree": "554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "uuid": "77f5b75c-4c08-499f-ba13-550b0a0af171",
+                  "version": "0.11.2"
+                },
+                {
+                  "archive_sha256": "7f00f35b480d56f4de1fca202e93681cba13c63fdf593ea8c47e502dd99535f0",
+                  "blob": "c318ed95f4bb7b3e79be5aec8e60ce39487c686e",
+                  "excerpt": "  task = @async begin\n    read_items!($(z.storage), c, $(z.metadata.chunk_key_encoding), $(z.path), $(blockr))\n  end\n  bind(c,task)\n\n  try \n    for i in 1:length(blockr)\n      \n      bI,chunk_compressed = take!(c)\n      \n      current_chunk_offsets = map((s,i)->s*(i-1),size(a),Tuple(bI))\n\n      indranges    = map(boundint,r.indices,size(a),current_chunk_offsets)\n      \n      uncompress_to_output!(aout,output_base_offsets,z,chunk_compressed,current_chunk_offsets,a,indranges)\n      nothing",
+                  "first_line": 269,
+                  "kind": "paragraph",
+                  "last_line": 284,
+                  "name": "ZarrCore",
+                  "path": "src/ZArray.jl",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "40fb15977d9b91837d13f72615f01e720825205ca27f4d843267e24d804b4c14",
+                  "source": "https://storage.julialang.net/package/77f5b75c-4c08-499f-ba13-550b0a0af171/554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "source_role": "read_and_decode_chunks",
+                  "source_scope": "verified_public_archive",
+                  "tree": "554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "uuid": "77f5b75c-4c08-499f-ba13-550b0a0af171",
+                  "version": "0.11.2"
+                },
+                {
+                  "archive_sha256": "7f00f35b480d56f4de1fca202e93681cba13c63fdf593ea8c47e502dd99535f0",
+                  "blob": "c318ed95f4bb7b3e79be5aec8e60ce39487c686e",
+                  "excerpt": "DiskArrays.readblock!(a::ZArray,aout,i::AbstractUnitRange...) = readblock!(aout,a,CartesianIndices(i))\nDiskArrays.writeblock!(a::ZArray,v,i::AbstractUnitRange...) = writeblock!(v,a,CartesianIndices(i))\nDiskArrays.haschunks(::ZArray) = DiskArrays.Chunked()\nDiskArrays.eachchunk(a::ZArray) = DiskArrays.GridChunks(a,a.metadata.chunks)",
+                  "first_line": 361,
+                  "kind": "paragraph",
+                  "last_line": 364,
+                  "name": "ZarrCore",
+                  "path": "src/ZArray.jl",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "7636b6b4719066fc65cba65b095f67535c1a7205c558475b9e546695a9f203b1",
+                  "source": "https://storage.julialang.net/package/77f5b75c-4c08-499f-ba13-550b0a0af171/554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "source_role": "range_read_binding",
+                  "source_scope": "verified_public_archive",
+                  "tree": "554e49d1149bc422fe84b36bf55bfe3d5c8f9952",
+                  "uuid": "77f5b75c-4c08-499f-ba13-550b0a0af171",
+                  "version": "0.11.2"
+                },
+                {
+                  "archive_sha256": "d977cbc724bd0d8247d1692e8bbf34da9fd7ac466f5f785cf75b5004aceafb2c",
+                  "blob": "b2044c068b0523be8cf64aaa86433f01d9141287",
+                  "excerpt": "        vtemparray = maybeshrink(temparray, data_indices)\n        readblock!(a, vtemparray, data_indices...)\n        transfer_results_read!(outputarray, temparray, output_indices, temparray_indices)\n    end\n    return outputarray\nend\n\nfunction getindex_disk_nobatch!(out::Union{Nothing,AbstractArray}, a::AbstractArray, i)\n    strategy = NoBatch(allow_steprange(a) ? CanStepRange() : NoStepRange(), 1.0)\n    indices = DiskIndex(a, i, strategy)\n    #@debug output_size, temparray_size, output_indices, temparray_indices, data_indices\n    outputarray = create_outputarray(out, a, indices.output_size)\n    # Read values from disk, depending on aliasing pattern\n    outalias = output_aliasing(indices, ndims(outputarray), ndims(a))\n    if outalias === :identical\n        # We can read directly to the output array\n        readblock_checked!(a, outputarray, indices.data_indices...)\n    elseif outalias === :reshapeoutput",
+                  "first_line": 89,
+                  "kind": "paragraph",
+                  "last_line": 106,
+                  "name": "DiskArrays",
+                  "path": "src/indexing.jl",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "6206b2852658d273139919eb6c80da3ecf2eb93a36cff1d7ca7087870251ef08",
+                  "source": "https://storage.julialang.net/package/3c3547ce-8d99-4f5e-a174-61eb10b00ae3/49bd7d5b2c773a078b076f0d491c9c30b4715586",
+                  "source_role": "disk_array_block_indexing",
+                  "source_scope": "verified_public_archive",
+                  "tree": "49bd7d5b2c773a078b076f0d491c9c30b4715586",
+                  "uuid": "3c3547ce-8d99-4f5e-a174-61eb10b00ae3",
+                  "version": "0.4.25"
+                }
+              ]
+            },
+            "deprecation_source": false,
+            "evidence_role": "publisher_reexport",
+            "excerpt": "# Re-export exports; bind public-only names without exporting them.\nlet seen = Set{Symbol}()\n    for mod in REEXPORTED_MODULES\n        modname = nameof(mod)\n        push!(seen, modname)\n        @static if VERSION >= v\"1.11\"\n            Core.eval(@__MODULE__, Expr(:public, modname))\n        end\n        for name in _reexported_names(mod)\n            # Registration is package-specific; there is no meaningful\n            # unqualified Zarr.register! when several extensions provide it.\n            name === :register! && continue\n            name in seen && continue\n            push!(seen, name)\n            @eval import $modname: $name\n            if Base.isexported(mod, name)\n                @eval export $name\n            end\n        end\n    end\nend",
+            "first_line": 74,
+            "kind": "paragraph",
+            "last_line": 94,
+            "name": "Zarr",
+            "path": "src/Zarr.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a180346a4051f09aa53e76133913496489cb04f26ff18a24d0867a83ecba5b24",
+            "source": "https://storage.julialang.net/package/0a941bbe-ad1d-11e8-39d9-ab76183a1d99/b89985d618d9de2759761863ac2dd4735cdafc65",
+            "source_role": "publisher_reexport",
+            "source_scope": "verified_public_archive",
+            "symbol": null,
+            "task": "zarr_chunk_slice",
+            "tree": "b89985d618d9de2759761863ac2dd4735cdafc65",
+            "url": "/evidence/81fd6941ab5b67bd043c63311cfb7f08ced1cbf724da04c43ada5aaac6163bb6",
+            "uuid": "0a941bbe-ad1d-11e8-39d9-ab76183a1d99",
+            "version": "0.11.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Zarr",
+          "uuid": "0a941bbe-ad1d-11e8-39d9-ab76183a1d99"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "SatelliteGridding",
+          "uuid": "986037c4-474a-4191-bd0c-7c001f38d1cc"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 16.219,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "load an STL mesh file through the Julia FileIO interface",
+      "receipt_sha256": "649a8fa2f9ae5ef9998c543f1040974396ac87d3156a463059e437f22fe3ed60",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 150.296,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "load an STL mesh file through the Julia FileIO interface",
+      "receipt_sha256": "198e7d37e3e4be75398939e02cc4ac6eab5ddd7aefe1d135a8eea1028926f501",
+      "result_count": 16,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "ba29048ce54541521db462587a90cfd587daddc4",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    load_mesh(filename, type = Float64)\n\nImport a mesh from a file given by `filename`. Supported formats include stl,\nply, obj and msh. By default, this will generate a `Mesh` object that uses\ndouble floating-point precision. However, a lower precision can be specified by\npassing the relevant data type as in `load_mesh(filename, Float32)`.\n\n# Arguments\n- `filename`: The path to the file containing the mesh.\n- `type`: The floating-point precision type for the mesh data (default is `Float64`).\n\n# Example\n```julia\njulia> mesh = load_mesh(\"path/to/mesh.obj\");\n\njulia> mesh = load_mesh(\"path/to/mesh.obj\", Float32);\n```\n\"\"\"",
+            "first_line": 69,
+            "kind": "paragraph",
+            "last_line": 86,
+            "name": "PlantGeomPrimitives",
+            "path": "src/Mesh/MeshIO.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "fedaa575ef6620455cda21a9c0021e8445cc1a197cf21ce70f3cf568807c44cc",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "load_mesh",
+            "tree": "bd032eedcfbaece781142bc85d83a3cc1a655eb3",
+            "url": "/evidence/05fc96ef9384240ffbe2fae85ea5ebda85a76fc1a806c2bee3898e2c8aff35f4",
+            "uuid": "7eef3cc5-4580-4ff0-8f6f-933507db6664",
+            "version": "1.0.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "PlantGeomPrimitives",
+          "uuid": "7eef3cc5-4580-4ff0-8f6f-933507db6664"
+        },
+        {
+          "match_evidence": {
+            "blob": "4a835e9da3e7d471ef44bb468f0aaadac86cb60b",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Using the tools of NBodySimulator, one can export the results of a simulation into a [Protein Database File](https://en.wikipedia.org/wiki/Protein_Data_Bank_(file_format)). [VMD](http://www.ks.uiuc.edu/Research/vmd/) is a well-known tool for visualizing molecular dynamics, which can read data from PDB files.\n\n```julia\nsave_to_pdb(result, \"path_to_a_new_pdb_file.pdb\")\n```\n\nIn the future, it will be possible to export results via the FileIO interface and its `save` function.\nUsing Plots.jl, one can draw the positions of particles at any time of simulation or create an animation of moving particles, molecules of water:\n\n```julia",
+            "first_line": 387,
+            "kind": "paragraph",
+            "last_line": 396,
+            "name": "NBodySimulator",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "9e0b3865d5f7184419ceb8e0f41f1a92cfc50b46eab563d3d50e235666f6897e",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "986280b4b6c94cb7bc2c26419971ebc376891a7f",
+            "url": "/evidence/587cf412abd2db35e00acc45efe6b62e24f97d0f29dd4334f4c73a72367ea74f",
+            "uuid": "0e6f8da7-a7fc-5c8b-a220-74e902c310f9",
+            "version": "1.16.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NBodySimulator",
+          "uuid": "0e6f8da7-a7fc-5c8b-a220-74e902c310f9"
+        },
+        {
+          "match_evidence": {
+            "blob": "eecfc6e5348a96fae36a9b249f5d4d8bd71e2805",
+            "commit": "80ac89643e3ad87545e48f4d361a00a29cdf4e2f",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "interface to `save` and `load` files. However this means that the user needs to\nexplicitly request for the JLD format to be used while saving a new file.\n```julia\nsave(\"/tmp/foo\",\"bar\",0.0) # ambiguous\nsave(\"/tmp/foo.jld\",\"bar\",0.0) # JLD format is inferred from the file extension\nusing FileIO; save(File(format\"JLD\",\"/tmp/foo\"),\"bar\",0.0) # JLD format explicitly requested using FileIO\n```\nThis problem is not encountered while loading a JLD file because FileIO can use\nmagic bytes at the beginning of the file to infer its data format.\n\nThere are also convenience macros `@save` and `@load` that work on the\nvariables themselves.",
+            "first_line": 66,
+            "kind": "paragraph",
+            "last_line": 77,
+            "name": "JLD",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "72d4934fbe3f3f30024d7a08ab6263282db6806d163d86705172b3e192946e42",
+            "source": "https://github.com/JuliaIO/JLD.jl/blob/80ac89643e3ad87545e48f4d361a00a29cdf4e2f/README.md#L66-L77",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "e42f32690d41f758e126a48ee43459ef91179d1f",
+            "url": "/evidence/64f1a499544407fab5006e0464172a4a5a069b7a8d242328b6f34a2b3d1774cb",
+            "uuid": "4138dd39-2aa7-5051-a626-17a0bb65d9c8",
+            "version": "0.13.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "JLD",
+          "uuid": "4138dd39-2aa7-5051-a626-17a0bb65d9c8"
+        },
+        {
+          "match_evidence": {
+            "blob": "bd798ba76d085c5adde9440046cde0118a5afcb7",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "An MeshFileGeometry represents a mesh which is stored as the raw contents\nof a file, rather than as a collection of points and vertices. This is useful for\ntransparently passing mesh files which we can't load in Julia directly to meshcat.\n\nSupported formats:\n    * .stl (ASCII and binary)\n    * .obj\n    * .dae (Collada)\n\nFor .obj and .dae files, only a single mesh geometry will be loaded, and any\nmaterial or texture properties will be ignored. To load an entire collection of\nobjects (complete with materials and textures) from an .obj or .dae file, see\nMeshFileObject instead.\n\"\"\"",
+            "first_line": 3,
+            "kind": "paragraph",
+            "last_line": 16,
+            "name": "MeshCat",
+            "path": "src/mesh_files.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "8ddf8adb82eb6cf5a7613415f721cf84c6893381a01c76b0825991a0e2ab313c",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "MeshFileGeometry",
+            "tree": "a7bce76bd505262f7c8b0c40eb26960f58c3a975",
+            "url": "/evidence/728470d997dd8e40e45b4fdad23c2fea46fd9132b811a2a148bc2e23f420a694",
+            "uuid": "283c5d60-a78f-5afe-a0af-af636b173e11",
+            "version": "1.1.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "MeshCat",
+          "uuid": "283c5d60-a78f-5afe-a0af-af636b173e11"
+        },
+        {
+          "match_evidence": {
+            "blob": "686ef54cb8631cdd76dd7642b6a1dbbeac615543",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Loading works over the [FileIO](https://github.com/JuliaIO/FileIO.jl) interface.\nThis means loading a mesh is as simple as this:\n```Julia\nusing FileIO\nmesh = load(\"path/to/mesh.obj\")\n```\nThe result will usually be a [GeometryBasics](https://github.com/JuliaGeometry/GeometryBasics.jl) `Mesh`.\nThe exception are `obj` files with non-vertex data such as material data or \"group\" tags, which return a `MetaMesh`.\n\nDisplaying a mesh can be achieved with [Makie](https://github.com/JuliaPlots/Makie.jl).\n",
+            "first_line": 19,
+            "kind": "paragraph",
+            "last_line": 29,
+            "name": "MeshIO",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "99412ee5062348a7aa2bb2bc60e0c77e78966a6ad44a87ccea319497c69d7c22",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "9b77b95be61c88dfaec00c0acfe39a6157131cdf",
+            "url": "/evidence/c6926d98e208ab2912a380327079be0d43634d3890a2ec07b46c25d87600078d",
+            "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118",
+            "version": "0.5.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "MeshIO",
+          "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 30.871,
+      "expected": [
+        "DSP"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute an analytic signal from a real array using the Hilbert transform",
+      "receipt_sha256": "0e746f04eba6cbe3a48a94e1285e5e186a36e50a1abe7d45d2544201929dbbae",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 68.121,
+      "expected": [
+        "DSP"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "compute an analytic signal from a real array using the Hilbert transform",
+      "receipt_sha256": "bcc4550f5eb521cdb22939270a7473db0e8e2ac8b14d4a61cea59ed1b031109b",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "6277297c02872892ddeb0ca8a6306763abbe3a60c87e297534d18e93f0777fa0",
+            "blob": "0be7ae85ebb8e68a3d331bdf9a99bbb2f44e1f3b",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Computes the analytic representation of x, ``x_a = x + j\n\\\\hat{x}``, where ``\\\\hat{x}`` is the Hilbert transform of x,\nalong the first dimension of x.",
+            "first_line": 48,
+            "kind": "paragraph",
+            "last_line": 50,
+            "name": "DSP",
+            "path": "src/util.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "ab0587433dbf95cf1ada162e5325975875d6ea38ec1b3933c8d1bc624916d9c3",
+            "source": "https://storage.julialang.net/package/717857b8-e6f2-59f4-9121-6e50c889abd2/dd73b345b24e52d7b57550b69113261ef2d79c92",
+            "source_scope": "verified_public_archive",
+            "symbol": null,
+            "task": "hilbert_analytic_signal",
+            "task_role": "Hilbert transform for an analytic signal",
+            "tree": "dd73b345b24e52d7b57550b69113261ef2d79c92",
+            "url": "/evidence/5f7987fc2bdcbfb9512373daf20e2cbcd0698a7b72e5ec83a82fc69d45dfbe77",
+            "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2",
+            "version": "0.8.7"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "DSP",
+          "uuid": "717857b8-e6f2-59f4-9121-6e50c889abd2"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 15.239,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "read polygon coordinates from an ESRI shapefile through GeoInterface",
+      "receipt_sha256": "72270cbc5c22c865a530e04f7b38a521d3c668c4791b7661bd445d10ec6c2e0e",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 35.523,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "read polygon coordinates from an ESRI shapefile through GeoInterface",
+      "receipt_sha256": "5297bb574c7acced3309753b1914c1b925e0d7d262a39a66f56a3adde8c812d0",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "3f0a1db6bd17383f5fe2695744fe39bd2943433e",
+            "commit": "8dd7b4b1311b5941aef02cabbfb8e82ad084a234",
+            "deprecation_source": false,
+            "evidence_role": "documented_example",
+            "excerpt": "# Example of converting the 1st shape of the file into parts (array of coordinates)\njulia> GeoInterface.coordinates(Shapefile.shape(first(table)))\n2-element Vector{Vector{Vector{Vector{Float64}}}}:\n [[[20.0, 20.0], [20.0, 30.0], [30.0, 30.0], [20.0, 20.0]]]\n [[[0.0, 0.0], [100.0, 0.0], [100.0, 100.0], [0.0, 100.0], [0.0, 0.0]]]",
+            "first_line": 45,
+            "kind": "example",
+            "last_line": 49,
+            "name": "Shapefile",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "444626e6615372b1d2aa3f41dada8ad44874705e4870cbbf8c5b215f0cf4d2fb",
+            "source": "https://github.com/JuliaGeo/Shapefile.jl/blob/8dd7b4b1311b5941aef02cabbfb8e82ad084a234/README.md#L45-L49",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "04fba0d9d739d262c3b8b6229f71e6fa519f286c",
+            "url": "/evidence/dc66452d5c96420f895e5b903a1fa6b24edf273c7bab1deb2f1b5693d79b4ba4",
+            "uuid": "8e980c4a-a4fe-5da2-b3a7-4b4b0353a2f4",
+            "version": "0.13.4"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Shapefile",
+          "uuid": "8e980c4a-a4fe-5da2-b3a7-4b4b0353a2f4"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 15.281,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute a Jacobian using automatic differentiation in reverse mode",
+      "receipt_sha256": "f927b7dc1454491fe45736260661e3c47c0d3b061ad8a07e8435d7e054f089d8",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 37.611,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "compute a Jacobian using automatic differentiation in reverse mode",
+      "receipt_sha256": "5fbcca074ccb1a7e2308be5c000e8fb17961cd998dcfb164adf3956229e0b0ae",
+      "result_count": 20,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "05679a398b18180fcc3ba65496c8d94c8e6292f05fa9aa1a5023f313538d1edb",
+            "blob": "4f84bf5e13713361fc9b8d55f83e80ed51d1732f",
+            "deprecation_source": false,
+            "evidence_role": "documented_example",
+            "excerpt": "julia> foo(x) = [rosenbrock_inp(x), prod(x)];\n\njulia> jacobian(Reverse, foo, [1.0, 2.0]) \n([-400.0 200.0; 2.0 1.0],)",
+            "first_line": 204,
+            "kind": "example",
+            "last_line": 207,
+            "name": "Enzyme",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "12b25a1099c3cce45969cac912722387e0913aec06f51228805f3a291418af12",
+            "source": "https://storage.julialang.net/package/7da242da-08ed-463a-9acd-ee780be4f1d9/1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+            "source_scope": "verified_public_archive",
+            "symbol": null,
+            "task": "reverse_mode_jacobian",
+            "task_role": "Publisher example of a reverse-mode Jacobian",
+            "tree": "1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+            "url": "/evidence/6c1e3c530710d8fcfd5d3163274cf6102e06e2563f13d5adb9bd841488c29f63",
+            "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9",
+            "version": "0.13.221"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Enzyme",
+          "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "Lambert",
+          "uuid": "66f5ad62-9998-49cb-a01c-13bfcd13cbb1"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "SparseDiffTools",
+          "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "SpAutoDiff",
+          "uuid": "2746dd70-a8ae-4e63-b982-e2745bcfee82"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "ImplicitAD",
+          "uuid": "e7cbb90b-9b31-4eb2-a8c8-45099c074ee1"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 14.312,
+      "expected": [
+        "FixedPointAcceleration",
+        "NonlinearSolve",
+        "NLsolve"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "solve a fixed point problem using Anderson acceleration",
+      "receipt_sha256": "c1acb1e0170c885a873dcd312ee615cad3077ef9881bb80e6e99bf39b9571197",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 234.762,
+      "expected": [
+        "FixedPointAcceleration",
+        "NonlinearSolve",
+        "NLsolve"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "solve a fixed point problem using Anderson acceleration",
+      "receipt_sha256": "f1760b4514acbdf7a53381e8507da718d14969870a4d9c3c5692f8b1dc5f2f68",
+      "result_count": 20,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "4db36fc9844700e433be60d00014f90e6c2222f9",
+            "commit": "a46fca90b3351e365530d89fee1eb26b0c4c5b66",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "It is also known as DIIS or Pulay mixing, this method is based on the\nacceleration of the fixed-point iteration `x\u2099\u208a\u2081 = x\u2099 + beta*f(x\u2099)`, where\nby default `beta=1`. It does not use Jacobian information or linesearch,\nbut has a history whose size is controlled by the `m` parameter: `m=0`\ncorresponds to the simple fixed-point iteration above,\nand higher values use a larger history size to accelerate the\niterations. Higher values of `m` usually increase the speed of\nconvergence, but increase the storage and computation requirements and\nmight lead to instabilities. This method is useful to accelerate a\nfixed-point iteration `x\u2099\u208a\u2081 = g(x\u2099)` (in which case use this solver\nwith `f(x) = g(x) - x`).",
+            "first_line": 338,
+            "kind": "paragraph",
+            "last_line": 348,
+            "name": "NLsolve",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3e71f397b76901b59d989cac41d72ab281d0ad39368fc3befee846de53cc5c4d",
+            "source": "https://github.com/JuliaNLSolvers/NLsolve.jl/blob/a46fca90b3351e365530d89fee1eb26b0c4c5b66/README.md#L338-L348",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "c7f87089a9cd206ab69046c109305eeaacd40ab3",
+            "url": "/evidence/0bfc909b421f11e7132133bedd4f1401a8e4c9d7e37fd5a3bb6742180f14cb77",
+            "uuid": "2774e3e8-f4cf-5e23-947b-6d7e65073b56",
+            "version": "5.0.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NLsolve",
+          "uuid": "2774e3e8-f4cf-5e23-947b-6d7e65073b56"
+        },
+        {
+          "match_evidence": {
+            "blob": "cf47308f794b9663709c9e5a5d944fa558c789a6",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "* `Inputs` - This is an N x A matrix of previous inputs for which corresponding outputs are available. In this case N is the dimensionality of the fixed point vector that is being sought (Hence each column is a matrix that is input to the \"Function\") and A is the number of previous Inputs/Outputs that are being provided to the fixed point.\n* `Outputs` - This is a matrix of Function values for the each column of the `Inputs` matrix.\n* `Algorithm` - This is the fixed point Algorithm to be used. It can be \"Anderson\", \"Simple\", \"Aitken\", \"Newton\", \"MPE\", \"RRE\", \"VEA\", \"SEA\".\n* `MaxM` - This is the number of saved iterates that are used in the Anderson algorithm. This has no role if another Algorithm is used.",
+            "first_line": 272,
+            "kind": "paragraph",
+            "last_line": 275,
+            "name": "FixedPointAcceleration",
+            "path": "src/1_MainFunctions.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "44e2306d97fc5f891f1bb07872d2cf5aa3130d13e6f030e5f08c19bba390d096",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "fixed_point_new_input",
+            "tree": "4e530f823bdc79a506dffe0cf42d72a4b8980c15",
+            "url": "/evidence/76b55f0b3545d26345956cc3b3cb9fa75228378ad29584be799e442b44f7487c",
+            "uuid": "817d07cb-a79a-5c30-9a31-890123675176",
+            "version": "1.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "FixedPointAcceleration",
+          "uuid": "817d07cb-a79a-5c30-9a31-890123675176"
+        },
+        {
+          "match_evidence": {
+            "blob": "6e3aecef0c65764c813536129aee8a226a865890",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "- `tol::S2`: convergence tolerance of residual norm for relaxation algorithm\n- `max_iters::Int`: maximumm number of iterations\n- `damping::S2`: guesses are updated as the weighted average\n    `x\u2099 = damping * proposal + (1 - damping) * x\u2099\u208b\u2081`.\n- `pnorm::S3`: norm for residual tolerance\n- `schur_fnct::Function`: function for calculating the Schur factorization during QZ decomposition\n- `autodiff::Symbol`: specifies whether to use autoamtic differentiation in `nlsolve`\n    (and is the same keyword as the `autodiff` keyword for `nlsolve`)\n- `use_anderson::Bool`: set to true to apply Anderson acceleration to the\n    fixed point iteration of the relaxation algorithm\n- `m::Int`: `m` coefficient if using Anderson acceleration",
+            "first_line": 29,
+            "kind": "paragraph",
+            "last_line": 39,
+            "name": "RiskAdjustedLinearizations",
+            "path": "src/numerical_algorithms/relaxation.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "738e9afec60ffe96b5c6d44423b3352bc2c9769fd720a2cb4f443248be3b0463",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "relaxation!",
+            "tree": "ef647b0c9518902bb5d6867fdec1219d1e14ec92",
+            "url": "/evidence/57d3d84c010e927941e7c8083a1886d18c2c1965bcf24847bd1b6e1eb5f6bc30",
+            "uuid": "7bb39b10-f246-11ea-2456-25a63198e074",
+            "version": "1.0.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "RiskAdjustedLinearizations",
+          "uuid": "7bb39b10-f246-11ea-2456-25a63198e074"
+        },
+        {
+          "match_evidence": {
+            "blob": "8a2daf9fb97c0c111e6cfaafb133a419f1e791b5",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    continuum_limit(prob::CellProblem,\n        mesh_points=copy(prob.initial_condition);\n        proliferation=false)\n\nReturns the `FVMProblem` (if the right boundary is fixed) or \nthe `MBProblem` (if the right boundary is free) that defines the \ncontinuum limit to the [`CellProblem`](@ref) `prob`. The argument \n`mesh_points` defines the mesh points to use for the PDE problem, \nwhich can be a grid of points or a number of points to use. If the problem \nshould be considered to have proliferation, set `proliferation = true`.\n\"\"\"",
+            "first_line": 2,
+            "kind": "paragraph",
+            "last_line": 12,
+            "name": "EpithelialDynamics1D",
+            "path": "src/continuum.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "37bc0e32318c6bd979446afb95306850867893d1bec4e5bccf77f1cb0e2b8354",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "continuum_limit",
+            "tree": "4f88dc9f57db5573aa2b5dc78916ab1325fa17c4",
+            "url": "/evidence/bfa69064c5def729342d87318bc2ab7832e35c44809ebd1d28faa627dd7f9eab",
+            "uuid": "ace8a2d7-7779-48a6-a8a4-cf6831a7e55b",
+            "version": "1.8.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "EpithelialDynamics1D",
+          "uuid": "ace8a2d7-7779-48a6-a8a4-cf6831a7e55b"
+        },
+        {
+          "match_evidence": {
+            "blob": "7beaac763cf70fcedf63d7751ad749325409ba7f",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "    This takes a few minutes since we are optimizing over $\\sim 20$ parameters to maximise the likelihood at each grid point. It may be useful to use julias multithreading for profile scans in order to accelerate the execution.\n\n```julia \n\nusing BAT #for combining the priors into a product of prior distributions with distprod\n\n#combine the priors into a product of prior distributions\npriors_d = distprod(;priors...) \n\n#find MLE to use it as starting point for the optimization\nllh, log_posterior, mle_result = Newtrinos.find_mle(likelihood, priors_d, params)\n```\n\n```julia\nusing DataStructures #for assigning the dictionaries for conditional_vars and vars_to_scan\n\n# Fix some parameters",
+            "first_line": 48,
+            "kind": "paragraph",
+            "last_line": 64,
+            "name": "Newtrinos",
+            "path": "docs/src/examples/custom_physics.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "7c3c0200afd3890089459c15e5feb96428d8d187d7998ac8df1531b3db873325",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "d5ba9e740df7a0a304952bf3305ce2bd28061368",
+            "url": "/evidence/0ec5933a4bc9b102e583f99a9cd591a47472383c157ff66120d31e8b3f5d1631",
+            "uuid": "5b289081-bab5-45e8-97fc-86872f1653a0",
+            "version": "0.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Newtrinos",
+          "uuid": "5b289081-bab5-45e8-97fc-86872f1653a0"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 12.184,
+      "expected": [
+        "JLD2"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "save a Julia dictionary with compressed data in a JLD2 file",
+      "receipt_sha256": "34226b9298de0534d998b2634986160469a72e2012d8bc1ddd08aaae6185539e",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 23.083,
+      "expected": [
+        "JLD2"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "save a Julia dictionary with compressed data in a JLD2 file",
+      "receipt_sha256": "f829482e51ec17c6098b0f947e2ea3a2862e2c8ccb745fbf1586da2d01017a3c",
+      "result_count": 4,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "c768bc16e7d1fa5e825d793793268bcbe844c937abb5fbdbd6e079d00272e84a",
+            "blob": "0c609945237a24619470f74901cec8f0807e5add",
+            "composition": {
+              "execution": "unmeasured",
+              "finding": "The FileIO dictionary save method forwards compress to jldopen and writes each key as a top-level named value. compress=true enables compression for eligible isbits arrays. The implementation converts Symbol keys and requires strings for other keys.",
+              "publisher_documentation": [
+                "https://juliaio.github.io/JLD2.jl/stable/basic_usage/",
+                "https://juliaio.github.io/JLD2.jl/stable/compression/"
+              ],
+              "references": [
+                {
+                  "archive_sha256": "c768bc16e7d1fa5e825d793793268bcbe844c937abb5fbdbd6e079d00272e84a",
+                  "blob": "8bd1eb0a9d4d8de7903ab129bc2d8c97de72e6b2",
+                  "excerpt": "JLD2 supports compression of `isbits` arrays. This includes the typical `Array{Float64}`\nbut also arrays of custom structs that are immutable and only consist of basic number\ntype fields.\n\nTo enable the default compression, you can write:\n```julia\nusing JLD2\nsave(\"example.jld2\", \"large_array\", zeros(10000); compress = true)",
+                  "first_line": 3,
+                  "kind": "paragraph",
+                  "last_line": 10,
+                  "name": "JLD2",
+                  "path": "docs/src/compression.md",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "e7fd1b2b9bf7ecda408486c1d35440c5d789a46b2b396e0a1fb80761d9ac0e42",
+                  "source": "https://storage.julialang.net/package/033835bb-8acc-5ee8-8aae-3f567f8a3819/9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+                  "source_role": "publisher_documentation",
+                  "source_scope": "verified_public_archive",
+                  "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+                  "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+                  "version": "0.6.7"
+                },
+                {
+                  "archive_sha256": "c768bc16e7d1fa5e825d793793268bcbe844c937abb5fbdbd6e079d00272e84a",
+                  "blob": "aa7c1f7e5462e329c1575f117f3905b04f31baff",
+                  "excerpt": "The `save` and `load` functions, provided by [FileIO](https://github.com/JuliaIO/FileIO.jl), are one of the simplest ways to use `JLD2`.\nThe `save` function accepts an `AbstractDict` yielding the key/value pairs, where the key is a string representing the name of the dataset and the value represents its contents:\n\n```@repl\nusing JLD2\nsave(\"example.jld2\", Dict(\"hello\" => \"world\", \"foo\" => :bar))\n```",
+                  "first_line": 10,
+                  "kind": "paragraph",
+                  "last_line": 16,
+                  "name": "JLD2",
+                  "path": "docs/src/basic_usage.md",
+                  "registry": "23338594-aafe-5451-b93e-139f81909106",
+                  "sha256": "ea3f22f722132204dce34d488d9eeb948863d2d2cb086499a342632c79fba7f9",
+                  "source": "https://storage.julialang.net/package/033835bb-8acc-5ee8-8aae-3f567f8a3819/9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+                  "source_role": "publisher_documentation",
+                  "source_scope": "verified_public_archive",
+                  "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+                  "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+                  "version": "0.6.7"
+                }
+              ]
+            },
+            "deprecation_source": false,
+            "evidence_role": "dictionary_save_method",
+            "excerpt": "function fileio_save(f::File{format\"JLD2\"}, dict::AbstractDict; kwargs...)\n    jldopen(FileIO.filename(f), \"w\"; kwargs...) do file\n        wsession = JLDWriteSession()\n        for (k,v) in dict\n            if isa(k, Symbol)\n                @warn \"you passed a key as a symbol instead of a string, it has been automatically converted\"\n            elseif !isa(k, AbstractString)\n                throw(ArgumentError(\"keys must be strings (the names of variables), got $k\"))\n            end\n            write(file, String(k), v, wsession)\n        end\n    end",
+            "first_line": 5,
+            "kind": "paragraph",
+            "last_line": 16,
+            "name": "JLD2",
+            "path": "src/fileio.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3da1c9d24c04e55eae7ba19aa9179da38f0e5e33f2f8e405b91a4c1100fbc865",
+            "source": "https://storage.julialang.net/package/033835bb-8acc-5ee8-8aae-3f567f8a3819/9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+            "source_role": "dictionary_save_method",
+            "source_scope": "verified_public_archive",
+            "symbol": null,
+            "task": "jld2_dictionary_compression",
+            "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+            "url": "/evidence/54d84d2eca69ad285e9f724b7ca3a92e687fad51ce0ab801afed366fcbb39854",
+            "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+            "version": "0.6.7"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "JLD2",
+          "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "TypedJSON",
+          "uuid": "82102e82-2b72-4f25-ab3c-19001ac49e20"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "EnergySystemModeling",
+          "uuid": "2f1a2cda-0a35-11ea-0485-13adf048beb5"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "WormWeaver",
+          "uuid": "55455b0f-d63c-424c-82c8-0dbcc200f54b"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 11.19,
+      "expected": [
+        "Arrow"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "get zero-copy access to columns of a memory-mapped Apache Arrow file",
+      "receipt_sha256": "d923a38695758fd00cd4aeb14de26586bdfc67a0102548120484270742d4b56e",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 24.182,
+      "expected": [
+        "Arrow"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "get zero-copy access to columns of a memory-mapped Apache Arrow file",
+      "receipt_sha256": "c4b86bda421b08962bbdec98ef81ea85f7cafda968cd9032be69861437028b38",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+            "commit": null,
+            "deprecation_source": false,
+            "end_byte": 1201,
+            "evidence_role": "documentation",
+            "excerpt": "\"swapped\" into RAM as different regions of a file are requested. Once \"mmapped\", `Arrow.Table` then inspected the metadata in the file to determine the number of columns, their names and types, at which byte offset each column begins in the file data, and even how many \"batches\" are included in this file (arrow tables may be partitioned into one or more \"record batches\" each containing portions of the data). Armed with all the appropriate metadata, `Arrow.Table` then created custom array objects ([`Arrow.ArrowVector`](@ref)), which act as \"views\" into the raw arrow memory bytes. This is a significant point in that no extra memory is allocated for \"data\" when reading arrow data. This is in contrast to if we wanted to read data from a csv file as columns into Julia structures; we would need",
+            "first_line": 53,
+            "kind": "paragraph",
+            "last_line": 53,
+            "name": "Arrow",
+            "path": "docs/src/manual.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "481f2b780dab62d3bf5b895442fc502cbf81af856bd5f46df997315be70a1aa2",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "start_byte": 402,
+            "symbol": null,
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "url": "/evidence/12b24d6b5d29c0cbbbfff44b636cdcf237c17a8e6aa3dc5c466ff5d60d0d6161",
+            "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+            "version": "2.8.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Arrow",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 13.937,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "read a Zarr dataset with a Hilbert transform to decode each ESRI shapefile",
+      "receipt_sha256": "5624a98defe72aa5123e5836a2c3ca1fdade8319f8b48433db9a8f2781e514c8",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 101.415,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "read a Zarr dataset with a Hilbert transform to decode each ESRI shapefile",
+      "receipt_sha256": "5624a98defe72aa5123e5836a2c3ca1fdade8319f8b48433db9a8f2781e514c8",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 15.718,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "save an STL mesh with Anderson acceleration to parse Arrow column metadata",
+      "receipt_sha256": "301c26b18f456ea13b9178e2f9edd4e80a26a095f6cbc507ee75d84c6080625a",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 133.768,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "save an STL mesh with Anderson acceleration to parse Arrow column metadata",
+      "receipt_sha256": "301c26b18f456ea13b9178e2f9edd4e80a26a095f6cbc507ee75d84c6080625a",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 66.795,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "pqlxjtdrwx",
+      "receipt_sha256": "f362730d61bc2962ea734022228b82f7be57725b210c74535b3bd9bcc0b1a66a",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 56.48,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "pqlxjtdrwx",
+      "receipt_sha256": "f362730d61bc2962ea734022228b82f7be57725b210c74535b3bd9bcc0b1a66a",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 13.808,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "MeshIO.jl",
+      "receipt_sha256": "6a559144e579b0226f667485f8cb5dd28b9f6cefbdc0eb00cf5ed1caf33f4e55",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "MeshIO",
+          "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 12.346,
+      "expected": [
+        "MeshIO"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "MeshIO.jl",
+      "receipt_sha256": "6a559144e579b0226f667485f8cb5dd28b9f6cefbdc0eb00cf5ed1caf33f4e55",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "MeshIO",
+          "uuid": "7269a6da-0436-5bbc-96c2-40638cbb6118"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 16.268,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Enzyme.jl",
+      "receipt_sha256": "a94d58a6060e4dbf3eba062a742bdd0710f198d2f66ce1b3389c744b45143dc5",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Enzyme",
+          "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 9.217,
+      "expected": [
+        "Enzyme"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Enzyme.jl",
+      "receipt_sha256": "a94d58a6060e4dbf3eba062a742bdd0710f198d2f66ce1b3389c744b45143dc5",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Enzyme",
+          "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 8.667,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Shapefile.jl",
+      "receipt_sha256": "316f4b965ff5512e629b4b0533fdd8cb47496737d22c2fe4f1fff348e702fd1d",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Shapefile",
+          "uuid": "8e980c4a-a4fe-5da2-b3a7-4b4b0353a2f4"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 5.536,
+      "expected": [
+        "Shapefile"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Shapefile.jl",
+      "receipt_sha256": "316f4b965ff5512e629b4b0533fdd8cb47496737d22c2fe4f1fff348e702fd1d",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Shapefile",
+          "uuid": "8e980c4a-a4fe-5da2-b3a7-4b4b0353a2f4"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 3.356,
+      "expected": [
+        "FixedPointAcceleration"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "FixedPointAcceleration.jl",
+      "receipt_sha256": "802fae78c01693b0597842c36931b0686e655affe5f67e35f8f6bccab3d9ac25",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "FixedPointAcceleration",
+          "uuid": "817d07cb-a79a-5c30-9a31-890123675176"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 3.236,
+      "expected": [
+        "FixedPointAcceleration"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "FixedPointAcceleration.jl",
+      "receipt_sha256": "802fae78c01693b0597842c36931b0686e655affe5f67e35f8f6bccab3d9ac25",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "FixedPointAcceleration",
+          "uuid": "817d07cb-a79a-5c30-9a31-890123675176"
+        }
+      ]
+    }
+  ]
+}

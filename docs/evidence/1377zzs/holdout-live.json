@@ -1,0 +1,401 @@
+{
+  "catalog": "53fbccd06bff99b462fa24578f46d415db93588b16d78b83caa40a45bb2f5f78",
+  "origin": "http://127.0.0.1:3777",
+  "cases": [
+    {
+      "query": "How do I innerjoin using several different column names as paired keys?",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 57.544,
+      "response_sha256": "3570639f973f2fe91831c846ac2a65bafb632a336c01cb367986a3553b646bb1",
+      "reviewed": [
+        "DataFrames"
+      ],
+      "evidence_owners": [
+        "DataFrames"
+      ],
+      "names": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "How do I innerjoin using several different column names as paired keys?",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 17.624,
+      "response_sha256": "0e17cbb138c622f1e9f1cc6f3491d8c1bbb5a58c651a3742bd7d72fb9c56d8d1",
+      "reviewed": [
+        "DataFrames"
+      ],
+      "evidence_owners": [
+        "DataFrames"
+      ],
+      "names": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "Report split R-hat and ESS for multichain posterior samples",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 25.858,
+      "response_sha256": "acd53940df4961a1e0fc4b344feeff28b3c923ff09d2105884b2fe980de4516a",
+      "reviewed": [
+        "MCMCDiagnosticTools"
+      ],
+      "evidence_owners": [
+        "MCMCDiagnosticTools"
+      ],
+      "names": [
+        "MCMCDiagnosticTools"
+      ]
+    },
+    {
+      "query": "Report split R-hat and ESS for multichain posterior samples",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 10.703,
+      "response_sha256": "d67c19baa4b119bd088df5cf8603f105317130d21e0e7e842a1a163daa841426",
+      "reviewed": [
+        "MCMCDiagnosticTools"
+      ],
+      "evidence_owners": [
+        "MCMCDiagnosticTools"
+      ],
+      "names": [
+        "MCMCDiagnosticTools"
+      ]
+    },
+    {
+      "query": "Take a lazy latitude window of a raster in its coordinate system",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 32.634,
+      "response_sha256": "353e2b6ae56c9e29b8729341b18e54b5874c7dc99310b23b5459b72c491f9af6",
+      "reviewed": [
+        "Rasters"
+      ],
+      "evidence_owners": [
+        "Rasters"
+      ],
+      "names": [
+        "Rasters"
+      ]
+    },
+    {
+      "query": "Take a lazy latitude window of a raster in its coordinate system",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 13.886,
+      "response_sha256": "fd0ed6793e9c0380250fe9eb037b47c76e1330cf81880f7d34674036da0966a1",
+      "reviewed": [
+        "Rasters"
+      ],
+      "evidence_owners": [
+        "Rasters"
+      ],
+      "names": [
+        "Rasters"
+      ]
+    },
+    {
+      "query": "Store a UTF-8 string in a named ZIP member with compression",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 27.849,
+      "response_sha256": "5a974c8d2ac12747b46c42aa13367f7b30166e191985bd82a92a2198fc5aab8d",
+      "reviewed": [
+        "ZipFile",
+        "ZipArchives"
+      ],
+      "evidence_owners": [
+        "ZipFile",
+        "ZipArchives"
+      ],
+      "names": [
+        "ZipFile",
+        "ZipArchives"
+      ]
+    },
+    {
+      "query": "Store a UTF-8 string in a named ZIP member with compression",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 10.189,
+      "response_sha256": "2ea4f32a00cf0808db9e0a24b5f5159a749b10c1d1a161ed798fef1aaf5d0014",
+      "reviewed": [
+        "ZipFile",
+        "ZipArchives"
+      ],
+      "evidence_owners": [
+        "ZipFile",
+        "ZipArchives"
+      ],
+      "names": [
+        "ZipFile",
+        "ZipArchives"
+      ]
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 22.843,
+      "response_sha256": "b3733e1bacafcef17260c68c3329f648220e6fca2deb3eb61a6c2ae13ddd15c8",
+      "reviewed": [
+        "RollingFunctions"
+      ],
+      "evidence_owners": [
+        "RollingFunctions"
+      ],
+      "names": [
+        "RollingFunctions",
+        "FourierContourCells",
+        "QDOASJulia",
+        "Perth",
+        "HybridPlasmaPIC"
+      ]
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 19.661,
+      "response_sha256": "f97be809282c44e08fde8ff14b6ff30379e5e04a748a280bf9537b4d96c85667",
+      "reviewed": [
+        "RollingFunctions"
+      ],
+      "evidence_owners": [
+        "RollingFunctions"
+      ],
+      "names": [
+        "RollingFunctions"
+      ]
+    },
+    {
+      "query": "How do I use `DataFrames.innerjoin` with paired keys?",
+      "kind": "binding",
+      "path": "/api/v1/search",
+      "elapsed_ms": 43.829,
+      "response_sha256": "756a7942779974b3f50f81809367d715b94dbc4bcaa76dbafda5de508b9d526c",
+      "reviewed": [],
+      "evidence_owners": [
+        "DataFrames"
+      ],
+      "names": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "How do I use `DataFrames.innerjoin` with paired keys?",
+      "kind": "binding",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 29.132,
+      "response_sha256": "8cf1be355a5d6c614dc6173b1f586b1fbb5b9f91c487183248e3f8b6d8510812",
+      "reviewed": [],
+      "evidence_owners": [
+        "DataFrames",
+        "DataFrames",
+        "DataFrames",
+        "DataFrames",
+        "DataFrames"
+      ],
+      "names": [
+        "DataFrames",
+        "DataFrames",
+        "DataFrames",
+        "DataFrames",
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "Document `MCMCDiagnosticTools.ess_rhat` for posterior chains",
+      "kind": "binding",
+      "path": "/api/v1/search",
+      "elapsed_ms": 97.646,
+      "response_sha256": "ad0e28fd0590d17dd98c86ff5d54b2e79a7be74d8c020b27aed5ba1d877ab7bb",
+      "reviewed": [],
+      "evidence_owners": [
+        "MCMCDiagnosticTools"
+      ],
+      "names": [
+        "MCMCDiagnosticTools"
+      ]
+    },
+    {
+      "query": "Document `MCMCDiagnosticTools.ess_rhat` for posterior chains",
+      "kind": "binding",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 16.981,
+      "response_sha256": "eafe9ff2a20d97239c4508baf54407b0c6bb07b7cd0d84f356300b58b959dcdb",
+      "reviewed": [],
+      "evidence_owners": [
+        "MCMCDiagnosticTools"
+      ],
+      "names": [
+        "MCMCDiagnosticTools"
+      ]
+    },
+    {
+      "query": "Where is `DataFrames.NoSuchNamespace.innerjoin` defined?",
+      "kind": "missing_binding",
+      "path": "/api/v1/search",
+      "elapsed_ms": 39.153,
+      "response_sha256": "d2ae168d438e3227398733216d71c00dc3f0c654afb36fd378e73941f9e4f0b6",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Where is `DataFrames.NoSuchNamespace.innerjoin` defined?",
+      "kind": "missing_binding",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 36.326,
+      "response_sha256": "c0e4e7c3666e06eea34999f564ffd8cac8e6cf2a8837354fc58c7f499f6a6d61",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views and zero allocations",
+      "kind": "unsupported",
+      "path": "/api/v1/search",
+      "elapsed_ms": 192.665,
+      "response_sha256": "45c8e72d5d2a32628dacc86477c05c64d6a49108454ff3746fcbbe6d30777775",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": [
+        "HybridPlasmaPIC"
+      ]
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views and zero allocations",
+      "kind": "unsupported",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 126.807,
+      "response_sha256": "359851691a3d40da6fe4265fd5fdc7517e3de89a554f71a1e1741c8893cc47fd",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Write text to a named compressed ZIP entry with password encryption",
+      "kind": "unsupported",
+      "path": "/api/v1/search",
+      "elapsed_ms": 133.66,
+      "response_sha256": "58542a432b9aedcbc1aa0e3c761e4170ba07a1af6daeaee643ef31934d162ef3",
+      "reviewed": [],
+      "evidence_owners": [
+        "LibZip"
+      ],
+      "names": [
+        "LibZip"
+      ]
+    },
+    {
+      "query": "Write text to a named compressed ZIP entry with password encryption",
+      "kind": "unsupported",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 131.365,
+      "response_sha256": "ef80173fbdee4ac809751cdcef8cfa2fa50c0b23e88ae3c7b68769a62a82d84f",
+      "reviewed": [],
+      "evidence_owners": [
+        "LibZip"
+      ],
+      "names": [
+        "LibZip"
+      ]
+    },
+    {
+      "query": "Read a georeferenced raster subset by longitude and latitude without loading the complete file on a GPU",
+      "kind": "unsupported",
+      "path": "/api/v1/search",
+      "elapsed_ms": 60.268,
+      "response_sha256": "07a440fa247261998ae906d9f0aca72bec49ec60e417dd247945d422f9f23aeb",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Read a georeferenced raster subset by longitude and latitude without loading the complete file on a GPU",
+      "kind": "unsupported",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 29.187,
+      "response_sha256": "50a96cbbf266a8e0d8433c65247568abbfc5f8e1c23c928860f2cc747f0c1519",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    }
+  ],
+  "runtime": {
+    "binding": "Base.Regex",
+    "manual": "https://docs.julialang.org/en/v1.13/base/strings/#Base.Regex",
+    "sources": [
+      "https://github.com/JuliaLang/julia/blob/f7631d187504626452bee31f4609bbd0ffbcad16/base/regex.jl#L824-L877"
+    ],
+    "kind": "runtime_manual",
+    "scope": "shipped_runtime",
+    "symbol": "Base.Regex",
+    "julia_version": "1.13.5",
+    "julia_revision": "f7631d187504626452bee31f4609bbd0ffbcad16",
+    "url": "https://docs.julialang.org/en/v1.13/base/strings/#Base.Regex",
+    "source": "https://github.com/JuliaLang/julia/blob/f7631d187504626452bee31f4609bbd0ffbcad16/base/regex.jl#L824-L877",
+    "finding": "Concatenate an existing Regex and a literal string with *. Julia escapes the string's metacharacters, including embedded backslash-E delimiters.",
+    "execution": "verified_literal_concatenation"
+  },
+  "current_longtable": 0,
+  "historical_longtable": [
+    {
+      "blob": "417227f2f086530be99f77c1bdccc338da5e0a9f",
+      "name": "PrettyTables",
+      "path": "docs/src/man/latex_backend.md",
+      "commit": "99595fcad38a5181e5888e32267cd045fa5b8669",
+      "sha256": "1a8df1a5d6f2d3773d51dbfa89bea3074ce6b5593eff699dde17e9278eaaf2b3",
+      "source": "https://github.com/ronisbr/PrettyTables.jl/blob/99595fcad38a5181e5888e32267cd045fa5b8669/docs/src/man/latex_backend.md#L48-L59",
+      "version": "2.4.0",
+      "end_byte": 3127,
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "last_line": 59,
+      "first_line": 48,
+      "start_byte": 2390,
+      "source_role": "historical_longtable_available_at_2_4_not_current_claim",
+      "project_blob": "4509a9ab4677d34771771b6f91960499674b1169",
+      "source_scope": "pinned_forge_file",
+      "archive_sha256": "7d124546bbcc9a38f6256ace5c5db944856a6734f9c379543ed38985e1c120af",
+      "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+      "tree": "1101cd475833706e4d0e7b122218257178f48f34",
+      "kind": "paragraph",
+      "symbol": null,
+      "excerpt": "    (**Default** = \"\")\n- `longtable_footer::Union{Nothing, AbstractString}`: The string that will be drawn in the\n    footer of the tables before a page break. This only works if `table_type` is\n    `:longtable`. If it is `nothing`, no footer will be used.\n    (**Default** = `nothing`)\n- `row_number_alignment::Symbol`: Select the alignment of the row number column (see the\n    section [Alignment](@ref)).\n    (**Default** = `:r`)\n- `table_type::Union{Nothing, Symbol}`: Select which LaTeX environment will be used to print\n    the table. Currently supported options are `:tabular` for `tabular` or `:longtable` for\n    `longtable`. If it is `nothing`, the default option of the table format will be used.\n    (**Default** = `nothing`)",
+      "evidence_role": "historical_longtable_available_at_2_4_not_current_claim",
+      "deprecation_source": false,
+      "url": "/evidence/2c4f4c25a19f66e86f0355addd882c0f4c0c4242f7282db8826bac207ee1b487"
+    },
+    {
+      "blob": "d23aa0a7b49f5613ce8068f8acf3f485c4823fd0",
+      "name": "PrettyTables",
+      "path": "src/print.jl",
+      "commit": "99595fcad38a5181e5888e32267cd045fa5b8669",
+      "sha256": "b9012de17684b7ed254620d46b85d81f22406ce315248454fbbbb7d9e8561e11",
+      "source": "https://github.com/ronisbr/PrettyTables.jl/blob/99595fcad38a5181e5888e32267cd045fa5b8669/src/print.jl#L555-L571",
+      "version": "2.4.0",
+      "end_byte": 30571,
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "last_line": 571,
+      "first_line": 555,
+      "start_byte": 29575,
+      "source_role": "historical_longtable_available_at_2_4_not_current_claim",
+      "project_blob": "4509a9ab4677d34771771b6f91960499674b1169",
+      "source_scope": "pinned_forge_file",
+      "archive_sha256": "7d124546bbcc9a38f6256ace5c5db944856a6734f9c379543ed38985e1c120af",
+      "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+      "tree": "1101cd475833706e4d0e7b122218257178f48f34",
+      "kind": "paragraph",
+      "symbol": null,
+      "excerpt": "    be drawn even if `hlines` is `:none`.\n\n- `label::AbstractString`: The label of the table. If empty, no label will be added.\n    (**Default** = \"\")\n- `longtable_footer::Union{Nothing, AbstractString}`: The string that will be drawn in the\n    footer of the tables before a page break. This only works if `table_type` is\n    `:longtable`. If it is `nothing`, no footer will be used.\n    (**Default** = `nothing`)\n- `row_number_alignment::Symbol`: Select the alignment of the row number column (see the\n    section `Alignment`).\n    (**Default** = `:r`)\n- `table_type::Union{Nothing, Symbol}`: Select which LaTeX environment will be used to print\n    the table. Currently supported options are `:tabular` for `tabular` or `:longtable` for\n    `longtable`. If it is `nothing` the default option of the table format will be used.\n    (**Default** = `nothing`)\n- `tf::LatexTableFormat`: An instance of the structure [`LatexTableFormat`](@ref) that\n    defines the general format of the LaTeX table.",
+      "evidence_role": "historical_longtable_available_at_2_4_not_current_claim",
+      "deprecation_source": false,
+      "url": "/evidence/cc004d4c6441e51554c8928ef83c1361e9afc6b0471dd1d13d3335b24ec21b06"
+    }
+  ]
+}

@@ -10,9 +10,19 @@ class ReleaseDependents
     @package, @registry, @version = package, registry, version
   end
 
-  def page(after:, symbol:)
+  def page(after:, symbol:, tree:)
     rows = symbol ? observed_rows(after, symbol) : declared_rows(after)
-    { rows: rows.first(PAGE_SIZE),
+    current_page = rows.first(PAGE_SIZE)
+    @package.catalog_metadata.fetch("downstream_assertions", []).each do |check|
+      next unless check.dig("dependency", "tree") == tree && check.dig("dependency", "version") == @version
+      next unless check.dig("request", "registry_uuid") == @registry
+      next if symbol && symbol != "#{check.dig('dependency', 'name')}.#{check['symbol']}"
+
+      request = check.fetch("request")
+      target = current_page.find { |row| row.values_at(:uuid, :version, :tree) == request.values_at("uuid", "version", "tree") }
+      (target[:selected_assertions] ||= []) << check if target
+    end
+    { rows: current_page,
       next_cursor: (rows[PAGE_SIZE - 1][:uuid] if rows.size > PAGE_SIZE) }
   end
 

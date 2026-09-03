@@ -16,24 +16,29 @@
 %>
 
 <div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-  <%= form_tag public_send(cur_path, cur_id), method: "get", class: "flex flex-wrap gap-2 sm:hidden" do %>
-    <% filters.each do |key, value| %>
-      <%= hidden_field_tag key, value, id: nil %>
+  <details class="sm:hidden">
+    <summary class="min-h-11 cursor-pointer rounded-md border border-panel-boundary bg-white px-3 py-2.5 text-sm">
+      Sort by <%= sort_options.find { |_, value| value == sort }.first.downcase %>
+    </summary>
+    <%= form_tag public_send(cur_path, cur_id), method: "get", class: "flex flex-wrap gap-2 pt-2" do %>
+      <% filters.each do |key, value| %>
+        <%= hidden_field_tag key, value, id: nil %>
+      <% end %>
+      <% controls = [
+        [:sort, "Sort packages", options_for_select(sort_options, sort), "basis-full"],
+        [:order, "Sort direction", options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]), "shrink-0"]
+      ] %>
+      <% controls.each do |field, label, options, size| %>
+        <%= label_tag field, label, class: "sr-only" %>
+        <div class="grid min-w-0 grid-cols-1 <%= size %>">
+          <%= select_tag field, options,
+                         class: "col-start-1 row-start-1 min-h-11 w-full appearance-none rounded-md border border-panel-boundary bg-white py-2 pl-2 pr-8 text-sm forced-colors:appearance-auto" %>
+          <span aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-3 size-2 -translate-y-0.5 rotate-45 self-center justify-self-end border-r border-b border-current text-gray-600 forced-colors:hidden"></span>
+        </div>
+      <% end %>
+      <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white px-3 py-2 text-sm hover:bg-gray-50" %>
     <% end %>
-    <% controls = [
-      [:sort, "Sort packages", options_for_select(sort_options, sort), "basis-full"],
-      [:order, "Sort direction", options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]), "shrink-0"]
-    ] %>
-    <% controls.each do |field, label, options, size| %>
-      <%= label_tag field, label, class: "sr-only" %>
-      <div class="grid min-w-0 grid-cols-1 <%= size %>">
-        <%= select_tag field, options,
-                       class: "col-start-1 row-start-1 min-h-11 w-full appearance-none rounded-md border border-panel-boundary bg-white py-2 pl-2 pr-8 text-sm forced-colors:appearance-auto" %>
-        <span aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-3 size-2 -translate-y-0.5 rotate-45 self-center justify-self-end border-r border-b border-current text-gray-600 forced-colors:hidden"></span>
-      </div>
-    <% end %>
-    <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white px-3 py-2 text-sm hover:bg-gray-50" %>
-  <% end %>
+  </details>
 
   <nav aria-label="Sort packages" class="hidden flex-wrap gap-1 sm:flex">
     <% sort_options.each do |label, value| %>

@@ -1,0 +1,313 @@
+{
+  "catalog": "ec475a7cbc64f39ead06e43d15d5edc1f3207c1844daf6a06a346f38b4f1a80c",
+  "origin": "http://127.0.0.1:3777",
+  "cases": [
+    {
+      "query": "How do I innerjoin using several different column names as paired keys?",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 116.564,
+      "response_sha256": "f73b0bb556e95b56e157e819af5c539e5c5313171a84163c54fb6436a6de7eda",
+      "reviewed": [],
+      "evidence_owners": [
+        "InMemoryDatasets"
+      ],
+      "names": [
+        "InMemoryDatasets"
+      ]
+    },
+    {
+      "query": "How do I innerjoin using several different column names as paired keys?",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 80.525,
+      "response_sha256": "fd7980c055261c39f373f0fc20e2d780e4e7b36ac87f7593a91efe967598a15e",
+      "reviewed": [],
+      "evidence_owners": [
+        "InMemoryDatasets"
+      ],
+      "names": [
+        "InMemoryDatasets"
+      ]
+    },
+    {
+      "query": "Report split R-hat and ESS for multichain posterior samples",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 118.81,
+      "response_sha256": "374751d3f7972d117da58a04f9102c0cac59a6605e3563c6b993430485546cdf",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Report split R-hat and ESS for multichain posterior samples",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 72.791,
+      "response_sha256": "9a2125e35f4527c6e3c9076682f620c06b443b1d8deb261c5bfd090086f3f00e",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Take a lazy latitude window of a raster in its coordinate system",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 90.797,
+      "response_sha256": "61b57009d6a4c7492643f588c128ce70318993414418000e3b4759e9d1131311",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Take a lazy latitude window of a raster in its coordinate system",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 50.887,
+      "response_sha256": "ef59735dca7d581cc183e1d80b9c5a9439a6c9702fafc602b48b871a5c8d1f57",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Store a UTF-8 string in a named ZIP member with compression",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 73.989,
+      "response_sha256": "de32bab34ca6fbc9e2f4e2fda8716a284c3f00f5e5329cf3923542a57e7be67c",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Store a UTF-8 string in a named ZIP member with compression",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 56.113,
+      "response_sha256": "d31c9e81f3badf21d87d8c71a01fec3dd9eb51f08fa581114dada11e996dae7f",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views",
+      "kind": "composition",
+      "path": "/api/v1/search",
+      "elapsed_ms": 57.99,
+      "response_sha256": "63c757d5ddd6f1a4e71d1175923198abc0455349905eda299171ae7f77646c21",
+      "reviewed": [],
+      "evidence_owners": [
+        "UnrollingAverages",
+        "TiledViews",
+        "TimeSeries"
+      ],
+      "names": [
+        "UnrollingAverages",
+        "TiledViews",
+        "TimeSeries",
+        "FourierContourCells",
+        "QDOASJulia"
+      ]
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views",
+      "kind": "composition",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 29.057,
+      "response_sha256": "b00d6a5da2f97c1106cb4d0352c9c35ed8add98943eb70e8679cebcf8eecdc99",
+      "reviewed": [],
+      "evidence_owners": [
+        "UnrollingAverages",
+        "TiledViews",
+        "TimeSeries"
+      ],
+      "names": [
+        "UnrollingAverages",
+        "TiledViews",
+        "TimeSeries"
+      ]
+    },
+    {
+      "query": "How do I use `DataFrames.innerjoin` with paired keys?",
+      "kind": "binding",
+      "path": "/api/v1/search",
+      "elapsed_ms": 200.13,
+      "response_sha256": "46bb1784e065a5287a337a120616485e262bfcac87c5235b4d8b36c366cd4dda",
+      "reviewed": [],
+      "evidence_owners": [
+        "Knet",
+        "RouteSlopeDistance",
+        "SynchronicBallot",
+        "Nettle",
+        "QuickHeaps"
+      ],
+      "names": [
+        "Knet",
+        "RouteSlopeDistance",
+        "SynchronicBallot",
+        "Nettle",
+        "QuickHeaps"
+      ]
+    },
+    {
+      "query": "How do I use `DataFrames.innerjoin` with paired keys?",
+      "kind": "binding",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 99.188,
+      "response_sha256": "39cc4bf2b2a85bc4ee1bd47a9a61baff521fd7b59f91c3ecea00e0b8837f129f",
+      "reviewed": [],
+      "evidence_owners": [
+        "Knet",
+        "RouteSlopeDistance",
+        "SynchronicBallot",
+        "Nettle",
+        "QuickHeaps"
+      ],
+      "names": [
+        "Knet",
+        "RouteSlopeDistance",
+        "SynchronicBallot",
+        "Nettle",
+        "QuickHeaps"
+      ]
+    },
+    {
+      "query": "Document `MCMCDiagnosticTools.ess_rhat` for posterior chains",
+      "kind": "binding",
+      "path": "/api/v1/search",
+      "elapsed_ms": 98.597,
+      "response_sha256": "a09613cc73a0da186bb413235571770152fa3fde39f07519d936fda982e01e97",
+      "reviewed": [],
+      "evidence_owners": [
+        "GravitationalWaveBayes",
+        "UncertainTea",
+        "BayesFlux",
+        "CmdStan",
+        "HeartRateLab"
+      ],
+      "names": [
+        "GravitationalWaveBayes",
+        "UncertainTea",
+        "BayesFlux",
+        "CmdStan",
+        "HeartRateLab"
+      ]
+    },
+    {
+      "query": "Document `MCMCDiagnosticTools.ess_rhat` for posterior chains",
+      "kind": "binding",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 28.664,
+      "response_sha256": "c33deae3b861df982d8958878f0ba1d7ce063e13dc05cd9952d9c1bbba72900e",
+      "reviewed": [],
+      "evidence_owners": [
+        "GravitationalWaveBayes",
+        "UncertainTea",
+        "BayesFlux",
+        "UncertainTea",
+        "BayesFlux"
+      ],
+      "names": [
+        "GravitationalWaveBayes",
+        "UncertainTea",
+        "BayesFlux",
+        "UncertainTea",
+        "BayesFlux"
+      ]
+    },
+    {
+      "query": "Where is `DataFrames.NoSuchNamespace.innerjoin` defined?",
+      "kind": "missing_binding",
+      "path": "/api/v1/search",
+      "elapsed_ms": 24.961,
+      "response_sha256": "8dc60fc79e6d5f9ae15e7ee5a6f891b845b77c46373dbc3ddc2568c5c6816d8a",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Where is `DataFrames.NoSuchNamespace.innerjoin` defined?",
+      "kind": "missing_binding",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 15.707,
+      "response_sha256": "604d546736db79910be65d509b66b9ce05310574a5160af0ac442bb03be973f8",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views and zero allocations",
+      "kind": "unsupported",
+      "path": "/api/v1/search",
+      "elapsed_ms": 90.709,
+      "response_sha256": "8440bc6d438a3ee67421f8424b679c56bf514e283d43f2169d032900c4c5290e",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": [
+        "HybridPlasmaPIC"
+      ]
+    },
+    {
+      "query": "Compute moving sums over overlapping windows with views and zero allocations",
+      "kind": "unsupported",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 77.935,
+      "response_sha256": "7cd1735dce78adfb26105d3bf375478e551d0b2c33b97ef357a8c8a3d2710b98",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Write text to a named compressed ZIP entry with password encryption",
+      "kind": "unsupported",
+      "path": "/api/v1/search",
+      "elapsed_ms": 83.344,
+      "response_sha256": "9b90fabafccb5deb7da5a4336a32021a4fb2908249e9f40c8094e1a3949db44d",
+      "reviewed": [],
+      "evidence_owners": [
+        "LibZip"
+      ],
+      "names": [
+        "LibZip"
+      ]
+    },
+    {
+      "query": "Write text to a named compressed ZIP entry with password encryption",
+      "kind": "unsupported",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 68.827,
+      "response_sha256": "4313277e80b277141ac6c614e3249386752b11f5b3077a535fb0f8c81f0cf91d",
+      "reviewed": [],
+      "evidence_owners": [
+        "LibZip"
+      ],
+      "names": [
+        "LibZip"
+      ]
+    },
+    {
+      "query": "Read a georeferenced raster subset by longitude and latitude without loading the complete file on a GPU",
+      "kind": "unsupported",
+      "path": "/api/v1/search",
+      "elapsed_ms": 44.92,
+      "response_sha256": "972dbe616df7683278234aa1411e9802ea08cb31a05abb5ecb70611e4dd54c51",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    },
+    {
+      "query": "Read a georeferenced raster subset by longitude and latitude without loading the complete file on a GPU",
+      "kind": "unsupported",
+      "path": "/api/v1/evidence",
+      "elapsed_ms": 28.356,
+      "response_sha256": "b81b990e1b49216b862518aa1f3dd09987cf9e52393040089d8a2077ced6b0b4",
+      "reviewed": [],
+      "evidence_owners": [],
+      "names": []
+    }
+  ],
+  "runtime": null,
+  "current_longtable": 0,
+  "historical_longtable": []
+}

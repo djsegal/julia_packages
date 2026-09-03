@@ -18,8 +18,8 @@
 <% applied << builds.find { |_, value| value == params[:build] }&.first if params[:build].present? %>
 <% applied << "Declares Julia #{params[:julia_version]} support" if RegistryRelease.runtime?(params[:julia_version]) %>
 <% applied.compact! %>
-<details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 py-3">
-  <summary class="cursor-pointer py-1 text-sm font-semibold">
+<details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 open:pb-3 sm:py-3">
+  <summary class="-mx-4 min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold sm:mx-0 sm:min-h-0 sm:px-0 sm:py-1">
     Filter packages
     <% if applied.any? %>
       <span class="mt-1 block break-words font-normal"><%= applied.join(" · ") %></span>

@@ -1,0 +1,140 @@
+{
+  "catalog": "2db70b0a631c84fc2f7e13d51d01f8083c023c27ee4bc9edc3904a1d1c303645",
+  "origin": "http://127.0.0.1:3795",
+  "revision": "0d9c5e02e704bb4d1222b34f4cc87add68ab230c",
+  "archive_sha256": "2db70b0a631c84fc2f7e13d51d01f8083c023c27ee4bc9edc3904a1d1c303645",
+  "archive_bytes": 46944850,
+  "coverage_sha256": "9afc0b055143b1a90978d8d458c6fd2ff26fdc20ffc4437d7dd43dec4c4d5b64",
+  "registry_generation": "0606bab95d8c0b405e5292b5efd638869c881222fb4b15d6e5f4a4f1311900c6",
+  "shard_sha256": "dea2f489d856c8a360beadf5d5ad636bf117ed90eb303ad68b0c37eab5ba4a4a",
+  "mcp_checks": 158,
+  "mcp_protocol": "2025-11-25",
+  "sdk_version": "1.26.0",
+  "descriptions": 29,
+  "locator_checks": 20,
+  "feeds": {
+    "/changes": {
+      "entries": 40,
+      "atom_sha256": "515c93957c3baf9ac83f670e6fa4d228cbafdb077b22a0562074488693d25fb6"
+    },
+    "/observations": {
+      "entries": 100,
+      "atom_sha256": "312c21170cc54f235386581ce37cc57da7d393f49ce08e55167181e291b9316e"
+    }
+  },
+  "definitions": [
+    {
+      "package": "LinearAlgebra",
+      "query": "LinearAlgebra.mul!",
+      "mode": "qualified",
+      "count": 20,
+      "callee": null
+    },
+    {
+      "package": "LinearAlgebra",
+      "query": "LinearAlgebra.mul!(C::AbstractMatrix, A::AbstractMatrix, B::AbstractMatrix)",
+      "mode": "typed_call",
+      "count": 1,
+      "callee": {
+        "callee": "LinearAlgebra.mul!",
+        "dispatch": "unevaluated"
+      }
+    },
+    {
+      "package": "DataFrames",
+      "query": "DataFrames.groupby",
+      "mode": "qualified",
+      "count": 1,
+      "callee": null
+    },
+    {
+      "package": "DataFrames",
+      "query": "DataFrames.groupby(df::AbstractDataFrame, cols; skipmissing=true)",
+      "mode": "typed_call",
+      "count": 1,
+      "callee": {
+        "callee": "DataFrames.groupby",
+        "dispatch": "unevaluated"
+      }
+    },
+    {
+      "package": "Arrow",
+      "query": "Arrow.Table",
+      "mode": "qualified",
+      "count": 6,
+      "callee": null
+    },
+    {
+      "package": "Arrow",
+      "query": "Arrow.Table(path::String)",
+      "mode": "typed_call",
+      "count": 5,
+      "callee": {
+        "callee": "Arrow.Table",
+        "dispatch": "unevaluated"
+      }
+    },
+    {
+      "package": "ImageMorphology",
+      "query": "ImageMorphology.label_components",
+      "mode": "qualified",
+      "count": 1,
+      "callee": null
+    },
+    {
+      "package": "ImageMorphology",
+      "query": "ImageMorphology.label_components(A::AbstractArray, se)",
+      "mode": "typed_call",
+      "count": 1,
+      "callee": {
+        "callee": "ImageMorphology.label_components",
+        "dispatch": "unevaluated"
+      }
+    },
+    {
+      "package": "ArchGDAL",
+      "query": "ArchGDAL.getgeotransform",
+      "mode": "qualified",
+      "count": 1,
+      "callee": null
+    },
+    {
+      "package": "ArchGDAL",
+      "query": "ArchGDAL.getgeotransform(dataset::AbstractDataset)",
+      "mode": "typed_call",
+      "count": 1,
+      "callee": {
+        "callee": "ArchGDAL.getgeotransform",
+        "dispatch": "unevaluated"
+      }
+    },
+    {
+      "package": "HTTP",
+      "query": "HTTP.Multipart",
+      "mode": "qualified",
+      "count": 2,
+      "callee": null
+    },
+    {
+      "package": "HTTP",
+      "query": "HTTP.Multipart(filename::String, data::IO, contenttype::String)",
+      "mode": "typed_call",
+      "count": 2,
+      "callee": {
+        "callee": "HTTP.Multipart",
+        "dispatch": "unevaluated"
+      }
+    }
+  ],
+  "runtime_checks": 51,
+  "artifact_filters": {
+    "aarch64-apple-darwin": {
+      "status": "declared_entries",
+      "matches": 1
+    },
+    "wasm32-unknown-wasi": {
+      "status": "unknown",
+      "matches": 0
+    }
+  }
+}

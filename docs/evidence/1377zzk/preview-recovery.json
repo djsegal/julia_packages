@@ -1,0 +1,14 @@
+{
+  "first_daily_chart_preview": "05472e38ff869708f54c44ab5b7232de9a88d76b",
+  "revised_candidate": "45d61dafe3925a06f2a9d57d3c9d470038e92c87",
+  "candidate_smoke": "isolated_ready",
+  "candidate_managed_start": "readiness_timeout",
+  "restored_selection": "05472e38ff869708f54c44ab5b7232de9a88d76b",
+  "recovery_listener_pid": 52577,
+  "sampled_wait": "Ruby require in Bootsnap open and read calls",
+  "root_cause": "unproven",
+  "recovery_action": "taskpolicy -B -p 52577",
+  "recovery_observed_at": "2026-12-12T02:03:26+01:00",
+  "recovery_http_status": 200,
+  "verified_retry": "preview-promotion.json"
+}

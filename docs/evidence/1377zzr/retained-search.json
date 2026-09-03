@@ -1,0 +1,810 @@
+{
+  "catalog": "ec475a7cbc64f39ead06e43d15d5edc1f3207c1844daf6a06a346f38b4f1a80c",
+  "replays": [
+    {
+      "suite": "original",
+      "cases": [
+        {
+          "query": "retrieve a JSON response over HTTP and decode it",
+          "kind": "tasks",
+          "top_five": [
+            "JSON",
+            "HTTP",
+            "Bytez",
+            "LongBridge",
+            "EpiDataKit"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "integrate a stiff system of ordinary differential equations",
+          "kind": "tasks",
+          "top_five": [
+            "Sundials",
+            "SeeToDee",
+            "InterpolatedNyquist",
+            "HetaSimulator",
+            "Hestia"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "triangulate points with a constrained Delaunay triangulation",
+          "kind": "tasks",
+          "top_five": [
+            "DelaunayTriangulation",
+            "TriangleMesh",
+            "Asap",
+            "Tessella",
+            "Smesh"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "read geographic raster bands from a GeoTIFF",
+          "kind": "tasks",
+          "top_five": [
+            "Rasters",
+            "GeoArrays",
+            "ItaBOLValidator"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "estimate a density from samples with a kernel",
+          "kind": "tasks",
+          "top_five": [
+            "KernelDensity",
+            "KernelDensityEstimate",
+            "MultilevelMonteCarlo",
+            "KeMontielOleaNesbit2024",
+            "BetaKDE"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "resample an audio waveform to a new sample rate",
+          "kind": "tasks",
+          "top_five": [
+            "SampledSignals",
+            "Detector"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "query Arrow table columns without loading the complete file",
+          "kind": "tasks",
+          "top_five": [
+            "Arrow",
+            "EcologicalKnowledgeGraphs",
+            "MarketTickStreamer",
+            "DashReactgrid",
+            "WendaoArrow"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "track uncertainty by propagating error bars through arithmetic",
+          "kind": "tasks",
+          "top_five": [
+            "Measurements"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "brickwork baglama marzipan cello azurite",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "jutting paper umbrella rucksack cumquat",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "gg3readmeanchorscan121226zzt",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "DelaunayTriangulation.jl",
+          "kind": "names",
+          "top_five": [
+            "DelaunayTriangulation"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "aRrOw.jL",
+          "kind": "names",
+          "top_five": [
+            "Arrow"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "Measurements",
+          "kind": "names",
+          "top_five": [
+            "Measurements"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "DSP.jl",
+          "kind": "names",
+          "top_five": [
+            "DSP",
+            "DSP"
+          ],
+          "expected_hit": true
+        }
+      ]
+    },
+    {
+      "suite": "independent",
+      "cases": [
+        {
+          "query": "read compressed HDF5 arrays written by h5py",
+          "kind": "tasks",
+          "top_five": [
+            "HDF5",
+            "LaserAblation"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "simulate a queue of shared resources with discrete events",
+          "kind": "tasks",
+          "top_five": [
+            "SimJulia",
+            "ConcurrentSim",
+            "QueueLens",
+            "SimEngine"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "join Julia tables when some keys are missing values",
+          "kind": "tasks",
+          "top_five": [
+            "DataFrames",
+            "MultiDimEquations",
+            "PollisCompetitions",
+            "Comrade",
+            "BayesianNetworks"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "estimate a periodic spectrum from irregularly spaced time samples",
+          "kind": "tasks",
+          "top_five": [
+            "LombScargle",
+            "Floquet"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "draw a geographic map with a selectable coordinate reference system",
+          "kind": "tasks",
+          "top_five": [
+            "GeoMakie",
+            "BMOPFTools",
+            "ItaBOLValidator",
+            "BitmapMaps"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "convert units and retain physical dimensions during arithmetic",
+          "kind": "tasks",
+          "top_five": [
+            "Unitful",
+            "Aegis",
+            "FilterGraphAlgorithms",
+            "HybridPlasmaPIC",
+            "LatticeMatrices"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "calculate great-circle distance between latitude longitude points",
+          "kind": "tasks",
+          "top_five": [
+            "Distances",
+            "TCX2Graph",
+            "Navigation",
+            "SphericalGeometry"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "align two audio waveforms with dynamic time warping",
+          "kind": "tasks",
+          "top_five": [
+            "DynamicAxisWarping",
+            "SignalAlignment"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "read Apache Parquet data through the Julia Tables interface",
+          "kind": "tasks",
+          "top_five": [
+            "Parquet2",
+            "ParquetFiles",
+            "AustralianElectricityMarkets",
+            "PyArrow",
+            "WRDSMerger"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "fit a generalized linear model with L1 regularization",
+          "kind": "tasks",
+          "top_five": [
+            "NovaML",
+            "SLOPE",
+            "Knet",
+            "Canapes",
+            "Lasso"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "compute a few eigenvalues of a large sparse matrix",
+          "kind": "tasks",
+          "top_five": [
+            "KrylovKit",
+            "ExactDiagonalizationDemo",
+            "FilteredMatrices",
+            "ChebyshevFiltering",
+            "QCDMeasurements"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "what is a Julia alternative to pandas for tabular data manipulation",
+          "kind": "tasks",
+          "top_five": [
+            "DataFrames"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "saffron reticule cornet blimp travertine",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "read a Parquet table by decoding a violin bow as TLS",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "zjqa-nonpackage-gt3-1212-yyp",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "Parquet2.jl",
+          "kind": "names",
+          "top_five": [
+            "Parquet2"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "Unitful",
+          "kind": "names",
+          "top_five": [
+            "Unitful"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "aRnOlDiMeThOd.Jl",
+          "kind": "names",
+          "top_five": [
+            "ArnoldiMethod"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "DataFrames",
+          "kind": "names",
+          "top_five": [
+            "DataFrames"
+          ],
+          "expected_hit": true
+        }
+      ]
+    },
+    {
+      "suite": "documentation",
+      "cases": [
+        {
+          "query": "slice a chunked compressed Zarr array on disk without reading the whole dataset",
+          "kind": "tasks",
+          "top_five": [
+            "Zarr",
+            "SatelliteGridding"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "load an STL mesh file through the Julia FileIO interface",
+          "kind": "tasks",
+          "top_five": [
+            "PlantGeomPrimitives",
+            "NBodySimulator",
+            "JLD",
+            "MeshCat",
+            "MeshIO"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "compute an analytic signal from a real array using the Hilbert transform",
+          "kind": "tasks",
+          "top_five": [
+            "DSP"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "read polygon coordinates from an ESRI shapefile through GeoInterface",
+          "kind": "tasks",
+          "top_five": [
+            "Shapefile"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "compute a Jacobian using automatic differentiation in reverse mode",
+          "kind": "tasks",
+          "top_five": [
+            "Enzyme",
+            "Lambert",
+            "SparseDiffTools",
+            "SpAutoDiff",
+            "ImplicitAD"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "solve a fixed point problem using Anderson acceleration",
+          "kind": "tasks",
+          "top_five": [
+            "NLsolve",
+            "FixedPointAcceleration",
+            "RiskAdjustedLinearizations",
+            "EpithelialDynamics1D",
+            "Newtrinos"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "save a Julia dictionary with compressed data in a JLD2 file",
+          "kind": "tasks",
+          "top_five": [
+            "JLD2",
+            "TypedJSON",
+            "EnergySystemModeling",
+            "WormWeaver"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "get zero-copy access to columns of a memory-mapped Apache Arrow file",
+          "kind": "tasks",
+          "top_five": [
+            "Arrow"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "read a Zarr dataset with a Hilbert transform to decode each ESRI shapefile",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "save an STL mesh with Anderson acceleration to parse Arrow column metadata",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "pqlxjtdrwx",
+          "kind": "negatives",
+          "top_five": [],
+          "expected_hit": false
+        },
+        {
+          "query": "MeshIO.jl",
+          "kind": "names",
+          "top_five": [
+            "MeshIO"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "Enzyme.jl",
+          "kind": "names",
+          "top_five": [
+            "Enzyme"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "Shapefile.jl",
+          "kind": "names",
+          "top_five": [
+            "Shapefile"
+          ],
+          "expected_hit": true
+        },
+        {
+          "query": "FixedPointAcceleration.jl",
+          "kind": "names",
+          "top_five": [
+            "FixedPointAcceleration"
+          ],
+          "expected_hit": true
+        }
+      ]
+    }
+  ],
+  "exact_machine": [
+    {
+      "query": "FastLapackInterface.jl",
+      "depth": "deep",
+      "sha256": "1e16c9263034c2ae1fd214c96cfc0c2c947e0d3bf07e11661176405086a090cd",
+      "packages": [
+        "FastLapackInterface"
+      ]
+    },
+    {
+      "query": "FastLapackInterface.jl",
+      "depth": "shallow",
+      "sha256": "1e16c9263034c2ae1fd214c96cfc0c2c947e0d3bf07e11661176405086a090cd",
+      "packages": [
+        "FastLapackInterface"
+      ]
+    },
+    {
+      "query": "MPIPreferences.jl",
+      "depth": "deep",
+      "sha256": "c3f62bee52740193ea43f74f50ea6fa5ae043f7e09fc20ff35d2f2dc8c93af46",
+      "packages": [
+        "MPIPreferences"
+      ]
+    },
+    {
+      "query": "MPIPreferences.jl",
+      "depth": "shallow",
+      "sha256": "c3f62bee52740193ea43f74f50ea6fa5ae043f7e09fc20ff35d2f2dc8c93af46",
+      "packages": [
+        "MPIPreferences"
+      ]
+    },
+    {
+      "query": "TriplotBase.jl",
+      "depth": "deep",
+      "sha256": "93020c8d40e7d10d9130d9ed673c39b4f7fba75ae0a7bcbadf0819634e25f201",
+      "packages": [
+        "TriplotBase"
+      ]
+    },
+    {
+      "query": "TriplotBase.jl",
+      "depth": "shallow",
+      "sha256": "93020c8d40e7d10d9130d9ed673c39b4f7fba75ae0a7bcbadf0819634e25f201",
+      "packages": [
+        "TriplotBase"
+      ]
+    },
+    {
+      "query": "LinearAlgebra.norm",
+      "depth": "deep",
+      "sha256": "2ade62c467997ea10267958b7c23d144aa1660fd7f0d832d8c9977fa891a8045",
+      "packages": [
+        "LinearAlgebra",
+        "UnitfulCoordinateSystems",
+        "VectorInterface",
+        "QuantumOptics",
+        "StarAlgebras"
+      ]
+    },
+    {
+      "query": "LinearAlgebra.norm",
+      "depth": "shallow",
+      "sha256": "eba2700438f4fd45c7af3336bf803c37a1d30783d28a5f6fd36012e325ae97fa",
+      "packages": []
+    },
+    {
+      "query": "DataFrames",
+      "depth": "deep",
+      "sha256": "8d10791f43945d0315bef5ca6f14f1e71c499f94be9f898be537e3e86f87f478",
+      "packages": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "DataFrames",
+      "depth": "shallow",
+      "sha256": "8d10791f43945d0315bef5ca6f14f1e71c499f94be9f898be537e3e86f87f478",
+      "packages": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "DataFrames.jl",
+      "depth": "deep",
+      "sha256": "ca520a255213e9538c463cc65e86934e6d06d8aa916b96501a502980a3e0355a",
+      "packages": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "DataFrames.jl",
+      "depth": "shallow",
+      "sha256": "ca520a255213e9538c463cc65e86934e6d06d8aa916b96501a502980a3e0355a",
+      "packages": [
+        "DataFrames"
+      ]
+    },
+    {
+      "query": "Example.jl",
+      "depth": "deep",
+      "sha256": "e7272e0276a7f077fa4e4acc8d8b5e842d95de5854de9b2bc7d873d946fca141",
+      "packages": [
+        "Example",
+        "Example",
+        "Example",
+        "Example",
+        "Example"
+      ]
+    },
+    {
+      "query": "Example.jl",
+      "depth": "shallow",
+      "sha256": "e7272e0276a7f077fa4e4acc8d8b5e842d95de5854de9b2bc7d873d946fca141",
+      "packages": [
+        "Example",
+        "Example",
+        "Example",
+        "Example",
+        "Example"
+      ]
+    }
+  ],
+  "reformulations": [
+    {
+      "target": "TriplotBase",
+      "query": "unstructured triangular contour",
+      "opening": [
+        "TriplotBase",
+        "TriplotRecipes"
+      ],
+      "actual": [
+        "TriplotBase",
+        "TriplotRecipes"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "52739ced193e065d2793996025d5e15b81e53579fc66060a1a6804ce88894b45"
+    },
+    {
+      "target": "TriplotBase",
+      "query": "triangular mesh contour",
+      "opening": [
+        "MeshTools",
+        "TriplotRecipes",
+        "TriplotBase",
+        "stl2sdf",
+        "rtmsim"
+      ],
+      "actual": [
+        "TriplotBase",
+        "MeshTools",
+        "TriplotRecipes",
+        "stl2sdf",
+        "rtmsim"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "7a61c85a81b5ca8bd6fff8fd98678c91d309c13f0aad88f5330cd100aee7365a"
+    },
+    {
+      "target": "TriplotBase",
+      "query": "TriplotBase.tricontour",
+      "opening": [
+        "TriplotBase"
+      ],
+      "actual": [
+        "TriplotBase"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "72841a852f0c0e13b5fd439342d9fddddbe01fcce34b9412945ceb5a5b9e1fd2"
+    },
+    {
+      "target": "MPIPreferences",
+      "query": "system MPI binary",
+      "opening": [
+        "MPI",
+        "EarthBox",
+        "ClimateMachine",
+        "Experimenter",
+        "HDF5"
+      ],
+      "actual": [
+        "MPIPreferences",
+        "MPI",
+        "EarthBox",
+        "ClimateMachine",
+        "Experimenter"
+      ],
+      "opening_hit": false,
+      "live_hit": true,
+      "response_sha256": "dba27dd6cf08ff0a5650b9c9503faad498d26a4158dc2011a44fab5691a3946d"
+    },
+    {
+      "target": "MPIPreferences",
+      "query": "system provided MPI",
+      "opening": [
+        "ADIOS2",
+        "ClimateMachine",
+        "MPI",
+        "HiQGA",
+        "BoundaryLayerDynamics"
+      ],
+      "actual": [
+        "MPIPreferences",
+        "ADIOS2",
+        "ClimateMachine",
+        "MPI",
+        "HiQGA"
+      ],
+      "opening_hit": false,
+      "live_hit": true,
+      "response_sha256": "a14a5fca3c61567dd96976ec50e9536651d3d5348a5750bde10382a3d8664bb0"
+    },
+    {
+      "target": "MPIPreferences",
+      "query": "MPIPreferences.use_system_binary",
+      "opening": [
+        "MPIPreferences"
+      ],
+      "actual": [
+        "MPIPreferences"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "974f7c883016937cdf72c9d11bb0bf955eeb35b0ba532360a9797b89cb231786"
+    },
+    {
+      "target": "FastLapackInterface",
+      "query": "LAPACK QR workspace",
+      "opening": [
+        "TinyEigvals",
+        "DampedLinearSolve",
+        "FastLapackInterface",
+        "SpecializingFactorizations",
+        "Colmat"
+      ],
+      "actual": [
+        "TinyEigvals",
+        "ConicIP",
+        "DampedLinearSolve",
+        "FastLapackInterface",
+        "SpecializingFactorizations"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "4ff4bf1b8f89e6d2fb55436388344b58a0570f4fef29fda2187e376f5067876b"
+    },
+    {
+      "target": "FastLapackInterface",
+      "query": "QR workspace",
+      "opening": [
+        "CoreNNLS",
+        "KalmanFilters",
+        "SpecializingFactorizations",
+        "MultiFloatLinearAlgebra",
+        "FastLapackInterface"
+      ],
+      "actual": [
+        "CoreNNLS",
+        "KalmanFilters",
+        "ShiftedProximalOperators",
+        "SpecializingFactorizations",
+        "MultiFloatLinearAlgebra"
+      ],
+      "opening_hit": true,
+      "live_hit": false,
+      "response_sha256": "0a1f54819898489f343c252e57a22684d2251f6388e059fa718d7056a760fde9"
+    },
+    {
+      "target": "FastLapackInterface",
+      "query": "FastLapackInterface.QRWs",
+      "opening": [
+        "FastLapackInterface"
+      ],
+      "actual": [
+        "FastLapackInterface"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "eaacb5afe92ce4fc2e47150cfccf63240984f7017a7d327248144d61bd0b7d74"
+    },
+    {
+      "target": "AbstractPlutoDingetjes",
+      "query": "Pluto initial value widget",
+      "opening": [
+        "AbstractPlutoDingetjes",
+        "GtkReactive",
+        "GtkObservables",
+        "Bruno",
+        "JolinPluto"
+      ],
+      "actual": [
+        "AbstractPlutoDingetjes",
+        "GtkReactive",
+        "GtkObservables",
+        "Bruno",
+        "JolinPluto"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "13f4023df005d101be14f0f726cec140764c8605257890154540747ec2c2c1b1"
+    },
+    {
+      "target": "AbstractPlutoDingetjes",
+      "query": "widget initial_value",
+      "opening": [
+        "AbstractPlutoDingetjes",
+        "GtkReactive",
+        "GtkObservables",
+        "Bruno",
+        "QuizQuestions"
+      ],
+      "actual": [
+        "AbstractPlutoDingetjes",
+        "GtkReactive",
+        "GtkObservables",
+        "Bruno",
+        "QuizQuestions"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "f6bd2c6306ce019270f4f55b2830f9118ae43e18db253f04d25b5c43b8826358"
+    },
+    {
+      "target": "AbstractPlutoDingetjes",
+      "query": "AbstractPlutoDingetjes.Bonds.initial_value",
+      "opening": [
+        "AbstractPlutoDingetjes",
+        "JolinPluto",
+        "PlutoUI"
+      ],
+      "actual": [
+        "AbstractPlutoDingetjes",
+        "JolinPluto",
+        "PlutoUI"
+      ],
+      "opening_hit": true,
+      "live_hit": true,
+      "response_sha256": "8dea3d877bde3b6501e76f2e0f5a8c1bc81a774c7ee00917e113c3a83e53c042"
+    }
+  ]
+}

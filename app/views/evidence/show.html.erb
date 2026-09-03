@@ -1,6 +1,6 @@
-<% content_for :page_title, "Pinned release evidence" %>
+<% content_for :page_title, @passage.source_only? ? "Pinned publisher source" : "Pinned release evidence" %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-  <%= link_to "Search release evidence", evidence_index_path(**evidence_navigation_params), class: "text-indigo-700 underline" %>
+  <%= link_to "Search package evidence", evidence_index_path(**evidence_navigation_params), class: "text-indigo-700 underline" %>
   <h1 class="my-4 text-3xl font-semibold text-gray-900"><%= @passage.locator["name"] %> <%= @passage.locator["version"] %></h1>
   <% if @passage.deprecation_source? %>
     <p class="mb-3 text-sm text-gray-700">Declaration in a deprecation file.</p>

@@ -36,6 +36,8 @@ Rails.application.routes.draw do
 
   get "p/:package_slug/correction", to: "suggestions#new", as: :package_correction
   get "p/xmlstructtools", to: "packages#xml_workspace"
+  get "history", to: "packages#history", as: :package_history_index, format: false
+  get "history/:name", to: "packages#history", as: :package_history, constraints: { name: /[^\/]+/ }, format: false
   resources :suggestions, only: [:index, :create]
   resources :analytics, only: [:index]
 

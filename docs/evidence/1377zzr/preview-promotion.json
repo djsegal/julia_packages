@@ -1,0 +1,85 @@
+{
+  "checked_at": "2026-12-12T05:26:43.982262+00:00",
+  "locks": [
+    "maintenance/refresh-acquisition.lock",
+    "build-census/census.lock",
+    "maintenance/refresh.lock"
+  ],
+  "previous": "34b4f9b070579c55fd0b5bbfaf11739b0b74a523",
+  "candidate": "a05deda92f233d9db9b5cf5c5cfb95473d60bc9a",
+  "sandia_free_bytes": 332381712384,
+  "julia_count": 0,
+  "immutable_reads_seconds": 0.037,
+  "before": {
+    "listener": "36753",
+    "catalog": "ec475a7cbc64f39ead06e43d15d5edc1f3207c1844daf6a06a346f38b4f1a80c",
+    "coverage_sha256": "fb2bc046a0f737e244a9f7fa0bae9c304986f6cddbc19b211686dd0399d3f05f",
+    "passage_sha256": "7bf2116bdf80faa40ebe501fe9ae91ab0e410c5c14df8074cf145d52a96a83da",
+    "assets": {
+      "tailwind-a9d9b8ce3a58aba63563164579421cd6a4be9cf665336e063dbebcc90a61eb8e.css": "f04a96082a4879d9bcd02dc4b412777f12a38c89237986b9011d54a7664059f8",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "probes": [
+    {
+      "seconds": 0.0,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.261,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.515,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.773,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.026,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.278,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.533,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.786,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 2.037,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 2.292,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 2.546,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 3.826,
+      "result": "ready"
+    }
+  ],
+  "result": "promoted",
+  "live": {
+    "listener": "55447",
+    "catalog": "ec475a7cbc64f39ead06e43d15d5edc1f3207c1844daf6a06a346f38b4f1a80c",
+    "coverage_sha256": "fb2bc046a0f737e244a9f7fa0bae9c304986f6cddbc19b211686dd0399d3f05f",
+    "passage_sha256": "7bf2116bdf80faa40ebe501fe9ae91ab0e410c5c14df8074cf145d52a96a83da",
+    "assets": {
+      "tailwind-07607f131561aba180062841111bc3bc9355c5573b35a54c7c61d2c82f375220.css": "86ae2bb9f64d2333c8f2a68abd8c66ae3779dab21d593730e5e68a5b445d9651",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "elapsed_seconds": 5.018
+}

@@ -68,13 +68,19 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       { "title" => "Publisher reference", "url" => "https://example.org/project",
         "kind" => "project", "evidence" => "Declared by the publisher" },
       { "title" => "Community thread", "url" => "https://example.org/thread",
-        "kind" => "discussion", "evidence" => { "accepted_answer" => true, "note" => "Tested by the author" } }
+        "kind" => "discussion", "evidence" => { "accepted_answer" => true, "note" => "Tested by the author" } },
+      { "title" => "Distribution 1.0", "url" => "https://example.org/releases/1.0", "kind" => "CRAN",
+        "scope" => "external_distribution_declaration", "date" => "2026-12-11",
+        "evidence" => { "declaration" => "R test environment declaration",
+                        "source" => "https://example.org/source/1.0.tar.gz", "path" => "tests/Project.toml" } }
     ]
     package.update!(catalog_metadata: { "community_links" => links })
 
     get "/p/#{package.slug}"
     assert_response :ok
-    assert_select "section[aria-labelledby='community-links'] a", count: 2
+    assert_select "section[aria-labelledby='community-links'] a", count: 4
+    assert_select "section[aria-labelledby='community-links'] a[href='https://example.org/source/1.0.tar.gz']", "Source declaration"
+    assert_select "section[aria-labelledby='community-links'] code", "tests/Project.toml"
     assert_select "section[aria-labelledby='community-links'] p", "Accepted community answer · Tested by the author"
 
     get "/api/v1/packages/#{package.uuid}"
@@ -364,6 +370,19 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     package.update!(catalog_metadata: { "stdlib" => { "julia_version" => "1.13.5", "documentation" => base, "symbols" => symbols } })
     get "/api/v1/search", params: { search: "Example.Adjust!" }
     assert_equal "#{base}#Example.Adjust!", response.parsed_body.dig("packages", 0, "match_evidence", "source")
+    full = response.parsed_body
+    assert_equal symbols, full.dig("packages", 0, "stdlib", "symbols")
+    full.fetch("packages").first.fetch("stdlib").delete("symbols")
+    get "/api/v1/search", params: { search: "Example.Adjust!", summary: "compact" }
+    assert_equal full, response.parsed_body
+    get "/api/v1/packages", params: { registration: "stdlib" }
+    full = response.parsed_body
+    assert_equal symbols, full.dig("packages", 0, "stdlib", "symbols")
+    full.fetch("packages").first.fetch("stdlib").delete("symbols")
+    get "/api/v1/packages", params: { registration: "stdlib", summary: "compact" }
+    assert_equal full, response.parsed_body
+    get "/api/v1/packages/#{package.uuid}", params: { summary: "compact" }
+    assert_equal symbols, response.parsed_body.dig("stdlib", "symbols")
     get "/api/v1/evidence", params: { search: anchor, scope: "documentation", version: "1.13.5" }
     assert_equal [source], response.parsed_body.fetch("passages").pluck("url")
     get "/api/v1/evidence", params: { search: anchor, scope: "definitions" }
@@ -882,6 +901,38 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_select ".markdown-body a[href]", 0
     assert_select ".markdown-body img", 0
     assert_includes response.body, "Example diagram"
+  end
+
+  test "namespaces imported README headings and preserves ordinary references" do
+    package = packages(:one)
+    revision = "a" * 40
+    repository = "https://github.com/example/Example.jl"
+    package.update!(repository_url: repository)
+    package.readme.update!(source_url: "#{repository}/blob/#{revision}/README.md", html: <<~HTML)
+      <a id="readme" name="install" href="#install">Installation</a>
+      <div class="markdown-heading"><h1>Read me</h1><a class="anchor" id="user-content-readme" aria-label="Permalink: Read me" href="#readme"><svg></svg></a></div>
+      <h3 id="typing"><a href="#typing">Typing</a></h3>
+      <div class="markdown-heading"><h3>Repeated heading</h3><a class="anchor" href="#typing"></a></div>
+      <h3 id="démo">Démo</h3><a href="#d%C3%A9mo">Unicode target</a>
+      <ul><li><a href="#readme">Contents</a></li><li><a href="docs/start.md#intro">Reference</a></li></ul>
+      <p>Excerpt <a href="https://example.com/manual#intro">Manual</a> <a href="javascript:alert(1)">Unsafe</a>.</p>
+    HTML
+
+    get "/p/example"
+    assert_response :success
+    assert_select "#readme", 1
+    assert_select ".markdown-body a[name]", 0
+    assert_select "h1", 1
+    assert_select ".markdown-body h3#package-readme-readme", "Read me"
+    assert_select ".markdown-body h4#package-readme-typing", 1
+    assert_select ".markdown-body a[href='#package-readme-typing']", "Typing"
+    assert_select ".markdown-body a[href='#package-readme-d%C3%A9mo']", "Unicode target"
+    assert_select ".markdown-body a[href='#package-readme-readme']", "Contents"
+    assert_select ".markdown-body a[href='#install']", "Installation"
+    assert_select ".markdown-body a[href='#{repository}/blob/#{revision}/docs/start.md#intro']", "Reference"
+    assert_select ".markdown-body a[href='https://example.com/manual#intro']", "Manual"
+    assert_select ".markdown-body a[href^='javascript:'], .markdown-body a.anchor", 0
+    assert_includes response.body, "Excerpt"
   end
 
   test "keeps source recipes tied to the selected package and origin" do

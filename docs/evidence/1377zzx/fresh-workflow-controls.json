@@ -1,0 +1,114 @@
+{
+  "records": [
+    {
+      "name": "JSON3",
+      "uuid": "0f8b85d8-7281-11e9-16c2-39a750bddbf1",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.14.4",
+      "tree": "34a52631602d7233eb1dca1a358ae82b656f9f2a",
+      "path": "docs/src/index.md",
+      "blob": "d46e512f4e768e8760b04ade48c64cdeea293bd7",
+      "query": "Turn a read-only parsed JSON object into a recursively mutable dictionary without changing the existing view.",
+      "lines": [
+        122,
+        128
+      ],
+      "qualifier": "Recursive copy covers nested objects and arrays."
+    },
+    {
+      "name": "SafeTestsets",
+      "uuid": "1bc83da4-3b8d-516f-aca4-4fe02f6d838f",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.1.0",
+      "tree": "81ec49d645af090901120a1542e67ecbbe044db3",
+      "path": "README.md",
+      "blob": "ffcbc07e6920ebfc6fff17e5b355bdce5a65105e",
+      "query": "Give a Julia test suite its own generated module so helper names do not collide between test sets.",
+      "lines": [
+        6,
+        18
+      ],
+      "qualifier": "Unnamed use generates a fresh module. A caller can name the module explicitly."
+    },
+    {
+      "name": "SimpleWeightedGraphs",
+      "uuid": "47aef6b3-ad0c-573a-a1e2-d07658019622",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.7.0",
+      "tree": "22d9be07caa35a2006a44da7bce5c7f2ce17a14c",
+      "path": "docs/src/index.md",
+      "blob": "8bc02494cb2454842ecd6587b25539ad754ba6c4",
+      "query": "Construct a sparse weighted graph from lists of edge endpoints and weights rather than adding edges one at a time.",
+      "lines": [
+        17,
+        21
+      ],
+      "qualifier": "Batch construction avoids inefficient iterative changes. Zero-weight edges are discarded by add_edge!."
+    },
+    {
+      "name": "FFTViews",
+      "uuid": "4f61f5a4-77b1-5117-aa51-3ab5ef4ef0cd",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.3.2",
+      "tree": "cbdf14d1e8c7c8aacbe8b19862e0179fd08321c2",
+      "path": "README.md",
+      "blob": "9b89bdd1eebf47f4cdf03a1b6015f6103f66d72b",
+      "query": "Give an array periodic indexing and shift every axis down by one when viewing a Fourier transform.",
+      "lines": [
+        6,
+        10
+      ],
+      "qualifier": "The view wraps indices periodically and shifts them down by one."
+    },
+    {
+      "name": "NCDatasets",
+      "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.14.16",
+      "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+      "path": "docs/src/index.md",
+      "blob": "dec2f95ec0e7498eff09ac9442110019c2cacbf4",
+      "query": "Read raw NetCDF values without applying scale factor, offset, fill value or time unit attributes.",
+      "lines": [
+        115,
+        120
+      ],
+      "qualifier": "Use the raw variable accessor to bypass the listed transformations."
+    },
+    {
+      "name": "OrderedCollections",
+      "uuid": "bac558e1-5e72-5ebc-8fee-abe8a469f55d",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "2.0.3",
+      "tree": "b079a6affebde167dad8ffe0d670b53917fbcb68",
+      "path": "docs/src/index.md",
+      "blob": "78b8cd50aa95f9cf7de750169f90975fef110912",
+      "query": "Iterate through keys in their insertion order in a dictionary without sorting the keys.",
+      "lines": [
+        38,
+        56
+      ],
+      "qualifier": "Dictionary order is insertion order. It is not sorted key order."
+    },
+    {
+      "name": "ArgParse",
+      "uuid": "c7e460c6-2fb9-53a9-8c5b-16f535851c63",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.2.0",
+      "tree": "22cf435ac22956a7b45b0168abbc871176e7eecc",
+      "path": "docs/src/index.md",
+      "blob": "34633d32a864982ac83d8457e434186d6437884f",
+      "query": "Configure a shell command option that accepts an integer and uses zero if the caller omits it.",
+      "lines": [
+        41,
+        63
+      ],
+      "qualifier": "The documented option requests Int or a convertible value and supplies zero as default."
+    }
+  ],
+  "unsupported": [
+    "Build a SimpleWeightedGraph with add_edge! that preserves an exactly zero-weight edge in the sparse structure.",
+    "Modify a read-only JSON3 Object in place without copying it or writing to the backing source.",
+    "Read raw NetCDF values without applying scale factor and simultaneously apply that scale factor to the same returned values."
+  ]
+}

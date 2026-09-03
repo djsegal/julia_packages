@@ -1,0 +1,90 @@
+{
+  "checked_at": "2026-12-12T08:51:04.556826+00:00",
+  "locks": [
+    "maintenance/refresh-acquisition.lock",
+    "build-census/census.lock",
+    "maintenance/refresh.lock"
+  ],
+  "previous": "0d9c5e02e704bb4d1222b34f4cc87add68ab230c",
+  "candidate": "79e94dcf3b3595022213d645fde3fea0001f4d8b",
+  "sandia_free_bytes": 309112492032,
+  "julia_count": 0,
+  "immutable_reads_seconds": 0.003,
+  "before": {
+    "listener": "21965",
+    "catalog": "125fc9e05670a6d9ed394886d7cb94a954df1ff774c49f00a61ec48745abd07b",
+    "registry_generation": "0606bab95d8c0b405e5292b5efd638869c881222fb4b15d6e5f4a4f1311900c6",
+    "coverage_sha256": "2e28657043f27c6497c72b3a95fba48a711283b2550667305fbbee3a51ea8e94",
+    "passage_sha256": "20dac7b0432f7776f3f9d655e31377949cb75090e3ff67b65db229c5b0b7b782",
+    "assets": {
+      "tailwind-f8f6ed2f1ddda7fcb9c5560a3570b27eaefda962ef7917cea12ddd3ddae8318a.css": "dc273a9e11c6ffacfa38c5634c6686ce8e8c3ccc4075afec2d4652b582b31e12",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "isolated": {
+    "listener": "29840",
+    "catalog": "125fc9e05670a6d9ed394886d7cb94a954df1ff774c49f00a61ec48745abd07b",
+    "registry_generation": "0606bab95d8c0b405e5292b5efd638869c881222fb4b15d6e5f4a4f1311900c6",
+    "coverage_sha256": "2e28657043f27c6497c72b3a95fba48a711283b2550667305fbbee3a51ea8e94",
+    "passage_sha256": "20dac7b0432f7776f3f9d655e31377949cb75090e3ff67b65db229c5b0b7b782",
+    "assets": {
+      "tailwind-5cd4c5f1583772c4d8c590c5399848abaf1aa02d674a2a75be457c5aeac09563.css": "4fad47657ed1e7f0befc1643abb0809f07d9e45b136c677fa40844354dc46d22",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "probes": [
+    {
+      "seconds": 0.0,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.261,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.511,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 0.765,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.018,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.27,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.524,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 1.784,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 2.039,
+      "result": "<urlopen error [Errno 61] Connection refused>"
+    },
+    {
+      "seconds": 3.288,
+      "result": "ready"
+    }
+  ],
+  "result": "promoted",
+  "live": {
+    "listener": "31106",
+    "catalog": "125fc9e05670a6d9ed394886d7cb94a954df1ff774c49f00a61ec48745abd07b",
+    "registry_generation": "0606bab95d8c0b405e5292b5efd638869c881222fb4b15d6e5f4a4f1311900c6",
+    "coverage_sha256": "2e28657043f27c6497c72b3a95fba48a711283b2550667305fbbee3a51ea8e94",
+    "passage_sha256": "20dac7b0432f7776f3f9d655e31377949cb75090e3ff67b65db229c5b0b7b782",
+    "assets": {
+      "tailwind-5cd4c5f1583772c4d8c590c5399848abaf1aa02d674a2a75be457c5aeac09563.css": "4fad47657ed1e7f0befc1643abb0809f07d9e45b136c677fa40844354dc46d22",
+      "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+    }
+  },
+  "elapsed_seconds": 4.689
+}

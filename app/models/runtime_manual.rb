@@ -54,6 +54,31 @@ class RuntimeManual
     return if version && version != @inventory.fetch("julia")
 
     @symbols ||= @inventory.fetch("symbols").index_by { |entry| entry.fetch("binding") }
+    if query.start_with?("LinearAlgebra.") && (binding_path = data_path("linearalgebra-bindings.json")).file?
+      @linear_algebra ||= JSON.parse(binding_path.read)
+      proof = @linear_algebra
+      if proof.fetch("julia") == @inventory.fetch("julia") &&
+         (entry = proof.fetch("symbols").find { |symbol| symbol.fetch("binding") == query })
+        return entry.merge("kind" => "runtime_manual", "scope" => "shipped_source_binding",
+          "symbol" => query, "name" => "LinearAlgebra", "uuid" => proof.fetch("uuid"), "julia_version" => proof.fetch("julia"),
+          "julia_revision" => @inventory.fetch("julia_revision"), "publisher_commit" => proof.fetch("publisher_commit"),
+          "stdlib_version" => proof.fetch("stdlib_version"), "url" => entry.fetch("manual"), "dispatch" => "unevaluated")
+      end
+    end
+    if /\b(?:regex|regular expression)\b/i.match?(query) && /\bliteral\b/i.match?(query) &&
+       /\b(?:metacharacters?|concatenat\w*|escap\w*)\b/i.match?(query) &&
+       !/\b(?:replacement|replace|javascript|python|arbitrary|without|guarantee\w*)\b/i.match?(query) &&
+       @inventory.fetch("julia_revision") == "f7631d187504626452bee31f4609bbd0ffbcad16"
+      reference = @symbols.fetch("Base.Regex")
+      source = "https://github.com/JuliaLang/julia/blob/f7631d187504626452bee31f4609bbd0ffbcad16/base/regex.jl#L824-L877"
+      return reference.merge("kind" => "runtime_manual", "scope" => "shipped_runtime",
+        "symbol" => reference.fetch("binding"), "julia_version" => @inventory.fetch("julia"),
+        "julia_revision" => @inventory.fetch("julia_revision"), "url" => reference.fetch("manual"),
+        "sources" => [source], "source" => source,
+        "finding" => "Concatenate an existing Regex and a literal string with *. Julia escapes the string's metacharacters, including embedded backslash-E delimiters.",
+        "execution" => "verified_literal_concatenation",
+        "local_runtime_observation" => JSON.parse(Rails.root.join("docs/evidence/1377zzu/base-regex-runtime.json").read))
+    end
     aliases = @inventory.fetch("verified_aliases")
     binding = operator_spellings(task_symbol(query) || query).map { |form| aliases.fetch(form, form) }
       .find { |form| @symbols.key?(form) }

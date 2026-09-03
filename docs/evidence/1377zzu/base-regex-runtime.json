@@ -1,0 +1,32 @@
+{
+  "profile_sha256": "b99918779386c1e6d41ef13b5067df56593840c9c514ac70fffca8743a91302f",
+  "test_sha256": "24979985a520e779359dd807f053ebea71cf2b27ee1e3c67db89297099223c86",
+  "local_arch": "arm64 macOS",
+  "scope": "fenced Base functionality on two official binary releases",
+  "runtimes": {
+    "1.10.14": {
+      "status": "verified",
+      "wall_seconds": 2.104,
+      "julia_launcher_sha256": "0f3286f7b8b40f1a02d5c126aa8116d5843e9c6cf298e59b1880134351336d8c",
+      "base_source_sha256": "3541b528d21878001cafb3cd99055165d29db0ea7fbe183ea7991d7a4fbb29f7",
+      "lines": [
+        774,
+        821
+      ],
+      "assertions": 9
+    },
+    "1.13.5": {
+      "status": "verified",
+      "wall_seconds": 5.235,
+      "julia_launcher_sha256": "b7196c226db60da5c33404a360f01fda8a55c7faee97c7c7ded29a3b0070b1f9",
+      "base_source_sha256": "889a71e3c61f9c72c3274260c307641e63a8725f75759f6874739df756f1164a",
+      "lines": [
+        829,
+        876
+      ],
+      "assertions": 9
+    }
+  },
+  "observed_at": "2026-12-12T06:06:08.443148+00:00",
+  "receipt_sha256": "8de044e663fc03d3b9480fd1412521b2317ef6ac15d308d522afced8bc9705c8"
+}

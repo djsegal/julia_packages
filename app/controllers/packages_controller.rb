@@ -19,11 +19,15 @@ class PackagesController < ApplicationController
 
     set_packages package_scope
 
+    history_filters = package_navigation_params.except("search", "s", "depth", "view", "sort", "order", "registration")
+    if request.format.html? && history_filters.empty? && registration_filter.in?([nil, "legacy"]) && browse_page == 1
+      @legacy_matches = LegacyRegistry.lookup(package_query).reject { |entry| entry["native_slug"] }
+    end
     is_single_search = !request.format.json?
     is_single_search &&= @packages.length == 1
     is_single_search &&= ["UUID match", "Exact name", "Package permalink"].include?(@packages.first.try(:search_reason))
 
-    redirect_to @packages.first if is_single_search
+    redirect_to @packages.first if is_single_search && @legacy_matches.blank?
   end
 
   # GET /packages/1
@@ -32,8 +36,20 @@ class PackagesController < ApplicationController
     if @alias_requested
       redirect_to pkg_path(@package, format: params[:format], params: request.query_parameters),
                   status: :moved_permanently
-    elsif request.format.html?
-      @package_feeds = PackageFeeds.read(catalog_receipt["catalog_sha256"], @package.uuid)
+    elsif !request.format.json?
+      @package_feeds = PackageFeeds.read(catalog_receipt["catalog_sha256"], @package.uuid) if request.format.html?
+      migrations = @package.catalog_metadata.fetch("source_history", []).select { |entry| entry["kind"] == "publisher_package_migration" }
+      @related_packages = Package.where(uuid: migrations.pluck("related_uuid")).index_by(&:uuid) if migrations.any?
+    end
+  end
+
+  def history
+    if params[:name]
+      @legacy_entries = LegacyRegistry.lookup(params[:name]).presence
+      return head :not_found unless @legacy_entries
+    else
+      @history_query = params[:q].to_s.strip.first(100)
+      @history_matches = LegacyRegistry.browse(@history_query)
     end
   end
 
@@ -105,13 +121,25 @@ class PackagesController < ApplicationController
         return render plain: message, status: :gone
       end
 
+      if record.nil? && (request.format.html? || params[:format].to_s.downcase == "jl")
+        @legacy_entries = LegacyRegistry.lookup(params[:id]).select { |entry| entry["module"] && !entry["native_slug"] }.presence
+        return render :history, formats: [:html] if @legacy_entries
+      end
+
       @alias_requested = record&.canonical_package_id.present?
       @package = record&.canonical_package || record || Package.friendly.find(params[:id].downcase.delete_suffix(".jl"))
-    if @package.uuid.nil? && (archive = LEGACY_ARCHIVES[@package.slug])
-      normalize = ->(url) { url.to_s.downcase.delete_suffix("/").delete_suffix(".git") }
-      origin = @package.repository_url.presence || @package.github_url
-      @legacy_archive = archive if normalize.call(archive["repository"]) == normalize.call(origin)
-    end
+      if @package.uuid.nil?
+        origin = @package.repository_url.presence || @package.github_url
+        archive = LEGACY_ARCHIVES[@package.slug]
+        @legacy_archive = archive if archive && LegacyRegistry.same_origin?(archive["repository"], origin)
+        @legacy_registration = LegacyRegistry.lookup(@package.name).find do |entry|
+          if entry["native_slug"]
+            LegacyRegistry.native_record?(entry, @package)
+          else
+            entry["module"] && LegacyRegistry.same_origin?(entry.fetch("repository"), origin)
+          end
+        end
+      end
     end
 
     # Only allow a list of trusted parameters through.

@@ -1,0 +1,1530 @@
+{
+  "catalog": "1ba2726dc76d9fe47f678e1817a41582e409b4e95c3ce44d27fcef7a87f9e0cc",
+  "controls_sha256": "4d398eab2bf780d12a88f299b65ca387e5d54612f082943a43f4a2e7574d1c3f",
+  "records": [
+    {
+      "depth": "shallow",
+      "elapsed_ms": 66.637,
+      "expected": [
+        "HDF5"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "read compressed HDF5 arrays written by h5py",
+      "receipt_sha256": "5dedf1088a6a2518d19631d157f420ee267949f963b84c0e37a90a96a29f99e5",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 74.505,
+      "expected": [
+        "HDF5"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "read compressed HDF5 arrays written by h5py",
+      "receipt_sha256": "8e2928ef5117a844d576ec1fca265bdd36680a4d320a2198604b6d95e41b69f9",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "b565f8f9a656dad79857a937c1a5070ed6a9bc2b",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "To read a multidimensional array into the original shape from an HDF5 file written by Python (`numpy` and `h5py`) or C/C++/Objective-C, simply reverse the dimensions. For example, one may add the following line after reading the dataset `dset`:",
+            "first_line": 621,
+            "kind": "paragraph",
+            "last_line": 621,
+            "name": "HDF5",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "465f8b0a3b69935108355162fd35ece5d879e6334a6dd473f9cd11c0b27adbb5",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+            "url": "/evidence/08062cc6bf91e88954216792095cd603b4347a6e136d52401877b923c0d98c0f",
+            "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+            "version": "0.17.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "HDF5",
+          "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "LaserAblation",
+          "uuid": "1281dc0e-1014-4e55-b941-8670148a693c"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 83.64,
+      "expected": [
+        "ConcurrentSim",
+        "SimJulia",
+        "DiscreteEvents"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "simulate a queue of shared resources with discrete events",
+      "receipt_sha256": "e0706ea369ceaaec6bc870380e83de6046472e6687841481164b200cd0d5b35c",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 75.334,
+      "expected": [
+        "ConcurrentSim",
+        "SimJulia",
+        "DiscreteEvents"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "simulate a queue of shared resources with discrete events",
+      "receipt_sha256": "2cfde4953bf14d9fccdf5b6780786dc7634ee014cb5f004af8b5a5853249665f",
+      "result_count": 4,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "07e825c8c72b998cc8080eb5426f3f064ad658d6",
+            "commit": "ffbcd5d832a1bde0ef9156585b81634b84ae9ea9",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "SimJulia is a discrete-event process-oriented simulation framework written in [Julia](http://julialang.org/) inspired by the Python library [SimPy](https://simpy.readthedocs.io/). Its process dispatcher is based on semi-coroutines scheduling as implemented in [ResumableFunctions](https://github.com/BenLauwens/ResumableFunctions.jl.git). A `Process` in SimJulia is defined by a `@resumable function` yielding `Events`. SimJulia provides three types of shared resources to model limited capacity congestion points: `Resources`, `Containers` and `Stores`. The API is modeled after the SimPy API but some specific Julia semantics are used.",
+            "first_line": 3,
+            "kind": "paragraph",
+            "last_line": 3,
+            "name": "SimJulia",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "03f7098cc3e9387fc48f5627f4460716884c89f3bec6f4d8544dc1ce1ee4c8e6",
+            "source": "https://github.com/JuliaDynamics/ConcurrentSim.jl/blob/ffbcd5d832a1bde0ef9156585b81634b84ae9ea9/docs/src/index.md#L3-L3",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "ee1b863b5c9913ba40df8cd3bd7bb58837fb24c2",
+            "url": "/evidence/3af8efafa36a05c18d21aa66be8f14304c1266faf187b18008c885560cb2ad99",
+            "uuid": "428bdadb-6287-5aa5-874b-9969638295fd",
+            "version": "0.8.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SimJulia",
+          "uuid": "428bdadb-6287-5aa5-874b-9969638295fd"
+        },
+        {
+          "match_evidence": {
+            "blob": "4a3aa6980ba2c258573e2e071a06fb8553d60e11",
+            "commit": "b70eba35e1bcfaa1e6260566749a34d5e2d44d4a",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "ConcurrentSim is a discrete-event process-oriented simulation framework written in [Julia](http://julialang.org/) inspired by the Python library [SimPy](https://simpy.readthedocs.io/). Its process dispatcher is based on semi-coroutines scheduling as implemented in [ResumableFunctions](https://github.com/JuliaDynamics/ResumableFunctions.jl) or [ResumableFunctions](https://github.com/JuliaDynamics/ResumableFunctions.jl.git). A `Process` in ConcurrentSim is defined by a `@resumable function` yielding `Events`. ConcurrentSim provides three types of shared resources to model limited capacity congestion points: `Resources`, `Containers` and `Stores`. The API is modeled after the SimPy API but some specific Julia semantics are used.",
+            "first_line": 3,
+            "kind": "paragraph",
+            "last_line": 3,
+            "name": "ConcurrentSim",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "7ad0d49e7f96fb0f9ec31d79052adc3a1a92f6b85728a0e0267eb359c63f3389",
+            "source": "https://github.com/JuliaDynamics/ConcurrentSim.jl/blob/b70eba35e1bcfaa1e6260566749a34d5e2d44d4a/docs/src/index.md#L3-L3",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "f0bc6b2b4a996c4dfef4cd957949c65bf24c0f98",
+            "url": "/evidence/ef56c2f583ecd648778b1ec28e26fd9e33271cd688414202667340828b4dc39e",
+            "uuid": "6ed1e86c-fcaf-46a9-97e0-2b26a2cdb499",
+            "version": "1.5.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "ConcurrentSim",
+          "uuid": "6ed1e86c-fcaf-46a9-97e0-2b26a2cdb499"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "QueueLens",
+          "uuid": "6336d9bf-21b5-466e-b10f-159fba371af7"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "SimEngine",
+          "uuid": "9681f46a-d817-493a-985d-eacc0f5ae092"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 62.418,
+      "expected": [
+        "DataFrames",
+        "InMemoryDatasets",
+        "IndexedTables",
+        "FlexiJoins"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "join Julia tables when some keys are missing values",
+      "receipt_sha256": "879f00854f66c58e39e0d0435ba42d8d23b2bdd417df7986bca96a89fa7f620d",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 117.5,
+      "expected": [
+        "DataFrames",
+        "InMemoryDatasets",
+        "IndexedTables",
+        "FlexiJoins"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "join Julia tables when some keys are missing values",
+      "receipt_sha256": "5feb33dbafea187d0be53993669666b4c60fd7d147ce20bc1715423e6cf5fd5b",
+      "result_count": 20,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "0916b057ea6f69a5e1db4b7f7c567e7969af691a",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "you get an error:\n\n```jldoctest joins\njulia> df1 = DataFrame(id=[1, missing, 3], a=1:3)\n3\u00d72 DataFrame\n Row \u2502 id       a\n     \u2502 Int64?   Int64\n\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   1 \u2502       1      1\n   2 \u2502 missing      2\n   3 \u2502       3      3\n\njulia> df2 = DataFrame(id=[1, 2, missing], b=1:3)\n3\u00d72 DataFrame\n Row \u2502 id       b\n     \u2502 Int64?   Int64\n\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n   1 \u2502       1      1\n   2 \u2502       2      2\n   3 \u2502 missing      3\n\njulia> innerjoin(df1, df2, on=:id)\nERROR: ArgumentError: Missing values in key columns are not allowed when matchmissing == :error. `missing` found in column :id in left data frame.\n```\n\nIf you would prefer `missing` values to be treated as equal pass\nthe `matchmissing=:equal` keyword argument:\n\n```jldoctest joins",
+            "first_line": 320,
+            "kind": "paragraph",
+            "last_line": 348,
+            "name": "DataFrames",
+            "path": "docs/src/man/joins.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "10736207802137b5fcaaef8d802968d58b8fc7da5bd436bc0f3d739616d180cf",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "fd798b61b03b15dda0715aac807885397e6ded88",
+            "url": "/evidence/0c2006fd4921727d43c405c143f50c978acd2479f6948ebe10aecd99ad8a650e",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "version": "1.8.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        },
+        {
+          "match_evidence": {
+            "blob": "c8fcc5cb761a6a98d926d982e9aed8f6dab49327",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    getSafe(idxtable,indices,missingValue=missing)\n\nReturn the value stored in a NDSParse table or missingValue if the specified keys are not present.\n\n# Arguments\n* `idxtable`: The NDSParse table to lookup\n* `indices`: A tuple with the indices to use (`:` is supported)\n* `missingValue`: The value to return if the specified keys are not found\n\n# Examples\n```julia\njulia> volBlackForest2014  = getSafe(forestVolumes,(\"BlackForest\",2014),0.0)\n```\n\"\"\"",
+            "first_line": 339,
+            "kind": "paragraph",
+            "last_line": 352,
+            "name": "MultiDimEquations",
+            "path": "src/MultiDimEquations.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a519795106a19a606ebb68626e86781b041a2f717b6a232aaeacbeb0abaac2fa",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "getSafe",
+            "tree": "4832c1b0764c05ed69140835148f27763d89af73",
+            "url": "/evidence/18773700889cb096e1493f555983e5a3b7d1c4ffe4bc6f9e1736601054f6b817",
+            "uuid": "a3219271-55cc-59b6-9a1f-6f3111928ce1",
+            "version": "2.1.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "MultiDimEquations",
+          "uuid": "a3219271-55cc-59b6-9a1f-6f3111928ce1"
+        },
+        {
+          "match_evidence": {
+            "blob": "5acc489e77be562587519656bcca5e6a49dc0f6e",
+            "commit": null,
+            "deprecation_source": false,
+            "end_byte": 1041,
+            "evidence_role": "documentation",
+            "excerpt": "(that of a Hybrid model names the methods it combines); the header of `models.toml` lists both. `julia_package` says where a model is in Julia: the registered package that has its estimator, in Julia or bound to the compiled library the original runs, or ModelZoo for a model of [ModelZoo.jl](https://github.com/Trumpingtons/ModelZoo.jl); `julia_checked` whether that package, run on the benchmark's splits, gives the published scores. The database checks each value against its vocabulary and each foreign key. The view `model_comparisons` joins each score to its model and dataset. `load_table(name)` reads one of the five tables or the view.",
+            "first_line": 35,
+            "kind": "paragraph",
+            "last_line": 35,
+            "name": "PollisCompetitions",
+            "path": "README.md",
+            "registry": "68d3bf32-3939-4443-afe9-589f30d371f7",
+            "sha256": "80c19b839675d30b5d0119b301d9583c6af096743b12152b2221369603498b54",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "start_byte": 397,
+            "symbol": null,
+            "tree": "4a10fb3a9100e735aa8b1ccab85370738dc74441",
+            "url": "/evidence/ca927d846abfde6c17ca1b41845def83f779a710f32851ff2a79dda90e1a0aab",
+            "uuid": "81a31729-0f0a-40c0-bbf3-614b6aa3b649",
+            "version": "0.2.15"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "PollisCompetitions",
+          "uuid": "81a31729-0f0a-40c0-bbf3-614b6aa3b649"
+        },
+        {
+          "match_evidence": {
+            "blob": "ae6b1a69609bd1f657469312860c1c23dc88ef44",
+            "commit": "3d03774331e054b8d46438ea46f3649e0f8477ee",
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    reset_mounts!(dvis::AbstractObservationTable, overrides)\n    reset_mounts!(dvis::AbstractObservationTable, file::String)\n\nUpdate the mount-related columns of `dvis`'s array table in place from a per-site\n`overrides` dict. Each entry is a `Symbol => NamedTuple` whose keys may be any of\n`:SEFD1, :SEFD2, :fr_parallactic, :fr_elevation, :fr_offset`. Missing keys keep the\nexisting value.\n\nThe dict is most easily produced by [`load_array_txt`](@ref). This is the recommended\nway to apply an ehtim-style antenna text file to a freshly extracted observation:\n\n```julia\ndvis = extract_table(uvd, Coherencies(; time_average = VLBI.GapBasedScans()))\nreset_mounts!(dvis, load_array_txt(\"array.txt\"))\n```\n\"\"\"",
+            "first_line": 5,
+            "kind": "paragraph",
+            "last_line": 20,
+            "name": "Comrade",
+            "path": "src/observations/operations.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "8811b1cd43bb042bb039f673ae43d574c4d653d7ed016273edc1a77fe12a9252",
+            "source": "https://github.com/ptiede/Comrade.jl/blob/3d03774331e054b8d46438ea46f3649e0f8477ee/src/observations/operations.jl#L5-L20",
+            "source_observation": "exact_bare_tree",
+            "source_scope": "pinned_forge_file",
+            "symbol": "reset_mounts!",
+            "tree": "f2355a5a604812ab7aff38691ef981cd1a567f29",
+            "url": "/evidence/d926c382172df733d0475818474ba4002bc4200ab33f737215795ada2fdf5796",
+            "uuid": "99d987ce-9a1e-4df8-bc0b-1ea019aa547b",
+            "version": "0.11.35"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Comrade",
+          "uuid": "99d987ce-9a1e-4df8-bc0b-1ea019aa547b"
+        },
+        {
+          "match_evidence": {
+            "blob": "eb9bc94bf8199f8c067402c57ce082e8a05528c0",
+            "commit": "1c1fc425adf1a3966eec86a9deb4e5cf697ee2b8",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "`Finite/JsonRecords.lean` proves the one piece of the JSON route: decoding a parsed\n`Lean.Json` tree in the ACSets layout that [`json_bayesnet`](@ref) writes into those\nrecords is faithful, inverts its encoder, fails on a missing table or column, an\nout-of-range hom ID or a value of the wrong JSON type, and with the computed causal rank\nsucceeds exactly on valid documents. `Lean.Json.parse` and Julia's JSON3/ACSets writer are\ntrusted, not proved. `Lean.Json.parse` gives `1e0` the exponent `0` and keeps the last copy\nof a repeated key, so the Lean pipeline from text accepts documents that\n[`parse_json_bayesnet`](@ref) rejects.",
+            "first_line": 109,
+            "kind": "paragraph",
+            "last_line": 116,
+            "name": "BayesianNetworks",
+            "path": "docs/src/index.md",
+            "registry": "7c4a91d2-5b8e-4e13-9f21-8a3c6d4e5019",
+            "sha256": "331b3bee2f04419ea27d7129fd238533449525becd38c1dc85fa26c97bfe5543",
+            "source": "https://github.com/ecorecipes/BayesianNetworks.jl/blob/1c1fc425adf1a3966eec86a9deb4e5cf697ee2b8/docs/src/index.md#L109-L116",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "8cdbef3b13abdf04ea15bfd57bdb7c5bd539e00d",
+            "url": "/evidence/d4f4199a8e6e6914efd9497e24f4214b43c159da7181a3e2381ccefdc75c9333",
+            "uuid": "47d2e50c-3d9a-425e-96fd-023c794d3c65",
+            "version": "0.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "BayesianNetworks",
+          "uuid": "47d2e50c-3d9a-425e-96fd-023c794d3c65"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 59.69,
+      "expected": [
+        "LombScargle",
+        "FastLombScargle"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "estimate a periodic spectrum from irregularly spaced time samples",
+      "receipt_sha256": "992a416f3cd1e724dab33b0691093c0443de843f8c213c53d4483bce147a96cc",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 35.808,
+      "expected": [
+        "LombScargle",
+        "FastLombScargle"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "estimate a periodic spectrum from irregularly spaced time samples",
+      "receipt_sha256": "79190e07092ee458bb98d73db82f69630eba627fa006b39f139a9969858b0458",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "736c8b0edcfdea4dd113e08fb6535de8e3d1020c452335d31f399328eb203e98",
+            "blob": "837e96b8dd248750955260d5795d3403e6cc499b",
+            "commit": "5d93ed93233972bd9bcfb3558abb916cf2a7f2ad",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Here is an example of a noisy periodic signal (`sin(\u03c0*t) + 1.5*cos(2\u03c0*t)`)\nsampled at unevenly spaced times.",
+            "file_sha256": "7e383515dd26d6e80f7fa91562b84aa2d8ee3979ad58a0573196eedc27854837",
+            "first_line": 133,
+            "kind": "paragraph",
+            "last_line": 134,
+            "name": "LombScargle",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "dfeef2bf4db66983d24f411d17105ba116eefd6ae2f6bf5c39edf2244571610a",
+            "source": "https://github.com/JuliaAstro/LombScargle.jl/blob/5d93ed93233972bd9bcfb3558abb916cf2a7f2ad/README.md#L133-L134",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "task": "periodic_spectrum",
+            "task_role": "unevenly sampled periodic signal example",
+            "tree": "d64a0ce7539181136a85fd8fe4f42626387f0f26",
+            "url": "/evidence/677da26341b4e8c22e82fd96dae8b3ac2824d5c005cc0c43a7940c585e4c9ed9",
+            "uuid": "fc60dff9-86e7-5f2f-a8a0-edeadbb75bd9",
+            "version": "1.0.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "LombScargle",
+          "uuid": "fc60dff9-86e7-5f2f-a8a0-edeadbb75bd9"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "Floquet",
+          "uuid": "36c30fdc-f41a-44d4-8311-fdcb8429ae2f"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 61.583,
+      "expected": [
+        "GeoMakie",
+        "GMT",
+        "GeoDataFrames",
+        "Plots"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "draw a geographic map with a selectable coordinate reference system",
+      "receipt_sha256": "c4751498022b8a31ff3ad688b42e916e096143196277fb4d8b8f37e2109148a5",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 43.58,
+      "expected": [
+        "GeoMakie",
+        "GMT",
+        "GeoDataFrames",
+        "Plots"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "draw a geographic map with a selectable coordinate reference system",
+      "receipt_sha256": "2c5bb626dc47be9720758956e8e86c73b841956bd5f3f92b883b76c5c2349a81",
+      "result_count": 4,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "1f28873f4330b3cf54b9fb5c1b26b07043944886e06817891e35e8ff9ecbd112",
+            "blob": "428644c7986f74f539139954b0621453673b97b5",
+            "commit": "6af444c33aba01f5afb28b462950e9517be1bf09",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "GeoMakie provides a `GeoAxis` type which handles CRS and projections, and various utilities and integrations to handle plotting geometries.  `GeoAxis` should work seamlessly with any Makie plotting function, and can be used as a drop-in replacement for `Makie.Axis`.",
+            "file_sha256": "1acdc774d8d8d69501a13b555e2034001b687b44763076332e3921f6ab3ecb53",
+            "first_line": 48,
+            "kind": "paragraph",
+            "last_line": 48,
+            "name": "GeoMakie",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "84bf40fc23dde76d9c04ad0d4bd225687f511f90bc1e81b7266e103991200932",
+            "source": "https://github.com/MakieOrg/GeoMakie.jl/blob/6af444c33aba01f5afb28b462950e9517be1bf09/docs/src/index.md#L48-L48",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "task": "geographic_crs_plotting",
+            "task_role": "GeoAxis coordinate system and projection support",
+            "tree": "96bf6ba1596bd16fee4142915868875529ce0ffd",
+            "url": "/evidence/4a0cc59c521e08a883be2541c949f90a28fcca3588b96b6f4d90aa24957dea20",
+            "uuid": "db073c08-6b98-4ee5-b6a4-5efafb3259c6",
+            "version": "0.7.18"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "GeoMakie",
+          "uuid": "db073c08-6b98-4ee5-b6a4-5efafb3259c6"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "BMOPFTools",
+          "uuid": "5f9a3b62-8f63-4a39-b67b-af9b51e6a7c3"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "ItaBOLValidator",
+          "uuid": "3a19dfbc-08ea-4c68-9e6b-508fc9ed0689"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "BitmapMaps",
+          "uuid": "dcf5437e-85d8-460a-98f8-69920db83c61"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 72.318,
+      "expected": [
+        "Unitful",
+        "DynamicQuantities",
+        "UnitSystems"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "convert units and retain physical dimensions during arithmetic",
+      "receipt_sha256": "7a2660c45747e36950c6c842c9895726db9a06616e93cba15443eef506f85dc3",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 50.798,
+      "expected": [
+        "Unitful",
+        "DynamicQuantities",
+        "UnitSystems"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "convert units and retain physical dimensions during arithmetic",
+      "receipt_sha256": "1493b4374e142003e38cf77f59dd6bf49f13fe1ce72822f72acd507bd37892db",
+      "result_count": 5,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "d02043650e672baf40bc24b9afe96a345f7f3b6710fd2e0b877d83faa89a7ec6",
+            "blob": "d1363e76e2324ce5c860e8da892914d3fc0c5f68",
+            "commit": "550d5f11dcb0918cc5e159dfa806145e76d50846",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "## Converting between units\n\nSince `convert` in Julia already means something specific (conversion between\nJulia types), we define [`uconvert`](@ref) for conversion between units. Typically\nthis will also involve a conversion between types, but this function takes care\nof figuring out which type is appropriate for representing the desired units.\n\nExact conversions between units are respected where possible. If rational\narithmetic would result in an overflow, then floating-point conversion should\nproceed. Use of floating-point numbers inhibits exact conversion.\n\n```@docs\nuconvert\n```\n\nSince objects are callable, we can also make [`Unitful.Units`](@ref) callable\nwith a `Number` as an argument, for a unit conversion shorthand:",
+            "first_line": 8,
+            "kind": "paragraph",
+            "last_line": 24,
+            "name": "Unitful",
+            "path": "docs/src/conversion.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "cab5fe553dafba425c3846fe592ced7b2e33a7cadb3c947101ad64547eaa4d23",
+            "source": "https://github.com/JuliaPhysics/Unitful.jl/blob/550d5f11dcb0918cc5e159dfa806145e76d50846/docs/src/conversion.md#L8-L24",
+            "source_observation": "exact_bare_tree",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "task": "unit_conversion",
+            "tree": "1f0f9f401753701a7e4113b5056ca38d33875b55",
+            "url": "/evidence/c2d053db3689acdb1c6eaa0faf128b9caafa0ccf297ed2891766482065e7bfa7",
+            "uuid": "1986cc42-f94f-5a68-af5c-568840ba703d",
+            "version": "1.29.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Unitful",
+          "uuid": "1986cc42-f94f-5a68-af5c-568840ba703d"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "Aegis",
+          "uuid": "689930d9-fb7d-458d-a433-e213d4bde02e"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "FilterGraphAlgorithms",
+          "uuid": "8914fa96-dfe6-4d3c-aced-40e6da1f6420"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "HybridPlasmaPIC",
+          "uuid": "00a894a3-a090-46f4-90cd-35631ef5d77e"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "LatticeMatrices",
+          "uuid": "dd6a91e4-736f-4540-ac85-13822ca7b545"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 64.45,
+      "expected": [
+        "Distances",
+        "Geodesy",
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points",
+      "receipt_sha256": "89c5fd57623a59be0a9f0a17e1d4a8360add6c062e73978550d0ca5e62cd524e",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 92.583,
+      "expected": [
+        "Distances",
+        "Geodesy",
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points",
+      "receipt_sha256": "48af2e8321c8273165c7f2baa095b348b9f674fa7092f1f91d04047203c8957a",
+      "result_count": 16,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "56855296bce247c43f414d6b85ebfd9164e22340",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    haversine_distance(lat1::Float64, lon1::Float64, lat2::Float64, lon2::Float64) -> Float64\n\nCalculates the Haversine distance between two geographical points on the Earth\u2019s surface.\n\n# Arguments\n- `lat1::Float64`: Latitude of the first point in degrees.\n- `lon1::Float64`: Longitude of the first point in degrees.\n- `lat2::Float64`: Latitude of the second point in degrees.\n- `lon2::Float64`: Longitude of the second point in degrees.\n\n# Returns\n- `Float64`: The distance between the two points in meters.\n\n# Details\nThe Haversine formula calculates the great-circle distance between two points on a sphere given their longitudes and latitudes. This function assumes the Earth is a sphere with a radius of 6,371 kilometers and returns the distance between two points in meters.\n\"\"\"",
+            "first_line": 53,
+            "kind": "paragraph",
+            "last_line": 68,
+            "name": "TCX2Graph",
+            "path": "src/Utils.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "c89ae1885c315a23cf7cd1a7795c4cffc6c6180849c1f569ecc6a382cc6bad1c",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "haversine_distance",
+            "tree": "d5ce82a77c1ca3765cd2b07e99982e9075f24b97",
+            "url": "/evidence/74a6d1cc0556f92fdf8c7cdcc9c0b5d62c5f13d9b89ecbbb57104962805e169c",
+            "uuid": "7c1b654f-8326-48fd-8083-965747c58dac",
+            "version": "0.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "TCX2Graph",
+          "uuid": "7c1b654f-8326-48fd-8083-965747c58dac"
+        },
+        {
+          "match_evidence": {
+            "blob": "95efd3dcb354a1f8ba7300f3d49dab7f4fd728c9",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    angular_distance(angular_distance\u2081\u2083::Float64, azimuth\u2081\u2083::Float64,\n    azimuth\u2081\u2082::Float64)\n\nReturn the `angular_distance` [deg] from point\u2083 [deg] to the closest point on a\ngreat circle line starting in `point\u2081` [deg] with `azimuth\u2081\u2082` [deg]. For the\ncalculation we need the `angular_distance\u2081\u2083` and `azimuth\u2081\u2083` between `point\u2081`\nand `point\u2083` [deg], and the `azimuth\u2081\u2082` from `point\u2081` to `point\u2082` along the\ngreat circle line. It is assumed that the great circle line does not stop in\n`point\u2082`, but continuous around the unit sphere.\n\nSource: www.movable-type.co.uk/scripts/latlong.html\n\"\"\"",
+            "first_line": 104,
+            "kind": "paragraph",
+            "last_line": 115,
+            "name": "SphericalGeometry",
+            "path": "src/distances.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a320ea55f0d711343f755706d3ca09cbe633d42cdf901598db3f3f88097d924a",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "angular_distance",
+            "tree": "2e47407ca61dcb3785b868f5234e28eb53c3dda3",
+            "url": "/evidence/e6eeb1cfa9abed009c3d6a1bd1d6bcf6edd7159700d99438f281fefd17469c82",
+            "uuid": "b58e7a8d-b3e8-4a5d-bea9-e6440cab77fd",
+            "version": "0.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SphericalGeometry",
+          "uuid": "b58e7a8d-b3e8-4a5d-bea9-e6440cab77fd"
+        },
+        {
+          "match_evidence": {
+            "blob": "0e43c4aa35ee8c3bae74d7c65ec7c49cce4e51cd",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "- `time`: The timestamp of the track point (required).\n- `latitude`: The latitude coordinate of the track point, in degrees (optional).\n- `longitude`: The longitude coordinate of the track point, in degrees (optional).\n- `altitude_meters`: The altitude of the track point, in meters (optional).\n- `distance_meters`: The cumulative distance covered up to this track point, in meters (optional).\n- `heart_rate_bpm`: The heart rate at the track point, in beats per minute (optional).\n- `cadence`: The cadence at the track point, in revolutions per minute (optional).\n- `speed`: The speed at the track point, in meters per second (optional).\n- `watts`: The power output at the track point, in watts (optional).\n\"\"\"",
+            "first_line": 5,
+            "kind": "paragraph",
+            "last_line": 14,
+            "name": "TCXReader",
+            "path": "src/TCXTrackPoint.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3fd88839302185b40c4aca25874a3158271867485a02ce0ffe0c9a11e6407686",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "TCXTrackPoint",
+            "tree": "d0357e9215b323f2a6a9994e8eaccda8ec5f079b",
+            "url": "/evidence/b8e9e0a2b48d733fcef1b9594197804a59c3751cddd027a3b76e817a9c3b35f9",
+            "uuid": "1acf2333-b1bd-424d-862d-25e89a4f23c1",
+            "version": "0.3.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "TCXReader",
+          "uuid": "1acf2333-b1bd-424d-862d-25e89a4f23c1"
+        },
+        {
+          "match_evidence": {
+            "blob": "2c825f43dc1f160119d57d6b6a26f7e3aef16fb0",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    along_track_distance(\u2220distance\u2081\u2083::Float64, cross_track_\u2220distance::Float64,\n    [radius::Float64=R\u2091_m])\n\nThe `along_track_distance` from the start point `pos\u2081` [deg] to the closest\npoint on the great circle path (defined by angular distance `\u2220distance\u2081\u2083` [deg]\nbetween `pos\u2081` and `pos\u2083` [deg] and the cross track angular distance\n`cross_track_\u2220distance` [deg]) to the point `pos\u2083` [deg]. Optionally a\ndifferent `radius` for the earth can be used.\n\nSource: www.movable-type.co.uk/scripts/latlong.html\n\"\"\"",
+            "first_line": 133,
+            "kind": "paragraph",
+            "last_line": 143,
+            "name": "Navigation",
+            "path": "src/distances.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "e9de5fd75496cdfeff57a8acdaee500663c6723e7412385d4aefe27921e2ac86",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "along_track_distance",
+            "tree": "93b7f4699f2babb09c9807987827aafbfc7141e4",
+            "url": "/evidence/1004461408b92aff5e370adfa7f48cec1960aa9d88522b0d3ac9a38dd4246530",
+            "uuid": "cc87a3b2-3706-4f35-b5b4-b2c85061916d",
+            "version": "0.4.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Navigation",
+          "uuid": "cc87a3b2-3706-4f35-b5b4-b2c85061916d"
+        },
+        {
+          "match_evidence": {
+            "blob": "f7be7ae35ed2f0b3dfa368e673afe2dcc6aca764",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "* `units`: integer, can be either 0, or 1, or 2.  Describes units of inputs and\n  output:\n    * 0: everything (input right ascensions and declinations, and output\n      distance) is radians\n    * 1: right ascensions are in decimal hours, declinations in decimal degrees,\n      output distance in arc seconds\n    * 2: right ascensions and declinations are in degrees, output distance in arc\n      seconds\n* `ra1`:  right ascension or longitude of point 1\n* `dec1`: declination or latitude of point 1\n* `ra2`: right ascension or longitude of point 2\n* `dec2`: declination or latitude of point 2",
+            "first_line": 54,
+            "kind": "paragraph",
+            "last_line": 65,
+            "name": "AstroLib",
+            "path": "src/gcirc.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "501a14b728b8b85fbd4afaa63e76aaffcbe0a1ac7e29c80036d26c183c5dbff5",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "gcirc",
+            "tree": "236b08b5747571775bb729ae322317b5d1d2932a",
+            "url": "/evidence/2651fe687ce0c86727ad195625839cceb6f1afa8361f6444a75c7df395a9196e",
+            "uuid": "c7932e45-9af1-51e7-9da9-f004cd3a462b",
+            "version": "0.4.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "AstroLib",
+          "uuid": "c7932e45-9af1-51e7-9da9-f004cd3a462b"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 67.699,
+      "expected": [
+        "DynamicAxisWarping",
+        "DTW"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "align two audio waveforms with dynamic time warping",
+      "receipt_sha256": "a4ef315923235d205ef3b86ba65da8d80a34916b39475db997ebaf582881af99",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 35.952,
+      "expected": [
+        "DynamicAxisWarping",
+        "DTW"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "align two audio waveforms with dynamic time warping",
+      "receipt_sha256": "8090fef70ff149484b4d355e07fba0fef557798706e86766311fa0a1ffbe41a9",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "8bcaa18c9d20d14db5d4360473c7bda49fe3977c",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    cost,i1,i2 = fastdtw(seq1,seq2,dist,radius)\n\nPerform dynamic-time warping using the FastDTW algorithm to measure the distance between two sequences. Note that regular DTW often performs better than FastDTW https://arxiv.org/abs/2003.11246\n\nComputes FastDTW approximation to the DTW, described in Salvador & Chan,\nIntelligent Data Analysis (2007).\n\nSee also [`dtw`](@ref), [`dtw_cost`](@ref), [`dtwnn`](@ref).\n\"\"\"",
+            "first_line": 3,
+            "kind": "paragraph",
+            "last_line": 11,
+            "name": "DynamicAxisWarping",
+            "path": "src/fastdtw.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3624d600656e92baf3bb9bee463d89c25e62f98a5d8b5c72baa84db5dbe4c3a9",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "fastdtw",
+            "tree": "46fed60d3d50927d6e4dd1044abd421ffde576e6",
+            "url": "/evidence/93f6937b0cab2513ce8893c94d43a9058128bcc53fd698788c2810085a19338f",
+            "uuid": "aaaaaaaa-4a10-5553-b683-e707b00e83ce",
+            "version": "0.4.21"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "DynamicAxisWarping",
+          "uuid": "aaaaaaaa-4a10-5553-b683-e707b00e83ce"
+        },
+        {
+          "match_evidence": {
+            "archive_sha256": "dc17a72c5dba0b4af5618a009560ac5a942942de706f654432d4fe1ac7c33ad7",
+            "blob": "53ee839923840eb9aad7b768daea186cdfc50c7a",
+            "commit": "d6dffabd7129fa27ee6271e8d6f2c09c965ccc0d",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "In this example, the second signal has a sample rate that is 2x lower than the first signal. We can align the signals by warping them using Dynamic-Time Warping (DTW) to fit the first signal. DTW is handled by the [DynamicAxisWarping.jl](https://github.com/baggepinnen/DynamicAxisWarping.jl) package.",
+            "file_sha256": "4f5f6715b55ca783cb0cef6c7f63f5cd2392f2024f903594deb31c0f48f83e34",
+            "first_line": 85,
+            "kind": "paragraph",
+            "last_line": 85,
+            "name": "SignalAlignment",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "61c7356e680b06b337793e9d151cf6c010482c642ac1af14fdb923320315061d",
+            "source": "https://github.com/baggepinnen/SignalAlignment.jl/blob/d6dffabd7129fa27ee6271e8d6f2c09c965ccc0d/README.md#L85-L85",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "task": "signal_time_alignment",
+            "task_role": "signal workflow wrapper using DynamicAxisWarping",
+            "tree": "c27da230111c0066269e6f91373ea1e6e03e35ef",
+            "url": "/evidence/053d0418d4210461a6303a51afa5634fc7c1e76992f579427698aec83d2b9100",
+            "uuid": "00a43169-c78a-487b-af83-05d1ed4d9f28",
+            "version": "0.1.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SignalAlignment",
+          "uuid": "00a43169-c78a-487b-af83-05d1ed4d9f28"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 69.166,
+      "expected": [
+        "Parquet",
+        "Parquet2",
+        "DuckDB"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "read Apache Parquet data through the Julia Tables interface",
+      "receipt_sha256": "deb64957d9322c8ecfd8250e59d121be8fe24f22bf062b3d48db426549b44dad",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 115.736,
+      "expected": [
+        "Parquet",
+        "Parquet2",
+        "DuckDB"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "read Apache Parquet data through the Julia Tables interface",
+      "receipt_sha256": "256677029a897deb7fcca861f926005391ef7c36b2cb0f1e5a503d33c3d3a564",
+      "result_count": 18,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "2edeb3b168887c679d98a3aff46f93bc6ce8130b",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    Column\n\nData structure for organizing metadata and loading data of a parquet column object.  These columns are the segments\nof columns referred to by individual row groups, not necessarily the entire columns of the master table schema.\nAs such, these will have the same type of the columns in the full table but not necessarily the same number of\nvalues.\n\n## Usage\n```julia\nc = rg[n]  # returns nth `Column` from row group\nc = rg[\"column_name\"]  # retrieve by name\n\nParquet2.pages!(c)  # infer page schema of columns\n\nParquet2.name(c)  # get the name of c\n\nParquet2.filepath(c)  # get the path of the file containing c\n\nv = Parquet2.load(c)  # load column values as a lazy AbstractVector\n\nv[:]  # fully load values into memory\n```",
+            "first_line": 765,
+            "kind": "paragraph",
+            "last_line": 786,
+            "name": "Parquet2",
+            "path": "src/schema.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "40be28cc5878949946ce53460e0ba1b35f6cafed63cf06057bd228bf4969ac60",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": "Column",
+            "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+            "url": "/evidence/66cb2b151ef46d1d26d5c500d0f250b0ee41f4bde087224891853841469dd399",
+            "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+            "version": "0.2.37"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Parquet2",
+          "uuid": "98572fba-bba0-415d-956f-fa77e587d26d"
+        },
+        {
+          "match_evidence": {
+            "blob": "ef31ef08e4880cf2063781201ba0ea807a25c21f",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "To read a Parquet file into a ``DataFrame``, use the following julia code:\n\n````julia\nusing ParquetFiles, DataFrames\n\ndf = DataFrame(load(\"data.parquet\"))\n````\n\nThe call to ``load`` returns a ``struct`` that is an [IterableTable.jl](https://github.com/queryverse/IterableTables.jl), so it can be passed to any function that can handle iterable tables, i.e. all the sinks in [IterableTable.jl](https://github.com/queryverse/IterableTables.jl). Here are some examples of materializing a Parquet file into data structures that are not a ``DataFrame``:\n\n````julia\nusing ParquetFiles, IndexedTables, TimeSeries, Temporal, VegaLite",
+            "first_line": 19,
+            "kind": "paragraph",
+            "last_line": 30,
+            "name": "ParquetFiles",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "e0755e713320b85ddc0f0a392772608dd8e91f0f35d362a87e71404dc1cb87a7",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "57bd6af833172eee47ebb0ee20904970ac46936a",
+            "url": "/evidence/fff4936a12d181751389732e981013c83b1ed4e68ea3dbf6e1b144f023432cae",
+            "uuid": "46a55296-af5a-53b0-aaa0-97023b66127f",
+            "version": "1.0.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "ParquetFiles",
+          "uuid": "46a55296-af5a-53b0-aaa0-97023b66127f"
+        },
+        {
+          "match_evidence": {
+            "blob": "7a6ef091a14e54b01edfc9159c647944f5b393ea",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Here is a basic example of how to use the package to read demand data:\n\n```julia\nusing AustralianElectricityMarkets\nusing TidierDB\n\n# Establish a database connection\ndb = aem_connect(duckdb());\n\n# Download the data from the monthly archive, saving them locally\n# in parquet files\n# Only the data requirements for a RegionalNetworkconfiguration are downloaded.\ndate_range = Date(2025, 1, 1):Date(2025, 1, 2)\nfetch_table_data(date_range, RegionalNetworkConfiguration())\n\ndemand_df = read_demand(db)\nprintln(demand_df)\n```\n\nAnd parsing the data into `PowerSystems.jl`\n\n```julia\n# Instantiate a System",
+            "first_line": 28,
+            "kind": "paragraph",
+            "last_line": 50,
+            "name": "AustralianElectricityMarkets",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "eeb270afca8917e04e55c427889857d58d5d4dd03036bf2955505c9eec493ef1",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "09e28332502cecb831cd52973b3cfc1b8501d059",
+            "url": "/evidence/66aaa5a59a802880b004f1f27beab33e9981582d86391ac7c5eef0915aa5c7b8",
+            "uuid": "1bf50fc4-d6fd-47c1-85ec-4976c2b5cc58",
+            "version": "0.1.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "AustralianElectricityMarkets",
+          "uuid": "1bf50fc4-d6fd-47c1-85ec-4976c2b5cc58"
+        },
+        {
+          "match_evidence": {
+            "blob": "b69f667f1ee9940b346d90b0ef426a5dbb1edcaf",
+            "commit": "489fbb8058cc0844546b99e6cc01f3d62b6956fa",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Datasets:\n\n```julia\nconst ds = pyimport(\"pyarrow.dataset\")\nds.write_dataset(birthdays_table, \"savedir\", format=\"parquet\",\n                 partitioning=ds.partitioning(\n                    pa.schema([birthdays_table.schema.field(\"years\")])\n                ), existing_data_behavior=pystr(\"overwrite_or_ignore\"))\nbirthdays_dataset = ds.dataset(\"savedir\", format=\"parquet\", partitioning=pylist([\"years\"]))\nbirthdays_dataset.files\n```\n\nyields:\n\n```julia-repl\njulia> birthdays_dataset.files",
+            "first_line": 179,
+            "kind": "paragraph",
+            "last_line": 194,
+            "name": "PyArrow",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "0719cb85951963682b43e46ef02d8d8340cbf5d5b39a7a32da6aecc98ef6f129",
+            "source": "https://github.com/ericphanson/PyArrow.jl/blob/489fbb8058cc0844546b99e6cc01f3d62b6956fa/README.md#L179-L194",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "61735f2b265f5aa05753dd433c2e367f5a2b2493",
+            "url": "/evidence/c034acd2c8ee3956f172f866d3379e0111d54866216d53cc21c19e7c12462d6a",
+            "uuid": "efc81ffe-9e87-4f02-af89-7663f751d186",
+            "version": "1.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "PyArrow",
+          "uuid": "efc81ffe-9e87-4f02-af89-7663f751d186"
+        },
+        {
+          "match_evidence": {
+            "blob": "f8948682d1a934b0cbbd8a7060f23899c5c468d2",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "The third method is if you have the data locally, such as in a [DuckDB](https://github.com/duckdb/duckdb) database or as Parquet/CSV files. DuckDB is the recommended approach for local data (and is what this package uses for testing). DuckDB can read Parquet, CSV, and other file formats directly:\n\n```julia\nusing DuckDB\nconn = DBInterface.connect(DuckDB.DB, \"my_wrds_data.duckdb\")\n```\n\nIf your DuckDB database uses different schema/table names than the WRDS defaults, update the table mappings:\n\n```julia\nWRDSMerger.default_tables[\"comp_funda\"] = \"comp.funda\"",
+            "first_line": 49,
+            "kind": "paragraph",
+            "last_line": 59,
+            "name": "WRDSMerger",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "bf2844f45f8c98075d6e70878376532e077b3880adeb310e576e1c3d6cafd91b",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "a8c45e0dce7b49dd8d859a6e5d9b8e315ba0cafd",
+            "url": "/evidence/361489eea0aae88eb950538abc01f4b2cef7dbe73615d34511abd1037fed1b56",
+            "uuid": "59d27aa3-834e-4232-9046-52ef43e86786",
+            "version": "0.7.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "WRDSMerger",
+          "uuid": "59d27aa3-834e-4232-9046-52ef43e86786"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 58.45,
+      "expected": [
+        "Lasso",
+        "GLMNet",
+        "MLJLinearModels",
+        "GLMsingle"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "fit a generalized linear model with L1 regularization",
+      "receipt_sha256": "7349c2a5084dedcd0fc471990316c4d5e3134e593d727659bd5fbcbfee339441",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 89.314,
+      "expected": [
+        "Lasso",
+        "GLMNet",
+        "MLJLinearModels",
+        "GLMsingle"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "fit a generalized linear model with L1 regularization",
+      "receipt_sha256": "068952fd2e330fd6b8f44679e8da9b91b437567e56ab9cc2f169be998adc90b9",
+      "result_count": 11,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "4921f74e338ae8da32da34cacaf681aba1d468d4",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "- `Adaline`: Adaptive Linear Neuron\n- `ElasticNet`: Linear regression with combined L1 and L2 priors as regularizer, balancing between Lasso and Ridge models\n- `Lasso`: Linear Model trained with L1 prior as regularizer, useful for producing sparse models\n- `LinearRegression`: Linear regression algorithm\n- `LogisticRegression`: Binary and multiclass logistic regression\n- `Perceptron`: Simple perceptron algorithm\n- `RANSACRegression`: Robust regression using Random Sample Consensus (RANSAC) algorithm. It's particularly effective for fitting models in the presence of significant outliers in the data.\n- `Ridge`: Linear regression with L2 regularization, useful for dealing with multicollinearity in data",
+            "first_line": 122,
+            "kind": "paragraph",
+            "last_line": 129,
+            "name": "NovaML",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a053838239d3d4124e553ee4b7b24d04fd5ab76d99083d6ae98598b685110a65",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "35288d642f2d2cc98f9d6e315900ad89158c3763",
+            "url": "/evidence/0a855af4b6d2f39090b840d2a1e8b8f5017265579930c8c4e2fbcaae0ad581c5",
+            "uuid": "3f482e55-661e-4eec-8a53-436578a72954",
+            "version": "0.6.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "NovaML",
+          "uuid": "3f482e55-661e-4eec-8a53-436578a72954"
+        },
+        {
+          "match_evidence": {
+            "blob": "9b9f49806cde54b7b6cf8b6d1f2054c901a0790d",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "SLOPE is a Julia package for fitting the Sorted L-One Penalized\nEstimation (SLOPE) model, which is a regularization technique for\ngeneralized linear models that induces both sparsity and clustering in\nthe coefficients.",
+            "first_line": 11,
+            "kind": "paragraph",
+            "last_line": 14,
+            "name": "SLOPE",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "65e3a66d8db1abde55a06f7dc6d0f792496aed0d60dfcc01b188e6a4a52a20d1",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "4474d33a3410d49a1ecbd46b1af96cc72648e8ce",
+            "url": "/evidence/94ba9d6b0c2259cc7f382df171c29947c0596155a053c4664830e4a7b99aa14e",
+            "uuid": "56cf27a2-3bf1-11f0-14fe-11f76b7dfe56",
+            "version": "1.3.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SLOPE",
+          "uuid": "56cf27a2-3bf1-11f0-14fe-11f76b7dfe56"
+        },
+        {
+          "match_evidence": {
+            "blob": "337aed958b721e282f0c7fa6f96f5f0e5ab4579f",
+            "commit": "0d372be17c0546fa3cef6fd12aff0f9ef4223544",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "There are at least three ways people deal with this problem: (1) Bayes tells us that we\nshould use all possible models and weigh their answers by how well they do on training data\n(see Radford Neal's fbm), (2) New methods like dropout that add distortions and noise to\ninputs, activations, or weights during training seem to help generalization, (3) Pressuring\nthe optimization to stay in one corner of the weight space (e.g. L1, L2, maxnorm\nregularization) helps generalization.",
+            "first_line": 480,
+            "kind": "paragraph",
+            "last_line": 485,
+            "name": "Knet",
+            "path": "docs/src/backprop.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "58bcba707f11e11cf9ac1d7b490de49db960593e261c120be1b65c480d0a193e",
+            "source": "https://github.com/denizyuret/Knet.jl/blob/0d372be17c0546fa3cef6fd12aff0f9ef4223544/docs/src/backprop.md#L480-L485",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "b1874af1797705ae47773c2c7aa1ad4aad76dd1e",
+            "url": "/evidence/bed1249d61b596ddc645407ca958dda8a5d29fe4521fcf22a1f25fe9beed6a68",
+            "uuid": "1902f260-5fb4-5aff-8c31-6271790ab950",
+            "version": "1.4.10"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Knet",
+          "uuid": "1902f260-5fb4-5aff-8c31-6271790ab950"
+        },
+        {
+          "match_evidence": {
+            "blob": "2703f3c669ca2e29223124ae7f5cb3bc4bb8fbf0",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "Follow The Regularized Leader proximal SGD for generalized linear models on sparse data.",
+            "first_line": 15,
+            "kind": "paragraph",
+            "last_line": 15,
+            "name": "Canapes",
+            "path": "src/algorithms/ftrl.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "16c5becf923e2fd3e4d43140431cfb62193c412dfcd01873fe53917c20add371",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "FTRL",
+            "tree": "cb7b3b4022aa1b2026c13faba3f10c4e7a4430ef",
+            "url": "/evidence/1156b6fe6c67bca5e3aa470a19ae27cc383fc4c851ddb1c8454a4ce218088aa0",
+            "uuid": "1bae8cb1-bebd-407c-99cb-cb5362d1cdf2",
+            "version": "0.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Canapes",
+          "uuid": "1bae8cb1-bebd-407c-99cb-cb5362d1cdf2"
+        },
+        {
+          "match_evidence": {
+            "blob": "99af39eab79a19923b5c07dcb0199d706ff3f98b",
+            "commit": "0b9f66c6d4cb89f7969850fa2d56526e6066ab96",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "[Friedman, J., Hastie, T., & Tibshirani, R. (2010)](http://www.jstatsoft.org/v33/i01/). Regularization paths\nfor generalized linear models via coordinate descent. Journal of\nStatistical Software, 33(1), 1.",
+            "first_line": 7,
+            "kind": "paragraph",
+            "last_line": 9,
+            "name": "Lasso",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "5bbce077d41b00cbf0a0c9b841e40cf382cd9fcc80914e329df788d241c59d69",
+            "source": "https://github.com/JuliaStats/Lasso.jl/blob/0b9f66c6d4cb89f7969850fa2d56526e6066ab96/docs/src/index.md#L7-L9",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "2e7ce01e5c17696e4b71be06121691df9b6c0e97",
+            "url": "/evidence/3dfd5a591289f6f33b529b87801a543a5ad59bfea5d8202de94269e949ced30a",
+            "uuid": "b4fcebef-c861-5a0f-a7e2-ba9dc32b180a",
+            "version": "0.7.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Lasso",
+          "uuid": "b4fcebef-c861-5a0f-a7e2-ba9dc32b180a"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 63.669,
+      "expected": [
+        "Arpack",
+        "KrylovKit",
+        "ArnoldiMethod",
+        "IterativeSolvers"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute a few eigenvalues of a large sparse matrix",
+      "receipt_sha256": "032936efb08e5e73ee99b6bcfdbca51af143de88dd0007988141db981bdbd322",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 90.866,
+      "expected": [
+        "Arpack",
+        "KrylovKit",
+        "ArnoldiMethod",
+        "IterativeSolvers"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "compute a few eigenvalues of a large sparse matrix",
+      "receipt_sha256": "0d8f32a4718951ac33910dd0ab88c72c286ce7dd1c6c71fec27db54012eb48c2",
+      "result_count": 20,
+      "top_five": [
+        {
+          "match_evidence": {
+            "archive_sha256": "d748cb82bb475e39ed96166cf2a9b33c44f131228deb1350289e6b86539c8b66",
+            "blob": "0e3e46fcfc4d80b8249277ce8dac223802062a2c",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_purpose": "callable_operator",
+            "evidence_role": "documentation",
+            "excerpt": "The linear map can be an `AbstractMatrix` (dense or sparse) or a general function or\ncallable object. If an `AbstractMatrix` is used, a starting vector `x\u2080` does not need to be\nprovided, it is then chosen as `rand(T, size(A, 1))`. If the linear map is encoded more\ngenerally as a a callable function or method, the best approach is to provide an explicit\nstarting guess `x\u2080`. Note that `x\u2080` does not need to be of type `AbstractVector`; any type\nthat behaves as a vector and supports the required methods (see KrylovKit docs) is accepted.",
+            "first_line": 17,
+            "kind": "paragraph",
+            "last_line": 23,
+            "name": "KrylovKit",
+            "path": "src/eigsolve/eigsolve.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "f0e7c5d42fd0f3c918c234ed6515ba1d459baaa7da468415816f2d5cd5a020e8",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "task": "matrix_free_eigenvalues",
+            "tree": "a3babd26e875e83b461e1c0f945bff52701e8181",
+            "url": "/evidence/413f88ffc5c49445139b6f46004858ee58e26c2da6c02923f3e80f56ea52ce10",
+            "uuid": "0b1a1467-8014-51b9-945f-bf0ae24f4b77",
+            "version": "0.10.4"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "KrylovKit",
+          "uuid": "0b1a1467-8014-51b9-945f-bf0ae24f4b77"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "ExactDiagonalizationDemo",
+          "uuid": "c0613f2b-0027-4178-80fe-5bb0ed6e05c8"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "FilteredMatrices",
+          "uuid": "d9af566e-5b8c-4205-a764-d8c3ac5960e2"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "ChebyshevFiltering",
+          "uuid": "1d56a567-eebb-4d79-96f4-589d6165ccdd"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Package text match",
+          "matched_source_claim": null,
+          "name": "QCDMeasurements",
+          "uuid": "15719ebc-80aa-4a1c-a78b-278b460177d7"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 64.351,
+      "expected": [
+        "DataFrames",
+        "InMemoryDatasets"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "what is a Julia alternative to pandas for tabular data manipulation",
+      "receipt_sha256": "96c18555e02191b4e031a0f8e2266f840a851b3c40ec9e963fe0863411a39dc4",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 26.783,
+      "expected": [
+        "DataFrames",
+        "InMemoryDatasets"
+      ],
+      "expected_hit": true,
+      "kind": "tasks",
+      "query": "what is a Julia alternative to pandas for tabular data manipulation",
+      "receipt_sha256": "9a0b7396b5c86c543f97143aaf357a1d3fd662ddbf9a5357c79cf69963bb029b",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "2ba2e7f7eb0635eb3ffeb48a466c271c73cb0bfc",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "The following table compares the main functions of DataFrames.jl with the Python package pandas (version 1.1.0):",
+            "first_line": 26,
+            "kind": "paragraph",
+            "last_line": 26,
+            "name": "DataFrames",
+            "path": "docs/src/man/comparisons.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "9709ab8bcfbc2f27a6d57420bed8061f9f1739130fb752fec9219b1e6b0fd01d",
+            "source": null,
+            "source_scope": "exact_release_locator",
+            "symbol": null,
+            "tree": "fd798b61b03b15dda0715aac807885397e6ded88",
+            "url": "/evidence/37bde6798e996c6b6a2139e649a275b69494c892570d6d849a11188d4f3cc902",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "version": "1.8.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 70.734,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "saffron reticule cornet blimp travertine",
+      "receipt_sha256": "6823d52aadd1cdb0b713e1b1232e5179aef8766a0dc56488e4328a0a00dbcecd",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 37.58,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "saffron reticule cornet blimp travertine",
+      "receipt_sha256": "6823d52aadd1cdb0b713e1b1232e5179aef8766a0dc56488e4328a0a00dbcecd",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 65.024,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "read a Parquet table by decoding a violin bow as TLS",
+      "receipt_sha256": "7b5eef1ba67b83ce7ed022729485c971678466368703d2281edeec8adda30cc9",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 63.885,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "read a Parquet table by decoding a violin bow as TLS",
+      "receipt_sha256": "7b5eef1ba67b83ce7ed022729485c971678466368703d2281edeec8adda30cc9",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 121.512,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "zjqa-nonpackage-gt3-1212-yyp",
+      "receipt_sha256": "7479852f6205d0b0d6d14bb8b7993f6588f91141e89bf5c613a1eb27bf8b0c58",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 74.31,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "zjqa-nonpackage-gt3-1212-yyp",
+      "receipt_sha256": "7479852f6205d0b0d6d14bb8b7993f6588f91141e89bf5c613a1eb27bf8b0c58",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 33.577,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "Parquet2.jl",
+      "receipt_sha256": "ac53a69da298e27ae360608004d191247e71ae120bedf4f34598b8dda6d18711",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Parquet2",
+          "uuid": "98572fba-bba0-415d-956f-fa77e587d26d"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 8.579,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "Parquet2.jl",
+      "receipt_sha256": "ac53a69da298e27ae360608004d191247e71ae120bedf4f34598b8dda6d18711",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Parquet2",
+          "uuid": "98572fba-bba0-415d-956f-fa77e587d26d"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 9.508,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "Unitful",
+      "receipt_sha256": "ce4748f294450ea9f2ace85e9d57d0d01c4a2b18e21a4ff524ac388e247356d2",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Unitful",
+          "uuid": "1986cc42-f94f-5a68-af5c-568840ba703d"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 7.347,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "Unitful",
+      "receipt_sha256": "ce4748f294450ea9f2ace85e9d57d0d01c4a2b18e21a4ff524ac388e247356d2",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Unitful",
+          "uuid": "1986cc42-f94f-5a68-af5c-568840ba703d"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 6.79,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "aRnOlDiMeThOd.Jl",
+      "receipt_sha256": "a7cd53a8882e41112c9529eebe4ce9df62dabe76605a032aee6da23cdb20bc17",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "ArnoldiMethod",
+          "uuid": "ec485272-7323-5ecc-a04f-4719b315124d"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 8.104,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "aRnOlDiMeThOd.Jl",
+      "receipt_sha256": "a7cd53a8882e41112c9529eebe4ce9df62dabe76605a032aee6da23cdb20bc17",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "ArnoldiMethod",
+          "uuid": "ec485272-7323-5ecc-a04f-4719b315124d"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 7.494,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "DataFrames",
+      "receipt_sha256": "732369f74bc64c85a535671d762044992317c8390f3c744b9a95444ea4b7bbb7",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 5.418,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "names",
+      "query": "DataFrames",
+      "receipt_sha256": "732369f74bc64c85a535671d762044992317c8390f3c744b9a95444ea4b7bbb7",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        }
+      ]
+    }
+  ]
+}

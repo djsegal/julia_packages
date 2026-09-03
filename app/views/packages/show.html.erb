@@ -14,14 +14,24 @@
 <% dependencies_available = downstream.present? || @package.depending.exists? || @package.dependents.exists? %>
 <% package_labels = @package.labels.includes(:category).to_a %>
 <% install_command = @package.install_command %>
-<% source_only = @legacy_archive && install_command.blank? && @package.verified_install_command.blank? %>
+<% manual_url = @package.documentation_url %>
+<% source_only = (@legacy_archive || @legacy_registration&.fetch("module", nil)) && install_command.blank? && @package.verified_install_command.blank? %>
+<% package_action = if @package.unresolved_source?
+     "Source claims"
+   elsif @package.reviewed_release_blocks_install?
+     "Release provenance"
+   elsif source_only
+     "Source"
+   else
+     "Install"
+   end %>
 <div class="min-h-screen bg-gray-100">
 
   <%= render partial: 'layouts/show_navbar' %>
 
   <div class="pb-5">
 
-    <%= render "show_header", package_labels: package_labels, source_only: source_only,
+    <%= render "show_header", package_labels: package_labels, package_action: package_action, manual_url: manual_url,
                visible_sections: { readme: readme_available, dependencies: dependencies_available, activity: activity } %>
 
     <main>
@@ -32,7 +42,10 @@
 
       <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
-        <%= render "show_catalog", package_labels: package_labels, source_only: source_only, install_command: install_command %>
+        <%= render "show_catalog", package_labels: package_labels, source_only: source_only, install_command: install_command, package_action: package_action, manual_url: manual_url %>
+        <% if @legacy_registration %>
+          <%= render "legacy_registration", entry: @legacy_registration, index: 0 %>
+        <% end %>
         <% if @package.uuid %>
           <div class="px-4 pb-4 sm:px-0">
             <%= link_to "Suggest a category correction", package_correction_path(@package.slug), class: "inline-flex min-h-11 items-center rounded-md px-2 font-medium text-indigo-700 underline focus-visible:outline-2" %>
@@ -63,7 +76,7 @@
             <% if downstream.present? %>
               <details class="my-4 rounded-xl border border-panel-boundary bg-white px-5 py-4 shadow-sm">
                 <summary class="cursor-pointer font-semibold text-gray-900">Downstream source references (<%= downstream.size %>)</summary>
-                <p class="mt-2 text-sm text-gray-700">Static source observations with declared compatibility. Execution is unmeasured.</p>
+                <p class="mt-2 text-sm text-gray-700">Static source observations with declared compatibility.</p>
                 <ul class="mt-3 space-y-4 text-sm">
                   <% downstream.each do |reference| %>
                     <li>

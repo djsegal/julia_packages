@@ -2,7 +2,7 @@
 
 <%= render partial: 'layouts/index_javascript' %>
 
-<div class="cs-index-shell" x-data="{ sidebarOpen: false }" @keydown.window.escape="sidebarOpen = false">
+<div class="cs-index-shell">
 
   <%= render partial: 'layouts/index_sidebar' %>
 
@@ -29,6 +29,7 @@
               <%= link_to "Compare packages", compare_path, class: "underline" %>
               <%= link_to "Catalog coverage", coverage_path, class: "underline" %>
               <%= link_to "Recent releases", changes_path, class: "underline" if catalog_changes_available? %>
+              <%= link_to "First observed registrations", observations_path(kind: "first_registration"), class: "underline" if catalog_changes_available? %>
             </nav>
           </div>
         </section>

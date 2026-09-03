@@ -1,27 +1,31 @@
-<% content_for :page_title, "Search release evidence" %>
-<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-  <nav class="mb-6 flex gap-4 text-sm text-indigo-700">
+<% content_for :page_title, "Search package evidence" %>
+<main class="mx-auto max-w-4xl px-4 py-4 sm:px-8 sm:py-8">
+  <nav class="mb-4 flex flex-wrap gap-4 sm:mb-6 text-sm text-indigo-700">
     <%= link_to "JuliaPackages", root_path, class: "underline" %>
     <%= link_to "Search packages", packages_path(**evidence_filter_params, search: @query), class: "underline" %>
   </nav>
-  <h1 class="text-3xl font-semibold text-gray-900">Search release evidence</h1>
-  <p class="mt-2 text-gray-700">Search pinned release text, Julia declarations, and versioned Julia manuals.</p>
+  <h1 class="text-3xl font-semibold text-gray-900">Search package evidence</h1>
+  <p class="mt-2 text-gray-700"><%= @scoped_package && !@scoped_package.registered? ?
+    "Search this package’s pinned publisher README." :
+    "Search pinned release text, Julia declarations, and versioned Julia manuals." %></p>
+  <%= link_to "Jump to evidence", "#evidence-results", class: "mt-2 inline-flex min-h-11 items-center text-sm text-indigo-700 underline sm:hidden" if @passages.present? || @linked_evidence.present? %>
+  <% columns = @scoped_package ? "md:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)_minmax(0,10rem)]" : "md:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)_minmax(10rem,12rem)]" %>
   <%= form_with url: evidence_index_path, method: :get, local: true, html: { role: "search" },
-                class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
+                class: "my-4 grid grid-cols-1 items-end gap-2 sm:my-5 md:gap-3 #{columns}" do |form| %>
     <% evidence_filter_params.except(:julia_version).each do |key, value| %>
       <%= form.hidden_field key, value: value %>
     <% end %>
-    <div class="min-w-0 flex-1 basis-52">
+    <div class="min-w-0">
       <%= form.label :search, "Task or Julia symbol", class: "mb-1 block text-sm font-medium" %>
       <%= form.search_field :search, value: @query, maxlength: 200, required: true,
-                            class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+                            class: "min-h-11 w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
     <div>
       <%= form.label :scope, "Evidence scope", class: "mb-1 block text-sm font-medium" %>
-      <%= form.select :scope, options_for_select(EvidenceController::SCOPES.to_a, @scope), {},
-                      class: "rounded-md border border-gray-300 bg-white px-3 py-2" %>
+      <%= form.select :scope, options_for_select(EvidenceController::SCOPES.to_a, @passages&.first&.source_only? && @package_evidence_preview ? "documentation" : @scope), {},
+                      class: "native-select min-h-11 w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
     </div>
-    <div class="min-w-0 flex-1 basis-44">
+    <div class="min-w-0">
       <% if @scoped_package %>
         <%= form.hidden_field :package, value: @scoped_package.uuid %>
         <p class="mb-1 text-sm font-medium">Package</p>
@@ -33,23 +37,26 @@
       <% else %>
         <%= form.label :package, "Package name or UUID", class: "mb-1 block text-sm font-medium" %>
         <%= form.text_field :package, value: @package_scope, maxlength: 200,
-                            class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+                            class: "min-h-11 w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
       <% end %>
     </div>
-    <div class="grid w-full grid-cols-2 items-end gap-3 sm:w-72">
-      <div>
-        <%= form.label :version, @scope == "uses" ? "Downstream release version" : "Release version", class: "mb-1 block text-sm font-medium" %>
-        <%= form.text_field :version, value: @version.is_a?(String) ? @version : nil, maxlength: 63,
-                            aria: (@scope == "uses" ? { describedby: "evidence-version-scope" } : {}),
-                            class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+    <%= form.submit "Search evidence", class: "col-span-full min-h-11 w-fit rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
+    <%= tag.details class: "col-span-full w-full", open: @version.present? || @julia_version.present? || @scope == "uses" do %>
+      <summary class="min-h-11 cursor-pointer py-3 text-sm font-medium">Version filters</summary>
+      <div class="grid grid-cols-2 items-end gap-3 sm:max-w-sm">
+        <div>
+          <%= form.label :version, @scope == "uses" ? "Downstream release version" : "Release version", class: "mb-1 block text-sm font-medium" %>
+          <%= form.text_field :version, value: @version.is_a?(String) ? @version : nil, maxlength: 63,
+                              aria: (@scope == "uses" ? { describedby: "evidence-version-scope" } : {}),
+                              class: "min-h-11 w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+        </div>
+        <div>
+          <%= form.label :julia_version, "Declared Julia version", class: "mb-1 block text-sm font-medium" %>
+          <%= form.text_field :julia_version, value: @julia_version.is_a?(String) ? @julia_version : nil, placeholder: "1.10.8",
+                              pattern: '[0-9]{1,10}\.[0-9]{1,10}\.[0-9]{1,10}', class: "min-h-11 w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
+        </div>
       </div>
-      <div>
-        <%= form.label :julia_version, "Declared Julia version", class: "mb-1 block text-sm font-medium" %>
-        <%= form.text_field :julia_version, value: @julia_version.is_a?(String) ? @julia_version : nil, placeholder: "1.10.8",
-                            pattern: '[0-9]{1,10}\.[0-9]{1,10}\.[0-9]{1,10}', class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
-      </div>
-    </div>
-    <%= form.submit "Search evidence", class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
+    <% end %>
   <% end %>
   <% if @scope == "uses" %>
     <p id="evidence-version-scope" class="mb-5 text-sm text-gray-700">Package and version select the release containing the downstream reference.</p>
@@ -59,20 +66,37 @@
   <% elsif @query.present? && @passages.empty? && @linked_evidence.empty? %>
     <p class="text-gray-700">No indexed evidence matched this query.</p>
   <% elsif @package_evidence_preview && @passages.empty? %>
-    <p class="text-gray-700">No current registered release excerpts are indexed for this package.</p>
+    <p class="text-gray-700">No current excerpts are indexed for this package.</p>
   <% elsif @query.present? || @package_evidence_preview %>
     <% if @documentation_status == "indexed_matches" %>
       <p class="mb-3 text-sm text-gray-700">Indexed documentation matches.</p>
     <% end %>
     <% if @package_evidence_preview %>
-      <h2 class="mb-3 text-lg font-semibold">Selected excerpts from the current registered release</h2>
+      <h2 class="mb-3 text-lg font-semibold"><%= @passages.first.source_only? ? "Selected excerpts from the current publisher README" : "Selected excerpts from the current registered release" %></h2>
     <% end %>
-    <ul class="space-y-4">
+    <% if @definition_callee %>
+      <p class="mb-3 text-sm text-gray-700">Definitions of <code><%= @definition_callee %></code>. Argument types and method dispatch were unevaluated.</p>
+    <% end %>
+    <ul id="evidence-results" tabindex="-1" class="space-y-4">
       <% @linked_evidence.each do |evidence| %>
         <li class="rounded-lg border border-panel-boundary bg-white px-4 py-3 text-sm">
           <% if %w[official_manual runtime_manual].include?(evidence["kind"]) %>
             <%= link_to evidence["symbol"], evidence["url"], class: "font-medium text-indigo-700 underline" %>
             <p class="mt-1 text-gray-700">Official Julia <%= evidence["julia_version"] %> manual</p>
+            <% if evidence["scope"] == "shipped_source_binding" %>
+              <p class="mt-1 text-gray-700">Binding from shipped LinearAlgebra <%= evidence["stdlib_version"] %> source.</p>
+            <% end %>
+            <% if evidence["finding"] %>
+              <p class="mt-1 text-gray-700"><%= evidence["finding"] %></p>
+            <% end %>
+            <% if (observation = evidence["local_runtime_observation"]) %>
+              <p class="mt-1 text-gray-700">Local <%= observation.fetch("local_arch") %> tests · <time datetime="<%= observation.fetch('observed_at') %>"><%= observation.fetch("observed_at").first(10) %></time></p>
+              <ul class="mt-1 space-y-1 text-gray-700">
+                <% observation.fetch("runtimes").each do |julia, run| %>
+                  <li>Julia <%= julia %> · <%= run.fetch("assertions") %> assertions passed</li>
+                <% end %>
+              </ul>
+            <% end %>
             <% if evidence["documented_extension"] %>
               <p class="text-gray-700">Extension documented by <%= evidence["name"] %>.</p>
             <% end %>

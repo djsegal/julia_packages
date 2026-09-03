@@ -1,6 +1,96 @@
 require "test_helper"
 
 class PackagesControllerTest < ActionDispatch::IntegrationTest
+  test "publisher migration links resolve the related UUID for ordinary HTML and wildcard requests" do
+    package, related = packages(:one), packages(:two)
+    related.update!(uuid: "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a")
+    migration = { kind: "publisher_package_migration", finding: "The publisher combined the packages.",
+                  related_uuid: related.uuid, source: "https://example.com/announcement",
+                  changelog: "https://example.com/history", announced_on: "2025-06-25" }
+    package.update!(catalog_metadata: { source_history: [migration] })
+
+    ["text/html", "*/*"].each do |accept|
+      get pkg_path(package), headers: { "Accept" => accept }
+      assert_response :ok
+      assert_select "nav[aria-label='On this page'] a[href='#related-sources']", "Publisher migration"
+      assert_select "details#related-sources[open] a[href=?]", pkg_path(related), "#{related.name} package"
+    end
+  end
+
+  test "archive lookup prioritizes an exact name and retains stable mirror and publisher links" do
+    get package_history_index_path, params: { q: "ControlCore.JL" }
+    assert_response :ok
+    assert_select "form[role=search][action=?]:not([data-remote])", package_history_index_path
+    assert_select "ul a[href=?]", package_history_path("ControlCore"), "ControlCore"
+    get package_history_index_path, params: { q: "slOan" }
+    assert_response :ok
+    assert_select "ul a", "SloanDigitalSkySurvey"
+    get package_history_path("ControlCore")
+    assert_select "a[href=?]", "https://github.com/KTH-AC/ControlCore.jl", "Original publisher repository"
+    assert_select "a", "Historical source mirror"
+    assert_select "a", "src/ControlCore.jl"
+  end
+
+  test "sparse daily request counts stay scoped to the package and preserve zero" do
+    package = packages(:one)
+    days = [0, nil, 1_234] + Array.new(27)
+    downloads = { start: "2026-11-11", end: "2026-12-10", http_statuses: [200, 302],
+                  successful_user_requests: 1_234, daily_counts: days }
+    package.update!(catalog_metadata: { downloads: downloads })
+    get pkg_path(package)
+    assert_response :ok
+    assert_select "section[aria-labelledby=daily-requests-heading]" do
+      assert_select "p", /2 of 30 days observed/
+      assert_select "tbody tr", 30
+      assert_select "tbody tr:nth-child(1) th", "2026-11-11"
+      assert_select "tbody tr:nth-child(1) td", "0"
+      assert_select "tbody tr:nth-child(2) td", "No observation"
+      assert_select "tbody tr:nth-child(3) td", "1,234"
+      assert_select "tbody tr:last-child th", "2026-12-10"
+    end
+    get "/api/v1/packages/#{package.uuid}"
+    assert_equal downloads.stringify_keys, response.parsed_body.fetch("downloads")
+    get "/api/v1/search", params: { search: package.uuid }
+    assert_equal downloads.except(:daily_counts).stringify_keys, response.parsed_body.fetch("packages").first.fetch("downloads")
+  end
+
+  test "Julia 0.x evidence has its own exact lookup and preserves current namesakes" do
+    get packages_path, params: { search: " MetadataTools.JL " }
+    assert_response :ok
+    assert_select "a[href=?]", package_history_path("MetadataTools"), "Julia 0.x registry record for MetadataTools"
+
+    [package_history_path("MetadataTools.jl"), "/p/metadatatools", "/packages/metadatatools.jl"].each do |path|
+      get path
+      assert_response :ok
+      assert_select "time[datetime='2017-12-02']"
+      assert_select "a", "src/MetadataTools.jl"
+    end
+
+    current = packages(:one)
+    current.update!(name: "MetadataTools", slug: "metadatatools")
+    get "/p/metadatatools"
+    assert_response :ok
+    assert_select "h2", text: "Recorded in the Julia 0.x registry", count: 0
+    get packages_path, params: { search: "MetadataTools", registration: "registered", sort: "name" }
+    assert_select "a[href=?]", package_history_path("MetadataTools"), count: 0
+    get "/api/v1/search", params: { search: "MetadataTools" }
+    assert_equal [current.uuid], response.parsed_body.fetch("packages").pluck("uuid")
+    get package_history_path("MetadataTools")
+    assert_select "a", "src/MetadataTools.jl"
+  end
+
+  test "empty search preserves the query while offering filter recovery" do
+    query = "missingpackage1377"
+    get packages_url, params: { search: query, registration: "registered", depth: "shallow", sort: "name" }
+    assert_response :ok
+    assert_select "a[href=?]", packages_path(search: query, depth: "shallow", sort: "name"), "Search without filters"
+
+    get packages_url, params: { search: query }
+    assert_response :ok
+    assert_select "a[href='#search']", "Edit your search"
+    assert_select "input#search[value=?]", query
+  end
+
   test "renders packages_url" do
     get packages_url
     assert_response :success

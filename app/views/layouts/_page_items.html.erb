@@ -72,11 +72,14 @@
       </div>
     <% elsif (passage = @search_passages&.[](package.try(:search_passage_id))) %>
       <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
-        <p class="line-clamp-5 break-words whitespace-pre-wrap text-gray-700 sm:line-clamp-8"><%= passage.excerpt %></p>
+        <% reviewed = @reviewed_search_passage_ids&.include?(passage.id) %>
+        <% composition = passage.current_composition if reviewed %>
+        <p class="line-clamp-5 break-words whitespace-pre-wrap text-gray-700 sm:line-clamp-8"><%= composition&.fetch("finding") || passage.excerpt %></p>
         <p class="mt-2 break-words text-xs text-gray-600">
-          <%= link_to "Version #{passage.locator["version"]} source", evidence_path(passage.id, julia_version: @package_julia_version), class: "font-medium text-indigo-700 underline" %>
+          <%= link_to(passage.source_only? ? "Pinned publisher source" : "Version #{passage.locator['version']} source",
+                      evidence_path(passage.id, julia_version: @package_julia_version), class: "font-medium text-indigo-700 underline") %>
           · <%= passage.evidence_role.humanize %> · <%= passage.locator["path"] %> · lines <%= passage.locator.values_at("first_line", "last_line").join("–") %>
-          <% if @reviewed_search_passage_ids&.include?(passage.id) %>
+          <% if reviewed %>
             · <%= link_to "Workflow evidence", evidence_index_path(**evidence_filter_params, search: package_query, package: package.uuid),
                            class: "font-medium text-indigo-700 underline" %>
           <% end %>

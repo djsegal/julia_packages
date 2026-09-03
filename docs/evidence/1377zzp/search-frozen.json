@@ -1,0 +1,12 @@
+{
+  "tasks": [
+    {"query":"calculate great-circle distance between latitude longitude points","expected":["Distances","Geodesy","GeographicLib"]},
+    {"query":"calculate great-circle distance between latitude longitude points in meters without specifying a radius","expected":["Distances","TCX2Graph","Navigation","SphericalGeometry"]},
+    {"query":"calculate great-circle distance between latitude longitude points on an ellipsoid","expected":["GeographicLib"]},
+    {"query":"find the geodesic distance between two GPS points on WGS84 in meters","expected":["GeographicLib"]},
+    {"query":"compute the angular separation between two sky positions in radians","expected":["AstroLib"]},
+    {"query":"calculate straight-line distance between two geodetic coordinates","expected":["Geodesy"]}
+  ],
+  "negatives": ["synthetic orbital radiotiger polynomial checksum", "nothinglikepqlxjtdrwx"],
+  "names": [{"query":"Distances.jl","expected":["Distances"]},{"query":"GeographicLib.jl","expected":["GeographicLib"]}]
+}

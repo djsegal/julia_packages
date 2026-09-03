@@ -1,0 +1,13 @@
+[
+  {"query":"How do I innerjoin using several different column names as paired keys?", "expected":["DataFrames"],"kind":"composition"},
+  {"query":"Report split R-hat and ESS for multichain posterior samples", "expected":["MCMCDiagnosticTools"],"kind":"composition"},
+  {"query":"Take a lazy latitude window of a raster in its coordinate system", "expected":["Rasters"],"kind":"composition"},
+  {"query":"Store a UTF-8 string in a named ZIP member with compression", "expected":["ZipFile","ZipArchives"],"kind":"composition"},
+  {"query":"Compute moving sums over overlapping windows with views", "expected":["RollingFunctions"],"kind":"composition"},
+  {"query":"How do I use `DataFrames.innerjoin` with paired keys?", "expected":["DataFrames"],"kind":"binding"},
+  {"query":"Document `MCMCDiagnosticTools.ess_rhat` for posterior chains", "expected":["MCMCDiagnosticTools"],"kind":"binding"},
+  {"query":"Where is `DataFrames.NoSuchNamespace.innerjoin` defined?", "expected":[],"kind":"missing_binding"},
+  {"query":"Compute moving sums over overlapping windows with views and zero allocations", "expected":[],"kind":"unsupported"},
+  {"query":"Write text to a named compressed ZIP entry with password encryption", "expected":[],"kind":"unsupported"},
+  {"query":"Read a georeferenced raster subset by longitude and latitude without loading the complete file on a GPU", "expected":[],"kind":"unsupported"}
+]

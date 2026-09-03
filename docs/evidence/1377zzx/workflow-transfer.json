@@ -1,0 +1,1098 @@
+{
+  "catalog": "2db70b0a631c84fc2f7e13d51d01f8083c023c27ee4bc9edc3904a1d1c303645",
+  "passage_index": {
+    "attempts": 48,
+    "current_gap_owners_processed": 0,
+    "extraction_seconds": 8.401,
+    "import_elapsed_seconds": 4.086,
+    "import_receipt": {
+      "already_present": 2554,
+      "bytes": 5783821,
+      "current": 7788,
+      "current_uuids": 47,
+      "eligible": 8188,
+      "inserted": 5634,
+      "shards": 1,
+      "staged": 8188,
+      "updated": 0,
+      "wall_seconds": 3.457
+    },
+    "outcomes": {
+      "indexed": 48
+    },
+    "shard_sha256": "dea2f489d856c8a360beadf5d5ad636bf117ed90eb303ad68b0c37eab5ba4a4a",
+    "stage": "complete"
+  },
+  "cohorts": {
+    "sixth_diagnostic": {
+      "input_sha256": "2c34b651c7c1c1b85f134d7f070b4ed58dfffbcf4f89bb8032b08631aa1c9318",
+      "counts": {
+        "positive": 12,
+        "native_package_hit": 1,
+        "docs_package_hit": 0,
+        "native_locator_hit": 0,
+        "docs_locator_hit": 0,
+        "negative": 3,
+        "native_package_false_positive": 1,
+        "native_docs_false_positive": 1,
+        "candidate_false_positive": 1
+      },
+      "records": [
+        {
+          "query": "Merge Julia native coverage counts with LCOV trace files from tests and restrict the trace records to project directories",
+          "expected": "a2441757-f6aa-5fb2-8edb-039e3f45d037",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.119
+        },
+        {
+          "query": "Read one FITS header keyword by name without loading the complete header",
+          "expected": "525bcba6-941b-5504-bd06-fd0dc1a4d2eb",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            20,
+            2
+          ],
+          "docs_total": 5,
+          "native": [
+            {
+              "uuid": "5e47fb64-e119-507b-a336-dd2b206d9990",
+              "name": "TestImages",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.9.0",
+              "tree": "fc32a2c7972e2829f34cf7ef10bbcb11c9b0a54c",
+              "path": "src/TestImages.jl",
+              "blob": "00e5075bb673b45880098b4dde48a978150e2a00",
+              "first_line": 96,
+              "last_line": 119,
+              "excerpt": "    img = testimage(filename; download_only=false, [ops...])\n\nLoad test image that partially matches `filename`, the first match is used if there're more\nthan one.\n\nIf `download_only=true`, the full filepath is returned.\nAny other keyword arguments `ops` will be passed to image IO backend through `FileIO.load`.\n\n# Example\n\n```julia\njulia> using TestImages\njulia> img = testimage(\"cameraman.tif\"); # fullname\njulia> img = testimage(\"cameraman\"); # without extension works\njulia> img = testimage(\"c\"); # with only partial name also works\n```\n\n# Extended help\n\nThe following is a complete list of testimages, you can also check them at\nhttps://testimages.juliaimages.org/\n\n$(reduce((x, y)->join([x, \"\\n - \\`\\\"\", splitext(y)[1], \"\\\"\\`\"]), sort(remotefiles); init=\"\"))\n\"\"\""
+            },
+            {
+              "uuid": "5e47fb64-e119-507b-a336-dd2b206d9990",
+              "name": "TestImages",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.9.0",
+              "tree": "fc32a2c7972e2829f34cf7ef10bbcb11c9b0a54c",
+              "path": "src/TestImages.jl",
+              "blob": "00e5075bb673b45880098b4dde48a978150e2a00",
+              "first_line": 96,
+              "last_line": 118,
+              "excerpt": "    img = testimage(filename; download_only=false, [ops...])\n\nLoad test image that partially matches `filename`, the first match is used if there're more\nthan one.\n\nIf `download_only=true`, the full filepath is returned.\nAny other keyword arguments `ops` will be passed to image IO backend through `FileIO.load`.\n\n# Example\n\n```julia\njulia> using TestImages\njulia> img = testimage(\"cameraman.tif\"); # fullname\njulia> img = testimage(\"cameraman\"); # without extension works\njulia> img = testimage(\"c\"); # with only partial name also works\n```\n\n# Extended help\n\nThe following is a complete list of testimages, you can also check them at\nhttps://testimages.juliaimages.org/\n\n$(reduce((x, y)->join([x, \"\\n - \\`\\\"\", splitext(y)[1], \"\\\"\\`\"]), sort(remotefiles); init=\"\"))"
+            }
+          ],
+          "docs": [
+            {
+              "uuid": "ad925fdb-984f-459a-854d-8ffe66f81286",
+              "name": "CrowdPhot",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "6b009b769c4093a32b11d651652075b4e7ceb1d6",
+              "path": "docs/src/cli/images.md",
+              "blob": "43e89993639d59a0b532281d2dcab301f205cf03",
+              "first_line": 37,
+              "last_line": 41,
+              "excerpt": "**Choosing the loader.** The images of a run may be of different kinds, and each is read by its own loader.\n`[images].loader` chooses how: `\"auto\"` (the default) sends each file to the loader that recognizes it by its\ncontent (its format and header keywords), with the generic FITS loader last, which takes any FITS image; a loader's\nname sends every file to that loader. A file no loader takes, or one the named loader cannot read, is an error.\nThe loaders are listed under [Loaders](@ref cli_loaders)."
+            },
+            {
+              "uuid": "34e54ef0-c5bf-48ab-9e5d-cca51f35ed77",
+              "name": "AstroFITS",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.2.0",
+              "tree": "b5dd8c730722e7aa13db94c03fc91e03d0f822c5",
+              "path": "README.md",
+              "blob": "009c1fc0147958860474adb198b84799f8c87b4f",
+              "first_line": 77,
+              "last_line": 84,
+              "excerpt": "Each HDU has a header part (the metadata) and a data part which is reflected by the pairs of\narguments after`filename`, the name of the file, in the above call to `writefits`. The\nheaders are provided by collections (a vector for the 1st one, a tuple for the 2nd one) of\npairs or by a named tuples (3rd one) associating a keyword with a value and a comment (both\noptional). In a FITS *Image Extension*, the data can be any real-valued Julia array. In a\nFITS *Table Extension* , the data part is provided by a collection of column names\nassociated with columns values and optional units. The columns in a FITS table must have the\nsame trailing dimension (interpreted as the rows of the table) but may have different"
+            },
+            {
+              "uuid": "34e54ef0-c5bf-48ab-9e5d-cca51f35ed77",
+              "name": "AstroFITS",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.2.0",
+              "tree": "b5dd8c730722e7aa13db94c03fc91e03d0f822c5",
+              "path": "docs/src/tables.md",
+              "blob": "01ff6f2a99f0186aae46418593389f3e55e81cd5",
+              "first_line": 17,
+              "last_line": 26,
+              "excerpt": "To read a single column in a FITS Table HDU as an array `arr`, call `read` as:\n\n``` julia\narr = read(hdu, col)\n```\n\nwith `hdu` the *Header Data Unit* containing the table and `col` the column name or number.\nThe names of the columns are given by `hdu.column_names` and valid column numbers are in the\nrange `hdu.columns` (see [Table HDU Properties](#Table-HDU-Properties) for a list of all\nproperties). If `col` is a string or a symbol, keyword `case` can be used to specify whether"
+            },
+            {
+              "uuid": "34e54ef0-c5bf-48ab-9e5d-cca51f35ed77",
+              "name": "AstroFITS",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.2.0",
+              "tree": "b5dd8c730722e7aa13db94c03fc91e03d0f822c5",
+              "path": "docs/src/structure.md",
+              "blob": "a8959857f3de1acbfe1702f9dcc798bd98ccd001",
+              "first_line": 12,
+              "last_line": 16,
+              "excerpt": "The **primary HDU** and the so-called **FITS Image extensions** are HDUs storing a\nmulti-dimensional array in their data part, while **FITS Table extensions** are HDUs storing\na table in their data part. The HDUs of a FITS file are indexed by their number (starting at\n1 for the primary HDU) or by their name (specified by the value of the `HDUNAME` or\n`EXTNAME` keyword of their header part). The first HDU which must be an image may be empty."
+            },
+            {
+              "uuid": "34e54ef0-c5bf-48ab-9e5d-cca51f35ed77",
+              "name": "AstroFITS",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.2.0",
+              "tree": "b5dd8c730722e7aa13db94c03fc91e03d0f822c5",
+              "path": "docs/src/writing.md",
+              "blob": "16601de0bfd0a496be67b2e3b6ccac6823046ebb",
+              "first_line": 17,
+              "last_line": 21,
+              "excerpt": "where `filename` is the name of the FITS file, `hdr1` and `dat1` specify the header and data\nparts of the first HDU, `hdr2` and `dat2` specify the header and data parts of the second\nHDU, and so on. Here `kwds...` represent keywords that are passed to [`FitsFile`](@ref). The\ncall `writefits!(args...; kwds...)` is a shortcut for `writefits(args...; overwrite = true,\nkwds...)` which overwrites `filename` if it already exists."
+            }
+          ],
+          "elapsed_seconds": 0.537
+        },
+        {
+          "query": "Accumulate two separate sums at once inside one parallel Julia loop",
+          "expected": "cc61a311-1640-44b5-9fba-1b764f453329",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            9,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.592
+        },
+        {
+          "query": "List wildcard filename matches relative to a supplied directory instead of prefixing each result with that path",
+          "expected": "c27321d9-0574-5035-807b-f59d2c89b15c",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            1,
+            0
+          ],
+          "docs_total": 1,
+          "native": [],
+          "docs": [
+            {
+              "uuid": "63dd013e-5414-5e51-b21a-a24e12ed54cf",
+              "name": "MagneticReadHead",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.0",
+              "tree": "ec481eb678bd7f5d4642996c9b5def19137de7a3",
+              "path": "src/locate.jl",
+              "blob": "7e69e9298d4623d87ca42f228761719942def771",
+              "first_line": 2,
+              "last_line": 8,
+              "excerpt": "    source_paths(mod, file)\n\nReturns list of all source files in the module with matching (partial) filename,\nthe filename does not have to be relative to the base directory.\nIt can be any partial path.\nif no matching path is found then an empty list is returned\n\"\"\""
+            }
+          ],
+          "elapsed_seconds": 0.152
+        },
+        {
+          "query": "Run an independent two-sample t-test from both groups\u2019 means, variances, and sample counts assuming a common population variance",
+          "expected": "09f84164-cd44-5f33-b23f-e6b0d136a0d5",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            15,
+            20
+          ],
+          "docs_total": 0,
+          "native": [
+            {
+              "uuid": "3ccb93f7-bd98-4150-a201-b30c241572df",
+              "name": "MetaCommunityMetrics",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "98fd3f576c8e881ee83a9bb29235fb89dd7ab01e",
+              "path": "docs/src/Example.md",
+              "blob": "a5e1b9b396c337a50feda8e251428c90e7578004",
+              "first_line": 94,
+              "last_line": 104,
+              "excerpt": "```\nNow, we will use `DNCI_plot_groups()` to visualize the grouping at `Sampling_date_order` = 60:\n```julia\njulia> DNCI_plot_groups(grouping_result[60].Latitude, grouping_result[60].Longitude, \n         grouping_result[60].Group; output_file = \"groups.svg\")\n```\n![A plot showing the location of sites and their groups. Different colors represent different groups at `Sampling_date_order` = 60.](assets/groups.svg)\n\n\nWe can then join the data `df` with `grouping_result[60]` to obtain the matrix and group assignment column for calculating DNCI at `Sampling_date_order` = 60.\n```julia"
+            },
+            {
+              "uuid": "d956cd15-f295-4116-b825-311938cf4aeb",
+              "name": "NeuroStats",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.5",
+              "tree": "ca8c7c2679997cda7042c0fc665e2550e2cec844",
+              "path": "src/functions/power.jl",
+              "blob": "84e2bf2dbd8b64269f28d6dc0fef2f3e93c68f43",
+              "first_line": 16,
+              "last_line": 34,
+              "excerpt": "    size_c2g(; <keyword arguments>)\n\nCalculate required sample size for a continuous variable (group 1 vs group 2).\n\n# Arguments\n\n- `m1::Real`: study group 1 mean\n- `s1::Real`: study group 1 standard deviation\n- `m2::Real`: study group 2 mean (expected)\n- `r::Int64=1`: enrollment ratio -- the ratio of group 2 to group 1 enrollment\n- `alpha::Float64=0.05`: the probability of type I error\n- `power::Float64=0.8`: the ability to detect a difference between groups (power = 1 - beta, where beta is the probability of type II error)\n\n# Returns\n\nNamed tuple containing:\n- `n1::Int64`: group 1 sample size\n- `n2::Int64`: group 2 sample size\n\"\"\""
+            },
+            {
+              "uuid": "e3ed2cd1-99bf-415e-bb8f-38f4b42a544e",
+              "name": "OndaEDF",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.14.3",
+              "tree": "5ad16d90484f40e470f2c82661f938a429922c21",
+              "path": "src/import_edf.jl",
+              "blob": "6dd3d526408787df69e4e4452916444fbe1a60b2",
+              "first_line": 451,
+              "last_line": 465,
+              "excerpt": "    plan_edf_to_onda_samples_groups(plan_rows; extra_onda_signal_groupby=())\n\nGroup together `plan_rows` based on the values of the `:sensor_type`,\n`:sample_unit`, `:sample_rate`, and `extra_onda_signal_groupby` columns,\ncreating a unique `:sensor_label` per group and and promoting the Onda encodings\nfor each group using [`OndaEDF.promote_encodings`](@ref).  All rows with the\nsame `:sensor_label` will be combined into a single Onda Samples by\n[`edf_to_onda_samples`](@ref).\n\nIf the `:edf_signal_index` column is not present or otherwise missing, it will\nbe filled in based on the order of the input rows.\n\nThe updated rows are returned, sorted first by the grouping columns and second\nby order of occurrence within the input rows.\n\"\"\""
+            },
+            {
+              "uuid": "03d38035-ed2f-4a36-82eb-797f1727ab2e",
+              "name": "SingleCellProjections",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.5",
+              "tree": "e564a7c526f9441592baeb6fa072d392bc9bb5b3",
+              "path": "src/SCPCore/mannwhitney.jl",
+              "blob": "346425cb8ef685a049b6f2020934ef2fa5babd24",
+              "first_line": 2,
+              "last_line": 11,
+              "excerpt": "\tustatistic_single(X, j, groups, n1, n2)\n\nNB: Assumes all sparse non-zeros are positive.\n\n`X` is a sparse matrix where each column is a variable.\n`j` is the current variable.\n`groups` is a vector with values: `1` for each sample in group 1, `2` for each sample in group 2 and `0` for samples in neither group.\n`n1` number of elements in group 1 (precomputed from `groups`)\n`n2` number of elements in group 2 (precomputed from `groups`)\n\"\"\""
+            },
+            {
+              "uuid": "d956cd15-f295-4116-b825-311938cf4aeb",
+              "name": "NeuroStats",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.5",
+              "tree": "ca8c7c2679997cda7042c0fc665e2550e2cec844",
+              "path": "src/functions/power.jl",
+              "blob": "84e2bf2dbd8b64269f28d6dc0fef2f3e93c68f43",
+              "first_line": 87,
+              "last_line": 104,
+              "excerpt": "    size_p2g(; <keyword arguments>)\n\nCalculate required sample size for a proportion (group 1 vs group 2).\n\n# Arguments\n\n- `p1::Float64`: study group 1 proportion\n- `p2::Float64`: study group 2 proportion\n- `r::Int64=1`: enrollment ratio -- the ratio of group 2 to group 1 enrollment\n- `alpha::Float64=0.05`: the probability of type I error\n- `power::Float64=0.8`: the ability to detect a difference between groups (power = 1 - beta, where beta is the probability of type II error)\n\n# Returns\n\nNamed tuple containing:\n- `n1::Int64`: group 1 sample size\n- `n2::Int64`: group 2 sample size\n\"\"\""
+            }
+          ],
+          "docs": [],
+          "elapsed_seconds": 0.869
+        },
+        {
+          "query": "Install a separate Jupyter kernel entry for Julia that starts with four threads",
+          "expected": "7073ff75-c697-5162-941a-fcdaad2a7d2a",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            1,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.58
+        },
+        {
+          "query": "Run an image filter with reflected boundary pixels instead of circular padding",
+          "expected": "6a3955dd-da59-5b1f-98d4-e7296123deb5",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            1,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.375
+        },
+        {
+          "query": "Pass an array with shifted indices to a routine that requires indexing starting at one",
+          "expected": "6fe1bfb0-de20-5000-8ca7-80f57d26f881",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            6,
+            2
+          ],
+          "docs_total": 2,
+          "native": [
+            {
+              "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+              "name": "PMFRG",
+              "registry": "19cab0c4-4f86-4eef-aea1-cf3716c4fad4",
+              "version": "2.2.0",
+              "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+              "path": "README.md",
+              "blob": "3e935c79e857f65b678ae3478a83c9cc3e1b1e84",
+              "first_line": 49,
+              "last_line": 52,
+              "excerpt": "Usage on SLURM Clusters To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository. Since Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`.  One can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+            },
+            {
+              "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+              "name": "PMFRG",
+              "registry": "19cab0c4-4f86-4eef-aea1-cf3716c4fad4",
+              "version": "2.2.0",
+              "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+              "path": "README.md",
+              "blob": "3e935c79e857f65b678ae3478a83c9cc3e1b1e84",
+              "first_line": 50,
+              "last_line": 52,
+              "excerpt": "To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository.\nSince Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`. \nOne can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+            }
+          ],
+          "docs": [
+            {
+              "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+              "name": "PMFRG",
+              "registry": "19cab0c4-4f86-4eef-aea1-cf3716c4fad4",
+              "version": "2.2.0",
+              "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+              "path": "README.md",
+              "blob": "3e935c79e857f65b678ae3478a83c9cc3e1b1e84",
+              "first_line": 49,
+              "last_line": 52,
+              "excerpt": "Usage on SLURM Clusters To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository. Since Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`.  One can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+            },
+            {
+              "uuid": "37d616f8-0bcb-4e18-9a76-f5d18f52650d",
+              "name": "PMFRG",
+              "registry": "19cab0c4-4f86-4eef-aea1-cf3716c4fad4",
+              "version": "2.2.0",
+              "tree": "98b808b12d88e33077061c5b5dbf7930b8ec84a0",
+              "path": "README.md",
+              "blob": "3e935c79e857f65b678ae3478a83c9cc3e1b1e84",
+              "first_line": 50,
+              "last_line": 52,
+              "excerpt": "To start a run on a cluster, we need both a batch script which requests the required resources and a job-script that runs the calculation. An example is found in the file \u00b4Example/Slurm_example.jl\u00b4 in this repository.\nSince Julia ignores everything after `#`, we can also place the batch script and the job script in the same file. To run a job array with indices `1-10`, we only need to run `sbatch --array=1-10 Example/Slurm_example.jl` in the cluster's terminal on the login node. The indices of the job array are passed as arguments, so they can be accessed via `i_arg = parse(Int, ARGS[1])`. \nOne can also sweep over several parameters at once by linearly indexing an array that contains all the combinations of parameters:"
+            }
+          ],
+          "elapsed_seconds": 0.723
+        },
+        {
+          "query": "Fit a high-degree polynomial without directly relying on an ill-conditioned Vandermonde system",
+          "expected": "f27b6e38-b328-58d1-80ce-0feddd5e7a45",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 1,
+          "native": [],
+          "docs": [
+            {
+              "uuid": "0f38d63d-e18c-4973-acfc-eb502c230362",
+              "name": "CubatureRules",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "47891e8839ef38c847b2086dfc1b73c0257dec4d",
+              "path": "docs/src/catalogue/unbounded.md",
+              "blob": "6fe80338b95d1730e54db5b068b2b02e5932fa4f",
+              "first_line": 55,
+              "last_line": 60,
+              "excerpt": "These domains are verified against the weight's own orthonormal polynomials rather than\nmonomials, because the moments `\u222b x\u1d4f w` grow factorially and would make a monomial check\nbadly conditioned. The same holds for the Gaussian space, verified against tensor Hermite\npolynomials. The exponential space `ExponentialSpace(D)` is the exception: `e^{-r}` has no\nclassical orthogonal polynomials in `r\u00b2`, so it is still verified against monomials with exact\nmoments, which is the weaker check at high degree."
+            }
+          ],
+          "elapsed_seconds": 0.117
+        },
+        {
+          "query": "Automatically choose the smallest signed reference integer for repeated values in a Julia array",
+          "expected": "2dfb63ee-cc39-5dd5-95bd-886bf059d720",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            2,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.108
+        },
+        {
+          "query": "Lazily read a compressed homogeneous TIFF without asking for direct memory mapping",
+          "expected": "731e570b-9d59-4bfa-96dc-6df516fadf69",
+          "native_package_hit": true,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            15,
+            20
+          ],
+          "docs_total": 0,
+          "native": [
+            {
+              "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+              "name": "CSV",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+              "path": "docs/src/reading.md",
+              "blob": "e33448cf4e2e94313cee0dec2539028e22b7d60d",
+              "first_line": 35,
+              "last_line": 40,
+              "excerpt": "Large regular local files are memory-mapped. Small local files, `IO` objects,\ncommands, URLs, and non-`Vector{UInt8}` byte containers are read into memory.\n`buffer_in_memory=true` also copies a local file into memory. Gzip is detected\nfrom its magic bytes for every source type and is fully decompressed into\nmemory before parsing. Other compression formats must be decompressed before\nthey are passed to CSV.jl."
+            },
+            {
+              "uuid": "d4e7598c-6ff7-5b24-8fdc-8d1c0c33c9cf",
+              "name": "BSONqs",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.4",
+              "tree": "c3a56cea5528522d57b06a4edbe970fcf2e5a5ce",
+              "path": "README.md",
+              "blob": "849fb03fb1be6fc05a10964b0df17aff56ca3932",
+              "first_line": 43,
+              "last_line": 70,
+              "excerpt": "document member.\n\n```julia\nimport Mmap\n\nopen(\"a_file.bson\") do fio\n  io = IOBuffer(Mmap.mmap(fio))\n  doc = Document(io, DefaultMemberType)\n\n  # Get a doc member, parsing it as the DefaultMemberType\n  val = doc[:a_member_key]\n  # Get a doc member, parsing it as T\n  val = doc[T, :a_member_key]\n\n  # iterate over all the members, parsing them as DefaultMemberType\n  for (k, v) in doc\n    ...\n  end\n\n# Load the entire document into a Dict, again using DefaultMemberType\n  Dict(doc)\nend\n```\n\nLazy or partial loading could be useful if you have a large document with many\nlarge members. I have used the word 'partial', because calling `Document` will\nscan the input stream and build an index which may not be considered lazy\nenough. Note that there is no automatic caching of parsed results."
+            },
+            {
+              "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+              "name": "JLD2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.7",
+              "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+              "path": "src/JLD2.jl",
+              "blob": "79a438c614f00140da56ec7cbef1eb5e45dd9d34",
+              "first_line": 279,
+              "last_line": 289,
+              "excerpt": "    jldopen(file, mode::AbstractString; iotype=MmapIO, compress=false, typemap=JLD2.default_typemap)\n\nOpens a JLD2 file at path `file`. Alternatively `file` may be a suitable IO object.\n\nOptions for `mode`:\n- `\"r\"`: Open for reading only, failing if no file exists\n- `\"r+\"`: Open for reading and writing, failing if no file exists\n- `\"w\"`/`\"w+\"`: Open for reading and writing, overwriting the file if it already exists\n- `\"a\"`/`\"a+\"`: Open for reading and writing, creating a new file if none exists, but\n                preserving the existing file if one is present\n\"\"\""
+            },
+            {
+              "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+              "name": "JLD2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.7",
+              "tree": "9ce2e7c49ae4a7035b7d60db3a553b1f6c16875d",
+              "path": "src/JLD2.jl",
+              "blob": "79a438c614f00140da56ec7cbef1eb5e45dd9d34",
+              "first_line": 279,
+              "last_line": 288,
+              "excerpt": "    jldopen(file, mode::AbstractString; iotype=MmapIO, compress=false, typemap=JLD2.default_typemap)\n\nOpens a JLD2 file at path `file`. Alternatively `file` may be a suitable IO object.\n\nOptions for `mode`:\n- `\"r\"`: Open for reading only, failing if no file exists\n- `\"r+\"`: Open for reading and writing, failing if no file exists\n- `\"w\"`/`\"w+\"`: Open for reading and writing, overwriting the file if it already exists\n- `\"a\"`/`\"a+\"`: Open for reading and writing, creating a new file if none exists, but\n                preserving the existing file if one is present"
+            },
+            {
+              "uuid": "d4e7598c-6ff7-5b24-8fdc-8d1c0c33c9cf",
+              "name": "BSONqs",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.4",
+              "tree": "c3a56cea5528522d57b06a4edbe970fcf2e5a5ce",
+              "path": "README.md",
+              "blob": "849fb03fb1be6fc05a10964b0df17aff56ca3932",
+              "first_line": 25,
+              "last_line": 35,
+              "excerpt": "of the `parse` function.\n\n```julia\nparse(x::Union{IO, String})\nparse(x::Union{IO, String}, ctx::ParseCtx; mmap=false)\n```\n\nThe later provides the best performance in most circumstances and is the least\ncompatible. It should be noted that `load(x; args...) = parse(x, ParseCtx();\nargs...)`, but that `parse(x)` is not the same as `load_compat(x)`.\n"
+            }
+          ],
+          "docs": [],
+          "elapsed_seconds": 0.337
+        },
+        {
+          "query": "Convert parsecs into astronomical units using the exact small-angle definition",
+          "expected": "6112ee07-acf9-5e0f-b108-d242c714bf9f",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.525
+        },
+        {
+          "query": "Keep arbitrary exact decimal digits through a lossless conversion into one IEEE Float32 value",
+          "expected": null,
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.099
+        },
+        {
+          "query": "Make weighted sample order match the input while also promising a completely independent random order for the same returned list",
+          "expected": null,
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            15,
+            20
+          ],
+          "docs_total": 4,
+          "native": [
+            {
+              "uuid": "ce719bf2-d5d0-4fb9-925d-10a81b42ad04",
+              "name": "PSIS",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.9.10",
+              "tree": "554bfcb2e56a9928b793a3c99f1d16e324c79ee0",
+              "path": "src/core.jl",
+              "blob": "815efe5a7a5851948edd3933b252e1838292fec3",
+              "first_line": 19,
+              "last_line": 30,
+              "excerpt": "  - `log_weights`: un-normalized Pareto-smoothed log weights\n  - `weights`: normalized Pareto-smoothed weights (allocates a copy)\n  - `pareto_shape`: Pareto ``k=\u03be`` shape parameter\n  - `nparams`: number of parameters in `log_weights`\n  - `ndraws`: number of draws in `log_weights`\n  - `nchains`: number of chains in `log_weights`\n  - `reff`: the ratio of the effective sample size of the inverse of the unsmoothed\n    importance ratios and the actual sample size.\n  - `ess`: estimated effective sample size of estimate of mean using smoothed importance\n    samples (see [`ess_is`](@ref))\n  - `tail_length`: length of the upper tail of `log_weights` that was smoothed\n  - `tail_dist`: the generalized Pareto distribution that was fit to the tail of"
+            },
+            {
+              "uuid": "de01fcb4-c117-45a4-a951-7e39b0f12516",
+              "name": "Merzbild",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.8.6",
+              "tree": "b094c0dd6b13bade961236ad6fcccae4db307f5a",
+              "path": "README.md",
+              "blob": "30a216d02858119e20a608152b0295c27b41551f",
+              "first_line": 58,
+              "last_line": 73,
+              "excerpt": "    Fnum = 5e12\n\n    # set timestep\n    \u0394t = 2.5e-3\n\n    # set simulation volume (we're doing a 0D simulation)\n    V = 1.0\n\n    # create struct for particle indexing\n    pia = ParticleIndexerArray([0, 0])\n\n    # sample particles\n    particles = [ParticleVector(n_particles_Ar), ParticleVector(n_particles_He)]\n    sample_particles_equal_weight!(rng, particles[1], pia, 1, 1, n_particles_Ar, species_data[1].mass, T0_Ar, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n    sample_particles_equal_weight!(rng, particles[2], pia, 1, 2, n_particles_He, species_data[2].mass, T0_He, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n"
+            },
+            {
+              "uuid": "de01fcb4-c117-45a4-a951-7e39b0f12516",
+              "name": "Merzbild",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.8.6",
+              "tree": "b094c0dd6b13bade961236ad6fcccae4db307f5a",
+              "path": "README.md",
+              "blob": "30a216d02858119e20a608152b0295c27b41551f",
+              "first_line": 68,
+              "last_line": 83,
+              "excerpt": "\n    # sample particles\n    particles = [ParticleVector(n_particles_Ar), ParticleVector(n_particles_He)]\n    sample_particles_equal_weight!(rng, particles[1], pia, 1, 1, n_particles_Ar, species_data[1].mass, T0_Ar, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n    sample_particles_equal_weight!(rng, particles[2], pia, 1, 2, n_particles_He, species_data[2].mass, T0_He, Fnum, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0)\n\n    # create struct for computation of physical properties\n    phys_props = PhysProps(pia)\n    compute_props!(particles, pia, species_data, phys_props)\n\n    # print properties at t=0\n    println(phys_props.n)\n    println(phys_props.v)\n    println(phys_props.T)\n\n    # create struct for output to netCDF file"
+            },
+            {
+              "uuid": "020ba7bf-05d8-4817-8da0-aeeb372d76a1",
+              "name": "AtlasUtilities",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.1",
+              "tree": "b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+              "path": "src/extractHistogram.jl",
+              "blob": "dedc81b904b420e62432452a1993790772336c40",
+              "first_line": 51,
+              "last_line": 59,
+              "excerpt": "An atlas whose `\"map weights\"` parameter is `\"logarithmic\"` records each map's log\nweight (see [`mapWeightScale`](@ref)); `log_weights = true` reads an atlas without the\nparameter that way too. Each map then counts `exp(logw - shift)`, with `shift` the\nlargest log weight among the maps read, so every weight is at most 1; it is found in\nthe same single pass, scaling down what was accumulated (StreamHistogram's\n`scaleWeights!`) whenever a larger log weight arrives. The weighted statistics and\nthe effective sample size are those of the weights `exp(logw)`; `totalweight` is\nrelative to the shift. A log weight must be a number below `Inf`. For such an atlas\nthe dict also holds `\"$(LOG_WEIGHT_FIELD)\"`, a histogram of the log weights themselves"
+            },
+            {
+              "uuid": "de57f43c-cd6e-4458-91da-1920171fba1c",
+              "name": "DistanceDependentCRP",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.0",
+              "tree": "57954e739716de6692f5e3bb6ebc89007c59f58d",
+              "path": "docs/src/extending.md",
+              "blob": "72b02b97b4baa30ab3870c641e2e5bfea1fbba46",
+              "first_line": 175,
+              "last_line": 194,
+              "excerpt": "**`sample_birth_params`** \u2014 Sample new cluster parameters for a birth move, given the moving set `S_i`. Return `(params_nt, log_q)` where `params_nt` is a `NamedTuple` of sampled values and `log_q` is the log proposal density.\n\n```julia\nfunction sample_birth_params(\n    model::MyModel,\n    proposal::BirthProposal,\n    S_i::Vector{Int},\n    state::MyModelState,\n    data::AbstractObservedData,\n    priors::MyModelPriors\n)\n    \u03b8_new, log_q = sample_birth_param(model, Val(:\u03b8), proposal, S_i, state, data, priors)\n    return (\u03b8 = \u03b8_new,), log_q\nend\n```\n\n**`birth_params_logpdf`** \u2014 Log-density of the birth proposal at given parameter values. Used when computing the reverse (death) proposal probability.\n\n```julia\nfunction birth_params_logpdf("
+            }
+          ],
+          "docs": [
+            {
+              "uuid": "208e7efd-7036-4c82-8b73-3e7ae71c2350",
+              "name": "ABCdeZ",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.1",
+              "tree": "856b03de705eea37c2d3475d3978d1ee66414f8d",
+              "path": "src/abcdez_smc.jl",
+              "blob": "45750a75ccdcbaf6f40a39ceb570d434d93abe41",
+              "first_line": 203,
+              "last_line": 211,
+              "excerpt": "A `NamedTuple` `r` with the following fields (each per-particle vector has length `nparticles`):\n- `P`: final parameter values of all particles; each entry has the same format as a\n    draw from `prior` (e.g., a number for a univariate `Distribution`, a tuple for a\n    `Factored` prior), with discrete prior components given as integers.\n- `Wns::Vector{Float64}`: normalised particle weights (summing to one); dead particles have\n    weight `0.0`. Weighted particles are posterior samples, e.g. `r.P[r.Wns .> 0.0]` for\n    the default indicator kernel, where all alive particles have equal weight.\n- `C::Vector{Float64}`: final distance values (as returned by `dist!`) of all particles.\n- `\u03f5::Float64`: final \u03f5 (ABC kernel width) reached by the algorithm; equals `\u03f5_target`"
+            },
+            {
+              "uuid": "950ae3bb-d4bf-4db0-8138-3e38a2bc7c29",
+              "name": "GeneralizedRandomFourierFeatures",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "e6fb52d1a11177167ea25b91b2b5fef6a0943f1d",
+              "path": "src/rff_basis.jl",
+              "blob": "7ff02839b17f7feb6543d082cec2ee3772e6fa82",
+              "first_line": 7,
+              "last_line": 20,
+              "excerpt": "    RFFBasis{Tinner,Touter,T\u03c9,T\u03c4,Tsample}\n\nRandom Fourier Feature basis for kernel approximation.\n\nStores sampled frequencies `\u03c9` and phases `\u03c4`, and computes the feature map\n`\u03d5(x) = outer_weights * cos(\u03c9' * (x / inner_weights) + \u03c4)`.\n\n# Fields\n- `inner_weights`: Lengthscale parameter (divides input)\n- `outer_weights`: Output scaling (typically `\u221a(2/M)`)\n- `\u03c9`: Sampled frequencies of size `(input_dims, num_features)`\n- `\u03c4`: Sampled phases of size `(num_features,)`\n- `sample_params`: Callable that returns new `(\u03c9, \u03c4)` samples\n\"\"\""
+            },
+            {
+              "uuid": "4a954452-39e6-424b-ae51-38fc4bbc42ef",
+              "name": "VlasovMethods",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.1",
+              "tree": "3b23783588824013fac8f8cb07299d7da677ffe8",
+              "path": "docs/src/manual/initial_conditions.md",
+              "blob": "d2fdfcf2ad9913fd0759f1dc566d27abd3cd89cb",
+              "first_line": 54,
+              "last_line": 72,
+              "excerpt": "weight ``f_x(x) L / N``. Both sampling methods are internal types:\n\n```@example bumpontail\nusing Random\nusing VlasovMethods\n\nRandom.seed!(1234)\nparams = BumpOnTail()\naccepted = initialize!(ParticleDistribution(1, 1, 10_000), params)\nweighted = initialize!(ParticleDistribution(1, 1, 10_000), params,\n    VlasovMethods.ImportanceSampling())\n\n(sum(accepted.particles.w), sum(weighted.particles.w), 2\u03c0 / params.\u03ba)\n```\n\nThe accept\u2013reject sample carries the total weight ``\\int f \\, dx \\, dv = L`` exactly. The weights\nof the importance sample sum to its Sobol quadrature of that integral, which is close to ``L``.\n\n```@example bumpontail"
+            },
+            {
+              "uuid": "4f11539d-f4e6-47f3-a15e-0809978c3ed1",
+              "name": "BosonSampling",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.2.0",
+              "tree": "a8ea0689deb1cca97dd66496c570142206a38670",
+              "path": "README.md",
+              "blob": "2b342fe5c091d58bb6dcc3f24ea935e2dfafccbd",
+              "first_line": 44,
+              "last_line": 59,
+              "excerpt": "using BosonSampling\n\nn, m = 3, 6\ninput = Input{Bosonic}(first_modes(n, m))     # 3 indistinguishable photons in 6 modes\ninterf = RandHaar(m)                          # Haar-random interferometer\n\n# probability of an output pattern\nev = Event(input, FockDetection(ModeOccupation([0, 1, 0, 1, 1, 0])), interf)\ncompute_probability!(ev)\n\n# a sample from the output distribution\nev = Event(input, FockSample(), interf)\nsample!(ev)\n\n# partially distinguishable photons\ninput = Input{OneParameterInterpolation}(first_modes(n, m), 0.8)"
+            }
+          ],
+          "elapsed_seconds": 1.031
+        },
+        {
+          "query": "Read a FITS keyword from a header that was never written and guarantee the exact original unknown value",
+          "expected": null,
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.148
+        }
+      ]
+    },
+    "fresh": {
+      "input_sha256": "b5fdc1f43c48d98b8bead1dbe892653e458695a0b1fb64c3b9a8d85db877cfbb",
+      "counts": {
+        "positive": 7,
+        "native_package_hit": 0,
+        "docs_package_hit": 1,
+        "native_locator_hit": 0,
+        "docs_locator_hit": 1,
+        "negative": 3,
+        "native_package_false_positive": 1,
+        "native_docs_false_positive": 1,
+        "candidate_false_positive": 0
+      },
+      "records": [
+        {
+          "query": "Turn a read-only parsed JSON object into a recursively mutable dictionary without changing the existing view.",
+          "expected": "0f8b85d8-7281-11e9-16c2-39a750bddbf1",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.222
+        },
+        {
+          "query": "Give a Julia test suite its own generated module so helper names do not collide between test sets.",
+          "expected": "1bc83da4-3b8d-516f-aca4-4fe02f6d838f",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            1,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.133
+        },
+        {
+          "query": "Construct a sparse weighted graph from lists of edge endpoints and weights rather than adding edges one at a time.",
+          "expected": "47aef6b3-ad0c-573a-a1e2-d07658019622",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            3,
+            0
+          ],
+          "docs_total": 5,
+          "native": [],
+          "docs": [
+            {
+              "uuid": "665f6718-e944-491c-97a0-bc01f3ed948a",
+              "name": "OptimShortestPaths",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.1.0",
+              "tree": "1c8cf543100f44e84977e0b444e098fed3a60a60",
+              "path": "docs/src/cheatsheet.md",
+              "blob": "2c831749a3eeb63f994ad92aebb81ffa827b960d",
+              "first_line": 53,
+              "last_line": 68,
+              "excerpt": "# 1) Build a simple directed graph (each line includes why)\nedges   = [\n    Edge(1, 2, 1),  # edge from 1->2; index=1 must equal position 1 so weights[1] maps here\n    Edge(2, 3, 2),  # edge from 2->3; index=2 aligns with position 2 and weights[2]\n    Edge(1, 3, 3),  # edge from 1->3; index=3 aligns with position 3 and weights[3]\n    Edge(3, 4, 4),  # edge from 3->4; index=4 aligns with position 4 and weights[4]\n]\nweights = [\n    1.0,  # cost of edge[1] (1->2); non-negative for DMY requirements\n    1.0,  # cost of edge[2] (2->3);\n    3.0,  # cost of edge[3] (1->3);\n    2.0,  # cost of edge[4] (3->4);\n]\ngraph   = DMYGraph(4, edges, weights)  # constructs adjacency lists and validates index/weight alignment\n\n# 2) Compute distances"
+            },
+            {
+              "uuid": "4773fd7c-6dc0-4989-8854-e9e612562b10",
+              "name": "HDBSCAN",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.1",
+              "tree": "2de0fcc3d754127dd6c0ac255415e05eaa26ecf7",
+              "path": "src/HDBSCAN.jl",
+              "blob": "0a35e52b1554352d1ca21ddcb3db6dcf2ea79f80",
+              "first_line": 1585,
+              "last_line": 1602,
+              "excerpt": "    _brute_mst(mutual_reachability, min_samples)\n\nConstruct the Minimum Spanning Tree (MST) of a mutual reachability graph.\n\nThis function computes the MST from the provided mutual reachability graph,\nusing an implementation specialized for either dense or sparse input.\n\n# Arguments\n- `mutual_reachability`: Dense or sparse weighted adjacency matrix\n  representing the mutual reachability graph.\n- `min_samples::Union{Nothing, Int}=nothing`: Number of neighbors used to\n  define core points. This parameter is only required when processing\n  sparse graphs.\n\n# Returns\n- `Vector{MST_edge}`: Minimum spanning tree represented as a collection of\n  weighted edges.\n\"\"\""
+            },
+            {
+              "uuid": "665f6718-e944-491c-97a0-bc01f3ed948a",
+              "name": "OptimShortestPaths",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.1.0",
+              "tree": "1c8cf543100f44e84977e0b444e098fed3a60a60",
+              "path": "docs/src/cheatsheet.md",
+              "blob": "2c831749a3eeb63f994ad92aebb81ffa827b960d",
+              "first_line": 63,
+              "last_line": 73,
+              "excerpt": "    3.0,  # cost of edge[3] (1->3);\n    2.0,  # cost of edge[4] (3->4);\n]\ngraph   = DMYGraph(4, edges, weights)  # constructs adjacency lists and validates index/weight alignment\n\n# 2) Compute distances\ndist = dmy_sssp!(graph, 1)  # run DMY from source=1; dist[v] is shortest distance or INF if unreachable\n\n# 3) Distances + parents, and a path query\n(dist2, parent) = dmy_sssp_with_parents!(graph, 1)  # also returns parent[v] to reconstruct paths\n(distance, path) = find_shortest_path(graph, 1, 4)  # convenience: returns (distance, vertex path)"
+            },
+            {
+              "uuid": "dc48124f-afd3-49fa-9962-2c9cdaf82bd1",
+              "name": "LinearSegmentation",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.1",
+              "tree": "b5f76ad963d0da35dd2c71ef79bb4731ca9303c0",
+              "path": "README.md",
+              "blob": "17dcd4b296238b07867b0fb68394e28a74bf2976",
+              "first_line": 68,
+              "last_line": 76,
+              "excerpt": "This algorithm is *my take* on the dynamic programming approaches used by the R\npackages listed below (NB: not equivalent implementations!). In essence, a\nweighted directional graph is constructed, where each node corresponds to an\nindex of `xs`, and the edge weight between nodes corresponds to the\ngoodness-of-fit measure between the two nodes (segment length restrictions and\nmaximum error are both incorporated). The shortest weighted path that spans `xs`\nis the found with `Graphs.a_star` (see\n[Graphs.jl](https://github.com/JuliaGraphs/Graphs.jl)), and should correspond to\nthe best segmentation."
+            },
+            {
+              "uuid": "dc48124f-afd3-49fa-9962-2c9cdaf82bd1",
+              "name": "LinearSegmentation",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.1",
+              "tree": "b5f76ad963d0da35dd2c71ef79bb4731ca9303c0",
+              "path": "README.md",
+              "blob": "17dcd4b296238b07867b0fb68394e28a74bf2976",
+              "first_line": 67,
+              "last_line": 75,
+              "excerpt": "Shortest path This algorithm is *my take* on the dynamic programming approaches used by the R packages listed below (NB: not equivalent implementations!). In essence, a weighted directional graph is constructed, where each node corresponds to an index of `xs`, and the edge weight between nodes corresponds to the goodness-of-fit measure between the two nodes (segment length restrictions and maximum error are both incorporated). The shortest weighted path that spans `xs` is the found with `Graphs.a_star` (see [Graphs.jl](https://github.com/JuliaGraphs/Graphs.jl)), and should correspond to"
+            }
+          ],
+          "elapsed_seconds": 0.198
+        },
+        {
+          "query": "Give an array periodic indexing and shift every axis down by one when viewing a Fourier transform.",
+          "expected": "4f61f5a4-77b1-5117-aa51-3ab5ef4ef0cd",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            1,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.122
+        },
+        {
+          "query": "Read raw NetCDF values without applying scale factor, offset, fill value or time unit attributes.",
+          "expected": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            1,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.121
+        },
+        {
+          "query": "Iterate through keys in their insertion order in a dictionary without sorting the keys.",
+          "expected": "bac558e1-5e72-5ebc-8fee-abe8a469f55d",
+          "native_package_hit": false,
+          "docs_package_hit": true,
+          "native_locator_hit": false,
+          "docs_locator_hit": true,
+          "native_total": [
+            11,
+            9
+          ],
+          "docs_total": 5,
+          "native": [
+            {
+              "uuid": "bf6b1ec8-12ad-4501-972c-3dec0d675c2b",
+              "name": "GNSSDecoder",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "6.0.0",
+              "tree": "7759293e7bb0640de474fa94d295170dce59ae20",
+              "path": "src/storage.jl",
+              "blob": "af6d640fb0fe00d3909972a81bc0d6ce01ad42de",
+              "first_line": 38,
+              "last_line": 51,
+              "excerpt": "$(TYPEDEF)\n\nA dictionary from `Int` keys in `0:N-1` to values of type `V`, with one slot per possible\nkey allocated up front, so inserting, overwriting or deleting never allocates. This keeps\n[`decode!`](@ref) allocation-free for keyed stores of the decoded data (almanacs keyed by\nsatellite, HAS masks keyed by Mask ID, ...), whose key ranges are small and fixed by the\nICD.\n\nAn `AbstractDictionary` from Dictionaries.jl, so it reads like the `Dictionary` it\nreplaces (`d[key]`, `haskey`, `keys`, `pairs`, `length`, ...), except that it iterates in\n**ascending key order**, not insertion order. Any `AbstractDictionary` converts to it.\n\nInserting a key outside `0:N-1` throws.\n\"\"\""
+            },
+            {
+              "uuid": "1b20ab03-d99d-403f-8d72-12834f328db8",
+              "name": "StaticDictTrees",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.6",
+              "tree": "9b163b1dbd6660f2d85dda75586d8edcf3f6b8b3",
+              "path": "README.md",
+              "blob": "900e0393ce965005f17dd8733bb215355b2dc31f",
+              "first_line": 213,
+              "last_line": 228,
+              "excerpt": "# Iterate over all leaves in the same order they were inserted\nfor (key, val) in part_mass\n    println(\"Path: $key, Value: $val\")\nend\n\n# Convert to a standard dictionary\nDict(part_mass)\n\n# Get all leaf keys\nkeys(part_mass)\n\n# Get all leaf values (returns a lazy iterator, just like a standard Dict)\nvalues(part_mass)\n\n# Get all leaf values as a zero-allocation `SubArray` view preserving insertion order\nvalues_view(part_mass)"
+            },
+            {
+              "uuid": "77580646-997d-4218-a3cc-42097ecd1c68",
+              "name": "BioFindr",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.4.0",
+              "tree": "baf83ccc6f15d29e6be903214549db2662744085",
+              "path": "src/bayesiannets.jl",
+              "blob": "1a6f08c31093dc07ca27db59ff68724250e6176d",
+              "first_line": 176,
+              "last_line": 181,
+              "excerpt": "    greedy_insertions!(sorted_vertices, weights)\n\nIteratively improve a topological ordering `sorted_vertices` of vertices by greedy insertion. For each vertex `x` in the current ordering, find the position `y` that maximises the gain in total edge weight when `x` is moved to position `y`. The gain is defined as the sum of weights of edges that go from a lower-ranked vertex to a higher-ranked vertex after the move, minus the corresponding sum before the move. Iteration continues until no improving move is found.\n\nThe `weights` dictionary maps `(source_idx, target_idx)` tuples to edge weights (posterior probabilities).\n\"\"\""
+            },
+            {
+              "uuid": "c545543a-02c4-4096-84a3-0780c01847b5",
+              "name": "BioNExt",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "cb8950f50f10474b9d403dc5109eb24a21a11216",
+              "path": "docs/src/manual/03-building.md",
+              "blob": "eb5231c35a0d36ef88d13d4fe50a6c92708a8cdd",
+              "first_line": 51,
+              "last_line": 66,
+              "excerpt": "A graph behaves like an ordered dictionary of resources:\n\n```julia\nkg[\"UniProt:P04637\"]                    # the Protein\nhaskey(kg, \"UniProt:P04637\")            # -> true\nget(kg, \"nope\", nothing)                # -> nothing\nkeys(kg)                                # ids in insertion order\nfor r in kg                             # iterate resources in insertion order\n    println(class_name(r), \"\\t\", r.id)\nend\n```\n\nResources are mutable, so edit them in place:\n\n```julia\np = kg[\"UniProt:P04637\"]"
+            },
+            {
+              "uuid": "77580646-997d-4218-a3cc-42097ecd1c68",
+              "name": "BioFindr",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.4.0",
+              "tree": "baf83ccc6f15d29e6be903214549db2662744085",
+              "path": "src/bayesiannets.jl",
+              "blob": "1a6f08c31093dc07ca27db59ff68724250e6176d",
+              "first_line": 128,
+              "last_line": 128,
+              "excerpt": "vertices are sorted iteratively by inserting vertices in the position in the current ordering yields the maximum possible gain of edge weights, where the gain is counted as the difference between the sum of new edges weight included and the sum of old edge weights lost, where edges are counted only if their source vertex precedes their target vertex in the ordering. The output is a directed graph and a dictionary to map vertex names to numbers."
+            }
+          ],
+          "docs": [
+            {
+              "uuid": "bf6b1ec8-12ad-4501-972c-3dec0d675c2b",
+              "name": "GNSSDecoder",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "6.0.0",
+              "tree": "7759293e7bb0640de474fa94d295170dce59ae20",
+              "path": "src/storage.jl",
+              "blob": "af6d640fb0fe00d3909972a81bc0d6ce01ad42de",
+              "first_line": 38,
+              "last_line": 51,
+              "excerpt": "$(TYPEDEF)\n\nA dictionary from `Int` keys in `0:N-1` to values of type `V`, with one slot per possible\nkey allocated up front, so inserting, overwriting or deleting never allocates. This keeps\n[`decode!`](@ref) allocation-free for keyed stores of the decoded data (almanacs keyed by\nsatellite, HAS masks keyed by Mask ID, ...), whose key ranges are small and fixed by the\nICD.\n\nAn `AbstractDictionary` from Dictionaries.jl, so it reads like the `Dictionary` it\nreplaces (`d[key]`, `haskey`, `keys`, `pairs`, `length`, ...), except that it iterates in\n**ascending key order**, not insertion order. Any `AbstractDictionary` converts to it.\n\nInserting a key outside `0:N-1` throws.\n\"\"\""
+            },
+            {
+              "uuid": "1b20ab03-d99d-403f-8d72-12834f328db8",
+              "name": "StaticDictTrees",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.6",
+              "tree": "9b163b1dbd6660f2d85dda75586d8edcf3f6b8b3",
+              "path": "README.md",
+              "blob": "900e0393ce965005f17dd8733bb215355b2dc31f",
+              "first_line": 213,
+              "last_line": 228,
+              "excerpt": "# Iterate over all leaves in the same order they were inserted\nfor (key, val) in part_mass\n    println(\"Path: $key, Value: $val\")\nend\n\n# Convert to a standard dictionary\nDict(part_mass)\n\n# Get all leaf keys\nkeys(part_mass)\n\n# Get all leaf values (returns a lazy iterator, just like a standard Dict)\nvalues(part_mass)\n\n# Get all leaf values as a zero-allocation `SubArray` view preserving insertion order\nvalues_view(part_mass)"
+            },
+            {
+              "uuid": "c545543a-02c4-4096-84a3-0780c01847b5",
+              "name": "BioNExt",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "cb8950f50f10474b9d403dc5109eb24a21a11216",
+              "path": "docs/src/manual/03-building.md",
+              "blob": "eb5231c35a0d36ef88d13d4fe50a6c92708a8cdd",
+              "first_line": 51,
+              "last_line": 66,
+              "excerpt": "A graph behaves like an ordered dictionary of resources:\n\n```julia\nkg[\"UniProt:P04637\"]                    # the Protein\nhaskey(kg, \"UniProt:P04637\")            # -> true\nget(kg, \"nope\", nothing)                # -> nothing\nkeys(kg)                                # ids in insertion order\nfor r in kg                             # iterate resources in insertion order\n    println(class_name(r), \"\\t\", r.id)\nend\n```\n\nResources are mutable, so edit them in place:\n\n```julia\np = kg[\"UniProt:P04637\"]"
+            },
+            {
+              "uuid": "bac558e1-5e72-5ebc-8fee-abe8a469f55d",
+              "name": "OrderedCollections",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.0.3",
+              "tree": "b079a6affebde167dad8ffe0d670b53917fbcb68",
+              "path": "docs/src/index.md",
+              "blob": "78b8cd50aa95f9cf7de750169f90975fef110912",
+              "first_line": 54,
+              "last_line": 56,
+              "excerpt": "The insertion order is conserved when iterating on the dictionary itself,\nits keys (through `keys(d)`), or its values (through `values(d)`).\nAll standard `Associative` and `Dict` functions are available for `OrderedDicts`"
+            },
+            {
+              "uuid": "89b048f0-36f8-47dc-b812-110e59d1ec6a",
+              "name": "REPLference",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.1",
+              "tree": "a323a467c30512a86c2d337484161db437d57539",
+              "path": "src/_14_dict.jl",
+              "blob": "78fa5ffdfd813fb9bd1c641b63ed043d018045a5",
+              "first_line": 229,
+              "last_line": 232,
+              "excerpt": "To simplify the process, you can use `keys(d)`, `values(d)`, or `zip(keys(d), values(d))` to\niterate over the keys, values, or keys and values in the dictionary `d` respectively. Note\nthat elements in a dictionary are unordered, so loops over dictionaries will likely return\nelements in a random order."
+            }
+          ],
+          "elapsed_seconds": 0.267
+        },
+        {
+          "query": "Configure a shell command option that accepts an integer and uses zero if the caller omits it.",
+          "expected": "c7e460c6-2fb9-53a9-8c5b-16f535851c63",
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            3,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.108
+        },
+        {
+          "query": "Build a SimpleWeightedGraph with add_edge! that preserves an exactly zero-weight edge in the sparse structure.",
+          "expected": null,
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.7
+        },
+        {
+          "query": "Modify a read-only JSON3 Object in place without copying it or writing to the backing source.",
+          "expected": null,
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            15,
+            20
+          ],
+          "docs_total": 0,
+          "native": [
+            {
+              "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+              "name": "Parquet2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.37",
+              "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+              "path": "docs/src/faq.md",
+              "blob": "91b2b9a99c9548a07ee0d542037358af84c6469c",
+              "first_line": 16,
+              "last_line": 23,
+              "excerpt": "Parquet is best for large tabular datasets (``\\gtrsim 10~\\textrm{GB}``) where some level of compression\nis desirable and very often the datasets are partitioned into multiple separate files.  In some\ncases, the more efficient data storage comes at a high cost in terms of CPU usage and extra memory\nallocations.  For example, null values are still present (as arbitrary bytes) in the underlying data\nbuffer.  In parquet they are skipped, meaning that the locations of individual elements in nullable\nparquet columns are not knowable *a priori*.  A consequence of this is that reading nullable values\nfrom parquet will always be significantly less efficient than loading the same values from arrow,\nbut the parquet itself will be smaller, particularly if there is a large number of nulls."
+            },
+            {
+              "uuid": "df172679-9d9b-4a02-a92c-27cb5f9e1c5c",
+              "name": "ReactantServerClient",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.0.0",
+              "tree": "ad21735a8caa9e745c96bbf48e7de05f6e7dcb93",
+              "path": "src/Inference.jl",
+              "blob": "7b8d68827934b7f4756f7dbeeea5cd3db2fc5a07",
+              "first_line": 129,
+              "last_line": 136,
+              "excerpt": "Resolve one deferred descriptor against the pool: the wire tensor plus its payload. On an\nSHM-backed pool the tensor carries the three `shared_memory_*` parameters and `raw` is empty\n(`UInt8[]`); the payload stays in the registered region. On an inline pool the tensor carries\nonly `name`, `datatype`, and reversed row-major `shape` (no `contents` field), and `raw` is a\n`Vector{UInt8}` aliasing the pool slot (zero-copy `unsafe_wrap`). `raw` is parallel to the\ntensor: `_materialize_inputs` lines it up with `inputs` so `raw_input_contents[i]` corresponds\nto `inputs[i]`. The server codec rejects a request whose `raw_input_contents` is non-empty\nbut does not match the input count; that all-or-nothing property holds because"
+            },
+            {
+              "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+              "name": "Arrow",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.8.1",
+              "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+              "path": "docs/src/manual.md",
+              "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+              "first_line": 47,
+              "last_line": 53,
+              "excerpt": "\ntable = Arrow.Table(\"data.arrow\")\n```\n\n### `Arrow.Table`\n\nThe type of `table` in this example will be an `Arrow.Table`. When \"reading\" the arrow data, `Arrow.Table` first [\"mmapped\"](https://en.wikipedia.org/wiki/Mmap) the `data.arrow` file, which is an important technique for dealing with data larger than available RAM on a system. By \"mmapping\" a file, the OS doesn't actually load the entire file contents into RAM at the same time, but file contents are \"swapped\" into RAM as different regions of a file are requested. Once \"mmapped\", `Arrow.Table` then inspected the metadata in the file to determine the number of columns, their names and types, at which byte offset each column begins in the file data, and even how many \"batches\" are included in this file (arrow tables may be partitioned into one or more \"record batches\" each containing portions of the data). Armed with all the appropriate metadata, `Arrow.Table` then created custom array objects ([`Arrow.ArrowVector`](@ref)), which act as \"views\" into the raw arrow memory bytes. This is a significant point in that no extra memory is allocated for \"data\" when reading arrow data. This is in contrast to if we wanted to read data from a csv file as columns into Julia structures; we would need to allocate those array structures ourselves, then parse the file, \"filling in\" each element of the array with the data we parsed from the file. Arrow data, on the other hand, is *already laid out in memory or on disk* in a binary format, and as long as we have the metadata to interpret the raw bytes, we can figure out whether to treat those bytes as a `Vector{Float64}`, etc. A sample of the kinds of arrow array types you might see when deserializing arrow data, include:"
+            },
+            {
+              "uuid": "ff366017-094f-4144-bd70-a828a0d67152",
+              "name": "BufferIO",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.4",
+              "tree": "b84bf66fbb930f7f082484a1810e3baa8c6899e1",
+              "path": "docs/src/serde.md",
+              "blob": "067b71f2d37ad6b8ab7c4813abf18bb57d724a90",
+              "first_line": 23,
+              "last_line": 23,
+              "excerpt": "**Option 1**: Allocate a `Vector` to load partial data in, then load the `UInt64` from the `Vector`. This incurs a hidden allocation in something as low-level as reading a single integer. If the buffer size is small, the allocation is not amortized and may even happen for *every integer read*. That is completely unacceptable for a library which is built around zero-copy access to the internal buffer of the io objects."
+            },
+            {
+              "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+              "name": "Arrow",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.8.1",
+              "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+              "path": "docs/src/manual.md",
+              "blob": "154a3a3ff0053f00e3e7268f28a6307ddaae129d",
+              "first_line": 53,
+              "last_line": 53,
+              "excerpt": "in the file to determine the number of columns, their names and types, at which byte offset each column begins in the file data, and even how many \"batches\" are included in this file (arrow tables may be partitioned into one or more \"record batches\" each containing portions of the data). Armed with all the appropriate metadata, `Arrow.Table` then created custom array objects ([`Arrow.ArrowVector`](@ref)), which act as \"views\" into the raw arrow memory bytes. This is a significant point in that no extra memory is allocated for \"data\" when reading arrow data. This is in contrast to if we wanted to read data from a csv file as columns into Julia structures; we would need to allocate those array structures ourselves, then parse the file, \"filling in\" each element of the array with the data we"
+            }
+          ],
+          "docs": [],
+          "elapsed_seconds": 0.354
+        },
+        {
+          "query": "Read raw NetCDF values without applying scale factor and simultaneously apply that scale factor to the same returned values.",
+          "expected": null,
+          "native_package_hit": false,
+          "docs_package_hit": false,
+          "native_locator_hit": false,
+          "docs_locator_hit": false,
+          "native_total": [
+            0,
+            0
+          ],
+          "docs_total": 0,
+          "native": [],
+          "docs": [],
+          "elapsed_seconds": 0.537
+        }
+      ]
+    }
+  }
+}

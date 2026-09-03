@@ -1,4 +1,5 @@
-<% title = [@feed_package&.name, "Release, mirror, and runtime observations"].compact.join(" · ") %>
+<% first_registrations = @feed_filter[:kind] == "first_registration" %>
+<% title = [@feed_package&.name, first_registrations ? "First observed registrations" : "Release, mirror, and runtime observations"].compact.join(" · ") %>
 <% content_for :page_title, title %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav aria-label="Catalog navigation" class="mb-6 flex flex-wrap gap-4 text-sm text-indigo-700">
@@ -11,6 +12,9 @@
   </nav>
   <h1 class="text-3xl font-semibold"><%= title %></h1>
   <%= render "feed_snapshot" %>
+  <% if first_registrations %>
+    <p class="mt-2 text-sm text-gray-700">Package UUIDs first seen in the retained registry observation window. Dates show when the service observed the registration.</p>
+  <% end %>
   <%= form_tag observations_path, method: :get, class: "mt-4 flex flex-wrap items-end gap-2" do %>
     <% @feed_filter.except(:kind).each do |key, value| %>
       <%= hidden_field_tag key, value, id: nil %>
@@ -18,7 +22,7 @@
     <div>
       <%= label_tag :kind, "Observation type", class: "mb-1 block text-sm font-medium" %>
       <%= select_tag :kind, options_for_select([["All observations", ""]] + @observation_kinds.invert.to_a, @feed_filter[:kind]),
-                     class: "min-h-11 max-w-full rounded-md border border-panel-boundary bg-white px-2 text-sm" %>
+                     class: "native-select max-w-full rounded-md border border-panel-boundary bg-white px-2 text-sm" %>
     </div>
     <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white px-3 text-sm hover:bg-gray-50" %>
   <% end %>
@@ -41,12 +45,24 @@
                  "registry_yank" => "Yanked in #{event.fetch('registry_name', 'General')}"}.fetch(event["kind"], "Release observation") %>
           <% end %>
           <% if event["source"].present? %>
-            · <%= link_to "Observed source", event["source"], class: "text-indigo-700 underline" %>
+            <% source_label = event["kind"].start_with?("registry_") ? "Package archive endpoint" : "Observed source" %>
+            · <%= link_to source_label, event["source"], class: "text-indigo-700 underline" %>
           <% end %>
         <% else %>
           · <%= link_to event["name"], event["source"], class: "font-medium text-indigo-700 underline" %> · Local mirror observation
         <% end %>
         <p class="mt-1 break-all font-mono text-xs"><%= event["tree"] || event["revision"] %></p>
+        <% if event["registry_transitions"].present? %>
+          <details class="mt-1">
+            <summary class="min-h-11 cursor-pointer py-3">Registry transitions (<%= event["registry_transitions"].size %>)</summary>
+            <ul class="space-y-2 break-all text-xs">
+              <% event["registry_transitions"].each do |transition| %>
+                <li><time datetime="<%= transition["observed_at"] %>"><%= transition["observed_at"] %></time>
+                  · <code><%= transition["registry_before"] %></code> to <code><%= transition["registry_after"] %></code></li>
+              <% end %>
+            </ul>
+          </details>
+        <% end %>
       </li>
     <% end %>
   </ul>

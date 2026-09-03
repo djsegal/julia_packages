@@ -1,0 +1,1140 @@
+{
+  "origin": "http://127.0.0.1:3777",
+  "catalog": "ea5ad86b9fe319a857896f3ccc285e896eca1cf07f8d0a3de4d93a650e8fc324",
+  "fixture_sha256": "a947dbe04e4a4c31ce9c180466f19813f4f4dab73d6f6e918feef87cc393cfd6",
+  "records": [
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute the maximum flow of a directed graph with edge capacities in Julia",
+        "likely": [
+          "GraphsFlows",
+          "LightGraphsFlows",
+          "Graphs"
+        ],
+        "requires": "maximum flow operation accepting directed capacities"
+      },
+      "path": "/api/v1/search",
+      "ms": 218.292,
+      "response_sha256": "5200d6bc7cd22def13453171254638dfa400754d0642547ed4d2a0beef05002b",
+      "count": 8,
+      "status": null,
+      "results": [
+        {
+          "name": "LightGraphsFlows",
+          "uuid": "2f5eb75a-258c-59e0-affc-f41c55f75335",
+          "url": "/p/lightgraphsflows",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaGraphs/LightGraphsFlows.jl/blob/2f96630e804183fc549558ef278573daaea1d47f/README.md#L30-L45",
+            "version": "0.4.2",
+            "tree": "ac0a81bf146ab5759e027f0b51f678d1d149a0d0",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "\njulia> for e in flow_edges\n    u, v, f = e\n    LG.add_edge!(flow_graph, u, v)\n    capacity_matrix[u,v] = f\nend\n\njulia> f, F = maximum_flow(flow_graph, 1, 8) # Run default maximum_flow (push-relabel) without the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix) # Run default maximum_flow with the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=EdmondsKarpAlgorithm()) # Run Edmonds-Karp algorithm\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=DinicAlgorithm()) # Run Dinic's algorithm\n\njulia> f, F, labels = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=BoykovKolmogorovAlgorithm()) # Run Boykov-Kolmogorov algorithm"
+          }
+        },
+        {
+          "name": "GraphsFlows",
+          "uuid": "06909019-6f44-4949-96fc-b9d9aaa02889",
+          "url": "/p/graphsflows",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaGraphs/GraphsFlows.jl/blob/37a1c9d5c8e2a3039579b8236bc2f801b67b3b4d/README.md#L29-L43",
+            "version": "0.1.1",
+            "tree": "c00a68bafabb86a79b88d82b400dcecf653450f7",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "julia> for e in flow_edges\n    u, v, f = e\n    Graphs.add_edge!(flow_graph, u, v)\n    capacity_matrix[u,v] = f\nend\n\njulia> f, F = maximum_flow(flow_graph, 1, 8) # Run default maximum_flow (push-relabel) without the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix) # Run default maximum_flow with the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=EdmondsKarpAlgorithm()) # Run Edmonds-Karp algorithm\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=DinicAlgorithm()) # Run Dinic's algorithm\n\njulia> f, F, labels = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=BoykovKolmogorovAlgorithm()) # Run Boykov-Kolmogorov algorithm"
+          }
+        },
+        {
+          "name": "ParGOGraphs",
+          "uuid": "9c72e466-2585-4cd6-b2fc-9c3ab070dc04",
+          "url": "/p/pargographs",
+          "evidence": {
+            "path": "src/maximum_flow/ford_fulkerson.jl",
+            "source": "https://storage.julialang.net/package/9c72e466-2585-4cd6-b2fc-9c3ab070dc04/fcea710104f60ea6edbafaa58d192f5c0e4bb2b3",
+            "version": "0.1.0",
+            "tree": "fcea710104f60ea6edbafaa58d192f5c0e4bb2b3",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    flow_capacity(state::MaxFlowState, G::AbstractGraph, s, t)::Tuple{Float64, Float64}\n\nReturns the current flow and capacity in the edge `(s, t)`.\n\n# Arguments\n- `state`: Current maximum flow state in the graph `G`.\n- `G`: Reference graph.\n- `s`: Source vertex.\n- `t`: Destination vertex.\n\n# Returns\n- `flow`: Current flow in the edge `(s, t)`.\n- `capacity`: Current capacity in the edge `(s, t)`.\n\"\"\""
+          }
+        },
+        {
+          "name": "Moonshine",
+          "uuid": "99b31415-443e-43a2-8bf4-ca532bb4a161",
+          "url": "/p/moonshine",
+          "evidence": {
+            "path": "docs/src/guides/quickstart.md",
+            "source": null,
+            "version": "0.4.6",
+            "tree": "5581010816e3eb43f5d19bb12745ad12708f7320",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "invoking [`GraphsFlows.maximum_flow`](@extref) from\n[GraphFlows.jl](https://juliagraphs.org/GraphsFlows.jl/dev/):\n```@repl\nusing Graphs, GraphsFlows, SparseArrays\ncapmat = spzeros(Float64, nv(arg), nv(arg)); # 0-initialized sparse matrix\nfor e \u2208 edges(arg) # fill capacity matrix\n    ibl = (inv \u2218 branchlength)(arg, e) # capacity = 1/length of branch\n    capmat[src(e), dst(e)] = capmat[dst(e), src(e)] = ibl\nend\nflow, flowmat = maximum_flow(arg, 1, 2, capmat)\ndroptol!(flowmat, (eps \u2218 eltype)(flowmat)) # optional cleanup\n```\n\n!!! note \"Julia\ud83d\udc76: function \u2218 composition\"\n    **{tl;dr} `(f \u2218 g)(x...)` = `f(g(x...))`**\n\n    `\u2218` is obtained in the REPL via LaTeX-type syntax and tab completion: just"
+          }
+        },
+        {
+          "name": "MultilayerGraphs",
+          "uuid": "af984530-d72f-4904-8b81-b992bbbeaf3f",
+          "url": "/p/multilayergraphs",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/JuliaGraphs/MultilayerGraphs.jl/blob/02c5d0bbc1cfbbbf5a21ee60645852f849ce5634/docs/src/index.md#L64-L83",
+            "version": "1.1.5",
+            "tree": "6f151c09ea7e6c0818156e2eb0c4be17eeeed592",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Here we illustrate how to define, handle and analyse a `MultilayerGraph` (the directed version is completely analogous).\n\n```julia\n# Install necessary tutorial dependencies \nusing Pkg\nPkg.add([\"Revise\", \"Distributions\", \"Graphs\", \"SimpleValueGraphs\", \n         \"LoggingExtras\", \"StatsBase\", \"SimpleWeightedGraphs\", \n         \"MetaGraphs\", \"Agents\", \"MultilayerGraphs\"])\n\n# Import necessary tutorial dependencies\nusing Revise\nusing StatsBase, Distributions\nusing Graphs, SimpleWeightedGraphs, MetaGraphs, SimpleValueGraphs\nusing MultilayerGraphs\n```\n\nDefine some constants that will prove useful later in the tutorial:\n\n```julia\n# Set the minimum and maximum number of nodes_list and edges for random graphs"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute the maximum flow of a directed graph with edge capacities in Julia",
+        "likely": [
+          "GraphsFlows",
+          "LightGraphsFlows",
+          "Graphs"
+        ],
+        "requires": "maximum flow operation accepting directed capacities"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 144.044,
+      "response_sha256": "7bcb4534deb08a787b3035a369948aa50496afd4f77c0a6414396dc84d296bd6",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "LightGraphsFlows",
+          "uuid": "2f5eb75a-258c-59e0-affc-f41c55f75335",
+          "url": "/evidence/17f30c2394f8281ddce711ae7c14286f12e838388143d641db28ba26dbd818cb",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaGraphs/LightGraphsFlows.jl/blob/2f96630e804183fc549558ef278573daaea1d47f/README.md#L30-L45",
+            "version": "0.4.2",
+            "tree": "ac0a81bf146ab5759e027f0b51f678d1d149a0d0",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "\njulia> for e in flow_edges\n    u, v, f = e\n    LG.add_edge!(flow_graph, u, v)\n    capacity_matrix[u,v] = f\nend\n\njulia> f, F = maximum_flow(flow_graph, 1, 8) # Run default maximum_flow (push-relabel) without the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix) # Run default maximum_flow with the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=EdmondsKarpAlgorithm()) # Run Edmonds-Karp algorithm\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=DinicAlgorithm()) # Run Dinic's algorithm\n\njulia> f, F, labels = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=BoykovKolmogorovAlgorithm()) # Run Boykov-Kolmogorov algorithm"
+          }
+        },
+        {
+          "name": "GraphsFlows",
+          "uuid": "06909019-6f44-4949-96fc-b9d9aaa02889",
+          "url": "/evidence/5d558cd3eed923b6c06eca74c776f5280aac83cadd589b71bb2ca1f72561b030",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaGraphs/GraphsFlows.jl/blob/37a1c9d5c8e2a3039579b8236bc2f801b67b3b4d/README.md#L29-L43",
+            "version": "0.1.1",
+            "tree": "c00a68bafabb86a79b88d82b400dcecf653450f7",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "julia> for e in flow_edges\n    u, v, f = e\n    Graphs.add_edge!(flow_graph, u, v)\n    capacity_matrix[u,v] = f\nend\n\njulia> f, F = maximum_flow(flow_graph, 1, 8) # Run default maximum_flow (push-relabel) without the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix) # Run default maximum_flow with the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=EdmondsKarpAlgorithm()) # Run Edmonds-Karp algorithm\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=DinicAlgorithm()) # Run Dinic's algorithm\n\njulia> f, F, labels = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=BoykovKolmogorovAlgorithm()) # Run Boykov-Kolmogorov algorithm"
+          }
+        },
+        {
+          "name": "LightGraphsFlows",
+          "uuid": "2f5eb75a-258c-59e0-affc-f41c55f75335",
+          "url": "/evidence/5a2c74fce8a57211adf5553a56b9cce30da8d82c9a430105278d47b36e782a2b",
+          "evidence": {
+            "path": "src/maximum_flow.jl",
+            "source": null,
+            "version": "0.4.2",
+            "tree": "ac0a81bf146ab5759e027f0b51f678d1d149a0d0",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "    u, v, f = e\n    lg.add_edge!(flow_graph, u, v)\n    capacity_matrix[u,v] = f\nend\n\njulia> f, F = maximum_flow(flow_graph, 1, 8) # Run default maximum_flow (push-relabel) without the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix) # Run default maximum_flow with the capacity_matrix\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=EdmondsKarpAlgorithm()) # Run Edmonds-Karp algorithm\n\njulia> f, F = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=DinicAlgorithm()) # Run Dinic's algorithm\n\njulia> f, F, labels = maximum_flow(flow_graph, 1, 8, capacity_matrix, algorithm=BoykovKolmogorovAlgorithm()) # Run Boykov-Kolmogorov algorithm\n"
+          }
+        },
+        {
+          "name": "LightGraphsFlows",
+          "uuid": "2f5eb75a-258c-59e0-affc-f41c55f75335",
+          "url": "/evidence/4db33f8d5d8a2d02133943277c9a4a151e6ad064d2202ffb21c9e1223a16e58a",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaGraphs/LightGraphsFlows.jl/blob/2f96630e804183fc549558ef278573daaea1d47f/README.md#L61-L76",
+            "version": "0.4.2",
+            "tree": "ac0a81bf146ab5759e027f0b51f678d1d149a0d0",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "\njulia> capacity_matrix = zeros(Int, 8, 8) # Create a capacity matrix\n\njulia> for e in flow_edges\n    u, v, f = e\n    LG.add_edge!(flow_graph, u, v)\n    capacity_matrix[u, v] = f\nend\n\njulia> f, F = multiroute_flow(flow_graph, 1, 8, capacity_matrix, routes = 2) # Run default multiroute_flow with an integer number of routes = 2\n\njulia> f, F = multiroute_flow(flow_graph, 1, 8, capacity_matrix, routes = 1.5) # Run default multiroute_flow with a noninteger number of routes = 1.5\n\njulia> points = multiroute_flow(flow_graph, 1, 8, capacity_matrix) # Run default multiroute_flow for all the breaking points values\n\njulia> f, F = multiroute_flow(points, 1.5) # Then run multiroute flow algorithm for any positive number of routes"
+          }
+        },
+        {
+          "name": "GraphsFlows",
+          "uuid": "06909019-6f44-4949-96fc-b9d9aaa02889",
+          "url": "/evidence/b8fad33132bbc97c2c657d0ef51114f4f987018331814515de772dde3247f1d6",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaGraphs/GraphsFlows.jl/blob/37a1c9d5c8e2a3039579b8236bc2f801b67b3b4d/README.md#L59-L74",
+            "version": "0.1.1",
+            "tree": "c00a68bafabb86a79b88d82b400dcecf653450f7",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "julia> capacity_matrix = zeros(Int, 8, 8) # Create a capacity matrix\n\njulia> for e in flow_edges\n    u, v, f = e\n    Graphs.add_edge!(flow_graph, u, v)\n    capacity_matrix[u, v] = f\nend\n\njulia> f, F = multiroute_flow(flow_graph, 1, 8, capacity_matrix, routes = 2) # Run default multiroute_flow with an integer number of routes = 2\n\njulia> f, F = multiroute_flow(flow_graph, 1, 8, capacity_matrix, routes = 1.5) # Run default multiroute_flow with a noninteger number of routes = 1.5\n\njulia> points = multiroute_flow(flow_graph, 1, 8, capacity_matrix) # Run default multiroute_flow for all the breaking points values\n\njulia> f, F = multiroute_flow(points, 1.5) # Then run multiroute flow algorithm for any positive number of routes\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "inner join two tables using two key columns whose names differ on each side",
+        "likely": [
+          "DataFrames",
+          "FlexiJoins"
+        ],
+        "requires": "conjunctive multicolumn equijoin with distinct key names"
+      },
+      "path": "/api/v1/search",
+      "ms": 116.454,
+      "response_sha256": "d4dbd47c659e4cfae581c8912b28f153f4a4aaf17b5b04819db65a47d043c150",
+      "count": 2,
+      "status": null,
+      "results": [
+        {
+          "name": "ObjectSim",
+          "uuid": "a0e4028b-abb6-4164-a86c-f7595e5e1f89",
+          "url": "/p/objectsim",
+          "evidence": null
+        },
+        {
+          "name": "TrimF1",
+          "uuid": "5b1c1a52-8f0e-4b0a-9d55-1600f1a0c0de",
+          "url": "/p/trimf1",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "inner join two tables using two key columns whose names differ on each side",
+        "likely": [
+          "DataFrames",
+          "FlexiJoins"
+        ],
+        "requires": "conjunctive multicolumn equijoin with distinct key names"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 24.215,
+      "response_sha256": "a491e368c89a894ac1d577af7b5321cb7ef73b7339426d609f6ca6a3208d11f6",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "summarize posterior draws with split R hat and effective sample size",
+        "likely": [
+          "MCMCDiagnosticTools",
+          "MCMCChains",
+          "ArviZ"
+        ],
+        "requires": "both split R-hat and effective sample size of posterior chains"
+      },
+      "path": "/api/v1/search",
+      "ms": 575.304,
+      "response_sha256": "abeac3861b81b8207d015e09778f9c0730cc59816f6a28e5bc027c46176a5c94",
+      "count": 19,
+      "status": null,
+      "results": [
+        {
+          "name": "NetworkPopulations",
+          "uuid": "292a1bb4-fa15-4f11-86f3-3196e66d7b42",
+          "url": "/p/networkpopulations",
+          "evidence": {
+            "path": "src/inter_network_models/summaries/predictives/posterior_predictive.jl",
+            "source": null,
+            "version": "0.0.2",
+            "tree": "b915477fa625804fee48361ae18c915222372f26",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    draw_sample(mcmc::InvMcmcSampler, predictive::PosteriorPredictive; kwargs...)\n\nDraw samples from the posterior predictive using the given iMCMC sampler. This involves two steps \n1. Draw parameters from posterior (mode and \u03b3) \n2. Draw sample from model at these parameter values\n\nThis has also two keyword arguments \n* `n_samples` = number of draws from the posterior (mode and \u03b3 combinations)\n* `n_reps` = number of samples from model at each combination of mode and \u03b3\n\"\"\""
+          }
+        },
+        {
+          "name": "PrettyTables",
+          "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+          "url": "/p/prettytables",
+          "evidence": {
+            "path": "docs/src/man/docx/docx_backend.md",
+            "source": null,
+            "version": "3.5.1",
+            "tree": "eeac4c9337f876c3c32b8da732141953567f57c9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "    the specified row indices (e.g., `[1, 3]` draws after rows 1 and 3). The line after the\n    last data row is only drawn if `horizontal_line_after_data_rows` is `true`.\n- `horizontal_line_after_data_rows::Bool`: Draw a line under the data table section.\n- `horizontal_line_before_row_group_label::Bool`: Draw a line above each row group divider.\n- `horizontal_line_after_row_group_label::Bool`: Draw a line below each row group divider.\n- `horizontal_line_before_summary_rows::Bool`: Draw a line between the data rows and the\n    summary rows.\n- `horizontal_line_after_summary_rows::Bool`: Draw a line under the last summary row.\n- `vertical_line_at_beginning::Bool`: Draw a vertical line on the left side of the content\n    area (excludes title/subtitle and footnotes)."
+          }
+        },
+        {
+          "name": "ConsensusBasedX",
+          "uuid": "8f5ebde3-ef8e-4825-b277-c25898c0de77",
+          "url": "/p/consensusbasedx",
+          "evidence": {
+            "path": "src/interface/sample.jl",
+            "source": null,
+            "version": "1.3.1",
+            "tree": "20622e5c292c3f57bc8b704546a927bad82c5f19",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "```julia\nsample(f; keywords...)\n```\n\n```julia\nsample(f, config::NamedTuple)\n```\n\nSample the distribution `exp(-\u03b1f)` using Consensus-Based Sampling (see [Distribution sampling](@ref)).\n\nYou must specify the dimension `D` of the problem. Other paramters (e.g. the number of particles `N` or the number of ensembles `M`) can also be specified; see [Summary of options](@ref).\n\n# Examples\n\n```julia\nout = sample(f, D = 2, extended_output = true);\nout.sample\n```\n\n```julia\nconfig = (; D = 2, extended_output = true);\nout = sample(f, config);\nout.sample\n```\n\n```julia\nout = sample(f, D = 2, N = 20, extended_output = true);\nout.sample\n```\n\n```julia\nconfig = (; D = 2, N = 20, extended_output = true);\nout = sample(f, config);\nout.sample\n```\n\"\"\""
+          }
+        },
+        {
+          "name": "DEMetropolis",
+          "uuid": "b4be8cd2-ef9b-406c-8da0-f1f18fb2b05e",
+          "url": "/p/demetropolis",
+          "evidence": {
+            "path": "docs/src/tutorial.md",
+            "source": "https://github.com/GBarnsley/DEMetropolis.jl/blob/5300866500144cd2350d4ec8b4cd20f42d1a2f17/docs/src/tutorial.md#L112-L123",
+            "version": "1.0.0",
+            "tree": "9d7cb53b1b966f5300c22d104dd31b3e78f44e52",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "# Example: summarize the DREAMz sampler's posterior\nsamples = dreamz.samples\nn_params = size(samples, 3)\n\n# Flatten the samples across all chains and iterations for each parameter\nflat_samples = [vec(samples[:, :, param]) for param in 1:n_params]\n\nfor (i, param_samples) in enumerate(flat_samples)\n    med = median(param_samples)\n    q05, q95 = quantile(param_samples, [0.05, 0.95])\n    println(\"Parameter $i: median = $med, 90% CI = ($q05, $q95)\")\nend"
+          }
+        },
+        {
+          "name": "JWAS",
+          "uuid": "c9a035f4-d403-5e6b-8649-6be755bc4798",
+          "url": "/p/jwas",
+          "evidence": {
+            "path": "src/1.JWAS/src/JWAS.jl",
+            "source": "https://github.com/reworkhow/JWAS.jl/blob/e51d618d82919b11a96727a1625c88fb421654ce/src/1.JWAS/src/JWAS.jl#L133-L140",
+            "version": "3.1.0",
+            "tree": "f22f28a36e95cdff9d5e8cbaafb3e87be8ef3df5",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "* Markov chain Monte Carlo\n    * The first `burnin` iterations are discarded at the beginning of a MCMC chain of length `chain_length`.\n    * Save MCMC samples every `output_samples_frequency` iterations, defaulting to `chain_length/1000`, to a folder `output_folder`,\n      defaulting to `results`. MCMC samples for hyperparametes (variance componets) and marker effects are saved by default.\n      Set `output_marker_effect_samples=false` to skip writing the large marker-effect sample files while keeping final\n      marker-effect summaries and smaller MCMC sample files such as marker variances and pi.\n      MCMC samples for location parametes can be saved using function `output_MCMC_samples()`. Note that saving MCMC samples too\n      frequently slows down the computation."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "summarize posterior draws with split R hat and effective sample size",
+        "likely": [
+          "MCMCDiagnosticTools",
+          "MCMCChains",
+          "ArviZ"
+        ],
+        "requires": "both split R-hat and effective sample size of posterior chains"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 511.567,
+      "response_sha256": "3ef4243157448f1728c20983cf5346999e27bef0df3d7cebe46f43a0e5849d5c",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "NetworkPopulations",
+          "uuid": "292a1bb4-fa15-4f11-86f3-3196e66d7b42",
+          "url": "/evidence/6eb428a30c6da5f04e3e5341657dba82b61779f9d42fc1af4b94d8cc6fa5633c",
+          "evidence": {
+            "path": "src/inter_network_models/summaries/predictives/posterior_predictive.jl",
+            "source": null,
+            "version": "0.0.2",
+            "tree": "b915477fa625804fee48361ae18c915222372f26",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    draw_sample(mcmc::InvMcmcSampler, predictive::PosteriorPredictive; kwargs...)\n\nDraw samples from the posterior predictive using the given iMCMC sampler. This involves two steps \n1. Draw parameters from posterior (mode and \u03b3) \n2. Draw sample from model at these parameter values\n\nThis has also two keyword arguments \n* `n_samples` = number of draws from the posterior (mode and \u03b3 combinations)\n* `n_reps` = number of samples from model at each combination of mode and \u03b3\n\"\"\""
+          }
+        },
+        {
+          "name": "NetworkPopulations",
+          "uuid": "292a1bb4-fa15-4f11-86f3-3196e66d7b42",
+          "url": "/evidence/c95790b94dc500fddef427b56a5f452d464f7794264a7022d37801a5152bdd22",
+          "evidence": {
+            "path": "src/inter_network_models/summaries/predictives/posterior_predictive.jl",
+            "source": null,
+            "version": "0.0.2",
+            "tree": "b915477fa625804fee48361ae18c915222372f26",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    draw_sample_predictive(mcmc::InvMcmcSampler, posterior_out::PosteriorMcmcOutput; kwargs...)\n\nDraw samples from the posterior predictive using the given iMCMC sampler. This involves two steps \n1. Draw parameters from posterior (mode and \u03b3) \n2. Draw sample from model at these parameter values\n\nThis has also two keyword arguments \n* `n_samples` = number of draws from the posterior (mode and \u03b3 combinations)\n* `n_reps` = number of samples from model at each combination of mode and \u03b3\n\"\"\""
+          }
+        },
+        {
+          "name": "PrettyTables",
+          "uuid": "08abe8d2-0d0c-5749-adfa-8a2ac140af0d",
+          "url": "/evidence/59596bcb5059c2a779ee8fdbd2830f405b34deb290203019b2d81f16a68cb88e",
+          "evidence": {
+            "path": "docs/src/man/docx/docx_backend.md",
+            "source": null,
+            "version": "3.5.1",
+            "tree": "eeac4c9337f876c3c32b8da732141953567f57c9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "    the specified row indices (e.g., `[1, 3]` draws after rows 1 and 3). The line after the\n    last data row is only drawn if `horizontal_line_after_data_rows` is `true`.\n- `horizontal_line_after_data_rows::Bool`: Draw a line under the data table section.\n- `horizontal_line_before_row_group_label::Bool`: Draw a line above each row group divider.\n- `horizontal_line_after_row_group_label::Bool`: Draw a line below each row group divider.\n- `horizontal_line_before_summary_rows::Bool`: Draw a line between the data rows and the\n    summary rows.\n- `horizontal_line_after_summary_rows::Bool`: Draw a line under the last summary row.\n- `vertical_line_at_beginning::Bool`: Draw a vertical line on the left side of the content\n    area (excludes title/subtitle and footnotes)."
+          }
+        },
+        {
+          "name": "ConsensusBasedX",
+          "uuid": "8f5ebde3-ef8e-4825-b277-c25898c0de77",
+          "url": "/evidence/68cf07bfe0110b23f5845c1124dabfe23a576e4d3f018f64c3cbf9ea3d9a0e06",
+          "evidence": {
+            "path": "src/interface/sample.jl",
+            "source": null,
+            "version": "1.3.1",
+            "tree": "20622e5c292c3f57bc8b704546a927bad82c5f19",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "```julia\nsample(f; keywords...)\n```\n\n```julia\nsample(f, config::NamedTuple)\n```\n\nSample the distribution `exp(-\u03b1f)` using Consensus-Based Sampling (see [Distribution sampling](@ref)).\n\nYou must specify the dimension `D` of the problem. Other paramters (e.g. the number of particles `N` or the number of ensembles `M`) can also be specified; see [Summary of options](@ref).\n\n# Examples\n\n```julia\nout = sample(f, D = 2, extended_output = true);\nout.sample\n```\n\n```julia\nconfig = (; D = 2, extended_output = true);\nout = sample(f, config);\nout.sample\n```\n\n```julia\nout = sample(f, D = 2, N = 20, extended_output = true);\nout.sample\n```\n\n```julia\nconfig = (; D = 2, N = 20, extended_output = true);\nout = sample(f, config);\nout.sample\n```\n\"\"\""
+          }
+        },
+        {
+          "name": "DEMetropolis",
+          "uuid": "b4be8cd2-ef9b-406c-8da0-f1f18fb2b05e",
+          "url": "/evidence/a67ea32c4e64ff771420858e7b538a6893db056f33b7c74bbd8e29c8465c503b",
+          "evidence": {
+            "path": "docs/src/tutorial.md",
+            "source": "https://github.com/GBarnsley/DEMetropolis.jl/blob/5300866500144cd2350d4ec8b4cd20f42d1a2f17/docs/src/tutorial.md#L112-L123",
+            "version": "1.0.0",
+            "tree": "9d7cb53b1b966f5300c22d104dd31b3e78f44e52",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "# Example: summarize the DREAMz sampler's posterior\nsamples = dreamz.samples\nn_params = size(samples, 3)\n\n# Flatten the samples across all chains and iterations for each parameter\nflat_samples = [vec(samples[:, :, param]) for param in 1:n_params]\n\nfor (i, param_samples) in enumerate(flat_samples)\n    med = median(param_samples)\n    q05, q95 = quantile(param_samples, [0.05, 0.95])\n    println(\"Parameter $i: median = $med, 90% CI = ($q05, $q95)\")\nend"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "parse Julia source into a syntax tree with original byte positions for each node",
+        "likely": [
+          "JuliaSyntax",
+          "CSTParser"
+        ],
+        "requires": "syntax tree and explicit original byte span"
+      },
+      "path": "/api/v1/search",
+      "ms": 189.443,
+      "response_sha256": "e6c0ea1b1ffb8f6b09d023e21e0a96d08171957f27c747fc6e33b8c5db3d2510",
+      "count": 4,
+      "status": null,
+      "results": [
+        {
+          "name": "JuliaSyntax",
+          "uuid": "70703baa-626e-46a2-a12c-08ffd08c73b4",
+          "url": "/p/juliasyntax",
+          "evidence": {
+            "path": "docs/src/design.md",
+            "source": "https://github.com/JuliaLang/JuliaSyntax.jl/blob/46723f071d5b2efcb21ca6757788028afb91cc13/docs/src/design.md#L131-L142",
+            "version": "1.0.2",
+            "tree": "0d4b3dab95018bcf3925204475693d9f09dc45b8",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "JuliaSyntax currently deals in three types of trees:\n* `GreenNode` is a minimal *lossless syntax tree* where\n  - Nodes store a kind and length in bytes, but no text\n  - Syntax trivia are included in the list of children\n  - Children are strictly in source order\n* `SyntaxNode` is an *abstract syntax tree* which has\n  - An absolute position and pointer to the source text\n  - Children strictly in source order\n  - Leaf nodes store values, not text\n  - Trivia are ignored, but there is a 1:1 mapping of non-trivia nodes to the\n    associated `GreenTree` nodes.\n* `Expr` is used as a conversion target for compatibility"
+          }
+        },
+        {
+          "name": "XML",
+          "uuid": "72c71f33-b9b6-44de-8c94-c961784809e2",
+          "url": "/p/xml-e7aaee35-b20f-44c1-9029-a545b6281aba",
+          "evidence": null
+        },
+        {
+          "name": "SciMLStyle",
+          "uuid": "59b18918-51b4-4202-aa6b-1b76b310ffb6",
+          "url": "/p/scimlstyle",
+          "evidence": null
+        },
+        {
+          "name": "LlamaChat",
+          "uuid": "d59c0f6f-a029-4609-b84b-92a0c559e842",
+          "url": "/p/llamachat",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "parse Julia source into a syntax tree with original byte positions for each node",
+        "likely": [
+          "JuliaSyntax",
+          "CSTParser"
+        ],
+        "requires": "syntax tree and explicit original byte span"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 187.665,
+      "response_sha256": "b42bda5ed768e82e38b8142202f52db812dd77c86cce623cdbe98c311da4f3dd",
+      "count": 1,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "JuliaSyntax",
+          "uuid": "70703baa-626e-46a2-a12c-08ffd08c73b4",
+          "url": "/evidence/efee5287a3b37fe64675fde12f66af68e63abb33508e940009d5ebff33af662b",
+          "evidence": {
+            "path": "docs/src/design.md",
+            "source": "https://github.com/JuliaLang/JuliaSyntax.jl/blob/46723f071d5b2efcb21ca6757788028afb91cc13/docs/src/design.md#L131-L142",
+            "version": "1.0.2",
+            "tree": "0d4b3dab95018bcf3925204475693d9f09dc45b8",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "JuliaSyntax currently deals in three types of trees:\n* `GreenNode` is a minimal *lossless syntax tree* where\n  - Nodes store a kind and length in bytes, but no text\n  - Syntax trivia are included in the list of children\n  - Children are strictly in source order\n* `SyntaxNode` is an *abstract syntax tree* which has\n  - An absolute position and pointer to the source text\n  - Children strictly in source order\n  - Leaf nodes store values, not text\n  - Trivia are ignored, but there is a 1:1 mapping of non-trivia nodes to the\n    associated `GreenTree` nodes.\n* `Expr` is used as a conversion target for compatibility"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute a few eigenvalues of a large sparse matrix without densifying it",
+        "likely": [
+          "Arpack",
+          "KrylovKit",
+          "ArnoldiMethod"
+        ],
+        "requires": "partial eigensolve accepting sparse matrix"
+      },
+      "path": "/api/v1/search",
+      "ms": 32.229,
+      "response_sha256": "4ef27ed459e0aba9da0a24ea7c0a551b7e3cfebf84a27730740812af951f3c97",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "KrylovKit",
+          "uuid": "0b1a1467-8014-51b9-945f-bf0ae24f4b77",
+          "url": "/p/krylovkit",
+          "evidence": {
+            "path": "src/eigsolve/eigsolve.jl",
+            "source": null,
+            "version": "0.10.4",
+            "tree": "a3babd26e875e83b461e1c0f945bff52701e8181",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "The linear map can be an `AbstractMatrix` (dense or sparse) or a general function or\ncallable object. If an `AbstractMatrix` is used, a starting vector `x\u2080` does not need to be\nprovided, it is then chosen as `rand(T, size(A, 1))`. If the linear map is encoded more\ngenerally as a a callable function or method, the best approach is to provide an explicit\nstarting guess `x\u2080`. Note that `x\u2080` does not need to be of type `AbstractVector`; any type\nthat behaves as a vector and supports the required methods (see KrylovKit docs) is accepted."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute a few eigenvalues of a large sparse matrix without densifying it",
+        "likely": [
+          "Arpack",
+          "KrylovKit",
+          "ArnoldiMethod"
+        ],
+        "requires": "partial eigensolve accepting sparse matrix"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 12.022,
+      "response_sha256": "78b143137528185ef75e07b14917a0e53567804390342aa9ebfd7c034980c751",
+      "count": 2,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "KrylovKit",
+          "uuid": "0b1a1467-8014-51b9-945f-bf0ae24f4b77",
+          "url": "/evidence/413f88ffc5c49445139b6f46004858ee58e26c2da6c02923f3e80f56ea52ce10",
+          "evidence": {
+            "path": "src/eigsolve/eigsolve.jl",
+            "source": null,
+            "version": "0.10.4",
+            "tree": "a3babd26e875e83b461e1c0f945bff52701e8181",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "The linear map can be an `AbstractMatrix` (dense or sparse) or a general function or\ncallable object. If an `AbstractMatrix` is used, a starting vector `x\u2080` does not need to be\nprovided, it is then chosen as `rand(T, size(A, 1))`. If the linear map is encoded more\ngenerally as a a callable function or method, the best approach is to provide an explicit\nstarting guess `x\u2080`. Note that `x\u2080` does not need to be of type `AbstractVector`; any type\nthat behaves as a vector and supports the required methods (see KrylovKit docs) is accepted."
+          }
+        },
+        {
+          "name": "KrylovKit",
+          "uuid": "0b1a1467-8014-51b9-945f-bf0ae24f4b77",
+          "url": "/evidence/d572aa264890216dd89f118596d9c24527fdca3cef137e7a71215afe525edecc",
+          "evidence": {
+            "path": "src/eigsolve/eigsolve.jl",
+            "source": null,
+            "version": "0.10.4",
+            "tree": "a3babd26e875e83b461e1c0f945bff52701e8181",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "targeted. Valid specifications of `which` are given by\n\n  - `:LM`: eigenvalues of largest magnitude\n  - `:LR`: eigenvalues with largest (most positive) real part\n  - `:SR`: eigenvalues with smallest (most negative) real part\n  - `:LI`: eigenvalues with largest (most positive) imaginary part, only if `T <: Complex`\n  - `:SI`: eigenvalues with smallest (most negative) imaginary part, only if `T <: Complex`"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "render a DataFrame as a LaTeX longtable without a row number column",
+        "likely": [
+          "PrettyTables",
+          "Latexify"
+        ],
+        "requires": "LaTeX longtable mode with row number suppression"
+      },
+      "path": "/api/v1/search",
+      "ms": 145.777,
+      "response_sha256": "e46715da4ac2a09d47837581e150ef9f13e3bf323a041d4124b760545177ae7b",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "render a DataFrame as a LaTeX longtable without a row number column",
+        "likely": [
+          "PrettyTables",
+          "Latexify"
+        ],
+        "requires": "LaTeX longtable mode with row number suppression"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 83.845,
+      "response_sha256": "194817817f143dd593cbf3e22eb6ab16beeedbb52e8ddac720c8c01e6f581b0b",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "read a georeferenced raster subset by longitude and latitude without loading the complete file",
+        "likely": [
+          "Rasters",
+          "ArchGDAL",
+          "DimensionalData"
+        ],
+        "requires": "coordinate selectors, backed by lazy or windowed I/O"
+      },
+      "path": "/api/v1/search",
+      "ms": 171.474,
+      "response_sha256": "8f2ac82a6a14ef2a57f1c1fd3282e81fb2bc615e15cbf6cbbbfb662c5daa283d",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "read a georeferenced raster subset by longitude and latitude without loading the complete file",
+        "likely": [
+          "Rasters",
+          "ArchGDAL",
+          "DimensionalData"
+        ],
+        "requires": "coordinate selectors, backed by lazy or windowed I/O"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 210.431,
+      "response_sha256": "c4980f4e12de432e7d9ab9509a55416d81d54eb26336f80773bec0326ba084ca",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "build a regular expression from a literal string by escaping its metacharacters",
+        "likely": [
+          "RegexTools",
+          "RegexUtils",
+          "Regexes",
+          "PCRE2"
+        ],
+        "requires": "quote literal regex input escaping metacharacters"
+      },
+      "path": "/api/v1/search",
+      "ms": 105.64,
+      "response_sha256": "2921122820ff25e1984de9533488ef9f75540c0f81507e238469cef9b0177614",
+      "count": 7,
+      "status": null,
+      "results": [
+        {
+          "name": "HypertextLiteral",
+          "uuid": "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2",
+          "url": "/p/hypertextliteral",
+          "evidence": {
+            "path": "src/lexer.jl",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "d1a86724f81bcd184a38fd284ce183ec067d71a0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "For these purposes, a `Symbol` is treated as an expression to be\nresolved; while a `String` is treated as a literal string that won't be\nescaped. Critically, interpolated strings to be escaped are represented\nas an `Expr` with `head` of `:string`."
+          }
+        },
+        {
+          "name": "Match",
+          "uuid": "7eb4fadd-790c-5f42-8a69-bfa0b872bfbf",
+          "url": "/p/match",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaServices/Match.jl/blob/920eb26be1aa3f8fbe9b75e6901f136f2bcdf477/README.md#L62-L66",
+            "version": "2.4.1",
+            "tree": "58c5c5db26f2f0512facb359991410b7b5982c38",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "* `if condition end` A boolean computed pattern. `x && if condition end` is another way of writing `x where condition`.\n* `1` (a literal value) matches that value using `isequal`\n* `r\"[a-z]*\"` (a regular expression) matches strings that match the regular expression \n* `1:10` (a constant range) matches values in that range\n* Expressions can be interpolated in as constants via standard interpolation syntax `$(x)`.  Interpolations may use previously bound variables."
+          }
+        },
+        {
+          "name": "HypertextTemplates",
+          "uuid": "c7d46f9d-34c3-4420-bf57-257f25aec718",
+          "url": "/p/hypertexttemplates",
+          "evidence": {
+            "path": "docs/src/core-concepts.md",
+            "source": "https://github.com/MichaelHatherly/HypertextTemplates.jl/blob/d38a9ee16803a77eab4d55ef2c5c06891ecd3374/docs/src/core-concepts.md#L533-L536",
+            "version": "2.2.4",
+            "tree": "b1134f4b461ab2682cd0417fe6b53dfeb9eb8bf9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "1. String literals in templates are NOT escaped (trusted content)\n2. Variables and expressions with `$` or `@text` ARE escaped\n3. Attribute values from variables ARE escaped\n4. Element content from components is already rendered (not double-escaped)"
+          }
+        },
+        {
+          "name": "Automa",
+          "uuid": "67c07d97-cdcb-5c2c-af73-a7f9c32a568b",
+          "url": "/p/automa",
+          "evidence": {
+            "path": "docs/src/theory.md",
+            "source": "https://github.com/BioJulia/Automa.jl/blob/dd1ff134b420f0f19c195d340bbc962e330cdf60/docs/src/theory.md#L5-L7",
+            "version": "1.2.0",
+            "tree": "94eab0b3ccdcac361188cc661daf69d4433c1818",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Informally, a regular expression can be thought of as any pattern that can be constructed from the following atoms:\n* The empty string is a valid regular expression, i.e. `re\"\"`\n* Literal matching of a single symbol from a finite alphabet, such as a character, i.e. `re\"p\"`"
+          }
+        },
+        {
+          "name": "HyperSignal",
+          "uuid": "0aa5b41a-51a1-41e7-8512-17ccb31a7c30",
+          "url": "/p/hypersignal",
+          "evidence": {
+            "path": "docs/src/datastar.md",
+            "source": "https://github.com/AIRCentre/HyperSignal.jl/blob/44199dece070687f080491ad035f1b3601a6ffec/docs/src/datastar.md#L132-L142",
+            "version": "0.5.2",
+            "tree": "f4d2409b9ef34f14fe9b4b7d8ea3f98bfb6ee32a",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "- A `Symbol` names one signal. `ds_show(:open)` renders\n  `data-show=\"$open\"`, and `ds_text(Symbol(\"form.email\"))` reads a nested\n  signal. `ds_show`, `ds_text`, `ds_attr`, `ds_class`, `ds_style` and\n  `ds_computed` take one; `ds_bind(:query)` and `ds_indicator(:saving)`\n  take the bare name. Names must be identifiers or dotted paths: Datastar\n  camel-cases hyphens, so `:my-signal` is rejected.\n- [`ds\"\u2026\"`](@ref @ds_str) writes any expression as Datastar syntax.\n  `$name` stays a signal. `$(expr)` evaluates Julia and inserts the value\n  as a JS literal, written like [`DSAction`](@ref) options: strings\n  single-quoted and escaped, `Dict`/`NamedTuple`/`Vector` as JSON,\n  `nothing` as `null` (assigning `null` deletes a Datastar signal). A"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "build a regular expression from a literal string by escaping its metacharacters",
+        "likely": [
+          "RegexTools",
+          "RegexUtils",
+          "Regexes",
+          "PCRE2"
+        ],
+        "requires": "quote literal regex input escaping metacharacters"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 52.043,
+      "response_sha256": "62be0729ab5db6f2302304600014ef217bcb3b10edd39ab53248ef20059aee01",
+      "count": 11,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "HypertextLiteral",
+          "uuid": "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2",
+          "url": "/evidence/a79def813db2167657da2395c320701f4f1e5e947efeffd959ae74a352a2ffa4",
+          "evidence": {
+            "path": "src/lexer.jl",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "d1a86724f81bcd184a38fd284ce183ec067d71a0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "For these purposes, a `Symbol` is treated as an expression to be\nresolved; while a `String` is treated as a literal string that won't be\nescaped. Critically, interpolated strings to be escaped are represented\nas an `Expr` with `head` of `:string`."
+          }
+        },
+        {
+          "name": "HypertextLiteral",
+          "uuid": "ac1192a8-f4b3-4bfe-ba22-af5b92cd3ab2",
+          "url": "/evidence/af3b12bbce3677274f02c85e47e70478b9b039730faf230bc9c6f5c872e85aa0",
+          "evidence": {
+            "path": "src/macro.jl",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "d1a86724f81bcd184a38fd284ce183ec067d71a0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    @htl_str -> Result\n\nCreate a `Result` object with string interpolation (`\\$`) that uses\ncontext-sensitive hypertext escaping. Unlike the `@htl` macro, this\nstring literal does not include escaping feature [1]. To include `\\$`\nwithin user content one must write `&#36;`. Observe that `&quot;` and\nany other HTML ampersand escape sequence can be used as appropriate.\n\nIn this syntax, interpolation is extended beyond regular Julia strings\nto handle three additional cases: tuples, named tuples (for attributes),\nand generators. See Julia #38734 for the feature request so that this\ncould also work within the `@htl` macro syntax.\n\n[1] There are also a few edge cases, see `@raw_str` documentation and\nJulia #22926 for more detail.\n\"\"\""
+          }
+        },
+        {
+          "name": "Match",
+          "uuid": "7eb4fadd-790c-5f42-8a69-bfa0b872bfbf",
+          "url": "/evidence/441064298a1f367aa2b9263f4ec0cdadbbb71fb49825a8238b76dce7fa0b5446",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaServices/Match.jl/blob/920eb26be1aa3f8fbe9b75e6901f136f2bcdf477/README.md#L62-L66",
+            "version": "2.4.1",
+            "tree": "58c5c5db26f2f0512facb359991410b7b5982c38",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "* `if condition end` A boolean computed pattern. `x && if condition end` is another way of writing `x where condition`.\n* `1` (a literal value) matches that value using `isequal`\n* `r\"[a-z]*\"` (a regular expression) matches strings that match the regular expression \n* `1:10` (a constant range) matches values in that range\n* Expressions can be interpolated in as constants via standard interpolation syntax `$(x)`.  Interpolations may use previously bound variables."
+          }
+        },
+        {
+          "name": "Match",
+          "uuid": "7eb4fadd-790c-5f42-8a69-bfa0b872bfbf",
+          "url": "/evidence/5b8c3b208e69c16d2dfbfedee238b987adfc25d0697ab90bd0d318d474b43f14",
+          "evidence": {
+            "path": "src/Match.jl",
+            "source": null,
+            "version": "2.4.1",
+            "tree": "58c5c5db26f2f0512facb359991410b7b5982c38",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "* `if condition end` A boolean computed pattern. `x && if condition end` is another way of writing `x where condition`.\n* `1` (a literal value) matches that value using `isequal`\n* `r\"[a-z]*\"` (a regular expression) matches strings that match the regular expression\n* `1:10` (a constant range) matches values in that range\n* Expressions can be interpolated in as constants via standard interpolation syntax `\\$(x)`.  Interpolations may use previously bound variables."
+          }
+        },
+        {
+          "name": "HypertextTemplates",
+          "uuid": "c7d46f9d-34c3-4420-bf57-257f25aec718",
+          "url": "/evidence/6452660107d0a95006e97349325560cd41e10e968a84ff524d9f2d5aa3b6f18c",
+          "evidence": {
+            "path": "docs/src/core-concepts.md",
+            "source": "https://github.com/MichaelHatherly/HypertextTemplates.jl/blob/d38a9ee16803a77eab4d55ef2c5c06891ecd3374/docs/src/core-concepts.md#L533-L536",
+            "version": "2.2.4",
+            "tree": "b1134f4b461ab2682cd0417fe6b53dfeb9eb8bf9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "1. String literals in templates are NOT escaped (trusted content)\n2. Variables and expressions with `$` or `@text` ARE escaped\n3. Attribute values from variables ARE escaped\n4. Element content from components is already rendered (not double-escaped)"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "write Unicode text to a compressed ZIP archive as an entry with a chosen filename",
+        "likely": [
+          "ZipFile",
+          "ZipArchives",
+          "ZipStreams"
+        ],
+        "requires": "write named ZIP entry and document string or byte write"
+      },
+      "path": "/api/v1/search",
+      "ms": 122.263,
+      "response_sha256": "07cac1868fb0c8dee1855da5a825bc79fdf79c3af7483d5a07ea52ab8d700850",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "write Unicode text to a compressed ZIP archive as an entry with a chosen filename",
+        "likely": [
+          "ZipFile",
+          "ZipArchives",
+          "ZipStreams"
+        ],
+        "requires": "write named ZIP entry and document string or byte write"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 89.993,
+      "response_sha256": "ff58d8793c4a7ffbee62a7ceb4ab198275a2508eb21c9ceadd5f3701bcfc75b5",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "export a graph with vertex and edge attributes to a GraphML file",
+        "likely": [
+          "GraphIO",
+          "MetaGraphs",
+          "MetaGraphsNext"
+        ],
+        "requires": "GraphML writer and attribute preservation, not load-only"
+      },
+      "path": "/api/v1/search",
+      "ms": 95.623,
+      "response_sha256": "cdd89d715f343808e0ad191b77f2f6427e1c62b488eb1aa4be3ebb1e4544ef32",
+      "count": 4,
+      "status": null,
+      "results": [
+        {
+          "name": "PlotGraphviz",
+          "uuid": "78a92bc3-407c-4e2f-aae5-75bb47a6fe36",
+          "url": "/p/plotgraphviz",
+          "evidence": {
+            "path": "src/dots/export.jl",
+            "source": null,
+            "version": "0.7.0",
+            "tree": "32d7c35e0604187c9edd0b4c8ddddb45824d9854",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    write_dot_file(g, file; attributes, path, colors)\n\n\nExport graph `g` to DOT-Format and store it in file `file`.\n\n#### Arguments\n- `g::AbstractSimpleWeightedGraph`: a graph representation to export \n- `filename::AbstractString`: the filename to store (i.e. \"graph.dot\")\n- (optional) `attributes::AttributeDict`: Dot-Attributes like node color stored in a dictionary\n- (optional) `path = []`: Int-Array of nodes. Nodes and their edges are drawn in red color (i.e. shortest path)\n- (optional) `colors = zeros(Int, nv(mat))`: Components-colors vector representated by a color number each node.\n\"\"\""
+          }
+        },
+        {
+          "name": "AttributeGraphs",
+          "uuid": "d091dd56-f8c5-469d-b7f7-ff847498145f",
+          "url": "/p/attributegraphs",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/UniStuttgart-IKR/AttributeGraphs.jl/blob/6cb492a1c36c66c097009b9a83783b4604e1fa70/docs/src/index.md#L9-L11",
+            "version": "0.3.0",
+            "tree": "a92f0a56ce4faebcc8668d764a346be90bc5161f",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "An opinionated `OAttributeGraph` API using `{add,rem,has,get}{graph,vertex,edge}attr[!]` is exported, but if not appreciated one can easily create his/her own version.\nThe opinionated implementation uses a Vector for the data attributes of each vertex and a Dict for the edge attributes, to approach the Graphs.jl paradigm as much as possible.\nThe Dict keys are updated after a vertex removal."
+          }
+        },
+        {
+          "name": "NetworkCore",
+          "uuid": "027a387e-e55f-4537-a155-5037e5a23bdb",
+          "url": "/p/networkcore",
+          "evidence": null
+        },
+        {
+          "name": "BioNExt",
+          "uuid": "c545543a-02c4-4096-84a3-0780c01847b5",
+          "url": "/p/bionext",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "export a graph with vertex and edge attributes to a GraphML file",
+        "likely": [
+          "GraphIO",
+          "MetaGraphs",
+          "MetaGraphsNext"
+        ],
+        "requires": "GraphML writer and attribute preservation, not load-only"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 62.079,
+      "response_sha256": "ddb1f61376983a7f893006812462cb7ff0f82e7df4aa8c6f530968a523b5dd3b",
+      "count": 2,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "PlotGraphviz",
+          "uuid": "78a92bc3-407c-4e2f-aae5-75bb47a6fe36",
+          "url": "/evidence/5429c218dd4867acdca0bd3c4adb749924ee16eb9b31c7de7680c8b5384d1b8c",
+          "evidence": {
+            "path": "src/dots/export.jl",
+            "source": null,
+            "version": "0.7.0",
+            "tree": "32d7c35e0604187c9edd0b4c8ddddb45824d9854",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    write_dot_file(g, file; attributes, path, colors)\n\n\nExport graph `g` to DOT-Format and store it in file `file`.\n\n#### Arguments\n- `g::AbstractSimpleWeightedGraph`: a graph representation to export \n- `filename::AbstractString`: the filename to store (i.e. \"graph.dot\")\n- (optional) `attributes::AttributeDict`: Dot-Attributes like node color stored in a dictionary\n- (optional) `path = []`: Int-Array of nodes. Nodes and their edges are drawn in red color (i.e. shortest path)\n- (optional) `colors = zeros(Int, nv(mat))`: Components-colors vector representated by a color number each node.\n\"\"\""
+          }
+        },
+        {
+          "name": "AttributeGraphs",
+          "uuid": "d091dd56-f8c5-469d-b7f7-ff847498145f",
+          "url": "/evidence/69b2b869c571a4ee167f5a1751cabd9310e50feb87c2aeeab2252b6c69bc7c47",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/UniStuttgart-IKR/AttributeGraphs.jl/blob/6cb492a1c36c66c097009b9a83783b4604e1fa70/docs/src/index.md#L9-L11",
+            "version": "0.3.0",
+            "tree": "a92f0a56ce4faebcc8668d764a346be90bc5161f",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "An opinionated `OAttributeGraph` API using `{add,rem,has,get}{graph,vertex,edge}attr[!]` is exported, but if not appreciated one can easily create his/her own version.\nThe opinionated implementation uses a Vector for the data attributes of each vertex and a Dict for the edge attributes, to approach the Graphs.jl paradigm as much as possible.\nThe Dict keys are updated after a vertex removal."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "run overlapping sliding window sums of an array without allocating each slice",
+        "likely": [
+          "RollingFunctions",
+          "WindowedFunctions",
+          "MovingWindowArrays",
+          "MovingAverage"
+        ],
+        "requires": "windowed rolling sum and bounded or view semantics"
+      },
+      "path": "/api/v1/search",
+      "ms": 177.065,
+      "response_sha256": "400c712c0972ab32d74d342f042dcf792f8fda35d32d339db3d0e661e29ca06e",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "run overlapping sliding window sums of an array without allocating each slice",
+        "likely": [
+          "RollingFunctions",
+          "WindowedFunctions",
+          "MovingWindowArrays",
+          "MovingAverage"
+        ],
+        "requires": "windowed rolling sum and bounded or view semantics"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 116.955,
+      "response_sha256": "188bb435be3590587c1532ddb941a31f86bebd5a66e6e9f4a13b9bfdd402010d",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "estimate a delay by normalized cross correlation of two noisy signals",
+        "likely": [
+          "DSP",
+          "SignalAnalysis",
+          "CrossCorrelations"
+        ],
+        "requires": "explicit normalization and lag returned or derivable from indexed result"
+      },
+      "path": "/api/v1/search",
+      "ms": 130.573,
+      "response_sha256": "09b5413a83f6b7b79e7a16f3eb5576a71e860bb46bafdaac5fad777da13546c2",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "estimate a delay by normalized cross correlation of two noisy signals",
+        "likely": [
+          "DSP",
+          "SignalAnalysis",
+          "CrossCorrelations"
+        ],
+        "requires": "explicit normalization and lag returned or derivable from indexed result"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 128.976,
+      "response_sha256": "e17390e898a433c87561b66c9d7f2883a29cb324670932e178256a1c1ec02d45",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "qxvz nested molybdenum marshmallow wallpaper server puppy"
+      },
+      "path": "/api/v1/search",
+      "ms": 76.529,
+      "response_sha256": "4bd7af84e2b4c6a4bbfe33373f4c7b42a1c7270fe71ec9afa7e76fc0943012d5",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "qxvz nested molybdenum marshmallow wallpaper server puppy"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 46.618,
+      "response_sha256": "2cde3644795dc4d20741be7c56b7cc08811ceba5e9d36aa9108ac927a50671bb",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "recover the original eigenvectors exactly from only a sorted list of eigenvalues"
+      },
+      "path": "/api/v1/search",
+      "ms": 74.638,
+      "response_sha256": "6a7d9eca2c6eb4f699accdc8bb1f21868ce2af7d921d3eac76cfad1e151ec566",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "recover the original eigenvectors exactly from only a sorted list of eigenvalues"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 51.205,
+      "response_sha256": "26d9107fa7f4cb281397e96237c7842e946b04dc7702755549b7874c84cb6862",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "compute the complete exact spectrum of every sparse matrix from its dimension alone"
+      },
+      "path": "/api/v1/search",
+      "ms": 143.867,
+      "response_sha256": "abcb043489c3fb1dce34929283e05f15023686348418fa27c88853c8c46f656c",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "compute the complete exact spectrum of every sparse matrix from its dimension alone"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 109.471,
+      "response_sha256": "6a2ac957a3e9000606b0a20a8866fae15a456eeb794e4fbb24a3855b26cb13cf",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    }
+  ]
+}

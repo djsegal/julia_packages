@@ -109,7 +109,7 @@ class CatalogImport
     owner = @owners[owner_name] ||= User.find_or_create_by!(name: owner_name)
     recovered = record["description_evidence"]
     if recovered && !readme_conflict && package.description.present? && same_origin && !package.catalog_metadata["description_evidence"] &&
-        recovered["supersedes"].to_s != package.description && package.description !~ /\A[-—]\z/
+        recovered["supersedes"].to_s.strip != package.description.strip && package.description !~ /\A[-—]\z/
       recovered = nil
     end
     description = recovered&.fetch("excerpt")
@@ -130,12 +130,12 @@ class CatalogImport
       created: stdlib || unresolved || readme_conflict ? nil : forge["createdAt"] || old&.[]("created").presence || (package.created if same_origin),
       updated: stdlib || unresolved || readme_conflict ? nil : forge["pushedAt"] || old&.[]("updated").presence || (package.updated if same_origin),
       catalog_metadata: record.slice("registrations", "historical_registrations", "historical_registry_observation", "subdir", "project", "readme", "readme_source_conflict", "latest_version", "build", "upstream_ci", "release_fields",
-                                     "publications", "documented_example", "historical_documented_examples", "community_links", "downstream_references", "pkgeval", "historical_pkgeval",
+                                     "publications", "documented_example", "historical_documented_examples", "community_links", "downstream_references", "downstream_assertions", "publisher_test_observations", "pkgeval", "historical_pkgeval",
                                      "stdlib", "registry_origin", "discovery_copies", "current_source_identity", "release_observations",
                                      "release_identity_conflicts", "publisher_alias", "publisher_observations", "publisher_discovery", "registry_source_observation", "registry_origin_redirects",
-                                     "source_authority", "source_history", "project_declarations", "documentation_evidence",
-                                     "citation_metadata", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories",
-                                     "reviewed_readme_locators", "release_source_reviews").merge(
+                                     "source_authority", "source_history", "archived_origins", "project_declarations", "documentation_evidence", "cross_runtime_test",
+                                     "citation_metadata", "manifest_dependency", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories",
+                                     "reviewed_readme_locators", "release_source_reviews", "description_review_status", "publisher_source_tests").merge(
         "publisher_repository" => record["repository"], "forge" => forge, "description_evidence" => recovered,
         "downloads" => record["downloads"] || download_observation(uuid) || package.catalog_metadata["downloads"]
       )
@@ -165,7 +165,11 @@ class CatalogImport
     count = @downloads.dig("counts", uuid)
     return if count.nil?
 
-    @downloads.except("counts", "trend", "trend_counts").merge("successful_user_requests" => count)
+    observation = @downloads.slice("source", "sha256", "start", "end", "http_statuses")
+    if (days = @downloads.dig("daily_counts", uuid))
+      observation["daily_counts"] = days
+    end
+    observation.merge("successful_user_requests" => count)
   end
 
   def import_dependencies

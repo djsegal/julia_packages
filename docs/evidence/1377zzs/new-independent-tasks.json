@@ -1,0 +1,21 @@
+{
+  "positive": [
+    {"query":"compute the maximum flow of a directed graph with edge capacities in Julia","likely":["GraphsFlows","LightGraphsFlows","Graphs"],"requires":"maximum flow operation accepting directed capacities"},
+    {"query":"inner join two tables using two key columns whose names differ on each side","likely":["DataFrames","FlexiJoins"],"requires":"conjunctive multicolumn equijoin with distinct key names"},
+    {"query":"summarize posterior draws with split R hat and effective sample size","likely":["MCMCDiagnosticTools","MCMCChains","ArviZ"],"requires":"both split R-hat and effective sample size of posterior chains"},
+    {"query":"parse Julia source into a syntax tree with original byte positions for each node","likely":["JuliaSyntax","CSTParser"],"requires":"syntax tree and explicit original byte span"},
+    {"query":"compute a few eigenvalues of a large sparse matrix without densifying it","likely":["Arpack","KrylovKit","ArnoldiMethod"],"requires":"partial eigensolve accepting sparse matrix"},
+    {"query":"render a DataFrame as a LaTeX longtable without a row number column","likely":["PrettyTables","Latexify"],"requires":"LaTeX longtable mode with row number suppression"},
+    {"query":"read a georeferenced raster subset by longitude and latitude without loading the complete file","likely":["Rasters","ArchGDAL","DimensionalData"],"requires":"coordinate selectors, backed by lazy or windowed I/O"},
+    {"query":"build a regular expression from a literal string by escaping its metacharacters","likely":["RegexTools","RegexUtils","Regexes","PCRE2"],"requires":"quote literal regex input escaping metacharacters"},
+    {"query":"write Unicode text to a compressed ZIP archive as an entry with a chosen filename","likely":["ZipFile","ZipArchives","ZipStreams"],"requires":"write named ZIP entry and document string or byte write"},
+    {"query":"export a graph with vertex and edge attributes to a GraphML file","likely":["GraphIO","MetaGraphs","MetaGraphsNext"],"requires":"GraphML writer and attribute preservation, not load-only"},
+    {"query":"run overlapping sliding window sums of an array without allocating each slice","likely":["RollingFunctions","WindowedFunctions","MovingWindowArrays","MovingAverage"],"requires":"windowed rolling sum and bounded or view semantics"},
+    {"query":"estimate a delay by normalized cross correlation of two noisy signals","likely":["DSP","SignalAnalysis","CrossCorrelations"],"requires":"explicit normalization and lag returned or derivable from indexed result"}
+  ],
+  "negative": [
+    {"query":"qxvz nested molybdenum marshmallow wallpaper server puppy"},
+    {"query":"recover the original eigenvectors exactly from only a sorted list of eigenvalues"},
+    {"query":"compute the complete exact spectrum of every sparse matrix from its dimension alone"}
+  ]
+}

@@ -1,0 +1,1139 @@
+{
+  "origin": "http://127.0.0.1:3777",
+  "catalog": "6fe704394a71494583c946c356c3d30236772e1b9ccbfda5066668890f762ce5",
+  "fixture_sha256": "c7bb82fe40c63be2c2a0c362bd4fece410c7cee80f443ae109c29fbe8d07b200",
+  "records": [
+    {
+      "track": "positive",
+      "query": {
+        "query": "Select a matrix element by row and column names instead of numeric positions",
+        "likely": [
+          "NamedArrays"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 279.28,
+      "response_sha256": "908f47c8c39ffce4805319b45978ab61fd560d9fdff825c702c52f6782b1ccaa",
+      "count": 16,
+      "status": null,
+      "results": [
+        {
+          "name": "IntersecT",
+          "uuid": "b262a841-46b1-4418-b8a4-94cbac2a4e8a",
+          "url": "/p/intersect",
+          "evidence": null
+        },
+        {
+          "name": "SLCE",
+          "uuid": "854eb3e0-bd75-4c3b-927c-573f5c6d8b1d",
+          "url": "/p/slce",
+          "evidence": null
+        },
+        {
+          "name": "Prism",
+          "uuid": "3fea0f5b-4774-4b8c-bfb9-727f0d5ab437",
+          "url": "/p/prism-b5aa441c-9701-4b59-9410-b5827acf8ddb",
+          "evidence": null
+        },
+        {
+          "name": "AxisKeys",
+          "uuid": "94b1ba4f-4ee9-5380-92f1-94cde586c3c5",
+          "url": "/p/axiskeys",
+          "evidence": null
+        },
+        {
+          "name": "JDyn",
+          "uuid": "6a0c9f6e-3d1b-4f7e-9a51-2b7c0d4e8f13",
+          "url": "/p/jdyn",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Select a matrix element by row and column names instead of numeric positions",
+        "likely": [
+          "NamedArrays"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 258.736,
+      "response_sha256": "03afc72e2efac2260d69a58d3bcace843188abff2de2aeb62d70f1c360f6e072",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Take a weighted sample without repeating items and return the selected items in their original order",
+        "likely": [
+          "StatsBase"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 652.078,
+      "response_sha256": "c89b0cbc840cddd9c96bac7a9885b5b45a543cd315513b472fde08839d9828c3",
+      "count": 19,
+      "status": null,
+      "results": [
+        {
+          "name": "WaveSpec",
+          "uuid": "908d4cf6-a6c0-449c-92e4-852c8f288332",
+          "url": "/p/wavespec-5e4e6f5d-e375-4024-80d0-ce025bc809ab",
+          "evidence": {
+            "path": "src/AngularSpreading/AngularSpreading.jl",
+            "source": null,
+            "version": "0.3.3",
+            "tree": "b91e8072ef15e1bb142a29101d0a377b3153d3a3",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    get_weights(sm::DiscreteAngularSpreading)\n\nReturns the PDF values at central bins angles, corrected for discrete sampling.\n\"\"\""
+          }
+        },
+        {
+          "name": "AtlasUtilities",
+          "uuid": "020ba7bf-05d8-4817-8da0-aeeb372d76a1",
+          "url": "/p/atlasutilities",
+          "evidence": {
+            "path": "docs/src/cli/extract.md",
+            "source": "https://storage.julialang.net/package/020ba7bf-05d8-4817-8da0-aeeb372d76a1/b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "version": "0.5.1",
+            "tree": "b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "**Map weights.** Each value is counted both once and with its map's weight, so\nweighted ensembles (e.g. importance-sampled CycleWalk runs) get weighted results\nwithout changing the unweighted ones. The JSON adds `total_weight`,\n`effective_sample_size` (Kish's `(\u03a3w)\u00b2/\u03a3w\u00b2`: how many equally weighted maps the\nsample is worth), `underflow_weight`/`overflow_weight`, `weighted_mean`,\n`weighted_std`, ..., `weighted_relerr_moments` and `ash_weight`. When the weights\nvary, `summarize-map-data` adds the weighted mean, std and quartiles with the\neffective sample size. A negative or non-finite weight is an error naming the map."
+          }
+        },
+        {
+          "name": "DynamicSampling",
+          "uuid": "2083aeaf-6258-5d07-89fc-32cf5060c837",
+          "url": "/p/dynamicsampling",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/Tortar/DynamicSampling.jl/blob/082f6069110f1e00b125ac55d149cb6ee131363e/README.md#L77-L92",
+            "version": "0.4.6",
+            "tree": "66c527f5df292377bc90dc571adaade3fc2c8925",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "julia> n_big = 5*10^5\n\njulia> t1_d = @benchmark static_sample_with_replacement($rng, $inds, $weights, $n_small);\n\njulia> t1_s = @benchmark sample($rng, $inds, $(Weights(weights)), $n_small; replace=true);\n\njulia> t2_d = @benchmark static_sample_with_replacement($rng, $inds, $weights, $n_big);\n\njulia> t2_s = @benchmark sample($rng, $inds, $(Weights(weights)), $n_big; replace=true);\n\njulia> t3_d = @benchmark static_sample_without_replacement($rng, $inds, $weights, $n_small);\n\njulia> t3_s = @benchmark sample($rng, $inds, $(Weights(weights)), $n_small; replace=false);\n\njulia> t4_d = @benchmark static_sample_without_replacement($rng, $inds, $weights, $n_big);\n"
+          }
+        },
+        {
+          "name": "SPlit",
+          "uuid": "6b22f1a1-5f68-5715-9b23-279ae752cb98",
+          "url": "/p/split",
+          "evidence": {
+            "path": "docs/src/10-methods.md",
+            "source": "https://github.com/appleparan/SPlit.jl/blob/c4eddc945a3c9aa9ab96065ede97ea668661e273/docs/src/10-methods.md#L494-L504",
+            "version": "0.6.0",
+            "tree": "9ae1bffd1e2948ea7d866aa97d5d52d644e0f894",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "`splitquality(data, result; weights)` compares the weighted train rows with\nthe weighted test rows, each side's weights rescaled to sum one, and\n`energydistance`/`mmd` accept `weights_x` and `weights_y` for the two\nsamples; every [`DiscrepancyEstimator`](@ref) has a weighted form\n(`Subsample` rescales the weights of the rows it draws, `RandomSlices` uses\nthe weighted one-dimensional energy distance on each projection, and\n`RandomFeatures` uses weighted feature means). Weights proportional to\nduplication counts are equivalent to duplicating rows, up to the common\ncolumn rescaling of the weighted standardization, which changes nothing\nunder `EnergyKernel` or a `:median` bandwidth but does matter for a fixed\nnumeric Gaussian bandwidth, which is what the tests check. How stochastic"
+          }
+        },
+        {
+          "name": "StructuredGaussianMixtures",
+          "uuid": "4b627f85-a485-4383-967f-8f50175dea55",
+          "url": "/p/structuredgaussianmixtures",
+          "evidence": {
+            "path": "docs/src/examples.md",
+            "source": null,
+            "version": "0.1.1",
+            "tree": "56c408debac9f445a20c86a074280b232b58c887",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "# Generate data\ndata = randn(2, 1000)\n\n# Create weights based on data values\nweights = [data[1, i] > 0 ? 1.0 : 0.5 for i in 1:size(data, 2)]\n\n# Fit with weights (only FactorEM supports this)\ngmm_weighted = fit(FactorEM(3, 1), data, weights)\n\n# Print results\nprintln(\"Number of samples with weight 1: \", sum(weights .== 1.0))\nprintln(\"Number of samples with weight 0.5: \", sum(weights .== 0.5))\nprintln(\"Weighted log-likelihood: \", mean(logpdf(gmm_weighted, data)))"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Take a weighted sample without repeating items and return the selected items in their original order",
+        "likely": [
+          "StatsBase"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 588.572,
+      "response_sha256": "70cd00ba2e6bd38c779c1a628795e197ab78ac467a360be0b2990ef2c478029e",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "WaveSpec",
+          "uuid": "908d4cf6-a6c0-449c-92e4-852c8f288332",
+          "url": "/evidence/50a2476e8940f908c925a8bc25b233100fa398da3199fd8ee0e48a1ca978e347",
+          "evidence": {
+            "path": "src/AngularSpreading/AngularSpreading.jl",
+            "source": null,
+            "version": "0.3.3",
+            "tree": "b91e8072ef15e1bb142a29101d0a377b3153d3a3",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    get_weights(sm::DiscreteAngularSpreading)\n\nReturns the PDF values at central bins angles, corrected for discrete sampling.\n\"\"\""
+          }
+        },
+        {
+          "name": "AtlasUtilities",
+          "uuid": "020ba7bf-05d8-4817-8da0-aeeb372d76a1",
+          "url": "/evidence/26b108972a56f07e3dae7f3b7c62d74098e17db3005016d1729c300e2af60bfe",
+          "evidence": {
+            "path": "docs/src/cli/extract.md",
+            "source": "https://storage.julialang.net/package/020ba7bf-05d8-4817-8da0-aeeb372d76a1/b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "version": "0.5.1",
+            "tree": "b79abe2690d5eef44d751b6a55302d9c1bfd9bb5",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "**Map weights.** Each value is counted both once and with its map's weight, so\nweighted ensembles (e.g. importance-sampled CycleWalk runs) get weighted results\nwithout changing the unweighted ones. The JSON adds `total_weight`,\n`effective_sample_size` (Kish's `(\u03a3w)\u00b2/\u03a3w\u00b2`: how many equally weighted maps the\nsample is worth), `underflow_weight`/`overflow_weight`, `weighted_mean`,\n`weighted_std`, ..., `weighted_relerr_moments` and `ash_weight`. When the weights\nvary, `summarize-map-data` adds the weighted mean, std and quartiles with the\neffective sample size. A negative or non-finite weight is an error naming the map."
+          }
+        },
+        {
+          "name": "DynamicSampling",
+          "uuid": "2083aeaf-6258-5d07-89fc-32cf5060c837",
+          "url": "/evidence/3111c1acb20dec7c1eb84e9846eacb51829d876bcfe45235fb434a79107a2d33",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/Tortar/DynamicSampling.jl/blob/082f6069110f1e00b125ac55d149cb6ee131363e/README.md#L77-L92",
+            "version": "0.4.6",
+            "tree": "66c527f5df292377bc90dc571adaade3fc2c8925",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "julia> n_big = 5*10^5\n\njulia> t1_d = @benchmark static_sample_with_replacement($rng, $inds, $weights, $n_small);\n\njulia> t1_s = @benchmark sample($rng, $inds, $(Weights(weights)), $n_small; replace=true);\n\njulia> t2_d = @benchmark static_sample_with_replacement($rng, $inds, $weights, $n_big);\n\njulia> t2_s = @benchmark sample($rng, $inds, $(Weights(weights)), $n_big; replace=true);\n\njulia> t3_d = @benchmark static_sample_without_replacement($rng, $inds, $weights, $n_small);\n\njulia> t3_s = @benchmark sample($rng, $inds, $(Weights(weights)), $n_small; replace=false);\n\njulia> t4_d = @benchmark static_sample_without_replacement($rng, $inds, $weights, $n_big);\n"
+          }
+        },
+        {
+          "name": "SPlit",
+          "uuid": "6b22f1a1-5f68-5715-9b23-279ae752cb98",
+          "url": "/evidence/52be45ad97098454f694404158a803466b91b76eacb06c3e50cba92476badbb2",
+          "evidence": {
+            "path": "docs/src/10-methods.md",
+            "source": "https://github.com/appleparan/SPlit.jl/blob/c4eddc945a3c9aa9ab96065ede97ea668661e273/docs/src/10-methods.md#L494-L504",
+            "version": "0.6.0",
+            "tree": "9ae1bffd1e2948ea7d866aa97d5d52d644e0f894",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "`splitquality(data, result; weights)` compares the weighted train rows with\nthe weighted test rows, each side's weights rescaled to sum one, and\n`energydistance`/`mmd` accept `weights_x` and `weights_y` for the two\nsamples; every [`DiscrepancyEstimator`](@ref) has a weighted form\n(`Subsample` rescales the weights of the rows it draws, `RandomSlices` uses\nthe weighted one-dimensional energy distance on each projection, and\n`RandomFeatures` uses weighted feature means). Weights proportional to\nduplication counts are equivalent to duplicating rows, up to the common\ncolumn rescaling of the weighted standardization, which changes nothing\nunder `EnergyKernel` or a `:median` bandwidth but does matter for a fixed\nnumeric Gaussian bandwidth, which is what the tests check. How stochastic"
+          }
+        },
+        {
+          "name": "StructuredGaussianMixtures",
+          "uuid": "4b627f85-a485-4383-967f-8f50175dea55",
+          "url": "/evidence/a4a9430244979a8a5b099a5a631021707c0f7ac85c89ad5b8b889d4f2244d023",
+          "evidence": {
+            "path": "docs/src/examples.md",
+            "source": null,
+            "version": "0.1.1",
+            "tree": "56c408debac9f445a20c86a074280b232b58c887",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "# Generate data\ndata = randn(2, 1000)\n\n# Create weights based on data values\nweights = [data[1, i] > 0 ? 1.0 : 0.5 for i in 1:size(data, 2)]\n\n# Fit with weights (only FactorEM supports this)\ngmm_weighted = fit(FactorEM(3, 1), data, weights)\n\n# Print results\nprintln(\"Number of samples with weight 1: \", sum(weights .== 1.0))\nprintln(\"Number of samples with weight 0.5: \", sum(weights .== 0.5))\nprintln(\"Weighted log-likelihood: \", mean(logpdf(gmm_weighted, data)))"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Reuse a gradient configuration when calling automatic differentiation repeatedly on vectors of the same type",
+        "likely": [
+          "ForwardDiff"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 500.248,
+      "response_sha256": "456a1f0b9b11c23e889809cbe5679a265b3d9788b6876ae79dbf238985de64d2",
+      "count": 20,
+      "status": null,
+      "results": [
+        {
+          "name": "QuantumGradientGenerators",
+          "uuid": "a563f35e-61db-434d-8c01-8b9e3ccdfd85",
+          "url": "/p/quantumgradientgenerators",
+          "evidence": {
+            "path": "docs/src/background.md",
+            "source": "https://github.com/JuliaQuantumControl/QuantumGradientGenerators.jl/blob/575ee4a7e7416ad1018f1eaf3ba90a578dee7256/docs/src/background.md#L370-L370",
+            "version": "0.2.1",
+            "tree": "04aaf714a1d6ab03f0b4f50390434c26dc192863",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "In the *full dual* semantics, the quantities that a method derives from the data are themselves dual numbers, computed in dual arithmetic. For example, the inner product of two dual vectors is ``\u27e8\u03a8|\u03a6\u27e9 + \u03b7 (\u27e8\u03a8^\\prime|\u03a6\u27e9 + \u27e8\u03a8|\u03a6^\\prime\u27e9)``. Thus, their dependence on ``\u03f5`` is differentiated as well, and only discrete decisions, such as the number of terms or the acceptance of a time step, remain frozen. The gradient states are then the exact derivative of the computed state, wherever the discrete decisions do not change. This is forward-mode automatic differentiation with a dual-number type like that of [ForwardDiff](https://github.com/JuliaDiff/ForwardDiff.jl). Gradient vectors cannot represent it, since an inner product of gradient vectors is an ordinary complex number; it requires dual"
+          }
+        },
+        {
+          "name": "Decapodes",
+          "uuid": "679ab3ea-c928-4fe6-8d59-fd451142d391",
+          "url": "/p/decapodes",
+          "evidence": {
+            "path": "docs/src/calibrate/calibration.md",
+            "source": "https://github.com/AlgebraicJulia/Decapodes.jl/blob/4c4873a978cb33b78bed8c5c447f3ef787b2da1e/docs/src/calibrate/calibration.md#L153-L153",
+            "version": "0.6.9",
+            "tree": "2457bd872a64443b8fae2ff73c1c82a038f1ff5d",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "There's another way we can speed up the calculation of the Jacobian. Forward mode automatic differentiation systems use the Jacobian vector product (JVP) as their base operation. Meaning that the Jacobian is built column by column using many JVP operations. One way to cut down on the number of JVP operations needed to get the full Jacobian is to use Jacobian coloring. In many cases, the sparse Jacobian will have many columns that do not share any non-zero entries. In that case the columns can be \"compressed\" in to one column. Now all of the original columns of the Jacobian that were compressed in to one column can be calculated using one JVP operation. This can dramatically cut down the number of operations needed to evaluate a Jacobian. It's called a Jacobian coloring because seperating a"
+          }
+        },
+        {
+          "name": "ImplicitAD",
+          "uuid": "e7cbb90b-9b31-4eb2-a8c8-45099c074ee1",
+          "url": "/p/implicitad",
+          "evidence": {
+            "path": "src/external.jl",
+            "source": null,
+            "version": "1.1.1",
+            "tree": "1934788f5f75910dd2c1d29fb4a8655ff52f8e0d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "- `func::Function`: The function to differentiate. Must have signature `f = func(x, p)`\n    where `x` are the variables to differentiate with respect to and `p` are additional parameters.\n- `x::AbstractVector`: a typical input vector, used to size the derivative arrays.\n- `p::Any`: Additional parameters to pass to `func`.  If this input changes, a new function must be setup.\n- `ad::String`: The type of automatic differentiation to use. Options are:\n    - `\"fjacobian\"`: Forward mode AD to compute the full Jacobian df/dx.\n    - `\"rjacobian\"`: Reverse mode AD to compute the full Jacobian df/dx.\n    - `\"jvp\"`: Forward mode AD to compute the Jacobian-vector product df/dx * v.\n    - `\"vjp\"`: Reverse mode AD to compute the vector-Jacobian product v' * df/dx."
+          }
+        },
+        {
+          "name": "ExaPF",
+          "uuid": "0cf0e50c-a82e-488f-ac7e-41ffdff1b8aa",
+          "url": "/p/exapf",
+          "evidence": {
+            "path": "docs/src/man/autodiff.md",
+            "source": "https://github.com/exanauts/ExaPF.jl/blob/79912afde5441059644e9dd8d758d46ba2329859/docs/src/man/autodiff.md#L26-L36",
+            "version": "0.14.0",
+            "tree": "557fca75684af3f2b0104f0038aaa41eb29cc330",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "There are two modes of differentiation called *forward/tangent* or\n*reverse/adjoint*. The latter is known in machine learning as\n*backpropagation*. The forward mode generates Jacobian-vector product code\n`tgt(x,d) = J(x) * d`, while the adjoint mode generates code for the\ntransposed Jacobian-vector product `adj(x,y) = (J(x)'*y)`. We recommend\nthe book *Evaluating derivatives: principles and techniques of algorithmic\ndifferentiation* by Griewank and Walther[^1] for a more in-depth introduction to automatic\ndifferentiation. The computational complexity of both models favors the\nadjoint mode if the number of outputs of `F` is much smaller than the\nnumber of inputs `size(x) >> size(F)`, like for example the loss functions\nin machine learning. However, in our case `F` is a multivariate vector"
+          }
+        },
+        {
+          "name": "NonlinearSolveBase",
+          "uuid": "be0214bd-f91f-a760-ac4e-3421ce2b2da0",
+          "url": "/p/nonlinearsolvebase",
+          "evidence": {
+            "path": "src/jacobian.jl",
+            "source": null,
+            "version": "2.56.0",
+            "tree": "beadbda470fe8800fe1d9a75114d1d1af4181f5d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "  - `autodiff`: Automatic Differentiation or Finite Differencing backend for computing the\n    jacobian. By default, selects a backend based on sparsity parameters, type of state,\n    function properties, etc.\n  - `vjp_autodiff`: Automatic Differentiation or Finite Differencing backend for computing\n    the vector-Jacobian product.\n  - `jvp_autodiff`: Automatic Differentiation or Finite Differencing backend for computing\n    the Jacobian-vector product.\n  - `linsolve`: Linear Solver Algorithm used to determine if we need a concrete jacobian\n    or if possible we can just use a `JacobianOperator` instead.\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Reuse a gradient configuration when calling automatic differentiation repeatedly on vectors of the same type",
+        "likely": [
+          "ForwardDiff"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 440.584,
+      "response_sha256": "9bc6614110cff8f5fbc35209670a3806a59fdd19810ca4c31c3b9a8a0771c2d8",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "QuantumGradientGenerators",
+          "uuid": "a563f35e-61db-434d-8c01-8b9e3ccdfd85",
+          "url": "/evidence/0b691a8bd9dcf63e7b7efb20516995ff716a35cb0f0553683d6402fb2781e943",
+          "evidence": {
+            "path": "docs/src/background.md",
+            "source": "https://github.com/JuliaQuantumControl/QuantumGradientGenerators.jl/blob/575ee4a7e7416ad1018f1eaf3ba90a578dee7256/docs/src/background.md#L370-L370",
+            "version": "0.2.1",
+            "tree": "04aaf714a1d6ab03f0b4f50390434c26dc192863",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "In the *full dual* semantics, the quantities that a method derives from the data are themselves dual numbers, computed in dual arithmetic. For example, the inner product of two dual vectors is ``\u27e8\u03a8|\u03a6\u27e9 + \u03b7 (\u27e8\u03a8^\\prime|\u03a6\u27e9 + \u27e8\u03a8|\u03a6^\\prime\u27e9)``. Thus, their dependence on ``\u03f5`` is differentiated as well, and only discrete decisions, such as the number of terms or the acceptance of a time step, remain frozen. The gradient states are then the exact derivative of the computed state, wherever the discrete decisions do not change. This is forward-mode automatic differentiation with a dual-number type like that of [ForwardDiff](https://github.com/JuliaDiff/ForwardDiff.jl). Gradient vectors cannot represent it, since an inner product of gradient vectors is an ordinary complex number; it requires dual"
+          }
+        },
+        {
+          "name": "Decapodes",
+          "uuid": "679ab3ea-c928-4fe6-8d59-fd451142d391",
+          "url": "/evidence/e84e6936440c1d3d9a06f67f9a5ed8859ad2f8ea015d17fbe863174a688dda05",
+          "evidence": {
+            "path": "docs/src/calibrate/calibration.md",
+            "source": "https://github.com/AlgebraicJulia/Decapodes.jl/blob/4c4873a978cb33b78bed8c5c447f3ef787b2da1e/docs/src/calibrate/calibration.md#L153-L153",
+            "version": "0.6.9",
+            "tree": "2457bd872a64443b8fae2ff73c1c82a038f1ff5d",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "There's another way we can speed up the calculation of the Jacobian. Forward mode automatic differentiation systems use the Jacobian vector product (JVP) as their base operation. Meaning that the Jacobian is built column by column using many JVP operations. One way to cut down on the number of JVP operations needed to get the full Jacobian is to use Jacobian coloring. In many cases, the sparse Jacobian will have many columns that do not share any non-zero entries. In that case the columns can be \"compressed\" in to one column. Now all of the original columns of the Jacobian that were compressed in to one column can be calculated using one JVP operation. This can dramatically cut down the number of operations needed to evaluate a Jacobian. It's called a Jacobian coloring because seperating a"
+          }
+        },
+        {
+          "name": "ImplicitAD",
+          "uuid": "e7cbb90b-9b31-4eb2-a8c8-45099c074ee1",
+          "url": "/evidence/ec2a035f233f612d2892d20b78a04d5978f28a0c40f5626007a100eef8407cb1",
+          "evidence": {
+            "path": "src/external.jl",
+            "source": null,
+            "version": "1.1.1",
+            "tree": "1934788f5f75910dd2c1d29fb4a8655ff52f8e0d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "- `func::Function`: The function to differentiate. Must have signature `f = func(x, p)`\n    where `x` are the variables to differentiate with respect to and `p` are additional parameters.\n- `x::AbstractVector`: a typical input vector, used to size the derivative arrays.\n- `p::Any`: Additional parameters to pass to `func`.  If this input changes, a new function must be setup.\n- `ad::String`: The type of automatic differentiation to use. Options are:\n    - `\"fjacobian\"`: Forward mode AD to compute the full Jacobian df/dx.\n    - `\"rjacobian\"`: Reverse mode AD to compute the full Jacobian df/dx.\n    - `\"jvp\"`: Forward mode AD to compute the Jacobian-vector product df/dx * v.\n    - `\"vjp\"`: Reverse mode AD to compute the vector-Jacobian product v' * df/dx."
+          }
+        },
+        {
+          "name": "ExaPF",
+          "uuid": "0cf0e50c-a82e-488f-ac7e-41ffdff1b8aa",
+          "url": "/evidence/094b08b4faa94dfdbf999fd3a7f92b25beaf9efc0fe2bcd1cd69660985b45396",
+          "evidence": {
+            "path": "docs/src/man/autodiff.md",
+            "source": "https://github.com/exanauts/ExaPF.jl/blob/79912afde5441059644e9dd8d758d46ba2329859/docs/src/man/autodiff.md#L26-L36",
+            "version": "0.14.0",
+            "tree": "557fca75684af3f2b0104f0038aaa41eb29cc330",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "There are two modes of differentiation called *forward/tangent* or\n*reverse/adjoint*. The latter is known in machine learning as\n*backpropagation*. The forward mode generates Jacobian-vector product code\n`tgt(x,d) = J(x) * d`, while the adjoint mode generates code for the\ntransposed Jacobian-vector product `adj(x,y) = (J(x)'*y)`. We recommend\nthe book *Evaluating derivatives: principles and techniques of algorithmic\ndifferentiation* by Griewank and Walther[^1] for a more in-depth introduction to automatic\ndifferentiation. The computational complexity of both models favors the\nadjoint mode if the number of outputs of `F` is much smaller than the\nnumber of inputs `size(x) >> size(F)`, like for example the loss functions\nin machine learning. However, in our case `F` is a multivariate vector"
+          }
+        },
+        {
+          "name": "NonlinearSolveBase",
+          "uuid": "be0214bd-f91f-a760-ac4e-3421ce2b2da0",
+          "url": "/evidence/6b8adeea4e78e5439d69adf3551d96d9bd8a91c658dbb20a0a09aea6fc3e055b",
+          "evidence": {
+            "path": "src/jacobian.jl",
+            "source": null,
+            "version": "2.56.0",
+            "tree": "beadbda470fe8800fe1d9a75114d1d1af4181f5d",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "  - `autodiff`: Automatic Differentiation or Finite Differencing backend for computing the\n    jacobian. By default, selects a backend based on sparsity parameters, type of state,\n    function properties, etc.\n  - `vjp_autodiff`: Automatic Differentiation or Finite Differencing backend for computing\n    the vector-Jacobian product.\n  - `jvp_autodiff`: Automatic Differentiation or Finite Differencing backend for computing\n    the Jacobian-vector product.\n  - `linsolve`: Linear Solver Algorithm used to determine if we need a concrete jacobian\n    or if possible we can just use a `JacobianOperator` instead.\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Load a Julia table into a new temporary in-memory SQLite database",
+        "likely": [
+          "SQLite"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 158.807,
+      "response_sha256": "de6584103caca98925e71f6dc94a27c02572d66f86fb8c361168b0a013f1fd26",
+      "count": 2,
+      "status": null,
+      "results": [
+        {
+          "name": "SQLiteDF",
+          "uuid": "289a3227-1041-4740-9a48-9a9497380b0c",
+          "url": "/p/sqlitedf",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/dlakelan/SQLiteDF.jl/blob/4d48841c73464f0c4327ad467730239eb2a75cfc/README.md#L9-L11",
+            "version": "0.1.2",
+            "tree": "5ebe731d4ce83936de228f99eaffc582aa1dc118",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "creates a new in-memory SQLite database, loads the data from a,b,c,...\ninto SQL tables named a,b,c,... etc and then executes the query in the\nfinal position, returning the result."
+          }
+        },
+        {
+          "name": "SQLite",
+          "uuid": "0aa819cd-b072-5ff4-a722-6bc24af294d9",
+          "url": "/p/sqlite",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/JuliaDatabases/SQLite.jl/blob/adc6694a5c302f5d2dbba711370efb2030d85d84/docs/src/index.md#L332-L348",
+            "version": "1.11.0",
+            "tree": "0393b6a3322096e1e269df61ef205a4acfb5a801",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "which copies the database to `path` via the SQLite backup API:\n\n```julia\njulia> db = SQLite.DB();  # in-memory database\n\njulia> DBInterface.execute(db, \"CREATE TABLE t (id INTEGER, name TEXT)\");\n\njulia> DBInterface.execute(db, \"INSERT INTO t VALUES (1, 'alice'), (2, 'bob')\");\n\njulia> SQLite.backup(db, \"snapshot.sqlite\")\n\"snapshot.sqlite\"\n```\n\nThe file can then be reopened as an ordinary on-disk database:\n\n```julia\njulia> db2 = SQLite.DB(\"snapshot.sqlite\");"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Load a Julia table into a new temporary in-memory SQLite database",
+        "likely": [
+          "SQLite"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 138.778,
+      "response_sha256": "8b878406ada99736eca7f03528638b7d3c31ddede692b2de24c1bf81ea989fbc",
+      "count": 2,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "SQLiteDF",
+          "uuid": "289a3227-1041-4740-9a48-9a9497380b0c",
+          "url": "/evidence/fa5cf7320f31f770dcbc671aa9015f63a7c588dba8dbddcb4bf7d4160492bcbc",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/dlakelan/SQLiteDF.jl/blob/4d48841c73464f0c4327ad467730239eb2a75cfc/README.md#L9-L11",
+            "version": "0.1.2",
+            "tree": "5ebe731d4ce83936de228f99eaffc582aa1dc118",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "creates a new in-memory SQLite database, loads the data from a,b,c,...\ninto SQL tables named a,b,c,... etc and then executes the query in the\nfinal position, returning the result."
+          }
+        },
+        {
+          "name": "SQLite",
+          "uuid": "0aa819cd-b072-5ff4-a722-6bc24af294d9",
+          "url": "/evidence/e28ee53e6a94f9cfb3febbad2b1230871cb68de80bfa51e8be09df9aaeb36cdc",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": "https://github.com/JuliaDatabases/SQLite.jl/blob/adc6694a5c302f5d2dbba711370efb2030d85d84/docs/src/index.md#L332-L348",
+            "version": "1.11.0",
+            "tree": "0393b6a3322096e1e269df61ef205a4acfb5a801",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "which copies the database to `path` via the SQLite backup API:\n\n```julia\njulia> db = SQLite.DB();  # in-memory database\n\njulia> DBInterface.execute(db, \"CREATE TABLE t (id INTEGER, name TEXT)\");\n\njulia> DBInterface.execute(db, \"INSERT INTO t VALUES (1, 'alice'), (2, 'bob')\");\n\njulia> SQLite.backup(db, \"snapshot.sqlite\")\n\"snapshot.sqlite\"\n```\n\nThe file can then be reopened as an ordinary on-disk database:\n\n```julia\njulia> db2 = SQLite.DB(\"snapshot.sqlite\");"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Use a double-ended queue and take elements from both the front and back",
+        "likely": [
+          "DataStructures"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 167.035,
+      "response_sha256": "f60b5a1761b5b496c2f440f3b3abf24f365fe930cf6009583a9ba90ee60ea9c4",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "DataStructures",
+          "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+          "url": "/p/datastructures",
+          "evidence": {
+            "path": "docs/src/deque.md",
+            "source": null,
+            "version": "0.19.7",
+            "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "A Deque (short for Double-ended Queue) is an abstract data type that generalizes\na Queue for which elements can be added to or removed from both the front (head)\nand the back (tail) in $O(1)$ time complexity."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Use a double-ended queue and take elements from both the front and back",
+        "likely": [
+          "DataStructures"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 149.825,
+      "response_sha256": "114701ef5029cefa0132b2083761f446f415d9a2169854ae50786fc65b4377fa",
+      "count": 1,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "DataStructures",
+          "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+          "url": "/evidence/afaac9de276e265a130a4c84e7492b1358f25899456e2fb6d4157d02f5d15cd2",
+          "evidence": {
+            "path": "docs/src/deque.md",
+            "source": null,
+            "version": "0.19.7",
+            "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "A Deque (short for Double-ended Queue) is an abstract data type that generalizes\na Queue for which elements can be added to or removed from both the front (head)\nand the back (tail) in $O(1)$ time complexity."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Combine two affine coordinate transformations and invert the result",
+        "likely": [
+          "CoordinateTransformations"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 107.088,
+      "response_sha256": "a33592c355c697e04cdfd74853839dd5bb4178485d2bb568ba4a3af52bd677b7",
+      "count": 4,
+      "status": null,
+      "results": [
+        {
+          "name": "KinematicCoordinateTransformations",
+          "uuid": "730d3219-0a85-48f9-b699-9f31f8913d09",
+          "url": "/p/kinematiccoordinatetransformations",
+          "evidence": {
+            "path": "docs/src/sqa.md",
+            "source": "https://github.com/OpenMDAO/KinematicCoordinateTransformations.jl/blob/0dc6af1ce6140bd337094ea7efd7662c9a216dae/docs/src/sqa.md#L25-L27",
+            "version": "0.4.4",
+            "tree": "a951a8e1a683a6a258b9c7866be5856d987752a9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Most of the tests compare KinematicCoordinateTransformations.jl's functions against hand-calculated coordinate transformations, and a few trivial cases.\nAlso, the `compose` feature (where two or more transformations are combined into one) is compared to performing the equivalent transformation step-by-step.\nAdditionally, KinematicCoordinateTransformations.jl's tests use the automatic differentiation library [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) to check its implementation of velocity, acceleration, and jerk by comparing to the results of differentiating (with respect to time) a position, velocity, or acceleration function (see `tests/forwarddiff.jl`)."
+          }
+        },
+        {
+          "name": "Nomograms",
+          "uuid": "b6901a49-8fc0-5115-9fef-fa1fe4b11763",
+          "url": "/p/nomograms",
+          "evidence": null
+        },
+        {
+          "name": "CoordinateTransformations",
+          "uuid": "150eb455-5306-5404-9cee-2592286d6298",
+          "url": "/p/coordinatetransformations",
+          "evidence": null
+        },
+        {
+          "name": "Geodesy",
+          "uuid": "0ef565a4-170c-5f04-8de2-149903a85f3d",
+          "url": "/p/geodesy",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Combine two affine coordinate transformations and invert the result",
+        "likely": [
+          "CoordinateTransformations"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 93.892,
+      "response_sha256": "cbe87f4d6319c17ae66c1978e28b5c93c419e67260e4269a9cb1ccbd65acd4a7",
+      "count": 1,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "KinematicCoordinateTransformations",
+          "uuid": "730d3219-0a85-48f9-b699-9f31f8913d09",
+          "url": "/evidence/f806a8da60f76b8f4a4a89ebdd8ea361003b78123af13f996b46982063092876",
+          "evidence": {
+            "path": "docs/src/sqa.md",
+            "source": "https://github.com/OpenMDAO/KinematicCoordinateTransformations.jl/blob/0dc6af1ce6140bd337094ea7efd7662c9a216dae/docs/src/sqa.md#L25-L27",
+            "version": "0.4.4",
+            "tree": "a951a8e1a683a6a258b9c7866be5856d987752a9",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Most of the tests compare KinematicCoordinateTransformations.jl's functions against hand-calculated coordinate transformations, and a few trivial cases.\nAlso, the `compose` feature (where two or more transformations are combined into one) is compared to performing the equivalent transformation step-by-step.\nAdditionally, KinematicCoordinateTransformations.jl's tests use the automatic differentiation library [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl) to check its implementation of velocity, acceleration, and jerk by comparing to the results of differentiating (with respect to time) a position, velocity, or acceleration function (see `tests/forwarddiff.jl`)."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rotate an image by an angle in radians and specify the output axes explicitly",
+        "likely": [
+          "ImageTransformations"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 144.272,
+      "response_sha256": "3e2da421b7c79a25d66ce9a343affee364f160f878083100300da0187984ec59",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "SIFTFeatures",
+          "uuid": "ffbe621a-46c8-4cd9-a338-7594868b69cf",
+          "url": "/p/siftfeatures",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rotate an image by an angle in radians and specify the output axes explicitly",
+        "likely": [
+          "ImageTransformations"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 134.979,
+      "response_sha256": "8ea9496ddbb826dd77ab7aaa57f6f5e520f65b9313bcb98294c07e1c51bddffd",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Send the same Julia log messages to two loggers that each apply their own filtering",
+        "likely": [
+          "LoggingExtras"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 174.072,
+      "response_sha256": "f4b10ede0943b2a894c4b9b986aa9eb21cd6b9bae6889d15dab09952a183daa2",
+      "count": 4,
+      "status": null,
+      "results": [
+        {
+          "name": "LoggingExtras",
+          "uuid": "e6f89c97-d47a-5376-807f-9c37f3926c36",
+          "url": "/p/loggingextras",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaLogging/LoggingExtras.jl/blob/02128ac0047543e2461d512d00e40d799076f0cf/README.md#L71-L80",
+            "version": "1.3.0",
+            "tree": "0edd032d77e7582cb40e13f6873d1bdb1c0fd013",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "This package introduces eight new loggers;\nthe `TeeLogger`, the `TransformerLogger`, and three types of filtered logger, the `FileLogger`,\nthe `DatetimeRotatingFileLogger` and the `FormatLogger`.\nAll of them, except `FormatLogger`, just wrap existing loggers.\n - The `TeeLogger` sends the logs to multiple different loggers.\n - The filter loggers control whether to write a message or not.\n     - The `MinLevelLogger` only allows messages to pass above a given severity level.\n     - The `EarlyFilteredLogger` lets you write filter rules based on the log message's `level`, `module`, `group` and `id`.\n     - The `ActiveFilteredLogger` lets you filter based on the full content.\n - The `TransformerLogger` applies a function to modify log messages before passing them on."
+          }
+        },
+        {
+          "name": "CUDA",
+          "uuid": "052768ef-5323-5732-b1bb-66c8b64840ba",
+          "url": "/p/cuda",
+          "evidence": {
+            "path": "docs/src/development/logging.md",
+            "source": "https://github.com/JuliaGPU/CUDA.jl/blob/fdf2249057daf2e54b0070088cece13435c164f8/docs/src/development/logging.md#L20-L31",
+            "version": "6.6.0",
+            "tree": "7c9bdc26acb52bb37177cec72fd207e12cfa9608",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "You can also toggle forwarding at run time:\n\n```julia\ncuDNN.enable_logging()\n# ... calls to cuDNN ...\ncuDNN.enable_logging(false)\n```\n\nThis setting applies process-wide. It does not change Julia's log level: the default\nlogger only shows `Info` and above. To see traces, include the package in `JULIA_DEBUG`\nor use a logger that accepts `Debug` messages. Library logging can be expensive even when\nJulia filters out the messages, so disable forwarding in performance-sensitive code."
+          }
+        },
+        {
+          "name": "Binance",
+          "uuid": "cea3082c-a500-42ba-b008-7fc426d310bc",
+          "url": "/p/binance-22c1387a-7485-414c-891e-f85d9e68fd8b",
+          "evidence": null
+        },
+        {
+          "name": "LlamaChat",
+          "uuid": "d59c0f6f-a029-4609-b84b-92a0c559e842",
+          "url": "/p/llamachat",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Send the same Julia log messages to two loggers that each apply their own filtering",
+        "likely": [
+          "LoggingExtras"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 162.471,
+      "response_sha256": "fd2551b7c17b6de5678a4c158a1e4a022ae7e62b358c7937af9507b85e0be31e",
+      "count": 3,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "LoggingExtras",
+          "uuid": "e6f89c97-d47a-5376-807f-9c37f3926c36",
+          "url": "/evidence/8102c7a944ff044f56a9a4fb569ffdd537b6291ed9ab36a82ae4d93445302fd7",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/JuliaLogging/LoggingExtras.jl/blob/02128ac0047543e2461d512d00e40d799076f0cf/README.md#L71-L80",
+            "version": "1.3.0",
+            "tree": "0edd032d77e7582cb40e13f6873d1bdb1c0fd013",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "This package introduces eight new loggers;\nthe `TeeLogger`, the `TransformerLogger`, and three types of filtered logger, the `FileLogger`,\nthe `DatetimeRotatingFileLogger` and the `FormatLogger`.\nAll of them, except `FormatLogger`, just wrap existing loggers.\n - The `TeeLogger` sends the logs to multiple different loggers.\n - The filter loggers control whether to write a message or not.\n     - The `MinLevelLogger` only allows messages to pass above a given severity level.\n     - The `EarlyFilteredLogger` lets you write filter rules based on the log message's `level`, `module`, `group` and `id`.\n     - The `ActiveFilteredLogger` lets you filter based on the full content.\n - The `TransformerLogger` applies a function to modify log messages before passing them on."
+          }
+        },
+        {
+          "name": "CUDA",
+          "uuid": "052768ef-5323-5732-b1bb-66c8b64840ba",
+          "url": "/evidence/a68d03d0ca6e48742369ec95cf8fef73eaed2ac5cf7bf82cfcba895f7c62b74d",
+          "evidence": {
+            "path": "docs/src/development/logging.md",
+            "source": "https://github.com/JuliaGPU/CUDA.jl/blob/fdf2249057daf2e54b0070088cece13435c164f8/docs/src/development/logging.md#L20-L31",
+            "version": "6.6.0",
+            "tree": "7c9bdc26acb52bb37177cec72fd207e12cfa9608",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "You can also toggle forwarding at run time:\n\n```julia\ncuDNN.enable_logging()\n# ... calls to cuDNN ...\ncuDNN.enable_logging(false)\n```\n\nThis setting applies process-wide. It does not change Julia's log level: the default\nlogger only shows `Info` and above. To see traces, include the package in `JULIA_DEBUG`\nor use a logger that accepts `Debug` messages. Library logging can be expensive even when\nJulia filters out the messages, so disable forwarding in performance-sensitive code."
+          }
+        },
+        {
+          "name": "CUDA",
+          "uuid": "052768ef-5323-5732-b1bb-66c8b64840ba",
+          "url": "/evidence/a97cfc1d07d94d795206ee7091f0fc6fa9aff053b998390002dd75ab0d21f90a",
+          "evidence": {
+            "path": "docs/src/development/logging.md",
+            "source": "https://github.com/JuliaGPU/CUDA.jl/blob/fdf2249057daf2e54b0070088cece13435c164f8/docs/src/development/logging.md#L28-L31",
+            "version": "6.6.0",
+            "tree": "7c9bdc26acb52bb37177cec72fd207e12cfa9608",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "This setting applies process-wide. It does not change Julia's log level: the default\nlogger only shows `Info` and above. To see traces, include the package in `JULIA_DEBUG`\nor use a logger that accepts `Debug` messages. Library logging can be expensive even when\nJulia filters out the messages, so disable forwarding in performance-sensitive code."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rename a Julia struct field to a different property name when producing JSON",
+        "likely": [
+          "StructTypes"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 230.624,
+      "response_sha256": "12e43df8218ab37766007f08b4edfc8e744857bbcbe4d03d51de90d07825f64e",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "CohomologyTables",
+          "uuid": "9d6d1e6a-3d2f-4e2b-8a71-1f1d1a2c9b40",
+          "url": "/p/cohomologytables",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Rename a Julia struct field to a different property name when producing JSON",
+        "likely": [
+          "StructTypes"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 216.564,
+      "response_sha256": "a802b2dc3535a2c429cc0acf9d737a0e2307a1f3ff24b1fa026ecd0bc7905cd7",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Convert a vector of structured values to an array whose component fields are available as separate arrays",
+        "likely": [
+          "StructArrays"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 326.429,
+      "response_sha256": "b9f34f46989e9a6c3bec4a80ef9131738847cd5f007456df714eab449d79e611",
+      "count": 5,
+      "status": null,
+      "results": [
+        {
+          "name": "ChebyshevHelmoltzSolvers",
+          "uuid": "9051723b-82e1-492c-809d-4ceeb94e2557",
+          "url": "/p/chebyshevhelmoltzsolvers",
+          "evidence": null
+        },
+        {
+          "name": "PLASIMO",
+          "uuid": "92f5d88a-8ada-4acf-978c-376fcdc77374",
+          "url": "/p/plasimo",
+          "evidence": null
+        },
+        {
+          "name": "Pounce",
+          "uuid": "d6936b32-5725-4fc7-a7f0-c49c9e481b84",
+          "url": "/p/pounce",
+          "evidence": null
+        },
+        {
+          "name": "LatticeMatrices",
+          "uuid": "dd6a91e4-736f-4540-ac85-13822ca7b545",
+          "url": "/p/latticematrices",
+          "evidence": null
+        },
+        {
+          "name": "OdinJuliaAnalysis",
+          "uuid": "b7c19df0-63a0-4bdd-b8e2-381f46e754e8",
+          "url": "/p/odinjuliaanalysis",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Convert a vector of structured values to an array whose component fields are available as separate arrays",
+        "likely": [
+          "StructArrays"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 311.126,
+      "response_sha256": "b89e8606a0c6ac1c6fcb2570fa09b35bdb9c53a89d2c695e5ce0560db4378178",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Group consecutive iterable elements by a key function while keeping equal keys in disconnected runs separate",
+        "likely": [
+          "IterTools"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 41.807,
+      "response_sha256": "7ca743ffd135231ad7a714ebe4dd200941f7bcec689874ab3206133ad5756f21",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Group consecutive iterable elements by a key function while keeping equal keys in disconnected runs separate",
+        "likely": [
+          "IterTools"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 30.79,
+      "response_sha256": "b1c67a5e4bd3a0eddc33dd1bba02ac7f6c64847b5b66b02bbb34914f04bad4f8",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Skip the same positions across two vectors when either has a missing value",
+        "likely": [
+          "Missings"
+        ]
+      },
+      "path": "/api/v1/search",
+      "ms": 184.689,
+      "response_sha256": "d38955f349e69be8ac200498f262229792ac0927762b97f2c44dd708c07d914f",
+      "count": 20,
+      "status": null,
+      "results": [
+        {
+          "name": "GenomicDiversity",
+          "uuid": "594eec9e-a086-4631-8fc7-61104af37930",
+          "url": "/p/genomicdiversity",
+          "evidence": {
+            "path": "src/GenomicDiversity.jl",
+            "source": null,
+            "version": "0.2.3",
+            "tree": "ead10d0a8554281ef74588e3acc16016bbd08073",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    getWindowedIndHet(genotypes, pos, windowSize)\n\nCalculate windowed heterozygosity for each individual, across a genomic region.\n\n\u200b# Arguments\n- `genotypes`: The genotype matrix, where rows are individuals and columns are loci, with genotype codes 0,1,2 meaning homozygous reference, heterozygote, homozygous alternate, and missing genotypes can be either -1 or `missing`.\n- `pos`: A matrix containing genomic location of each locus; must have a `position` column (numerical position on scaffold). \n- `windowSize`: An integer indicating the number of loci to include in each mean.\n\n# Notes\nReturns a tuple containing 1) a vector of windowed mean positions, and 2) a matrix of windowed heterozgyosity values (rows are individuals and columns are loci). \n\"\"\""
+          }
+        },
+        {
+          "name": "LinearTrees",
+          "uuid": "8dcaa25b-be43-4b0a-960a-aaf476051ed8",
+          "url": "/p/lineartrees",
+          "evidence": {
+            "path": "docs/src/continuous.md",
+            "source": "https://github.com/BJMCox/LinearTrees.jl/blob/aafc0b41e82c79135160b0d8a5482fcdc6ca5df4/docs/src/continuous.md#L109-L118",
+            "version": "0.0.2",
+            "tree": "c6acaa227f3660244226510868f18bf99a1559a5",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Supply `response_normalization=(center=..., scale=...)` to fix response prior\nunits instead. Each response becomes `(y - center) / scale`. For one output,\nboth values may be real scalars or length-one vectors; an `n \u00d7 1` target still\ngives matrix predictions. For multiple outputs, supply two one-based real\nvectors with one entry per output. Scalars are not broadcast across outputs,\nand scalar/vector pairs cannot be mixed. The named tuple must contain exactly\n`center` and `scale`, in either order. Centers must be finite, and scales must\nbe finite and positive after conversion to `Float64`. The normalized responses\nmust also remain finite. Values are copied, so later changes to supplied\nvectors do not change the model. Constant outputs retain the explicit transform."
+          }
+        },
+        {
+          "name": "ColorScales",
+          "uuid": "31aba9d7-1b70-4d4a-aefa-a818fd040592",
+          "url": "/p/colorscales",
+          "evidence": null
+        },
+        {
+          "name": "OdinJuliaAnalysis",
+          "uuid": "b7c19df0-63a0-4bdd-b8e2-381f46e754e8",
+          "url": "/p/odinjuliaanalysis",
+          "evidence": null
+        },
+        {
+          "name": "XML",
+          "uuid": "72c71f33-b9b6-44de-8c94-c961784809e2",
+          "url": "/p/xml-e7aaee35-b20f-44c1-9029-a545b6281aba",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "Skip the same positions across two vectors when either has a missing value",
+        "likely": [
+          "Missings"
+        ]
+      },
+      "path": "/api/v1/evidence",
+      "ms": 317.022,
+      "response_sha256": "7e844017d1b6e68a50c7fca95250a65cae6298d474f7bedf69833ca4e2f83146",
+      "count": 3,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "GenomicDiversity",
+          "uuid": "594eec9e-a086-4631-8fc7-61104af37930",
+          "url": "/evidence/0760c63133aad6b59fbbef419d02b8caf0e3f466f16a70518545b2980b8e83af",
+          "evidence": {
+            "path": "src/GenomicDiversity.jl",
+            "source": null,
+            "version": "0.2.3",
+            "tree": "ead10d0a8554281ef74588e3acc16016bbd08073",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    getWindowedIndHet(genotypes, pos, windowSize)\n\nCalculate windowed heterozygosity for each individual, across a genomic region.\n\n\u200b# Arguments\n- `genotypes`: The genotype matrix, where rows are individuals and columns are loci, with genotype codes 0,1,2 meaning homozygous reference, heterozygote, homozygous alternate, and missing genotypes can be either -1 or `missing`.\n- `pos`: A matrix containing genomic location of each locus; must have a `position` column (numerical position on scaffold). \n- `windowSize`: An integer indicating the number of loci to include in each mean.\n\n# Notes\nReturns a tuple containing 1) a vector of windowed mean positions, and 2) a matrix of windowed heterozgyosity values (rows are individuals and columns are loci). \n\"\"\""
+          }
+        },
+        {
+          "name": "GenomicDiversity",
+          "uuid": "594eec9e-a086-4631-8fc7-61104af37930",
+          "url": "/evidence/8f4c055683c7b1debf4c964064e7d866bc688cb24663bcdafba4561c47fb1fa9",
+          "evidence": {
+            "path": "src/GenomicDiversity.jl",
+            "source": null,
+            "version": "0.2.3",
+            "tree": "ead10d0a8554281ef74588e3acc16016bbd08073",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    getWindowedIndHet(genotypes, pos, windowSize)\n\nCalculate windowed heterozygosity for each individual, across a genomic region.\n\n\u200b# Arguments\n- `genotypes`: The genotype matrix, where rows are individuals and columns are loci, with genotype codes 0,1,2 meaning homozygous reference, heterozygote, homozygous alternate, and missing genotypes can be either -1 or `missing`.\n- `pos`: A matrix containing genomic location of each locus; must have a `position` column (numerical position on scaffold). \n- `windowSize`: An integer indicating the number of loci to include in each mean.\n\n# Notes\nReturns a tuple containing 1) a vector of windowed mean positions, and 2) a matrix of windowed heterozgyosity values (rows are individuals and columns are loci). "
+          }
+        },
+        {
+          "name": "LinearTrees",
+          "uuid": "8dcaa25b-be43-4b0a-960a-aaf476051ed8",
+          "url": "/evidence/92906d9d9dab850c8bfcc447197865864281d533c401f477f0173443232e2eec",
+          "evidence": {
+            "path": "docs/src/continuous.md",
+            "source": "https://github.com/BJMCox/LinearTrees.jl/blob/aafc0b41e82c79135160b0d8a5482fcdc6ca5df4/docs/src/continuous.md#L109-L118",
+            "version": "0.0.2",
+            "tree": "c6acaa227f3660244226510868f18bf99a1559a5",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Supply `response_normalization=(center=..., scale=...)` to fix response prior\nunits instead. Each response becomes `(y - center) / scale`. For one output,\nboth values may be real scalars or length-one vectors; an `n \u00d7 1` target still\ngives matrix predictions. For multiple outputs, supply two one-based real\nvectors with one entry per output. Scalars are not broadcast across outputs,\nand scalar/vector pairs cannot be mixed. The named tuple must contain exactly\n`center` and `scale`, in either order. Centers must be finite, and scales must\nbe finite and positive after conversion to `Float64`. The normalized responses\nmust also remain finite. Values are copied, so later changes to supplied\nvectors do not change the model. Constant outputs retain the explicit transform."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Compute a floating point hash that is cryptographically collision-free for every arbitrary input"
+      },
+      "path": "/api/v1/search",
+      "ms": 233.137,
+      "response_sha256": "b6da682d0c4bfd6e38faf8e0aadb5a10dba77a0ee5ccadf4172b3a4e7c87467f",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Compute a floating point hash that is cryptographically collision-free for every arbitrary input"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 416.279,
+      "response_sha256": "273280dbbd31f7864d1bcc015baa5bad682e2178b20c7f7267d208d5da89f236",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Recombine nvquantum-smithereen into a deterministic arbitrary unversioned universal polytype"
+      },
+      "path": "/api/v1/search",
+      "ms": 123.786,
+      "response_sha256": "2642e4c1b1010be18c241b55d68e838b41c50e02f8cd2e05f648144756848aaf",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Recombine nvquantum-smithereen into a deterministic arbitrary unversioned universal polytype"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 112.71,
+      "response_sha256": "7e80e3ec1b6aec9bbaa10d850007ddda00194a14124e27f86fbc054ade8d83d5",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Guarantee that every Julia log event reaches all file and network loggers when every destination is unavailable"
+      },
+      "path": "/api/v1/search",
+      "ms": 37.704,
+      "response_sha256": "8681b85114cc857584f19fbdc383199d13e30111564699ea874c7cdfa64ea66d",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "Guarantee that every Julia log event reaches all file and network loggers when every destination is unavailable"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 28.093,
+      "response_sha256": "ca9e165330ecd97d050f9b1367f5e483b4fd0582163e15f861ac231ab571831b",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    }
+  ]
+}

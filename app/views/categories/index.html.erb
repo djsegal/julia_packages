@@ -14,7 +14,7 @@
           <h2 class="text-lg font-semibold text-gray-950">
             <%= link_to subject, cat_path(@links.fetch(subject), filters), class: "hover:text-indigo-700 hover:underline" %>
           </h2>
-          <ul class="mt-3 divide-y divide-gray-100">
+          <ul class="mt-3 divide-y divide-list-divider">
             <% rows.each do |row| %>
               <% topic = @links[row.fetch("topic")] %>
               <% if topic %>

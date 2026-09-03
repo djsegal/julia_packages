@@ -1,0 +1,777 @@
+{
+  "catalog": "925c412fd28072ed92fb61da5ae0b55caff1c3a721961bc0adabc3ef93815faa",
+  "controls_sha256": "4b29e01deaf771491afb2197d551ee79d250320ec9db8d4a179e6fe3a5ab1093",
+  "records": [
+    {
+      "depth": "shallow",
+      "elapsed_ms": 22.686,
+      "expected": [
+        "Distances",
+        "Geodesy",
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points",
+      "receipt_sha256": "494e011f40588facc6c84a6a80f47c1bc786a6a457771c90c2c66482861cb930",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 91.108,
+      "expected": [
+        "Distances",
+        "Geodesy",
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points",
+      "receipt_sha256": "23084ae86c9377e1f12c970b3c34986fe44b1a0580c56a77cb3cc2e567c82a66",
+      "result_count": 16,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "56855296bce247c43f414d6b85ebfd9164e22340",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    haversine_distance(lat1::Float64, lon1::Float64, lat2::Float64, lon2::Float64) -> Float64\n\nCalculates the Haversine distance between two geographical points on the Earth\u2019s surface.\n\n# Arguments\n- `lat1::Float64`: Latitude of the first point in degrees.\n- `lon1::Float64`: Longitude of the first point in degrees.\n- `lat2::Float64`: Latitude of the second point in degrees.\n- `lon2::Float64`: Longitude of the second point in degrees.\n\n# Returns\n- `Float64`: The distance between the two points in meters.\n\n# Details\nThe Haversine formula calculates the great-circle distance between two points on a sphere given their longitudes and latitudes. This function assumes the Earth is a sphere with a radius of 6,371 kilometers and returns the distance between two points in meters.\n\"\"\"",
+            "first_line": 53,
+            "kind": "paragraph",
+            "last_line": 68,
+            "name": "TCX2Graph",
+            "path": "src/Utils.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "c89ae1885c315a23cf7cd1a7795c4cffc6c6180849c1f569ecc6a382cc6bad1c",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "haversine_distance",
+            "tree": "d5ce82a77c1ca3765cd2b07e99982e9075f24b97",
+            "url": "/evidence/74a6d1cc0556f92fdf8c7cdcc9c0b5d62c5f13d9b89ecbbb57104962805e169c",
+            "uuid": "7c1b654f-8326-48fd-8083-965747c58dac",
+            "version": "0.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "TCX2Graph",
+          "uuid": "7c1b654f-8326-48fd-8083-965747c58dac"
+        },
+        {
+          "match_evidence": {
+            "blob": "95efd3dcb354a1f8ba7300f3d49dab7f4fd728c9",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    angular_distance(angular_distance\u2081\u2083::Float64, azimuth\u2081\u2083::Float64,\n    azimuth\u2081\u2082::Float64)\n\nReturn the `angular_distance` [deg] from point\u2083 [deg] to the closest point on a\ngreat circle line starting in `point\u2081` [deg] with `azimuth\u2081\u2082` [deg]. For the\ncalculation we need the `angular_distance\u2081\u2083` and `azimuth\u2081\u2083` between `point\u2081`\nand `point\u2083` [deg], and the `azimuth\u2081\u2082` from `point\u2081` to `point\u2082` along the\ngreat circle line. It is assumed that the great circle line does not stop in\n`point\u2082`, but continuous around the unit sphere.\n\nSource: www.movable-type.co.uk/scripts/latlong.html\n\"\"\"",
+            "first_line": 104,
+            "kind": "paragraph",
+            "last_line": 115,
+            "name": "SphericalGeometry",
+            "path": "src/distances.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "a320ea55f0d711343f755706d3ca09cbe633d42cdf901598db3f3f88097d924a",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "angular_distance",
+            "tree": "2e47407ca61dcb3785b868f5234e28eb53c3dda3",
+            "url": "/evidence/e6eeb1cfa9abed009c3d6a1bd1d6bcf6edd7159700d99438f281fefd17469c82",
+            "uuid": "b58e7a8d-b3e8-4a5d-bea9-e6440cab77fd",
+            "version": "0.1.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SphericalGeometry",
+          "uuid": "b58e7a8d-b3e8-4a5d-bea9-e6440cab77fd"
+        },
+        {
+          "match_evidence": {
+            "blob": "0e43c4aa35ee8c3bae74d7c65ec7c49cce4e51cd",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "- `time`: The timestamp of the track point (required).\n- `latitude`: The latitude coordinate of the track point, in degrees (optional).\n- `longitude`: The longitude coordinate of the track point, in degrees (optional).\n- `altitude_meters`: The altitude of the track point, in meters (optional).\n- `distance_meters`: The cumulative distance covered up to this track point, in meters (optional).\n- `heart_rate_bpm`: The heart rate at the track point, in beats per minute (optional).\n- `cadence`: The cadence at the track point, in revolutions per minute (optional).\n- `speed`: The speed at the track point, in meters per second (optional).\n- `watts`: The power output at the track point, in watts (optional).\n\"\"\"",
+            "first_line": 5,
+            "kind": "paragraph",
+            "last_line": 14,
+            "name": "TCXReader",
+            "path": "src/TCXTrackPoint.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3fd88839302185b40c4aca25874a3158271867485a02ce0ffe0c9a11e6407686",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "TCXTrackPoint",
+            "tree": "d0357e9215b323f2a6a9994e8eaccda8ec5f079b",
+            "url": "/evidence/b8e9e0a2b48d733fcef1b9594197804a59c3751cddd027a3b76e817a9c3b35f9",
+            "uuid": "1acf2333-b1bd-424d-862d-25e89a4f23c1",
+            "version": "0.3.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "TCXReader",
+          "uuid": "1acf2333-b1bd-424d-862d-25e89a4f23c1"
+        },
+        {
+          "match_evidence": {
+            "blob": "2c825f43dc1f160119d57d6b6a26f7e3aef16fb0",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    along_track_distance(\u2220distance\u2081\u2083::Float64, cross_track_\u2220distance::Float64,\n    [radius::Float64=R\u2091_m])\n\nThe `along_track_distance` from the start point `pos\u2081` [deg] to the closest\npoint on the great circle path (defined by angular distance `\u2220distance\u2081\u2083` [deg]\nbetween `pos\u2081` and `pos\u2083` [deg] and the cross track angular distance\n`cross_track_\u2220distance` [deg]) to the point `pos\u2083` [deg]. Optionally a\ndifferent `radius` for the earth can be used.\n\nSource: www.movable-type.co.uk/scripts/latlong.html\n\"\"\"",
+            "first_line": 133,
+            "kind": "paragraph",
+            "last_line": 143,
+            "name": "Navigation",
+            "path": "src/distances.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "e9de5fd75496cdfeff57a8acdaee500663c6723e7412385d4aefe27921e2ac86",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "along_track_distance",
+            "tree": "93b7f4699f2babb09c9807987827aafbfc7141e4",
+            "url": "/evidence/1004461408b92aff5e370adfa7f48cec1960aa9d88522b0d3ac9a38dd4246530",
+            "uuid": "cc87a3b2-3706-4f35-b5b4-b2c85061916d",
+            "version": "0.4.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "Navigation",
+          "uuid": "cc87a3b2-3706-4f35-b5b4-b2c85061916d"
+        },
+        {
+          "match_evidence": {
+            "blob": "f7be7ae35ed2f0b3dfa368e673afe2dcc6aca764",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "* `units`: integer, can be either 0, or 1, or 2.  Describes units of inputs and\n  output:\n    * 0: everything (input right ascensions and declinations, and output\n      distance) is radians\n    * 1: right ascensions are in decimal hours, declinations in decimal degrees,\n      output distance in arc seconds\n    * 2: right ascensions and declinations are in degrees, output distance in arc\n      seconds\n* `ra1`:  right ascension or longitude of point 1\n* `dec1`: declination or latitude of point 1\n* `ra2`: right ascension or longitude of point 2\n* `dec2`: declination or latitude of point 2",
+            "first_line": 54,
+            "kind": "paragraph",
+            "last_line": 65,
+            "name": "AstroLib",
+            "path": "src/gcirc.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "501a14b728b8b85fbd4afaa63e76aaffcbe0a1ac7e29c80036d26c183c5dbff5",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "gcirc",
+            "tree": "236b08b5747571775bb729ae322317b5d1d2932a",
+            "url": "/evidence/2651fe687ce0c86727ad195625839cceb6f1afa8361f6444a75c7df395a9196e",
+            "uuid": "c7932e45-9af1-51e7-9da9-f004cd3a462b",
+            "version": "0.4.5"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "AstroLib",
+          "uuid": "c7932e45-9af1-51e7-9da9-f004cd3a462b"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 15.179,
+      "expected": [
+        "Distances",
+        "TCX2Graph",
+        "Navigation",
+        "SphericalGeometry"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points in meters without specifying a radius",
+      "receipt_sha256": "953fe3102fd807e4aff28277de5364557a562ac2c77cc8b723df358e12a1df77",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 35.619,
+      "expected": [
+        "Distances",
+        "TCX2Graph",
+        "Navigation",
+        "SphericalGeometry"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points in meters without specifying a radius",
+      "receipt_sha256": "953fe3102fd807e4aff28277de5364557a562ac2c77cc8b723df358e12a1df77",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 22.309,
+      "expected": [
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points on an ellipsoid",
+      "receipt_sha256": "b1f89887abf00e8394a2eae108a828bba9f18e8f52c32ce073f4931f89f41ba6",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 49.852,
+      "expected": [
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate great-circle distance between latitude longitude points on an ellipsoid",
+      "receipt_sha256": "c642b9634790076a1fe9ec5e179f286b9524202a4fd71c864542a8bb3237fcc7",
+      "result_count": 7,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "56855296bce247c43f414d6b85ebfd9164e22340",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    haversine_distance(lat1::Float64, lon1::Float64, lat2::Float64, lon2::Float64) -> Float64\n\nCalculates the Haversine distance between two geographical points on the Earth\u2019s surface.\n\n# Arguments\n- `lat1::Float64`: Latitude of the first point in degrees.\n- `lon1::Float64`: Longitude of the first point in degrees.\n- `lat2::Float64`: Latitude of the second point in degrees.\n- `lon2::Float64`: Longitude of the second point in degrees.\n\n# Returns\n- `Float64`: The distance between the two points in meters.\n\n# Details\nThe Haversine formula calculates the great-circle distance between two points on a sphere given their longitudes and latitudes. This function assumes the Earth is a sphere with a radius of 6,371 kilometers and returns the distance between two points in meters.\n\"\"\"",
+            "first_line": 53,
+            "kind": "paragraph",
+            "last_line": 68,
+            "name": "TCX2Graph",
+            "path": "src/Utils.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "c89ae1885c315a23cf7cd1a7795c4cffc6c6180849c1f569ecc6a382cc6bad1c",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "haversine_distance",
+            "tree": "d5ce82a77c1ca3765cd2b07e99982e9075f24b97",
+            "url": "/evidence/74a6d1cc0556f92fdf8c7cdcc9c0b5d62c5f13d9b89ecbbb57104962805e169c",
+            "uuid": "7c1b654f-8326-48fd-8083-965747c58dac",
+            "version": "0.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "TCX2Graph",
+          "uuid": "7c1b654f-8326-48fd-8083-965747c58dac"
+        },
+        {
+          "match_evidence": {
+            "blob": "f207ed7d1da93aa2fda92f040cbc442ccd36c272",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    d = distance(lat1,lon1,lat2,lon2)\n\nCompute the great-circle distance between the points (`lat1`,`lon1`) and (`lat2`,`lon2`).\nThe units of all input and output parameters are degrees.\n\n```math\nd = \\\\arccos( \\\\sin\\\\phi_1\\\\cdot\\\\sin\\\\phi_2 + \\\\cos\\\\phi_1\\\\cdot\\\\cos\\\\phi_2\\\\cdot\\\\cos(\\\\Delta\\\\lambda))\n```\n\nwhere ``\\\\phi_{1},\\\\lambda_{1}`` and ``\\\\phi_{2},\\\\lambda_{2}`` are the geographical\nlatitude and longitude of two points 1 and 2 and ``\\\\Delta\\\\lambda = \\\\lambda_{2} - \\\\lambda_{1}``.\n\"\"\"",
+            "first_line": 6,
+            "kind": "paragraph",
+            "last_line": 17,
+            "name": "GeoMapping",
+            "path": "src/GeoMapping.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "2ecd0afcc87223dfb2065b37ef66d5422b3d89ab48a95c31c4ea46d2bdf8da5c",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "distance",
+            "tree": "2b31064908c527a4bd652714adafe01706fa0763",
+            "url": "/evidence/af65847a19c8ba0cf141a5516c4303a4f378c03da7b6780a5de879c7120bb808",
+            "uuid": "855c05df-eed8-5362-a099-6b509f53b81a",
+            "version": "0.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "GeoMapping",
+          "uuid": "855c05df-eed8-5362-a099-6b509f53b81a"
+        },
+        {
+          "match_evidence": {
+            "blob": "33ec9c853563386cc728acfc743e22b51ac5e9d0",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    inverse(lon1, lat1, lon2, lat2, a, f) -> distance, azimuth, backazimuth\nReturn the `distance`, `azimuth` and `backazimuth` between two points with longitudes\n`lon1` and `lon2`, and latitudes `lat1` and `lat2`.  Specify the spheroid with the\nsemimajor radius `a` and flattening `f`.\nCoordinates and angles are in radians, whilst `distance` is in the same units as `a`.\nCalculations use Vincenty's inverse formula [1].\n#### References\n1. Vincenty, T. (1975). \"Direct and Inverse Solutions of Geodesics on the Ellipsoid\n   with application of nested equations\" (PDF). Survey Review. XXIII (176): 88\u201393.\n   doi:10.1179/sre.1975.23.176.88\n\"\"\"",
+            "first_line": 157,
+            "kind": "paragraph",
+            "last_line": 167,
+            "name": "SeisNoise",
+            "path": "src/distance.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "2498a60c2b05601758ab71583df9740c20fb49192f5ed3ceb5fbf6e7b5f94f6b",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "inverse",
+            "tree": "5d92a7b1301c76bd678bf9330bf637de3c5754c2",
+            "url": "/evidence/22cdc1262885682736b2c79c6282e1380e4bde162ad177a8525284bf79d68563",
+            "uuid": "8cc7c3c0-6b5d-11e9-39fe-c9cd0236e08b",
+            "version": "0.5.4"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SeisNoise",
+          "uuid": "8cc7c3c0-6b5d-11e9-39fe-c9cd0236e08b"
+        },
+        {
+          "match_evidence": {
+            "blob": "9e4c3a62247ca0801d867e1e807fad6c31224ea9",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "The following example shows how to match 2D arrays containing geographical coordinates (latitude and longitude).  We will use the `gcirc` function in the [Astrolib](https://github.com/JuliaAstro/AstroLib.jl) package to calculate the great circle arc distances between two points:",
+            "first_line": 247,
+            "kind": "paragraph",
+            "last_line": 247,
+            "name": "SortMerge",
+            "path": "README.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "81b76ebd0b89717c08a5a674913c284051ef4120520286b3f4b07a1f21969554",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "7b0591ad43ddda8ba9eff0b5606d0f3698910208",
+            "url": "/evidence/1ba0f8c05be5af64c6ac95de5409bafeb98f313f1a449323aeaf7e8aed5e56df",
+            "uuid": "041a2d23-8c6e-5597-be73-bf96b5e0dfd4",
+            "version": "1.4.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SortMerge",
+          "uuid": "041a2d23-8c6e-5597-be73-bf96b5e0dfd4"
+        },
+        {
+          "match_evidence": {
+            "blob": "9fbc9b67198b1a3eb103fbf33dff2654b65b5d3c",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "`d` is the distance from the axis to the point's normal intercept, which is what\nthe geocentric inverse computes on the way to a latitude; `x` and `y` are the\nequatorial Cartesian coordinates. The four are not independent -- `hypot(x, y)`\nand `d` differ only by the ellipsoid's curvature correction -- but both are\nneeded, `d` for the latitude and `(x, y)` for the longitude.",
+            "first_line": 29,
+            "kind": "paragraph",
+            "last_line": 33,
+            "name": "FastGeoProjections",
+            "path": "src/projections/direction.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "44265bed64b215ddaed246fb90b3343719b0123702fba013e54e9baa4a828d5a",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "Direction",
+            "tree": "42a527f7b4e89a5af9b0667c4cdbf3de0677ab9d",
+            "url": "/evidence/4c1cc43c1ec340415cfc472112da698e8d93a68152cff53072ee23759ba72e7b",
+            "uuid": "981663e8-0c94-46dd-b2cf-efc8480900ec",
+            "version": "0.2.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "FastGeoProjections",
+          "uuid": "981663e8-0c94-46dd-b2cf-efc8480900ec"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 8.7,
+      "expected": [
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "find the geodesic distance between two GPS points on WGS84 in meters",
+      "receipt_sha256": "46d3d6b0a5813667dcaf704c5ad55a2fa1e81bd050ab5fe5fc1c988996b1b905",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 68.938,
+      "expected": [
+        "GeographicLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "find the geodesic distance between two GPS points on WGS84 in meters",
+      "receipt_sha256": "46d3d6b0a5813667dcaf704c5ad55a2fa1e81bd050ab5fe5fc1c988996b1b905",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 9.265,
+      "expected": [
+        "AstroLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute the angular separation between two sky positions in radians",
+      "receipt_sha256": "ffba3615161e136ab2f4a14c30a701c64a8f05e59149a7311503b7d80ce43b0d",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 75.826,
+      "expected": [
+        "AstroLib"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "compute the angular separation between two sky positions in radians",
+      "receipt_sha256": "83658b52ccdcf73bdf2e12485ff17f83232cf20bebaf7bc4b6a7e90f46fd6350",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "cc02dbaecdfbf0a7c9986af694a3def8a50841f8",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    #### Input arguments:\n    -  `model` : structure, containing the waveform model\n    -  `DetectorCoordinates` : structure, containing the coordinates of the detector\n    -  `pol`: \n    -  `f` : array, frequency of the GW signal, Hz\n    -  `mc` : float, chirp mass, solar masses\n    -  `eta` : float, symmetric mass ratio\n    -  `dL` : float, luminosity distance, Gpc\n    -  `theta` : float, sky position angle, radians\n    -  `phi` : float, sky position angle, radians\n    -  `iota` : float, inclination angle of the orbital angular momentum to the line of sight toward the detector, radians\n    -  `psi` : float, polarisation angle, radians\n    -  `tcoal` : float, time of coalescence, GMST, fraction of days",
+            "first_line": 83,
+            "kind": "paragraph",
+            "last_line": 95,
+            "name": "GWInference",
+            "path": "src/detector/strain.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "e7b2fc01804bdd3fed3557ebe62d2fec5f8d4722b2608be609e6044a7c382b54",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "PolarizationDet",
+            "tree": "44990abf33b556cb133f09d4cf5f1cd827205e05",
+            "url": "/evidence/1249e60fd79e84a48f053c47785cc5f46be461ce61887963bf400b683a2b18a1",
+            "uuid": "12bfb5b4-b11b-482e-a53a-61106a071c3c",
+            "version": "0.2.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "GWInference",
+          "uuid": "12bfb5b4-b11b-482e-a53a-61106a071c3c"
+        },
+        {
+          "match_evidence": {
+            "blob": "5d3ce6630b92f33f4f655969f4a9bbacb82c87c9",
+            "commit": "265fdfcbd04b5fee52ed172a9b2832b7759cccb1",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "Their angular separation is given by\n\n```jldoctest sep\njulia> separation(mizar, alcor) # Radians\n0.003435309169452965\n\njulia> rad2deg(separation(mizar, alcor)) * 60 # Arcminutes\n11.809723003934822\n```\n\nWe can then find the position angle from Mizar to Alcor with [`position_angle`](@ref):\n\n```jldoctest sep\njulia> position_angle(mizar, alcor) # radians",
+            "first_line": 140,
+            "kind": "paragraph",
+            "last_line": 153,
+            "name": "SkyCoords",
+            "path": "docs/src/index.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "f78de9d59848afa8a804d70d92a928519796815d73e44fa942cf5c4d49493ce4",
+            "source": "https://github.com/JuliaAstro/SkyCoords.jl/blob/265fdfcbd04b5fee52ed172a9b2832b7759cccb1/docs/src/index.md#L140-L153",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "f027d4eb2a9eec7170ef2fe09573cfd2e894201d",
+            "url": "/evidence/a30cbb7c555c28e91559a9e73d179c488ffa48fb2851cde0ac78e6f5ecc98bcf",
+            "uuid": "fc659fc5-75a3-5475-a2ea-3da92c065361",
+            "version": "1.7.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SkyCoords",
+          "uuid": "fc659fc5-75a3-5475-a2ea-3da92c065361"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 7.347,
+      "expected": [
+        "Geodesy"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate straight-line distance between two geodetic coordinates",
+      "receipt_sha256": "4d2539a64602fdb696d4e967b2990aae9b3ba50f1f48bb9b81cbeb0b0f719820",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 102.225,
+      "expected": [
+        "Geodesy"
+      ],
+      "expected_hit": false,
+      "kind": "tasks",
+      "query": "calculate straight-line distance between two geodetic coordinates",
+      "receipt_sha256": "01e7f401f48d282a24cd54dfddd1e435d301fec84c69c703885250482f4aa748",
+      "result_count": 16,
+      "top_five": [
+        {
+          "match_evidence": {
+            "blob": "6bdf7fe61a3c0c3b02a0078422785307fd1bb29a",
+            "commit": "c4eddc945a3c9aa9ab96065ede97ea668661e273",
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "The energy distance measures how far apart two points are with a plain\nstraight-line ruler. `GaussianKernel(\u03c3)` swaps that ruler for a similarity\nscore instead of a distance: it is 1 when two points are identical, and\nfades smoothly toward 0 as the points move apart, with `\u03c3` controlling how\nquickly the similarity fades. The matching notion of \"looks like\" under this\nsimilarity is called the squared maximum mean discrepancy, MMD\u00b2, and `mmd`\ncomputes it. In fact the energy distance is a special case of MMD\u00b2: it is\nwhat you get when the kernel is \"minus the distance\" between two points, so\n`EnergyKernel` and `GaussianKernel` are two members of the same family that\ndiffer only in the ruler.",
+            "first_line": 425,
+            "kind": "paragraph",
+            "last_line": 434,
+            "name": "SPlit",
+            "path": "docs/src/05-intuition.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "3d0855fe5db24e7c2f62623e8a4c1e608581adc2f223715951f1a910d248e36a",
+            "source": "https://github.com/appleparan/SPlit.jl/blob/c4eddc945a3c9aa9ab96065ede97ea668661e273/docs/src/05-intuition.md#L425-L434",
+            "source_scope": "pinned_forge_file",
+            "symbol": null,
+            "tree": "9ae1bffd1e2948ea7d866aa97d5d52d644e0f894",
+            "url": "/evidence/51af6e44492044e1629c30d55d30fce8872e15f5b2a3c83e1d0fcfb8c53ebfd0",
+            "uuid": "6b22f1a1-5f68-5715-9b23-279ae752cb98",
+            "version": "0.6.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "SPlit",
+          "uuid": "6b22f1a1-5f68-5715-9b23-279ae752cb98"
+        },
+        {
+          "match_evidence": {
+            "blob": "5abdf16eb2b488c04e752d2ca637c82d44d2b367",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "documentation",
+            "excerpt": "- the distance of two vertices: the cached value;\n- the free interval of a vertex `c` on a segment `ab` (the points of the segment within\n  `r` of `c`): the closest point of the line, `a + t0 (b - a)`, by the law of cosines,\n  `t0 = (|ca|\u00b2 + |ab|\u00b2 - |cb|\u00b2) / (2 |ab|\u00b2)`, and the distance `h` to it by Kahan's\n  formula for the area of the triangle `abc` (accurate for needle-like triangles); the\n  interval is then `t0 \u00b1 sqrt(r\u00b2 - h\u00b2) / |ab|`, its ends decided by the squared\n  distances of `a` and `b` themselves, as for coordinates;\n- the pieces of the curves for the box search are described by\n  `SausageTree`, whose tests need only distances (a bounding box needs coordinates);\n  the radius of a sausage, the largest distance from a vertex of the piece to the",
+            "first_line": 49,
+            "kind": "paragraph",
+            "last_line": 58,
+            "name": "FrechetDist",
+            "path": "docs/src/hilbert.md",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "ee9b14a666284e515ccc89e92d6f2d7507983fbd66c2f37805721c314393256e",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": null,
+            "tree": "db7cffabb372460c30161e552bc1197c5bfb088d",
+            "url": "/evidence/570694acf924ae076d60b049593c2ec98e4116b41218a2060723021c832611c6",
+            "uuid": "04d82aa0-596e-49d4-9e15-129fccfbf66a",
+            "version": "3.4.1"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "FrechetDist",
+          "uuid": "04d82aa0-596e-49d4-9e15-129fccfbf66a"
+        },
+        {
+          "match_evidence": {
+            "blob": "e99d297c3f478c128696521294bd7e15703fe8b5",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    calc_commute_distance(member::MemberRecord, site::Worksite) -> Union{Float64, Nothing}\n\nCalculate the straight-line (great-circle) commute distance in kilometres\nbetween a member's home and their worksite. Returns `nothing` if either\nlocation is unavailable.\n\nNote: This is the geodesic distance, not the actual road/transit distance.\nFor routing-based distances, integrate with an external routing API.\n\n# Arguments\n- `member`: the union member\n- `site`: the worksite\n\n# Returns\nDistance in kilometres, or `nothing` if coordinates are missing.\n\"\"\"",
+            "first_line": 87,
+            "kind": "paragraph",
+            "last_line": 102,
+            "name": "TradeUnionism",
+            "path": "src/mapping.jl",
+            "registry": "2ba92a00-ca78-4729-9a29-51b4a830c8fa",
+            "sha256": "6621026fdb3d285ba8bd0ebae059fa51b46651cce06ca2c0431636a78c0193dd",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "calc_commute_distance",
+            "tree": "380fe9491aa2ee258f7424c6b6d74419983ad51c",
+            "url": "/evidence/db151ea8aefab116d1694a5842108398bdcf5abbe61ea9ee990dbecdf1591416",
+            "uuid": "28827ff7-c05d-49d1-8ea0-4ff47f2d6875",
+            "version": "0.1.0"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "TradeUnionism",
+          "uuid": "28827ff7-c05d-49d1-8ea0-4ff47f2d6875"
+        },
+        {
+          "match_evidence": {
+            "blob": "807548e401ff9261c08203d899d78af15e1c6d4b",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    get_distance(A::Int, B::Int, \n                 nodes::Dict{Int,T} , \n                 vertices_to_nodes::Vector{Int}) where T<:Union{OpenStreetMapX.ENU,OpenStreetMapX.ECEF}\n\t\t\t\t\t\nAuxiliary function - takes two vertices of graph and return the distance between them. \nUsed to compute straight line distance heuristic for A* algorithm.\n\n**Arguments**\n\n* `A` : start vertex\n* `B` : end vertex\n* `nodes` : dictionary of .osm nodes ID's and correspoding points coordinates\n* `vertices_to_nodes` : dictionary mapping graph vertices to .osm file nodes\n\"\"\"",
+            "first_line": 2,
+            "kind": "paragraph",
+            "last_line": 15,
+            "name": "OpenStreetMapX",
+            "path": "src/a_star.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "1d9552d8a346aed2238b4702b9716a7835eebaf5aa38fca641fefef4a57bf998",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "get_distance",
+            "tree": "511b6fa8b9e95e22628651aaacee84ad1860eea7",
+            "url": "/evidence/175de9ff30f9008fe7780a0112a648cda94b55256d02963e989668da66378c94",
+            "uuid": "86cd37e6-c0ff-550b-95fe-21d72c8d4fc9",
+            "version": "0.4.2"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "OpenStreetMapX",
+          "uuid": "86cd37e6-c0ff-550b-95fe-21d72c8d4fc9"
+        },
+        {
+          "match_evidence": {
+            "blob": "6d13447d26de320d7938e2065a5e1aff61676822",
+            "commit": null,
+            "deprecation_source": false,
+            "evidence_role": "api_documentation",
+            "excerpt": "    Segment2\n\nAn object `s` of the data type [`Segment2`](@ref) is a directed straight line\nsegment in the two-dimensional Euclidean plane ``\u0395^2``, i.e. a straight line\nsegment ``[p, q]`` connecting two points ``p, q \u2208 \u211d^2``.\n\nThe segment is topologically closed, i.e. the end points belong to it. Point `p`\nis called the *source* and `q` is called the *target* of `s`. The length of `s`\nis the Euclidean distance between `p` and `q`. Note that there is only a\nfunction to compute the square of the length, because otherwise we had to\nperform a square root operation which is expensive, and may not be exact.\n\"\"\"",
+            "first_line": 2,
+            "kind": "paragraph",
+            "last_line": 13,
+            "name": "CGAL",
+            "path": "src/kernel/segment_2.jl",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "sha256": "34382c52e343dc02c903bb017dec8cd642f8959b806cc82dab80202f65b93291",
+            "source": null,
+            "source_scope": "exact_local_archive",
+            "symbol": "Segment2",
+            "tree": "97290145152c6e1360c6616a197eace6e7848ec3",
+            "url": "/evidence/21b1c171d2d6f33cf88bb7d194f05dcc40d0ce11b3cbf8aa9485158f26f94d1e",
+            "uuid": "15fcbb24-5a00-427b-98c5-e32879a22884",
+            "version": "0.5.3"
+          },
+          "match_reason": "Pinned release evidence",
+          "matched_source_claim": null,
+          "name": "CGAL",
+          "uuid": "15fcbb24-5a00-427b-98c5-e32879a22884"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 13.129,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "synthetic orbital radiotiger polynomial checksum",
+      "receipt_sha256": "47afd6a2882839639a96cb62e75d12b999284d0e9119f535ab0cfb39ed70f51f",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 44.057,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "synthetic orbital radiotiger polynomial checksum",
+      "receipt_sha256": "47afd6a2882839639a96cb62e75d12b999284d0e9119f535ab0cfb39ed70f51f",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 105.44,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "nothinglikepqlxjtdrwx",
+      "receipt_sha256": "8670a42a5bb07a6a9cecb83d14f0404db2a254f28bce36df0d994869482f07db",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 113.324,
+      "expected": [],
+      "expected_hit": null,
+      "kind": "negatives",
+      "query": "nothinglikepqlxjtdrwx",
+      "receipt_sha256": "8670a42a5bb07a6a9cecb83d14f0404db2a254f28bce36df0d994869482f07db",
+      "result_count": 0,
+      "top_five": []
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 11.235,
+      "expected": [
+        "Distances"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Distances.jl",
+      "receipt_sha256": "3a92d9831ebcc3be6ce6efbc61e2a2844e923fe18a2e8109b7ff11a69175854d",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Distances",
+          "uuid": "b4f34e82-e78d-54a5-968a-f98e89d6e8f7"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Distances",
+          "uuid": "7223f906-ba81-40df-afcf-5b5d1b95bd28"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 7.473,
+      "expected": [
+        "Distances"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "Distances.jl",
+      "receipt_sha256": "3a92d9831ebcc3be6ce6efbc61e2a2844e923fe18a2e8109b7ff11a69175854d",
+      "result_count": 2,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Distances",
+          "uuid": "b4f34e82-e78d-54a5-968a-f98e89d6e8f7"
+        },
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "Distances",
+          "uuid": "7223f906-ba81-40df-afcf-5b5d1b95bd28"
+        }
+      ]
+    },
+    {
+      "depth": "shallow",
+      "elapsed_ms": 8.046,
+      "expected": [
+        "GeographicLib"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "GeographicLib.jl",
+      "receipt_sha256": "5d4c1c597f167aa4a1d0455273aa5e2bad4ed22433fcc35ae81bde4949e96b57",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "GeographicLib",
+          "uuid": "c96ba436-a6fe-11e9-10ab-c9f3919c93d1"
+        }
+      ]
+    },
+    {
+      "depth": "deep",
+      "elapsed_ms": 6.692,
+      "expected": [
+        "GeographicLib"
+      ],
+      "expected_hit": true,
+      "kind": "names",
+      "query": "GeographicLib.jl",
+      "receipt_sha256": "5d4c1c597f167aa4a1d0455273aa5e2bad4ed22433fcc35ae81bde4949e96b57",
+      "result_count": 1,
+      "top_five": [
+        {
+          "match_evidence": null,
+          "match_reason": "Exact name",
+          "matched_source_claim": null,
+          "name": "GeographicLib",
+          "uuid": "c96ba436-a6fe-11e9-10ab-c9f3919c93d1"
+        }
+      ]
+    }
+  ]
+}

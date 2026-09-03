@@ -1,0 +1,143 @@
+{
+  "catalog": "d82d79aab9048611ad7501cf99a9ee826468a820a6dcb0d9d8d269d914555537",
+  "origin": "http://127.0.0.1:3777",
+  "revision": "846fa112f723f16074ae7c1f3e801b8b0ccf51c8",
+  "added_uuids": 13,
+  "total_uuids": 44294,
+  "current_publishers": [
+    "Stratifications",
+    "UniformSamplers",
+    "RLEnv",
+    "SliceSamplers",
+    "TaggedData",
+    "Sequences",
+    "Lexika"
+  ],
+  "incremental_publisher": "BreakEven",
+  "artifact_contexts": {
+    "aarch64-apple-darwin": "declared_entries",
+    "aarch64-linux-gnu-cxx11": "declared_entries",
+    "riscv64-linux-musl": "no_matching_indexed_entry"
+  },
+  "storage_contexts": {
+    "ITensorBase": {
+      "tree": "9fa9595d504e910306456e132510b33f7f7f46b2",
+      "package_server_outcome": "http_404",
+      "source_status": "verified_exact_tree"
+    },
+    "GradedArrays": {
+      "tree": "07e097904733f230fdb29f94d2f4362ce1206184",
+      "package_server_outcome": "http_404",
+      "source_status": "verified_exact_tree"
+    }
+  },
+  "runtime_contexts": [
+    {
+      "name": "Units",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "FrankenTuples",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "AllanDeviations",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "LearningSchedules",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "PropertyUtils",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "StructViews",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "ErrorTypes",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "AccessorForwarding",
+      "current": false,
+      "receipt_sha256": "a4f66760e04906eb910d815463084de94a43618f8f0d5ab8dbe05a0d955cf7c2"
+    },
+    {
+      "name": "LearnBase",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "BaseType",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "Compiler",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "BasedDumps",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "GoodsteinSequences",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "ForeignCallbacks",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "InlineExports",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    },
+    {
+      "name": "BTrDB",
+      "current": true,
+      "receipt_sha256": "d14dd570f9ab68aea34967b9271a2489ee9023c96af44fa7ae7554b40a71b1f4"
+    }
+  ],
+  "published_runtime": {
+    "admitted_cohort": 136,
+    "catalog_exact_coordinates": 8,
+    "durable_outcomes": {
+      "verified": 8
+    },
+    "eligible_current": 16758,
+    "registry_generation": "ae36812ce2986f6b7b95467e9e65bdc2eb93c6aec7457943d31239cef8ae000a",
+    "registry_set_sha256": "596594613a578095256ad75290dbfc5d7d35b197b7069dd4858893d626ab9dab",
+    "scheduled_tail": {
+      "admission_window_seconds": 300,
+      "cycle_seconds": 600,
+      "maximum_roots_per_cycle": 4,
+      "outcomes": {}
+    }
+  },
+  "assets": {
+    "tailwind-a2124f4b48131afccf2f27412b75c5d36859a50984bccab01534c9feaf22ea4c.css": "bffc81aaf9afae25eae910d0f5b81abac694d6984dab31497ede180b99d7a67b",
+    "catalog-c5b35a1a80642271b49ae8fccb54c720fa000d129e9b98fd409de6cb560816e2.js": "e34dd774495bf4f138e9e699ce3f561850353fcb5e6f08da7157722ee9651ada"
+  },
+  "registry_generation": "ae36812ce2986f6b7b95467e9e65bdc2eb93c6aec7457943d31239cef8ae000a",
+  "coverage_sha256": "a47fec3ab51411c03c69ad48583065e20523f06e9289ca8363a6884ba1fe4a0d",
+  "shard_sha256": "ca917f88d5de5b3f57347f256daa9722d1a25cd477848c32d7901e6268e909b8",
+  "passage_locators": 18,
+  "mcp_protocol": "2025-11-25",
+  "sdk_version": "1.26.0",
+  "mcp_checks": 66
+}

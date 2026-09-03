@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-12-12T05:51:28.774951+00:00",
+  "routes": [
+    {
+      "url": "https://juliapackages.com/",
+      "status": 200,
+      "expected": [
+        "All Packages",
+        "Trending",
+        "Developers"
+      ],
+      "found": [
+        "All Packages",
+        "Trending",
+        "Developers"
+      ],
+      "sha256": "d35a0b71a16d0912dcbd3197f4a5c9481491ad7bb00c28554ef641f0274bc6ed"
+    },
+    {
+      "url": "https://juliapackages.com/trending",
+      "status": 200,
+      "expected": [
+        "Trending"
+      ],
+      "found": [
+        "Trending"
+      ],
+      "sha256": "1bd3209a6079cd48dafb94afd93312a09efa7fbda3bd591f8ec6737d9d607d2a"
+    },
+    {
+      "url": "https://juliapackages.com/p/graphs",
+      "status": 200,
+      "expected": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "found": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "sha256": "c5e10c5deccdb34d3aa9562a4564821a2981f451f5827c68021ae6737ac193ed"
+    },
+    {
+      "url": "http://127.0.0.1:3777/",
+      "status": 200,
+      "expected": [
+        "Recent releases",
+        "href=\"/packages\"",
+        "href=\"/trending\"",
+        "href=\"/users\"",
+        "placeholder=\"Search\""
+      ],
+      "found": [
+        "Recent releases",
+        "href=\"/packages\"",
+        "href=\"/trending\"",
+        "href=\"/users\"",
+        "placeholder=\"Search\""
+      ],
+      "sha256": "ce1b6811f9e9158ce7b7f20cb6db0a5a1549af5f7655e8823b02ba4adfd5a381"
+    },
+    {
+      "url": "http://127.0.0.1:3777/trending",
+      "status": 200,
+      "expected": [
+        "Trending"
+      ],
+      "found": [
+        "Trending"
+      ],
+      "sha256": "9f3f639f4abfed2abaa1af78bf84d1ba217d58ebcd3e8be8ed3fc02cd3b62280"
+    },
+    {
+      "url": "http://127.0.0.1:3777/p/graphs",
+      "status": 200,
+      "expected": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "found": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "sha256": "7cc074c55a6de019da0f5372c31a772b9b2894771eef1235ad548d477fa6603d"
+    }
+  ]
+}

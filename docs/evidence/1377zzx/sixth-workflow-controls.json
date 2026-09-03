@@ -1,0 +1,235 @@
+{
+  "records": [
+    {
+      "name": "Coverage",
+      "uuid": "a2441757-f6aa-5fb2-8edb-039e3f45d037",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.9.0",
+      "tree": "831cb55bd074ef8987e2a558ee03ac430a8b5f19",
+      "archive_sha256": "6c2bd01b3bef493e174684bc5fd1bacf28c421632544b659d73ddcb7491bcb7b",
+      "source": "https://github.com/JuliaCI/Coverage.jl.git",
+      "query": "Merge Julia native coverage counts with LCOV trace files from tests and restrict the trace records to project directories",
+      "finding": "Read *.cov with process_folder and merge filtered LCOV.readfolder results via merge_coverage_counts.",
+      "path": "README.md",
+      "lines": [
+        105,
+        116
+      ],
+      "blob": "7c5cb346527a46503c1e2bb9cadb50f38fe2f816",
+      "file_sha256": "18736435dc15abb388108524ece98018711ce64e68c7209d55d85c6839073391"
+    },
+    {
+      "name": "FITSIO",
+      "uuid": "525bcba6-941b-5504-bd06-fd0dc1a4d2eb",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.17.5",
+      "tree": "f57de3f533590c785210893030736dc11c4a4afb",
+      "archive_sha256": "6cfb5eb6d0ffe805ca75ca73816fcbbd11d465dbbc1eff9e254e8ba975a3f4d4",
+      "source": "https://github.com/JuliaAstro/FITSIO.jl.git",
+      "query": "Read one FITS header keyword by name without loading the complete header",
+      "finding": "Call read_key on the relevant HDU with the string key. The keyword form returns its value and comment.",
+      "path": "docs/src/index.md",
+      "lines": [
+        131,
+        139
+      ],
+      "blob": "a58fb590b066c91dbdc721837c5371908bf2cf44",
+      "file_sha256": "ab1f061a0449cdaa50321799bf1163f5212d491a83d76afb7c3e43fcd87b0957"
+    },
+    {
+      "name": "FLoops",
+      "uuid": "cc61a311-1640-44b5-9fba-1b764f453329",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.2.2",
+      "tree": "0a2e5873e9a5f54abb06418d57a8df689336a660",
+      "archive_sha256": "12a72a1cec9cc5d3add292f04a09fc086d1665521dcfc537d8423d8fec02ba73",
+      "source": "https://github.com/JuliaFolds2/FLoops.jl.git",
+      "query": "Accumulate two separate sums at once inside one parallel Julia loop",
+      "finding": "Use @floop and put both reductions in an @reduce statement. ThreadedEx is the default in this usage.",
+      "path": "docs/src/tutorials/parallel.md",
+      "lines": [
+        36,
+        51
+      ],
+      "blob": "d92d30d252c3e91996b577ce1eb4c1e4c0a2608a",
+      "file_sha256": "c5e4c6871fb16cfd8adcacc761ccf1901a4a56be29837a6f8291c595ea2a8c11"
+    },
+    {
+      "name": "Glob",
+      "uuid": "c27321d9-0574-5035-807b-f59d2c89b15c",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.0",
+      "tree": "246c628cec062230b7d183aab88841fa94fcabe9",
+      "archive_sha256": "0a90661b822616fb813d7d92ef34e73f5c457ae258b36e16356a6015a6ce1488",
+      "source": "https://github.com/vtjnash/Glob.jl.git",
+      "query": "List wildcard filename matches relative to a supplied directory instead of prefixing each result with that path",
+      "finding": "Use glob(pattern, directory; join=false) to get relative file paths. Default sort gives lexicographic order.",
+      "path": "src/Glob.jl",
+      "lines": [
+        637,
+        646
+      ],
+      "blob": "170d9445ffd9c5af25b9be4055c1f17d272709a3",
+      "file_sha256": "8e98dac6f5d8ca627a372075ecfee5a465c8170f079566a181349301dd58d61d"
+    },
+    {
+      "name": "HypothesisTests",
+      "uuid": "09f84164-cd44-5f33-b23f-e6b0d136a0d5",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.12.3",
+      "tree": "3433873895dcc7f9fd126acb3ee43f3112f1ee3c",
+      "archive_sha256": "5adb3dfb5a81c4c8b82e0b1c83a3f32e6fc79aee8e03bffc75ee8911fd461e22",
+      "source": "https://github.com/JuliaStats/HypothesisTests.jl.git",
+      "query": "Run an independent two-sample t-test from both groups’ means, variances, and sample counts assuming a common population variance",
+      "finding": "Pass the two sizes, means and sample variances to EqualVarianceTTest, optionally specifying a nonzero null mean difference.",
+      "path": "src/t.jl",
+      "lines": [
+        139,
+        153
+      ],
+      "blob": "e5ae2c18ff7cb3d27a023e4a6738b98f40d09c58",
+      "file_sha256": "ed000354f093a6cb152ab0d55937f3eb38c975409456b02cc98d18bb9b43aad4"
+    },
+    {
+      "name": "IJulia",
+      "uuid": "7073ff75-c697-5162-941a-fcdaad2a7d2a",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.34.5",
+      "tree": "fe87b325b97d9a9d0fcfebab74de586968430c99",
+      "archive_sha256": "2ae56890352eeb4d97ecc3c03d70938aed0f95d969a6d2af1d655008239cdd1d",
+      "source": "https://github.com/JuliaLang/IJulia.jl.git",
+      "query": "Install a separate Jupyter kernel entry for Julia that starts with four threads",
+      "finding": "Use installkernel with a distinct display name and env=Dict(\"JULIA_NUM_THREADS\"=>\"4\").",
+      "path": "docs/src/manual/installation.md",
+      "lines": [
+        107,
+        117
+      ],
+      "blob": "3265b45712e4a885a6a94865e2b7d5d5b09d3b40",
+      "file_sha256": "9772e3fc547741f452129c6b7db6fab4b73331205444c8956ef8705c1ffda22d"
+    },
+    {
+      "name": "ImageFiltering",
+      "uuid": "6a3955dd-da59-5b1f-98d4-e7296123deb5",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.7.12",
+      "tree": "52116260a234af5f69969c5286e6a5f8dc3feab8",
+      "archive_sha256": "763d9a8c8ab12ac3409f70e3f2ab000488c20d44765e5c64e6a7357d20ae6d22",
+      "source": "https://github.com/JuliaImages/ImageFiltering.jl.git",
+      "query": "Run an image filter with reflected boundary pixels instead of circular padding",
+      "finding": "Choose the reflect padding style explicitly through Pad(:reflect) or the reflect string.",
+      "path": "docs/src/filters.md",
+      "lines": [
+        240,
+        255
+      ],
+      "blob": "c0a089a73f37389475370e420e4aa07d3c6b2d08",
+      "file_sha256": "7144bac5bc39980be816ca7ed660354a61fbc6aff03fbf1197b968920fcb7775"
+    },
+    {
+      "name": "OffsetArrays",
+      "uuid": "6fe1bfb0-de20-5000-8ca7-80f57d26f881",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.18.0",
+      "tree": "750d0f2b5aac238d50dfee5f7a44fae3175a3305",
+      "archive_sha256": "6244ba2111e598936b73259695dc46f7546ce8d1ac464deb0181eab5f344b2d4",
+      "source": "https://github.com/JuliaArrays/OffsetArrays.jl.git",
+      "query": "Pass an array with shifted indices to a routine that requires indexing starting at one",
+      "finding": "Use OffsetArrays.no_offset_view to obtain a 1-indexed array accepting the existing array values.",
+      "path": "README.md",
+      "lines": [
+        94,
+        109
+      ],
+      "blob": "4945bd213975624233b935365db9362cf7a01897",
+      "file_sha256": "4a4eeccf0c9d33676e9a08688d4c8ab10b75643190f08924cc666872f5a9d820"
+    },
+    {
+      "name": "Polynomials",
+      "uuid": "f27b6e38-b328-58d1-80ce-0feddd5e7a45",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "4.1.6",
+      "tree": "d86ea3a5364b306b8547e02741830e69c2d04448",
+      "archive_sha256": "648b983e3150963af02b4f8c632bf02b15444d329fef5173dc2d84a78d55e929",
+      "source": "https://github.com/JuliaMath/Polynomials.jl.git",
+      "query": "Fit a high-degree polynomial without directly relying on an ill-conditioned Vandermonde system",
+      "finding": "Use fit(ArnoldiFit, xs, ys) for an Arnoldi-based fit at the selected sample coordinates.",
+      "path": "docs/src/index.md",
+      "lines": [
+        492,
+        505
+      ],
+      "blob": "ffc8013bb9a62d9860118781e2fed7f3874fb719",
+      "file_sha256": "f52c658c9a90c20b10a26399684ef9ca2007f2f487fe14ca97c67647fb9c1724"
+    },
+    {
+      "name": "PooledArrays",
+      "uuid": "2dfb63ee-cc39-5dd5-95bd-886bf059d720",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.4.3",
+      "tree": "36d8b4b899628fb92c2749eb488d884a926614d3",
+      "archive_sha256": "688c93ec5f54394d9cc165a0014fdbef3e77454463de7f4b6ce3c122460a6206",
+      "source": "https://github.com/JuliaData/PooledArrays.jl.git",
+      "query": "Automatically choose the smallest signed reference integer for repeated values in a Julia array",
+      "finding": "Pass compress=true and signed=true to PooledArray. The reference type must hold all distinct values.",
+      "path": "README.md",
+      "lines": [
+        55,
+        67
+      ],
+      "blob": "df6e2c8a768d3fcfda87d7ff0801caaf684bfc44",
+      "file_sha256": "501cf55133d61dc38014ccb4d877d2a0c03c20a9be3d8ee9a141e44dd8bd2598"
+    },
+    {
+      "name": "TiffImages",
+      "uuid": "731e570b-9d59-4bfa-96dc-6df516fadf69",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.11.10",
+      "tree": "caba7c595e8a8c4e9fb72c9b08c14f7a131b7a58",
+      "archive_sha256": "20c965832c10e41d2ee62d72dc5a18d31031a9354e763e85cb78b3dd0f30ef86",
+      "source": "https://storage.julialang.net/package/731e570b-9d59-4bfa-96dc-6df516fadf69/caba7c595e8a8c4e9fb72c9b08c14f7a131b7a58",
+      "query": "Lazily read a compressed homogeneous TIFF without asking for direct memory mapping",
+      "finding": "Use lazyio=true; direct memory mapping requires uncompressed contiguous planes. Lazy buffered mode requires homogeneous TIFF directories.",
+      "path": "src/load.jl",
+      "lines": [
+        26,
+        44
+      ],
+      "blob": "ca69718f411314cd14ddc6dc92c68a3609ec7346",
+      "file_sha256": "8139c1ded3df6ea645028e4a97bd44ba547d2e6b9e4675cfbc615c1c32396273"
+    },
+    {
+      "name": "UnitfulAstro",
+      "uuid": "6112ee07-acf9-5e0f-b108-d242c714bf9f",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.2.2",
+      "tree": "fbe44a0ade62ae5ed0240ad314dfdd5482b90b40",
+      "archive_sha256": "be72f75b32a107514737a25f4980173f9c4e46658f34b7a092076b84966756dc",
+      "source": "https://github.com/JuliaAstro/UnitfulAstro.jl.git",
+      "query": "Convert parsecs into astronomical units using the exact small-angle definition",
+      "finding": "The package defines pc as 648000/π AU, using the IAU small-angle convention.",
+      "path": "src/UnitfulAstro.jl",
+      "lines": [
+        62,
+        70
+      ],
+      "blob": "19d80c469c0d642362cf0f5bf6b21fe3ae03129a",
+      "file_sha256": "8250c48d39ebc130b6eca6d68017830a55f88576f6fb4517faa2771aee14aa16"
+    }
+  ],
+  "negative": [
+    {
+      "query": "Keep arbitrary exact decimal digits through a lossless conversion into one IEEE Float32 value",
+      "likely": []
+    },
+    {
+      "query": "Make weighted sample order match the input while also promising a completely independent random order for the same returned list",
+      "likely": []
+    },
+    {
+      "query": "Read a FITS keyword from a header that was never written and guarantee the exact original unknown value",
+      "likely": []
+    }
+  ],
+  "catalog": "29a0d3e53fcc33d8ff25e5271a9be98984e13fbd27bfcfadec79fdf9f5649fcd"
+}

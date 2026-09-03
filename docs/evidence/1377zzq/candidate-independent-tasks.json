@@ -1,0 +1,1525 @@
+{
+  "origin": "http://127.0.0.1:3797",
+  "catalog": "2359ed629ec7b1105528fc06d3b429ea282015fb9e824c5f7cfdb346a819c8ca",
+  "fixture_sha256": "dc3f756fc19dc2c39798d87b729b7ec13ce123d44f8f9b5f75a60760428bf820",
+  "records": [
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute contour lines from scalar values at nodes of an unstructured triangular mesh",
+        "likely": [
+          "TriplotBase",
+          "Makie",
+          "GMT"
+        ],
+        "requires": "contours from a triangular mesh, with the input explicitly supported"
+      },
+      "path": "/api/v1/search",
+      "ms": 39.886,
+      "response_sha256": "593f1b92ae4e80e37ee2461b7f79e6a72d2e2baab37f9cac6363bdd8dc1eac9a",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "TriplotBase",
+          "uuid": "981d1d27-644d-49a2-9326-4793e63143c3",
+          "url": "/p/triplotbase",
+          "evidence": {
+            "path": "src/tricontour.jl",
+            "source": null,
+            "version": "0.1.0",
+            "tree": "4d4ed7f294cda19382ff7de4c137d24d16adc89b",
+            "kind": "paragraph",
+            "evidence_role": "triangular_mesh_coordinates_values_and_contour_levels",
+            "excerpt": "\"\"\"\n    tricontour(x, y, z, t, levels)\n\nReturn contour lines of unstructured triangular data. `x`, `y`, and `z` are one-dimensional\ninput arrays of the same length (the number of points). `t` is an integer array of size\n`(3,nt)`, where `nt` is the number of triangles. The coordinates of the `i`th vertex of the\n`j`th triangle are given by `(x[t[i,j]], y[t[i,j]])`. Function values at vertices are\nspecified by the `z` array, and contours levels are defined by `levels.`\n\nIf `levels` is an integer, then equally spaced levels between the extrema of `z` will be\ngenerated. Otherwise, `levels` is a vector of increasing values, each value corresponding\nto one contour line.\n\"\"\"\nfunction tricontour(x, y, z, t, levels)\n    m = TriMesh(x, y, t)"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute contour lines from scalar values at nodes of an unstructured triangular mesh",
+        "likely": [
+          "TriplotBase",
+          "Makie",
+          "GMT"
+        ],
+        "requires": "contours from a triangular mesh, with the input explicitly supported"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 7.819,
+      "response_sha256": "2d08b56c76e83c888d987793920704b43f5df5a175154c4f730f3b177d28f394",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "TriplotBase",
+          "uuid": "981d1d27-644d-49a2-9326-4793e63143c3",
+          "url": "/evidence/98be68059ba1fa58e42d40ce4cac58ca5cc57c77ac15b554350e02283403ec4d",
+          "evidence": {
+            "path": "src/tricontour.jl",
+            "source": null,
+            "version": "0.1.0",
+            "tree": "4d4ed7f294cda19382ff7de4c137d24d16adc89b",
+            "kind": "paragraph",
+            "evidence_role": "triangular_mesh_coordinates_values_and_contour_levels",
+            "excerpt": "\"\"\"\n    tricontour(x, y, z, t, levels)\n\nReturn contour lines of unstructured triangular data. `x`, `y`, and `z` are one-dimensional\ninput arrays of the same length (the number of points). `t` is an integer array of size\n`(3,nt)`, where `nt` is the number of triangles. The coordinates of the `i`th vertex of the\n`j`th triangle are given by `(x[t[i,j]], y[t[i,j]])`. Function values at vertices are\nspecified by the `z` array, and contours levels are defined by `levels.`\n\nIf `levels` is an integer, then equally spaced levels between the extrema of `z` will be\ngenerated. Otherwise, `levels` is a vector of increasing values, each value corresponding\nto one contour line.\n\"\"\"\nfunction tricontour(x, y, z, t, levels)\n    m = TriMesh(x, y, t)"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+        "likely": [
+          "Nemo",
+          "AbstractAlgebra",
+          "SmithNormalForm"
+        ],
+        "requires": "Smith form over integers and both transformation matrices"
+      },
+      "path": "/api/v1/search",
+      "ms": 167.93,
+      "response_sha256": "efa33c4f05f25d39874aba9ce139981b32bc9e3862e184e568f62473d614b441",
+      "count": 8,
+      "status": null,
+      "results": [
+        {
+          "name": "MatInt",
+          "uuid": "f23b31af-f0ea-4208-b2e0-bbfc29c446c9",
+          "url": "/p/matint",
+          "evidence": {
+            "path": "src/MatInt.jl",
+            "source": null,
+            "version": "0.1.4",
+            "tree": "32b091bd9cf942312a3f0e3b812ffeffb3f927b1",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "`smith_transforms(m::AbstractMatrix{<:Integer})`\n\nThe  Smith normal form of  `m` is the unique  equivalent (in the sense that\nthere  exist  unimodular  matrices  `r,  c`  such that `r*m*c==S`) diagonal\nmatrix  `S` such  that `S[i,i]`  divides `S[j,j]`  for `i\u2264j`.  The function\n`smith_transforms`  returns  a  named  tuple  with  components `.normal=S`,\n`.rowtrans=r` and `.coltrans=c`.\n\n```julia-repl\njulia> m=[1 15 28 7;4 5 6 7;7 8 9 7]\n3\u00d74 Matrix{Int64}:\n 1  15  28  7\n 4   5   6  7\n 7   8   9  7\n\njulia> n=smith_transforms(m)\n(normal = [1 0 0 0; 0 1 0 0; 0 0 3 0], coltrans = [1 0 -1 -84; 0 1 -1 175; 0 0 1 -91; 0 0 0 1], rowtrans = [-2 62 -35; 1 -30 17; -3 97 -55], rank = 3, signdet = nothing)\n\njulia> n.rowtrans*m*n.coltrans==n.normal\ntrue\n```\n\"\"\""
+          }
+        },
+        {
+          "name": "CStarSurfaces",
+          "uuid": "42ef8a1c-faf6-41db-96e1-562c4470a736",
+          "url": "/p/cstarsurfaces",
+          "evidence": {
+            "path": "src/snf.jl",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "abe9c814765b3f54300c6e058022d5156204c311",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    snf_with_transform!(A :: AbstractMatrix{T}) where {T <: Integer}\n\nApply unimodular transformations to turn `A` into Smith normal form. This\nfunction modifies its input. It returns a triple `(A, U, V)`, where `U` is the\ntransformation matrix for the rows and `V` is the transformation matrix of the\ncolumns. They satisfy `U * A * V == S`, where `S` is the Smith normal form of\n`A`.\n\n\"\"\""
+          }
+        },
+        {
+          "name": "NormalForms",
+          "uuid": "109d20d8-9763-411c-9b60-7eb2a068657f",
+          "url": "/p/normalforms",
+          "evidence": {
+            "path": "docs/src/notes.md",
+            "source": "https://github.com/brainandforce/NormalForms.jl/blob/4152f28209b81a4c07a241f96248eecdd463800e/docs/src/notes.md#L88-L93",
+            "version": "0.1.11",
+            "tree": "59d7b19f8958acbeab3707479608b0217d7bb3f5",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "A diagonal matrix automatically satisfies all of the requirements for being in Hermite normal form,\nso the unimodular factor is just an identity matrix, which can be stored in a `Diagonal`\nrepresentation. However, *it does not automatically satisfy the divisibility requirements for a \nmatrix in Smith normal form.* Therefore, the matrix is converted to a dense matrix so that the\nunimodular factors, which themselves must be stored as dense matrices, can be permuted in the usual\nway."
+          }
+        },
+        {
+          "name": "GaussianIntegers",
+          "uuid": "814f2dd7-e056-4194-98c2-60692011a20c",
+          "url": "/p/gaussianintegers",
+          "evidence": {
+            "path": "Readme.md",
+            "source": null,
+            "version": "0.2.1",
+            "tree": "e25c4fe9301028884835e56e9512b95ee3a2bdbc",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "\njulia> x*x #Multiplication\n(3, 4)\n\njulia> A=matrix(R,2,2,[(2,-1), (2,0), (7,-1), (3,1)]) #Creating a 2x2-matrix of Gaussian integers\n[(2, -1)  (2, 0)]\n[(7, -1)  (3, 1)]\n\njulia> hnf(A) #The Hermite normal form of A (hnf_with_transform will also return the transformation matrix)\n[(1, 2)  (1, -1)]\n[(0, 0)   (3, 1)]\n\njulia> snf(A) #The Smith normal form of A\n[(1, 0)  (0, 0)]\n[(0, 0)  (1, 7)]"
+          }
+        },
+        {
+          "name": "SparseElementaryDivisors",
+          "uuid": "ae1c1434-3cf1-4e28-ab82-3ca23b97895f",
+          "url": "/p/sparseelementarydivisors",
+          "evidence": {
+            "path": "docs/src/bibliography.md",
+            "source": null,
+            "version": "0.1.1",
+            "tree": "54ed1180982db82ca4aefb4e08303609a025ba3d",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "- J.-G. Dumas, B. D. Saunders, G. Villard, *On Efficient Sparse Integer Matrix Smith Normal Form Computations*, Journal of Symbolic Computation 32(1\u20132) (2001), 71\u201399, [doi:10.1006/jsco.2001.0451](https://doi.org/10.1006/jsco.2001.0451).\\\n  Smith normal form of large sparse integer matrices, in particular from homology."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "compute the Smith normal form of an integer matrix with unimodular transformation matrices",
+        "likely": [
+          "Nemo",
+          "AbstractAlgebra",
+          "SmithNormalForm"
+        ],
+        "requires": "Smith form over integers and both transformation matrices"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 147.496,
+      "response_sha256": "ba7e36c19036cdff3c013f1ef4acdf8704ca1637c089dee8628bc641971f8ddc",
+      "count": 20,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "MatInt",
+          "uuid": "f23b31af-f0ea-4208-b2e0-bbfc29c446c9",
+          "url": "/evidence/8b818d880076fc0b02a996800cbf65104eda0ac0c34c7353150a5c0aeb397654",
+          "evidence": {
+            "path": "src/MatInt.jl",
+            "source": null,
+            "version": "0.1.4",
+            "tree": "32b091bd9cf942312a3f0e3b812ffeffb3f927b1",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "`smith_transforms(m::AbstractMatrix{<:Integer})`\n\nThe  Smith normal form of  `m` is the unique  equivalent (in the sense that\nthere  exist  unimodular  matrices  `r,  c`  such that `r*m*c==S`) diagonal\nmatrix  `S` such  that `S[i,i]`  divides `S[j,j]`  for `i\u2264j`.  The function\n`smith_transforms`  returns  a  named  tuple  with  components `.normal=S`,\n`.rowtrans=r` and `.coltrans=c`.\n\n```julia-repl\njulia> m=[1 15 28 7;4 5 6 7;7 8 9 7]\n3\u00d74 Matrix{Int64}:\n 1  15  28  7\n 4   5   6  7\n 7   8   9  7\n\njulia> n=smith_transforms(m)\n(normal = [1 0 0 0; 0 1 0 0; 0 0 3 0], coltrans = [1 0 -1 -84; 0 1 -1 175; 0 0 1 -91; 0 0 0 1], rowtrans = [-2 62 -35; 1 -30 17; -3 97 -55], rank = 3, signdet = nothing)\n\njulia> n.rowtrans*m*n.coltrans==n.normal\ntrue\n```\n\"\"\""
+          }
+        },
+        {
+          "name": "CStarSurfaces",
+          "uuid": "42ef8a1c-faf6-41db-96e1-562c4470a736",
+          "url": "/evidence/dce9966eeb5ea3e722b7e1882af61004ba1b476fd24ab0c2e4089231e7788c7f",
+          "evidence": {
+            "path": "src/snf.jl",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "abe9c814765b3f54300c6e058022d5156204c311",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    snf_with_transform!(A :: AbstractMatrix{T}) where {T <: Integer}\n\nApply unimodular transformations to turn `A` into Smith normal form. This\nfunction modifies its input. It returns a triple `(A, U, V)`, where `U` is the\ntransformation matrix for the rows and `V` is the transformation matrix of the\ncolumns. They satisfy `U * A * V == S`, where `S` is the Smith normal form of\n`A`.\n\n\"\"\""
+          }
+        },
+        {
+          "name": "NormalForms",
+          "uuid": "109d20d8-9763-411c-9b60-7eb2a068657f",
+          "url": "/evidence/549b253f09b62ee4f3b3a40d38efca0ddbdf1529ba3d63405eb9a65a56ea0290",
+          "evidence": {
+            "path": "docs/src/notes.md",
+            "source": "https://github.com/brainandforce/NormalForms.jl/blob/4152f28209b81a4c07a241f96248eecdd463800e/docs/src/notes.md#L88-L93",
+            "version": "0.1.11",
+            "tree": "59d7b19f8958acbeab3707479608b0217d7bb3f5",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "A diagonal matrix automatically satisfies all of the requirements for being in Hermite normal form,\nso the unimodular factor is just an identity matrix, which can be stored in a `Diagonal`\nrepresentation. However, *it does not automatically satisfy the divisibility requirements for a \nmatrix in Smith normal form.* Therefore, the matrix is converted to a dense matrix so that the\nunimodular factors, which themselves must be stored as dense matrices, can be permuted in the usual\nway."
+          }
+        },
+        {
+          "name": "GaussianIntegers",
+          "uuid": "814f2dd7-e056-4194-98c2-60692011a20c",
+          "url": "/evidence/52d30bc796ba304ea4433aafa4a244ac8afda373949b8b86973f4e9bd4ec36b2",
+          "evidence": {
+            "path": "Readme.md",
+            "source": null,
+            "version": "0.2.1",
+            "tree": "e25c4fe9301028884835e56e9512b95ee3a2bdbc",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "\njulia> x*x #Multiplication\n(3, 4)\n\njulia> A=matrix(R,2,2,[(2,-1), (2,0), (7,-1), (3,1)]) #Creating a 2x2-matrix of Gaussian integers\n[(2, -1)  (2, 0)]\n[(7, -1)  (3, 1)]\n\njulia> hnf(A) #The Hermite normal form of A (hnf_with_transform will also return the transformation matrix)\n[(1, 2)  (1, -1)]\n[(0, 0)   (3, 1)]\n\njulia> snf(A) #The Smith normal form of A\n[(1, 0)  (0, 0)]\n[(0, 0)  (1, 7)]"
+          }
+        },
+        {
+          "name": "MatInt",
+          "uuid": "f23b31af-f0ea-4208-b2e0-bbfc29c446c9",
+          "url": "/evidence/79e74bc2dabb61553a0fe67934fe1aefff752abe8efa10a2dc8a8d31186499ca",
+          "evidence": {
+            "path": "src/MatInt.jl",
+            "source": null,
+            "version": "0.1.4",
+            "tree": "32b091bd9cf942312a3f0e3b812ffeffb3f927b1",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "`smith(m::AbstractMatrix{<:Integer})`\n\ncomputes  the Smith normal form  `S` of `m`, the  unique equivalent (in the\nsense  that there  exist unimodular  matrices `r,  c` such that `r*m*c==S`)\ndiagonal matrix such that `S[i,i]` divides `S[j,j]` for `i\u2264j`.\n\n```julia-repl\njulia> m=[1 15 28 7;4 5 6 7;7 8 9 7]\n3\u00d74 Matrix{Int64}:\n 1  15  28  7\n 4   5   6  7\n 7   8   9  7\n\njulia> smith(m)\n3\u00d74 Matrix{Int64}:\n 1  0  0  0\n 0  1  0  0\n 0  0  3  0\n```\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "make a weighted 1D histogram with user specified bin edges",
+        "likely": [
+          "StatsBase",
+          "FHist",
+          "OnlineStats"
+        ],
+        "requires": "observation weights and arbitrary explicit bin edges in one documented operation"
+      },
+      "path": "/api/v1/search",
+      "ms": 119.281,
+      "response_sha256": "bbed9d39741cf6744ff4562a064d0ef94dfe62892e54a223f9e7fd29267e6f9b",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "make a weighted 1D histogram with user specified bin edges",
+        "likely": [
+          "StatsBase",
+          "FHist",
+          "OnlineStats"
+        ],
+        "requires": "observation weights and arbitrary explicit bin edges in one documented operation"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 106.366,
+      "response_sha256": "7327ff1895fc424e5dd54b3834a7372dbed1b9d8e2d7610667b374008df595d5",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "configure the Julia MPI package to use the system installed MPI library",
+        "likely": [
+          "MPIPreferences",
+          "MPI"
+        ],
+        "requires": "system MPI selection in Julia rather than a bundled binary selection"
+      },
+      "path": "/api/v1/search",
+      "ms": 28.097,
+      "response_sha256": "1d558eeab293faaf045121c9df6b7a11b2ec0d3b3e7ae74b2d1f97e23d098ed6",
+      "count": 20,
+      "status": null,
+      "results": [
+        {
+          "name": "MPIPreferences",
+          "uuid": "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267",
+          "url": "/p/mpipreferences",
+          "evidence": {
+            "path": "src/MPIPreferences.jl",
+            "source": null,
+            "version": "0.1.12",
+            "tree": "8e98d5d80b87403c311fd51e8455d4546ba7a5f8",
+            "kind": "paragraph",
+            "evidence_role": "system_MPI_configuration_and_documented_options",
+            "excerpt": "    use_system_binary(;\n        library_names = [\"libmpi\", \"libmpi_abi\", \"libmpi_ibm\", \"msmpi\", \"libmpich\", \"libmpi_cray\", \"libmpitrampoline\"],\n        extra_paths = String[],\n        mpiexec = \"mpiexec\",\n        abi = nothing,\n        vendor = nothing,\n        export_prefs = false,\n        force = true)\n\nSwitches the underlying MPI implementation to a system provided one. A restart\nof Julia is required for the changes to take effect.\n\nOptions:\n\n- `library_names`: a name or collection of names of the MPI library, passed to\n  [`Libdl.find_library`](https://docs.julialang.org/en/v1/stdlib/Libdl/#Base.Libc.Libdl.find_library).\n  If the library isn't in the library search path, you can specify the full path\n  to the library.\n\n- `extra_paths`: indicate extra directories where to search for the MPI library,\n  besides the default ones of the dynamic linker.\n\n- `mpiexec`: the MPI launcher executable. The default is `mpiexec`, but some\n  clusters require using the scheduler launcher interface (e.g. `srun` on Slurm,\n  `aprun` on PBS). It is also possible to pass a [`Cmd`\n  object](https://docs.julialang.org/en/v1/manual/running-external-programs/#Cmd-Objects)\n  to include specific command line options.\n\n- `abi`: the ABI of the MPI library. By default this is determined automatically\n  using [`identify_abi`](@ref). See [`abi`](@ref) for currently supported\n  values.\n"
+          }
+        },
+        {
+          "name": "GridapTrilinos",
+          "uuid": "fd8928cd-657a-5e46-9bb5-36bf17cf2d1c",
+          "url": "/p/gridaptrilinos",
+          "evidence": null
+        },
+        {
+          "name": "WaitIO",
+          "uuid": "d19786dc-c986-4b1d-9838-faa08bcbccac",
+          "url": "/p/waitio",
+          "evidence": null
+        },
+        {
+          "name": "CompactLES",
+          "uuid": "b1f6c1e2-4a83-4c5f-9d2e-7c3a1e5b8f10",
+          "url": "/p/compactles",
+          "evidence": null
+        },
+        {
+          "name": "EarthBox",
+          "uuid": "8cac4eb0-b9dc-491e-8029-d46e41f70254",
+          "url": "/p/earthbox",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "configure the Julia MPI package to use the system installed MPI library",
+        "likely": [
+          "MPIPreferences",
+          "MPI"
+        ],
+        "requires": "system MPI selection in Julia rather than a bundled binary selection"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 6.498,
+      "response_sha256": "97818bc6eb8fc18bb615f9939c030ce5eb232e7dd73da592e000127f1b56b289",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "MPIPreferences",
+          "uuid": "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267",
+          "url": "/evidence/a0fe35d119d2351d96299a4b6a2542163443667cd3c45cec3631995b6ab77a7e",
+          "evidence": {
+            "path": "src/MPIPreferences.jl",
+            "source": null,
+            "version": "0.1.12",
+            "tree": "8e98d5d80b87403c311fd51e8455d4546ba7a5f8",
+            "kind": "paragraph",
+            "evidence_role": "system_MPI_configuration_and_documented_options",
+            "excerpt": "    use_system_binary(;\n        library_names = [\"libmpi\", \"libmpi_abi\", \"libmpi_ibm\", \"msmpi\", \"libmpich\", \"libmpi_cray\", \"libmpitrampoline\"],\n        extra_paths = String[],\n        mpiexec = \"mpiexec\",\n        abi = nothing,\n        vendor = nothing,\n        export_prefs = false,\n        force = true)\n\nSwitches the underlying MPI implementation to a system provided one. A restart\nof Julia is required for the changes to take effect.\n\nOptions:\n\n- `library_names`: a name or collection of names of the MPI library, passed to\n  [`Libdl.find_library`](https://docs.julialang.org/en/v1/stdlib/Libdl/#Base.Libc.Libdl.find_library).\n  If the library isn't in the library search path, you can specify the full path\n  to the library.\n\n- `extra_paths`: indicate extra directories where to search for the MPI library,\n  besides the default ones of the dynamic linker.\n\n- `mpiexec`: the MPI launcher executable. The default is `mpiexec`, but some\n  clusters require using the scheduler launcher interface (e.g. `srun` on Slurm,\n  `aprun` on PBS). It is also possible to pass a [`Cmd`\n  object](https://docs.julialang.org/en/v1/manual/running-external-programs/#Cmd-Objects)\n  to include specific command line options.\n\n- `abi`: the ABI of the MPI library. By default this is determined automatically\n  using [`identify_abi`](@ref). See [`abi`](@ref) for currently supported\n  values.\n"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "read one JSON object per line and expose the records as a Julia table",
+        "likely": [
+          "JSONLines",
+          "JSONTables",
+          "JSON3"
+        ],
+        "requires": "JSON lines support and a Tables.jl-accessible result"
+      },
+      "path": "/api/v1/search",
+      "ms": 298.652,
+      "response_sha256": "a205d6bd51f23f0c7c45352115c94f4bf792d7708b24c6a3830f1704a37fc524",
+      "count": 5,
+      "status": null,
+      "results": [
+        {
+          "name": "ZebraPuzzles",
+          "uuid": "ea4507f1-c7b4-4539-82f8-989db771b95d",
+          "url": "/p/zebrapuzzles",
+          "evidence": {
+            "path": "docs/src/reference.md",
+            "source": null,
+            "version": "0.4.2",
+            "tree": "52a6b74da5d0b72b7cfa7a002d9fd78d8abe94bd",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "be serialized by a JSON library in the caller's environment, e.g. with JSON.jl v1\n\n```julia\nusing JSON\n\nrecord = puzzle_record(puzzle)\nJSON.json(record) # one compact UTF-8 JSON object\n```\n\nA batch writer can emit one compact UTF-8 JSON object per line (JSON Lines) with a trailing newline\nand no blank lines\n\n```julia"
+          }
+        },
+        {
+          "name": "ApplePerf",
+          "uuid": "b7f3c2a1-5e6d-4f8a-9c0b-2d1e3f4a5b6c",
+          "url": "/p/appleperf",
+          "evidence": null
+        },
+        {
+          "name": "SlateAssess",
+          "uuid": "4293ad4b-9d1e-41b5-a698-562d6dfeffbe",
+          "url": "/p/slateassess",
+          "evidence": null
+        },
+        {
+          "name": "AiresDB",
+          "uuid": "e39701c5-c21a-4d73-a911-e02c68a3ca10",
+          "url": "/p/airesdb",
+          "evidence": null
+        },
+        {
+          "name": "LibItb3",
+          "uuid": "f186ed08-a8a6-4304-bb80-ea7cbba0a5e7",
+          "url": "/p/libitb3",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "read one JSON object per line and expose the records as a Julia table",
+        "likely": [
+          "JSONLines",
+          "JSONTables",
+          "JSON3"
+        ],
+        "requires": "JSON lines support and a Tables.jl-accessible result"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 252.253,
+      "response_sha256": "291a2c0015e904dd784d70bba6bafd9dd2f1ba5718548bc91a442a3970d64a69",
+      "count": 1,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "ZebraPuzzles",
+          "uuid": "ea4507f1-c7b4-4539-82f8-989db771b95d",
+          "url": "/evidence/12c34ef11e2c000b8508438738597b9da1f8c6f1c29f13e8ebc7309081886a2b",
+          "evidence": {
+            "path": "docs/src/reference.md",
+            "source": null,
+            "version": "0.4.2",
+            "tree": "52a6b74da5d0b72b7cfa7a002d9fd78d8abe94bd",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "be serialized by a JSON library in the caller's environment, e.g. with JSON.jl v1\n\n```julia\nusing JSON\n\nrecord = puzzle_record(puzzle)\nJSON.json(record) # one compact UTF-8 JSON object\n```\n\nA batch writer can emit one compact UTF-8 JSON object per line (JSON Lines) with a trailing newline\nand no blank lines\n\n```julia"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "inspect CPU SIMD instruction support at runtime",
+        "likely": [
+          "CpuId",
+          "HostCPUFeatures",
+          "VectorizationBase"
+        ],
+        "requires": "query actual host CPU SIMD features, with static target traits alone insufficient"
+      },
+      "path": "/api/v1/search",
+      "ms": 45.524,
+      "response_sha256": "a7ba3b2e25b0a3cdfcfc5139c5a9870b03d214ff80d36d30c30c398ede9634b1",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "inspect CPU SIMD instruction support at runtime",
+        "likely": [
+          "CpuId",
+          "HostCPUFeatures",
+          "VectorizationBase"
+        ],
+        "requires": "query actual host CPU SIMD features, with static target traits alone insufficient"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 35.948,
+      "response_sha256": "757a2a3dee2633d4cdecf41c3ab77a450a519f3a18da222d3e0359597051df00",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+        "likely": [
+          "Geodesy",
+          "SatelliteToolboxTransformations",
+          "CoordRefSystems"
+        ],
+        "requires": "geodetic WGS84 inputs and Earth-fixed Cartesian output"
+      },
+      "path": "/api/v1/search",
+      "ms": 153.268,
+      "response_sha256": "4d99abc1dd57729f0043ae9611a4fa1fef4aae1334fdc4466ea9a5c62e1163c8",
+      "count": 10,
+      "status": null,
+      "results": [
+        {
+          "name": "Geodesy",
+          "uuid": "0ef565a4-170c-5f04-8de2-149903a85f3d",
+          "url": "/p/geodesy",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "1.2.0",
+            "tree": "d48fa6a8d49350670b5ba409dbe2ddec791b4808",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "\nLets define a 3D point by its latitude, longitude and altitude (LLA):\n```julia\nx_lla = LLA(-27.468937, 153.023628, 0.0) # City Hall, Brisbane, Australia\n```\n\nThis can be converted to a Cartesian Earth-Centered-Earth-Fixed (ECEF)\ncoordinate simply by calling the constructor\n```julia\nx_ecef = ECEF(x_lla, wgs84)"
+          }
+        },
+        {
+          "name": "Comrade",
+          "uuid": "99d987ce-9a1e-4df8-bc0b-1ea019aa547b",
+          "url": "/p/comrade",
+          "evidence": {
+            "path": "src/observations/geometry.jl",
+            "source": "https://github.com/ptiede/Comrade.jl/blob/3d03774331e054b8d46438ea46f3649e0f8477ee/src/observations/geometry.jl#L12-L19",
+            "version": "0.11.35",
+            "tree": "f2355a5a604812ab7aff38691ef981cd1a567f29",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    ecef_to_geodetic(x, y, z) -> (lat, lon, h)\n\nConvert WGS84 Earth-centered Earth-fixed coordinates `(x, y, z)` in metres to\ngeodetic latitude (rad), longitude (rad), and ellipsoidal height (m).\n\nUses the closed-form Bowring formula. Result is accurate to better than a\nmillimetre for any point on or near the Earth's surface.\n\"\"\""
+          }
+        },
+        {
+          "name": "EverySingleStreet",
+          "uuid": "9a55513a-1f47-4b8f-a8c7-9585ec10e442",
+          "url": "/p/everysinglestreet",
+          "evidence": {
+            "path": "src/utils.jl",
+            "source": null,
+            "version": "0.1.3",
+            "tree": "5d4655910e1d0b41413e15d5f0cd7664cb3c9536",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    midpoint(p1::GPSPoint, p2::GPSPoint)\n\nCalculates the midpoint between two GPS points.\n\nThis function takes two `GPSPoint` objects as input, each containing a position\nrepresented by `LLA` (Latitude, Longitude, Altitude) coordinates and a\ntimestamp represented by `ZonedDateTime`. It calculates the midpoint in\nECEF (Earth-Centered, Earth-Fixed) coordinates for accuracy, then converts\nthe result back to LLA. The time of the midpoint is also interpolated linearly.\n\n# Arguments\n- `p1::GPSPoint`: The first GPS point.\n- `p2::GPSPoint`: The second GPS point.\n\n# Returns\nA `GPSPoint` object representing the midpoint between `p1` and `p2`.\n\"\"\""
+          }
+        },
+        {
+          "name": "SatelliteToolboxTransformations",
+          "uuid": "6b019ec1-7a1e-4f04-96c7-a9db1ca5514d",
+          "url": "/p/satellitetoolboxtransformations",
+          "evidence": {
+            "path": "docs/src/man/geodetic_geocentric.md",
+            "source": "https://github.com/JuliaSpace/SatelliteToolboxTransformations.jl/blob/96b9613887cf1b33abfaf3012121914324c5208e/docs/src/man/geodetic_geocentric.md#L41-L43",
+            "version": "1.3.0",
+            "tree": "91652ffff7ccac5cf914d0fb116f0c32e0f71837",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "We can convert a Geocentric coordinate (latitude `lat` [rad], longitude `lon` [rad], and\ndistance from Earth's center `r` [m]) to a vector represented in the Earth-Centered,\nEarth-Fixed (ECEF) frame using the following function:"
+          }
+        },
+        {
+          "name": "SARkit",
+          "uuid": "0e83ce70-37f5-4dff-9a96-67b5932f88cb",
+          "url": "/p/sarkit",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": null,
+            "version": "1.2.12",
+            "tree": "f38c9fe78cc7cf8d3d242361f994f0262d23176a",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "- **ECEF** (Earth-Centered Earth-Fixed): Used in NGA formats\n- **LLA** (Latitude, Longitude, Altitude): Geographic coordinates\n- **ENU** (East-North-Up): Local coordinates used in VPH"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "convert WGS84 latitude longitude altitude to Earth centered Earth fixed coordinates",
+        "likely": [
+          "Geodesy",
+          "SatelliteToolboxTransformations",
+          "CoordRefSystems"
+        ],
+        "requires": "geodetic WGS84 inputs and Earth-fixed Cartesian output"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 132.353,
+      "response_sha256": "c0d7a3ac464c1ec84706d139c35c5faf4df87764f402f7ceb2dc9664273336e0",
+      "count": 13,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "Geodesy",
+          "uuid": "0ef565a4-170c-5f04-8de2-149903a85f3d",
+          "url": "/evidence/92f5efe35e7a132ed49d8a85b781aeb6d4d45c31c6bad0ba7f52f8d4f8eca079",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "1.2.0",
+            "tree": "d48fa6a8d49350670b5ba409dbe2ddec791b4808",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "\nLets define a 3D point by its latitude, longitude and altitude (LLA):\n```julia\nx_lla = LLA(-27.468937, 153.023628, 0.0) # City Hall, Brisbane, Australia\n```\n\nThis can be converted to a Cartesian Earth-Centered-Earth-Fixed (ECEF)\ncoordinate simply by calling the constructor\n```julia\nx_ecef = ECEF(x_lla, wgs84)"
+          }
+        },
+        {
+          "name": "Comrade",
+          "uuid": "99d987ce-9a1e-4df8-bc0b-1ea019aa547b",
+          "url": "/evidence/06626099472a4e55941714773c98bba86e463a07732fbb55a4a98c5e91288484",
+          "evidence": {
+            "path": "src/observations/geometry.jl",
+            "source": "https://github.com/ptiede/Comrade.jl/blob/3d03774331e054b8d46438ea46f3649e0f8477ee/src/observations/geometry.jl#L12-L19",
+            "version": "0.11.35",
+            "tree": "f2355a5a604812ab7aff38691ef981cd1a567f29",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    ecef_to_geodetic(x, y, z) -> (lat, lon, h)\n\nConvert WGS84 Earth-centered Earth-fixed coordinates `(x, y, z)` in metres to\ngeodetic latitude (rad), longitude (rad), and ellipsoidal height (m).\n\nUses the closed-form Bowring formula. Result is accurate to better than a\nmillimetre for any point on or near the Earth's surface.\n\"\"\""
+          }
+        },
+        {
+          "name": "EverySingleStreet",
+          "uuid": "9a55513a-1f47-4b8f-a8c7-9585ec10e442",
+          "url": "/evidence/77c201bda1bcb99c704589be768854dbc8e5cad7167da12f2ed192ed806a3ac0",
+          "evidence": {
+            "path": "src/utils.jl",
+            "source": null,
+            "version": "0.1.3",
+            "tree": "5d4655910e1d0b41413e15d5f0cd7664cb3c9536",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    midpoint(p1::GPSPoint, p2::GPSPoint)\n\nCalculates the midpoint between two GPS points.\n\nThis function takes two `GPSPoint` objects as input, each containing a position\nrepresented by `LLA` (Latitude, Longitude, Altitude) coordinates and a\ntimestamp represented by `ZonedDateTime`. It calculates the midpoint in\nECEF (Earth-Centered, Earth-Fixed) coordinates for accuracy, then converts\nthe result back to LLA. The time of the midpoint is also interpolated linearly.\n\n# Arguments\n- `p1::GPSPoint`: The first GPS point.\n- `p2::GPSPoint`: The second GPS point.\n\n# Returns\nA `GPSPoint` object representing the midpoint between `p1` and `p2`.\n\"\"\""
+          }
+        },
+        {
+          "name": "SatelliteToolboxTransformations",
+          "uuid": "6b019ec1-7a1e-4f04-96c7-a9db1ca5514d",
+          "url": "/evidence/a5ca5012e7463a4561b8ebf93134977749dd436fde720aa12240a89157841cf8",
+          "evidence": {
+            "path": "docs/src/man/geodetic_geocentric.md",
+            "source": "https://github.com/JuliaSpace/SatelliteToolboxTransformations.jl/blob/96b9613887cf1b33abfaf3012121914324c5208e/docs/src/man/geodetic_geocentric.md#L41-L43",
+            "version": "1.3.0",
+            "tree": "91652ffff7ccac5cf914d0fb116f0c32e0f71837",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "We can convert a Geocentric coordinate (latitude `lat` [rad], longitude `lon` [rad], and\ndistance from Earth's center `r` [m]) to a vector represented in the Earth-Centered,\nEarth-Fixed (ECEF) frame using the following function:"
+          }
+        },
+        {
+          "name": "SARkit",
+          "uuid": "0e83ce70-37f5-4dff-9a96-67b5932f88cb",
+          "url": "/evidence/cd3816c5537fa59f2c5bd2edc87591526d5ad9262e8128953a1f83a784008852",
+          "evidence": {
+            "path": "docs/src/index.md",
+            "source": null,
+            "version": "1.2.12",
+            "tree": "f38c9fe78cc7cf8d3d242361f994f0262d23176a",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "- **ECEF** (Earth-Centered Earth-Fixed): Used in NGA formats\n- **LLA** (Latitude, Longitude, Altitude): Geographic coordinates\n- **ENU** (East-North-Up): Local coordinates used in VPH"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "read an Apache Arrow IPC stream with null values and produce Julia table columns",
+        "likely": [
+          "Arrow",
+          "ArrowTypes"
+        ],
+        "requires": "Arrow IPC streaming input and missing/null-aware extracted columns"
+      },
+      "path": "/api/v1/search",
+      "ms": 17.925,
+      "response_sha256": "b0958e692399cf55655440f1301b9d1d5be358e2894cea8388a59e09d0598f6d",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "Arrow",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "url": "/p/arrow-529cc45a-7292-4014-9039-217f7d492f16",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "2.8.1",
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "This is a pure Julia implementation of the [Apache Arrow](https://arrow.apache.org) data standard.  This package provides Julia `AbstractVector` objects for\nreferencing data that conforms to the Arrow standard.  This allows users to seamlessly interface Arrow formatted data with a great deal of existing Julia code.\n\nPlease see this [document](https://arrow.apache.org/docs/format/Columnar.html#physical-memory-layout) for a description of the Arrow memory layout."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "read an Apache Arrow IPC stream with null values and produce Julia table columns",
+        "likely": [
+          "Arrow",
+          "ArrowTypes"
+        ],
+        "requires": "Arrow IPC streaming input and missing/null-aware extracted columns"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 6.297,
+      "response_sha256": "21399273133b200707ac72b7d63d4a2ab51ee22a99e1109e3326995107dba65a",
+      "count": 3,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "Arrow",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "url": "/evidence/7190facafa2e776c6029d3eac7d9c7f6d9f0db62d41f619a141ab4e48c7be2cd",
+          "evidence": {
+            "path": "README.md",
+            "source": null,
+            "version": "2.8.1",
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "This is a pure Julia implementation of the [Apache Arrow](https://arrow.apache.org) data standard.  This package provides Julia `AbstractVector` objects for\nreferencing data that conforms to the Arrow standard.  This allows users to seamlessly interface Arrow formatted data with a great deal of existing Julia code.\n\nPlease see this [document](https://arrow.apache.org/docs/format/Columnar.html#physical-memory-layout) for a description of the Arrow memory layout."
+          }
+        },
+        {
+          "name": "Arrow",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "url": "/evidence/8f910f1a781721df411bf08a2f91dd1cd895fa81869e42da6bf105c1c13c1d35",
+          "evidence": {
+            "path": "docs/src/manual.md",
+            "source": null,
+            "version": "2.8.1",
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "kind": "example",
+            "evidence_role": "documented_example",
+            "excerpt": "## Reading arrow data\n\nAfter installing the Arrow.jl Julia package (via `] add Arrow`), and if you have some arrow data, let's say a file named `data.arrow` generated from the [`pyarrow`](https://arrow.apache.org/docs/python/) library (a Python library for interfacing with arrow data), you can then read that arrow data into a Julia session by doing:\n\n```julia\nusing Arrow\n\ntable = Arrow.Table(\"data.arrow\")\n```"
+          }
+        },
+        {
+          "name": "Arrow",
+          "uuid": "69666777-d1a9-59fb-9406-91d4454c9d45",
+          "url": "/evidence/e8bab33b7d73affbadcc7f5ac162cf0bd5030754d8351b3413f5e0bab61dede5",
+          "evidence": {
+            "path": "src/write.jl",
+            "source": null,
+            "version": "2.8.1",
+            "tree": "4a69a3eadc1f7da78d950d1ef270c3a62c1f7e01",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "\"\"\"\n    Arrow.write(io::IO, tbl)\n    Arrow.write(file::String, tbl)\n    tbl |> Arrow.write(io_or_file)\n\nWrite any [Tables.jl](https://github.com/JuliaData/Tables.jl)-compatible `tbl` out as arrow formatted data.\nProviding an `io::IO` argument will cause the data to be written to it"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "choose a unitary weight initializer for a neural network layer",
+        "likely": [
+          "WeightInitializers",
+          "Lux",
+          "Flux"
+        ],
+        "requires": "unitary or documented orthogonal initialization with applicable input/or shape"
+      },
+      "path": "/api/v1/search",
+      "ms": 81.173,
+      "response_sha256": "375308674bf194577e00ce2a5784932c9b50b3abf4917c79e2fd4ca5392e6239",
+      "count": 4,
+      "status": null,
+      "results": [
+        {
+          "name": "Sophon",
+          "uuid": "077df616-1c15-4d29-b519-7542a62df138",
+          "url": "/p/sophon",
+          "evidence": {
+            "path": "docs/src/tutorials/discontinuous.md",
+            "source": "https://github.com/YichengDWu/Sophon.jl/blob/61f3e51ef9a13ff34090b56ba4b91f7b396247f2/docs/src/tutorials/discontinuous.md#L156-L156",
+            "version": "0.5.0",
+            "tree": "3573dbd2a8e1eb433f71c7c6d604fbd1f3ea9817",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Mainstream attributes the phenomenon that neural networks \"suppress\" high frequencies to gradient descent. This is not the whole picture. Initialization also plays an important role. Siren mitigates this problem by initializing larger weights in the first layer. In contrast, activation functions such as Gaussian have sufficiently large gradients and sufficiently large support of the second derivative with proper hyperparameters. Please refer to [sitzmann2020implicit](@cite), [ramasinghe2021beyond](@cite) and [ramasinghe2022regularizing](@cite) if you want to dive deeper into this."
+          }
+        },
+        {
+          "name": "TopOpt",
+          "uuid": "53a1e1a5-51bb-58a9-8a02-02056cc81109",
+          "url": "/p/topopt",
+          "evidence": {
+            "path": "docs/src/functions.md",
+            "source": "https://github.com/JuliaTopOpt/TopOpt.jl/blob/fe6a678df5298734b44ef3ddddb1c767b6fb0f1e/docs/src/functions.md#L162-L162",
+            "version": "0.16.7",
+            "tree": "8dfd07d46f6bdf6816e8aadb1c8dd266581e15f0",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "[`Flux.jl`](https://github.com/FluxML/Flux.jl) neural network model, `train_func` is what needs to be used to define the objective or constraints in the re-parameterized topology optimization formulation and `p0` is a vector of the neural network's initial weights and biases which can be used to initialize the optimization. The neural netowrk `nn` used must be one that can take 2 (or 3) input coordinates in the first layer for 2D (or 3D) problems and returns a scalar between 0 and 1 from the last layer. In prediction mode, this model will be called on each element using the centroid's coordinates as the input to neural network's first layer to compute the element's design variable."
+          }
+        },
+        {
+          "name": "GeometricFlux",
+          "uuid": "7e08b658-56d3-11e9-2997-919d5b31e4ea",
+          "url": "/p/geometricflux",
+          "evidence": {
+            "path": "src/layers/graph_conv.jl",
+            "source": null,
+            "version": "0.14.0",
+            "tree": "853679a1239d00830c86293bbd9f1b146b194cd0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    GraphConv(in => out, \u03c3=identity, aggr=+; bias=true, init=glorot_uniform)\n\nGraph neural network layer.\n\n# Arguments\n\n- `in`: The dimension of input features.\n- `out`: The dimension of output features.\n- `\u03c3`: Activation function.\n- `aggr`: An aggregate function applied to the result of message function. `+`, `-`,\n`*`, `/`, `max`, `min` and `mean` are available.\n- `bias`: Add learnable bias.\n- `init`: Weights' initializer.\n\n# Examples\n\n```jldoctest\njulia> GraphConv(1024=>256, relu)\nGraphConv(1024 => 256, relu, aggr=+)\n\njulia> GraphConv(1024=>256, relu, *)\nGraphConv(1024 => 256, relu, aggr=*)\n```\n\nSee also [`WithGraph`](@ref) for training layer with static graph.\n\"\"\""
+          }
+        },
+        {
+          "name": "PauliPropagation",
+          "uuid": "293282d5-3c99-4fb6-92d0-fd3280a19750",
+          "url": "/p/paulipropagation",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "choose a unitary weight initializer for a neural network layer",
+        "likely": [
+          "WeightInitializers",
+          "Lux",
+          "Flux"
+        ],
+        "requires": "unitary or documented orthogonal initialization with applicable input/or shape"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 69.568,
+      "response_sha256": "4c245cbc9af499f19ca3c4d306d3199b3a9feb104d22feb36e5ffcdfb640146c",
+      "count": 3,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "Sophon",
+          "uuid": "077df616-1c15-4d29-b519-7542a62df138",
+          "url": "/evidence/40ab16708f8990b091b8263f87e8eb7bff8f4f7670523f90f098689c2e9928a8",
+          "evidence": {
+            "path": "docs/src/tutorials/discontinuous.md",
+            "source": "https://github.com/YichengDWu/Sophon.jl/blob/61f3e51ef9a13ff34090b56ba4b91f7b396247f2/docs/src/tutorials/discontinuous.md#L156-L156",
+            "version": "0.5.0",
+            "tree": "3573dbd2a8e1eb433f71c7c6d604fbd1f3ea9817",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "Mainstream attributes the phenomenon that neural networks \"suppress\" high frequencies to gradient descent. This is not the whole picture. Initialization also plays an important role. Siren mitigates this problem by initializing larger weights in the first layer. In contrast, activation functions such as Gaussian have sufficiently large gradients and sufficiently large support of the second derivative with proper hyperparameters. Please refer to [sitzmann2020implicit](@cite), [ramasinghe2021beyond](@cite) and [ramasinghe2022regularizing](@cite) if you want to dive deeper into this."
+          }
+        },
+        {
+          "name": "TopOpt",
+          "uuid": "53a1e1a5-51bb-58a9-8a02-02056cc81109",
+          "url": "/evidence/62351d4b63022f5f28492e3e32ca59337a6076f37cf84a7b6658cceeacde5133",
+          "evidence": {
+            "path": "docs/src/functions.md",
+            "source": "https://github.com/JuliaTopOpt/TopOpt.jl/blob/fe6a678df5298734b44ef3ddddb1c767b6fb0f1e/docs/src/functions.md#L162-L162",
+            "version": "0.16.7",
+            "tree": "8dfd07d46f6bdf6816e8aadb1c8dd266581e15f0",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "[`Flux.jl`](https://github.com/FluxML/Flux.jl) neural network model, `train_func` is what needs to be used to define the objective or constraints in the re-parameterized topology optimization formulation and `p0` is a vector of the neural network's initial weights and biases which can be used to initialize the optimization. The neural netowrk `nn` used must be one that can take 2 (or 3) input coordinates in the first layer for 2D (or 3D) problems and returns a scalar between 0 and 1 from the last layer. In prediction mode, this model will be called on each element using the centroid's coordinates as the input to neural network's first layer to compute the element's design variable."
+          }
+        },
+        {
+          "name": "GeometricFlux",
+          "uuid": "7e08b658-56d3-11e9-2997-919d5b31e4ea",
+          "url": "/evidence/d7bd6246edf6e2d4741a39a25570e971cfd2627769d9646e94d7560b616cb87f",
+          "evidence": {
+            "path": "src/layers/graph_conv.jl",
+            "source": null,
+            "version": "0.14.0",
+            "tree": "853679a1239d00830c86293bbd9f1b146b194cd0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    GraphConv(in => out, \u03c3=identity, aggr=+; bias=true, init=glorot_uniform)\n\nGraph neural network layer.\n\n# Arguments\n\n- `in`: The dimension of input features.\n- `out`: The dimension of output features.\n- `\u03c3`: Activation function.\n- `aggr`: An aggregate function applied to the result of message function. `+`, `-`,\n`*`, `/`, `max`, `min` and `mean` are available.\n- `bias`: Add learnable bias.\n- `init`: Weights' initializer.\n\n# Examples\n\n```jldoctest\njulia> GraphConv(1024=>256, relu)\nGraphConv(1024 => 256, relu, aggr=+)\n\njulia> GraphConv(1024=>256, relu, *)\nGraphConv(1024 => 256, relu, aggr=*)\n```\n\nSee also [`WithGraph`](@ref) for training layer with static graph.\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+        "likely": [
+          "FastLapackInterface",
+          "LinearAlgebra",
+          "LinearAlgebraX"
+        ],
+        "requires": "preallocated workspace is usable on more than one QR factorization"
+      },
+      "path": "/api/v1/search",
+      "ms": 18.543,
+      "response_sha256": "857ca390328a1be519dc23901c611eb9ed4933c444ba58661d0397bdf051bdc6",
+      "count": 2,
+      "status": null,
+      "results": [
+        {
+          "name": "FastLapackInterface",
+          "uuid": "29a986be-02c6-4525-aec4-84b980013641",
+          "url": "/p/fastlapackinterface",
+          "evidence": {
+            "path": "src/qr.jl",
+            "source": null,
+            "version": "2.1.1",
+            "tree": "438747a277cff4b11f93358d8376eeec8db0fed2",
+            "kind": "paragraph",
+            "evidence_role": "reuse_documented_with_supported_matrix_and_workspace_sizing",
+            "excerpt": "\"\"\"\n    geqrf!(ws, A; resize=true) -> (A, ws.\u03c4)\n\nCompute the `QR` factorization of `A`, `A = QR`, using previously allocated [`QRWs`](@ref) workspace `ws`.\n`ws.\u03c4` contains scalars which parameterize the elementary reflectors of the factorization.\n`ws.\u03c4` must have length greater than or equal to the smallest dimension of `A`.\nIf this is not the case, and `resize==true` the workspace will be automatically\nresized to the appropriate size.\n\n`A` and `ws.\u03c4` modified in-place.\n\"\"\"\ngeqrf!(ws::QRWs, A::AbstractMatrix; kwargs...)"
+          }
+        },
+        {
+          "name": "SparseWithDenseRowColMatrices",
+          "uuid": "80e09e16-2b43-4bb0-96aa-b2ce656e0cca",
+          "url": "/p/sparsewithdenserowcolmatrices",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "reuse a workspace when repeatedly doing LAPACK QR factorization",
+        "likely": [
+          "FastLapackInterface",
+          "LinearAlgebra",
+          "LinearAlgebraX"
+        ],
+        "requires": "preallocated workspace is usable on more than one QR factorization"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 6.995,
+      "response_sha256": "804521eacb52bd52e9953d558de90ae7f787902f987718a7f4183c37f7e5ce31",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "FastLapackInterface",
+          "uuid": "29a986be-02c6-4525-aec4-84b980013641",
+          "url": "/evidence/1930e791b694920aac14347c33146475b5b301ece978cd6b4422709dd4af2ee8",
+          "evidence": {
+            "path": "src/qr.jl",
+            "source": null,
+            "version": "2.1.1",
+            "tree": "438747a277cff4b11f93358d8376eeec8db0fed2",
+            "kind": "paragraph",
+            "evidence_role": "reuse_documented_with_supported_matrix_and_workspace_sizing",
+            "excerpt": "\"\"\"\n    geqrf!(ws, A; resize=true) -> (A, ws.\u03c4)\n\nCompute the `QR` factorization of `A`, `A = QR`, using previously allocated [`QRWs`](@ref) workspace `ws`.\n`ws.\u03c4` contains scalars which parameterize the elementary reflectors of the factorization.\n`ws.\u03c4` must have length greater than or equal to the smallest dimension of `A`.\nIf this is not the case, and `resize==true` the workspace will be automatically\nresized to the appropriate size.\n\n`A` and `ws.\u03c4` modified in-place.\n\"\"\"\ngeqrf!(ws::QRWs, A::AbstractMatrix; kwargs...)"
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "query julia package requests over time using package server logs",
+        "likely": [
+          "PkgServerLogAnalysis",
+          "PkgDownloads",
+          "JuliaPackageDownloads"
+        ],
+        "requires": "dated package server observations, not stars or unique-user claims"
+      },
+      "path": "/api/v1/search",
+      "ms": 175.269,
+      "response_sha256": "bab1c7bf95a4a8ff0cd6e504e23d4b31175b2529c8d577410fca032806b77cf3",
+      "count": 20,
+      "status": null,
+      "results": [
+        {
+          "name": "ROS",
+          "uuid": "a492bfac-16cc-4d50-a8b6-f03352b6b563",
+          "url": "/p/ros",
+          "evidence": {
+            "path": "docs/src/features.md",
+            "source": null,
+            "version": "0.2.4",
+            "tree": "b0d92e48f2e89057b06f073f009e6ef74742d4ba",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "* Automatic/Dynamic Julia msg and srv type generation\n    * Using the `@genNew` and `@updateAll` macros users can request from ROS.jl to generate Julia types for all discovered message and service types.\n    * Include generated types using the `@include` macro.\n* NodeHandles\n    * Parameters\n    * Publishers/Subscribers\n    * Service Clients/Servers\n    * Shutdown\n* Publishers and Subscribers\n    * Get topic\n    * Get number of subscribers/publishers\n    * Shutdown\n* Service Servers and Clients\n    * Get service\n    * Call services\n    * Shutdown\n* Action Servers and Clients\n    * Goals\n    * Feedback\n    * Results\n    * Status\n    * Wait\n    * Cancel\n* ROS Package\n    * rospack commands\n    * Get package path\n    * Get all packages\n* ROS Time\n    * Rate\n    * Duration\n    * Time"
+          }
+        },
+        {
+          "name": "MonsieurPapin",
+          "uuid": "5baff027-a012-423a-a97d-31610167caad",
+          "url": "/p/monsieurpapin",
+          "evidence": null
+        },
+        {
+          "name": "PatternQ",
+          "uuid": "5eda8f13-0f4b-47e9-83f5-79d78685bd9d",
+          "url": "/p/patternq",
+          "evidence": null
+        },
+        {
+          "name": "SimilaritySearchEngine",
+          "uuid": "727cb942-cf72-4dec-85ff-a934ba36de1c",
+          "url": "/p/similaritysearchengine",
+          "evidence": null
+        },
+        {
+          "name": "CITiming",
+          "uuid": "1b0d996c-9f90-477f-a1f4-861e930e5de0",
+          "url": "/p/citiming",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "query julia package requests over time using package server logs",
+        "likely": [
+          "PkgServerLogAnalysis",
+          "PkgDownloads",
+          "JuliaPackageDownloads"
+        ],
+        "requires": "dated package server observations, not stars or unique-user claims"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 163.103,
+      "response_sha256": "0b1723415c1a3835084a08a51bb6f45e8428c7e8ff186e50c243619221b80034",
+      "count": 1,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "ROS",
+          "uuid": "a492bfac-16cc-4d50-a8b6-f03352b6b563",
+          "url": "/evidence/6e2e3487fe0d8140f164200d0af696a4af3668cff553475d3d03d436d199eda1",
+          "evidence": {
+            "path": "docs/src/features.md",
+            "source": null,
+            "version": "0.2.4",
+            "tree": "b0d92e48f2e89057b06f073f009e6ef74742d4ba",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "* Automatic/Dynamic Julia msg and srv type generation\n    * Using the `@genNew` and `@updateAll` macros users can request from ROS.jl to generate Julia types for all discovered message and service types.\n    * Include generated types using the `@include` macro.\n* NodeHandles\n    * Parameters\n    * Publishers/Subscribers\n    * Service Clients/Servers\n    * Shutdown\n* Publishers and Subscribers\n    * Get topic\n    * Get number of subscribers/publishers\n    * Shutdown\n* Service Servers and Clients\n    * Get service\n    * Call services\n    * Shutdown\n* Action Servers and Clients\n    * Goals\n    * Feedback\n    * Results\n    * Status\n    * Wait\n    * Cancel\n* ROS Package\n    * rospack commands\n    * Get package path\n    * Get all packages\n* ROS Time\n    * Rate\n    * Duration\n    * Time"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "add a custom input widget to a Pluto notebook with Julia showing its initial value",
+        "likely": [
+          "AbstractPlutoDingetjes",
+          "PlutoUI",
+          "Pluto"
+        ],
+        "requires": "widget integration and supported initial value behavior in Pluto"
+      },
+      "path": "/api/v1/search",
+      "ms": 19.083,
+      "response_sha256": "6e5bd8fec8876c8d85eef5bf8adb5f2ade5f3864234422a9bf0ae38086b65cac",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "AbstractPlutoDingetjes",
+          "uuid": "6e696c72-6542-2067-7265-42206c756150",
+          "url": "/p/abstractplutodingetjes",
+          "evidence": {
+            "path": "src/Bonds.jl",
+            "source": null,
+            "version": "1.4.1",
+            "tree": "e71ee7b4aa06b045259a7d6101e1cb45ad140bce",
+            "kind": "paragraph",
+            "evidence_role": "selected_initial_bond_before_browser_submits_value",
+            "excerpt": "export initial_value, transform_value, possible_values, validate_value\nexport NotGiven, InfinitePossibilities\n\n\"\"\"\nThe initial value of a bond. In a notebook containing `@bind x my_widget`, this will be used in two cases:\n1. The value of `x` will be set to `x = AbstractPlutoDingetjes.Bonds.initial_value(my_widget)` during the `@bind` call. This initial value will be used in cells that use `x`, until the widget is rendered in the browser and the first value is received.\n2. When running a notebook file without Pluto, e.g. `shell> julia my_notebook.jl`, this value will be used for `x`.\n\nWhen not overloaded for your widget, it defaults to returning `missing`."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "positive",
+      "query": {
+        "query": "add a custom input widget to a Pluto notebook with Julia showing its initial value",
+        "likely": [
+          "AbstractPlutoDingetjes",
+          "PlutoUI",
+          "Pluto"
+        ],
+        "requires": "widget integration and supported initial value behavior in Pluto"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 6.097,
+      "response_sha256": "8aefe69478a05e2884baacc369d4f6ee737ed54dbeb9955449d488496c4d0e62",
+      "count": 1,
+      "status": "reviewed_task_evidence",
+      "results": [
+        {
+          "name": "AbstractPlutoDingetjes",
+          "uuid": "6e696c72-6542-2067-7265-42206c756150",
+          "url": "/evidence/8b9a9bb084388e1107fca89bbc4aa80eeb744dbcd8351d6bd3776c7d8cc307f7",
+          "evidence": {
+            "path": "src/Bonds.jl",
+            "source": null,
+            "version": "1.4.1",
+            "tree": "e71ee7b4aa06b045259a7d6101e1cb45ad140bce",
+            "kind": "paragraph",
+            "evidence_role": "selected_initial_bond_before_browser_submits_value",
+            "excerpt": "export initial_value, transform_value, possible_values, validate_value\nexport NotGiven, InfinitePossibilities\n\n\"\"\"\nThe initial value of a bond. In a notebook containing `@bind x my_widget`, this will be used in two cases:\n1. The value of `x` will be set to `x = AbstractPlutoDingetjes.Bonds.initial_value(my_widget)` during the `@bind` call. This initial value will be used in cells that use `x`, until the widget is rendered in the browser and the first value is received.\n2. When running a notebook file without Pluto, e.g. `shell> julia my_notebook.jl`, this value will be used for `x`.\n\nWhen not overloaded for your widget, it defaults to returning `missing`."
+          }
+        }
+      ],
+      "prespecified_name_hit": true
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "zxqp chromatic souffle pulsar package with violet quartz axle"
+      },
+      "path": "/api/v1/search",
+      "ms": 100.043,
+      "response_sha256": "8cea0afa4ae690accf4bc96c53d458dc106e4b3516f3fa37efb35e207a8fefe5",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "zxqp chromatic souffle pulsar package with violet quartz axle"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 97.584,
+      "response_sha256": "7c49899858508764ac16abcecd7922068494ec930aaf34413a39782c15357e97",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "weighted histogram that exactly recovers every original floating point sample solely from its counts"
+      },
+      "path": "/api/v1/search",
+      "ms": 13.697,
+      "response_sha256": "466e210a9277297eda2dcc72e3859f9f9d09247c1a9aa32eb53f1db3c0069cea",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "weighted histogram that exactly recovers every original floating point sample solely from its counts"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 10.333,
+      "response_sha256": "f86b6584775ef9859b5599d3363b0f2fce4ed5be9d29b8b537fcbbadb76aa995",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "read a quantum cheddar public registry from frozen magnesium pencil telemetry"
+      },
+      "path": "/api/v1/search",
+      "ms": 136.249,
+      "response_sha256": "e3f17c7f0625ef88340ba96ab28551901e99f38f0639b7dc2b8e5907475f6d3b",
+      "count": 0,
+      "status": null,
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "negative",
+      "query": {
+        "query": "read a quantum cheddar public registry from frozen magnesium pencil telemetry"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 125.83,
+      "response_sha256": "5cee8a9af4e184ab2c2ebf6d8590b84475eb501de921d6c8e4f2b21578a69276",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "FastLapackInterface.jl"
+      },
+      "path": "/api/v1/search",
+      "ms": 4.372,
+      "response_sha256": "006c4a55ccbade757cf5123874ef0cb993bf8213f09220c9176ebad9762d4903",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "FastLapackInterface",
+          "uuid": "29a986be-02c6-4525-aec4-84b980013641",
+          "url": "/p/fastlapackinterface",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "FastLapackInterface.jl"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 4.988,
+      "response_sha256": "b389afb1af661043af6a884b83b9a9cec02f7c9fdc929277c8e27b8f489e129c",
+      "count": 2,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "FastLapackInterface",
+          "uuid": "29a986be-02c6-4525-aec4-84b980013641",
+          "url": "/evidence/1bc01d9a993eb4253d7a12b3dc066c1be77164eab8d88df09a9f5f22beae60d3",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/DynareJulia/FastLapackInterface.jl/blob/c31379c06ae5638f3edbe4b43eb6b1b2430f9780/README.md#L1-L2",
+            "version": "2.1.1",
+            "tree": "438747a277cff4b11f93358d8376eeec8db0fed2",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "[![codecov](https://codecov.io/gh/dynarejulia/FastLapackInterface.jl/branch/main/graph/badge.svg?token=3VH7VTUQNR)](https://codecov.io/gh/dynarejulia/FastLapackInterface.jl)\n[![](https://img.shields.io/badge/docs-latest-blue.svg)](https://dynarejulia.github.io/FastLapackInterface.jl/dev/)"
+          }
+        },
+        {
+          "name": "FastLapackInterface",
+          "uuid": "29a986be-02c6-4525-aec4-84b980013641",
+          "url": "/evidence/8af6bd7912711b5d0d4b6a825b2ca8b0881b46c1cce56ddd785a6ec071386734",
+          "evidence": {
+            "path": "README.md",
+            "source": "https://github.com/DynareJulia/FastLapackInterface.jl/blob/c31379c06ae5638f3edbe4b43eb6b1b2430f9780/README.md#L26-L26",
+            "version": "2.1.1",
+            "tree": "438747a277cff4b11f93358d8376eeec8db0fed2",
+            "kind": "paragraph",
+            "evidence_role": "documentation",
+            "excerpt": "A similar API exists for the above decompositions. For more information and examples please see the [documentation](https://dynarejulia.github.io/FastLapackInterface.jl/dev/)."
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "MPIPreferences.jl"
+      },
+      "path": "/api/v1/search",
+      "ms": 4.913,
+      "response_sha256": "4d283d2d89c6ae56cf1451bf1b8e2d37c92762403d925746dc2c2d12d4793018",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "MPIPreferences",
+          "uuid": "3da0fdf6-3ccc-4f1b-acd9-58baa6c99267",
+          "url": "/p/mpipreferences",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "MPIPreferences.jl"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 3.607,
+      "response_sha256": "5ea4e77b5e4fb2319de7df13f6cce65bf7ed072616b7234b90c700a45f6d2ead",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "TriplotBase.jl"
+      },
+      "path": "/api/v1/search",
+      "ms": 2.822,
+      "response_sha256": "e5c6f357ffb8972f68d6f66b3404bd7cfb2cb8c0056326f39ddbf901d1fe3c88",
+      "count": 1,
+      "status": null,
+      "results": [
+        {
+          "name": "TriplotBase",
+          "uuid": "981d1d27-644d-49a2-9326-4793e63143c3",
+          "url": "/p/triplotbase",
+          "evidence": null
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "TriplotBase.jl"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 4.217,
+      "response_sha256": "c0712ebfe8d3014de11d271df364bb9c2ee41675da92fb8a548f3ec5bab849a2",
+      "count": 0,
+      "status": "no_indexed_match",
+      "results": [],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "LinearAlgebra.norm"
+      },
+      "path": "/api/v1/search",
+      "ms": 18.768,
+      "response_sha256": "5b9fef8235ebd45bc245579c0a97d90f7889d025cf20260336ff179fbb256c79",
+      "count": 16,
+      "status": null,
+      "results": [
+        {
+          "name": "LinearAlgebra",
+          "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+          "url": "/p/linearalgebra-966c3bde-44e8-464b-95bd-76933576f634",
+          "evidence": {
+            "path": null,
+            "source": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/#LinearAlgebra.norm",
+            "version": null,
+            "tree": null,
+            "kind": "official_manual",
+            "evidence_role": null,
+            "excerpt": null
+          }
+        },
+        {
+          "name": "UnitfulCoordinateSystems",
+          "uuid": "09812cc9-162f-4ef5-b000-81142b1d39ff",
+          "url": "/p/unitfulcoordinatesystems",
+          "evidence": {
+            "path": "src/UnitfulCoordinateSystems.jl",
+            "source": null,
+            "version": "0.3.4",
+            "tree": "9f7b7bca23433344162ecd5bed2e1da14cb5757d",
+            "kind": "declaration",
+            "evidence_role": "qualified_method_declaration",
+            "excerpt": "LinearAlgebra.norm(r\u0304::CoordinateCartesian)   = LinearAlgebra.norm(SVector(r\u0304.x,r\u0304.y,r\u0304.z))"
+          }
+        },
+        {
+          "name": "VectorInterface",
+          "uuid": "409d34a3-91d5-4945-b6ec-7529ddf182d8",
+          "url": "/p/vectorinterface-00807f28-5337-4394-8069-22c2a2c0f5bc",
+          "evidence": {
+            "path": "src/minimalvec.jl",
+            "source": null,
+            "version": "0.7.1",
+            "tree": "b0edd801a466aaa6d80afeb3196e9de3892a93c3",
+            "kind": "declaration",
+            "evidence_role": "qualified_method_declaration",
+            "excerpt": "LinearAlgebra.norm(x::MinimalVec) = LinearAlgebra.norm(x.vec)"
+          }
+        },
+        {
+          "name": "QuantumOptics",
+          "uuid": "6e0679c1-51ea-5a7c-ac74-d61b76210b0c",
+          "url": "/p/quantumoptics",
+          "evidence": {
+            "path": "src/semiclassical.jl",
+            "source": null,
+            "version": "1.2.10",
+            "tree": "7432aca3596a1d8ce7adc531e7573050b94f1671",
+            "kind": "declaration",
+            "evidence_role": "qualified_method_declaration",
+            "excerpt": "LinearAlgebra.norm(x::State) = LinearAlgebra.norm(x.quantum)"
+          }
+        },
+        {
+          "name": "StarAlgebras",
+          "uuid": "0c0c59c1-dc5f-42e9-9a8b-b5dc384a6cd1",
+          "url": "/p/staralgebras",
+          "evidence": {
+            "path": "src/algebra_elts.jl",
+            "source": null,
+            "version": "0.4.6",
+            "tree": "d4d5a93ddad37d86debf332ed40c30172bb99fde",
+            "kind": "declaration",
+            "evidence_role": "qualified_method_declaration",
+            "excerpt": "function LinearAlgebra.norm(a::AlgebraElement, p::Real = 2)"
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    },
+    {
+      "track": "exact",
+      "query": {
+        "query": "LinearAlgebra.norm"
+      },
+      "path": "/api/v1/evidence",
+      "ms": 6.717,
+      "response_sha256": "4737f85edb693f9bd74c247e69d07a5cefbd5b26075ad6fb7926760d89512131",
+      "count": 12,
+      "status": "indexed_matches",
+      "results": [
+        {
+          "name": "LinearAlgebra",
+          "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+          "url": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/#LinearAlgebra.norm",
+          "evidence": {
+            "path": null,
+            "source": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/#LinearAlgebra.norm",
+            "version": null,
+            "tree": null,
+            "kind": "official_manual",
+            "evidence_role": null,
+            "excerpt": null
+          }
+        },
+        {
+          "name": "BloqadeWaveforms",
+          "uuid": "bd27d05e-4ce1-5e79-84dd-c5d7d508bbe7",
+          "url": "/evidence/27b19cbf4be127dc4b004f53c95bc11fde855f8e40462b64150ea0de4260066c",
+          "evidence": {
+            "path": "src/waveform.jl",
+            "source": null,
+            "version": "0.2.2",
+            "tree": "34fa06bd936d2ebcf0570d758c229fb1f6d98e07",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    LinearAlgebra.norm(x::Waveform;p::Real=1)\n\nDefines the norm function on [`Waveform`](@ref) type.\n\"\"\""
+          }
+        },
+        {
+          "name": "TensorTrains",
+          "uuid": "89893e69-996d-40b1-ba32-8ff5f34c0dd5",
+          "url": "/evidence/ec0e4637d94c223769da84ef761215fd55a2f493813f307529d1437808d588b9",
+          "evidence": {
+            "path": "src/abstract_tensor_train.jl",
+            "source": null,
+            "version": "0.14.0",
+            "tree": "6b35dd01bd0e2176c6f86152558f2f593940971e",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    LinearAlgebra.norm(A::AbstractTensorTrain)\n\nCompute the 2-norm (Frobenius norm) of tensor train `A`\n\n```math\n\\lVert A\\rVert_2 = \\sqrt{\\sum_{x^1,x^2,\\ldots,x^L}\\left[A^1(x^1)A^2(x^2)\\cdots A^L(x^L)\\right]^2} = \\sqrt{A\\cdot A}\n```\n\"\"\""
+          }
+        },
+        {
+          "name": "SDPLRPlus",
+          "uuid": "9040bce9-cc75-4a86-9224-0257f72befc6",
+          "url": "/evidence/3eb4f1c8559b50a98982decc50b36a20de796280a0198bde8bb423191d1ddc82",
+          "evidence": {
+            "path": "src/structs.jl",
+            "source": null,
+            "version": "0.2.0",
+            "tree": "ce2272b97b2b499602a444f46e51abc46a9c90d0",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "    norm(A, p)\n\nCompute the `p`-norm of a symmetric low-rank matrix `A` of the form `BDB\u1d40`.\nCurrently support `p` \u2208 [2, Inf]. \n\"\"\""
+          }
+        },
+        {
+          "name": "FactoredMatrices",
+          "uuid": "aa288701-83bc-4fd3-aba5-ac3dd7693cd5",
+          "url": "/evidence/4e59a25064e6060a1657155a3a9892f442e6c2f817d498e4bd891b2ddf7fb2a2",
+          "evidence": {
+            "path": "src/factoredmatrix.jl",
+            "source": null,
+            "version": "1.0.0",
+            "tree": "2145ad19b130dcad84e05ba0a72b1b22517d383a",
+            "kind": "paragraph",
+            "evidence_role": "api_documentation",
+            "excerpt": "The Gram closed form `\u2016u * v'\u2016\u00b2 = sum((u'u) .* conj(v'v))` is used when its sum incurs\nno significant cancellation \u2014 which a guard verifies against the sum of the absolute\nvalues of its terms \u2014 and no underflow, which inversely scaled factors can cause even\nwhen the represented matrix is far from zero. Otherwise \u2014 when the represented matrix\nis much smaller than its factors (e.g. `A - B` of two nearly-equal matrices) \u2014 the norm\nis evaluated by unitary invariance as `\u2016R_u * R_v'\u2016` with `R_u`, `R_v` the triangular\nQR factors, which neither cancels catastrophically nor underflows; this fallback is\nwhat makes [`isapprox`](@ref) reliable.\n\"\"\""
+          }
+        }
+      ],
+      "prespecified_name_hit": false
+    }
+  ]
+}

@@ -56,7 +56,7 @@ class ApplicationController < ActionController::Base
       runtime = RuntimeManual.lookup(cur_search)
       @runtime_manual_match = runtime if runtime && runtime_manual_in_scope?
       @search_comparison = TaskComparison.for_search(cur_search, package_scope) unless params[:depth] == "shallow"
-      package_scope = if runtime && RuntimeManual.qualified?(cur_search)
+      package_scope = if runtime && (RuntimeManual.qualified?(cur_search) || runtime["finding"])
         package_scope.none
       else
         search_packages(package_scope, unfiltered, cur_search, sorted: sort.present?)
@@ -132,7 +132,10 @@ class ApplicationController < ActionController::Base
       end
     end
 
-    PackageSearch.call(scope, query, shallow: params[:depth] == "shallow", sorted: sorted, runtime: @package_julia_version)
+    filtered = params.values_at(:registered, :registration, :topic, :build, :julia_version,
+                                :depender, :dependee, :min_stars, :since).any?(&:present?)
+    PackageSearch.call(scope, query, shallow: params[:depth] == "shallow", sorted: sorted,
+                       runtime: @package_julia_version, filtered: filtered)
   end
 
   def release_link(package, registry, version, tree)
