@@ -6,28 +6,23 @@ class PackagesController < ApplicationController
   # GET /packages
   # GET /packages.json
   def index
-    if params[:depender].present?
-      package_scope = Package.find_permalink!(params[:depender]).depending
-    elsif params[:dependee].present?
-      package_scope = Package.find_permalink!(params[:dependee]).dependents
-    else
-      package_scope = Package
-      if package_query.blank? && package_navigation_params.except("sort", "order", "view").empty?
-        package_scope = package_scope.where.not(uuid: Package::JULIA_RUNTIME_UUID).or(Package.where(uuid: nil))
-      end
+    package_scope = package_dependency_scope
+    if params[:depender].blank? && params[:dependee].blank? && package_query.blank? &&
+       package_navigation_params.except("sort", "order", "view").empty?
+      package_scope = package_scope.where.not(uuid: Package::JULIA_RUNTIME_UUID).or(Package.where(uuid: nil))
     end
 
-    set_packages package_scope
+    query = package_query
+    @discovery_search = query.present? && (request.format.html? || request.format.js?) &&
+      !params[:depth].in?(%w[shallow deep]) && params[:topic].blank? && params[:julia_version].blank? &&
+      !PackageDiscovery.evidence_query?(query)
+    set_packages package_scope, discovery: @discovery_search
 
     history_filters = package_navigation_params.except("search", "s", "depth", "view", "sort", "order", "registration")
     if request.format.html? && history_filters.empty? && registration_filter.in?([nil, "legacy"]) && browse_page == 1
       @legacy_matches = LegacyRegistry.lookup(package_query).reject { |entry| entry["native_slug"] }
     end
-    is_single_search = !request.format.json?
-    is_single_search &&= @packages.length == 1
-    is_single_search &&= ["UUID match", "Exact name", "Package permalink"].include?(@packages.first.try(:search_reason))
 
-    redirect_to @packages.first if is_single_search && @legacy_matches.blank?
   end
 
   # GET /packages/1
@@ -38,8 +33,15 @@ class PackagesController < ApplicationController
                   status: :moved_permanently
     elsif !request.format.json?
       @package_feeds = PackageFeeds.read(catalog_receipt["catalog_sha256"], @package.uuid) if request.format.html?
+      if @package.uuid && !@package.registered? && @package.catalog_metadata.dig("readme", "revision")
+        @publisher_readme_browsable, @publisher_readme_searchable =
+          EvidencePassage.publisher_readmes(Package.where(id: @package.id))
+            .where(evidence_passages: { package_uuid: @package.uuid })
+            .pick(Arel.sql("COUNT(*) > 0"), Arel.sql("BOOL_OR(#{EvidencePassage::PUBLISHER_README_SEARCHABLE})"))
+      end
       migrations = @package.catalog_metadata.fetch("source_history", []).select { |entry| entry["kind"] == "publisher_package_migration" }
       @related_packages = Package.where(uuid: migrations.pluck("related_uuid")).index_by(&:uuid) if migrations.any?
+      @archive_declared_package = @package.catalog_package_declared_by_archive(@package.selected_release_identity_conflict)
     end
   end
 

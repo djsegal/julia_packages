@@ -1,0 +1,68 @@
+{
+  "services": {
+    "preview": [
+      "state = running",
+      "runs = 140",
+      "last exit code = 241",
+      "state = active",
+      "state = active",
+      "job state = running"
+    ],
+    "discovery": [
+      "state = running",
+      "runs = 39",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 3600 seconds",
+      "job state = running"
+    ],
+    "mirror": [
+      "state = not running",
+      "runs = 201",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "unregistered-mirror": [
+      "state = not running",
+      "runs = 175",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "build-census": [
+      "state = not running",
+      "runs = 299",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "build-census-general": [
+      "state = running",
+      "runs = 102",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = running"
+    ],
+    "catalog-refresh": [
+      "state = running",
+      "runs = 42",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 3600 seconds",
+      "job state = running"
+    ]
+  },
+  "sandia_free_bytes": 260309704704,
+  "julia_processes": 0
+}

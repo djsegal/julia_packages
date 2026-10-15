@@ -1,0 +1,273 @@
+{
+  "catalog": "e340057c5318bfbe4b72aa4cc3b53ad963386108c4667bb5c1c2b2ff50219747",
+  "fixture_sha256": "414090648bb4a2fb449e333e37afd317b7c93c61dac653d1be33d5c27306421a",
+  "corpus_sha256": "940065b84eea71c22aa421db282a4a1ae1c5715f9dd448502f8125287c980cc1",
+  "passages": 210984,
+  "packages": 6331,
+  "build_seconds": 2.4775156670075376,
+  "hits": {
+    "native_package_hit": 0,
+    "native_locator_hit": 0,
+    "candidate_package_hit": 0,
+    "candidate_locator_hit": 0,
+    "name_upper_bound": 6
+  },
+  "positive": 6,
+  "unsupported": 3,
+  "unsupported_top_five": [
+    {
+      "native_packages": 0,
+      "native_evidence": 0,
+      "candidate": 0
+    },
+    {
+      "native_packages": 0,
+      "native_evidence": 0,
+      "candidate": 0
+    },
+    {
+      "native_packages": 0,
+      "native_evidence": 0,
+      "candidate": 0
+    }
+  ],
+  "median_ms": [
+    61.472,
+    27.036,
+    3.949
+  ],
+  "rows": [
+    {
+      "query": "Generate lexical tokens and a parse tree from a BNF grammar while allowing nested comments.",
+      "expected": "83ef0002-5b9e-11e9-219b-65bac3c6d69c",
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        58.498,
+        31.837,
+        6.72
+      ],
+      "name_upper_bound": true,
+      "name_ms": 16.44
+    },
+    {
+      "query": "Turn quantum circuit text from version 2 of the assembly language into a syntax tree.",
+      "expected": "a8821629-a4c0-4df7-9e00-12969ff383a7",
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        70.293,
+        24.223,
+        2.297
+      ],
+      "name_upper_bound": true,
+      "name_ms": 10.641,
+      "api_identity_upper_bound": true,
+      "api_ms": 15.547
+    },
+    {
+      "query": "Find only a few generalized eigenvalues near a complex target and constrain the inner GMRES iterations.",
+      "expected": "11c68b98-9c9b-11e8-267b-bbb95576cead",
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        226.022,
+        386.027,
+        3.949
+      ],
+      "name_upper_bound": true,
+      "name_ms": 13.159,
+      "api_identity_upper_bound": true,
+      "api_ms": 15.039
+    },
+    {
+      "query": "Contract an infinite two-dimensional projected entangled pair state with the corner transfer matrix method and fermionic tensor support.",
+      "expected": "52969e89-939e-4361-9b68-9bc7cde4bdeb",
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        61.472,
+        31.288,
+        5.705
+      ],
+      "name_upper_bound": true,
+      "name_ms": 16.402
+    },
+    {
+      "query": "Use a Julia interior point linear optimizer in a direct JuMP model without the modeling cache.",
+      "expected": "6dd1b50a-3aae-11e9-10b5-ef983d2400fa",
+      "native_packages": [
+        "d6936b32-5725-4fc7-a7f0-c49c9e481b84",
+        "6c18d9e4-3017-4cc6-8f05-9e4aefa327ea",
+        "6f8d3dbf-3ef5-4e1c-bc88-94a196f4b194",
+        "f9c4e8d0-0a5b-4e3a-9d2f-3b7e1c4a6f81",
+        "3f8a1c62-5d4b-4e7a-9c31-6b0d2e4f8a15"
+      ],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        64.42,
+        27.036,
+        12.89
+      ],
+      "name_upper_bound": true,
+      "name_ms": 32.713,
+      "api_identity_upper_bound": true,
+      "api_ms": 20.755
+    },
+    {
+      "query": "Instantiate an existing Lorenz system with a supplied initial state and find its matching Jacobian helper for a classroom demonstration.",
+      "expected": "31e2f376-db9e-427a-b76e-a14f56347a14",
+      "native_packages": [
+        "c29ec348-61ec-40c8-8164-b8c60e9d9f3d",
+        "89968063-813d-4860-bc5c-8f3bf1ba74c5",
+        "1a970f40-4406-51c9-a967-cb3143c111e8",
+        "803aa692-84f0-5eed-9cc1-fbb46710dded",
+        "1746e360-1058-44a5-9855-ddd460437d0c"
+      ],
+      "native_evidence": [
+        {
+          "uuid": "c29ec348-61ec-40c8-8164-b8c60e9d9f3d",
+          "tree": "d29ce82ed1d4c37135095e1a4d799c93d7be2361",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.6.2",
+          "name": "AbstractDifferentiation",
+          "path": "docs/src/implementer_guide.md",
+          "blob": "4a14e43e1b00a347cecf8504d617b31ad14e2594",
+          "first_line": 28,
+          "last_line": 41
+        },
+        {
+          "uuid": "89968063-813d-4860-bc5c-8f3bf1ba74c5",
+          "tree": "3d7a43dd9432332c97d2064783b6808b9c2cee02",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.0.2",
+          "name": "NormalSplines",
+          "path": "src/NormalSplines.jl",
+          "blob": "b93f85a8d883662375d60de935f422c360414f12",
+          "first_line": 60,
+          "last_line": 68
+        },
+        {
+          "uuid": "1a970f40-4406-51c9-a967-cb3143c111e8",
+          "tree": "31d1e09b0cfeaaf00a081184f0e7661be8a84761",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.1",
+          "name": "ParallelMCMC",
+          "path": "docs/src/10-getting-started.md",
+          "blob": "d520225f9a1905739ff905e1b1786c79d1e074c0",
+          "first_line": 127,
+          "last_line": 130
+        },
+        {
+          "uuid": "803aa692-84f0-5eed-9cc1-fbb46710dded",
+          "tree": "6c1feeafe75f76983c6f06f4807a8baa3913ffcc",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "RiemannTheta",
+          "path": "src/finite_sum.jl",
+          "blob": "2c64a46ff58aacf345c8f5fa9984ca6f17301583",
+          "first_line": 42,
+          "last_line": 61
+        },
+        {
+          "uuid": "1746e360-1058-44a5-9855-ddd460437d0c",
+          "tree": "a7440037f396ae94aa09f843e6b066284c28b91f",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.0.9",
+          "name": "FdeSolver",
+          "path": "src/dummy_fun.jl",
+          "blob": "f114549c51761f241f7185a0f2466d6c9c6f6a50",
+          "first_line": 11,
+          "last_line": 20
+        }
+      ],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        2361.837,
+        1753.437,
+        9.328
+      ],
+      "name_upper_bound": true,
+      "name_ms": 8.774,
+      "api_identity_upper_bound": true,
+      "api_ms": 11.926
+    },
+    {
+      "query": "Recover exactly discarded quantum circuit syntax comments from the parsed quantum assembly syntax tree when input bytes are unavailable.",
+      "expected": null,
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        42.402,
+        26.734,
+        3.436
+      ]
+    },
+    {
+      "query": "Certify identical sparse complex eigenvalues across all processors even if the solver was never run there.",
+      "expected": null,
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        52.618,
+        24.612,
+        3.068
+      ]
+    },
+    {
+      "query": "Translate nested BNF comments into an irreversible proof that a fermionic boundary state is unique.",
+      "expected": null,
+      "native_packages": [],
+      "native_evidence": [],
+      "candidate": [],
+      "native_package_hit": false,
+      "native_locator_hit": false,
+      "candidate_package_hit": false,
+      "candidate_locator_hit": false,
+      "timings_ms": [
+        41.528,
+        24.293,
+        1.954
+      ]
+    }
+  ]
+}

@@ -1,0 +1,634 @@
+{
+  "catalog": "dd2ff78ef61abe6ac63bd6cff3b3d83f766a5dcd458aeb500772a05871fff66d",
+  "init_ms": 4062.377,
+  "index_bytes": 1134137472,
+  "gate_metadata_bytes": 4430224,
+  "max_rss_bytes": 1215299584,
+  "indexed_passages": 553778,
+  "exact_selected_passages": 536540,
+  "exact_selected_packages": 8721,
+  "rows": [
+    {
+      "query": "Turn a vector of bytes in little-endian Unicode text encoding into Julia text",
+      "expected": {
+        "blob": "94385717a1b91964a68696b0a5f42fcdc24806f9",
+        "name": "StringEncodings",
+        "path": "README.md",
+        "commit": "dfd683d260e67d99580df0fd10df12340527e1f7",
+        "sha256": "74ca50bac8e3b63ad60e0cdfde8b39606436853fe38bc41dcde1f18841e58a5d",
+        "source": "https://github.com/JuliaStrings/StringEncodings.jl/blob/dfd683d260e67d99580df0fd10df12340527e1f7/README.md#L22-L28",
+        "version": "0.3.7",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 28,
+        "first_line": 22,
+        "uuid": "69024149-9ee7-55f6-a4c4-859efe599b68",
+        "tree": "b765e46ba27ecf6b44faf70df40c57aa3a547dcb",
+        "excerpt": " 0x66\n 0x00\n 0xe9\n 0x00\n\njulia> decode(ans, \"UTF-16\")\n\"café\"",
+        "id": "cb0e923f9bcb86ef08a581dc6171c8397780b5eb68004ebceb72730110d251d1"
+      },
+      "marker": "decode(",
+      "dense": {
+        "package_rank": 1,
+        "file_rank": 1,
+        "overlap_rank": 4,
+        "results": 1964,
+        "first": {
+          "blob": "94385717a1b91964a68696b0a5f42fcdc24806f9",
+          "name": "StringEncodings",
+          "path": "README.md",
+          "commit": "dfd683d260e67d99580df0fd10df12340527e1f7",
+          "sha256": "5b6d30312e970fa8e7978f2d8608f1a3f63573cb6a8c83ba5514cb91b46ddafe",
+          "source": "https://github.com/JuliaStrings/StringEncodings.jl/blob/dfd683d260e67d99580df0fd10df12340527e1f7/README.md#L113-L125",
+          "version": "0.3.7",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 125,
+          "first_line": 113,
+          "uuid": "69024149-9ee7-55f6-a4c4-859efe599b68",
+          "tree": "b765e46ba27ecf6b44faf70df40c57aa3a547dcb",
+          "excerpt": "\nWhen performing more complex operations on an encoded text file, it will often be easier to specify the encoding only once when opening it. The resulting I/O stream can then be passed to functions that are unaware of encodings (i.e. that assume UTF-8 text):\n```julia\njulia> io = open(path, enc\"UTF-16\");\n\njulia> read(io, String)\n\"café\\nnoël\"\n```\n\nIn particular, this method allows reading encoded comma-separated values (CSV) and other character-delimited text files:\n```julia\njulia> using DelimitedFiles\n",
+          "id": "c10d976afd2cd87f3e2645291bf3722a42cccc73af1aa6256472aeb4385f9d2d",
+          "score": 0.6243133544921875
+        },
+        "gate": false,
+        "cold_ms": 6699.666,
+        "warm_median_ms": 32.397
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 194.273,
+          "warm_median_ms": 141.895
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 145.481,
+          "warm_median_ms": 131.793
+        }
+      },
+      "controls": {
+        "package_name": true,
+        "qualified_api": true
+      },
+      "index_coverage": {
+        "package": 44,
+        "file": 37,
+        "overlap": 3
+      }
+    },
+    {
+      "query": "Keep downloaded resources in a directory allocated to my package when it initializes",
+      "expected": {
+        "blob": "ee8b1f5661df6067ee049a5e35cf2669fa459358",
+        "name": "Scratch",
+        "path": "README.md",
+        "commit": "ed2538678f2d6ba1f8499189f4df90a2f41f3ecb",
+        "sha256": "b122f9c76b65179c3fdf7bd553cd958e3e9210d78e66126d30593ceb914a4df2",
+        "source": "https://github.com/JuliaPackaging/Scratch.jl/blob/ed2538678f2d6ba1f8499189f4df90a2f41f3ecb/README.md#L52-L54",
+        "version": "1.3.0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 54,
+        "first_line": 52,
+        "uuid": "6c6a2e73-6563-6170-7368-637461726353",
+        "tree": "9b81b8393e50b7d4e6d0a9f14e192294d3b7c109",
+        "excerpt": "function __init__()\n    global download_cache = get_scratch!(@__MODULE__, \"downloaded_files\")\nend",
+        "id": "e5800632a05359b3a27acd197aa0a5194c60be6d827352131f8bed4cbaadc898"
+      },
+      "marker": "get_scratch!(",
+      "dense": {
+        "package_rank": 197,
+        "file_rank": 321,
+        "overlap_rank": 514,
+        "results": 1968,
+        "first": {
+          "blob": "ab2a03d4fd7b595a136cbe746a5dc46f48dba1a7",
+          "name": "ProblemReductions",
+          "path": "docs/src/devnote.md",
+          "commit": "8b29f551b6aa1ec5ce674b53d785c19d02796ec8",
+          "sha256": "b0dc868269ea8d44853c6c75faad12dc22593275ab02de1dc02ecd67c86c5154",
+          "source": "https://github.com/GiggleLiu/ProblemReductions.jl/blob/8b29f551b6aa1ec5ce674b53d785c19d02796ec8/docs/src/devnote.md#L5-L5",
+          "version": "0.3.5",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 5,
+          "first_line": 5,
+          "uuid": "899c297d-f7d2-4ebf-8815-a35996def416",
+          "tree": "cb8f382cdcbeb957bce9be3c6ad2984c89ed1d53",
+          "excerpt": "To initialize the package environment, open a terminal and run the following command in the package directory:",
+          "id": "96275c3495463fd093ab5ba8a44e1cc097d4462beda8c657c34e47c1159af3ab",
+          "score": 0.5868407487869263
+        },
+        "gate": false,
+        "cold_ms": 34.339,
+        "warm_median_ms": 32.949
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 109.926,
+          "warm_median_ms": 84.084
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 75.732,
+          "warm_median_ms": 75.396
+        }
+      },
+      "controls": {
+        "package_name": true,
+        "qualified_api": true
+      },
+      "index_coverage": {
+        "package": 38,
+        "file": 30,
+        "overlap": 1
+      }
+    },
+    {
+      "query": "Add an entry to an archive and choose whether it is compressed or stored as-is",
+      "expected": {
+        "blob": "a4b93d3a5c1d7d591945bc136b4effc95cdddd8e",
+        "name": "ZipFile",
+        "path": "src/ZipFile.jl",
+        "commit": "6aa7c454b3efea5c5f2e7daf3c46120a9c52a3a3",
+        "sha256": "f47b507f965445cb65e8159fe23f9d0be42da2848f03c0798a236fa5e74c7927",
+        "source": "https://github.com/fhs/ZipFile.jl/blob/6aa7c454b3efea5c5f2e7daf3c46120a9c52a3a3/src/ZipFile.jl#L596-L605",
+        "version": "0.10.1",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 605,
+        "first_line": 596,
+        "uuid": "a5390f91-8eb1-5f08-bee0-b1d1ffed6cea",
+        "tree": "f492b7fe1698e623024e873244f10d89c95c340a",
+        "excerpt": "    addfile(w::Writer, name::AbstractString; method::Integer=Store, mtime::Float64=-1.0)\n\nAdd a new file named name into the ZIP file writer w, and return the\nWritableFile for the new file. We don't allow concurrrent writes,\nthus the file previously added using this function will be closed.\n\nMethod specifies the compression method that will be used (Store for\nuncompressed or Deflate for compressed).\n\nMtime is the modification time of the file.",
+        "id": "271cf0567579200bdd0425196dd6a4fc5aef77232e5a9aadbbcf9cbaff4915f8"
+      },
+      "marker": "Deflate",
+      "dense": {
+        "package_rank": 43,
+        "file_rank": 64,
+        "overlap_rank": 64,
+        "results": 1964,
+        "first": {
+          "blob": "a58fb590b066c91dbdc721837c5371908bf2cf44",
+          "name": "FITSIO",
+          "path": "docs/src/index.md",
+          "commit": "9d86a2064e14d75315675bb434f5b1dccfa8c5af",
+          "sha256": "61ef224ada08bb65620d8fa7a17445a7c0fcab597ebaa1ab65c9835d708483ee",
+          "source": "https://github.com/JuliaAstro/FITSIO.jl/blob/9d86a2064e14d75315675bb434f5b1dccfa8c5af/docs/src/index.md#L193-L194",
+          "version": "0.17.5",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 194,
+          "first_line": 193,
+          "uuid": "525bcba6-941b-5504-bd06-fd0dc1a4d2eb",
+          "tree": "f57de3f533590c785210893030736dc11c4a4afb",
+          "excerpt": "!!! tip \"Compressed storage\"\n    Setting the file extension to `.gz` will automatically use GZIP compression and save on storage space.",
+          "id": "f009087c51ff74e0f00f24ddc19ed39d86a2ce3e67a16a37d506fe0f8e134e66",
+          "score": 0.5059753656387329
+        },
+        "gate": false,
+        "cold_ms": 32.432,
+        "warm_median_ms": 31.31
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 103.051,
+          "warm_median_ms": 79.079
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 66.244,
+          "warm_median_ms": 68.05
+        }
+      },
+      "controls": {
+        "package_name": true,
+        "qualified_api": true
+      },
+      "index_coverage": {
+        "package": 7,
+        "file": 3,
+        "overlap": 1
+      }
+    },
+    {
+      "query": "Give the components of a multivariate numerical integral different weights when checking error",
+      "expected": {
+        "blob": "84a69333ec1da77e35e0884f55f5e543767b72c2",
+        "name": "HCubature",
+        "path": "README.md",
+        "commit": "6c46a3413244ff38cc710f72e3b7811f3d4a5dcc",
+        "sha256": "e67c3303d2594508bd2e17da1cef9e3204e73e2084696cd129dd6d13c73b7ce6",
+        "source": "https://github.com/JuliaMath/HCubature.jl/blob/6c46a3413244ff38cc710f72e3b7811f3d4a5dcc/README.md#L73-L78",
+        "version": "1.8.0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 78,
+        "first_line": 73,
+        "uuid": "19dc6840-f33b-545b-b366-655c7e3ffd49",
+        "tree": "8ee627fb73ecba0b5254158b04d4745611b404a1",
+        "excerpt": "The error is estimated by `norm(I - I′)`, where `I′` is an alternative\nestimated integral (via an \"embedded\" lower-order cubature rule.)\nBy default, the `norm` function used (for both this and the convergence\ntest above) is `norm`, but you can pass an alternative norm by\nthe `norm` keyword argument.  (This is especially useful when `f`\nreturns a vector of integrands with different scalings.)",
+        "id": "e475b05cdebd972afdedb84fa2a83095df1d532c56b6c5cd882ef71e2251a385"
+      },
+      "marker": "alternative norm",
+      "dense": {
+        "package_rank": null,
+        "file_rank": null,
+        "overlap_rank": null,
+        "results": 1939,
+        "first": {
+          "blob": "0808e51e16cd63d557c67c39397ee5679e499d08",
+          "name": "Integrals",
+          "path": "docs/src/tutorials/caching_interface.md",
+          "commit": null,
+          "sha256": "b1a108be6ca3f26be1557e786bb1de638ad466a9cbdd3ccdd80d600eee60900d",
+          "source": "https://storage.julialang.net/package/de52edbc-65ea-441a-8357-d3a637375a31/a73a6964aa2199ebe82a137374703cd08e30713b",
+          "version": "5.6.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 57,
+          "first_line": 56,
+          "uuid": "de52edbc-65ea-441a-8357-d3a637375a31",
+          "tree": "a73a6964aa2199ebe82a137374703cd08e30713b",
+          "excerpt": "For sampled integral problems, it is possible to cache the weights and reuse\nthem for multiple data sets.",
+          "id": "acdfcb7503048c3fd976cb122a022afbccbc0d8cc8ed9469f866ad6b1a09cc52",
+          "score": 0.5498031377792358
+        },
+        "gate": false,
+        "cold_ms": 31.892,
+        "warm_median_ms": 32.109
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 1,
+          "first": {
+            "uuid": "21a61adf-8fd0-460c-bc66-bc755f1995f4",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.2.0",
+            "tree": "4ff2cc36943bc1d35cfa8240c7a374f0fb2b9c16",
+            "name": "HyperPrecision"
+          },
+          "cold_ms": 174.187,
+          "warm_median_ms": 146.646
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 132.582,
+          "warm_median_ms": 170.909
+        }
+      },
+      "controls": {
+        "package_name": true,
+        "qualified_api": false
+      },
+      "index_coverage": {
+        "package": 24,
+        "file": 20,
+        "overlap": 1
+      }
+    },
+    {
+      "query": "Write terminal output with a custom hex foreground color and styles using a string literal",
+      "expected": {
+        "blob": "eb4bea3c9fbc2c83d0dc0431210ccddb35704db3",
+        "name": "Crayons",
+        "path": "README.md",
+        "commit": null,
+        "sha256": "2f2f5b815e6725b7a0d9592553c0ce9e9e18e1b69b6ff1e92635a8e677b6cc7f",
+        "source": "https://storage.julialang.net/package/a8cc5b0e-0ffa-5ad4-8c14-923d3ee1735f/54b76cbb40d9a0f5368c880725b2f141da77c94f",
+        "version": "4.2.0",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 88,
+        "first_line": 82,
+        "uuid": "a8cc5b0e-0ffa-5ad4-8c14-923d3ee1735f",
+        "tree": "54b76cbb40d9a0f5368c880725b2f141da77c94f",
+        "excerpt": "`Crayon`s can also be created in a terser way using the [string macro](https://docs.julialang.org/en/stable/manual/metaprogramming/#Non-Standard-String-Literals-1) `crayon`.\nThese are written using `crayon\"[[fg:]<col>] [bg:<col>] ([[!]<style>] ...)\"` where:\n* text inside a square bracket is optional\n* `<col>` is a color given as a hexadecimal number, `(r,g,b)` tuple (no spaces), a number 0-255, or one of the 16 named colors.\n* `<style>` is one of the styles.\n* `!` means that the style is explicitly disabled.\n* `(<style> ...)` means a repeated number of styles, separated by spaces.",
+        "id": "a396daba0fdc9e3961d11e0b197221eaee75302142a47921adea3983c902a3e8"
+      },
+      "marker": "hexadecimal",
+      "dense": {
+        "package_rank": 7,
+        "file_rank": 11,
+        "overlap_rank": 164,
+        "results": 1958,
+        "first": {
+          "blob": "59c8cf14d209fd79983b667f6843091f6029c90b",
+          "name": "WriteDocx",
+          "path": "src/WriteDocx.jl",
+          "commit": "33a6a0021d0e950856c02fc1c99531f19c2e3b8b",
+          "sha256": "3f04ff04a8c053dab7728fcc9a5c4a66fb4759b6123f0db23f8e24d6a7608f5b",
+          "source": "https://github.com/PumasAI/WriteDocx.jl/blob/33a6a0021d0e950856c02fc1c99531f19c2e3b8b/src/WriteDocx.jl#L302-L305",
+          "version": "1.4.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 305,
+          "first_line": 302,
+          "uuid": "d049ceea-54ee-41d7-a26f-ba29db3b6599",
+          "tree": "e929caf50e35d19b417521580277e8a434873c03",
+          "excerpt": "    HexColor(s::String)\n\nA color in hexadecimal RGB format, for example \"FF0000\" for red or\n\"333333\" for a dark gray.",
+          "id": "134f2381ee1222e72893bea2d3bfb5a4345491bcc987f4cfe9ef46203f244306",
+          "score": 0.5782901644706726
+        },
+        "gate": false,
+        "cold_ms": 35.31,
+        "warm_median_ms": 38.524
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 91.484,
+          "warm_median_ms": 39.73
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 23.644,
+          "warm_median_ms": 25.162
+        }
+      },
+      "controls": {
+        "package_name": true,
+        "qualified_api": true
+      },
+      "index_coverage": {
+        "package": 44,
+        "file": 44,
+        "overlap": 1
+      }
+    },
+    {
+      "query": "Limit memory when approximating a sparse symmetric matrix factorization by discarding small entries",
+      "expected": {
+        "blob": "d04f10494cccd65a115b832f3250e870df973776",
+        "name": "LimitedLDLFactorizations",
+        "path": "README.md",
+        "commit": "a52093d847d3fccf2e1718464e7e7a8d8eeb57ac",
+        "sha256": "42f2c08dee9885c8228c60da701f40f19c3d90fcdbaccaa8aac0463230851bf3",
+        "source": "https://github.com/JuliaSmoothOptimizers/LimitedLDLFactorizations.jl/blob/a52093d847d3fccf2e1718464e7e7a8d8eeb57ac/README.md#L38-L41",
+        "version": "0.5.2",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 41,
+        "first_line": 38,
+        "uuid": "f5a24dde-3ab7-510b-b81b-6a72c6098d3b",
+        "tree": "0a79513936f19e9829c15f6c5ff68e571a4b1ba1",
+        "excerpt": "Optionally, supply\n* a memory parameter to allow more fill in the L factor;\n* a drop tolerance to discard small elements in the L factor;\n* an initial shift to speed up the process in case the factorization does not exist without shift.",
+        "id": "9658f2f48f797b58fb5849e086c9c7d06b2cbfb6d6f84f608b1ba7f8c90d1902"
+      },
+      "marker": "drop tolerance",
+      "dense": {
+        "package_rank": 4,
+        "file_rank": 7,
+        "overlap_rank": 121,
+        "results": 1938,
+        "first": {
+          "blob": "6f8357a96d25ae1d9a433df6f86c679afec6cb70",
+          "name": "CUDSS",
+          "path": "docs/src/cudss.md",
+          "commit": "3ae4739376b655ba6aadca4079b9d628324c8caf",
+          "sha256": "5b20d1ab332db668d64cf23329475b70ef62d1d1680209500de9b7289b14ebdc",
+          "source": "https://github.com/exanauts/CUDSS.jl/blob/3ae4739376b655ba6aadca4079b9d628324c8caf/docs/src/cudss.md#L1-L1",
+          "version": "1.0.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 1,
+          "first_line": 1,
+          "uuid": "45b445bb-4962-46a0-9369-b4df9d0f772e",
+          "tree": "c725884bb41f184cb7038951b47364312c11e92a",
+          "excerpt": "Factorization of a single sparse matrix",
+          "id": "fd2c0db911ac64fe4547f98862b1d02cffee2062bc7c19f3aedbe3aed90c2b87",
+          "score": 0.5704123973846436
+        },
+        "gate": false,
+        "cold_ms": 37.388,
+        "warm_median_ms": 35.426
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 92.783,
+          "warm_median_ms": 36.859
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 22.944,
+          "warm_median_ms": 23.415
+        }
+      },
+      "controls": {
+        "package_name": true,
+        "qualified_api": true
+      },
+      "index_coverage": {
+        "package": 20,
+        "file": 14,
+        "overlap": 1
+      }
+    },
+    {
+      "query": "Restore omitted information from a lossy numerical factorization with perfect accuracy",
+      "expected": null,
+      "marker": null,
+      "dense": {
+        "package_rank": null,
+        "file_rank": null,
+        "overlap_rank": null,
+        "results": 1961,
+        "first": {
+          "blob": "aabd8259b36772a266d4175367983ac853285962",
+          "name": "Sparspak",
+          "path": "src/SparseMethod/SpkSparseSolver.jl",
+          "commit": null,
+          "sha256": "64375651c028db19a3272ed5125ca0f39941e5f43d8477ab0e774e09577dcb33",
+          "source": "https://storage.julialang.net/package/e56a9233-b9d6-4f03-8d0f-1825330902ac/c942cb0b0e929a28eb6fedd5a3cbfb4440633d53",
+          "version": "0.3.15",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 208,
+          "first_line": 203,
+          "source_scope": "verified_public_archive",
+          "uuid": "e56a9233-b9d6-4f03-8d0f-1825330902ac",
+          "tree": "c942cb0b0e929a28eb6fedd5a3cbfb4440633d53",
+          "excerpt": "    factor!(s::SparseSolver{IT}) where {IT}\n\nNumerical factorization of the coefficient matrix.\n\nNumerical factorization invalidates the triangular solve.\n\"\"\"",
+          "id": "7093dc3f7401c1df4fb1bc4ad9bfb92481397ab9120524027846e5cd99c9e2bc",
+          "score": 0.44179338216781616
+        },
+        "gate": false,
+        "cold_ms": 36.55,
+        "warm_median_ms": 35.646
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 111.892,
+          "warm_median_ms": 105.127
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 91.097,
+          "warm_median_ms": 92.121
+        }
+      },
+      "controls": {},
+      "index_coverage": {}
+    },
+    {
+      "query": "Guarantee that a terminal shows the exact chosen physical color on uncalibrated displays",
+      "expected": null,
+      "marker": null,
+      "dense": {
+        "package_rank": null,
+        "file_rank": null,
+        "overlap_rank": null,
+        "results": 1982,
+        "first": {
+          "blob": "d2872d778b20b2717304ce4fa73405276736a6f8",
+          "name": "PTColors",
+          "path": "README.md",
+          "commit": "0f8c01e70eb990faaffd99bca0ae627e212a2fff",
+          "sha256": "4c8526435b68a80d0d9a1df35acebfa75070bad273950d3bd5b9f6f90a0781bf",
+          "source": "https://github.com/ec-intl/PTColors.jl/blob/0f8c01e70eb990faaffd99bca0ae627e212a2fff/README.md#L180-L183",
+          "version": "1.1.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 183,
+          "first_line": 180,
+          "uuid": "f54230f2-59b2-4302-b09c-f9f04c8b5500",
+          "tree": "d6bedaeda13d4930bf77a64099d83558e33b5f80",
+          "excerpt": "The header and grouping guide use the same supplied ANSI color.\n`INFO` selects the existing bright-blue color. Omitting the color argument\nkeeps `defaultmsg` uncolored, using the terminal's normal foreground.\nStandard message functions retain their established colors.",
+          "id": "d39309e8223a76f6f5b449b078aa33c04ecbd28e875db1efaa54e7f95aa3e7df",
+          "score": 0.3851317763328552
+        },
+        "gate": false,
+        "cold_ms": 35.01,
+        "warm_median_ms": 33.198
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 174.611,
+          "warm_median_ms": 143.09
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 130.338,
+          "warm_median_ms": 131.386
+        }
+      },
+      "controls": {},
+      "index_coverage": {}
+    },
+    {
+      "query": "Reconstruct an arbitrary bit string from only its compressed length",
+      "expected": null,
+      "marker": null,
+      "dense": {
+        "package_rank": null,
+        "file_rank": null,
+        "overlap_rank": null,
+        "results": 1977,
+        "first": {
+          "blob": "b42e0dc0e5fe64d21c696922d21245e07364e5c1",
+          "name": "ShortStrings",
+          "path": "README.md",
+          "commit": "eeedb94df9a20f814a8eb07adae2d12a3cd1552b",
+          "sha256": "5e2f6225ddaaec1209513dea9840be7e7a10b9c345c2efc1876922811787faf9",
+          "source": "https://github.com/JuliaString/ShortStrings.jl/blob/eeedb94df9a20f814a8eb07adae2d12a3cd1552b/README.md#L2-L2",
+          "version": "0.3.11",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 2,
+          "first_line": 2,
+          "uuid": "63221d1c-8677-4ff0-9126-0ff0817b4975",
+          "tree": "146f340b343965e4aecefd19a7bb32fe2800b2d0",
+          "excerpt": "This is an efficient string format for storing strings using integer types. For example, `UInt32` can hold 3 bytes of string with 1 byte to record the size of the string and a `UInt128` can hold a 15-byte string with 1 byte to record the size of the string.",
+          "id": "61828d08228813fd366b20a898bc6190c6682e131a84b4f521c343ef314dfad2",
+          "score": 0.5332626104354858
+        },
+        "gate": false,
+        "cold_ms": 37.833,
+        "warm_median_ms": 35.243
+      },
+      "lexical": {
+        "packages": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 1,
+          "first": {
+            "uuid": "1541b248-e4b9-445b-942f-6379f85fe92e",
+            "registry": null,
+            "version": null,
+            "tree": null,
+            "name": "RealSpace_ExactDiagonalization"
+          },
+          "cold_ms": 72.814,
+          "warm_median_ms": 53.985
+        },
+        "evidence": {
+          "package_rank": null,
+          "file_rank": null,
+          "overlap_rank": null,
+          "results": 0,
+          "first": null,
+          "cold_ms": 44.239,
+          "warm_median_ms": 42.972
+        }
+      },
+      "controls": {},
+      "index_coverage": {}
+    }
+  ]
+}

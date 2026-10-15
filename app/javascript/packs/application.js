@@ -26,9 +26,7 @@ document.addEventListener("ajax:complete", event => {
 });
 
 $(document).on("turbolinks:load", function () {
-  if (navigator.clipboard) {
-    document.querySelectorAll("[data-copy-command]").forEach(button => { button.hidden = false; });
-  }
+  document.querySelectorAll("[data-copy-command]").forEach(button => { button.hidden = false; });
 });
 
 document.addEventListener("click", async event => {
@@ -48,5 +46,35 @@ document.addEventListener("click", async event => {
     selection.removeAllRanges();
     selection.addRange(range);
     button.textContent = "Command selected";
+  }
+});
+
+const searchResults = '[data-search-results="true"]';
+
+function searchScrollKey() {
+  return `package-search-scroll:${location.pathname}${location.search}`;
+}
+
+window.addEventListener("pagehide", () => {
+  const results = document.querySelector(searchResults);
+  if (!results) return;
+
+  try {
+    sessionStorage.setItem(searchScrollKey(), results.scrollTop);
+  } catch {
+    // Let the browser restore scroll when session storage is disabled.
+  }
+});
+
+window.addEventListener("pageshow", event => {
+  const results = document.querySelector(searchResults);
+  const navigation = performance.getEntriesByType("navigation")[0];
+  if (!results || (!event.persisted && navigation?.type !== "back_forward")) return;
+
+  try {
+    const position = sessionStorage.getItem(searchScrollKey());
+    if (position !== null) results.scrollTop = Number(position);
+  } catch {
+    // Let the browser restore scroll when session storage is disabled.
   }
 });

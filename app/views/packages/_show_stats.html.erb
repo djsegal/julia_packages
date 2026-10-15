@@ -1,6 +1,6 @@
 <% downloads = @package.catalog_metadata["downloads"] %>
 <% facts = {
-  "Stars" => number_with_delimiter(@package.stars),
+  (@package.catalog_metadata["subdir"].present? ? "Repository stars" : "Stars") => number_with_delimiter(@package.stars),
   "Last push" => @package.updated&.to_date,
   "Repository created" => @package.created&.to_date,
   "30-day Pkg server requests" => (number_with_delimiter(downloads["successful_user_requests"]) if downloads)

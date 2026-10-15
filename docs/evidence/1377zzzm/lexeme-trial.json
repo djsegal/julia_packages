@@ -1,0 +1,139 @@
+[
+  {
+    "kind": "direct",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "skip embedded images when reading MP3 tags",
+    "required": [
+      50,
+      53
+    ],
+    "matched_lines": [],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L58-L78",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L61-L72"
+    ],
+    "milliseconds": 121.171
+  },
+  {
+    "kind": "direct",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "remove album artwork while writing FLAC metadata tags",
+    "required": [
+      75,
+      78
+    ],
+    "matched_lines": [
+      75,
+      78
+    ],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L58-L78",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L61-L72"
+    ],
+    "milliseconds": 3.866
+  },
+  {
+    "kind": "direct",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "read audio metadata from a Julia IO stream",
+    "required": [
+      107
+    ],
+    "matched_lines": [
+      107
+    ],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L58-L78",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L61-L72"
+    ],
+    "milliseconds": 3.15
+  },
+  {
+    "kind": "direct",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "scan an audio folder recursively without loading album images",
+    "required": [
+      109
+    ],
+    "matched_lines": [
+      109
+    ],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L50-L50",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L86-L90"
+    ],
+    "milliseconds": 2.819
+  },
+  {
+    "kind": "unsupported",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "read MP3 tags without loading artwork and decode encrypted files",
+    "required": [],
+    "matched_lines": [],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L58-L78",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L61-L72"
+    ],
+    "milliseconds": 3.404
+  },
+  {
+    "kind": "unsupported",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "replace embedded album art directly through a read-only Julia stream",
+    "required": [],
+    "matched_lines": [],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L58-L78",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L61-L72"
+    ],
+    "milliseconds": 2.056
+  },
+  {
+    "kind": "unsupported",
+    "uuid": "6213b6aa-fd95-4979-9ca2-e4e8121d1afc",
+    "query": "resize embedded artwork to thumbnails during a recursive audio scan",
+    "required": [],
+    "matched_lines": [],
+    "sources": [
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L86-L90",
+      "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L58-L78"
+    ],
+    "milliseconds": 2.656
+  },
+  {
+    "kind": "direct",
+    "uuid": "486d5c5b-f9c9-4403-b5ad-3dca32c22aa2",
+    "query": "instantiate the dependencies for the pore tracking example",
+    "required": [
+      36,
+      39
+    ],
+    "matched_lines": [],
+    "sources": [
+      "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L45",
+      "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L52",
+      "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L28"
+    ],
+    "milliseconds": 7.134
+  },
+  {
+    "kind": "unsupported",
+    "uuid": "486d5c5b-f9c9-4403-b5ad-3dca32c22aa2",
+    "query": "install the required dependencies without a network or local package cache",
+    "required": [],
+    "matched_lines": [],
+    "sources": [
+      "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L36",
+      "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L20",
+      "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L28"
+    ],
+    "milliseconds": 2.604
+  }
+]

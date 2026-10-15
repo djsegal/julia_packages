@@ -150,6 +150,9 @@ rescue ArgumentError => error
   { jsonrpc: "2.0", id: request["id"], error: { code: -32602, message: error.message } }
 end
 
+# MCP stdio uses UTF-8 independently of the caller's locale.
+$stdin.set_encoding(Encoding::UTF_8)
+$stdout.set_encoding(Encoding::UTF_8)
 $stdout.sync = true
 while (line = $stdin.gets("\n", 65_537))
   if line.bytesize > 65_536

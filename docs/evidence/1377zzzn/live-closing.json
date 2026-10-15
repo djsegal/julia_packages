@@ -1,0 +1,62 @@
+{
+  "observed_at": "2026-12-12T19:29:25.407295+00:00",
+  "free_bytes": 246707716096,
+  "julia_count": 0,
+  "locks": {
+    "maintenance/refresh-acquisition.lock": "free",
+    "build-census/census.lock": "free",
+    "maintenance/refresh.lock": "busy",
+    "repos-unregistered/tranche.lock": "busy"
+  },
+  "services": [
+    [
+      "-",
+      "0",
+      "org.juliapackages.sandia-discovery"
+    ],
+    [
+      "40398",
+      "0",
+      "org.juliapackages.sandia-manual-validation"
+    ],
+    [
+      "-",
+      "0",
+      "org.juliapackages.sandia-mirror"
+    ],
+    [
+      "86613",
+      "241",
+      "org.juliapackages.sandia-preview"
+    ],
+    [
+      "35347",
+      "0",
+      "org.juliapackages.sandia-catalog-refresh"
+    ],
+    [
+      "9834",
+      "0",
+      "org.juliapackages.sandia-unregistered-mirror"
+    ],
+    [
+      "-",
+      "0",
+      "org.juliapackages.sandia-build-census"
+    ],
+    [
+      "-",
+      "1",
+      "org.juliapackages.sandia-build-census-general"
+    ]
+  ],
+  "active_app": "4c86f0b0b4cb7a1cbb2c4f88479be9a37146b3de",
+  "catalog": "e79003d2207f4b00538e9706108a1c3e33f82124af27678bc3e07c6b43d31c29",
+  "http": {
+    "status": 200,
+    "body": "e79003d2207f4b00538e9706108a1c3e33f82124af27678bc3e07c6b43d31c29  catalog.jsonl.gz\n"
+  },
+  "active_registry": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+  "desired_registry": "463bb7d4ab0cc515bded6746a0321b3b03ff3a53b5b2eb67af68351285d85b88",
+  "desired_ready": false
+}

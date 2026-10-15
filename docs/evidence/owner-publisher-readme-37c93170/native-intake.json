@@ -1,0 +1,51 @@
+{
+  "db": "isolated PostgreSQL fixture",
+  "runs": [
+    {
+      "staged": 1097,
+      "eligible": 1097,
+      "current": 1097,
+      "current_uuids": 181,
+      "already_present": 0,
+      "inserted": 1097,
+      "updated": 0,
+      "bytes": 1096940,
+      "shards": 4,
+      "wall_seconds": 0.178
+    },
+    {
+      "staged": 1097,
+      "eligible": 1097,
+      "current": 1097,
+      "current_uuids": 181,
+      "already_present": 1097,
+      "inserted": 0,
+      "updated": 0,
+      "bytes": 1096940,
+      "shards": 4,
+      "wall_seconds": 0.111
+    }
+  ],
+  "searchable_publisher_readmes": 795,
+  "exact_publisher_uuids": 179,
+  "stale_commit_visibility_guard": true,
+  "default_task_replay": {
+    "staged": 1988,
+    "eligible": 1097,
+    "current": 1097,
+    "current_uuids": 181,
+    "already_present": 1097,
+    "inserted": 0,
+    "updated": 0,
+    "bytes": 2150013,
+    "shards": 44,
+    "wall_seconds": 0.286
+  },
+  "rails_tests": {
+    "runs": 89,
+    "assertions": 1193,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  }
+}

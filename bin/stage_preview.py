@@ -52,14 +52,15 @@ def main():
                     assert result.status == 200 and result.geturl() == origin + path
                     return result.read()
 
-            for attempt in range(40):
+            deadline = time.monotonic() + 120
+            while True:
                 if preview.poll() is not None:
                     raise RuntimeError(f"Candidate preview exited. See {log.name}")
                 try:
                     catalog = read("/api/v1/catalog.sha256").decode().split()[0]
                     break
                 except URLError:
-                    if attempt == 39:
+                    if time.monotonic() >= deadline:
                         raise
                     time.sleep(0.25)
 

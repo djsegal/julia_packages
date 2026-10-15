@@ -1,0 +1,197 @@
+{
+  "catalog": "ed715ae260a1c21a636fe5c4aa864abf556ac08897bb6a5eb8c2382e4bf616c1",
+  "cohorts": {
+    "1377zzr": {
+      "search": {
+        "top_five_hits": 10,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 32.49,
+        "p95_ms": 183.001
+      },
+      "evidence": {
+        "top_five_hits": 10,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 16.357,
+        "p95_ms": 168.273
+      }
+    },
+    "1377zzs": {
+      "search": {
+        "top_five_hits": 8,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 84.951,
+        "p95_ms": 198.478
+      },
+      "evidence": {
+        "top_five_hits": 8,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 74.969,
+        "p95_ms": 182.515
+      }
+    },
+    "1377zzt": {
+      "search": {
+        "top_five_hits": 12,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 27.641,
+        "p95_ms": 56.711
+      },
+      "evidence": {
+        "top_five_hits": 12,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 15.696,
+        "p95_ms": 47.002
+      }
+    },
+    "1377zzu": {
+      "search": {
+        "top_five_hits": 12,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 45.823,
+        "p95_ms": 72.358
+      },
+      "evidence": {
+        "top_five_hits": 12,
+        "positive_tasks": 12,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 27.567,
+        "p95_ms": 58.886
+      }
+    },
+    "spotcheck": {
+      "search": {
+        "top_five_hits": 7,
+        "positive_tasks": 10,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 31.09,
+        "p95_ms": 165.682
+      },
+      "evidence": {
+        "top_five_hits": 7,
+        "positive_tasks": 10,
+        "negative_counts": [
+          0,
+          0,
+          0
+        ],
+        "median_ms": 15.933,
+        "p95_ms": 151.186
+      }
+    }
+  },
+  "readmes": {
+    "complete indexing": {
+      "baseline": {
+        "median_ms": 7.743,
+        "sources": [
+          "https://codeberg.org/quinn/TaggedData.jl/src/commit/e1b664c834a6ec613f927560b53d9694b2f8e7b5/README.md#L12-L13"
+        ]
+      },
+      "candidate": {
+        "median_ms": 3.745,
+        "sources": [
+          "https://codeberg.org/quinn/TaggedData.jl/src/commit/e1b664c834a6ec613f927560b53d9694b2f8e7b5/README.md#L12-L13"
+        ]
+      }
+    },
+    "missing_heatmap": {
+      "baseline": {
+        "median_ms": 3.959,
+        "sources": [
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L21-27",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L34-39",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L8-14"
+        ]
+      },
+      "candidate": {
+        "median_ms": 6.029,
+        "sources": [
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L21-27",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L34-39",
+          "https://gitlab.com/abisen/PlotMissing.jl/-/blob/6cb5841ec38583a81a4a3208579c8c464da36d87/README.md#L8-14"
+        ]
+      }
+    },
+    "tracking_script": {
+      "baseline": {
+        "median_ms": 3.362,
+        "sources": [
+          "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L3"
+        ]
+      },
+      "candidate": {
+        "median_ms": 3.822,
+        "sources": [
+          "https://gitlab.emse.fr/pierrat/MeshPoreTracker.jl/-/blob/771ec691353213b4c55e28bd897edcbe051bb4a3/README.md#L3"
+        ]
+      }
+    },
+    "Gaussian processes": {
+      "baseline": {
+        "median_ms": 4.838,
+        "sources": [
+          "https://github.com/mjyshin/DelayDynamics.jl/blob/265a2e063f33c5c3b7a949715cdd13b25b8831c4/README.md#L3-L6"
+        ]
+      },
+      "candidate": {
+        "median_ms": 4.931,
+        "sources": [
+          "https://github.com/mjyshin/DelayDynamics.jl/blob/265a2e063f33c5c3b7a949715cdd13b25b8831c4/README.md#L3-L6"
+        ]
+      }
+    }
+  },
+  "topic": {
+    "subject": "Statistics and machine learning",
+    "topic": "Reinforcement learning",
+    "package_count": 27,
+    "slug": "reinforcement-learning-e41b64d8-e2ed-4485-8d6c-982dc95a81e8",
+    "subject_slug": "statistics-and-machine-learning",
+    "url": "/c/reinforcement-learning-e41b64d8-e2ed-4485-8d6c-982dc95a81e8",
+    "packages_url": "/api/v1/packages?topic=reinforcement-learning-e41b64d8-e2ed-4485-8d6c-982dc95a81e8",
+    "search_url": "/api/v1/search?topic=reinforcement-learning-e41b64d8-e2ed-4485-8d6c-982dc95a81e8"
+  }
+}

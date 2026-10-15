@@ -294,3 +294,36 @@ a.cs-pagination-button:hover {
 .cs-category-autocomplete {
   overflow-y: scroll;
 }
+
+.search-preview {
+  @apply absolute inset-x-0 top-full z-30 mt-1 max-h-[min(22rem,45vh)] overflow-auto rounded-md border border-panel-boundary py-1 shadow-lg;
+}
+
+.search-preview > [role="option"] {
+  @apply grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2 px-3 py-2 text-sm text-gray-900;
+}
+
+.search-preview > [role="option"]:hover,
+.search-preview > [aria-selected="true"] {
+  @apply bg-indigo-100;
+}
+
+.search-preview-name {
+  @apply truncate font-semibold;
+}
+
+.search-preview-description {
+  @apply col-span-2 row-start-2 truncate text-gray-700;
+}
+
+.search-preview-category {
+  @apply max-w-24 truncate text-xs text-gray-600 sm:max-w-40;
+}
+
+#packages_table mark {
+  @apply rounded-sm bg-indigo-100 text-gray-950;
+}
+
+#package-jump .search-preview {
+  @apply static;
+}

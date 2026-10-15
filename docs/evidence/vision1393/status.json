@@ -1,0 +1,6171 @@
+{
+  "audit_date": "2026-12-13",
+  "base_url": "http://127.0.0.1:3777",
+  "rails_main": "5c9fcf93f54eb6192838fb7a462f35e7cedb6c31",
+  "julia_main": "4f40db9a009de40de8f183467befef68bfdf1bed",
+  "live_app": "e05d184058885cbe56a2941d9445cd46e8638994",
+  "live_catalog": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+  "counts": {
+    "built-and-verified": 29,
+    "built-unverified": 10,
+    "partial": 29,
+    "missing": 2
+  },
+  "by_horizon": {
+    "short": {
+      "built-and-verified": 19,
+      "built-unverified": 8,
+      "partial": 8,
+      "missing": 1
+    },
+    "quarter": {
+      "built-and-verified": 10,
+      "built-unverified": 2,
+      "partial": 21,
+      "missing": 1
+    }
+  },
+  "method_limits": [
+    "The audit aligns only the nine implementation paragraphs at VISION_2026.md lines 75–93. Rationale, original effort projections and the separate final-form horizon carry no acceptance rows.",
+    "Rails private main is ahead of the live Rails revision. Port 3777 retained the audited catalog and the managed listener ran from the recorded revision directory. Code references use the audited private main tips. Checkpoint reports supply preceding evidence and do not close a feature by themselves.",
+    "The first authorized homepage GET traversed Ahoy analytics, whose callbacks can persist visits and page views. Subsequent catalog/evidence requests used a synthetic Ahoy-Visit header to bypass visit creation. The stdio real-client probe used the same header in memory. Native package and category page callbacks can write page views, so prior HTML tests and current source cover those routes. The audit did not execute SQL, Julia, external link checks, or mutating fixtures.",
+    "An HTTP 200 on an adjacent surface shows evidence availability. It does not prove offline recomputation, publishing cadence, cross-browser behavior, or complete coverage. A successful scoped acceptance does not imply full catalog coverage."
+  ],
+  "search_replay": {
+    "baseline": {
+      "queries": 40,
+      "identity_top_one": 0,
+      "judged_task_top_five": 6,
+      "zero_results": 6,
+      "median_ms": 2615.25
+    },
+    "audit": {
+      "queries": 40,
+      "http_200": 40,
+      "identity_top_one": 10,
+      "judged_task_top_five": 7,
+      "zero_results": 0,
+      "median_ms": 246.7
+    },
+    "limits": "Known-target grades were created after the original baseline. Different snapshots and cache states make these diagnostic comparisons."
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "vision_line": 75,
+      "requirement": "Coverage reconciles catalog, mirror inventory, build queue and matching receipts",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              56,
+              128
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              23,
+              45
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "catalog_split"
+        ]
+      },
+      "finding": "Counts cover UUID and URL denominators and receipt phases."
+    },
+    {
+      "id": "S02",
+      "vision_line": 75,
+      "requirement": "Publish host, registry, source revision, pending phase and observation counts",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              128
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              479
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              5
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics"
+        ]
+      },
+      "finding": "Dated coverage carries registry revisions and discovery, build and mirror breakdowns."
+    },
+    {
+      "id": "S03",
+      "vision_line": 75,
+      "requirement": "Link the dated coverage summary from the package index",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/views/layouts/application.html.erb",
+            "lines": [
+              61
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/packages/index.html.erb",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzd/report.md",
+            "lines": [
+              17
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_html"
+        ]
+      },
+      "finding": "Shared layout links Coverage. Package-index HTML analytics prevented a fresh index-to-coverage click."
+    },
+    {
+      "id": "S04",
+      "vision_line": 75,
+      "requirement": "Rebuild the dated summary after every successful snapshot publication",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              420,
+              454,
+              532
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              17
+            ]
+          }
+        ],
+        "live_checks": [
+          "manifest_detail",
+          "coverage_metrics"
+        ]
+      },
+      "finding": "Current manifest and coverage identify the same published snapshot."
+    },
+    {
+      "id": "S05",
+      "vision_line": 75,
+      "requirement": "Check registered plus unregistered against input and prevent duplicate Example receipts from inflating latest counts",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              56
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              81,
+              123
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              45
+            ]
+          }
+        ],
+        "live_checks": [
+          "catalog_split",
+          "coverage_metrics",
+          "release_detail"
+        ]
+      },
+      "finding": "The live archive has one record per UUID. The summary iterates queue coordinates and the checkpoint records one matching Example and one off-queue pilot."
+    },
+    {
+      "id": "S06",
+      "vision_line": 77,
+      "requirement": "Normalize exact names and UUIDs ahead of PostgreSQL text retrieval",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/services/package_search.rb",
+            "lines": [
+              26,
+              61
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/application_controller.rb",
+            "lines": [
+              149
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              21
+            ]
+          }
+        ],
+        "live_checks": [
+          "identity",
+          "uuid"
+        ]
+      },
+      "finding": "Example.jl and the exact UUID both resolve first to registered Example."
+    },
+    {
+      "id": "S07",
+      "vision_line": 77,
+      "requirement": "Keep category scope, explicit sorts and URL filters during search",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/application_controller.rb",
+            "lines": [
+              18,
+              39,
+              100,
+              229
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/ux1392/report.md",
+            "lines": [
+              9,
+              17
+            ]
+          }
+        ],
+        "live_checks": [
+          "category_filter",
+          "preview"
+        ]
+      },
+      "finding": "JSON topic filter works. The current native sorted and category browse routes were covered by earlier browser runs."
+    },
+    {
+      "id": "S08",
+      "vision_line": 77,
+      "requirement": "Rank exact identity, name, description and reviewed subject in that order",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/services/package_discovery.rb",
+            "lines": [
+              64
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/package_search.rb",
+            "lines": [
+              208,
+              221
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/ux1392/report.md",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              21
+            ]
+          }
+        ],
+        "live_checks": [
+          "identity",
+          "stiff",
+          "png"
+        ]
+      },
+      "finding": "Exact priority works. Shallow discovery uses indexed names/descriptions and does not search reviewed subject as a ranked field.",
+      "lane": "B",
+      "effort_lane_hours": 5,
+      "dependencies": [
+        "labels"
+      ]
+    },
+    {
+      "id": "S09",
+      "vision_line": 77,
+      "requirement": "Display a visible match reason",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/services/package_search.rb",
+            "lines": [
+              208
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/layouts/_page_items.html.erb",
+            "lines": [
+              48
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/packages/_package.json.jbuilder",
+            "lines": [
+              4
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/ux1392/report.md",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/report.md",
+            "lines": [
+              26
+            ]
+          }
+        ],
+        "live_checks": [
+          "identity",
+          "symbol"
+        ]
+      },
+      "finding": "The API reports Exact name and Pinned release evidence. Native rendering is corroborated by the source and checkpoint."
+    },
+    {
+      "id": "S10",
+      "vision_line": 77,
+      "requirement": "Freeze 40 identity, typo, scientific-task, symbol and alternatives queries with the named controls",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/search-baseline.jsonl",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/replay.rb",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              11,
+              13
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen"
+        ]
+      },
+      "finding": "The frozen cohort is checked in and replayed over loopback during this audit."
+    },
+    {
+      "id": "S11",
+      "vision_line": 77,
+      "requirement": "Capture baseline top five, judge useful destinations by intent and replay after changes",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/search-task-grades.tsv",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/replay.rb",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/report.md",
+            "lines": [
+              14,
+              28
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen"
+        ]
+      },
+      "finding": "Committed baseline, grades and replay outputs exist. Early grades are diagnostic because review followed the baseline."
+    },
+    {
+      "id": "S12",
+      "vision_line": 77,
+      "requirement": "Check exact top-one and report top-five task success, zero results and median latency against baseline",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/replay.rb",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/search-baseline.jsonl",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              13,
+              21
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/report.md",
+            "lines": [
+              14,
+              26
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen"
+        ]
+      },
+      "finding": "The original and later acceptance reports contain the requested metrics. This audit reran the original cohort over the current JSON route."
+    },
+    {
+      "id": "S13",
+      "vision_line": 77,
+      "requirement": "Replay the frozen search acceptance on each import",
+      "status": "missing",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              420,
+              454,
+              474
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "bin/search_benchmark.py",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3,
+              11
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/ux1392/report.md",
+            "lines": [
+              15
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen",
+          "manifest_detail"
+        ]
+      },
+      "finding": "Activation has a 30-query smoke gate and benchmarks are manual. The regular snapshot tail has no frozen relevance replay.",
+      "lane": "B",
+      "effort_lane_hours": 7,
+      "dependencies": [
+        "labels",
+        "mirror"
+      ]
+    },
+    {
+      "id": "S14",
+      "vision_line": 79,
+      "requirement": "Place selected release and dated documentation on the package first screen and UUID API",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/views/packages/_show_catalog.html.erb",
+            "lines": [
+              255,
+              276
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              38,
+              692
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              481
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzc/report.md",
+            "lines": [
+              3
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/ux1392/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "example_package",
+          "release_html"
+        ]
+      },
+      "finding": "UUID API and release HTML are live. Native package placement was inspected in code."
+    },
+    {
+      "id": "S15",
+      "vision_line": 79,
+      "requirement": "Present an exact install recipe when verification supports the pin",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              226,
+              388,
+              451
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              54,
+              692
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377i/report.md",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377h/report.md",
+            "lines": [
+              19
+            ]
+          }
+        ],
+        "live_checks": [
+          "example_package",
+          "unreg_mono_pkg"
+        ]
+      },
+      "finding": "API exposes registered install and source revision separately. Unregistered mono sample checks the subdirectory path."
+    },
+    {
+      "id": "S16",
+      "vision_line": 79,
+      "requirement": "Present an attributable example taken from the selected release docs or README",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              364
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              315,
+              334
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              41
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzl/report.md",
+            "lines": [
+              19
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_detail",
+          "evidence_fields"
+        ]
+      },
+      "finding": "Reviewed examples and indexed release excerpts exist. The package summary reads a curated examples list, leaving many indexed packages without a first-screen example.",
+      "lane": "C",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "mirror",
+        "labels"
+      ]
+    },
+    {
+      "id": "S17",
+      "vision_line": 79,
+      "requirement": "Prefer package-subdirectory material",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/passage_pilot.py",
+            "lines": [
+              409,
+              644
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              451
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377i/report.md",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzi/report.md",
+            "lines": [
+              13
+            ]
+          }
+        ],
+        "live_checks": [
+          "unreg_mono_pkg"
+        ]
+      },
+      "finding": "Exact source evidence keeps the project path and subdirectory coordinates."
+    },
+    {
+      "id": "S18",
+      "vision_line": 79,
+      "requirement": "Label evidence as documented when execution is absent",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/_documented_example.html.erb",
+            "lines": [
+              29,
+              35
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              364
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              26
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzv/report.md",
+            "lines": [
+              13
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_detail",
+          "compare",
+          "evidence_permalink"
+        ]
+      },
+      "finding": "Documented examples and recorded execution use separate fields."
+    },
+    {
+      "id": "S19",
+      "vision_line": 79,
+      "requirement": "Exercise Example, a non-General package, an unregistered monorepo and missing docs via loopback",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "test/controllers/catalog_controller_test.rb",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              38
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377i/report.md",
+            "lines": [
+              7,
+              28
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              34
+            ]
+          }
+        ],
+        "live_checks": [
+          "example_package",
+          "non_general_pkg",
+          "unreg_mono_pkg",
+          "missing_docs_pkg"
+        ]
+      },
+      "finding": "All four UUID calls ran. A sample is not a single checked-in four-case native package journey.",
+      "lane": "D",
+      "effort_lane_hours": 5,
+      "dependencies": [
+        "mirror",
+        "MCP"
+      ]
+    },
+    {
+      "id": "S20",
+      "vision_line": 79,
+      "requirement": "Follow loopback links and compare UUID, version, provenance and build state between package HTML and JSON",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              38,
+              404
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/packages/_show_catalog.html.erb",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              23
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377i/report.md",
+            "lines": [
+              28
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_html",
+          "release_detail",
+          "example_package"
+        ]
+      },
+      "finding": "Release HTML/JSON spot check works. Comparative package HTML and outbound documentation destinations were outside the write-free loopback check."
+    },
+    {
+      "id": "S21",
+      "vision_line": 79,
+      "requirement": "Refresh affected evidence only when source or receipts change",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/services/catalog_import.rb",
+            "lines": [
+              53,
+              65
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              420,
+              474
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/owner-catalog-delta/report.md",
+            "lines": [
+              3,
+              9
+            ]
+          }
+        ],
+        "live_checks": [
+          "manifest_detail",
+          "delta"
+        ]
+      },
+      "finding": "Checksummed deltas and passage gap cursors exist. Delta projection bootstrap and receipt-only targeted refresh lack end-to-end live proof.",
+      "lane": "A",
+      "effort_lane_hours": 8,
+      "dependencies": [
+        "mirror",
+        "builds",
+        "labels"
+      ]
+    },
+    {
+      "id": "S22",
+      "vision_line": 81,
+      "requirement": "Reuse the census, probe and Package#catalog_build receipt flow",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              81,
+              129
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/build_probe.jl",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              196
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              23
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3,
+              7
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "release_detail"
+        ]
+      },
+      "finding": "Coverage and release detail expose queue and local receipt evidence."
+    },
+    {
+      "id": "S23",
+      "vision_line": 81,
+      "requirement": "Expose pending, successful phases, timeout, infrastructure error and failed phase with platform/cache mode",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              81,
+              94
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/packages/_show_catalog.html.erb",
+            "lines": [
+              438,
+              446,
+              450
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/release_selection.rb",
+            "lines": [
+              22
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3
+            ]
+          }
+        ],
+        "live_checks": [
+          "pending",
+          "release_detail",
+          "coverage_metrics"
+        ]
+      },
+      "finding": "Receipts have phase detail, but a package can return null build, and the same platform/cache/error vocabulary is not universally exposed.",
+      "lane": "C",
+      "effort_lane_hours": 8,
+      "dependencies": [
+        "builds"
+      ]
+    },
+    {
+      "id": "S24",
+      "vision_line": 81,
+      "requirement": "Require matching release and target before attaching a verified example",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              214,
+              317,
+              364
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              315
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/_documented_example.html.erb",
+            "lines": [
+              29
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377j/report.md",
+            "lines": [
+              29
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              7
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_detail",
+          "mcp_examples"
+        ]
+      },
+      "finding": "Example 0.5.5 carries a separately recorded pinned assertion. Rendering trusts the stored observation and does not check the full execution target against a requested runtime or platform.",
+      "lane": "C",
+      "effort_lane_hours": 6,
+      "dependencies": [
+        "builds",
+        "mirror"
+      ]
+    },
+    {
+      "id": "S25",
+      "vision_line": 81,
+      "requirement": "Publish census summary counts and observed throughput on coverage",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/coverage.html.erb",
+            "lines": [
+              285,
+              330
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              205
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              56
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3,
+              21
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              5
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_html",
+          "coverage_metrics"
+        ]
+      },
+      "finding": "Counts exist. Live first_tranche is null and the current scheduled throughput evidence is not consistently projected to coverage.",
+      "lane": "C",
+      "effort_lane_hours": 7,
+      "dependencies": [
+        "builds"
+      ]
+    },
+    {
+      "id": "S26",
+      "vision_line": 81,
+      "requirement": "Test successful, pending and failed fixtures and match Example to the on-disk receipt",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "test/controllers/catalog_controller_test.rb",
+            "lines": [
+              22,
+              91
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              196,
+              317
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377i/report.md",
+            "lines": [
+              28
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              7
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_detail",
+          "pending",
+          "example_disk"
+        ]
+      },
+      "finding": "Example 0.5.5 matches the on-disk platform, phases, cache mode and 0.196498583 s load. The complete pending/success/failure fixture matrix is not evidenced.",
+      "lane": "C",
+      "effort_lane_hours": 5,
+      "dependencies": [
+        "builds"
+      ]
+    },
+    {
+      "id": "S27",
+      "vision_line": 81,
+      "requirement": "Keep the census scheduled and integrate existing receipts if the mirror gate is active",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              268
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/census_general.py",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              56
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              5
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              7,
+              21
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "release_detail"
+        ]
+      },
+      "finding": "Existing receipt integration works while scheduled current and alternate census progress remains scoped."
+    },
+    {
+      "id": "S28",
+      "vision_line": 81,
+      "requirement": "Record batch storage deltas as workers advance",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              184,
+              205
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/coverage.html.erb",
+            "lines": [
+              223
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377z/report.md",
+            "lines": [
+              52
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics"
+        ]
+      },
+      "finding": "Worker measures allocated storage and receipts. The legacy first-tranche field is still null on live coverage."
+    },
+    {
+      "id": "S29",
+      "vision_line": 83,
+      "requirement": "Freeze a 50-UUID mirrored pilot across science, interfaces, JLLs and monorepos",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/passage_pilot.py",
+            "lines": [
+              629,
+              644
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377c/passage-cohort.txt",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              3,
+              39
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage",
+          "evidence_fields"
+        ]
+      },
+      "finding": "The frozen file contains 50 UUIDs and the report records 30 roots, ten subpackages, and ten binary wrappers with 1,771 passages. The audit verified the retained cohort file and sampled the current serving path."
+    },
+    {
+      "id": "S30",
+      "vision_line": 83,
+      "requirement": "Bind selected inputs to pinned release trees and explicitly record missing trees",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/passage_pilot.py",
+            "lines": [
+              381,
+              409,
+              424
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/recover_release_trees.py",
+            "lines": [
+              682
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39,
+              45
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/report.md",
+            "lines": [
+              14
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "coverage_metrics"
+        ]
+      },
+      "finding": "The current scoped record includes the exact tree. Coverage reports archived tree holds separately from recovered trees."
+    },
+    {
+      "id": "S31",
+      "vision_line": 83,
+      "requirement": "Extract headings, small examples and qualified declarations with file, lines, tree, UUID and revision",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/passage_pilot.py",
+            "lines": [
+              409
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/syntax_passages.py",
+            "lines": [
+              104
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "lib/tasks/evidence_passages.rake",
+            "lines": [
+              83
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377m/report.md",
+            "lines": [
+              17
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "symbol"
+        ]
+      },
+      "finding": "ForwardDiff returns a pinned source locator with line bounds."
+    },
+    {
+      "id": "S32",
+      "vision_line": 83,
+      "requirement": "Use PostgreSQL lexical retrieval and show the matched excerpt and upstream permalink",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/evidence_controller.rb",
+            "lines": [
+              10,
+              197
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/evidence_passage.rb",
+            "lines": [
+              267
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "lib/tasks/evidence_passages.rake",
+            "lines": [
+              83
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzb/report.md",
+            "lines": [
+              3
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "evidence_permalink",
+          "symbol"
+        ]
+      },
+      "finding": "ForwardDiff exposes exact lines and blob. The PNGFiles evidence HTML links to the publisher commit and README lines 15–29."
+    },
+    {
+      "id": "S33",
+      "vision_line": 83,
+      "requirement": "Reimport twice to verify deduplication",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "lib/tasks/evidence_passages.rake",
+            "lines": [
+              83,
+              121
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzh/report.md",
+            "lines": [
+              9
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields"
+        ]
+      },
+      "finding": "Checkpoint replays inserted zero. The audit used read-only evidence calls."
+    },
+    {
+      "id": "S34",
+      "vision_line": 83,
+      "requirement": "Change one fixture revision and verify replacement",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "lib/tasks/evidence_passages.rake",
+            "lines": [
+              121
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/current_evidence_release.rb",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "test/controllers/catalog_controller_test.rb",
+            "lines": [
+              323,
+              326,
+              329
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377i/report.md",
+            "lines": [
+              14
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "manifest_detail"
+        ]
+      },
+      "finding": "Import and current-coordinate projection support replacement. A mutating fixture replay was outside audit scope."
+    },
+    {
+      "id": "S35",
+      "vision_line": 83,
+      "requirement": "Verify ten upstream locators against their pinned source blobs",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377c/passage-locators.jsonl",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "lib/tasks/evidence_passages.rake",
+            "lines": [
+              83
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "evidence_permalink"
+        ]
+      },
+      "finding": "The checkpoint verified ten. The live sample verifies locator fields, and the audit did not contact external forges."
+    },
+    {
+      "id": "S36",
+      "vision_line": 83,
+      "requirement": "Run frozen queries on the covered subset and retain a lexical baseline",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/search-passages.jsonl",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/replay.rb",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              39
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/report.md",
+            "lines": [
+              14
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen",
+          "evidence_fields"
+        ]
+      },
+      "finding": "The archived pilot replay covers the original subset. The new replay samples the full live lexical surface."
+    },
+    {
+      "id": "Q01",
+      "vision_line": 87,
+      "requirement": "Extend verified mirror acquisition to unregistered sources",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/mirror_unregistered.py",
+            "lines": [
+              27,
+              37
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/scheduled_mirror.py",
+            "lines": [
+              25
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377p/report.md",
+            "lines": [
+              23
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              15
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "unreg_mono_pkg"
+        ]
+      },
+      "finding": "8,648 of 24,475 eligible unregistered origins have verified bare custody. Snapshot counts distinguish shallow and full history where available.",
+      "lane": "A",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q02",
+      "vision_line": 87,
+      "requirement": "Fetch repository updates by change",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/mirror_repositories.py",
+            "lines": [
+              71
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              99,
+              167
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/report.md",
+            "lines": [
+              36
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "manifest_detail"
+        ]
+      },
+      "finding": "Change-based registered refresh and forge metadata exist. End-to-end parity for unregistered change fetch remains open.",
+      "lane": "A",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q03",
+      "vision_line": 87,
+      "requirement": "Recover exact source trees through package-server fallback",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/recover_release_trees.py",
+            "lines": [
+              519,
+              682
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377j/report.md",
+            "lines": [
+              25
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              15
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "release_detail"
+        ]
+      },
+      "finding": "Coverage reports 16,569 distinct recovered trees and the release API exposes archive and registry provenance."
+    },
+    {
+      "id": "Q04",
+      "vision_line": 87,
+      "requirement": "Keep retry ledgers and tombstones with reasons",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/compose_catalog.py",
+            "lines": [
+              1707
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              372,
+              428
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              33
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377h/report.md",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377r/report.md",
+            "lines": [
+              9
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage",
+          "delta",
+          "deletion"
+        ]
+      },
+      "finding": "Forge retries and proved fixture tombstones exist. Uniform mirror/source retry and retirement semantics across providers remain incomplete.",
+      "lane": "A",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q05",
+      "vision_line": 87,
+      "requirement": "Publish staged atomic snapshots with validated deltas",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_snapshots.py",
+            "lines": [
+              282
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              193,
+              420
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              443
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              47
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "manifest_detail",
+          "bulk",
+          "delta"
+        ]
+      },
+      "finding": "Snapshot and delta hashes match the manifest on loopback. Publication locks and staging are in the producer."
+    },
+    {
+      "id": "Q06",
+      "vision_line": 87,
+      "requirement": "Reconcile registry changes and forge partitions weekly",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              167
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              33
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/mirror_activity.py",
+            "lines": [
+              17
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              20
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              20
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage",
+          "manifest_detail"
+        ]
+      },
+      "finding": "Periodic acquisition and mismatch ledgers exist. Complete weekly reconciliation across authorities and forge partitions lacks proof.",
+      "lane": "A",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q07",
+      "vision_line": 87,
+      "requirement": "Publish dated host coverage and latest recoverable trees",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_summary.py",
+            "lines": [
+              128
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              285,
+              479
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377j/report.md",
+            "lines": [
+              25
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzn/report.md",
+            "lines": [
+              7
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage_metrics",
+          "release_detail"
+        ]
+      },
+      "finding": "Host counts and selected release trees are available. The aggregate does not expose a complete latest-tree disposition by host for the unregistered pool.",
+      "lane": "A",
+      "effort_lane_hours": 8,
+      "dependencies": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q08",
+      "vision_line": 89,
+      "requirement": "Expand the exact passage pilot beyond the 50-release baseline",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/passage_pilot.py",
+            "lines": [
+              521
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "lib/tasks/evidence_passages.rake",
+            "lines": [
+              9
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              485
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzm/report.md",
+            "lines": [
+              21
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage",
+          "evidence_fields"
+        ]
+      },
+      "finding": "Expansion reaches 8,957 UUIDs in the last displayed 854,500-passage measurement. The catalog advanced and no active-snapshot corpus count is served. Measure current coverage and close gaps by source cohort.",
+      "lane": "B",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "mirror",
+        "labels"
+      ]
+    },
+    {
+      "id": "Q09",
+      "vision_line": 89,
+      "requirement": "Embed deduplicated chunks offline",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377s/semantic_replay.py",
+            "lines": [
+              27
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/retrieval-check.py",
+            "lines": [
+              21
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/report.md",
+            "lines": [
+              45
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              30
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "unsupported"
+        ]
+      },
+      "finding": "Tracked offline tools and frozen cohort evidence exist. The public route serves lexical search and this audit did not recompute vectors."
+    },
+    {
+      "id": "Q10",
+      "vision_line": 89,
+      "requirement": "Cache vectors by content hash, model revision and preprocessing version",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377s/semantic_replay.py",
+            "lines": [
+              15,
+              27,
+              83
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/retrieval-check.py",
+            "lines": [
+              21
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377m/report.md",
+            "lines": [
+              15
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/report.md",
+            "lines": [
+              45
+            ]
+          }
+        ],
+        "live_checks": [
+          "coverage",
+          "evidence_fields"
+        ]
+      },
+      "finding": "Frozen corpus hash and model pin exist. No maintained cache keyed by all three coordinates was found.",
+      "lane": "B",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "mirror",
+        "embeddings"
+      ]
+    },
+    {
+      "id": "Q11",
+      "vision_line": 89,
+      "requirement": "Compare fused lexical/vector and lexical-only results on held-out tasks and symbols",
+      "status": "built-unverified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377s/semantic_replay.py",
+            "lines": [
+              27,
+              83
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/retrieval-check.py",
+            "lines": [
+              72
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377s/report.md",
+            "lines": [
+              12
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              30
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen",
+          "symbol"
+        ]
+      },
+      "finding": "Offline comparisons exist. Current replay measures the live lexical arm only."
+    },
+    {
+      "id": "Q12",
+      "vision_line": 89,
+      "requirement": "Judge retrieval, supported claims, abstention, latency and cost per useful answer",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/answer-check.py",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/retrieval-check.py",
+            "lines": [
+              129
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/report.md",
+            "lines": [
+              45,
+              47
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              30
+            ]
+          }
+        ],
+        "live_checks": [
+          "frozen",
+          "unsupported"
+        ]
+      },
+      "finding": "Held-out metrics and abstention exist. An end-to-end cost per useful answer with adequate supported positives is open.",
+      "lane": "B",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "embeddings",
+        "labels"
+      ]
+    },
+    {
+      "id": "Q13",
+      "vision_line": 89,
+      "requirement": "Promote semantic ranking only on task gains with exact-name preservation",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              98
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/package_search.rb",
+            "lines": [
+              208
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377s/semantic_replay.py",
+            "lines": [
+              83
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/report.md",
+            "lines": [
+              47
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              30
+            ]
+          }
+        ],
+        "live_checks": [
+          "identity",
+          "frozen",
+          "unsupported"
+        ]
+      },
+      "finding": "Promotion gate is still unmet. Keeping the live route lexical matches the recorded experiment outcome.",
+      "lane": "B",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "embeddings",
+        "labels"
+      ]
+    },
+    {
+      "id": "Q14",
+      "vision_line": 89,
+      "requirement": "Assemble a two-package comparison from structured fields",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              177,
+              227,
+              240
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/compare.html.erb",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377e/report.md",
+            "lines": [
+              18
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              26
+            ]
+          }
+        ],
+        "live_checks": [
+          "compare",
+          "compare_html",
+          "mcp_compare"
+        ]
+      },
+      "finding": "Two packages, runtime/evidence fields and guided choices are exposed."
+    },
+    {
+      "id": "Q15",
+      "vision_line": 89,
+      "requirement": "Release generated explanations only after reviewers trace every material claim to a citation",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/services/task_comparison.rb",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/answer-check.py",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/report.md",
+            "lines": [
+              47
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              30
+            ]
+          }
+        ],
+        "live_checks": [
+          "compare",
+          "unsupported"
+        ]
+      },
+      "finding": "Reviewed passages and offline conditional answer prototypes exist. Live generation is disabled and the claim gate failed the reported sample.",
+      "lane": "B",
+      "effort_lane_hours": 16,
+      "dependencies": [
+        "embeddings",
+        "labels",
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q16",
+      "vision_line": 89,
+      "requirement": "Invalidate affected comparisons when evidence changes",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/services/task_comparison.rb",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              177,
+              240
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              474
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              26
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "compare",
+          "manifest_detail"
+        ]
+      },
+      "finding": "Structured comparison reads current fields, with no generated comparison cache to invalidate. Revision-aware invalidation remains part of generated explanations.",
+      "lane": "B",
+      "effort_lane_hours": 6,
+      "dependencies": [
+        "embeddings",
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q17",
+      "vision_line": 91,
+      "requirement": "Serve release-aware direct and reverse dependencies",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              245,
+              404
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/release_dependents.rb",
+            "lines": [
+              106
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377n/report.md",
+            "lines": [
+              7,
+              8
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              9
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_detail",
+          "tables_dependents"
+        ]
+      },
+      "finding": "Release payload includes direct ranges, and the reverse view serves bounded version-matching rows and a cursor."
+    },
+    {
+      "id": "Q18",
+      "vision_line": 91,
+      "requirement": "Serve release diffs from stored snapshots",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              318,
+              375,
+              404
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/release_selection.rb",
+            "lines": [
+              22
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              7,
+              8
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_diff"
+        ]
+      },
+      "finding": "Side-by-side release selection compares compatibility and runtime/artifact evidence. No general source or changelog diff was found.",
+      "lane": "C",
+      "effort_lane_hours": 16,
+      "dependencies": [
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q19",
+      "vision_line": 91,
+      "requirement": "Serve dated package request trends",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/trending_controller.rb",
+            "lines": [
+              35
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/packages/_show_stats.html.erb",
+            "lines": [
+              61
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/catalog_import.rb",
+            "lines": [
+              205
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzc/report.md",
+            "lines": [
+              7,
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "csv",
+          "runtime_pkg"
+        ]
+      },
+      "finding": "API exposes dated 14-day current/prior request windows and their counts."
+    },
+    {
+      "id": "Q20",
+      "vision_line": 91,
+      "requirement": "Build author and organization histories across snapshots",
+      "status": "missing",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "config/routes.rb",
+            "lines": [
+              46
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/users_controller.rb",
+            "lines": [
+              1
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              160
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              31
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzl/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "example",
+          "observations"
+        ]
+      },
+      "finding": "User pages and repository activity exist. Neither establishes a verified author/organization identity timeline across transfers.",
+      "lane": "C",
+      "effort_lane_hours": 20,
+      "dependencies": [
+        "mirror",
+        "labels"
+      ]
+    },
+    {
+      "id": "Q21",
+      "vision_line": 91,
+      "requirement": "Match citations, licenses and advisories and review ambiguous identities",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              404
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/models/package.rb",
+            "lines": [
+              492,
+              521
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/advisory_feed.py",
+            "lines": [
+              159
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377h/report.md",
+            "lines": [
+              17,
+              19,
+              29
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzx/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "release",
+          "release_match_Graphs",
+          "release_match_NCDatasets",
+          "release_match_MbedTLS"
+        ]
+      },
+      "finding": "Scoped citations/license/advisories exist. Coverage and review of ambiguous matches are incomplete across the catalog.",
+      "lane": "C",
+      "effort_lane_hours": 16,
+      "dependencies": [
+        "mirror",
+        "labels"
+      ]
+    },
+    {
+      "id": "Q22",
+      "vision_line": 91,
+      "requirement": "Provide Atom feeds for releases, yanks and measured regressions",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              2,
+              502,
+              523
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/observations.atom.builder",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              37
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzb/report.md",
+            "lines": [
+              15
+            ]
+          }
+        ],
+        "live_checks": [
+          "changes",
+          "yanks",
+          "regressions",
+          "runtime_feed"
+        ]
+      },
+      "finding": "Releases emit entries and the yank filter responds. Runtime observations exist, but the measured-regression filter returns 400.",
+      "lane": "D",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "builds"
+      ]
+    },
+    {
+      "id": "Q23",
+      "vision_line": 91,
+      "requirement": "Use daily ecosystem deltas and weekly reconciliation",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/refresh_catalog.py",
+            "lines": [
+              130,
+              420
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_snapshots.py",
+            "lines": [
+              110,
+              157,
+              282
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              11
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              20
+            ]
+          }
+        ],
+        "live_checks": [
+          "delta",
+          "manifest_detail",
+          "coverage"
+        ]
+      },
+      "finding": "Regular snapshot deltas exist. Weekly reconciliation across ecosystem evidence producers is not established.",
+      "lane": "A",
+      "effort_lane_hours": 8,
+      "dependencies": [
+        "mirror",
+        "builds",
+        "labels"
+      ]
+    },
+    {
+      "id": "Q24",
+      "vision_line": 91,
+      "requirement": "Keep an exact historical comparison reproducible after a newer release arrives",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              285,
+              318,
+              375
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/release_selection.rb",
+            "lines": [
+              22
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              7,
+              10
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_diff",
+          "historical_valid",
+          "historical_diff"
+        ]
+      },
+      "finding": "Pinned release coordinates work. Comparison payload is assembled from live catalog metadata and receipts, with no immutable historical comparison acceptance replay.",
+      "lane": "C",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "mirror",
+        "builds"
+      ]
+    },
+    {
+      "id": "Q25",
+      "vision_line": 93,
+      "requirement": "Expose the same schema version and snapshot ID across UUID API, Julia iterators and checksummed bulk JSONL",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/application_controller.rb",
+            "lines": [
+              256
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              443
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "src/JuliaPackages.jl",
+            "lines": [
+              32,
+              49
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377f/report.md",
+            "lines": [
+              33
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377j/report.md",
+            "lines": [
+              17
+            ]
+          }
+        ],
+        "live_checks": [
+          "example",
+          "list",
+          "checksum",
+          "manifest_detail",
+          "bulk"
+        ]
+      },
+      "finding": "API and sidecar agree. Julia provides a separate manifest reader and bare row iterator, with no provenance on the iterator itself or per bulk row.",
+      "lane": "D",
+      "effort_lane_hours": 7,
+      "dependencies": [
+        "MCP"
+      ]
+    },
+    {
+      "id": "Q26",
+      "vision_line": 93,
+      "requirement": "Expose release-specific evidence",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "config/routes.rb",
+            "lines": [
+              20
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              285,
+              404
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377oa/report.md",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzb/report.md",
+            "lines": [
+              3
+            ]
+          }
+        ],
+        "live_checks": [
+          "release_detail",
+          "evidence_fields"
+        ]
+      },
+      "finding": "UUID, registry, release, exact tree and source evidence are addressable."
+    },
+    {
+      "id": "Q27",
+      "vision_line": 93,
+      "requirement": "Export checksummed deltas including deletion records",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/catalog_snapshots.py",
+            "lines": [
+              282,
+              319
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              465
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "src/JuliaPackages.jl",
+            "lines": [
+              32
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              37
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzk/report.md",
+            "lines": [
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "delta",
+          "manifest_detail",
+          "deletion",
+          "deletion_manifest"
+        ]
+      },
+      "finding": "The current delta has zero deletes. The retained delta from 1377zzzk returns one deleted UUID and its downloaded hash matches its manifest."
+    },
+    {
+      "id": "Q28",
+      "vision_line": 93,
+      "requirement": "Expose bounded read-only MCP search, package, examples and compare over the UUID API",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "bin/catalog_mcp.rb",
+            "lines": [
+              12,
+              33,
+              73,
+              112
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377c/report.md",
+            "lines": [
+              23
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377e/report.md",
+            "lines": [
+              42
+            ]
+          }
+        ],
+        "live_checks": [
+          "mcp_init",
+          "mcp_search",
+          "mcp_package",
+          "mcp_examples",
+          "mcp_compare",
+          "http_mcp"
+        ]
+      },
+      "finding": "Four tools return structured data through stdio GETs to port 3777. There is no HTTP transport at /mcp."
+    },
+    {
+      "id": "Q29",
+      "vision_line": 93,
+      "requirement": "Pin a supported MCP protocol revision and exercise a real client at release time",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "bin/catalog_mcp.rb",
+            "lines": [
+              7,
+              136
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377d/mcp-client.py",
+            "lines": [
+              1
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377e/report.md",
+            "lines": [
+              42
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzzn/report.md",
+            "lines": [
+              5
+            ]
+          }
+        ],
+        "live_checks": [
+          "mcp_init",
+          "mcp_release"
+        ]
+      },
+      "finding": "Official Python SDK 1.26.0 negotiated 2025-11-25 and read the exact release from the live catalog."
+    },
+    {
+      "id": "Q30",
+      "vision_line": 93,
+      "requirement": "Keep upstream prose as quoted evidence data",
+      "status": "built-and-verified",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/evidence_controller.rb",
+            "lines": [
+              197
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "bin/catalog_mcp.rb",
+            "lines": [
+              121
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377m/report.md",
+            "lines": [
+              16
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zb/report.md",
+            "lines": [
+              47
+            ]
+          }
+        ],
+        "live_checks": [
+          "evidence_fields",
+          "mcp_search"
+        ]
+      },
+      "finding": "Upstream text stays under evidence fields and excerpts within serialized tool data."
+    },
+    {
+      "id": "Q31",
+      "vision_line": 93,
+      "requirement": "Run isolated tests on a stratified package sample",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/census_capsule.py",
+            "lines": [
+              130,
+              300
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              404
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              32,
+              36
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzx/report.md",
+            "lines": [
+              9
+            ]
+          }
+        ],
+        "live_checks": [
+          "runtime_feed",
+          "release_match_TruncateSingularValues"
+        ]
+      },
+      "finding": "Isolated publisher tests and targeted cohorts exist. A maintained stratified sample with explicit strata and coverage is not established.",
+      "lane": "C",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "builds",
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q32",
+      "vision_line": 93,
+      "requirement": "Test changed high-impact dependents in isolation",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/controllers/catalog_controller.rb",
+            "lines": [
+              245,
+              279
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "app/services/release_dependents.rb",
+            "lines": [
+              106
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/census_capsule.py",
+            "lines": [
+              300
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377n/report.md",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzh/report.md",
+            "lines": [
+              7
+            ]
+          }
+        ],
+        "live_checks": [
+          "tables_dependents",
+          "runtime_feed"
+        ]
+      },
+      "finding": "Reverse declarations and selected executed assertions exist. No recurring trigger/selection by changed high-impact dependency was verified.",
+      "lane": "C",
+      "effort_lane_hours": 16,
+      "dependencies": [
+        "builds",
+        "mirror"
+      ]
+    },
+    {
+      "id": "Q33",
+      "vision_line": 93,
+      "requirement": "Report test provenance and repeated warm imports on matching hardware",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Rails",
+            "path": "app/views/catalog/_runtime_observations.html.erb",
+            "lines": [
+              28,
+              56
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/runtime_projection.py",
+            "lines": [
+              45,
+              54,
+              250
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzh/report.md",
+            "lines": [
+              7
+            ]
+          },
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zzx/report.md",
+            "lines": [
+              9
+            ]
+          }
+        ],
+        "live_checks": [
+          "runtime_pkg",
+          "runtime_feed",
+          "release_match_TruncateSingularValues"
+        ]
+      },
+      "finding": "Test and timing receipt fields exist. Sampled runtime observations do not establish matched-hardware repeated timing across the planned sample.",
+      "lane": "C",
+      "effort_lane_hours": 10,
+      "dependencies": [
+        "builds"
+      ]
+    },
+    {
+      "id": "Q34",
+      "vision_line": 93,
+      "requirement": "Refresh execution on changed trees, dependency resolution, toolchain or measurement method",
+      "status": "partial",
+      "evidence": {
+        "code": [
+          {
+            "repo": "Julia",
+            "path": "bin/build_census.py",
+            "lines": [
+              81,
+              94,
+              123
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "bin/runtime_projection.py",
+            "lines": [
+              211,
+              250
+            ]
+          }
+        ],
+        "checkpoints": [
+          {
+            "repo": "Rails",
+            "path": "docs/evidence/1377zc/report.md",
+            "lines": [
+              34
+            ]
+          },
+          {
+            "repo": "Julia",
+            "path": "docs/evidence/1377zzzq/report.md",
+            "lines": [
+              3,
+              11
+            ]
+          }
+        ],
+        "live_checks": [
+          "runtime_pkg",
+          "runtime_feed"
+        ]
+      },
+      "finding": "Exact tree, registry and runtime scoping exists. There is no verified recurring refresh covering all four invalidators, especially timing-method changes.",
+      "lane": "C",
+      "effort_lane_hours": 12,
+      "dependencies": [
+        "builds",
+        "mirror"
+      ]
+    }
+  ],
+  "lanes": {
+    "A": {
+      "name": "Acquisition and publication",
+      "depends_on": [
+        "mirror",
+        "builds",
+        "labels"
+      ],
+      "write_sets": {
+        "Julia": [
+          "bin/mirror_repositories.py",
+          "bin/mirror_unregistered.py",
+          "bin/scheduled_mirror.py",
+          "bin/refresh_catalog.py",
+          "bin/catalog_summary.py",
+          "bin/catalog_snapshots.py",
+          "bin/resume_discovery.py",
+          "bin/recover_release_trees.py",
+          "test/test_catalog_publication.py"
+        ],
+        "Rails": [
+          "app/services/catalog_import.rb",
+          "test/models/verified_catalog_delta_test.rb"
+        ]
+      },
+      "handoff": "Publish source dispositions and stable snapshot/receipt fields. Keep provider retries and the Sandia floor in the existing workers.",
+      "rows": [
+        "S21",
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q07",
+        "Q23"
+      ],
+      "effort_lane_hours": 68
+    },
+    "B": {
+      "name": "Retrieval and grounded comparisons",
+      "depends_on": [
+        "mirror",
+        "labels",
+        "embeddings"
+      ],
+      "write_sets": {
+        "Julia": [
+          "bin/passage_pilot.py",
+          "bin/syntax_passages.py",
+          "bin/retrieval_eval.py",
+          "test/test_retrieval_eval.py"
+        ],
+        "Rails": [
+          "app/services/package_search.rb",
+          "app/services/package_discovery.rb",
+          "app/services/task_comparison.rb",
+          "app/models/evidence_passage.rb",
+          "lib/tasks/evidence_passages.rake",
+          "bin/search_benchmark.py",
+          "test/models/retrieval_quality_test.rb",
+          "docs/evidence/retrieval-eval/"
+        ]
+      },
+      "handoff": "Consume A’s snapshot and source locators. Deliver the frozen replay command to A’s publisher. Keep generation and semantic promotion gated on independently judged evidence.",
+      "rows": [
+        "S08",
+        "S13",
+        "Q08",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q15",
+        "Q16"
+      ],
+      "effort_lane_hours": 76
+    },
+    "C": {
+      "name": "Release and execution evidence",
+      "depends_on": [
+        "mirror",
+        "builds",
+        "labels"
+      ],
+      "write_sets": {
+        "Julia": [
+          "bin/build_census.py",
+          "bin/build_probe.jl",
+          "bin/census_capsule.py",
+          "bin/runtime_projection.py",
+          "bin/advisory_feed.py",
+          "test/test_release_execution.py"
+        ],
+        "Rails": [
+          "app/models/package.rb",
+          "app/services/release_dependents.rb",
+          "app/services/release_selection.rb",
+          "app/controllers/users_controller.rb",
+          "app/views/users/",
+          "app/views/catalog/coverage.html.erb",
+          "app/views/catalog/release.html.erb",
+          "app/views/catalog/_documented_example.html.erb",
+          "app/views/catalog/_runtime_observations.html.erb",
+          "app/views/packages/_show_catalog.html.erb",
+          "test/controllers/release_dependents_test.rb",
+          "test/models/release_evidence_test.rb"
+        ]
+      },
+      "handoff": "Consume A’s source custody and provide exact release/test receipts and versioned regression records to D. Reuse scheduled workers in the build phase.",
+      "rows": [
+        "S16",
+        "S23",
+        "S24",
+        "S25",
+        "S26",
+        "Q18",
+        "Q20",
+        "Q21",
+        "Q24",
+        "Q31",
+        "Q32",
+        "Q33",
+        "Q34"
+      ],
+      "effort_lane_hours": 152
+    },
+    "D": {
+      "name": "HTTP, Julia and MCP contracts",
+      "depends_on": [
+        "mirror",
+        "builds",
+        "MCP"
+      ],
+      "write_sets": {
+        "Julia": [
+          "src/JuliaPackages.jl",
+          "test/runtests.jl"
+        ],
+        "Rails": [
+          "config/routes.rb",
+          "app/controllers/catalog_controller.rb",
+          "app/views/catalog/changes.atom.builder",
+          "app/views/catalog/observations.atom.builder",
+          "bin/catalog_mcp.rb",
+          "test/controllers/catalog_controller_test.rb",
+          "test/system/vision_horizon_checks_test.rb"
+        ]
+      },
+      "handoff": "Own the shared controller and client contracts. Consume B’s retrieval outputs, C’s release fields, and A’s manifest. Wire measured-regression events into Atom and verify cross-surface parity.",
+      "rows": [
+        "S19",
+        "Q22",
+        "Q25"
+      ],
+      "effort_lane_hours": 22
+    }
+  },
+  "checks": {
+    "bulk": {
+      "method": "GET",
+      "path": "/api/v1/snapshots/808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130/catalog.jsonl.gz",
+      "http_status": 200,
+      "elapsed_ms": 6085.5,
+      "fields": {
+        "bytes": 48110125,
+        "sha256": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "title": "",
+        "markers": [],
+        "records": 44544
+      }
+    },
+    "catalog_split": {
+      "method": "GET",
+      "path": "/api/v1/snapshots/808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130/catalog.jsonl.gz",
+      "http_status": 200,
+      "fields": {
+        "registered": 16781,
+        "unregistered": 27763,
+        "unique_uuid_count": 44544,
+        "source": "Decoded pinned bytes cross-checked against the downloaded archive digest."
+      },
+      "elapsed_ms": 6085.5
+    },
+    "category_filter": {
+      "method": "GET",
+      "path": "/api/v1/search?search=Example.jl&topic=audit-nonexistent-topic&registration=registered",
+      "http_status": 200,
+      "elapsed_ms": 52,
+      "fields": {
+        "packages": 0
+      }
+    },
+    "changes": {
+      "method": "GET",
+      "path": "/changes.atom",
+      "http_status": 200,
+      "elapsed_ms": 79.5,
+      "fields": {
+        "bytes": 11752,
+        "sha256": "3db829572d2e5dc1054596725e96f6b2fcd7748dff5431023869e4c86dc830c3",
+        "title": "JuliaPackages source releases",
+        "markers": [
+          "atom"
+        ],
+        "entries": 40
+      }
+    },
+    "checksum": {
+      "method": "GET",
+      "path": "/api/v1/catalog.sha256",
+      "http_status": 200,
+      "elapsed_ms": 4.5,
+      "fields": {
+        "bytes": 83,
+        "sha256": "27935ae4d3ca4fb30583b3ee8e6d2d2f2f51b5cbb3323a3b1f5003cb2d1f063e",
+        "title": "",
+        "markers": [],
+        "body": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130  catalog.jsonl.gz"
+      }
+    },
+    "compare": {
+      "method": "GET",
+      "path": "/api/v1/compare?left=OrdinaryDiffEq&right=Sundials&task=stiff+differential+equations",
+      "http_status": 200,
+      "elapsed_ms": 211.4,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "task",
+          "julia_version",
+          "packages",
+          "choices",
+          "guides"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "task": "stiff differential equations",
+        "packages": {
+          "n": 2,
+          "first": [
+            {
+              "name": "OrdinaryDiffEq",
+              "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+              "url": "/p/ordinarydiffeq",
+              "license": "MIT"
+            },
+            {
+              "name": "Sundials",
+              "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+              "url": "/p/sundials",
+              "license": null
+            }
+          ]
+        },
+        "guides": null
+      }
+    },
+    "compare_html": {
+      "method": "GET",
+      "path": "/compare?left=Example&right=CSV",
+      "http_status": 200,
+      "elapsed_ms": 792.7,
+      "fields": {
+        "bytes": 18475,
+        "sha256": "0e77deebe2f7b445164ccff448f977370cdc72e6ddbd5b4aa1dc297d37c67bd8",
+        "title": "Compare Julia packages · Julia Packages",
+        "markers": [
+          "Local build",
+          "Verified"
+        ]
+      }
+    },
+    "coverage": {
+      "method": "GET",
+      "path": "/api/v1/coverage",
+      "http_status": 200,
+      "fields": {
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "discovery": {
+          "codeberg": "http_429",
+          "github": "11 repository-count mismatch partitions"
+        },
+        "registry_identities": 188,
+        "labels_awaiting_first_reviewed_purpose": 40600,
+        "historical_corpus": {
+          "uuid_count": 8957,
+          "passages_current_at_observation": 854500,
+          "catalog_revision": "d4992374ccd3b10ad96f594d26463847dffb83f341ba8bd423c8948494fb4cb6"
+        },
+        "passage_corpus_current_at_active_snapshot": false
+      },
+      "elapsed_ms": 167.4
+    },
+    "coverage_html": {
+      "method": "GET",
+      "path": "/coverage",
+      "http_status": 200,
+      "fields": {
+        "title": "Catalog coverage · Julia Packages",
+        "bytes": 42680
+      },
+      "elapsed_ms": 447.7
+    },
+    "coverage_metrics": {
+      "method": "GET",
+      "path": "/api/v1/coverage",
+      "http_status": 200,
+      "fields": {
+        "catalog_uuids": 44544,
+        "observed_at": "2026-12-13T06:16:56.924772Z",
+        "registry_identities": 188,
+        "julia": "1.13.5",
+        "queue": "build-queue.tsv",
+        "first_tranche": null,
+        "production_admission": "scoped_general",
+        "registered_verified_bare": 15687,
+        "registered_eligible": 15967,
+        "unregistered_verified_bare": 8648,
+        "unregistered_eligible": 24475,
+        "distinct_recovered_trees": 16569
+      },
+      "elapsed_ms": 300.7
+    },
+    "csv": {
+      "method": "GET",
+      "path": "/api/v1/packages/336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+      "http_status": 200,
+      "elapsed_ms": 37.3,
+      "fields": {
+        "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+        "name": "CSV",
+        "latest_version": "1.3.0",
+        "repository": "https://github.com/JuliaData/CSV.jl",
+        "subdir": null,
+        "documentation": "https://csv.juliadata.org/stable/",
+        "documentation_evidence": [
+          {
+            "url": "https://csv.juliadata.org/stable/",
+            "name": "CSV",
+            "role": "manual",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "title": "Home · CSV.jl",
+            "source": "https://github.com/juliadata/csv.jl",
+            "status": "identity_observed",
+            "subdir": null,
+            "channel": "stable",
+            "repository": "https://github.com/juliadata/csv.jl",
+            "observed_at": "2026-12-12T03:55:26.379412+00:00",
+            "response_bytes": 19648,
+            "response_sha256": "c555edb66f6a3e9bbc1e8f99822460cbf008c9c7bcdf27ef860d747a3654e1f3",
+            "version_context": "Stable publisher manual. Deployed release unverified.",
+            "deployed_release": null,
+            "package_revision": "b9d8f5e35343288c349f85c86f4b085578a8cf99",
+            "publication_scope": "observed_upstream_manual",
+            "publisher_edit_or_blob_links": [
+              "https://github.com/JuliaData/CSV.jl/blob/main/docs/src/index.md"
+            ]
+          }
+        ],
+        "build_source_scope": "pending",
+        "downloads": {
+          "end": "2026-12-12",
+          "start": "2026-11-13",
+          "trend": {
+            "end": "2026-12-12",
+            "start": "2026-11-29",
+            "increase": -23058,
+            "requests": 60631,
+            "previous_end": "2026-11-28",
+            "previous_start": "2026-11-15",
+            "previous_requests": 83689
+          },
+          "sha256": "64a7d4df2b1df2586b5d7883cf5d85932eebf6a3efbb6b79a8aa5fdb3cc74025",
+          "source": "https://julialang-logs.s3.amazonaws.com/public_outputs/current/package_requests_by_date.csv.gz",
+          "daily_counts": [
+            7895,
+            5373,
+            7102,
+            14456,
+            9930,
+            6940,
+            4522,
+            4743,
+            3889,
+            3066,
+            4601,
+            4645,
+            5578,
+            6450,
+            3762,
+            4005,
+            4227,
+            4289,
+            3611,
+            3694,
+            4435,
+            5827,
+            2880,
+            3295,
+            3984,
+            4754,
+            5460,
+            5513,
+            4688,
+            3974
+          ],
+          "http_statuses": [
+            200,
+            302
+          ],
+          "successful_user_requests": 157588
+        },
+        "install": "Pkg.add(name=\"CSV\", uuid=\"336ed68f-0bac-5ca0-87d4-7b16caf5d00b\")",
+        "source_install_recipe": null,
+        "registries": [
+          "General"
+        ],
+        "runtime": [],
+        "build": {}
+      }
+    },
+    "deletion": {
+      "method": "GET",
+      "path": "/api/v1/snapshots/42ef965b01bb0a82581e3a462b2ceeae58cd31805a44b6918622198a9310c030/delta.jsonl.gz",
+      "http_status": 200,
+      "fields": {
+        "sha256": "ba1451c5dd1a2fe0d20e5eb2eb867d6bacf9e8358662edbfaf0c9f92443e1ca8",
+        "op": "deleted",
+        "uuid": "545cf9b9-f575-4090-a54a-9a5287d37f74"
+      },
+      "elapsed_ms": 19.2
+    },
+    "deletion_manifest": {
+      "method": "GET",
+      "path": "/api/v1/snapshots/42ef965b01bb0a82581e3a462b2ceeae58cd31805a44b6918622198a9310c030?view=compact",
+      "http_status": 200,
+      "fields": {
+        "counts": {
+          "added": 11,
+          "changed": 39,
+          "deleted": 1,
+          "unchanged": 44296
+        },
+        "delta_sha256": "ba1451c5dd1a2fe0d20e5eb2eb867d6bacf9e8358662edbfaf0c9f92443e1ca8"
+      },
+      "elapsed_ms": 287.9
+    },
+    "delta": {
+      "method": "GET",
+      "path": "/api/v1/snapshots/808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130/delta.jsonl.gz",
+      "http_status": 200,
+      "elapsed_ms": 3462.3,
+      "fields": {
+        "bytes": 27589528,
+        "sha256": "f8f5d7f741c778213b1f14bd982f4a7587a045180135d65952d58d9245938f92",
+        "title": "",
+        "markers": [],
+        "records": 10632,
+        "added": 158,
+        "changed": 10474,
+        "deleted": 0
+      }
+    },
+    "evidence_fields": {
+      "method": "GET",
+      "path": "/api/v1/evidence?search=ForwardDiff.jacobian",
+      "http_status": 200,
+      "elapsed_ms": 47.3,
+      "fields": {
+        "blob": "f14a6a7b8bed90a2a56e79c12b65ba846d83428e",
+        "name": "ForwardDiff",
+        "path": "src/jacobian.jl",
+        "commit": null,
+        "sha256": "bdc0bd7828173b116e3825a68c75ba759344595c9177e195d059c366233af531",
+        "source": null,
+        "version": "1.5.1",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "last_line": 16,
+        "first_line": 6,
+        "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+        "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+        "kind": "paragraph",
+        "symbol": "jacobian",
+        "evidence_role": "api_documentation",
+        "deprecation_source": false,
+        "source_scope": "exact_release_locator",
+        "url": "/evidence/4c26332116ff7c447d846ca70dffee28c2ae82c906b3a880ebff802f6e5680f6"
+      }
+    },
+    "evidence_permalink": {
+      "method": "GET",
+      "path": "/evidence/4b38ef21c62915c4efcc9ff08419d24c553d8d244cd46dc2e5f9eaed879b0662",
+      "http_status": 200,
+      "elapsed_ms": 167.7,
+      "fields": {
+        "source_links": [
+          "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md#L15-L29",
+          "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md"
+        ]
+      }
+    },
+    "example": {
+      "method": "GET",
+      "path": "/api/v1/packages/7876af07-990d-54b4-ab0e-23690620f79a",
+      "http_status": 200,
+      "elapsed_ms": 291.6,
+      "fields": {
+        "keys": [
+          "uuid",
+          "name",
+          "description",
+          "description_evidence",
+          "readme",
+          "readme_source_conflict",
+          "release_identity_conflicts",
+          "publisher_alias",
+          "registered",
+          "stdlib",
+          "repository",
+          "registry_deprecations",
+          "homepage",
+          "documentation",
+          "documentation_evidence",
+          "source_authority",
+          "stars",
+          "pushed_at",
+          "verification",
+          "verification_scope",
+          "support_scope",
+          "installation_url",
+          "downloads",
+          "latest_version",
+          "pkg_apps",
+          "build",
+          "build_source_scope",
+          "upstream_ci",
+          "install",
+          "source_install_recipe",
+          "url",
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "runtime_observations",
+          "cross_runtime_test",
+          "publisher_source_tests",
+          "description_review_status",
+          "license_evidence",
+          "verified_install",
+          "pkgeval",
+          "historical_pkgeval",
+          "documented_example",
+          "registrations",
+          "historical_registrations",
+          "historical_registry_observation",
+          "release_fields",
+          "bare_release_fields",
+          "subdir",
+          "forge",
+          "registry_origin",
+          "discovery_copies",
+          "current_source_identity",
+          "publisher_observations",
+          "publisher_discovery",
+          "manifest_dependency",
+          "current_project_version",
+          "registry_source_observation",
+          "registry_origin_redirects",
+          "source_history",
+          "archived_origins",
+          "project_declarations",
+          "citation_metadata",
+          "advisories",
+          "official_advisories",
+          "release_observations",
+          "repository_activity",
+          "historical_repository_activity",
+          "publications",
+          "community_links",
+          "downstream_references",
+          "downstream_assertions",
+          "label_review",
+          "labels"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "name": "Example",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "latest_version": "0.5.5",
+        "build_source_scope": "version_only",
+        "documentation": "https://julialang.github.io/Example.jl/stable/",
+        "install": "Pkg.add(name=\"Example\", uuid=\"7876af07-990d-54b4-ab0e-23690620f79a\")",
+        "registrations": {
+          "n": 1,
+          "first": [
+            {
+              "name": "Example",
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "registry": {
+                "url": "https://github.com/JuliaRegistries/General.git",
+                "name": "General",
+                "uuid": "23338594-aafe-5451-b93e-139f81909106",
+                "sha256": "54e719d7b56677706ab7525e6321a5ae3458bf5c4a18826dd271b0ff2118e4a6",
+                "archive": "JuliaRegistries--General-7ab891c72553eb260fd42422664f8c43fcf97462.tar.gz"
+              }
+            }
+          ]
+        },
+        "runtime_observations": {
+          "n": 2,
+          "first": [
+            {
+              "name": "Example",
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "version": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "observed_at": "2026-12-11T11:53:43.930328+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            },
+            {
+              "name": "Example",
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "version": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "observed_at": "2026-12-11T04:07:43.412949+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            }
+          ]
+        },
+        "build": {
+          "cache_mode": "shared_depot",
+          "install": true,
+          "install_seconds": 0.895177292,
+          "julia": "1.13.5",
+          "load": true,
+          "load_seconds": 0.196498583,
+          "name": "Example",
+          "platform": "arm64-apple-darwin27.2.0",
+          "precompile": true,
+          "precompile_seconds": 0.209496167,
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "version": "0.5.5",
+          "observed_at": "2026-12-10T15:58:47Z"
+        },
+        "documented_example": {
+          "path": "src/Example.jl",
+          "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "lines": [
+            10,
+            15
+          ],
+          "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "version": "0.5.5",
+          "expected": "12",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "observation": {
+            "julia": "1.13.5",
+            "platform": "arm64-apple-darwin27.2.0",
+            "assertion": "Example.domath(7) == 12",
+            "cache_mode": "existing_package_image",
+            "observed_on": "2026-12-10"
+          }
+        },
+        "downloads": "{'end': '2026-12-12', 'start': '2026-11-13', 'trend': {'end': '2026-12-12', 'start': '2026-11-29', 'increase': -723, 'requests': 20217, 'previous_end': '2026-11-28', 'previous_start': '2026-11-15', 'previous_requests': 20940}, 'sha256': '64a7d4df2b1df2586b5d7883cf5d85932eebf6a3efbb6b79a8aa5fdb3cc74025', 'source': 'https://julialang-logs.s3.amazonaws.com/public_outputs/current/package_requests_by_date.csv.gz', 'daily_counts': [571, 519, 498, 422, 391, 307, 5344, 918, 6549, 887, 401, 749, 770, 1059, 1731, 914, 1871, 1255, 1566, 1100, 1384, 799, 1",
+        "advisories": null
+      }
+    },
+    "example_disk": {
+      "method": "LOCAL FILE READ",
+      "path": "build-census/julia-1.13.5/{Example UUID}-{version}.json",
+      "fields": {
+        "versions": [
+          "0.5.4",
+          "0.5.5"
+        ],
+        "julia": "1.13.5",
+        "install": true,
+        "precompile": true,
+        "load": true,
+        "source_tree": null,
+        "latest_load_seconds": 0.196498583,
+        "latest_cache_mode": "shared_depot",
+        "platform": "arm64-apple-darwin27.2.0"
+      }
+    },
+    "example_package": {
+      "method": "GET",
+      "path": "/api/v1/packages/7876af07-990d-54b4-ab0e-23690620f79a",
+      "http_status": 200,
+      "elapsed_ms": 36,
+      "fields": {
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "name": "Example",
+        "latest_version": "0.5.5",
+        "repository": "https://github.com/JuliaLang/Example.jl",
+        "subdir": null,
+        "documentation": "https://julialang.github.io/Example.jl/stable/",
+        "documentation_evidence": [
+          {
+            "url": "https://julialang.github.io/Example.jl/stable/",
+            "name": "Example",
+            "role": "manual",
+            "title": "Example · Example.jl",
+            "source": "https://github.com/JuliaLang/Example.jl/blob/82d1224c32990c0105898fa44009864f5648e98d/README.md",
+            "status": "identity_observed",
+            "subdir": null,
+            "channel": "stable",
+            "revision": "1fa04f46f2cdb82f820da3da39afeb5709322308",
+            "repository": "https://github.com/julialang/example.jl",
+            "observed_at": "2026-12-11T09:11:43.139075+00:00",
+            "response_bytes": 7482,
+            "response_sha256": "c34e39973e2bd3a9632335b9a8aa691c1302711b8fa74a6f3bfd6a865074272e",
+            "version_context": "stable documentation channel",
+            "attribution_line": 3,
+            "deployed_release": null,
+            "publication_scope": "observed_upstream_manual",
+            "original_readme_link": "https://JuliaLang.github.io/Example.jl/stable"
+          }
+        ],
+        "build_source_scope": "version_only",
+        "downloads": {
+          "end": "2026-12-12",
+          "start": "2026-11-13",
+          "trend": {
+            "end": "2026-12-12",
+            "start": "2026-11-29",
+            "increase": -723,
+            "requests": 20217,
+            "previous_end": "2026-11-28",
+            "previous_start": "2026-11-15",
+            "previous_requests": 20940
+          },
+          "sha256": "64a7d4df2b1df2586b5d7883cf5d85932eebf6a3efbb6b79a8aa5fdb3cc74025",
+          "source": "https://julialang-logs.s3.amazonaws.com/public_outputs/current/package_requests_by_date.csv.gz",
+          "daily_counts": [
+            571,
+            519,
+            498,
+            422,
+            391,
+            307,
+            5344,
+            918,
+            6549,
+            887,
+            401,
+            749,
+            770,
+            1059,
+            1731,
+            914,
+            1871,
+            1255,
+            1566,
+            1100,
+            1384,
+            799,
+            1094,
+            1364,
+            1282,
+            1843,
+            1188,
+            1186,
+            1413,
+            2872
+          ],
+          "http_statuses": [
+            200,
+            302
+          ],
+          "successful_user_requests": 42247
+        },
+        "install": "Pkg.add(name=\"Example\", uuid=\"7876af07-990d-54b4-ab0e-23690620f79a\")",
+        "source_install_recipe": null,
+        "registries": [
+          "General"
+        ],
+        "runtime": [
+          {
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "platform": "arm64 macOS laptop"
+          },
+          {
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "platform": "arm64 macOS laptop"
+          }
+        ],
+        "build": {
+          "cache_mode": "shared_depot",
+          "install": true,
+          "julia": "1.13.5",
+          "load": true,
+          "platform": "arm64-apple-darwin27.2.0",
+          "precompile": true,
+          "version": "0.5.5"
+        }
+      }
+    },
+    "frozen": {
+      "method": "GET",
+      "path": "/api/v1/search?search={frozen query}&summary=compact",
+      "http_status": 200,
+      "fields": {
+        "queries": 40,
+        "http_200": 40,
+        "identity_top_one": 10,
+        "judged_task_top_five": 7,
+        "zero_results": 0,
+        "median_ms": 246.7
+      },
+      "baseline": {
+        "queries": 40,
+        "identity_top_one": 0,
+        "judged_task_top_five": 6,
+        "zero_results": 6,
+        "median_ms": 2615.25
+      },
+      "queries": [
+        {
+          "query": "Example",
+          "intent": "identity",
+          "status": 200,
+          "ms": 66.3,
+          "first_five": [
+            "/p/example",
+            "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+            "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+            "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+            "/p/example-24737460-d699-470d-babd-176301b49870"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Example.jl",
+          "intent": "identity",
+          "status": 200,
+          "ms": 32.7,
+          "first_five": [
+            "/p/example",
+            "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+            "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+            "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+            "/p/example-24737460-d699-470d-babd-176301b49870"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Makie",
+          "intent": "identity",
+          "status": 200,
+          "ms": 14.9,
+          "first_five": [
+            "/p/makie"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "CSV",
+          "intent": "identity",
+          "status": 200,
+          "ms": 30.2,
+          "first_five": [
+            "/p/csv",
+            "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "DataFrames",
+          "intent": "identity",
+          "status": 200,
+          "ms": 15.3,
+          "first_five": [
+            "/p/dataframes"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Plots",
+          "intent": "identity",
+          "status": 200,
+          "ms": 13.4,
+          "first_five": [
+            "/p/plots",
+            "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+            "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "OrdinaryDiffEq",
+          "intent": "identity",
+          "status": 200,
+          "ms": 14.5,
+          "first_five": [
+            "/p/ordinarydiffeq"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "StatsBase",
+          "intent": "identity",
+          "status": 200,
+          "ms": 44.8,
+          "first_five": [
+            "/p/statsbase"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "CairoMakie",
+          "intent": "identity",
+          "status": 200,
+          "ms": 16.7,
+          "first_five": [
+            "/p/cairomakie"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "intent": "identity",
+          "status": 200,
+          "ms": 35.5,
+          "first_five": [
+            "/p/example"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Dataframse",
+          "intent": "typo",
+          "status": 200,
+          "ms": 876.3,
+          "first_five": [
+            "/p/dataframes",
+            "/p/dataframedbs"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "OrdinayDiffEq",
+          "intent": "typo",
+          "status": 200,
+          "ms": 72,
+          "first_five": [
+            "/p/ordinarydiffeq"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Makiee",
+          "intent": "typo",
+          "status": 200,
+          "ms": 124,
+          "first_five": [
+            "/p/makie",
+            "/p/makieextra",
+            "/p/makieextras",
+            "/p/makierc",
+            "/p/makieapp"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "CairoMaki",
+          "intent": "typo",
+          "status": 200,
+          "ms": 703.9,
+          "first_five": [
+            "/p/cairomakie",
+            "/p/cairomakie_demos",
+            "/p/modiaplot_cairomakie",
+            "/p/signaltablesinterface_cairomakie",
+            "/p/fancymakie"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "StatBase",
+          "intent": "typo",
+          "status": 200,
+          "ms": 96.4,
+          "first_five": [
+            "/p/statsbase",
+            "/p/stanbase"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Plotss",
+          "intent": "typo",
+          "status": 200,
+          "ms": 67.5,
+          "first_five": [
+            "/p/plots",
+            "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+            "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+            "/p/plotsvg",
+            "/p/plotslh"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "stiff differential equations",
+          "intent": "task",
+          "status": 200,
+          "ms": 584.6,
+          "first_five": [
+            "/p/sundials",
+            "/p/parameterizedfunctions",
+            "/p/ordinarydiffeq",
+            "/p/scimlworkshop",
+            "/p/earthscimlbase"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "read csv missing values",
+          "intent": "task",
+          "status": 200,
+          "ms": 3063.8,
+          "first_five": [
+            "/p/csv",
+            "/p/fluorescencecorrelationfitting",
+            "/p/mice",
+            "/p/tidierfiles",
+            "/p/jumpconverter"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "linear mixed models",
+          "intent": "task",
+          "status": 200,
+          "ms": 520.1,
+          "first_five": [
+            "/p/flxqtl",
+            "/p/bulklmm",
+            "/p/fastlmmlight",
+            "/p/bulklmm-ac088af4-5685-4765-82d7-2ae9ca905a46",
+            "/p/fastlmm"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "automatic differentiation",
+          "intent": "task",
+          "status": 200,
+          "ms": 3275.3,
+          "first_five": [
+            "/p/financialmontecarlo",
+            "/p/forwarddiff",
+            "/p/characteristicinvfourier",
+            "/p/quantumgradientgenerators",
+            "/p/mooncake"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "sparse linear solve",
+          "intent": "task",
+          "status": 200,
+          "ms": 267.7,
+          "first_five": [
+            "/p/krylovsubspacemethods",
+            "/p/raytraceheattransfer",
+            "/p/qrmumps",
+            "/p/plautbeamcolumnelement",
+            "/p/datacollocations"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "read netcdf",
+          "intent": "task",
+          "status": 200,
+          "ms": 870.9,
+          "first_five": [
+            "/p/seismicwavepc",
+            "/p/yaxarrays",
+            "/p/springsteel",
+            "/p/climaanalysis",
+            "/p/climatology"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "fourier transform",
+          "intent": "task",
+          "status": 200,
+          "ms": 1499.3,
+          "first_five": [
+            "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+            "/p/pnufft",
+            "/p/nfftoperators",
+            "/p/fftindexing",
+            "/p/fftl"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "sparse jacobian",
+          "intent": "task",
+          "status": 200,
+          "ms": 5428.4,
+          "first_five": [
+            "/p/abstractdifferentiation",
+            "/p/quantizedsystemsolver",
+            "/p/normalsplines",
+            "/p/parallelmcmc",
+            "/p/riemanntheta"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "bayesian inference",
+          "intent": "task",
+          "status": 200,
+          "ms": 705.1,
+          "first_five": [
+            "/p/nonparametricvi",
+            "/p/pybayesianinference",
+            "/p/barbay",
+            "/p/bayesianworkflows",
+            "/p/dpomps"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "integer programming",
+          "intent": "task",
+          "status": 200,
+          "ms": 901.3,
+          "first_five": [
+            "/p/guessworkquantumsideinfo",
+            "/p/powerwatermodels",
+            "/p/ooesalgorithm",
+            "/p/decisionprogramming",
+            "/p/mkltwostagero"
+          ],
+          "task_hit": false,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "survival analysis",
+          "intent": "task",
+          "status": 200,
+          "ms": 474.6,
+          "first_five": [
+            "/p/discretedynamicsurvivalanalysis",
+            "/p/bayesiansurvival",
+            "/p/survival",
+            "/p/survivalmakie",
+            "/p/ddsalinelists"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "write parquet",
+          "intent": "task",
+          "status": 200,
+          "ms": 527.3,
+          "first_five": [
+            "/p/parquet",
+            "/p/parquet2",
+            "/p/banyandataframes",
+            "/p/tidierfiles",
+            "/p/quansiftmarketdata"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "parallel hdf5",
+          "intent": "task",
+          "status": 200,
+          "ms": 166.7,
+          "first_five": [
+            "/p/vahana",
+            "/p/pencilarrays",
+            "/p/hdf5",
+            "/p/carlo",
+            "/p/pincflow"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "spectral clustering",
+          "intent": "task",
+          "status": 200,
+          "ms": 225.7,
+          "first_five": [
+            "/p/graphclustering",
+            "/p/spectralclustering",
+            "/p/similaritynetworkfusion",
+            "/p/pccaplus",
+            "/p/geoclustering"
+          ],
+          "task_hit": true,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "DataFrames.select!",
+          "intent": "symbol",
+          "status": 200,
+          "ms": 69.9,
+          "first_five": [
+            "/p/dataframes",
+            "/p/bioprofiling",
+            "/p/keyedframes"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "CSV.File",
+          "intent": "symbol",
+          "status": 200,
+          "ms": 85.6,
+          "first_five": [
+            "/p/csv"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "Makie.Figure",
+          "intent": "symbol",
+          "status": 200,
+          "ms": 72.5,
+          "first_five": [
+            "/p/makie",
+            "/p/manifoldmakie"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "LinearAlgebra.mul!",
+          "intent": "symbol",
+          "status": 200,
+          "ms": 377.2,
+          "first_five": [
+            "/p/linearalgebra-966c3bde-44e8-464b-95bd-76933576f634",
+            "/p/cusparse-73afeafa-0bba-43fd-b292-ab35d50d67a4",
+            "/p/fields",
+            "/p/invariantmeasures",
+            "/p/markovmodels"
+          ],
+          "task_hit": null,
+          "runtime_symbol": "LinearAlgebra.mul!",
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "solve!",
+          "intent": "symbol",
+          "status": 200,
+          "ms": 6333.6,
+          "first_five": [
+            "/p/dampedlinearsolve",
+            "/p/powermatricescore",
+            "/p/hypre",
+            "/p/juliavariables",
+            "/p/tumorgrowth"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "@variable",
+          "intent": "symbol",
+          "status": 200,
+          "ms": 4203.5,
+          "first_five": [
+            "/p/jump",
+            "/p/relog",
+            "/p/setprog",
+            "/p/switchonsafety",
+            "/p/mkltwostagero"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "alternatives to DataFrames",
+          "intent": "alternatives",
+          "status": 200,
+          "ms": 504,
+          "first_five": [
+            "/p/fracdemand",
+            "/p/powerdyndata",
+            "/p/sugarkelp",
+            "/p/ordinalmultinomialmodels",
+            "/p/pptx"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "alternatives to Plots",
+          "intent": "alternatives",
+          "status": 200,
+          "ms": 438.5,
+          "first_five": [
+            "/p/eftfitter",
+            "/p/gradus-ea6e6cce-ab81-4eb4-bec6-db9c6bf0ec7d",
+            "/p/gadfly",
+            "/p/semidiscretizationmethod",
+            "/p/geneticsmakie"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "ODE solvers with events",
+          "intent": "alternatives",
+          "status": 200,
+          "ms": 334.7,
+          "first_five": [
+            "/p/bloodflowtrixi",
+            "/p/quantizedsystemsolver",
+            "/p/fmiexchange",
+            "/p/catalyst",
+            "/p/kinematicdriver"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        },
+        {
+          "query": "CSV readers with streaming",
+          "intent": "alternatives",
+          "status": 200,
+          "ms": 108.3,
+          "first_five": [
+            "/p/opencage",
+            "/p/celestialmechanics",
+            "/p/practicalmechanicalsimulation",
+            "/p/rxnhelperutils",
+            "/p/miniobserve"
+          ],
+          "task_hit": null,
+          "runtime_symbol": null,
+          "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        }
+      ]
+    },
+    "historical_diff": {
+      "method": "GET",
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?compare_version=0.5.4&tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf&compare_tree=0000000000000000000000000000000000000000",
+      "http_status": 404,
+      "elapsed_ms": 6.9,
+      "fields": {}
+    },
+    "historical_valid": {
+      "method": "GET",
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?compare_version=0.5.4&tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf&compare_tree=11820aa9c229fd3833d4bd69e5e75ef4e7273bf1",
+      "http_status": 200,
+      "elapsed_ms": 9.9,
+      "fields": {
+        "releases": [
+          {
+            "version": "0.5.5",
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf"
+          },
+          {
+            "version": "0.5.4",
+            "tree": "11820aa9c229fd3833d4bd69e5e75ef4e7273bf1"
+          }
+        ]
+      }
+    },
+    "home": {
+      "method": "GET",
+      "path": "/",
+      "http_status": 200,
+      "fields": {
+        "x_runtime_seconds": 2.222825,
+        "analytics_callback": "possible DB writes as an application side effect"
+      }
+    },
+    "http_mcp": {
+      "method": "GET",
+      "path": "/mcp",
+      "http_status": 404,
+      "elapsed_ms": 23.8,
+      "fields": {
+        "keys": []
+      }
+    },
+    "identity": {
+      "method": "GET",
+      "path": "/api/v1/search?search=Example.jl",
+      "http_status": 200,
+      "fields": {
+        "first": "Example",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "match_reason": "Exact name",
+        "packages": 19
+      },
+      "elapsed_ms": 572.8
+    },
+    "list": {
+      "method": "GET",
+      "path": "/api/v1/packages.json",
+      "http_status": 200,
+      "elapsed_ms": 308.5,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "packages",
+          "next_cursor"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "next_cursor": "0090f474-c28d-4577-9e1b-9155814dbffa",
+        "packages": {
+          "n": 100,
+          "first": [
+            {
+              "name": "SOAD",
+              "uuid": "00000000-0000-0000-0000-000000000001",
+              "url": "/p/upjulialoader"
+            },
+            {
+              "name": "OnlinePCAModule",
+              "uuid": "00000000-0000-0000-0000-000000000005",
+              "url": "/p/onlinepcamodule"
+            },
+            {
+              "name": "PKGNAME",
+              "uuid": "00000000-0000-0000-0000-123456789010",
+              "url": "/p/pkgname"
+            }
+          ]
+        }
+      }
+    },
+    "manifest_detail": {
+      "method": "GET",
+      "path": "/api/v1/snapshots/808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130?view=compact",
+      "http_status": 200,
+      "elapsed_ms": 42,
+      "fields": {
+        "delta": {
+          "counts": {
+            "added": 158,
+            "changed": 10474,
+            "deleted": 0,
+            "unchanged": 33912
+          },
+          "from": "37c9317071fb6324e5d6412491414d3547ef56fdc1f6dc98ec6fe56af3a3bc10",
+          "sha256": "f8f5d7f741c778213b1f14bd982f4a7587a045180135d65952d58d9245938f92"
+        },
+        "observations_sha256": "db817eba9502ae3c406ef217c9cab2b269d8fbbc0925afdb6ec77174898ba696",
+        "observed_at": "2026-12-13T06:00:55.042472+00:00",
+        "package_feed_shards": 4026,
+        "packages": 44544,
+        "registry_generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+        "schema_version": 1,
+        "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+      }
+    },
+    "mcp_compare": {
+      "method": "MCP tools/call",
+      "transport": "stdio to HTTP GET on port 3777",
+      "tool": "compare",
+      "args": {
+        "left": "Example",
+        "right": "CSV"
+      },
+      "status": "success",
+      "fields": {
+        "isError": false,
+        "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "schema_version": 1,
+        "packages": [
+          "Example",
+          "CSV"
+        ]
+      }
+    },
+    "mcp_examples": {
+      "method": "MCP tools/call",
+      "transport": "stdio to HTTP GET on port 3777",
+      "tool": "get_example",
+      "args": {
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.5.5"
+      },
+      "status": "success",
+      "fields": {
+        "isError": false,
+        "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "schema_version": 1,
+        "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "expected": "12"
+      }
+    },
+    "mcp_init": {
+      "method": "MCP initialize + tools/list",
+      "transport": "stdio",
+      "status": "success",
+      "fields": {
+        "client_sdk": "Python MCP SDK 1.26.0",
+        "protocol_version": "2025-11-25",
+        "tool_count": 9,
+        "server": "JuliaPackages"
+      }
+    },
+    "mcp_package": {
+      "method": "MCP tools/call",
+      "transport": "stdio to HTTP GET on port 3777",
+      "tool": "get_package",
+      "args": {
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+      },
+      "status": "success",
+      "fields": {
+        "isError": false,
+        "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "schema_version": 1,
+        "expected": "12"
+      }
+    },
+    "mcp_release": {
+      "method": "MCP tools/call",
+      "transport": "stdio to HTTP GET on port 3777",
+      "tool": "get_release",
+      "args": {
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.5.5"
+      },
+      "status": "success",
+      "fields": {
+        "isError": false,
+        "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "schema_version": 1,
+        "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "expected": "12"
+      }
+    },
+    "mcp_search": {
+      "method": "MCP tools/call",
+      "transport": "stdio to HTTP GET on port 3777",
+      "tool": "search",
+      "args": {
+        "query": "ForwardDiff.jacobian",
+        "summary": "compact"
+      },
+      "status": "success",
+      "fields": {
+        "isError": false,
+        "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "schema_version": 1,
+        "packages": [
+          "ForwardDiff",
+          "GalerkinToolkit"
+        ]
+      }
+    },
+    "missing_docs_pkg": {
+      "method": "GET",
+      "path": "/api/v1/packages/0ae4d431-9932-4135-a8f1-51ee5e017775",
+      "http_status": 200,
+      "elapsed_ms": 38.9,
+      "fields": {
+        "uuid": "0ae4d431-9932-4135-a8f1-51ee5e017775",
+        "name": "OutMacro",
+        "latest_version": "0.1.0",
+        "repository": "https://github.com/b-fg/OutMacro.jl",
+        "subdir": null,
+        "documentation": null,
+        "documentation_evidence": null,
+        "build_source_scope": "pending",
+        "downloads": {
+          "end": "2026-12-11",
+          "start": "2026-11-12",
+          "sha256": "c4dcba3affd4a91110ce9d0d93b4c39cfb4385aa3a96ad871e0d81b937ef8715",
+          "source": "https://julialang-logs.s3.amazonaws.com/public_outputs/current/package_requests_by_date.csv.gz",
+          "daily_counts": [
+            1,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "http_statuses": [
+            200,
+            302
+          ],
+          "successful_user_requests": 1
+        },
+        "install": "Pkg.add(name=\"OutMacro\", uuid=\"0ae4d431-9932-4135-a8f1-51ee5e017775\")",
+        "source_install_recipe": null,
+        "registries": [
+          "General"
+        ],
+        "runtime": [
+          {
+            "tree": "e373d6a38722569f9b374be4a3f884802bb117ed",
+            "platform": "arm64 macOS laptop"
+          }
+        ],
+        "build": {}
+      }
+    },
+    "non_general_pkg": {
+      "method": "GET",
+      "path": "/api/v1/packages/75509e46-8d8c-4f7e-9072-0d95c5edd9e4",
+      "http_status": 200,
+      "elapsed_ms": 122.6,
+      "fields": {
+        "uuid": "75509e46-8d8c-4f7e-9072-0d95c5edd9e4",
+        "name": "VoronoiSpheres",
+        "latest_version": "0.1.10",
+        "repository": "https://github.com/ClimFlows/VoronoiSpheres.jl",
+        "subdir": null,
+        "documentation": null,
+        "documentation_evidence": null,
+        "build_source_scope": "pending",
+        "downloads": null,
+        "install": null,
+        "source_install_recipe": null,
+        "registries": [
+          "ClimFlowsRegistry"
+        ],
+        "runtime": [
+          {
+            "tree": "5186f8a04c8a6bedeb68c2564ea9a9e0b13cd21b",
+            "platform": "arm64 macOS laptop"
+          },
+          {
+            "tree": "5186f8a04c8a6bedeb68c2564ea9a9e0b13cd21b",
+            "platform": "arm64 macOS laptop"
+          }
+        ],
+        "build": {}
+      }
+    },
+    "observations": {
+      "method": "GET",
+      "path": "/observations.json",
+      "http_status": 200,
+      "elapsed_ms": 9.5,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "observations",
+          "self_url"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "self_url": "http://127.0.0.1:3777/observations.json",
+        "observations": {
+          "n": 100,
+          "first": [
+            {
+              "name": "LogExpFunctions",
+              "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+              "version": "1.0.6",
+              "kind": "runtime_observation",
+              "status": "verified",
+              "tree": "52847246e86dd3dd88c39716748c57fd2bc43dce",
+              "observed_at": "2026-12-13T05:43:29.435388+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            },
+            {
+              "name": "IrrationalConstants",
+              "uuid": "92d709cd-6900-40b7-9082-c6be49f344b6",
+              "version": "0.2.7",
+              "kind": "runtime_observation",
+              "status": "verified",
+              "tree": "d22e8bdb3f03c300a103ff23c0dd5a654c6701de",
+              "observed_at": "2026-12-13T05:43:29.435388+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            },
+            {
+              "name": "DocStringExtensions",
+              "uuid": "ffbed154-4ef7-542d-bbb7-c09d3a79fcae",
+              "version": "0.10.2",
+              "kind": "runtime_observation",
+              "status": "verified",
+              "tree": "38ef52f18cbdfa783ec6c25acc23fb1e8525ec16",
+              "observed_at": "2026-12-13T05:43:29.435388+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            }
+          ]
+        }
+      }
+    },
+    "pending": {
+      "method": "GET",
+      "path": "/api/v1/packages.json?build=pending",
+      "http_status": 200,
+      "elapsed_ms": 7695.4,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "packages",
+          "next_cursor"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "next_cursor": "016819b2-f4c4-559b-a82b-d92a82b855ff",
+        "packages": {
+          "n": 100,
+          "first": [
+            {
+              "name": "Swizzling",
+              "uuid": "00000000-0000-4000-b000-202512210000",
+              "url": "/p/swizzling"
+            },
+            {
+              "name": "REPLTreeViews",
+              "uuid": "00000000-1111-2222-3333-444444444444",
+              "url": "/p/repltreeviews"
+            },
+            {
+              "name": "CombinatorialLinearOracles",
+              "uuid": "0002e35e-4a6a-41c8-a2f5-6940c7e5949f",
+              "url": "/p/combinatoriallinearoracles"
+            }
+          ]
+        }
+      }
+    },
+    "png": {
+      "method": "GET",
+      "path": "/api/v1/search?search=decode+a+PNG+into+a+pixel+array",
+      "http_status": 200,
+      "elapsed_ms": 484.7,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "query",
+          "runtime_evidence",
+          "packages"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "query": "decode a PNG into a pixel array",
+        "packages": {
+          "n": 5,
+          "first": [
+            {
+              "name": "PNGFiles",
+              "uuid": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+              "match_reason": "Pinned release evidence",
+              "url": "/p/pngfiles",
+              "match_evidence": {
+                "kind": "example",
+                "path": "README.md",
+                "version": "0.4.5",
+                "tree": "32b657a0d57c310a1a172bfc8c8cf68c5e674323",
+                "url": "/evidence/4b38ef21c62915c4efcc9ff08419d24c553d8d244cd46dc2e5f9eaed879b0662"
+              }
+            },
+            {
+              "name": "Bytez",
+              "uuid": "aeec0939-83cf-4f14-8c49-2dc7569399f2",
+              "match_reason": "Package text match",
+              "url": "/p/bytez"
+            },
+            {
+              "name": "DngExplorer",
+              "uuid": "e8a4c7b2-9f31-4d6e-8b2a-5c1f7e9d3a04",
+              "match_reason": "Package text match",
+              "url": "/p/dngexplorer"
+            }
+          ]
+        },
+        "runtime_evidence": null
+      }
+    },
+    "preview": {
+      "method": "GET",
+      "path": "/api/v1/search/preview?search=Example",
+      "http_status": 200,
+      "elapsed_ms": 90.3,
+      "fields": {
+        "keys": [
+          "packages"
+        ],
+        "packages": {
+          "n": 8,
+          "first": [
+            {
+              "name": "Example",
+              "url": "/p/example"
+            },
+            {
+              "name": "Example",
+              "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0"
+            },
+            {
+              "name": "Example",
+              "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1"
+            }
+          ]
+        }
+      }
+    },
+    "regressions": {
+      "method": "GET",
+      "path": "/observations.atom?kind=runtime_regression",
+      "http_status": 400,
+      "elapsed_ms": 6.3,
+      "fields": {
+        "keys": []
+      }
+    },
+    "release": {
+      "method": "GET",
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "http_status": 200,
+      "elapsed_ms": 333.1,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "uuid",
+          "version",
+          "source_tree",
+          "yanked",
+          "archive",
+          "registry",
+          "registry_authority",
+          "deprecation",
+          "julia_compatibility",
+          "release_selection",
+          "pkgeval",
+          "upstream_ci",
+          "publisher_test",
+          "cross_runtime_test",
+          "subdir",
+          "compatibility_ranges",
+          "dependency_ranges",
+          "weak_dependency_ranges",
+          "weak_compatibility_ranges",
+          "declarations",
+          "release_fields",
+          "bare_release_fields",
+          "release_identity_conflict",
+          "pkg_apps",
+          "citation_metadata",
+          "advisories",
+          "official_advisories",
+          "local_build",
+          "build_source_scope",
+          "runtime_observations",
+          "source_observations",
+          "publisher_file",
+          "registry_events",
+          "dependency_paths",
+          "reviewed_topics",
+          "reviewed_readme_locator",
+          "source_review",
+          "examples",
+          "documented_example"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "build_source_scope": "version_only",
+        "examples": {
+          "n": 0,
+          "first": []
+        },
+        "runtime_observations": {
+          "n": 2,
+          "first": [
+            {
+              "name": "Example",
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "version": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "observed_at": "2026-12-11T11:53:43.930328+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            },
+            {
+              "name": "Example",
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "version": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "observed_at": "2026-12-11T04:07:43.412949+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            }
+          ]
+        },
+        "documented_example": {
+          "path": "src/Example.jl",
+          "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "lines": [
+            10,
+            15
+          ],
+          "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "version": "0.5.5",
+          "expected": "12",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "observation": {
+            "julia": "1.13.5",
+            "platform": "arm64-apple-darwin27.2.0",
+            "assertion": "Example.domath(7) == 12",
+            "cache_mode": "existing_package_image",
+            "observed_on": "2026-12-10"
+          }
+        },
+        "registry": "{'url': 'https://github.com/JuliaRegistries/General.git', 'name': 'General', 'uuid': '23338594-aafe-5451-b93e-139f81909106', 'sha256': '54e719d7b56677706ab7525e6321a5ae3458bf5c4a18826dd271b0ff2118e4a6', 'archive': 'JuliaRegistries--General-7ab891c72553eb260fd42422664f8c43fcf97462.tar.gz'}",
+        "advisories": null
+      }
+    },
+    "release_detail": {
+      "method": "GET",
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "http_status": 200,
+      "elapsed_ms": 190.1,
+      "fields": {
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "release_selection": null,
+        "dependency_ranges": {
+          "0.5.1": {
+            "Test": "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+          }
+        },
+        "local_build": {
+          "cache_mode": "shared_depot",
+          "install": true,
+          "install_seconds": 0.895177292,
+          "julia": "1.13.5",
+          "load": true,
+          "load_seconds": 0.196498583,
+          "name": "Example",
+          "platform": "arm64-apple-darwin27.2.0",
+          "precompile": true,
+          "precompile_seconds": 0.209496167,
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "version": "0.5.5",
+          "observed_at": "2026-12-10T15:58:47Z",
+          "source_scope": "version_only"
+        },
+        "documented_example": {
+          "code": "using Example\nExample.domath(7)",
+          "path": "src/Example.jl",
+          "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "lines": [
+            10,
+            15
+          ],
+          "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "version": "0.5.5",
+          "expected": "12",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "observation": {
+            "julia": "1.13.5",
+            "platform": "arm64-apple-darwin27.2.0",
+            "assertion": "Example.domath(7) == 12",
+            "cache_mode": "existing_package_image",
+            "observed_on": "2026-12-10"
+          }
+        }
+      }
+    },
+    "release_diff": {
+      "method": "GET",
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?compare_version=0.5.4",
+      "http_status": 200,
+      "elapsed_ms": 66.7,
+      "fields": {
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "release_selection": [
+          {
+            "version": "0.5.5",
+            "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+            "yanked": false,
+            "julia_compatibility": {
+              "status": "declared",
+              "claims": [
+                {
+                  "range": "0.5.3-0",
+                  "value": "1"
+                }
+              ],
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "registry": {
+                "url": "https://github.com/JuliaRegistries/General.git",
+                "name": "General",
+                "uuid": "23338594-aafe-5451-b93e-139f81909106",
+                "sha256": "54e719d7b56677706ab7525e6321a5ae3458bf5c4a18826dd271b0ff2118e4a6",
+                "archive": "JuliaRegistries--General-7ab891c72553eb260fd42422664f8c43fcf97462.tar.gz"
+              },
+              "release": "0.5.5",
+              "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+              "julia_version": null,
+              "url": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf"
+            },
+            "artifacts": {
+              "status": "unknown"
+            },
+            "environment": null,
+            "resolver": "unmeasured",
+            "build": {
+              "install": "unmeasured",
+              "precompile": "unmeasured",
+              "load": "unmeasured"
+            },
+            "test": "unmeasured"
+          },
+          {
+            "version": "0.5.4",
+            "tree": "11820aa9c229fd3833d4bd69e5e75ef4e7273bf1",
+            "yanked": false,
+            "julia_compatibility": {
+              "status": "declared",
+              "claims": [
+                {
+                  "range": "0.5.3-0",
+                  "value": "1"
+                }
+              ],
+              "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+              "registry": {
+                "url": "https://github.com/JuliaRegistries/General.git",
+                "name": "General",
+                "uuid": "23338594-aafe-5451-b93e-139f81909106",
+                "sha256": "54e719d7b56677706ab7525e6321a5ae3458bf5c4a18826dd271b0ff2118e4a6",
+                "archive": "JuliaRegistries--General-7ab891c72553eb260fd42422664f8c43fcf97462.tar.gz"
+              },
+              "release": "0.5.4",
+              "tree": "11820aa9c229fd3833d4bd69e5e75ef4e7273bf1",
+              "julia_version": null,
+              "url": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.4?tree=11820aa9c229fd3833d4bd69e5e75ef4e7273bf1"
+            },
+            "artifacts": {
+              "status": "unknown"
+            },
+            "environment": null,
+            "resolver": "unmeasured",
+            "build": {
+              "install": "unmeasured",
+              "precompile": "unmeasured",
+              "load": "unmeasured"
+            },
+            "test": "unmeasured"
+          }
+        ],
+        "dependency_ranges": {
+          "0.5.1": {
+            "Test": "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+          }
+        },
+        "local_build": {
+          "cache_mode": "shared_depot",
+          "install": true,
+          "install_seconds": 0.895177292,
+          "julia": "1.13.5",
+          "load": true,
+          "load_seconds": 0.196498583,
+          "name": "Example",
+          "platform": "arm64-apple-darwin27.2.0",
+          "precompile": true,
+          "precompile_seconds": 0.209496167,
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "version": "0.5.5",
+          "observed_at": "2026-12-10T15:58:47Z",
+          "source_scope": "version_only"
+        },
+        "documented_example": {
+          "code": "using Example\nExample.domath(7)",
+          "path": "src/Example.jl",
+          "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "lines": [
+            10,
+            15
+          ],
+          "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+          "version": "0.5.5",
+          "expected": "12",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "observation": {
+            "julia": "1.13.5",
+            "platform": "arm64-apple-darwin27.2.0",
+            "assertion": "Example.domath(7) == 12",
+            "cache_mode": "existing_package_image",
+            "observed_on": "2026-12-10"
+          }
+        }
+      }
+    },
+    "release_html": {
+      "method": "GET",
+      "path": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "http_status": 200,
+      "elapsed_ms": 238,
+      "fields": {
+        "bytes": 25905,
+        "sha256": "508cf3c2f36e549e1451fbb10099159f5b4f1fa2d634ef70327a0c9049ac9bce",
+        "title": "Example 0.5.5 · Julia Packages",
+        "markers": [
+          "Local build",
+          "Verified"
+        ]
+      }
+    },
+    "release_match_Graphs": {
+      "method": "GET",
+      "path": "/api/v1/packages/86223c79-3864-5bf0-83f7-82e725a168b6",
+      "http_status": 200,
+      "elapsed_ms": 80.5,
+      "fields": {
+        "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6",
+        "name": "Graphs",
+        "version": "1.15.0",
+        "test": "None",
+        "license": "{'forge': {'spdxId': 'NOASSERTION'}, 'releases': [{'registry': '23338594-aafe-5451-b93e-139f81909106', 'version': '1.15.0', 'tree': 'dbb2b976f605b220dfe139d6db9f3859680da09e', 'source': 'https://storage.julialang.net/package/86223c79-3864-5bf0-83f7-82e725a168b6/dbb2b976f605b220dfe139d6db9f3859680da09e', 'license_files': [{'blob': 'e2076a2893d3b80b95d435e982a7194a35e6a1e4', 'path': 'LICENSE.md'}]}], 'declaration': None}",
+        "citations": "None",
+        "official_advisories": "None",
+        "warm": null
+      }
+    },
+    "release_match_MbedTLS": {
+      "method": "GET",
+      "path": "/api/v1/packages/739be429-bea8-5141-9913-cc70e7f3736d",
+      "http_status": 200,
+      "elapsed_ms": 182.2,
+      "fields": {
+        "uuid": "739be429-bea8-5141-9913-cc70e7f3736d",
+        "version": "1.2.0",
+        "fields": {
+          "citation_metadata": {
+            "present": false,
+            "keys": null,
+            "count": null
+          },
+          "official_advisories": {
+            "present": false,
+            "keys": null,
+            "count": null
+          },
+          "advisories": {
+            "present": false,
+            "keys": null,
+            "count": null
+          },
+          "license_evidence": {
+            "present": true,
+            "keys": [
+              "forge",
+              "releases",
+              "declaration"
+            ],
+            "count": null
+          }
+        }
+      }
+    },
+    "release_match_NCDatasets": {
+      "method": "GET",
+      "path": "/api/v1/packages/85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+      "http_status": 200,
+      "elapsed_ms": 293,
+      "fields": {
+        "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+        "version": "0.14.16",
+        "fields": {
+          "citation_metadata": {
+            "present": true,
+            "keys": null,
+            "count": 1
+          },
+          "official_advisories": {
+            "present": false,
+            "keys": null,
+            "count": null
+          },
+          "advisories": {
+            "present": false,
+            "keys": null,
+            "count": null
+          },
+          "license_evidence": {
+            "present": true,
+            "keys": [
+              "forge",
+              "releases",
+              "declaration"
+            ],
+            "count": null
+          }
+        }
+      }
+    },
+    "release_match_TruncateSingularValues": {
+      "method": "GET",
+      "path": "/api/v1/packages/357bc9ad-624a-42cc-9d6f-9de79f1717da",
+      "http_status": 200,
+      "elapsed_ms": 25.1,
+      "fields": {
+        "uuid": "357bc9ad-624a-42cc-9d6f-9de79f1717da",
+        "name": "TruncateSingularValues",
+        "version": null,
+        "test": "{'name': 'TruncateSingularValues', 'tree': '34512ca9e6ba64049a9742dd100a4c7be29427c5', 'uuid': '357bc9ad-624a-42cc-9d6f-9de79f1717da', 'scope': 'verified_publisher_source_named_load_and_test_entrypoint', 'commit': '1eb980c7d5c75a239c46c04aebe63fe8b5dc3108', 'source': 'https://codeberg.org/Mosaic/TruncateSingularValues.jl/src/commit/1eb980c7d5c75a239c46c04aebe63fe8b5dc3108/test/runtests.jl', 'subdir': '', 'version': '1.0.0', 'platform': 'arm64 mac",
+        "license": "{'forge': None, 'releases': [], 'declaration': None}",
+        "citations": "None",
+        "official_advisories": "None",
+        "warm": null
+      }
+    },
+    "runtime_feed": {
+      "method": "GET",
+      "path": "/observations.json?kind=runtime_observation",
+      "http_status": 200,
+      "elapsed_ms": 7.6,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "observations",
+          "self_url"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "self_url": "http://127.0.0.1:3777/observations.json?kind=runtime_observation",
+        "observations": {
+          "n": 25,
+          "first": [
+            {
+              "name": "DocStringExtensions",
+              "uuid": "ffbed154-4ef7-542d-bbb7-c09d3a79fcae",
+              "version": "0.10.2",
+              "kind": "runtime_observation",
+              "status": "verified",
+              "tree": "38ef52f18cbdfa783ec6c25acc23fb1e8525ec16",
+              "observed_at": "2026-12-13T05:43:29.435388+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            },
+            {
+              "name": "DataStructures",
+              "uuid": "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8",
+              "version": "0.19.7",
+              "kind": "runtime_observation",
+              "status": "verified",
+              "tree": "50fc132ca085b05b7e09fe54447adc179c96df41",
+              "observed_at": "2026-12-13T05:43:29.435388+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            },
+            {
+              "name": "LogExpFunctions",
+              "uuid": "2ab3a3ac-af41-5b50-aa03-7779005ae688",
+              "version": "1.0.6",
+              "kind": "runtime_observation",
+              "status": "verified",
+              "tree": "52847246e86dd3dd88c39716748c57fd2bc43dce",
+              "observed_at": "2026-12-13T05:43:29.435388+00:00",
+              "registry": "23338594-aafe-5451-b93e-139f81909106"
+            }
+          ]
+        }
+      }
+    },
+    "runtime_pkg": {
+      "method": "GET",
+      "path": "/api/v1/packages/410a4b4d-49e4-4fbc-ab6d-cb71b17b3775",
+      "http_status": 200,
+      "elapsed_ms": 39,
+      "fields": {
+        "uuid": "410a4b4d-49e4-4fbc-ab6d-cb71b17b3775",
+        "name": "Tricks",
+        "latest_version": "0.1.13",
+        "repository": "https://github.com/oxinabox/Tricks.jl",
+        "subdir": null,
+        "documentation": null,
+        "documentation_evidence": null,
+        "build_source_scope": "pending",
+        "downloads": {
+          "end": "2026-12-12",
+          "start": "2026-11-13",
+          "trend": {
+            "end": "2026-12-12",
+            "start": "2026-11-29",
+            "increase": 1645,
+            "requests": 83695,
+            "previous_end": "2026-11-28",
+            "previous_start": "2026-11-15",
+            "previous_requests": 82050
+          },
+          "sha256": "64a7d4df2b1df2586b5d7883cf5d85932eebf6a3efbb6b79a8aa5fdb3cc74025",
+          "source": "https://julialang-logs.s3.amazonaws.com/public_outputs/current/package_requests_by_date.csv.gz",
+          "daily_counts": [
+            4516,
+            3073,
+            4189,
+            4757,
+            4235,
+            5203,
+            4858,
+            5663,
+            5270,
+            9181,
+            6361,
+            6749,
+            5381,
+            5274,
+            8102,
+            6827,
+            6328,
+            8082,
+            5850,
+            6702,
+            8317,
+            7561,
+            5711,
+            7826,
+            5644,
+            4450,
+            4249,
+            4810,
+            4618,
+            3547
+          ],
+          "http_statuses": [
+            200,
+            302
+          ],
+          "successful_user_requests": 173334
+        },
+        "install": "Pkg.add(name=\"Tricks\", uuid=\"410a4b4d-49e4-4fbc-ab6d-cb71b17b3775\")",
+        "source_install_recipe": null,
+        "registries": [
+          "General"
+        ],
+        "runtime": [
+          {
+            "tree": "311349fd1c93a31f783f977a71e8b062a57d4101",
+            "platform": "arm64 macOS laptop"
+          },
+          {
+            "tree": "311349fd1c93a31f783f977a71e8b062a57d4101",
+            "platform": "arm64 macOS laptop"
+          },
+          {
+            "tree": "311349fd1c93a31f783f977a71e8b062a57d4101",
+            "platform": "arm64 macOS laptop"
+          }
+        ],
+        "build": {}
+      }
+    },
+    "stiff": {
+      "method": "GET",
+      "path": "/api/v1/search?search=stiff+differential+equations",
+      "http_status": 200,
+      "elapsed_ms": 1042,
+      "fields": {
+        "keys": [
+          "schema_version",
+          "catalog_revision",
+          "catalog_loaded_at",
+          "query",
+          "runtime_evidence",
+          "packages"
+        ],
+        "schema_version": 1,
+        "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+        "query": "stiff differential equations",
+        "packages": {
+          "n": 20,
+          "first": [
+            {
+              "name": "Sundials",
+              "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+              "match_reason": "Pinned release evidence",
+              "url": "/p/sundials",
+              "match_evidence": {
+                "kind": "paragraph",
+                "path": "README.md",
+                "version": "6.8.1",
+                "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d",
+                "url": "/evidence/49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d"
+              }
+            },
+            {
+              "name": "ParameterizedFunctions",
+              "uuid": "65888b18-ceab-5e60-b2b9-181511a3b968",
+              "match_reason": "Pinned release evidence",
+              "url": "/p/parameterizedfunctions",
+              "match_evidence": {
+                "kind": "paragraph",
+                "path": "README.md",
+                "version": "5.27.2",
+                "tree": "76a0c2ae981d55b5b04b10628040869f17da6d61",
+                "url": "/evidence/2d9fadd81fb8bd87fd78cf2f51c965ec13882b1d0ec7ea359d5c5a54ed79e71e"
+              }
+            },
+            {
+              "name": "OrdinaryDiffEq",
+              "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+              "match_reason": "Pinned release evidence",
+              "url": "/p/ordinarydiffeq",
+              "match_evidence": {
+                "kind": "paragraph",
+                "path": "docs/src/imex/IMEXBDF.md",
+                "version": "7.8.1",
+                "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8",
+                "url": "/evidence/93c4ebac9e5a0190135f30cd80fe3c23b0e5fbaf05758014c502de4200370f0c"
+              }
+            }
+          ]
+        },
+        "runtime_evidence": null
+      }
+    },
+    "symbol": {
+      "method": "GET",
+      "path": "/api/v1/search?search=ForwardDiff.jacobian",
+      "http_status": 200,
+      "fields": {
+        "first": "ForwardDiff",
+        "packages": 2,
+        "match_reason": "Pinned release evidence",
+        "version": "1.5.1",
+        "path": "src/jacobian.jl"
+      },
+      "elapsed_ms": 251.4
+    },
+    "tables_dependents": {
+      "method": "GET",
+      "path": "/api/v1/releases/bd369af6-aec1-5ad0-b16a-f7cc5008161c/23338594-aafe-5451-b93e-139f81909106/1.14.0/dependents",
+      "http_status": 200,
+      "elapsed_ms": 3145.4,
+      "fields": {
+        "count": 20,
+        "first": {
+          "uuid": "0004c1f4-53c5-4d43-a221-a1dac6cf6b74",
+          "name": "TuringGLM",
+          "version": "2.14.2",
+          "tree": "a9dbb404b9ad1870de051cdc26c0055adadcc9b9"
+        },
+        "cursor_present": true
+      }
+    },
+    "unreg_mono_pkg": {
+      "method": "GET",
+      "path": "/api/v1/packages/00050de8-5ab0-44ad-ad08-8f6b0ddc01dd",
+      "http_status": 200,
+      "elapsed_ms": 34.8,
+      "fields": {
+        "uuid": "00050de8-5ab0-44ad-ad08-8f6b0ddc01dd",
+        "name": "ReactiveKernelsBatchingExamples",
+        "latest_version": null,
+        "repository": "https://github.com/nsiccha/ReactiveKernels.jl",
+        "subdir": "packages/ReactiveKernelsBatchingExamples",
+        "documentation": null,
+        "documentation_evidence": null,
+        "build_source_scope": "pending",
+        "downloads": null,
+        "install": "Pkg.add(Pkg.PackageSpec(name=\"ReactiveKernelsBatchingExamples\", uuid=\"00050de8-5ab0-44ad-ad08-8f6b0ddc01dd\", url=\"https://github.com/nsiccha/ReactiveKernels.jl\", rev=\"a484079a6ff69f401ab180131d49c302c7d9a5ec\", subdir=\"packages/ReactiveKernelsBatchingExamples\"))",
+        "source_install_recipe": {
+          "name": "ReactiveKernelsBatchingExamples",
+          "uuid": "00050de8-5ab0-44ad-ad08-8f6b0ddc01dd",
+          "url": "https://github.com/nsiccha/ReactiveKernels.jl",
+          "rev": "a484079a6ff69f401ab180131d49c302c7d9a5ec",
+          "subdir": "packages/ReactiveKernelsBatchingExamples",
+          "status": "verified_commit"
+        },
+        "registries": [],
+        "runtime": [],
+        "build": {}
+      }
+    },
+    "unsupported": {
+      "method": "GET",
+      "path": "/api/v1/search?search=guarantee+lossless+throttling+for+imaginary+quadratures",
+      "http_status": 200,
+      "fields": {
+        "packages": 0,
+        "runtime_evidence": null
+      },
+      "elapsed_ms": 12.7
+    },
+    "uuid": {
+      "method": "GET",
+      "path": "/api/v1/search?search=7876af07-990d-54b4-ab0e-23690620f79a",
+      "http_status": 200,
+      "fields": {
+        "packages": 1,
+        "match_reason": "UUID match",
+        "first": "Example"
+      },
+      "elapsed_ms": 227.4
+    },
+    "yanks": {
+      "method": "GET",
+      "path": "/observations.atom?kind=registry_yank",
+      "http_status": 200,
+      "elapsed_ms": 6.8,
+      "fields": {
+        "bytes": 423,
+        "sha256": "8d190bec64766db34a3d6cc99a8a0dd1511c80cb97b320813fea1500cbd450cb",
+        "title": "JuliaPackages release, mirror, and runtime observations",
+        "markers": [
+          "atom",
+          "registry_yank"
+        ],
+        "entries": 0
+      }
+    }
+  },
+  "landing_check": {
+    "rails_upstream_seen_before_audit_push": "f06cf62",
+    "julia_private_main_seen_at_landing": "cd84c5a1fd1bfb5ad5c6f119dee26a205cc60875",
+    "live_app": "e05d184058885cbe56a2941d9445cd46e8638994",
+    "live_catalog": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+    "http": [
+      {
+        "path": "/api/v1/coverage",
+        "status": 200,
+        "fields": {
+          "catalog_uuids": 44544,
+          "label_review": null,
+          "label_review_sample": null,
+          "first_tranche": null
+        }
+      },
+      {
+        "path": "/api/v1/catalog.sha256",
+        "status": 200,
+        "fields": {
+          "sha256": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+        }
+      }
+    ],
+    "findings": [
+      "Concurrent Rails and Julia changes add snapshot label dispositions and sample precision/recall. The native predeploy replay found 39,332 reviewed purposes, one operational-only, 4,988 insufficient evidence, 180 pending taxonomy, and 43 awaiting review.",
+      "Preview activation was parked at the laptop space floor. Packed census verified 12 roots, with 367.59 roots/hour on the build clock. The repeat live coverage check still lacks first-tranche throughput. No matrix status changed."
+    ]
+  }
+}

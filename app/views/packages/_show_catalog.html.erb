@@ -26,7 +26,10 @@
     <h2 id="install" tabindex="-1" class="text-lg font-semibold text-gray-900"><%= stdlib ? "Use with Julia #{stdlib['julia_version']}" : package_action %></h2>
     <% if (history = @package_feeds).present? %>
       <nav aria-label="Package updates" class="mt-2 flex flex-wrap gap-4 text-sm text-indigo-700">
-        <%= link_to "Follow releases (Atom)", changes_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["releases"].present? %>
+        <% if history["releases"].present? %>
+          <%= link_to "Release activity", changes_path(uuid: @package.uuid), class: "underline" %>
+          <%= link_to "Follow releases (Atom)", changes_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" %>
+        <% end %>
         <%= link_to "Follow observations (Atom)", observations_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["observations"].present? %>
       </nav>
     <% end %>
@@ -47,6 +50,14 @@
         <%= link_to "Pinned workspace package", project.fetch("source"), class: "text-indigo-700 underline" %>
         in <code class="break-all"><%= project.fetch("subdir") %></code>. Installation and dependency resolution are unverified.
       </p>
+    <% end %>
+    <% @package.general_shortcut_commands.zip(["Copy REPL command", "Copy Julia command"]).each_with_index do |(command, label), index| %>
+      <% command_id = "install-shortcut-#{index}" %>
+      <div class="mt-2 flex flex-wrap items-center gap-x-3">
+        <pre class="whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-3 py-2 text-sm text-gray-100"><code id="<%= command_id %>"><%= command %></code></pre>
+        <button type="button" class="min-h-11 rounded-md border border-panel-boundary px-3 text-sm font-medium text-indigo-700"
+          hidden data-copy-command="<%= command_id %>"><%= label %></button>
+      </div>
     <% end %>
     <% if install_command %>
       <% if stdlib %>
@@ -107,13 +118,14 @@ using <%= @package.name %><% end %></code></pre>
       </div>
     <% end %>
     <% if metadata.dig("source_authority", "status") == "reviewed_primary_origin" %>
+      <% relationship = metadata["source_authority"]["relationships"].first %>
       <details class="mt-2 text-sm text-gray-700">
-        <summary class="cursor-pointer">Reviewed primary source and replicas</summary>
-        <% relationship = metadata["source_authority"]["relationships"].first %>
+        <summary class="cursor-pointer"><%= relationship["relationship"] == "documented_downstream_derivative" ?
+          "Reviewed primary source and downstream project" : "Reviewed primary source and replicas" %></summary>
         <p class="mt-2"><%= link_to "Source evidence for this origin", relationship["authority_source"], class: "text-indigo-700 underline" %></p>
         <ul class="mt-2 space-y-2 break-all">
           <% relationship["locations"].each do |claim| %>
-            <li><%= [claim["repository"], claim["revision"]].join(" · ") %></li>
+            <li><%= [claim["repository"], claim["revision"], claim["role"]].compact.join(" · ") %></li>
           <% end %>
         </ul>
       </details>
@@ -178,8 +190,26 @@ using <%= @package.name %><% end %></code></pre>
       <% end %>
       <%= link_to "JSON record", "/api/v1/packages/#{@package.uuid}" if @package.uuid %>
       <%= link_to "Compare package", compare_path(left: @package.uuid) if @package.uuid %>
-      <%= link_to "Search this package’s evidence", evidence_index_path(package: @package.uuid) if @package.uuid %>
+      <%= link_to "Search this package’s evidence", evidence_index_path(package: @package.uuid) if @package.uuid && !@publisher_readme_browsable %>
     </div>
+    <% if @publisher_readme_browsable %>
+      <div class="mt-4 border-t border-panel-boundary pt-4">
+        <% if @publisher_readme_searchable %>
+          <%= form_with url: evidence_index_path, method: :get, local: true, html: { role: "search", aria: { label: "Publisher README" } }, class: "max-w-xl" do |form| %>
+            <%= form.hidden_field :package, value: @package.uuid %>
+            <%= form.hidden_field :scope, value: "documentation" %>
+            <%= form.label :search, "Search publisher README", for: "publisher-readme-query", class: "block text-sm font-medium text-gray-900" %>
+            <div class="mt-1 flex flex-col gap-2 sm:flex-row">
+              <%= form.search_field :search, id: "publisher-readme-query", maxlength: 200, required: true,
+                    class: "min-h-11 w-full min-w-0 rounded-md border border-gray-300 bg-white px-3 py-2 focus-visible:outline-2" %>
+              <%= form.submit "Search README", class: "min-h-11 shrink-0 rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white focus-visible:outline-2" %>
+            </div>
+          <% end %>
+        <% end %>
+        <%= link_to "Browse publisher README excerpts", evidence_index_path(package: @package.uuid, scope: "documentation"),
+                    class: "inline-flex min-h-11 items-center text-sm text-indigo-700 underline focus-visible:outline-2" %>
+      </div>
+    <% end %>
     <% if (publisher = metadata["publisher_alias"]) %>
       <p class="mt-3 text-sm text-gray-700">
         Publisher name <%= link_to publisher["name"], publisher.dig("project", "source"), class: "underline" %>
@@ -190,6 +220,9 @@ using <%= @package.name %><% end %></code></pre>
         The archive for release <%= archive.fetch("version") %> declares a different package UUID.
         <%= link_to "Archived Project identity", package_release_path(uuid: @package.uuid, registry: archive.fetch("registry"),
                     version: archive.fetch("version"), tree: archive.fetch("tree"), anchor: "release-project-identity"), class: "underline" %>
+        <% if @archive_declared_package %>
+          <%= link_to "Catalog entry for the declared UUID", pkg_path(@archive_declared_package), class: "underline" %>
+        <% end %>
       </p>
     <% end %>
     <% if (review = metadata["description_review_status"]) && !metadata["description_evidence"] %>
@@ -348,7 +381,7 @@ using <%= @package.name %><% end %></code></pre>
       </ul>
     <% end %>
     <% if (history = metadata["source_history"]).present? %>
-      <details id="related-sources" class="mt-3 text-sm text-gray-700"<%= " open" if history.any? { |entry| entry["kind"] == "publisher_package_migration" } %>>
+      <details id="related-sources" class="mt-3 text-sm text-gray-700"<%= " open" if history.any? { |entry| entry["kind"].in?(%w[publisher_package_migration historical_publisher_lineage]) } %>>
         <summary class="cursor-pointer">Source history</summary>
         <ul class="mt-2 space-y-2">
           <% history.each do |entry| %>
@@ -368,6 +401,14 @@ using <%= @package.name %><% end %></code></pre>
                   · <%= link_to "REoptLite #{previous.fetch('version')} release", package_release_path(**previous.symbolize_keys), class: "text-indigo-700 underline" %>
                   · <%= link_to "Exact REoptLite README", entry.fetch("historical_readme"), class: "text-indigo-700 underline" %>
                 <% end %>
+              <% elsif entry["kind"] == "historical_publisher_lineage" %>
+                <% previous = entry.fetch("previous_project") %>
+                <%= link_to "Historical #{previous.fetch('name')} #{previous.fetch('version')} Project",
+                            previous.fetch("source"), class: "text-indigo-700 underline" %>
+                · <code><%= previous.fetch("uuid") %></code>
+                · <%= link_to "Renamed Project with the historical UUID", entry.dig("renamed_project", "source"), class: "text-indigo-700 underline" %>
+                · <%= link_to "First verified Project with the current UUID", entry.dig("changed_project", "source"), class: "text-indigo-700 underline" %>
+                · <%= link_to "JuliaCon 2023 talk", entry.fetch("talk"), class: "text-indigo-700 underline" %>
               <% elsif entry["kind"] == "publisher_repository_move" %>
                 <%= link_to "Publisher’s move announcement", entry["source"], class: "text-indigo-700 underline" %>
                 · <%= entry["previous_repository"] %>
@@ -379,7 +420,7 @@ using <%= @package.name %><% end %></code></pre>
                             class: "text-indigo-700 underline" %>
                 · <%= link_to "Project UUID change", entry.dig("changed_project", "source"), class: "text-indigo-700 underline" %>
               <% end %>
-              <% unless entry["kind"] == "publisher_package_migration" %>
+              <% unless entry["kind"].in?(%w[publisher_package_migration historical_publisher_lineage]) %>
                 · <%= link_to(entry["kind"] == "publisher_alternate_origin" ? "Verified alternate Project" : "Verified destination Project",
                               entry.dig("destination_project", "source"), class: "text-indigo-700 underline") %>
               <% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_042300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_002800) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -144,14 +144,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_042300) do
     t.boolean "fixture_excluded", default: false, null: false
     t.virtual "catalog_rank_vector", type: :tsvector, as: "((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\"))", stored: true
     t.index "((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint) DESC NULLS LAST, updated DESC, id", name: "index_packages_on_request_rank", where: "((catalog_metadata ->> 'downloads'::text) IS NOT NULL)"
+    t.index "(((catalog_metadata -> 'downloads'::text) ->> 'end'::text)) DESC NULLS LAST, (((catalog_metadata -> 'downloads'::text) ->> 'start'::text)) DESC NULLS LAST, ((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint) DESC NULLS LAST, updated DESC, id", name: "index_packages_on_request_window_rank", where: "((uuid IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'start'::text) IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'end'::text) IS NOT NULL) AND ((((catalog_metadata -> 'downloads'::text) ->> 'successful_user_requests'::text))::bigint IS NOT NULL))"
     t.index "(((setweight(to_tsvector('english'::regconfig, (COALESCE(name, ''::character varying))::text), 'A'::\"char\") || setweight(to_tsvector('english'::regconfig, (COALESCE(description, ''::character varying))::text), 'B'::\"char\")) || setweight(to_tsvector('english'::regconfig, regexp_replace(\"left\"(COALESCE(search, ''::text), 65536), '[^[:space:]]{128}[^[:space:]]*'::text, ' '::text, 'g'::text)), 'D'::\"char\")))", name: "index_packages_on_search_vector", using: :gin
     t.index "((jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"dependencies\".*.*'::jsonpath) || jsonb_path_query_array(catalog_metadata, '$.\"registrations\"[*].\"weak_dependencies\".*.*'::jsonpath)))", name: "index_packages_on_release_dependency_uuids", where: "registered", using: :gin
     t.index "((setweight(to_tsvector('simple'::regconfig, COALESCE((name)::text, ''::text)), 'A'::\"char\") || setweight(to_tsvector('simple'::regconfig, COALESCE((description)::text, ''::text)), 'B'::\"char\")))", name: "index_packages_on_shallow_search", using: :gin
+    t.index "lower(((catalog_metadata #> '{source_authority,claims}'::text[]))::text) gin_trgm_ops", name: "index_packages_on_disputed_claim_text", where: "((NOT registered) AND ((catalog_metadata #>> '{source_authority,status}'::text[]) = 'unresolved'::text))", using: :gin
     t.index "lower((catalog_metadata #>> '{publisher_alias,name}'::text[]))", name: "index_packages_on_publisher_alias_name", where: "(catalog_metadata ? 'publisher_alias'::text)"
     t.index "lower((name)::text) gin_trgm_ops", name: "index_packages_on_name_trigrams", using: :gin
+    t.index "lower((name)::text) gist_trgm_ops", name: "index_packages_on_nearest_name", where: "((canonical_package_id IS NULL) AND (NOT fixture_excluded))", using: :gist
     t.index "lower((name)::text)", name: "index_packages_on_lower_name"
     t.index "regexp_split_to_array(lower(regexp_replace(regexp_replace((name)::text, '([[:upper:]])([[:upper:]][[:lower:]])'::text, '\\1 \\2'::text, 'g'::text), '([[:lower:][:digit:]])([[:upper:]])'::text, '\\1 \\2'::text, 'g'::text)), '[^[:alnum:]]+'::text)", name: "index_packages_on_name_components", using: :gin
     t.index ["canonical_package_id"], name: "index_packages_on_canonical_package_id"
+    t.index ["catalog_rank_vector"], name: "index_packages_on_catalog_rank_vector", using: :gin
+    t.index ["id"], name: "index_packages_on_unresolved_source", where: "((NOT registered) AND ((catalog_metadata #>> '{source_authority,status}'::text[]) = 'unresolved'::text))"
     t.index ["slug"], name: "index_packages_on_slug", unique: true
     t.index ["user_id"], name: "index_packages_on_user_id"
     t.index ["uuid"], name: "index_packages_on_stdlib_uuid", where: "((uuid IS NOT NULL) AND ((catalog_metadata -> 'stdlib'::text) IS NOT NULL))"

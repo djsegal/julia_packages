@@ -18,7 +18,15 @@
               <p class="mt-1 break-words text-sm text-gray-600"><%= package_query %></p>
             <% end %>
           </div>
+
         </div>
+        <% if @spelling_suggestion %>
+          <p class="mt-2 text-sm text-gray-700">
+            Did you mean
+            <%= link_to @spelling_suggestion, packages_path(package_navigation_params.except("s").merge("search" => @spelling_suggestion)),
+              class: "inline-flex min-h-11 items-center font-medium text-indigo-700 underline" %>?
+          </p>
+        <% end %>
       </div>
 
       <% if @packages.empty? && @excluded_identities.blank? %>
@@ -36,6 +44,23 @@
                   with an exact package name or a qualified symbol.
                 <% end %>
               </p>
+              <% if @nearest_names.present? %>
+                <p class="mt-3 font-medium text-gray-700">Nearest package names</p>
+                <div class="flex flex-wrap gap-x-4">
+                  <% @nearest_names.each do |name| %>
+                    <%= link_to name, packages_path(navigation.except("s").merge("search" => name)),
+                      class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
+                  <% end %>
+                </div>
+              <% end %>
+              <% if @top_search_categories.present? %>
+                <p class="mt-3 font-medium text-gray-700">Top categories</p>
+                <div class="flex flex-wrap gap-x-4">
+                  <% @top_search_categories.each do |name, slug| %>
+                    <%= link_to name, packages_path(topic: slug), class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
+                  <% end %>
+                </div>
+              <% end %>
             <% end %>
           </div>
         </div>
@@ -67,7 +92,7 @@
         </section>
       <% end %>
 
-      <% unless is_unscoped || empty_search %>
+      <% unless is_unscoped || local_assigns[:search_recovery] %>
         <% init_params = package_navigation_params.except("search", "s", "depender", "dependee") %>
 
         <%= link_to packages_path(init_params), class: "block border-t border-list-divider bg-gray-50 transition hover:bg-white focus:bg-white" do %>

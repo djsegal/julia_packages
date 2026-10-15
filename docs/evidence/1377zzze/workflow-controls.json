@@ -1,0 +1,49 @@
+{
+  "workflow": "Start on a package page and search its indexed publisher README in one native GET submission",
+  "cases": [
+    {
+      "name": "SciMLStyle",
+      "uuid": "59b18918-51b4-4202-aa6b-1b76b310ffb6",
+      "query": "syntactic sugar",
+      "line": 177
+    },
+    {
+      "name": "Genify",
+      "uuid": "bc757091-8f9c-4e02-8109-c8551f70438e",
+      "query": "weighing scale",
+      "line": 45
+    }
+  ],
+  "gate": "Both cases must submit the exact UUID and documentation scope with JavaScript disabled and return the pinned passage. Untouched focused HTTP and SDK controls must agree. Median warmed scoped requests must remain under 150 milliseconds on loopback.",
+  "controls": [
+    "Graphs UUID and exact name",
+    "LinearAlgebra.mul!(C, A, B) typed definitions",
+    "existing missing_heatmap README",
+    "wrong release version 42.0",
+    "unsupported uses and definitions",
+    "current pinned publisher source links"
+  ],
+  "expanded_cases": [
+    {
+      "name": "DataBionicIO",
+      "uuid": "bf3d0e97-054a-46d8-a3a7-50d08b401a47",
+      "query": "keep the labels",
+      "line": 44,
+      "packet": "readmes-ready-0"
+    },
+    {
+      "name": "ROOTPlots",
+      "uuid": "ac0f0d6f-e18a-4015-835e-9978869e88bb",
+      "query": "histogram arithmetic",
+      "line": 113,
+      "packet": "readmes-recover-0"
+    },
+    {
+      "name": "PlotMissing",
+      "uuid": "8c90d6d1-7f64-497a-98c1-8c1bee67a127",
+      "query": "missing_heatmap",
+      "line": 18,
+      "packet": "readmes-ready-0"
+    }
+  ]
+}

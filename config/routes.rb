@@ -9,6 +9,8 @@ Rails.application.routes.draw do
   get "api/v1/packages", to: "catalog#index"
   get "api/v1/topics", to: "categories#topics", defaults: { format: :json }
   get "api/v1/search", to: "catalog#search", defaults: { format: :json }
+  get "api/v1/search/preview", to: "catalog#search_preview", defaults: { format: :json }, as: :api_v1_search_preview
+  get "opensearch.xml", to: "catalog#opensearch", as: :opensearch, format: false
   get "api/v1/jump", to: "catalog#jump", defaults: { format: :json }
   get "api/v1/evidence", to: "evidence#index", defaults: { format: :json }
   get "api/v1/compare", to: "catalog#compare", defaults: { format: :json }

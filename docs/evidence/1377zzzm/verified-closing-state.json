@@ -1,0 +1,114 @@
+{
+  "application": "4c86f0b0b4cb7a1cbb2c4f88479be9a37146b3de",
+  "staged_application": "55fa510268cbf38008f23c356b45dd49631d6bb3",
+  "checked_app_files": 678,
+  "app_inventory_sha256": "10bec596843287de36c980ea0090808dd861fde16ab22f90753cdc331385b868",
+  "catalog": "e79003d2207f4b00538e9706108a1c3e33f82124af27678bc3e07c6b43d31c29",
+  "registry": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+  "desired_registry": "463bb7d4ab0cc515bded6746a0321b3b03ff3a53b5b2eb67af68351285d85b88",
+  "packages": 44368,
+  "delta": {
+    "counts": {
+      "added": 9,
+      "changed": 51,
+      "deleted": 0,
+      "unchanged": 44308
+    },
+    "from": "588607f9e230d747d313446b6f1c1833bf69c4210fa19a3efddfb3f93ca72332",
+    "sha256": "5013622244fbd2f4bb77da71876a53cd6e64a21dba36365f65bad0a54937ce28"
+  },
+  "corpus": {
+    "stored_passages": 2712973,
+    "relation_bytes": 2811486208,
+    "registered_non_yanked_passages": 2698174,
+    "current_passages": 2616950,
+    "historical_non_yanked_passages": 81224,
+    "current_uuids": 14680,
+    "current_ordinary_uuids": 14556,
+    "current_ordinary_registry_uuids": 14778,
+    "current_exact_release_coordinates": 14713,
+    "current_pinned_github_passages": 658517,
+    "current_kinds": {
+      "public": 1,
+      "declaration": 1139581,
+      "export": 77172,
+      "example": 215859,
+      "paragraph": 943949,
+      "heading": 240388
+    },
+    "publisher_readmes": {
+      "current_passages": 14797,
+      "current_uuids": 2360,
+      "excerpt_bytes": 1867174,
+      "searchable_passages": 11064
+    },
+    "catalog_revision": "e79003d2207f4b00538e9706108a1c3e33f82124af27678bc3e07c6b43d31c29",
+    "measurement_seconds": 228.442
+  },
+  "services": {
+    "preview": [
+      "state = running",
+      "runs = 140",
+      "last exit code = 241",
+      "state = active",
+      "state = active",
+      "job state = running"
+    ],
+    "discovery": [
+      "state = not running",
+      "runs = 39",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 3600 seconds",
+      "job state = exited"
+    ],
+    "mirror": [
+      "state = not running",
+      "runs = 206",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "unregistered-mirror": [
+      "state = running",
+      "runs = 177",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = running"
+    ],
+    "build-census": [
+      "state = not running",
+      "runs = 304",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "build-census-general": [
+      "state = running",
+      "runs = 103",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = running"
+    ],
+    "catalog-refresh": [
+      "state = running",
+      "runs = 42",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 3600 seconds",
+      "job state = running"
+    ]
+  },
+  "julia_processes": 0,
+  "sandia_free_bytes": 260338642944
+}

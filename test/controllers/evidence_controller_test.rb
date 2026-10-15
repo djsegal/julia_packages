@@ -75,11 +75,24 @@ class EvidenceControllerTest < ActionDispatch::IntegrationTest
     assert_equal "current_publisher_commit", response.parsed_body.fetch("release_scope")
     assert_equal %w[publisher-example publisher-install], response.parsed_body.fetch("passages").map { |row| row.fetch("url").split("/").last }
 
+    get "/evidence", params: { package: package.uuid, scope: "documentation" }
+    assert_response :success
+    assert_select "a[href=?]", "#{source}#L5-L5", text: "Pinned publisher file"
+    assert_select "a[href=?]", source, text: "Full pinned file", count: 2
+
     query = { package: package.uuid, scope: "documentation", search: "cubic spline" }
     get "/api/v1/evidence", params: query
     passage, = response.parsed_body.fetch("passages")
     assert_equal "#{source}#L5-L5", passage.fetch("source")
     assert_empty passage.keys & %w[registry version julia_version compat published_at observed_at]
+    get "/api/v1/evidence", params: query.merge(search: "cubic spline on a quantum computer")
+    assert_equal "current_publisher_commit", response.parsed_body.fetch("release_scope")
+    assert_equal "no_indexed_match", response.parsed_body.fetch("documentation_status")
+    assert_empty response.parsed_body.fetch("passages")
+    get "/evidence", params: query
+    assert_select "a[href=?]", source, text: "Full pinned file", count: 1
+    get "/evidence/publisher-example"
+    assert_select "a[href=?]", source, text: "Full pinned file", count: 1
     query_variants = [{ scope: "definitions" }, { scope: "uses" }, { version: "1.0" },
                       { julia_version: "1.13.5" }, { package: nil }, { search: "installation" }]
     query_variants.each do |variant|
@@ -90,6 +103,13 @@ class EvidenceControllerTest < ActionDispatch::IntegrationTest
 
     get "/evidence/publisher-example.json"
     assert_response :success
+    get pkg_path(package)
+    assert_select "form[aria-label='Publisher README']", count: 1
+    assert_select "a", text: "Browse publisher README excerpts", count: 1
+    EvidencePassage.find("publisher-example").update!(locator: locator.merge("searchable" => false, "source" => "#{source}#L5-L5"))
+    get pkg_path(package)
+    assert_select "form[aria-label='Publisher README']", count: 0
+    assert_select "a", text: "Browse publisher README excerpts", count: 1
     [{ fixture_excluded: true }, { repository_url: "https://github.com/example/moved" }, { registered: true },
      { catalog_metadata: metadata.deep_merge("forge" => { "isPrivate" => true }) },
      { catalog_metadata: metadata.deep_merge("readme" => { "oid" => "d" * 40 }) },
@@ -97,11 +117,16 @@ class EvidenceControllerTest < ActionDispatch::IntegrationTest
      { catalog_metadata: metadata.merge("subdir" => "packages/Other") },
      { catalog_metadata: metadata.merge("module_oid" => "f" * 40) },
      { catalog_metadata: metadata.merge("project_declarations" => { "project_blob" => "1" * 40 }) },
-     { catalog_metadata: metadata.merge("source_authority" => { "status" => "unresolved" }) }].each do |change|
+     { catalog_metadata: metadata.merge("source_authority" => { "status" => "unresolved", "claims" => [] }) }].each do |change|
       package.update!({ fixture_excluded: false, repository_url: origin, registered: false, catalog_metadata: metadata }.merge(change))
       assert_raises(ActiveRecord::RecordNotFound) { get "/evidence/publisher-example.json" }
       get "/api/v1/evidence", params: query
       assert_empty response.parsed_body.fetch("passages")
+      assert_equal "current_release", response.parsed_body.fetch("release_scope")
     end
+    get pkg_path(package)
+    assert_select "form[aria-label='Publisher README']", count: 0
+    assert_select "a", text: "Browse publisher README excerpts", count: 0
+    assert_select "a", text: "Search this package’s evidence", count: 1
   end
 end

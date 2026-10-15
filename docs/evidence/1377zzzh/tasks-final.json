@@ -1,0 +1,187 @@
+{
+  "catalog": "d95bfd2c78e1ff6e7e5870d9a2ee659cd5e358a777ea3302877b2131b7fb68bb",
+  "tasks": [
+    {
+      "query": "open a PNG file and get the decoded pixel values",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 27.268,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "read a PNG picture as an image matrix",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 32.179,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "PNG decoder for loading images from disk",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 30.442,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "load pixels from a PNG image with Julia",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 39.973,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "opening a PNG and reading its pixels",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 39.07,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "open a PNG image and return a matrix of pixels",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 41.296,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    }
+  ],
+  "identity": {
+    "PNG": [
+      "7bd27601-db70-424d-bb43-ecfc4f19252b"
+    ],
+    "PNG.jl": [
+      "7bd27601-db70-424d-bb43-ecfc4f19252b"
+    ],
+    "CSV": [
+      "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+      "b80cb336-d18a-4855-aad4-5acfc9b361a0"
+    ],
+    "CSV.jl": [
+      "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+      "b80cb336-d18a-4855-aad4-5acfc9b361a0"
+    ],
+    "Graphs": [
+      "86223c79-3864-5bf0-83f7-82e725a168b6"
+    ],
+    "PNGFiles.jl": [
+      "f57f5aa1-a3ce-4bc8-8ab9-96f992907883"
+    ],
+    "PNGFiles": [
+      "f57f5aa1-a3ce-4bc8-8ab9-96f992907883"
+    ]
+  },
+  "adverse": {
+    "decode PNG pixel values on a GPU": {
+      "status": "no_indexed_match",
+      "exact": false
+    },
+    "load PNG pixels without a decoder": {
+      "status": "indexed_matches",
+      "exact": false
+    },
+    "read a PNG image with no allocations": {
+      "status": "indexed_matches",
+      "exact": false
+    },
+    "read PNG metadata without decoding the pixels": {
+      "status": "indexed_matches",
+      "exact": false
+    },
+    "decode animated PNG pixels into frames": {
+      "status": "indexed_matches",
+      "exact": false
+    },
+    "load PNG pixels on a GPU": {
+      "status": "no_indexed_match",
+      "exact": false
+    },
+    "PNG decoder that preserves the embedded color profile": {
+      "status": "no_indexed_match",
+      "exact": false
+    },
+    "read PNG pixels and resize them using only the decoder": {
+      "status": "no_indexed_match",
+      "exact": false
+    },
+    "decode PNG pixels incrementally from an input stream": {
+      "status": "no_indexed_match",
+      "exact": false
+    },
+    "load a PNG through FileIO with ImageIO installed and preserve the embedded color profile": {
+      "status": "no_indexed_match",
+      "exact": false
+    }
+  },
+  "workflow": {
+    "Open a PNG image in Julia through a file-format registry and installed decoder": {
+      "status": "reviewed_task_evidence",
+      "sources": [
+        "https://github.com/JuliaIO/FileIO.jl/blob/38400b6816b64a787686d4f2d2af661396eef404/docs/src/index.md#L3-L9",
+        "https://github.com/JuliaIO/FileIO.jl/blob/38400b6816b64a787686d4f2d2af661396eef404/docs/src/index.md#L20-L31",
+        "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md#L15-L29"
+      ],
+      "leaders": [
+        "5789e2e9-d7fb-5bc7-8068-2c6fae9b9549",
+        "f57f5aa1-a3ce-4bc8-8ab9-96f992907883"
+      ]
+    },
+    "Load a PNG through FileIO with ImageIO installed": {
+      "status": "reviewed_task_evidence",
+      "sources": [
+        "https://github.com/JuliaIO/FileIO.jl/blob/38400b6816b64a787686d4f2d2af661396eef404/docs/src/index.md#L3-L9",
+        "https://github.com/JuliaIO/FileIO.jl/blob/38400b6816b64a787686d4f2d2af661396eef404/docs/src/index.md#L20-L31",
+        "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md#L15-L29"
+      ],
+      "leaders": [
+        "5789e2e9-d7fb-5bc7-8068-2c6fae9b9549",
+        "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+        "82e4d734-157c-48bb-816b-45c225c6df19"
+      ]
+    },
+    "Use the PNGFiles backend directly to read a PNG from a filename": {
+      "status": "reviewed_task_evidence",
+      "sources": [
+        "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md#L15-L29"
+      ],
+      "leaders": [
+        "f57f5aa1-a3ce-4bc8-8ab9-96f992907883"
+      ]
+    }
+  },
+  "definitions": [
+    {
+      "binding": "LinearAlgebra.mul!",
+      "manual": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/#LinearAlgebra.mul!",
+      "sources": [
+        "https://github.com/JuliaLang/LinearAlgebra.jl/blob/fada3e07c57a2c778c9fc9230d3527467073af8c/src/matmul.jl#L243-L267"
+      ],
+      "path": "src/matmul.jl",
+      "start_line": 243,
+      "end_line": 267,
+      "file_sha256": "279ec59f158a61ffda853356ddecea0d9d18b8185fb9a494c46148d1f6e93792",
+      "exact_excerpt_sha256": "ee0abd5366a02478256123e262f62a189da8159dc47b53a8280e52a4851712ab",
+      "kind": "runtime_manual",
+      "scope": "shipped_source_binding",
+      "symbol": "LinearAlgebra.mul!",
+      "name": "LinearAlgebra",
+      "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+      "julia_version": "1.13.5",
+      "julia_revision": "f7631d187504626452bee31f4609bbd0ffbcad16",
+      "publisher_commit": "fada3e07c57a2c778c9fc9230d3527467073af8c",
+      "stdlib_version": "1.13.0",
+      "url": "https://docs.julialang.org/en/v1.13/stdlib/LinearAlgebra/#LinearAlgebra.mul!",
+      "dispatch": "unevaluated"
+    }
+  ]
+}

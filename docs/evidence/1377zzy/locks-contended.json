@@ -1,0 +1,12 @@
+{
+  "locks": [
+    "maintenance/refresh-acquisition.lock",
+    "build-census/census.lock",
+    "maintenance/refresh.lock"
+  ],
+  "deferrals": {
+    "maintenance/refresh.lock": 25
+  },
+  "result": "deferred",
+  "busy_lock": "maintenance/refresh.lock"
+}

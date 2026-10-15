@@ -1,0 +1,44 @@
+{
+  "source": "Independent 1377zzze and 1377zzzg paraphrases, 1377zj backend workflows, and the reviewed PNGFiles 0.4.5 publisher span.",
+  "publish_gate": "All six direct paraphrases rank PNGFiles first with the exact publisher span. All ten unsupported queries abstain from reviewed coverage. Preserve backend workflows, identity ordering, definitions, and scope and version controls. Warmed median direct query under 150 ms.",
+  "queries": [
+    "open a PNG file and get the decoded pixel values",
+    "read a PNG picture as an image matrix",
+    "PNG decoder for loading images from disk",
+    "load pixels from a PNG image with Julia",
+    "opening a PNG and reading its pixels",
+    "open a PNG image and return a matrix of pixels"
+  ],
+  "expected": {
+    "uuid": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+    "version": "0.4.5",
+    "blob": "cda8365960fe7ac579caa2b02c732083cba0fdd2",
+    "source": "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md#L15-L29"
+  },
+  "adverse": [
+    "decode PNG pixel values on a GPU",
+    "load PNG pixels without a decoder",
+    "read a PNG image with no allocations",
+    "read PNG metadata without decoding the pixels",
+    "decode animated PNG pixels into frames",
+    "load PNG pixels on a GPU",
+    "PNG decoder that preserves the embedded color profile",
+    "read PNG pixels and resize them using only the decoder",
+    "decode PNG pixels incrementally from an input stream",
+    "load a PNG through FileIO with ImageIO installed and preserve the embedded color profile"
+  ],
+  "identity": [
+    "PNG",
+    "PNG.jl",
+    "CSV",
+    "CSV.jl",
+    "Graphs",
+    "PNGFiles.jl",
+    "PNGFiles"
+  ],
+  "workflow": [
+    "Open a PNG image in Julia through a file-format registry and installed decoder",
+    "Load a PNG through FileIO with ImageIO installed",
+    "Use the PNGFiles backend directly to read a PNG from a filename"
+  ]
+}

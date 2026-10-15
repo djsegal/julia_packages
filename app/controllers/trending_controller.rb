@@ -32,15 +32,15 @@ class TrendingController < ApplicationController
       @package_header = "Most requested"
       count = "(#{downloads}->>'successful_user_requests')::bigint"
       measured = popular.where("#{count} IS NOT NULL")
-      @request_window = measured.reorder(Arel.sql("#{window_end} DESC, #{window_start} DESC"))
+      @request_window = measured.reorder(Arel.sql("#{window_end} DESC NULLS LAST, #{window_start} DESC NULLS LAST"))
         .pick(Arel.sql(window_start), Arel.sql(window_end))
       ranked = if @request_window
         measured.where("#{window_start} = ? AND #{window_end} = ?", *@request_window)
-          .order(Arel.sql("#{count} DESC"), updated: :desc, id: :asc)
+          .order(Arel.sql("#{count} DESC NULLS LAST"), updated: :desc, id: :asc)
       else
         measured.none
       end
-      set_packages ranked
+      set_packages ranked.select(*PackageDiscovery::LIST_COLUMNS)
     end
   end
 

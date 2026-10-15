@@ -10,10 +10,24 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       FileUtils.mkdir_p(File.join(root, "snapshots", revision))
       File.write(File.join(root, "maintenance", "catalog-refresh.json"), { catalog_sha256: revision }.to_json)
       File.write(File.join(root, "catalog-summary.json"), { catalog_revision: "b" * 64, catalog_uuids: 1 }.to_json)
-      File.write(File.join(root, "snapshots", revision, "coverage.json"), { catalog_revision: revision, catalog_uuids: 2 }.to_json)
+      coverage = { catalog_revision: revision, catalog_uuids: 2, registry_identities: 1, legacy_web_rows: 0,
+                   packages_by_host: { registered: { "github.com" => 2 }, unregistered: {} },
+                   evidence_coverage: { uuids_awaiting_first_reviewed_purpose: 1 },
+                   label_review: { with_reviewed_purpose: 1, without_public_description: 1, pending_taxonomy: 0,
+                                   with_operational_label_only: 0, awaiting_label_review: 0 },
+                   label_review_sample: { sampled_uuids: 400, precision: 0.8399, recall: 0.9039 } }
+      File.write(File.join(root, "snapshots", revision, "coverage.json"), coverage.to_json)
       get "/api/v1/coverage"
       assert_response :success
       assert_equal [revision, revision, 2], response.parsed_body.values_at("catalog_revision", "active_catalog_revision", "catalog_uuids")
+      assert_equal 0, response.parsed_body.dig("label_review", "awaiting_label_review")
+
+      get "/coverage"
+      assert_response :success
+      assert_select "dt", text: "Reviewed without enough public evidence", count: 1
+      assert_select "dt", text: "UUIDs without a reviewed purpose", count: 0
+      assert_select "p", text: /400 packages measured\s+84\.0% label precision and\s+90\.4% recall/,
+                            count: 1
     ensure
       ENV["JULIAPACKAGES_DATA"] = previous_root
     end
@@ -31,6 +45,68 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes response.parsed_body.fetch("install"), 'Pkg.RegistrySpec(name="General")'
     assert_nil response.parsed_body.fetch("verified_install")
+  end
+
+  test "links the archived Project UUID to its own catalog entry without transferring install evidence" do
+    package = packages(:one)
+    declared = packages(:two)
+    declared.update!(uuid: "eaaf24f0-b2bd-11e8-22de-f3d7c5123087")
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    version = "0.5.0"
+    tree = "a" * 40
+    package.update!(catalog_metadata: {
+      "registrations" => [{ "registry" => { "uuid" => registry, "name" => "General" },
+                            "versions" => { version => { "git-tree-sha1" => tree } } }],
+      "latest_version" => version,
+      "release_identity_conflicts" => [{ "registry" => registry, "version" => version, "tree" => tree,
+                                        "declared_uuid" => declared.uuid, "declared_name" => declared.name }]
+    })
+
+    get "/p/#{package.slug}"
+    assert_response :success
+    assert_select "a[href='/p/#{declared.slug}']", "Catalog entry for the declared UUID"
+
+    release = "/releases/#{package.uuid}/#{registry}/#{version}"
+    get release
+    assert_response :success
+    assert_select "#release-project-identity a[href='/p/#{declared.slug}']", count: 1
+    assert_select "#release-project-identity p", text: /install instructions are withheld/
+
+    get "/api/v1#{release}"
+    assert_response :success
+    assert_equal [declared.uuid, declared.name, "/p/#{declared.slug}"],
+                 response.parsed_body.fetch("declared_package").values_at("uuid", "name", "url")
+
+    declared.update!(fixture_excluded: true)
+    get "/api/v1#{release}"
+    assert_response :success
+    assert_not response.parsed_body.key?("declared_package")
+  end
+
+  test "renders author names from the exact selected release Project" do
+    package = packages(:one)
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    version = "0.5.0"
+    tree = "a" * 40
+    selected = { "registry" => registry, "version" => version, "tree" => tree,
+                 "project" => { "path" => "Project.toml", "blob" => "c" * 40,
+                                "authors" => ["Research team", "A. Author"] } }
+    package.update!(catalog_metadata: {
+      "registrations" => [{ "registry" => { "uuid" => registry, "name" => "General" },
+                            "versions" => { version => { "git-tree-sha1" => tree } } }],
+      "latest_version" => version,
+      "release_fields" => [selected.merge("tree" => "b" * 40, "project" => { "authors" => ["Wrong tree"] }), selected]
+    })
+
+    release = "/releases/#{package.uuid}/#{registry}/#{version}"
+    get release
+    assert_response :success
+    assert_select "dd", text: "Research team, A. Author", count: 1
+    assert_select "dd", text: "Wrong tree", count: 0
+
+    get "/api/v1#{release}"
+    assert_response :success
+    assert_equal ["Research team", "A. Author"], response.parsed_body.dig("release_fields", "project", "authors")
   end
 
   test "repository activity matches the current origin and keeps historical observations attributed" do

@@ -1,6 +1,10 @@
 <%
   filters = package_navigation_params.except("sort", "order")
-  sort_options = [["Stargazers", "stars"], ["Alphabetical", "name"], ["Updated", "updated"], ["Created", "created"]]
+  sort_options = if controller_name == "packages" && package_query.present?
+    PackageDiscovery::SORTS.except("relevance").map { |value, label| [label, value] }
+  else
+    [["Stargazers", "stars"], ["Alphabetical", "name"], ["Updated", "updated"], ["Created", "created"]]
+  end
   default_option = if package_query.present?
     ["Relevance", ""]
   elsif @package_header == "Most requested"

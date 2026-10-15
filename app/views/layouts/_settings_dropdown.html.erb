@@ -1,7 +1,12 @@
-<div x-show="open" id="cs-settings-dropdown" x-transition:enter="transition ease-out duration-100" x-transition:enter-start="transform opacity-0 scale-95" x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75" x-transition:leave-start="transform opacity-100 scale-100" x-transition:leave-end="transform opacity-0 scale-95" class="origin-top-right absolute right-0 mt-2 w-56 rounded-md shadow-lg" style="display: none;">
-  <div class="rounded-md bg-white shadow-xs">
-
-    <%= render partial: "layouts/settings_dropdown_list", locals: { cur_class: "group flex items-center px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:bg-gray-100 focus:text-gray-900" } %>
-
+<details class="relative shrink-0" x-data="{}"
+         @click.away="$el.open = false"
+         @keydown.escape="if ($el.open) { $el.open = false; $refs.trigger.focus() }">
+  <summary x-ref="trigger" aria-label="Project links"
+           class="cursor-pointer list-none rounded-md border border-panel-boundary px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-50 [&::-webkit-details-marker]:hidden">
+    Links
+  </summary>
+  <div class="absolute right-0 top-full z-10 mt-2 w-56 rounded-md border border-panel-boundary bg-white shadow-lg">
+    <%= render "layouts/settings_dropdown_list",
+               cur_class: "group flex items-center px-4 py-2 text-sm leading-5 text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus-visible:bg-gray-100 focus-visible:text-gray-900" %>
   </div>
-</div>
+</details>

@@ -158,7 +158,7 @@ class CatalogReadmeTest < ActiveSupport::TestCase
         oid = Digest::SHA1.hexdigest("blob #{text.bytesize}\0#{text}")
         File.write(File.join(blobs, "a-invalid.json"), JSON.generate("status" => "observed", "oid" => oid, "text" => "wrong bytes"))
         File.write(File.join(blobs, "b-valid.json"), JSON.generate("status" => "observed", "oid" => oid, "text" => text))
-        metadata = { "readme" => { "oid" => oid, "source" => source } }
+        metadata = { "readme" => { "oid" => oid, "source" => source, "revision" => "a" * 40 } }
         metadata["label_review"] = { "readme_conflict" => { "revision" => oid } } if conflict
         package.update!(catalog_metadata: metadata)
         oid
@@ -166,6 +166,8 @@ class CatalogReadmeTest < ActiveSupport::TestCase
 
       text = "Electrostatic spectral marker"
       oid = select.call(text)
+      direct = File.join(blobs, "#{Digest::SHA256.hexdigest("display/example@#{'a' * 40}")}.json")
+      File.rename(File.join(blobs, "b-valid.json"), direct)
       package.readme.update!(revision: oid, source_url: source, is_empty: false)
       base = [package.name, package.description].compact.join(" ")
       package.update!(search: base)
@@ -177,6 +179,7 @@ class CatalogReadmeTest < ActiveSupport::TestCase
 
       markup = "<table><tr><td>Observed</td></tr></table>\n\n```html\n<table>Example</table>\n```\n\n&lt;table&gt;Literal&lt;/table&gt;"
       markup_oid = select.call(markup)
+      File.write(direct, "{invalid JSON")
       package.readme.update!(revision: markup_oid, source_url: source, html: "<pre>&lt;table&gt;cached</pre>")
       original_search = "#{base} #{markup}"
       package.update!(search: original_search)
@@ -201,6 +204,16 @@ class CatalogReadmeTest < ActiveSupport::TestCase
       assert_equal empty_oid, package.readme.revision
       assert package.readme.is_empty?
       assert_includes run.call, "reindexed 0"
+
+      pending = "Pending fallback text"
+      pending_oid = select.call(pending)
+      legacy = File.join(blobs, "b-valid.json")
+      File.write(legacy, JSON.generate("status" => "observed", "oid" => pending_oid, "text" => "x" * pending.bytesize))
+      assert_includes run.call, "reindexed 0"
+      assert_includes run.call, "reindexed 0"
+      File.write(legacy, JSON.generate("status" => "observed", "oid" => pending_oid, "text" => pending))
+      assert_includes run.call, "reindexed 1"
+      assert_equal "#{base} #{pending}", package.reload.search
     end
   ensure
     ENV["JULIAPACKAGES_DATA"] = old_data

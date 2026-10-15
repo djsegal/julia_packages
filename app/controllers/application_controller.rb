@@ -36,11 +36,11 @@ class ApplicationController < ActionController::Base
     cur_search.strip.first(200) if cur_search.is_a?(String)
   end
 
-  def set_packages(package_scope)
+  def set_packages(package_scope, discovery: false)
     unfiltered = package_scope.all
     package_scope = filter_packages(unfiltered)
     cur_search = package_query
-    sort = params[:sort].presence_in(%w[name stars updated created])
+    sort = params[:sort].presence_in(PackageDiscovery::SORTS.keys - ["relevance"])
     browse_sort = sort
     if browse_sort.nil? && cur_search.blank? && package_scope.order_values.empty?
       browse_sort = @category&.name == "Trending" ? "updated" : "stars"
@@ -48,8 +48,7 @@ class ApplicationController < ActionController::Base
     if browse_sort
       @package_browse_sort = browse_sort
       order = params[:order].presence_in(%w[asc desc]) || (browse_sort == "name" ? "asc" : "desc")
-      columns = Package.arel_table
-      package_scope = package_scope.reorder(columns[browse_sort].public_send(order).nulls_last, columns[:id].asc)
+      package_scope = order_packages(package_scope, browse_sort, order)
     end
 
     if cur_search.present?
@@ -59,20 +58,57 @@ class ApplicationController < ActionController::Base
       package_scope = if runtime && (RuntimeManual.qualified?(cur_search) || runtime["finding"])
         package_scope.none
       else
-        search_packages(package_scope, unfiltered, cur_search, sorted: sort.present?)
+        if discovery
+          matches = search_packages(package_scope, unfiltered, cur_search, sorted: false, discovery: true)
+          sort ? order_packages(matches, sort, order, exact_query: cur_search) : matches
+        else
+          search_packages(package_scope, unfiltered, cur_search, sorted: sort.present?)
+        end
       end
     end
 
-    @pagy, @packages = pagy_countless(
-      package_scope, page: browse_page, link_extra: 'data-remote="true"'
-    )
+    pagination = { page: browse_page, link_extra: 'data-remote="true"' }
+    pagination[:items] = 20 if discovery
+    @pagy, @packages = pagy_countless(package_scope, **pagination)
     if cur_search.present?
-      @search_passages = EvidencePassage.for_results(@packages)
-      @reviewed_search_passage_ids = EvidencePassage.reviewed_task_ids(cur_search) if @search_passages.any?
+      @search_passages = EvidencePassage.for_results(@packages) unless discovery
+      @reviewed_search_passage_ids = EvidencePassage.reviewed_task_ids(cur_search) if @search_passages.present?
+      if controller_name == "packages" && request.format.html? && @excluded_identities.blank? && !@runtime_manual_match
+        @nearest_names = PackageDiscovery.nearest(filter_packages(unfiltered), cur_search) if @packages.empty?
+        @top_search_categories = Rails.cache.fetch(["search-top-categories", revision[:catalog_revision]], expires_in: 5.minutes) do
+          PackageDiscovery.top_categories
+        end if @packages.empty?
+        if @packages.first.try(:search_reason) == "Similar name"
+          @spelling_suggestion = @packages.first&.name if PackageDiscovery.spelling_candidate?(cur_search)
+        end
+      end
     end
   end
 
   protected
+
+  def package_dependency_scope
+    if params[:depender].present?
+      Package.find_permalink!(params[:depender]).depending
+    elsif params[:dependee].present?
+      Package.find_permalink!(params[:dependee]).dependents
+    else
+      Package.all
+    end
+  end
+
+  def order_packages(scope, sort, order, exact_query: nil)
+    column = case sort
+    when "downloads" then Arel.sql(PackageDiscovery::DOWNLOADS)
+    when "release" then Arel.sql(PackageDiscovery::RELEASE_DATE)
+    else Package.arel_table[sort]
+    end
+    exact_first = if exact_query && PackageSearch::NAME_OR_SLUG.match?(exact_query.downcase.delete_suffix(".jl"))
+      quoted = Package.connection.quote(exact_query.downcase.delete_suffix(".jl"))
+      Arel.sql("CASE WHEN lower(packages.name) = #{quoted} THEN 0 ELSE 1 END")
+    end
+    scope.reorder(*[exact_first, column.public_send(order).nulls_last, Package.arel_table[:id].asc].compact)
+  end
 
   def browse_page
     page = params[:page]
@@ -110,7 +146,7 @@ class ApplicationController < ActionController::Base
     render "layouts/browse_page_missing", formats: [:html], status: :not_found
   end
 
-  def search_packages(scope, unfiltered, query, sorted:)
+  def search_packages(scope, unfiltered, query, sorted:, discovery: false)
     if @package_julia_version
       exact = PackageSearch.identity(unfiltered, query).where.not(uuid: nil)
       if exact.exists? && !PackageSearch.identity(scope, query).exists?
@@ -131,6 +167,8 @@ class ApplicationController < ActionController::Base
         return scope.none
       end
     end
+
+    return PackageDiscovery.search(scope, query) if discovery
 
     filtered = params.values_at(:registered, :registration, :topic, :build, :julia_version,
                                 :depender, :dependee, :min_stars, :since).any?(&:present?)

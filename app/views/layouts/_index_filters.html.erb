@@ -11,7 +11,8 @@
 <% topics = Category.where(id: Label.where.not(catalog_evidence: nil).select(:category_id)).order(:name).pluck(:name, :slug) %>
 <% applied = [] %>
 <% applied << scopes.find { |_, value| value == scope }&.first if scope.present? %>
-<% applied << "Names and summaries only" if params[:depth] == "shallow" %>
+<% applied << "Names and summaries" if params[:depth] == "shallow" %>
+<% applied << "README and source" if params[:depth] == "deep" %>
 <% applied << "More than #{params[:min_stars]} stars" if Integer(params[:min_stars], exception: false) %>
 <% applied << "Updated since #{params[:since]}" if params[:since].to_s.match?(/\A(?:0[1-9]|1[0-2])-\d{4}\z/) %>
 <% applied << (topics.find { |_, value| value == params[:topic] }&.first || "Unavailable topic") if params[:topic].present? %>
@@ -39,7 +40,7 @@
     <div class="col-span-full sm:col-span-1">
       <%= form.label :depth, "Search in", class: "mb-1 block" %>
       <div class="<%= select_arrow %>">
-        <%= form.select :depth, options_for_select([["Include README and source", "deep"], ["Names and summaries", "shallow"]], params[:depth]), {}, class: select_controls %>
+        <%= form.select :depth, options_for_select([["Automatic", ""], ["Names and summaries", "shallow"], ["Include README and source", "deep"]], params[:depth]), {}, class: select_controls %>
       </div>
     </div>
     <div>

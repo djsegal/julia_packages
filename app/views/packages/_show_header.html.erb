@@ -29,14 +29,20 @@
       <% if manual_url %>
         <% manual = @package.catalog_metadata.fetch("documentation_evidence", []).find { |entry| entry["url"] == manual_url } %>
         <%= link_to "Official manual", manual_url, id: "official-manual", class: action_style, title: manual&.fetch("version_context") %>
+      <% elsif visible_sections[:readme] %>
+        <%= link_to "Docs (README)", "#readme", class: action_style %>
+      <% end %>
+      <% source = stdlib&.fetch("source", nil) || @package.repository_url.presence || @package.github_url.presence unless @package.unresolved_source? %>
+      <% if source %>
+        <%= link_to stdlib ? "Official source" : "Source", source, class: action_style %>
+        <% if (issues = package_issues_url(source)) %>
+          <%= link_to "Issues", issues, class: action_style %>
+        <% end %>
       <% end %>
     </div>
     <%= render "show_stats" %>
     <div class="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
-      <%= link_to "Repository", @package.repository_url, class: "font-medium text-indigo-700 underline" if @package.repository_url.present? && !stdlib && @package.repository_url != manual_url %>
-      <% if stdlib && stdlib["documentation"] == stdlib["source"] %>
-        <%= link_to "Official source", stdlib["source"], class: "font-medium text-indigo-700 underline" %>
-      <% elsif !stdlib %>
+      <% unless stdlib %>
         <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 underline" if @package.website.present? && @package.website != manual_url %>
         <% @package.catalog_metadata.fetch("documentation_evidence", []).reject { |entry| entry["url"] == manual_url }.each do |entry| %>
           <%= link_to entry["role"] == "manual" ? "Official manual" : "Documentation example", entry["url"],

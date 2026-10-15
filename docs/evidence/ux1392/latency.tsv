@@ -1,0 +1,31 @@
+kind	query	page_ms	preview_ms	preview_count	first_preview
+exact	CSV	34.3	5.9	2	CSV
+exact	DataFrames	37.7	5.8	1	DataFrames
+exact	Plots	42.9	8.1	3	Plots
+exact	LinearAlgebra	65.3	11.7	3	LinearAlgebra
+exact	example.jl	59.8	57.4	8	Example
+exact	DIFFERENTIALEQUATIONS.JL	41.4	18.0	1	DifferentialEquations
+exact	HTTP	73.3	5.8	1	HTTP
+exact	ForwardDiff	32.2	6.7	1	ForwardDiff
+prefix	DataFra	59.3	10.2	8	DataFrames
+prefix	Differentia	69.7	50.7	8	differential
+prefix	StaticArr	103.9	19.1	8	StaticArrays
+prefix	Optimiza	72.9	129.3	8	Optimization
+prefix	JuM	354.5	18.3	8	JuMP
+prefix	Mak	53.7	13.6	8	Makie
+typo	DataFrmaes	45.1	7.8	2	DataFrames
+typo	Pltos	38.6	7.7	3	Plots
+typo	Exampl	58.5	16.2	8	Example
+typo	DifferentalEquations	65.3	9.6	8	DifferentialEquations
+typo	ForwadDiff	35.6	8.6	4	ForwardDiff
+typo	StatcArrays	64.2	13.5	8	StaticArrays
+topic	plot	48.9	15.1	8	Plots
+topic	differential equations	88.6	5.5	8	DifferentialEquations
+topic	linear algebra	53.0	6.9	8	LazyArrays
+topic	machine learning	52.1	8.4	8	DifferentialEquations
+topic	optimization	34.7	5.8	3	Optimization
+topic	sparse matrices	31.9	6.7	8	SparseMatrixColorings
+topic	automatic differentiation	285.6	6.6	8	ForwardDiff
+topic	neural networks	34.8	6.6	8	NeuralPDE
+topic	geospatial data	54.8	10.6	8	GeoStats
+topic	time series	73.1	10.6	8	TimeSeries

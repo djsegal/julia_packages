@@ -1,0 +1,83 @@
+{
+  "workflow": "Start on a package page and search its indexed publisher README in one native GET submission",
+  "availability": [
+    {
+      "slug": "tomato",
+      "uuid": "bc12277a-f6a6-441d-bdc6-a88fa5486a60",
+      "browse": true,
+      "search": false
+    },
+    {
+      "slug": "devicesimulation",
+      "uuid": "8a685f3d-0460-4911-870c-e748cee6a278",
+      "browse": true,
+      "search": false
+    },
+    {
+      "slug": "tensorlab",
+      "uuid": "6a881bdb-db50-464d-9df7-31fb0090d057",
+      "browse": true,
+      "search": true
+    },
+    {
+      "slug": "transgraphpipe",
+      "uuid": "6dddb4d5-1268-4cb2-a26d-f70d475dc4f7",
+      "browse": false,
+      "search": false
+    }
+  ],
+  "cases": [
+    {
+      "name": "SciMLStyle",
+      "uuid": "59b18918-51b4-4202-aa6b-1b76b310ffb6",
+      "query": "syntactic sugar",
+      "line": 177
+    },
+    {
+      "name": "Genify",
+      "uuid": "bc757091-8f9c-4e02-8109-c8551f70438e",
+      "query": "weighing scale",
+      "line": 45
+    }
+  ],
+  "gate": "Both cases must submit the exact UUID and documentation scope with JavaScript disabled and return the pinned passage. Untouched focused HTTP and SDK controls must agree. Median warmed scoped requests must remain under 150 milliseconds on loopback.",
+  "controls": [
+    "Graphs UUID and exact name",
+    "LinearAlgebra.mul!(C, A, B) typed definitions",
+    "existing missing_heatmap README",
+    "wrong release version 42.0",
+    "unsupported uses and definitions",
+    "current pinned publisher source links"
+  ],
+  "expanded_cases": [
+    {
+      "name": "SplitIterators",
+      "uuid": "1ae6710d-7c1a-4308-aca3-ab3bbfdb2561",
+      "query": "almost the same size",
+      "line": 13,
+      "packet": "readmes-recover-0"
+    },
+    {
+      "name": "TreeSim",
+      "uuid": "dc327cbd-6c9b-4100-9a5f-ed0bbf0cf4d5",
+      "query": "compact structural summary",
+      "line": 81,
+      "packet": "readmes-ready-0"
+    },
+    {
+      "name": "ThesisTools",
+      "uuid": "26dcc786-85df-5edc-b560-6076d5dbac63",
+      "query": "misspelled words",
+      "line": 75,
+      "packet": "readmes-recover-0"
+    },
+    {
+      "name": "PlotMissing",
+      "uuid": "8c90d6d1-7f64-497a-98c1-8c1bee67a127",
+      "query": "missing_heatmap",
+      "line": 18,
+      "packet": "readmes-ready-0",
+      "checkpoint": "1377zzze"
+    }
+  ]
+}

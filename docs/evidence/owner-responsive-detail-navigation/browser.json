@@ -1,0 +1,57 @@
+{
+  "subject": "Server-rendered package detail and keyboard search on isolated Rails",
+  "records": [
+    {
+      "browser": "webkit",
+      "width": 320,
+      "native": {
+        "documentWidth": 320,
+        "mode": "dark",
+        "availableWidth": 207,
+        "placeholderWidth": 125,
+        "jumpOnNextRow": true,
+        "searchComesBeforeJump": true
+      },
+      "keyboardSearch": true
+    },
+    {
+      "browser": "chrome",
+      "width": 360,
+      "native": {
+        "documentWidth": 360,
+        "mode": "light",
+        "availableWidth": 223,
+        "placeholderWidth": 125,
+        "jumpOnNextRow": true,
+        "searchComesBeforeJump": true
+      },
+      "keyboardSearch": true
+    },
+    {
+      "browser": "chrome",
+      "width": 640,
+      "native": {
+        "documentWidth": 640,
+        "mode": "dark",
+        "availableWidth": 357,
+        "placeholderWidth": 125,
+        "jumpOnNextRow": false,
+        "searchComesBeforeJump": true
+      },
+      "keyboardSearch": true
+    },
+    {
+      "browser": "chrome",
+      "width": 1440,
+      "native": {
+        "documentWidth": 1440,
+        "mode": "light",
+        "availableWidth": 270,
+        "placeholderWidth": 125,
+        "jumpOnNextRow": false,
+        "searchComesBeforeJump": true
+      },
+      "keyboardSearch": true
+    }
+  ]
+}

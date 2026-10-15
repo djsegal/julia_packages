@@ -1,0 +1,135 @@
+{
+  "observed_at": "2026-12-13T00:05:40.691753+00:00",
+  "catalog": "8c8b456b067616e09a323ea9aa8022cb897bedff1600f9a609b79590f74eedcd",
+  "status": "published",
+  "results": [
+    {
+      "uuid": "90cc3496-f146-4b68-a191-14d1d138133d",
+      "name": "TestPackage0",
+      "in_catalog": false,
+      "tombstone": {
+        "disposition": "test_fixture",
+        "evidence": [
+          {
+            "blob": "2d20447f06b9a25b780279d0628020e3e0d01152",
+            "lines": [
+              11,
+              11
+            ],
+            "path": "test/runtests.jl",
+            "sha256": "6c04d54d301c10aeea18c06cbe76677ea818f4012f9f600bc5966bdd93b4962b",
+            "source": "https://github.com/aminya/CompileBot.jl/blob/543e32414fba403a2969f0852e48460f824d4062/test/runtests.jl"
+          }
+        ],
+        "module_blob": "d53b22d51b8e1a20b4deadc9d6be173a80184bc7",
+        "module_file": "test/TestPackage0.jl/src/TestPackage0.jl",
+        "name": "TestPackage0",
+        "project_blob": "7f84ed859cf58ae53f90cb2f0d72a021e5483f3b",
+        "project_file": "test/TestPackage0.jl/Project.toml",
+        "rationale": "CompileBot's test harness references this package by name as a test input.",
+        "repository": "https://github.com/aminya/CompileBot.jl",
+        "revision": "543e32414fba403a2969f0852e48460f824d4062",
+        "source": "https://github.com/aminya/CompileBot.jl/tree/543e32414fba403a2969f0852e48460f824d4062/test/TestPackage0.jl",
+        "status": "new_uuid_scope_review",
+        "subdir": "test/TestPackage0.jl",
+        "uuid": "90cc3496-f146-4b68-a191-14d1d138133d"
+      }
+    },
+    {
+      "uuid": "e4e5126f-87fb-4ad8-8278-7d97677acfc1",
+      "name": "TestPackage3",
+      "in_catalog": false,
+      "tombstone": {
+        "disposition": "test_fixture",
+        "evidence": [
+          {
+            "blob": "2d20447f06b9a25b780279d0628020e3e0d01152",
+            "lines": [
+              397,
+              397
+            ],
+            "path": "test/runtests.jl",
+            "sha256": "6c04d54d301c10aeea18c06cbe76677ea818f4012f9f600bc5966bdd93b4962b",
+            "source": "https://github.com/aminya/CompileBot.jl/blob/543e32414fba403a2969f0852e48460f824d4062/test/runtests.jl"
+          }
+        ],
+        "module_blob": "917a00634bfdc8f9373dac38e575af16c8644120",
+        "module_file": "test/TestPackage3.jl/src/TestPackage3.jl",
+        "name": "TestPackage3",
+        "project_blob": "73740712f13eaa5cfc0ed0cab3fb59d34ce0b32d",
+        "project_file": "test/TestPackage3.jl/Project.toml",
+        "rationale": "CompileBot's test harness references this package by name as a test input.",
+        "repository": "https://github.com/aminya/CompileBot.jl",
+        "revision": "543e32414fba403a2969f0852e48460f824d4062",
+        "source": "https://github.com/aminya/CompileBot.jl/tree/543e32414fba403a2969f0852e48460f824d4062/test/TestPackage3.jl",
+        "status": "new_uuid_scope_review",
+        "subdir": "test/TestPackage3.jl",
+        "uuid": "e4e5126f-87fb-4ad8-8278-7d97677acfc1"
+      }
+    },
+    {
+      "uuid": "523531c9-3163-4d6f-9229-6a0f79991ecd",
+      "name": "TestPackage5",
+      "in_catalog": false,
+      "tombstone": {
+        "disposition": "test_fixture",
+        "evidence": [
+          {
+            "blob": "2d20447f06b9a25b780279d0628020e3e0d01152",
+            "lines": [
+              397,
+              397
+            ],
+            "path": "test/runtests.jl",
+            "sha256": "6c04d54d301c10aeea18c06cbe76677ea818f4012f9f600bc5966bdd93b4962b",
+            "source": "https://github.com/aminya/CompileBot.jl/blob/543e32414fba403a2969f0852e48460f824d4062/test/runtests.jl"
+          }
+        ],
+        "module_blob": "e5c2d2db023947e5fade41bd04133da2627b472a",
+        "module_file": "test/TestPackage5.jl/src/TestPackage5.jl",
+        "name": "TestPackage5",
+        "project_blob": "192051548b660f3d14e8d6ea209b123d0ffdfa85",
+        "project_file": "test/TestPackage5.jl/Project.toml",
+        "rationale": "CompileBot's test harness references this package by name as a test input.",
+        "repository": "https://github.com/aminya/CompileBot.jl",
+        "revision": "543e32414fba403a2969f0852e48460f824d4062",
+        "source": "https://github.com/aminya/CompileBot.jl/tree/543e32414fba403a2969f0852e48460f824d4062/test/TestPackage5.jl",
+        "status": "new_uuid_scope_review",
+        "subdir": "test/TestPackage5.jl",
+        "uuid": "523531c9-3163-4d6f-9229-6a0f79991ecd"
+      }
+    },
+    {
+      "uuid": "278dc3df-1028-49cd-b698-cdaf125394af",
+      "name": "Eigen",
+      "in_catalog": false,
+      "tombstone": {
+        "disposition": "repository_exercise_solution",
+        "evidence": [
+          {
+            "blob": "bac94b259985162143116c8f87d8b0ca0db2e916",
+            "lines": [
+              3,
+              3
+            ],
+            "path": "README.md",
+            "sha256": "b8f7774f071e5952d1737d7077e1fc42daee38068845ecbf33fc66cb375da5b2",
+            "source": "https://github.com/barche/cxxwrap-juliacon2020/blob/92af36eaf0993197266f97ea925ecb75dc72d5e3/README.md"
+          }
+        ],
+        "module_blob": "0ae694653b1ef142291d7e0218f3a8e136f58dee",
+        "module_file": "eigen/sample-solution/Eigen/src/Eigen.jl",
+        "name": "Eigen",
+        "project_blob": "9ab1d09937d089a68461813eaf3297de1563366c",
+        "project_file": "eigen/sample-solution/Eigen/Project.toml",
+        "rationale": "The publisher identifies this repository as workshop tutorial material. This Project is under the Eigen sample solution.",
+        "repository": "https://github.com/barche/cxxwrap-juliacon2020",
+        "revision": "92af36eaf0993197266f97ea925ecb75dc72d5e3",
+        "source": "https://github.com/barche/cxxwrap-juliacon2020/tree/92af36eaf0993197266f97ea925ecb75dc72d5e3/eigen/sample-solution/Eigen",
+        "status": "new_uuid_scope_review",
+        "subdir": "eigen/sample-solution/Eigen",
+        "uuid": "278dc3df-1028-49cd-b698-cdaf125394af"
+      }
+    }
+  ]
+}

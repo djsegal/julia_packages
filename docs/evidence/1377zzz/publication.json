@@ -1,0 +1,372 @@
+{
+  "before": "a1194dd639ad6e2034e74d7a5f0de81cb86562e921ca543d7eb3caf2d799f1ad",
+  "after": "ed715ae260a1c21a636fe5c4aa864abf556ac08897bb6a5eb8c2382e4bf616c1",
+  "application": "d2aa17687970d7f6763153a512de693501717f8b",
+  "registry": "0606bab95d8c0b405e5292b5efd638869c881222fb4b15d6e5f4a4f1311900c6",
+  "census": {
+    "admitted_cohort": 283,
+    "catalog_exact_coordinates": 159,
+    "durable_outcomes": {
+      "precompile_worker_exit": 1,
+      "resolver_job_error": 2,
+      "resolver_rejected": 1,
+      "unsupported": 5,
+      "verified": 150
+    },
+    "eligible_current": 16758,
+    "registry_generation": "0606bab95d8c0b405e5292b5efd638869c881222fb4b15d6e5f4a4f1311900c6",
+    "registry_set_sha256": "6aec3cf2500767dc70b53a2be718b9c4fd74aacb4e4a461793662d192fa8630c",
+    "scheduled_tail": {
+      "admission_window_seconds": 300,
+      "cycle_seconds": 600,
+      "maximum_roots_per_cycle": 4,
+      "outcomes": {
+        "resolver_rejected": 1,
+        "verified": 11
+      }
+    }
+  },
+  "continuity": {
+    "citation_metadata": 0,
+    "documentation_evidence": 0,
+    "community_links": 0,
+    "publisher_source_tests": 0
+  },
+  "uuids": 44296,
+  "delta_from": "dd2ff78ef61abe6ac63bd6cff3b3d83f766a5dcd458aeb500772a05871fff66d",
+  "delta_rows": 25,
+  "delta_sha256": "f5b6366e61297c7774f4ea13a55bc687b36fb42033673867e213469bd20c1c87",
+  "archive_bytes": 47045124,
+  "corpus": {
+    "catalog_revision": "ed715ae260a1c21a636fe5c4aa864abf556ac08897bb6a5eb8c2382e4bf616c1",
+    "current_exact_release_coordinates": 14660,
+    "current_kinds": {
+      "declaration": 1068037,
+      "example": 212359,
+      "export": 72423,
+      "heading": 239668,
+      "paragraph": 915977,
+      "public": 1
+    },
+    "current_ordinary_registry_uuids": 14757,
+    "current_ordinary_uuids": 14509,
+    "current_passages": 2508465,
+    "current_pinned_github_passages": 662294,
+    "current_uuids": 14633,
+    "historical_non_yanked_passages": 62602,
+    "index_batch": {
+      "attempts": 48,
+      "current_gap_owners_processed": 1,
+      "extraction_seconds": 8.851,
+      "import_elapsed_seconds": 7.783,
+      "import_receipt": {
+        "already_present": 1559,
+        "bytes": 5314830,
+        "current": 7368,
+        "current_uuids": 48,
+        "eligible": 7368,
+        "inserted": 5809,
+        "shards": 1,
+        "staged": 7368,
+        "updated": 0,
+        "wall_seconds": 7.175
+      },
+      "outcomes": {
+        "indexed": 48
+      },
+      "shard_sha256": "933415d45f8e8bc91ad0656b34372592a7918d20c4a0c7aa322adbb1677923ff",
+      "stage": "complete"
+    },
+    "measurement_seconds": 17.594,
+    "observed_at": "2026-12-12T09:53:59.751274+00:00",
+    "publisher_readmes": {
+      "current_passages": 331,
+      "current_uuids": 40,
+      "excerpt_bytes": 44789,
+      "searchable_passages": 284
+    },
+    "registered_non_yanked_passages": 2571067,
+    "relation_bytes": 2668429312,
+    "stored_passages": 2571399
+  },
+  "checks": {
+    "new_displayed_descriptions": 18,
+    "new_displayed_pairs": 24,
+    "preserved_descriptions": 4
+  },
+  "sample": {
+    "094576f2-1e46-4c84-8e32-c46c042eaaa2": {
+      "route": "/p/h5zbzip2",
+      "name": "H5Zbzip2",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Compression"
+        ]
+      ],
+      "description": "Implements the bzip2 compression filter for HDF5.jl.",
+      "support_scope": null
+    },
+    "0ae10fbf-af58-4883-b66b-ff0ac82d20dd": {
+      "route": "/p/graphqlparser",
+      "name": "GraphQLParser",
+      "new_pairs": [],
+      "description": "Parses GraphQL executable documents and validates the parts that can be checked without a schema.",
+      "support_scope": null
+    },
+    "3d6dd4ee-fc54-4eac-8a9e-6d654c2d1544": {
+      "route": "/p/rlreps",
+      "name": "RLReps",
+      "new_pairs": [
+        [
+          "Statistics and machine learning",
+          "Reinforcement learning"
+        ]
+      ],
+      "description": "Provides grid-based tile coding for reinforcement learning, with fixed feature indices and one-hot representations.",
+      "support_scope": null
+    },
+    "3da9722f-58c2-4165-81be-b4d7253e8fd2": {
+      "route": "/p/aseconvert",
+      "name": "ASEconvert",
+      "new_pairs": [
+        [
+          "Physical sciences",
+          "Materials science"
+        ],
+        [
+          "Web and interoperability",
+          "Language bindings"
+        ]
+      ],
+      "description": "Helps install ASE and converts atomistic data between ASE and JuliaMolSim representations.",
+      "support_scope": null
+    },
+    "4282b555-f590-4262-b575-3e516e1493a7": {
+      "route": "/p/astrodynamicalmodels-494701af-238b-47c5-9630-5d41a6af35b3",
+      "name": "AstrodynamicalModels",
+      "new_pairs": [],
+      "description": "Provides ModelingToolkit models for orbital dynamics, planar entry, and spacecraft attitude.",
+      "support_scope": null
+    },
+    "5ee84a8c-75bd-412f-a7b8-4e6463aa635f": {
+      "route": "/p/kaimongate",
+      "name": "KaimonGate",
+      "new_pairs": [],
+      "description": "Provides an in-session Julia endpoint for Kaimon to run code, inspect state, debug, and profile.",
+      "support_scope": null
+    },
+    "7811750c-a499-436e-8b04-55fc0593dd37": {
+      "route": "/p/xrayattenuation",
+      "name": "XrayAttenuation",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Interpolation"
+        ],
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Calculates X-ray attenuation coefficients from an embedded NIST XCOM database using interpolation that accounts for absorption edges.",
+      "support_scope": null
+    },
+    "7b3808b7-0819-42d4-885c-978ba173db11": {
+      "route": "/p/tulipaio",
+      "name": "TulipaIO",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Data querying"
+        ]
+      ],
+      "description": "Connects data sources to Julia and TulipaEnergyModel through DuckDB.",
+      "support_scope": null
+    },
+    "7d06c537-f8ff-4c22-91e1-ce4088e3cfd7": {
+      "route": "/p/stablelinearalgebra",
+      "name": "StableLinearAlgebra",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Numerical linear algebra"
+        ]
+      ],
+      "description": "Provides LDR factorizations and numerically stable products and inverses for square matrices, with applications to determinant quantum Monte Carlo.",
+      "support_scope": null
+    },
+    "9ec9aee3-0fd3-44c2-8e61-a50acc66f3c8": {
+      "route": "/p/hypercubetransform",
+      "name": "HypercubeTransform",
+      "new_pairs": [
+        [
+          "Statistics and machine learning",
+          "Monte Carlo methods"
+        ]
+      ],
+      "description": "Builds prior transformation functions from distribution types for nested sampling.",
+      "support_scope": null
+    },
+    "a2afcdf7-cf04-4913-85f9-c0d81ddf2008": {
+      "route": "/p/relog",
+      "name": "RELOG",
+      "new_pairs": [
+        [
+          "Economics and society",
+          "Operations research"
+        ]
+      ],
+      "description": "Optimizes supply chains with a focus on reverse logistics.",
+      "support_scope": null
+    },
+    "acab07b0-f158-46d4-8913-50acef6d41fe": {
+      "route": "/p/easyconfig",
+      "name": "EasyConfig",
+      "new_pairs": [
+        [
+          "Algorithms and data structures",
+          "Data structures"
+        ]
+      ],
+      "description": "Easy-to-write JSON-like data structure for Julia",
+      "support_scope": null
+    },
+    "adab0226-ee3c-44de-8f2f-393b1bf1e936": {
+      "route": "/p/stipplepivottable",
+      "name": "StipplePivotTable",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Data querying"
+        ]
+      ],
+      "description": "Renders configurable pivot tables with aggregations, filters, and row and column grouping from Tables.jl-compatible data.",
+      "support_scope": null
+    },
+    "b297549e-c8cb-44e5-9c33-b7e2667db6fc": {
+      "route": "/p/checkerboard",
+      "name": "Checkerboard",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Numerical linear algebra"
+        ]
+      ],
+      "description": "Uses checkerboard decomposition to approximate matrix exponentials for lattice-fermion quantum Monte Carlo simulations.",
+      "support_scope": null
+    },
+    "b4c46c6c-4fb0-484d-a11a-41bc3392d094": {
+      "route": "/p/linuxperf",
+      "name": "LinuxPerf",
+      "new_pairs": [
+        [
+          "Developer tools",
+          "Profiling"
+        ],
+        [
+          "Web and interoperability",
+          "Language bindings"
+        ]
+      ],
+      "description": "Wraps Linux perf to measure performance counters from Julia.",
+      "support_scope": null
+    },
+    "c82744c2-dc08-461a-8c37-87ab04d0f9b8": {
+      "route": "/p/millerextendedharmonic",
+      "name": "MillerExtendedHarmonic",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Geometry"
+        ],
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Implements flux-surface parameterization for local magnetohydrodynamic equilibrium calculations.",
+      "support_scope": null
+    },
+    "ca7969ec-10b3-423e-8d99-40f33abb42bf": {
+      "route": "/p/plotlylight",
+      "name": "PlotlyLight",
+      "new_pairs": [
+        [
+          "Visualization",
+          "Interactive plotting"
+        ],
+        [
+          "Web and interoperability",
+          "Language bindings"
+        ]
+      ],
+      "description": "Plotly.js via Julia made easy.",
+      "support_scope": null
+    },
+    "cf7c7e5a-b407-4c48-9047-11a94a308626": {
+      "route": "/p/climacoreplots",
+      "name": "ClimaCorePlots",
+      "new_pairs": [
+        [
+          "Visualization",
+          "Scientific graphics"
+        ]
+      ],
+      "description": "Deprecated package for ClimaCore field plotting recipes, which now load through a ClimaCore extension when both ClimaCore and Plots are loaded.",
+      "support_scope": null
+    },
+    "de1b191a-4ae0-4afa-a27b-92d07f46b2d6": {
+      "route": "/p/reinforcementlearningcore",
+      "name": "ReinforcementLearningCore",
+      "new_pairs": [
+        [
+          "Statistics and machine learning",
+          "Reinforcement learning"
+        ]
+      ],
+      "description": "Defines workflows, policies, and utilities for agent-environment interactions in ReinforcementLearning.jl.",
+      "support_scope": null
+    },
+    "e1fe445b-aa65-4df4-81c1-2041507f0fd4": {
+      "route": "/p/nativefiledialog-4372d6a3-b8e2-4890-bfd9-0725b424af8e",
+      "name": "NativeFileDialog",
+      "new_pairs": [
+        [
+          "Developer tools",
+          "Graphical interfaces"
+        ]
+      ],
+      "description": "Opens native dialogs for selecting files through the nativefiledialog library.",
+      "support_scope": null
+    },
+    "eb20ec05-5464-47b5-ba41-098e3c1068a3": {
+      "route": "/p/h5zlz4",
+      "name": "H5Zlz4",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Compression"
+        ]
+      ],
+      "description": "Implements the LZ4 compression filter for HDF5.jl.",
+      "support_scope": null
+    },
+    "ff5a1669-b1f2-423e-bbd7-b7fa0f7e0224": {
+      "route": "/p/fieldviews",
+      "name": "FieldViews",
+      "new_pairs": [
+        [
+          "Algorithms and data structures",
+          "Array representations"
+        ]
+      ],
+      "description": "Provides views of individual fields in arrays of structs without copying the underlying array.",
+      "support_scope": null
+    }
+  },
+  "sdk": {
+    "protocol": "2025-11-25",
+    "calls": 25
+  }
+}

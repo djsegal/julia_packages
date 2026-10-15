@@ -10,6 +10,7 @@
         <% label = { "verified_bare_mirror" => "Verified local mirror tree",
                      "verified_alternate_bare_mirror" => "Verified alternate publisher mirror",
                      "verified_publisher_release_tag" => "Verified publisher release tree",
+                     "verified_publisher_forge_archive" => "Verified GitHub publisher archive",
                      "assembled_public_git_objects" => "Public Git tree used to assemble the local archive",
                      "verified_software_heritage_directory" => "Verified Software Heritage directory",
                      "verified_public_archive" => "Verified package-server archive" }.fetch(observation["acquisition"], "Verified cached source archive") %>
@@ -25,10 +26,10 @@
         <% end %>
         <% if observation["swhid"] %>
           <p class="mt-1 break-all">Software Heritage ID <code><%= observation["swhid"] %></code></p>
-          <% project_version = observation.dig("publisher_scope", "project_version") %>
-          <% if project_version && project_version != observation["version"] %>
-            <p class="mt-1">Project.toml declares <%= project_version %>. The registry lists this release as <%= observation["version"] %>.</p>
-          <% end %>
+        <% end %>
+        <% project_version = observation.dig("publisher_scope", "project_version") %>
+        <% if project_version && project_version != observation["version"] %>
+          <p class="mt-1">Project.toml declares <%= project_version %>. The registry lists this release as <%= observation["version"] %>.</p>
         <% end %>
         <% if observation["archive_codec"] == "zstd" %>
           <p class="mt-1">Zstandard archive · <%= number_with_delimiter(observation["archive_bytes"]) %> wire bytes ·
@@ -58,7 +59,12 @@
       <% end %>
     </div>
   <% end %>
-  <% if observations.empty? %>
+  <% if bare_fields %>
+    <p class="mt-3 border-t border-list-divider pt-3 text-sm">
+      <%= link_to "Exact source commit", bare_fields.fetch("source"), class: "text-indigo-700 underline" %>
+      · Tree checked against the original Git mirror
+    </p>
+  <% elsif observations.empty? %>
     <p class="mt-2 text-sm text-gray-700">Exact source verification is pending.</p>
   <% end %>
 </div>

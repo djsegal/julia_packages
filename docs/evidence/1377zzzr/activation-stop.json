@@ -1,0 +1,26 @@
+{
+  "stop_observed_at": "2026-12-13T07:44:50+01:00",
+  "laptop_free_bytes": 14640738304,
+  "sandia_free_bytes": 206706098176,
+  "laptop_followup_free_bytes": 13579591680,
+  "laptop_floor_bytes": 15000000000,
+  "sandia_floor_bytes": 52000000000,
+  "waiter_exit_code": 1,
+  "waiter_error": "Activation volume crossed its free-space floor",
+  "discovery_publication_released": true,
+  "refresh_lock_holder_pid_at_stop": 82237,
+  "activation_request": {
+    "previous": "e05d184058885cbe56a2941d9445cd46e8638994",
+    "expected": "2f0eb34466b5b699644b4f7a0bbba6826bb086a5"
+  },
+  "request_held_at": "maintenance/1377zzzr/activation-held-disk-floor.json",
+  "live_revision_at_stop": "e05d184058885cbe56a2941d9445cd46e8638994",
+  "live_restart_performed": false,
+  "browser_smoke_run": false,
+  "scheduled_dispatch": {
+    "state": "activation_deferred",
+    "locks": {
+      "maintenance/refresh.lock": 1
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "application": "55fa510268cbf38008f23c356b45dd49631d6bb3",
+  "catalog": "e79003d2207f4b00538e9706108a1c3e33f82124af27678bc3e07c6b43d31c29",
+  "isolated_port": 3778,
+  "cases": [
+    {
+      "query": "skip embedded images when reading MP3 tags",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "remove album artwork while writing FLAC metadata tags",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "read audio metadata from a Julia IO stream",
+      "scope": "current_publisher_commit",
+      "status": "indexed_matches",
+      "citations": [
+        "https://github.com/hellemo/AudioTags.jl/blob/4bee8b26169e3ee6e45dc324c3329e6cb628a45b80aa2dacdb1498b909998ab1/README.md#L107-L109"
+      ]
+    },
+    {
+      "query": "scan an audio folder recursively without loading album images",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "read MP3 tags without loading artwork and decode encrypted files",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "replace embedded album art directly through a read-only Julia stream",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "resize embedded artwork to thumbnails during a recursive audio scan",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "instantiate the dependencies for the pore tracking example",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    },
+    {
+      "query": "install the required dependencies without a network or local package cache",
+      "scope": "current_publisher_commit",
+      "status": "no_indexed_match",
+      "citations": []
+    }
+  ]
+}

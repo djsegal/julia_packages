@@ -1,0 +1,129 @@
+{
+  "records": [
+    {
+      "name": "RBNF",
+      "uuid": "83ef0002-5b9e-11e9-219b-65bac3c6d69c",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.2.5",
+      "tree": "b0c26143cb25ee2aadaa09126a8f5798b23f1e86",
+      "path": "README.md",
+      "blob": "f713e557764ee19321779aa0bbc0a7da62886abd",
+      "lines": [
+        12,
+        17
+      ],
+      "archive_sha256": "db1d7807a4dc19a329b59b835d6b4286721ce3c520ae0eccb8169b9257a048dc",
+      "project_blob": "3ed3cffaabd08b38c82a7e08ae59ca4dfee5cb36",
+      "project_version": "0.2.5",
+      "file_sha256": "89d2afa5430b81a04c3e83e35912743b8e5be69b69d571da9ce9673a8af7b112",
+      "query": "Generate lexical tokens and a parse tree from a BNF grammar while allowing nested comments.",
+      "qualifier": "A grammar block generates the lexer and parser plus AST types, and the escaping lexer handles nested comments.",
+      "api": ""
+    },
+    {
+      "name": "OpenQASM",
+      "uuid": "a8821629-a4c0-4df7-9e00-12969ff383a7",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "2.1.4",
+      "tree": "aa6c47be6512e3299d9e56224d13d6a2303e3d6e",
+      "path": "README.md",
+      "blob": "fe546ea9614f07a47211870ae269344d39ba216d",
+      "lines": [
+        25,
+        36
+      ],
+      "archive_sha256": "ec1803f4aca8c99f1c3759b462099a5a3ba0f42361f253100d9051f52b93dd20",
+      "project_blob": "ec68a0e2ebc1ed48b9c08792297ae8369d2b285e",
+      "project_version": "2.1.4",
+      "file_sha256": "5bee3e0aacc5e840a75994c7db02abaeb8551f0a8160758c506c3d5e0db2b5c0",
+      "query": "Turn quantum circuit text from version 2 of the assembly language into a syntax tree.",
+      "qualifier": "The parse function returns an AST for the 2.0 grammar. The 3.0 roadmap item is unchecked.",
+      "api": "OpenQASM.parse"
+    },
+    {
+      "name": "JacobiDavidson",
+      "uuid": "11c68b98-9c9b-11e8-267b-bbb95576cead",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.1.1",
+      "tree": "665b30149209f4351d23a2261239426f21e4deba",
+      "path": "readme.md",
+      "blob": "0f915c1d171f09fd4ef3938413af20297bea90c2",
+      "lines": [
+        24,
+        37
+      ],
+      "archive_sha256": "fa424c70eea4e8d95dbda5ff62bb32bfdbdbfd1780757910b51a9855be4772d3",
+      "project_blob": "542fbcf0b145de7b89c52c3cc18c7a12ca259e19",
+      "project_version": "0.1.1",
+      "file_sha256": "102dfc13525bcfcdde48c12707450be13564f0f452890b2456a60d297624a4ba",
+      "query": "Find only a few generalized eigenvalues near a complex target and constrain the inner GMRES iterations.",
+      "qualifier": "The example supplies Near, pairs, and the GMRES iteration cap to jdqz. Its result exposes the quotient of alphas and betas.",
+      "api": "JacobiDavidson.jdqz"
+    },
+    {
+      "name": "PEPSKit",
+      "uuid": "52969e89-939e-4361-9b68-9bc7cde4bdeb",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.8.1",
+      "tree": "5e4d26bffedb1081882f49a57b2440d3a42bcf96",
+      "path": "README.md",
+      "blob": "c8aab4495b2af2a94eecc4642f494c472db2bdf5",
+      "lines": [
+        36,
+        44
+      ],
+      "archive_sha256": "12ab6f902672132fa8577f39f6052e9997a6870d4d1496c7a9c780bbfb6842d9",
+      "project_blob": "a8685b82d12ed50f1ca2a73598b541de4f0035ad",
+      "project_version": "0.8.1",
+      "file_sha256": "e142569df22b7fa6f4bcf518165c0ab5800446c4364fb0bb6a40ff4484f22613",
+      "query": "Contract an infinite two-dimensional projected entangled pair state with the corner transfer matrix method and fermionic tensor support.",
+      "qualifier": "The documented contraction and symmetric tensor capabilities are separate bullets. The list identifies fermionic tensors.",
+      "api": ""
+    },
+    {
+      "name": "Tulip",
+      "uuid": "6dd1b50a-3aae-11e9-10b5-ef983d2400fa",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.9.9",
+      "tree": "d622d13bd7f31b909609746df42857c3314d3c67",
+      "path": "README.md",
+      "blob": "f03f63338d843490d684c94efa9686acd71a065a",
+      "lines": [
+        25,
+        45
+      ],
+      "archive_sha256": "3182883429f77e866eb56eebd150ec08b4101614ed5d2a7ca54f18496b02c41e",
+      "project_blob": "6816e84229e53a4e1c8ccc9341bb1a73e8d905bb",
+      "project_version": "0.9.9",
+      "file_sha256": "49590b5938374b55c602f9c78bbbb1db92942485daff9f7abc347f07e222c133",
+      "query": "Use a Julia interior point linear optimizer in a direct JuMP model without the modeling cache.",
+      "qualifier": "The usage example calls direct_model(Tulip.Optimizer()) separately from the cached constructor.",
+      "api": "Tulip.Optimizer"
+    },
+    {
+      "name": "PredefinedDynamicalSystems",
+      "uuid": "31e2f376-db9e-427a-b76e-a14f56347a14",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.0",
+      "tree": "d825b1d367779b1efa355d0bcd8d23096d06fb0f",
+      "path": "README.md",
+      "blob": "5581619f423396b965d0ef4370309847bcd2fd51",
+      "lines": [
+        10,
+        23
+      ],
+      "archive_sha256": "77e3d8d64bbfa6aa4977e5d39e2d35b8177a25d9f55e4832cf7cce070d74a829",
+      "project_blob": "8f3f369ba138691f5e88cca783d94aa997ead6ea",
+      "project_version": "1.5",
+      "file_sha256": "4967c3c0e61a9e0b8408dcfd3bef1225d3133ef2d4d0a394bf485dd377cddf45",
+      "query": "Instantiate an existing Lorenz system with a supplied initial state and find its matching Jacobian helper for a classroom demonstration.",
+      "qualifier": "The author shows Lorenz construction and the matching Jacobian naming convention, and limits the module to demonstrative use.",
+      "api": "PredefinedDynamicalSystems.lorenz"
+    }
+  ],
+  "unsupported": [
+    "Recover exactly discarded quantum circuit syntax comments from the parsed quantum assembly syntax tree when input bytes are unavailable.",
+    "Certify identical sparse complex eigenvalues across all processors even if the solver was never run there.",
+    "Translate nested BNF comments into an irreversible proof that a fermionic boundary state is unique."
+  ]
+}

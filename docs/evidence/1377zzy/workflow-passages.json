@@ -1,0 +1,633 @@
+{
+  "catalog": "e340057c5318bfbe4b72aa4cc3b53ad963386108c4667bb5c1c2b2ff50219747",
+  "corpus_sha256": "940065b84eea71c22aa421db282a4a1ae1c5715f9dd448502f8125287c980cc1",
+  "fixture_sha256": "414090648bb4a2fb449e333e37afd317b7c93c61dac653d1be33d5c27306421a",
+  "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+  "build_seconds": 5.664300708012888,
+  "median_ms": 8.813749998807907,
+  "package_hits": 0,
+  "locator_overlaps": 0,
+  "rows": [
+    {
+      "query": "Generate lexical tokens and a parse tree from a BNF grammar while allowing nested comments.",
+      "expected": "83ef0002-5b9e-11e9-219b-65bac3c6d69c",
+      "candidates": [
+        {
+          "uuid": "5ae71ed2-6f8a-4ed1-b94f-e14e8158f19e",
+          "tree": "c2f96a2a6fcdb6bc46a5d2e0de5d19cc6e04e85c",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.2.1",
+          "name": "CombinedParsers",
+          "path": "docs/src/man/example-arithmetics.md",
+          "blob": "8f6b2cd2aeb6c2bdd4501e1092e6a9bdd9778396",
+          "first_line": 112,
+          "last_line": 115,
+          "cosine": 0.6095361709594727
+        },
+        {
+          "uuid": "d42ef402-04e6-4356-9f73-091573ea58dc",
+          "tree": "274c9f06be1b35a5a10e66df3efd54e351b64e30",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.5.8",
+          "name": "Lerche",
+          "path": "docs/src/index.md",
+          "blob": "bf32beee04a2e8927bd863e7a552dcd538cef628",
+          "first_line": 25,
+          "last_line": 26,
+          "cosine": 0.605413556098938
+        },
+        {
+          "uuid": "5497687e-e4d1-4cb6-b14f-a6a808518ccd",
+          "tree": "a5dd9b8d733f82ca8ff068816962b8f8e2d0e51d",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.13.9",
+          "name": "GreekSyntax",
+          "path": "docs/src/structures.md",
+          "blob": "c25c156aeb9f085882a05704733f7aa4d42099f8",
+          "first_line": 33,
+          "last_line": 33,
+          "cosine": 0.5963312983512878
+        },
+        {
+          "uuid": "b0c8ea40-1aeb-11ea-0927-b51424bf2dfe",
+          "tree": "c29fb76a8890fdd9e8a63b188c23ab65b9e8fb4c",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.1.0",
+          "name": "StringParserPEG",
+          "path": "README.md",
+          "blob": "f8e19f35346bbe23bc17ba4b747ee73bc45b2c1d",
+          "first_line": 211,
+          "last_line": 211,
+          "cosine": 0.5662592649459839
+        },
+        {
+          "uuid": "7c215dd3-d1b4-4517-b6c6-0123f1059a20",
+          "tree": "a6b9accc928a6b26f667ed87ce1bd0016f30169d",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.5.7",
+          "name": "Lycian",
+          "path": "docs/src/guide/morphology.md",
+          "blob": "ccd980675db74d77682add68d52f95186b98c2d0",
+          "first_line": 29,
+          "last_line": 29,
+          "cosine": 0.5656079053878784
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 10.37012500455603
+    },
+    {
+      "query": "Turn quantum circuit text from version 2 of the assembly language into a syntax tree.",
+      "expected": "a8821629-a4c0-4df7-9e00-12969ff383a7",
+      "candidates": [
+        {
+          "uuid": "281e006c-9395-434b-8b58-3065901f9db3",
+          "tree": "2e47374ffc2541dea588739f47d68d47865b4836",
+          "registry": "b21ab104-0ed5-4848-bfc8-3094fe3dee88",
+          "version": "0.28.0",
+          "name": "MimiqCircuits",
+          "path": "docs/src/manual/circuits.md",
+          "blob": "124c596d1bb33871d5578a416428c3bc94f676b4",
+          "first_line": 83,
+          "last_line": 92,
+          "cosine": 0.5030485391616821
+        },
+        {
+          "uuid": "5ae71ed2-6f8a-4ed1-b94f-e14e8158f19e",
+          "tree": "c2f96a2a6fcdb6bc46a5d2e0de5d19cc6e04e85c",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.2.1",
+          "name": "CombinedParsers",
+          "path": "docs/src/man/example-arithmetics.md",
+          "blob": "8f6b2cd2aeb6c2bdd4501e1092e6a9bdd9778396",
+          "first_line": 112,
+          "last_line": 115,
+          "cosine": 0.4852912425994873
+        },
+        {
+          "uuid": "d8115f9e-353f-406e-8661-6168b14bd6fd",
+          "tree": "21d4983971a20420c2f5866ad887a034f0ed2714",
+          "registry": "198e69d2-907a-4ee4-8104-f98fee8b2545",
+          "version": "0.1.2",
+          "name": "ProjecturedSQL",
+          "path": "README.md",
+          "blob": "038775ef206a8758e317199f4843b4e4e3d40142",
+          "first_line": 3,
+          "last_line": 3,
+          "cosine": 0.4563520848751068
+        },
+        {
+          "uuid": "b33eeca9-aacb-4496-a840-e75f1646a4fb",
+          "tree": "8c440d5a1dbd493841885a5d1e75eb5c5034015a",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.2.1",
+          "name": "SyntaxInterface",
+          "path": "README.md",
+          "blob": "62285936397b3a1566ff4bd765a6b37dbc39b507",
+          "first_line": 11,
+          "last_line": 11,
+          "cosine": 0.4548034369945526
+        },
+        {
+          "uuid": "0e9bd771-5675-474a-ac7f-e6301f653425",
+          "tree": "fa6e08cdae951e5838232f20a4f181f52723f889",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.1",
+          "name": "PAndQ",
+          "path": "docs/src/tutorials/custom_operators.md",
+          "blob": "048f82832a878f3a5325b4ab5bd2dc03f6cfe14a",
+          "first_line": 71,
+          "last_line": 71,
+          "cosine": 0.45345354080200195
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.813749998807907
+    },
+    {
+      "query": "Find only a few generalized eigenvalues near a complex target and constrain the inner GMRES iterations.",
+      "expected": "11c68b98-9c9b-11e8-267b-bbb95576cead",
+      "candidates": [
+        {
+          "uuid": "067cfa3b-fa88-53b2-a873-5b23b3a16e31",
+          "tree": "c24526f425f34d7cfd0afb3702c230dd9a3fb56b",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.1.1",
+          "name": "NonlinearEigenproblems",
+          "path": "docs/src/hydrotutorial.md",
+          "blob": "ee76f610edee84c106aaf09074f0a02525d1395b",
+          "first_line": 142,
+          "last_line": 142,
+          "cosine": 0.5587767958641052
+        },
+        {
+          "uuid": "344ae493-4147-41e1-a539-381088f0e418",
+          "tree": "ddebb78c0f1faf8e45e22206ec7fdacf615d0ac8",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.0",
+          "name": "InfiniteTEBD",
+          "path": "docs/src/observables.md",
+          "blob": "64e2cc6fc933de0475a8d23cec09bbb1fe327fd4",
+          "first_line": 110,
+          "last_line": 112,
+          "cosine": 0.5510814189910889
+        },
+        {
+          "uuid": "7b4b3212-f72a-4ba2-afa8-103f0bfb7cd6",
+          "tree": "a7c8cc3ba0ad32e0c468884c95d44991866c2a42",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.1.1",
+          "name": "QuasinormalModes",
+          "path": "docs/src/org.md",
+          "blob": "413a756320aef55756f6a7060b4a69ae0e46bd16",
+          "first_line": 124,
+          "last_line": 124,
+          "cosine": 0.5499863624572754
+        },
+        {
+          "uuid": "1260424e-cd79-4b74-a0ea-47c69c296663",
+          "tree": "d4fb19bf771fc503fe75514bba9b3756a2f6c263",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.0",
+          "name": "Eegle",
+          "path": "docs/src/Tutorials/Tutorial Spatial Filters 1.md",
+          "blob": "0feac5e3e9c790b832bd88530b7cb9ed6b9a34b7",
+          "first_line": 50,
+          "last_line": 52,
+          "cosine": 0.5495705604553223
+        },
+        {
+          "uuid": "28c40a4d-cd08-48a0-9e99-cc2df8099be4",
+          "tree": "da8daa221111f85a61a210f61a0389b9177ff461",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.5.5",
+          "name": "FewBodyToolkit",
+          "path": "docs/src/AdvancedOptions.md",
+          "blob": "b581ff49c4f8fb0d58fb3c252d9baca454883100",
+          "first_line": 8,
+          "last_line": 9,
+          "cosine": 0.5395451784133911
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.895375009160489
+    },
+    {
+      "query": "Contract an infinite two-dimensional projected entangled pair state with the corner transfer matrix method and fermionic tensor support.",
+      "expected": "52969e89-939e-4361-9b68-9bc7cde4bdeb",
+      "candidates": [
+        {
+          "uuid": "344ae493-4147-41e1-a539-381088f0e418",
+          "tree": "ddebb78c0f1faf8e45e22206ec7fdacf615d0ac8",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.0",
+          "name": "InfiniteTEBD",
+          "path": "docs/src/index.md",
+          "blob": "b0a75208cbe0f64f5d67ceaf2ffc0ed57674df79",
+          "first_line": 9,
+          "last_line": 14,
+          "cosine": 0.5398833751678467
+        },
+        {
+          "uuid": "89893e69-996d-40b1-ba32-8ff5f34c0dd5",
+          "tree": "6b35dd01bd0e2176c6f86152558f2f593940971e",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.14.0",
+          "name": "TensorTrains",
+          "path": "README.md",
+          "blob": "f9602fbd8c6d93b0895e7c10e3dd99ef37cad5ff",
+          "first_line": 30,
+          "last_line": 30,
+          "cosine": 0.5179739594459534
+        },
+        {
+          "uuid": "be6e5d0e-34a5-4c8f-af83-e1b5389203d8",
+          "tree": "7006344de36ea6a5e8bebf68768ac5936e6f232d",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.15.0",
+          "name": "Antique",
+          "path": "docs/src/InfinitePotentialWell3D.md",
+          "blob": "4778a4491f00ad8eeaf7cda6b65e05e65929b58c",
+          "first_line": 7,
+          "last_line": 7,
+          "cosine": 0.5146148800849915
+        },
+        {
+          "uuid": "6455c26f-8985-4381-925b-8a93509e9dbd",
+          "tree": "6b93542e8e4975dfd7d75993b9a95f14f4a539af",
+          "registry": "d5f31a56-58eb-4571-b86c-9c507260a076",
+          "version": "0.17.2",
+          "name": "LindbladVectorizedTensors",
+          "path": "docs/src/site_types.md",
+          "blob": "a435ecf5e1ddfc65e656c4b9433c3459c2042d0b",
+          "first_line": 127,
+          "last_line": 129,
+          "cosine": 0.5082855820655823
+        },
+        {
+          "uuid": "7e6252e7-9b54-41b9-ba34-49133c8d2380",
+          "tree": "251a7c0b8f5b46bdb889d5b7aff2e2f49d5e22ed",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "GfPEPS",
+          "path": "README.md",
+          "blob": "232a96bad2b7db7cb018a3ac49f678a2aec82e61",
+          "first_line": 7,
+          "last_line": 9,
+          "cosine": 0.5067968964576721
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.479708980303258
+    },
+    {
+      "query": "Use a Julia interior point linear optimizer in a direct JuMP model without the modeling cache.",
+      "expected": "6dd1b50a-3aae-11e9-10b5-ef983d2400fa",
+      "candidates": [
+        {
+          "uuid": "f9ed5ce0-9f41-4eaa-96da-f38ab8df101c",
+          "tree": "93da81fc91ab835deef6accd28fdc9ebe7b1bfdf",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.9.14",
+          "name": "TimeStruct",
+          "path": "docs/src/index.md",
+          "blob": "9c6c7393c4fa0aa660d7eee0779d537f61cf37ab",
+          "first_line": 7,
+          "last_line": 7,
+          "cosine": 0.6294816136360168
+        },
+        {
+          "uuid": "0ce4ce61-57bf-432b-a095-efac525d185e",
+          "tree": "9fa3454d05674bec16b5a5b3beee407618986d3a",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.15.4",
+          "name": "ParametricOptInterface",
+          "path": "README.md",
+          "blob": "058c1b3c49831cb5b1e356d3f7434c5b71cd4d97",
+          "first_line": 40,
+          "last_line": 55,
+          "cosine": 0.6284500360488892
+        },
+        {
+          "uuid": "f65535da-76fb-5f13-bab9-19810c17039a",
+          "tree": "5d9e4d3578558b0b8441ced4be88013f0beeb78b",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.16.7",
+          "name": "Convex",
+          "path": "README.md",
+          "blob": "038133e01f5d5f416e80a24c09ae7844a3f7aa10",
+          "first_line": 72,
+          "last_line": 87,
+          "cosine": 0.6141614317893982
+        },
+        {
+          "uuid": "5cd12e4b-1487-4eb2-a245-40f3146b84a8",
+          "tree": "809d9fb1006945d280674af61a0153a1494ab5be",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.2",
+          "name": "QuantumNPA",
+          "path": "README.md",
+          "blob": "57e2b95d89b8f512d4342c02e95f96f82e1bb390",
+          "first_line": 161,
+          "last_line": 170,
+          "cosine": 0.6035510301589966
+        },
+        {
+          "uuid": "930fe3bc-9c6b-11ea-2d94-6184641e85e7",
+          "tree": "1962dfcd0cfb1710f640f45e2103e9a1e8796fd4",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.6.3",
+          "name": "DiffOpt",
+          "path": "docs/src/usage.md",
+          "blob": "e9f0d525460e15236633b07eed3c004179c04ee7",
+          "first_line": 2,
+          "last_line": 15,
+          "cosine": 0.6011893153190613
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 7.850916997995228
+    },
+    {
+      "query": "Instantiate an existing Lorenz system with a supplied initial state and find its matching Jacobian helper for a classroom demonstration.",
+      "expected": "31e2f376-db9e-427a-b76e-a14f56347a14",
+      "candidates": [
+        {
+          "uuid": "a3f5c71e-3b2d-4d9a-9e20-7f8e3c4b1a50",
+          "tree": "e0adf6e337adc8bd450c15b51b221e37947d2d8f",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.0",
+          "name": "SecondOrderOptimization",
+          "path": "README.md",
+          "blob": "81dba1bada8751986ac71fda4f6d9299cdfd230f",
+          "first_line": 58,
+          "last_line": 61,
+          "cosine": 0.4359707534313202
+        },
+        {
+          "uuid": "82926614-86f1-43a3-92dc-771be2bbc0fa",
+          "tree": "6536386eaeea150a0b83074ea454fd70399ea9ae",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "PythonCallHelpers",
+          "path": "docs/src/developers/design-principles.md",
+          "blob": "19fedeb6d9768013b22c5e607192c2ff262633ef",
+          "first_line": 92,
+          "last_line": 95,
+          "cosine": 0.40822792053222656
+        },
+        {
+          "uuid": "75005516-5893-409d-9e89-87dc6c6330eb",
+          "tree": "f60ea5db0c6a258b7c7d9f2d01b1354a04c8e079",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "AffineScaler",
+          "path": "docs/src/developers/design-principles.md",
+          "blob": "4c7e7810d1c08476094f1af06a2dade5518291f5",
+          "first_line": 90,
+          "last_line": 93,
+          "cosine": 0.40822792053222656
+        },
+        {
+          "uuid": "6d80a3f9-a943-41fa-97b3-3004c0daf7a3",
+          "tree": "418f8d7d0de101a2e4dbb78b16d36f640da64924",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.4.1",
+          "name": "Thinkers",
+          "path": "docs/src/developers/design-principles.md",
+          "blob": "5b2d9174ad28fde91ebcbde588b13257645145a3",
+          "first_line": 90,
+          "last_line": 93,
+          "cosine": 0.40822792053222656
+        },
+        {
+          "uuid": "b5b47461-4a42-4db3-bdf2-684fadd57bc3",
+          "tree": "a51f551048281a2c36edfcbdb688d5ddf497ef04",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.3.0",
+          "name": "ComposableCommands",
+          "path": "docs/src/developers/design-principles.md",
+          "blob": "c0305793db6f5f8fe3c27f1b81761b939c4ad310",
+          "first_line": 90,
+          "last_line": 93,
+          "cosine": 0.40822792053222656
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.446250023553148
+    },
+    {
+      "query": "Recover exactly discarded quantum circuit syntax comments from the parsed quantum assembly syntax tree when input bytes are unavailable.",
+      "expected": null,
+      "candidates": [
+        {
+          "uuid": "7bd9edc1-4fdc-40a1-a0f6-da58fb4f45ec",
+          "tree": "1e207f7e875e2da20d4780546fc5addf8434c1c4",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.6.0",
+          "name": "Snowflurry",
+          "path": "docs/src/tutorials/basics.md",
+          "blob": "4e1c4be8eabd965d6b4e719e04a4d6379f9bb9ca",
+          "first_line": 3,
+          "last_line": 4,
+          "cosine": 0.5553016066551208
+        },
+        {
+          "uuid": "f53c5859-8f70-4782-8aac-8d69ad6f55c5",
+          "tree": "c842deb671a5083085b08e3d6b22472acbdef884",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "VQC",
+          "path": "README.md",
+          "blob": "dd9505fe56580ad06670d1f1b684cd6cd0e4688b",
+          "first_line": 21,
+          "last_line": 21,
+          "cosine": 0.5300203561782837
+        },
+        {
+          "uuid": "88128e30-b60a-4e54-ab02-1050a5f92a36",
+          "tree": "cd49c0cc21e9736715938a7c08f9b1d5e3461692",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.6.3",
+          "name": "QuantumCircuitOpt",
+          "path": "README.md",
+          "blob": "898ca66f0ff1ba402895a034c9584ad39e04b477",
+          "first_line": 17,
+          "last_line": 17,
+          "cosine": 0.5271263122558594
+        },
+        {
+          "uuid": "281e006c-9395-434b-8b58-3065901f9db3",
+          "tree": "2e47374ffc2541dea588739f47d68d47865b4836",
+          "registry": "b21ab104-0ed5-4848-bfc8-3094fe3dee88",
+          "version": "0.28.0",
+          "name": "MimiqCircuits",
+          "path": "docs/src/index.md",
+          "blob": "95bba6225f8802cdedb5dc3b405baceded1122d3",
+          "first_line": 29,
+          "last_line": 29,
+          "cosine": 0.5171751976013184
+        },
+        {
+          "uuid": "90f18bad-8de6-4f24-a7ee-bfe158ef45c0",
+          "tree": "4320608a8245abaa5ea3a7a6f3a11b42293e77da",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "SymbolicCircuit",
+          "path": "readme.md",
+          "blob": "c80d101b99355e504a98d610b59b23d482e9ae5a",
+          "first_line": 56,
+          "last_line": 56,
+          "cosine": 0.5115665197372437
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.064499997999519
+    },
+    {
+      "query": "Certify identical sparse complex eigenvalues across all processors even if the solver was never run there.",
+      "expected": null,
+      "candidates": [
+        {
+          "uuid": "7b4b3212-f72a-4ba2-afa8-103f0bfb7cd6",
+          "tree": "a7c8cc3ba0ad32e0c468884c95d44991866c2a42",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.1.1",
+          "name": "QuasinormalModes",
+          "path": "docs/src/org.md",
+          "blob": "413a756320aef55756f6a7060b4a69ae0e46bd16",
+          "first_line": 109,
+          "last_line": 111,
+          "cosine": 0.5647397041320801
+        },
+        {
+          "uuid": "067cfa3b-fa88-53b2-a873-5b23b3a16e31",
+          "tree": "c24526f425f34d7cfd0afb3702c230dd9a3fb56b",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.1.1",
+          "name": "NonlinearEigenproblems",
+          "path": "docs/src/hydrotutorial.md",
+          "blob": "ee76f610edee84c106aaf09074f0a02525d1395b",
+          "first_line": 142,
+          "last_line": 142,
+          "cosine": 0.5286939144134521
+        },
+        {
+          "uuid": "ded8de50-d5ab-4d43-aa04-497c0da83418",
+          "tree": "89b8872c586e3ebf1510b3d2e0db956d342712dc",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "QuantumKrylov",
+          "path": "README.md",
+          "blob": "047d227a48f8c5316d0777b5c8365a911557f898",
+          "first_line": 255,
+          "last_line": 258,
+          "cosine": 0.5168038010597229
+        },
+        {
+          "uuid": "1a029416-38b0-5245-b7ed-67249edcb994",
+          "tree": "5efdf68cc2fa9bde38546aa302ebbf41f70bea5c",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.0.0",
+          "name": "Arrowhead",
+          "path": "README.md",
+          "blob": "3959d0be030303c13fae8df55be3c7436f776842",
+          "first_line": 38,
+          "last_line": 41,
+          "cosine": 0.501114010810852
+        },
+        {
+          "uuid": "233ec0c9-6b8d-4766-b9a2-a16e389fc38a",
+          "tree": "94841aa91edad9e621662ed09566839deeee39d7",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.2.3",
+          "name": "AMRVW",
+          "path": "docs/src/index.md",
+          "blob": "4166058c0faed8e645aff77a38b60613d71c0594",
+          "first_line": 3,
+          "last_line": 4,
+          "cosine": 0.49772727489471436
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.912499994039536
+    },
+    {
+      "query": "Translate nested BNF comments into an irreversible proof that a fermionic boundary state is unique.",
+      "expected": null,
+      "candidates": [
+        {
+          "uuid": "509c1b6a-26da-4538-875f-50b31a76b593",
+          "tree": "5bd6fb4fa56248dafa85dcc8787aa6e58070ca09",
+          "registry": "d5f31a56-58eb-4571-b86c-9c507260a076",
+          "version": "0.8.3",
+          "name": "MPSTimeEvolution",
+          "path": "docs/src/examples/tdvp1_sf.md",
+          "blob": "16bae276835ef3f583828e0d366a0243c371c9e9",
+          "first_line": 30,
+          "last_line": 31,
+          "cosine": 0.4653375744819641
+        },
+        {
+          "uuid": "9efc7ea6-d529-4241-ab29-dcf68b94af7c",
+          "tree": "e070c5c76da5ef1bc08290b799915a8f8193def1",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.2.6",
+          "name": "GreenFunc",
+          "path": "README.md",
+          "blob": "6e9232b35f30c5b74c1233568100c221832bff96",
+          "first_line": 41,
+          "last_line": 41,
+          "cosine": 0.44895482063293457
+        },
+        {
+          "uuid": "4ce20acf-6baa-4876-9668-f7596d62e73f",
+          "tree": "6633bfc4842061ad541d83a62dbae8411a664a6b",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "2.4.0",
+          "name": "TensorMixedStates",
+          "path": "docs/src/extending.md",
+          "blob": "917d911e4fe3a9903eb73290c8d1a2271d0a85df",
+          "first_line": 107,
+          "last_line": 110,
+          "cosine": 0.44773009419441223
+        },
+        {
+          "uuid": "d021e48d-d5bb-41e2-b1a9-c560019218de",
+          "tree": "f8f7622b124d5918218444afda332ecd1b3ebd1b",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "1.1.1",
+          "name": "GilaElectromagnetics",
+          "path": "docs/src/theory/jvie.md",
+          "blob": "9c16c2ad5e73223a30794a6969576e24503b0d5a",
+          "first_line": 10,
+          "last_line": 18,
+          "cosine": 0.43966928124427795
+        },
+        {
+          "uuid": "7e6252e7-9b54-41b9-ba34-49133c8d2380",
+          "tree": "251a7c0b8f5b46bdb889d5b7aff2e2f49d5e22ed",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.1.0",
+          "name": "GfPEPS",
+          "path": "README.md",
+          "blob": "232a96bad2b7db7cb018a3ac49f678a2aec82e61",
+          "first_line": 7,
+          "last_line": 9,
+          "cosine": 0.43223828077316284
+        }
+      ],
+      "package_hit": false,
+      "locator_overlap": false,
+      "milliseconds": 8.919459010940045
+    }
+  ]
+}

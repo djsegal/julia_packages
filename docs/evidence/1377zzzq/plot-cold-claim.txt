@@ -1,0 +1,197 @@
+SET
+ shared_buffers
+----------------
+ 128MB
+(1 row)
+
+ effective_cache_size
+----------------------
+ 4GB
+(1 row)
+
+alias
+                                                                 QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.41..8.43 rows=1 width=8) (actual time=20.221..20.221 rows=0.00 loops=1)
+   Buffers: shared read=3
+   I/O Timings: shared read=20.211
+   ->  Index Scan using index_packages_on_slug on packages  (cost=0.41..8.43 rows=1 width=8) (actual time=20.218..20.218 rows=0.00 loops=1)
+         Index Cond: ((slug)::text = 'plot'::text)
+         Filter: (canonical_package_id IS NOT NULL)
+         Index Searches: 1
+         Buffers: shared read=3
+         I/O Timings: shared read=20.211
+ Planning:
+   Buffers: shared hit=326 read=56 dirtied=1
+   I/O Timings: shared read=64.091
+ Planning Time: 65.982 ms
+ Execution Time: 20.302 ms
+(14 rows)
+
+identity
+                                                                                                                                             QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=22.73..26.19 rows=1 width=4) (actual time=627.084..627.085 rows=0.00 loops=1)
+   Buffers: shared hit=47 read=304
+   I/O Timings: shared read=625.112
+   ->  Bitmap Heap Scan on packages  (cost=22.73..828.21 rows=233 width=4) (actual time=627.083..627.084 rows=0.00 loops=1)
+         Recheck Cond: (((lower((name)::text) = 'plot'::text) AND (canonical_package_id IS NULL) AND (NOT fixture_excluded)) OR ((slug)::text = 'plot'::text) OR ((lower((catalog_metadata #>> '{publisher_alias,name}'::text[])) = 'plot'::text) AND (catalog_metadata ? 'publisher_alias'::text)))
+         Rows Removed by Index Recheck: 6
+         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+         Heap Blocks: exact=6
+         Buffers: shared hit=47 read=304
+         I/O Timings: shared read=625.112
+         ->  BitmapOr  (cost=22.73..22.73 rows=233 width=0) (actual time=568.900..568.900 rows=0.00 loops=1)
+               Buffers: shared hit=3 read=287
+               I/O Timings: shared read=567.512
+               ->  Bitmap Index Scan on index_packages_on_nearest_name  (cost=0.00..14.00 rows=230 width=0) (actual time=568.833..568.833 rows=6.00 loops=1)
+                     Index Cond: (lower((name)::text) = 'plot'::text)
+                     Index Searches: 1
+                     Buffers: shared read=286
+                     I/O Timings: shared read=567.509
+               ->  Bitmap Index Scan on index_packages_on_slug  (cost=0.00..4.42 rows=1 width=0) (actual time=0.044..0.044 rows=0.00 loops=1)
+                     Index Cond: ((slug)::text = 'plot'::text)
+                     Index Searches: 1
+                     Buffers: shared hit=3
+               ->  Bitmap Index Scan on index_packages_on_publisher_alias_name  (cost=0.00..4.13 rows=2 width=0) (actual time=0.021..0.021 rows=0.00 loops=1)
+                     Index Cond: (lower((catalog_metadata #>> '{publisher_alias,name}'::text[])) = 'plot'::text)
+                     Index Searches: 1
+                     Buffers: shared read=1
+                     I/O Timings: shared read=0.004
+ Planning:
+   Buffers: shared hit=17 read=3 dirtied=1
+   I/O Timings: shared read=9.780
+ Planning Time: 13.464 ms
+ Execution Time: 635.805 ms
+(32 rows)
+
+claim
+                                                                           QUERY PLAN
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..11.30 rows=1 width=4) (actual time=5845.972..5845.972 rows=0.00 loops=1)
+   Buffers: shared hit=108 read=883
+   I/O Timings: shared read=5818.181
+   ->  Index Scan using index_packages_on_unresolved_source on packages  (cost=0.28..761.11 rows=69 width=4) (actual time=5845.971..5845.971 rows=0.00 loops=1)
+         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded) AND EXISTS(SubPlan exists_1))
+         Rows Removed by Filter: 932
+         Index Searches: 1
+         Buffers: shared hit=108 read=883
+         I/O Timings: shared read=5818.181
+         SubPlan exists_1
+           ->  Function Scan on jsonb_array_elements claim  (cost=0.01..2.26 rows=1 width=0) (actual time=0.197..0.197 rows=0.00 loops=930)
+                 Filter: (((value ->> 'revision'::text) ~ '^[a-f0-9]{40}$'::text) AND (lower((value ->> 'name'::text)) = 'plot'::text))
+                 Rows Removed by Filter: 3
+                 Buffers: shared hit=42 read=14
+                 I/O Timings: shared read=162.464
+ Planning:
+   Buffers: shared hit=6 read=1 dirtied=1
+   I/O Timings: shared read=0.008
+ Planning Time: 20.543 ms
+ Execution Time: 5848.584 ms
+(20 rows)
+
+page
+                                                                                                                                                                                                                                                                                                                                                                                                                                                             QUERY PLAN
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=6883.80..6886.26 rows=21 width=177) (actual time=1187.235..1187.263 rows=21.00 loops=1)
+   Buffers: shared hit=2390 read=1008
+   I/O Timings: shared read=2122.940
+   ->  Result  (cost=6883.80..6906.94 rows=197 width=177) (actual time=1187.234..1187.262 rows=21.00 loops=1)
+         Buffers: shared hit=2390 read=1008
+         I/O Timings: shared read=2122.940
+         ->  Sort  (cost=6883.80..6884.29 rows=197 width=145) (actual time=1187.227..1187.252 rows=21.00 loops=1)
+               Sort Key: (CASE WHEN (lower((packages.name)::text) ~~ 'plot%'::text) THEN 0 WHEN (lower((packages.name)::text) = ANY ('{lpot,polt,plto}'::text[])) THEN 1 WHEN (regexp_split_to_array(lower(regexp_replace(regexp_replace((packages.name)::text, '([[:upper:]])([[:upper:]][[:lower:]])'::text, '\1 \2'::text, 'g'::text), '([[:lower:][:digit:]])([[:upper:]])'::text, '\1 \2'::text, 'g'::text)), '[^[:alnum:]]+'::text) @> '{plot}'::text[]) THEN 2 WHEN ((lower((packages.name)::text) % 'plot'::text) AND (similarity(lower((packages.name)::text), 'plot'::text) >= '0.34'::double precision) AND (abs((length((packages.name)::text) - 4)) <= 3) AND (similarity(lower((packages.name)::text), 'plot'::text) >= '0.55'::double precision)) THEN 3 ELSE 4 END), (similarity(lower((packages.name)::text), 'plot'::text)) DESC, packages.registered DESC NULLS LAST, packages.stars DESC NULLS LAST, packages.id
+               Sort Method: top-N heapsort  Memory: 41kB
+               Buffers: shared hit=2390 read=1008
+               I/O Timings: shared read=2122.940
+               ->  Nested Loop  (cost=5500.65..6878.48 rows=197 width=145) (actual time=942.049..1186.997 rows=598.00 loops=1)
+                     Buffers: shared hit=2379 read=1008
+                     I/O Timings: shared read=2122.940
+                     ->  Unique  (cost=5500.36..5561.41 rows=200 width=8) (actual time=933.499..933.703 rows=600.00 loops=1)
+                           Buffers: shared hit=705 read=885
+                           I/O Timings: shared read=1873.897
+                           ->  Gather Merge  (cost=5500.36..5560.21 rows=480 width=8) (actual time=933.499..933.651 rows=758.00 loops=1)
+                                 Workers Planned: 2
+                                 Workers Launched: 2
+                                 Buffers: shared hit=705 read=885
+                                 I/O Timings: shared read=1873.897
+                                 ->  Unique  (cost=4500.33..4504.78 rows=200 width=8) (actual time=630.937..630.987 rows=252.67 loops=3)
+                                       Buffers: shared hit=705 read=885
+                                       I/O Timings: shared read=1873.897
+                                       ->  Sort  (cost=4500.33..4502.56 rows=890 width=8) (actual time=630.935..630.958 rows=268.00 loops=3)
+                                             Sort Key: packages_1.id
+                                             Sort Method: quicksort  Memory: 25kB
+                                             Buffers: shared hit=705 read=885
+                                             I/O Timings: shared read=1873.897
+                                             Worker 0:  Sort Method: quicksort  Memory: 25kB
+                                             Worker 1:  Sort Method: quicksort  Memory: 25kB
+                                             ->  Parallel Append  (cost=18.29..4456.73 rows=890 width=8) (actual time=58.128..630.881 rows=268.00 loops=3)
+                                                   Buffers: shared hit=691 read=885
+                                                   I/O Timings: shared read=1873.897
+                                                   ->  Bitmap Heap Scan on packages packages_1  (cost=34.60..3129.30 rows=920 width=8) (actual time=53.820..784.177 rows=540.00 loops=1)
+                                                         Recheck Cond: ((setweight(to_tsvector('simple'::regconfig, COALESCE((name)::text, ''::text)), 'A'::"char") || setweight(to_tsvector('simple'::regconfig, COALESCE((description)::text, ''::text)), 'B'::"char")) @@ '''plot'':*'::tsquery)
+                                                         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+                                                         Rows Removed by Filter: 8
+                                                         Buffers: shared hit=181 read=367
+                                                         I/O Timings: shared read=776.333
+                                                         Worker 1:  Heap Blocks: exact=523
+                                                         ->  Bitmap Index Scan on index_packages_on_shallow_search  (cost=0.00..34.37 rows=932 width=0) (actual time=15.164..15.164 rows=548.00 loops=1)
+                                                               Index Cond: ((setweight(to_tsvector('simple'::regconfig, COALESCE((name)::text, ''::text)), 'A'::"char") || setweight(to_tsvector('simple'::regconfig, COALESCE((description)::text, ''::text)), 'B'::"char")) @@ '''plot'':*'::tsquery)
+                                                               Index Searches: 1
+                                                               Buffers: shared hit=1 read=4
+                                                               I/O Timings: shared read=9.487
+                                                   ->  Bitmap Heap Scan on packages packages_2  (cost=18.29..2103.09 rows=699 width=8) (actual time=5.767..5.767 rows=0.00 loops=1)
+                                                         Recheck Cond: (lower((name)::text) = ANY ('{lpot,polt,plto}'::text[]))
+                                                         Buffers: shared hit=25 read=2
+                                                         I/O Timings: shared read=5.689
+                                                         ->  Bitmap Index Scan on index_packages_on_lower_name  (cost=0.00..18.11 rows=699 width=0) (actual time=5.701..5.701 rows=0.00 loops=1)
+                                                               Index Cond: (lower((name)::text) = ANY ('{lpot,polt,plto}'::text[]))
+                                                               Index Searches: 3
+                                                               Buffers: shared hit=5 read=2
+                                                               I/O Timings: shared read=5.689
+                                                   ->  Bitmap Heap Scan on packages packages_3  (cost=49.96..1539.95 rows=52 width=8) (actual time=100.594..875.282 rows=24.00 loops=1)
+                                                         Recheck Cond: (lower((name)::text) % 'plot'::text)
+                                                         Rows Removed by Index Recheck: 712
+                                                         Filter: ((similarity(lower((name)::text), 'plot'::text) >= '0.34'::double precision) AND (abs((length((name)::text) - 4)) <= 3))
+                                                         Rows Removed by Filter: 66
+                                                         Buffers: shared hit=400 read=361
+                                                         I/O Timings: shared read=870.737
+                                                         Worker 0:  Heap Blocks: exact=749
+                                                         ->  Bitmap Index Scan on index_packages_on_name_trigrams  (cost=0.00..49.94 rows=466 width=0) (actual time=33.746..33.746 rows=802.00 loops=1)
+                                                               Index Cond: (lower((name)::text) % 'plot'::text)
+                                                               Index Searches: 1
+                                                               Buffers: shared hit=5 read=7
+                                                               I/O Timings: shared read=33.575
+                                                   ->  Bitmap Heap Scan on packages packages_4  (cost=14.05..818.36 rows=233 width=8) (actual time=1.582..108.823 rows=157.00 loops=1)
+                                                         Recheck Cond: (regexp_split_to_array(lower(regexp_replace(regexp_replace((name)::text, '([[:upper:]])([[:upper:]][[:lower:]])'::text, '\1 \2'::text, 'g'::text), '([[:lower:][:digit:]])([[:upper:]])'::text, '\1 \2'::text, 'g'::text)), '[^[:alnum:]]+'::text) @> '{plot}'::text[])
+                                                         Heap Blocks: exact=154
+                                                         Buffers: shared hit=73 read=84
+                                                         I/O Timings: shared read=108.373
+                                                         ->  Bitmap Index Scan on index_packages_on_name_components  (cost=0.00..13.99 rows=233 width=0) (actual time=1.567..1.567 rows=157.00 loops=1)
+                                                               Index Cond: (regexp_split_to_array(lower(regexp_replace(regexp_replace((name)::text, '([[:upper:]])([[:upper:]][[:lower:]])'::text, '\1 \2'::text, 'g'::text), '([[:lower:][:digit:]])([[:upper:]])'::text, '\1 \2'::text, 'g'::text)), '[^[:alnum:]]+'::text) @> '{plot}'::text[])
+                                                               Index Searches: 1
+                                                               Buffers: shared hit=1 read=2
+                                                               I/O Timings: shared read=1.528
+                                                   ->  Bitmap Heap Scan on packages packages_5  (cost=6.68..809.24 rows=233 width=8) (actual time=14.201..118.448 rows=83.00 loops=1)
+                                                         Filter: (lower((name)::text) ~~ 'plot%'::text)
+                                                         Heap Blocks: exact=81
+                                                         Buffers: shared hit=12 read=71
+                                                         I/O Timings: shared read=112.766
+                                                         ->  Bitmap Index Scan on index_packages_on_lower_name  (cost=0.00..6.62 rows=233 width=0) (actual time=8.945..8.945 rows=83.00 loops=1)
+                                                               Index Cond: ((lower((name)::text) >= 'plot'::text) AND (lower((name)::text) < 'plou'::text))
+                                                               Index Searches: 1
+                                                               Buffers: shared read=2
+                                                               I/O Timings: shared read=8.928
+                     ->  Index Scan using packages_pkey on packages  (cost=0.29..6.53 rows=1 width=137) (actual time=0.417..0.417 rows=1.00 loops=600)
+                           Index Cond: (id = packages_1.id)
+                           Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+                           Rows Removed by Filter: 0
+                           Index Searches: 600
+                           Buffers: shared hit=1674 read=123
+                           I/O Timings: shared read=249.043
+ Planning:
+   Buffers: shared hit=183 read=28 dirtied=1
+   I/O Timings: shared read=114.233
+ Planning Time: 143.087 ms
+ Execution Time: 1187.361 ms
+(101 rows)

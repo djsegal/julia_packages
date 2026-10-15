@@ -1,0 +1,172 @@
+{
+  "catalog": "e79003d2207f4b00538e9706108a1c3e33f82124af27678bc3e07c6b43d31c29",
+  "routes": [
+    {
+      "url": "https://juliapackages.com/",
+      "status": 200,
+      "expected": [
+        "All Packages",
+        "Trending",
+        "Developers"
+      ],
+      "found": [
+        "All Packages",
+        "Trending",
+        "Developers"
+      ],
+      "sha256": "b0c9365161c9d5b1503696d2ccc80b3be086af9e05be674c6f01a2098c9192ee"
+    },
+    {
+      "url": "https://juliapackages.com/trending",
+      "status": 200,
+      "expected": [
+        "Trending"
+      ],
+      "found": [
+        "Trending"
+      ],
+      "sha256": "b5f2a3d8b78b636c5cdc4681cf1016b9ff3f43785b5c05d58786a6cc81d6a594"
+    },
+    {
+      "url": "https://juliapackages.com/p/graphs",
+      "status": 200,
+      "expected": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "found": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "sha256": "2495c10c2080376abe7c58a4f8db68ae2f457affdc59108bb549b038cd732d73"
+    },
+    {
+      "url": "http://127.0.0.1:3777/",
+      "status": 200,
+      "expected": [
+        "Recent releases",
+        "href=\"/packages\"",
+        "href=\"/trending\"",
+        "href=\"/users\"",
+        "placeholder=\"Search\""
+      ],
+      "found": [
+        "Recent releases",
+        "href=\"/packages\"",
+        "href=\"/trending\"",
+        "href=\"/users\"",
+        "placeholder=\"Search\""
+      ],
+      "sha256": "c3de2c7dc122dca21be4c6f4247e831e8ba3423f1f22b0ea688d9e0ea7ce63be"
+    },
+    {
+      "url": "http://127.0.0.1:3777/trending",
+      "outcome": "TimeoutError"
+    },
+    {
+      "url": "http://127.0.0.1:3777/p/graphs",
+      "status": 200,
+      "expected": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "found": [
+        "Graphs",
+        "github.com/JuliaGraphs/Graphs.jl"
+      ],
+      "sha256": "69a13bbdadeccd823ecff3153dcfba4175667f47172bcdb12172395a6e171964"
+    }
+  ],
+  "aliases": [
+    {
+      "path": "/p/dash-core-components",
+      "uuid": "1b08a953-4be3-4667-9a23-9da06441d987",
+      "exact_queries": [
+        "Dash-core-components",
+        "Dash-core-components.jl",
+        "dash-core-components",
+        "/p/dash-core-components"
+      ]
+    },
+    {
+      "path": "/p/dash-html-components",
+      "uuid": "1b08a953-4be3-4667-9a23-24100242a84a",
+      "exact_queries": [
+        "Dash-html-components",
+        "Dash-html-components.jl",
+        "dash-html-components",
+        "/p/dash-html-components"
+      ]
+    },
+    {
+      "path": "/p/dash-table",
+      "uuid": "1b08a953-4be3-4667-9a23-f0e2ba4deb9a",
+      "exact_queries": [
+        "Dash-table",
+        "Dash-table.jl",
+        "dash-table",
+        "/p/dash-table"
+      ]
+    },
+    {
+      "path": "/p/dash-vtk",
+      "uuid": "1b08a953-4be3-4667-9a23-818b1eccd4c7",
+      "exact_queries": [
+        "Dash-vtk",
+        "Dash-vtk.jl",
+        "dash-vtk",
+        "/p/dash-vtk"
+      ]
+    },
+    {
+      "path": "/p/fastice",
+      "uuid": "e0de9f13-a007-490e-b696-b07d031015ca",
+      "exact_queries": [
+        "FastIce",
+        "FastIce.jl",
+        "fastice",
+        "/p/fastice"
+      ]
+    },
+    {
+      "path": "/p/juliareport",
+      "uuid": "44d3d7a6-8a23-5bf8-98c5-b353f8df5ec9",
+      "exact_queries": [
+        "JuliaReport",
+        "JuliaReport.jl",
+        "juliareport",
+        "/p/juliareport"
+      ]
+    },
+    {
+      "path": "/p/tinykernels",
+      "uuid": "f7cbc414-f748-44bf-86e6-e44e9a55e39d",
+      "exact_queries": [
+        "TinyKernels",
+        "TinyKernels.jl",
+        "tinykernels",
+        "/p/tinykernels"
+      ]
+    },
+    {
+      "path": "/p/aeromdao",
+      "uuid": "ae1513eb-aba2-415b-9b88-80f66c7c7c76",
+      "exact_queries": [
+        "AeroMDAO",
+        "AeroMDAO.jl",
+        "aeromdao",
+        "/p/aeromdao"
+      ]
+    },
+    {
+      "path": "/p/abstractpdeinterfaces",
+      "uuid": "db474457-f03d-4fd7-b196-5f323c96c803",
+      "exact_queries": [
+        "AbstractPDEInterfaces",
+        "AbstractPDEInterfaces.jl",
+        "abstractpdeinterfaces",
+        "/p/abstractpdeinterfaces"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "development_only": ["sixth", "seventh"],
+  "candidate": "Exhaustive inner product over the existing normalized Potion 32M passage vectors. Retrieve up to 2,000 raw passages, retain only the current selected UUID, registry, release and tree, then deduplicate by exact selected package for the package rank. Score order determines file and locator ranks before package deduplication.",
+  "corpus_receipt": "b96f50c1ed52c0036f6061f76c92008311f6b6542b2ac1bc6c6dcdb91310b1f7",
+  "model": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+  "presentation_gate": "Require first score >= 0.60 and margin against the next distinct exact selected package >= 0.05. Only the first passage can be proposed as support. Grade exact selected authority, UUID, tree, path, blob and overlapping lines. Independently grade whether the passage actually supports the workflow.",
+  "promotion_gate": "On frozen fresh positive workflows with disjoint packages, paths and intents, require more exact supported answers than lexical, at least half the positives supported, no wrong accepted package, and zero answers on unsupported controls. Record cold and warm batch-of-one latency, coverage and overhead.",
+  "prior_observed_gate": "3/12 and 2/12 classified correct packages, one first reviewed file per cohort, zero accepted unsupported on both observed cohorts. Full exact answer support unavailable from those rank receipts."
+}

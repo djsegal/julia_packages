@@ -1,0 +1,81 @@
+{
+  "catalog": "a1194dd639ad6e2034e74d7a5f0de81cb86562e921ca543d7eb3caf2d799f1ad",
+  "origin": "http://127.0.0.1:3777",
+  "revision": "5d36cda3972927fcf833a1b0f1d9f35cb8739b14",
+  "counts": {
+    "runtime_receipts": 4,
+    "named_load": 4,
+    "publisher_file": 10,
+    "source_only_packages": 2,
+    "publisher_entrypoint": 2,
+    "software_concept": 13,
+    "citation_packages": 22,
+    "older_release_scope_checks": 1,
+    "software_release": 9,
+    "publisher_cited_publication": 7,
+    "summaries": 16,
+    "topic_pairs": 31,
+    "current_strict_limited_attempts": 2,
+    "current_strict_verified": 23
+  },
+  "definitions": [
+    {
+      "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+      "name": "NCDatasets",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.14.16",
+      "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+      "path": "src/dataset.jl",
+      "blob": "eccda7cbac713557a02fa5cf2a1d101ff5bc92ad",
+      "first_line": 252,
+      "last_line": 252
+    },
+    {
+      "uuid": "0f8b85d8-7281-11e9-16c2-39a750bddbf1",
+      "name": "JSON3",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.14.4",
+      "tree": "34a52631602d7233eb1dca1a358ae82b656f9f2a",
+      "path": "src/read.jl",
+      "blob": "eb6b7d94764dda1c6584e19c116df6cee6211ca7",
+      "first_line": 13,
+      "last_line": 13
+    },
+    {
+      "uuid": "bac558e1-5e72-5ebc-8fee-abe8a469f55d",
+      "name": "OrderedCollections",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "2.0.3",
+      "tree": "b079a6affebde167dad8ffe0d670b53917fbcb68",
+      "path": "src/ordered_dict.jl",
+      "blob": "302b2a36ed03ee98a45ba0258ab1a12a1802292b",
+      "first_line": 27,
+      "last_line": 27
+    },
+    {
+      "uuid": "c7e460c6-2fb9-53a9-8c5b-16f535851c63",
+      "name": "ArgParse",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.2.0",
+      "tree": "22cf435ac22956a7b45b0168abbc871176e7eecc",
+      "path": "src/parsing.jl",
+      "blob": "c50e1e7348ea370dab3d940ba4df34443c36bf10",
+      "first_line": 422,
+      "last_line": 422
+    },
+    {
+      "uuid": "8f5d6c58-4d21-5cfd-889c-e3ad7ee6a615",
+      "name": "EzXML",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.2.3",
+      "tree": "7ea1aa5869e2626ccae84480e4f37185bc6f41d3",
+      "path": "src/document.jl",
+      "blob": "42f909ac99f9d6f87bec95dc16319b7307cc015e",
+      "first_line": 127,
+      "last_line": 127
+    }
+  ],
+  "mcp_sdk": "1.26.0",
+  "mcp_checks": 109,
+  "mcp_protocol": "2025-11-25"
+}

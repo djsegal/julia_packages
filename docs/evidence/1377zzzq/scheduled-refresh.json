@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-13T06:23:28+01:00",
+  "launchd_run": 44,
+  "exit_code": 0,
+  "tail": {
+    "registry_generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+    "snapshot": "37c9317071fb6324e5d6412491414d3547ef56fdc1f6dc98ec6fe56af3a3bc10",
+    "state": "complete"
+  },
+  "cursor": {
+    "after": "03d05e0c-52e7-4868-8973-a4323c22e768"
+  },
+  "index_batch": {
+    "attempts": 1,
+    "current_gap_owners_processed": 0,
+    "extraction_seconds": 1321.657,
+    "import_elapsed_seconds": 101.157,
+    "import_receipt": {
+      "already_present": 0,
+      "bytes": 223372,
+      "current": 255,
+      "current_uuids": 1,
+      "eligible": 255,
+      "inserted": 255,
+      "shards": 1,
+      "staged": 255,
+      "updated": 0,
+      "wall_seconds": 4.106
+    },
+    "outcomes": {
+      "indexed": 1
+    },
+    "shard_sha256": "3b575479d77109744d8cce503405ab411fcfc030ea8188fdc6dba3dc08392b06",
+    "stage": "complete"
+  },
+  "coverage_measurement": {
+    "state": "timeout",
+    "seconds": 240,
+    "current_snapshot_count_published": false
+  }
+}

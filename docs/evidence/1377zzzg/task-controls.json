@@ -1,0 +1,21 @@
+{
+  "source": "Independently authored 1377zzze priority-task paraphrases and the previously reviewed PNGFiles 0.4.5 publisher span",
+  "publish_gate": "All three positive paraphrases return PNGFiles first with the exact source span in package and documentation search. Exact identity and adverse task, scope and release controls retain their behavior. Warmed median package query under 150 ms.",
+  "queries": [
+    "open a PNG file and get the decoded pixel values",
+    "read a PNG picture as an image matrix",
+    "PNG decoder for loading images from disk"
+  ],
+  "expected": {
+    "uuid": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+    "version": "0.4.5",
+    "blob": "cda8365960fe7ac579caa2b02c732083cba0fdd2",
+    "source": "https://github.com/JuliaIO/PNGFiles.jl/blob/912fccf374fca06dbb96fe643ba01710cf808d18/README.md#L15-L29"
+  },
+  "adverse": [
+    "decode PNG pixel values on a GPU",
+    "load PNG pixels without a decoder",
+    "read a PNG image with no allocations"
+  ],
+  "identity": ["PNG", "PNG.jl", "CSV", "CSV.jl", "Graphs", "PNGFiles.jl"]
+}

@@ -1,0 +1,20 @@
+{
+  "catalog": "37c9317071fb6324e5d6412491414d3547ef56fdc1f6dc98ec6fe56af3a3bc10",
+  "verified_delta": "16572a19abce54a8f8b327c9765fbf3cf81267739eb203acf036d0c3efb844f4",
+  "input_bytes": {
+    "verified_delta": 499436,
+    "whole_compressed_archive": 48017684
+  },
+  "full_inputs_decoded": 44386,
+  "changed_records_equal_and_in_existing_import_order": 182,
+  "record_stream_sha256": "4931512631b94a3717e6d324e75d09fce78649cdb6abb208b05bd00ff9c489d6",
+  "verified_delta_seconds": 0.0345,
+  "existing_full_json_decode_simulation_seconds": 1.8795,
+  "fixture_checks": {
+    "checksum_mismatch_rejected": true,
+    "uuid_mismatch_rejected": true,
+    "missing_verified_payload_rejected": true,
+    "full_and_legacy_delta_inputs_preserved": true,
+    "deletion_deferred_to_existing_tombstones": true
+  }
+}

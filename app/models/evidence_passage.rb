@@ -154,9 +154,22 @@ class EvidencePassage < ApplicationRecord
     "parse_json_typed_struct" => [/\bjson\b/i, /\b(?:struct|typed fields?|concrete Julia type)\b/i,
                                   /\b(?:read|pars\w*|deseriali[sz]\w*)\b/i,
                                   /\A(?!.*\b(?:by default|automatically)\b)/i],
-    "load_png_with_registered_backend" => [/\bpng\b/i, /\b(?:read|load|open|decod\w*)\b/i,
-                                            /\b(?:fileio|imageio|pngfiles|file.format registry)\b/i,
-                                            /\A(?!.*\b(?:no format backend|without (?:a |an )?(?:format )?(?:backend|decoder)|only FileIO)\b)/i],
+    # The reviewed examples cover complete basic read tasks. Extra clauses need their own evidence.
+    "decode_png_pixels" => [/\A(?:how\ (?:to|do\ I)\ )?(?:
+      (?:read|load|open|decode)\ (?:a\ )?PNG(?:\ (?:file|image|picture))?\x20
+        (?:pixels?(?:\ values)?|as\ an\ image\ matrix|and\ (?:get|return)\ (?:the\ decoded\ pixel\ values|a\ matrix\ of\ pixels)) |
+      (?:read|load|decode)\ pixels\ from\ (?:a\ )?PNG(?:\ (?:file|image|picture))?(?:\ (?:in|with)\ Julia)? |
+      decode\ (?:a\ )?PNG(?:\ (?:file|image|picture))?\ into\ (?:a\ )?pixel\ array(?:\ in\ Julia)? |
+      convert\ (?:a\ )?PNG\ on\ disk\ into\ pixels |
+      which\ Julia\ package\ reads\ PNG\ images?\ into\ (?:a\ )?matrix |
+      opening\ (?:a\ )?PNG(?:\ (?:file|image|picture))?\ and\ reading\ its\ pixels |
+      PNG\ decoder\ for\ (?:reading|loading)\ images\ from\ disk |
+      use\ (?:the\ )?PNGFiles\ backend\ directly\ to\ (?:read|load|open)\ (?:a\ )?PNG\ from\ a\ filename
+    )[.?!]?\z/ix],
+    "load_png_with_registered_backend" => [/\A(?:how\ (?:to|do\ I)\ )?(?:
+      (?:read|load|open)\ (?:a\ )?PNG(?:\ (?:file|image|picture))?(?:\ in\ Julia)?\x20
+        (?:through|via|using)\ (?:FileIO\ with\ ImageIO\ installed|a\ file[- ]format\ registry\ and\ installed\ decoder)
+    )[.?!]?\z/ix],
     "inspect_method_invalidations" => [/\binvalidat\w*\b/i, /\b(?:methods?|snoopcompile|loading a Julia package)\b/i,
                                        /\A(?!.*\b(?:allocations?|execution time|profil\w*)\b)/i],
     "solve_spd_with_conjugate_gradient" => [/\bpositive[- ]definite\b/i, /\b(?:iterativ\w*|conjugate gradients?)\b/i,
@@ -245,13 +258,14 @@ class EvidencePassage < ApplicationRecord
   COORDINATE_FIELDS = %w[uuid registry tree blob kind path first_line last_line].freeze
   REVIEWED_TASK_IDS = %w[1377y 1377z 1377za 1377zb 1377zc 1377zd 1377ze 1377zf 1377zh 1377zi 1377zj 1377zl 1377zo 1377zv 1377zzd 1377zzk 1377zzm 1377zzn 1377zzo 1377zzp 1377zzq 1377zzr 1377zzs 1377zzt].flat_map { |lane| Rails.root.join("docs/evidence", lane, "task-passages.jsonl").readlines }
     .concat(Rails.root.join("docs/evidence/1377zzw/workflow-passages.jsonl").readlines)
-    .map { |line| JSON.parse(line) }.select { |row| row.key?("task") }.group_by { |row| row.fetch("task") }
-    .transform_values do |rows|
-      rows.map do |row|
-        coordinate = row.values_at(*COORDINATE_FIELDS)
-        coordinate.concat(row.values_at("start_byte", "end_byte")) if row.key?("start_byte")
-        Digest::SHA256.hexdigest(coordinate.to_json)
-      end
+    .each_with_object(Hash.new { |hash, task| hash[task] = [] }) do |line, by_task|
+      row = JSON.parse(line)
+      next unless row.key?("task")
+
+      coordinate = row.values_at(*COORDINATE_FIELDS)
+      coordinate.concat(row.values_at("start_byte", "end_byte")) if row.key?("start_byte")
+      id = Digest::SHA256.hexdigest(coordinate.to_json)
+      [row.fetch("task"), *row.fetch("additional_tasks", [])].each { |task| by_task[task] << id }
     end.freeze
   # Query wording varies from release documentation. Keep these expansions small and auditable.
   TASK_QUERIES = {
@@ -470,6 +484,14 @@ class EvidencePassage < ApplicationRecord
         AND coalesce(#{package}.catalog_metadata->>'project_blob',
                      #{package}.catalog_metadata #>> '{project_declarations,project_blob}', #{passage}.locator->>'project_blob')
           IS NOT DISTINCT FROM #{passage}.locator->>'project_blob'
+        AND (length(#{passage}.locator->>'commit') = 40 OR (
+          coalesce(#{package}.catalog_metadata->>'project_blob', #{package}.catalog_metadata #>> '{project_declarations,project_blob}')
+            = #{passage}.locator->>'project_blob'
+          AND coalesce(#{package}.catalog_metadata->>'module_oid', #{package}.catalog_metadata #>> '{project_declarations,module,blob}')
+            = #{passage}.locator->>'module_blob'
+          AND #{package}.catalog_metadata #>> '{project_declarations,tree}' = #{passage}.tree
+          AND #{package}.catalog_metadata #>> '{project_declarations,revision}' = #{passage}.locator->>'commit'
+        ))
         AND #{package}.catalog_metadata #>> '{forge,isPrivate}' = 'false'
         AND #{package}.catalog_metadata #>> '{forge,url}' = #{passage}.locator->>'repository'
         AND #{package}.catalog_metadata #>> '{readme,revision}' = #{passage}.locator->>'commit'
@@ -503,6 +525,8 @@ class EvidencePassage < ApplicationRecord
   def self.publisher_readmes(packages)
     current_source_passages(packages).where("locator->>'review_scope' = 'package_readme'")
   end
+
+  PUBLISHER_README_SEARCHABLE = "locator->>'searchable' = 'true'".freeze
 
   scope :attributable, -> {
     where(<<~SQL.squish)
@@ -724,7 +748,7 @@ class EvidencePassage < ApplicationRecord
     end
     publisher_readmes(packages.except(:select, :order, :limit, :offset))
       .where(evidence_passages: { package_uuid: uuids })
-      .where("locator->>'searchable' = 'true' AND #{prose}")
+      .where("#{PUBLISHER_README_SEARCHABLE} AND #{prose}")
       .order(Arel.sql("#{priority}ts_rank_cd(#{vector}, #{terms}, 32) DESC, evidence_passages.id"))
   end
 
@@ -815,7 +839,7 @@ class EvidencePassage < ApplicationRecord
 
   def self.explicit_gitlab_locator?(locator)
     source, commit, path, first, last = locator.values_at("source", "commit", "path", "first_line", "last_line")
-    return false unless /\A[a-f0-9]{40}\z/.match?(commit) && path.is_a?(String) &&
+    return false unless git_oid_pattern(locator).match?(commit) && path.is_a?(String) &&
       path.split("/", -1).none? { |part| ["", ".", ".."].include?(part) } &&
       first.is_a?(Integer) && first.positive? && last.is_a?(Integer) && last >= first
 
@@ -836,13 +860,22 @@ class EvidencePassage < ApplicationRecord
     end
   end
 
+  def self.git_oid_pattern(locator)
+    if locator["source_scope"] == "verified_publisher_commit" && locator["review_scope"] == "package_readme" &&
+       /\A[a-f0-9]{64}\z/.match?(locator["commit"])
+      /\A[a-f0-9]{64}\z/
+    else
+      /\A[a-f0-9]{40}\z/
+    end
+  end
+
   def self.codeberg_readme_locator?(locator)
     repository, source, commit, path, first, last =
       locator.values_at("repository", "source", "commit", "path", "first_line", "last_line")
     return false unless locator["source_scope"] == "verified_publisher_commit" &&
       locator["review_scope"] == "package_readme" &&
       %r{\Ahttps://codeberg\.org/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\z}.match?(repository) &&
-      !repository.split("/").last.in?(%w[. ..]) && /\A[a-f0-9]{40}\z/.match?(commit) &&
+      !repository.split("/").last.in?(%w[. ..]) && git_oid_pattern(locator).match?(commit) &&
       path == "README.md" && first.is_a?(Integer) && first.positive? && last.is_a?(Integer) && last >= first
 
     source == "#{repository}/src/commit/#{commit}/README.md#L#{first}-L#{last}"
@@ -850,7 +883,7 @@ class EvidencePassage < ApplicationRecord
 
   def public_source
     source, commit = locator.values_at("source", "commit")
-    if /\A[a-f0-9]{40}\z/.match?(commit) && source.to_s.match?(%r{\Ahttps://github\.com/[^/]+/[^/]+/blob/#{commit}/})
+    if self.class.git_oid_pattern(locator).match?(commit) && source.to_s.match?(%r{\Ahttps://github\.com/[^/]+/[^/]+/blob/#{commit}/})
       source
     elsif self.class.explicit_gitlab_locator?(locator) || self.class.codeberg_readme_locator?(locator)
       source

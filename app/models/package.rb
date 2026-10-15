@@ -337,6 +337,14 @@ class Package < ApplicationRecord
                                           selected.dig("versions", version, "git-tree-sha1"))
   end
 
+  def catalog_package_declared_by_archive(conflict)
+    declared_uuid = conflict&.fetch("declared_uuid", nil)
+    return unless declared_uuid.is_a?(String) && PackageSearch::UUID.match?(declared_uuid)
+    return if declared_uuid.casecmp?(uuid.to_s)
+
+    Package.find_by(uuid: declared_uuid)
+  end
+
   def release_identity_conflict(registry, version, tree)
     return unless registry.present? && version.present? && tree.present?
 
@@ -367,6 +375,22 @@ class Package < ApplicationRecord
     [current, *history].compact.reject do |entry|
       release_identity_conflict(*entry.values_at("registry", "version", "tree"))
     end
+  end
+
+  def latest_repository_release_date
+    return if catalog_metadata["subdir"].present?
+
+    catalog_metadata.dig("forge", "latestRelease", "publishedAt").to_s[/\A\d{4}-\d{2}-\d{2}/]
+  end
+
+  def general_shortcut_commands
+    return [] if stdlib || julia_runtime? || reviewed_release_blocks_install?
+    return [] unless registered? && name.match?(/\A[A-Za-z][A-Za-z0-9_]*\z/)
+
+    registrations = catalog_metadata.fetch("registrations", [])
+    return [] unless registrations.empty? || registrations.any? { |record| record.dig("registry", "name") == "General" }
+
+    ["] add #{name}", "using Pkg; Pkg.add(#{julia_literal(name)})"]
   end
 
   def install_command

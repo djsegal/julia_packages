@@ -38,6 +38,8 @@
     <% if content_for?(:canonical_url) %>
       <link rel="canonical" href="<%= yield(:canonical_url) %>">
     <% end %>
+    <%= tag.link rel: "search", type: "application/opensearchdescription+xml",
+      title: site_name, href: opensearch_path %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -64,17 +66,12 @@
     <dialog id="package-jump" class="fixed inset-x-0 top-[15vh] mx-auto w-[min(34rem,calc(100%_-_2rem))] rounded-xl border border-gray-200 bg-white p-5 text-gray-900 shadow-xl backdrop:bg-black/50" aria-labelledby="package-jump-title">
       <div class="flex items-center justify-between gap-4">
         <h2 id="package-jump-title" class="text-xl font-semibold">Jump to a package</h2>
-        <form method="dialog"><button class="rounded-md border border-gray-300 px-2 py-1 text-sm">Close</button></form>
+        <form method="dialog"><button class="min-h-11 rounded-md border border-gray-300 px-2 py-1 text-sm">Close</button></form>
       </div>
-      <%= form_with url: packages_path, method: :get, role: "search", class: "mt-4" do |form| %>
-        <%= form.label :search, "Package name", for: "package-jump-query", class: "mb-1 block text-sm" %>
-        <%= form.search_field :search, id: "package-jump-query", autocomplete: "off", maxlength: 200,
-                              data: { category: (@category.slug if @category&.persisted?) },
-                              class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
-        <p id="package-jump-status" class="sr-only" aria-live="polite"></p>
-        <div id="package-jump-results" class="my-2 max-h-60 overflow-y-auto"></div>
-        <%= form.submit "Search catalog", class: "rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white" %>
-      <% end %>
+      <div class="mt-4">
+        <%= render "layouts/package_search", id: "package-jump-query", label: "Search packages",
+          visible_label: true, submit: "Search", filters: package_navigation_params %>
+      </div>
     </dialog>
 
   </body>

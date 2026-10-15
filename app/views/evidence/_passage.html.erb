@@ -3,7 +3,7 @@
   <% if show_title %>
     <h2 class="font-semibold"><%= link_to "#{locator['name']} #{locator['version']}", evidence_path(passage.id, **evidence_navigation_params), class: "text-indigo-700 underline" %></h2>
   <% end %>
-  <p class="mt-1 text-sm text-gray-700"><%= passage.evidence_role.humanize %></p>
+  <p class="mt-1 text-sm text-gray-700"><%= passage.source_only? ? "Publisher README · #{passage.evidence_role.humanize}" : passage.evidence_role.humanize %></p>
   <% if (qualification = locator["qualification"]) %>
     <p class="mt-1 text-sm text-gray-700"><%= qualification %></p>
   <% end %>
@@ -18,6 +18,9 @@
                    "verified_publisher_commit" => "Pinned publisher file",
                    "verified_software_heritage_directory" => "Verified Software Heritage directory" }.fetch(passage.source_scope, "Verified release archive") %>
       <%= link_to label, source, class: "text-indigo-700 underline" %>
+      <% if source.match?(/#L\d+(?:-L?\d+)?\z/) %>
+        · <%= link_to "Full pinned file", source.split("#", 2).first, class: "text-indigo-700 underline" %>
+      <% end %>
     <% else %>
       <span>Exact release locator</span>
     <% end %>

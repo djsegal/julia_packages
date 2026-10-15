@@ -1,6 +1,7 @@
+<% content_for :page_title, "Search results for #{package_query}" if package_query.present? %>
 <p id="notice"><%= notice %></p>
 
-<%= render partial: 'layouts/index_javascript' %>
+<%= render partial: 'layouts/index_javascript' if package_query.blank? %>
 
 <div class="cs-index-shell">
 
@@ -10,7 +11,8 @@
 
     <%= render partial: 'layouts/index_navbar' %>
 
-    <main class="cs-index-main" x-data onscroll="loadNextPage()">
+    <main class="cs-index-main" <%= 'x-data onscroll="loadNextPage()"'.html_safe if package_query.blank? %>
+      data-search-results="<%= package_query.present? %>" data-turbolinks="<%= package_query.blank? %>">
 
       <%= render partial: 'layouts/index_tabs', locals: { cur_path: :packages_path, cur_id: nil } %>
 
@@ -50,13 +52,18 @@
         </p>
       <% end %>
       <% if is_search %>
-        <p class="mx-auto max-w-7xl px-4 pb-4 text-sm sm:px-6 md:px-8">
-          <%= link_to "Search pinned release evidence", evidence_index_path(**evidence_filter_params, search: package_query), class: "text-indigo-700 underline" %>
-        </p>
+        <div class="mx-auto flex max-w-7xl flex-wrap gap-x-4 px-4 pb-4 text-sm sm:px-6 md:px-8">
+          <% if @discovery_search %>
+            <%= link_to "Search package text and evidence", packages_path(package_navigation_params.merge("depth" => "deep")),
+              class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
+          <% end %>
+          <%= link_to "Search pinned release evidence", evidence_index_path(**evidence_filter_params, search: package_query),
+            class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
+        </div>
       <% end %>
 
       <div id="div_next_link">
-        <%= render partial: 'layouts/next_link' %>
+        <%= render partial: 'layouts/next_link', locals: { remote: !is_search } %>
       </div>
 
     </main>

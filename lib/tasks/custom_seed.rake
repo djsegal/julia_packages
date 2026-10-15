@@ -53,21 +53,25 @@ end
 namespace :custom_seed do
   desc "Load current catalog README blobs and repair missing lexical search text"
   task catalog_readmes: :environment do
-    require "digest/sha1"
     require "rdoc"
 
     root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    cache = CatalogReadmeCache.new(root)
     current = Readme.pluck(:package_id, :revision, :source_url, :is_empty).to_h { |id, oid, source, empty| [id, [oid, source, empty]] }
     escaped_tables = Readme.where("html LIKE ?", "%&lt;table%").pluck(:package_id).to_set
     targets = Hash.new { |hash, key| hash[key] = [] }
+    keys = Hash.new { |hash, key| hash[key] = [] }
     Package.where("catalog_metadata->'readme'->>'oid' IS NOT NULL")
       .where.not(PackageSearch::STDLIB)
       .where("catalog_metadata #>> '{source_authority,status}' IS DISTINCT FROM 'unresolved'")
-      .pluck(:id, :name, :description, Arel.sql("catalog_metadata->'readme'"),
+      .pluck(:id, :name, :description, :uuid, Arel.sql("catalog_metadata->'readme'"),
              Arel.sql("catalog_metadata->'label_review'->'readme_conflict'->>'revision'"),
-             Arel.sql("packages.search IS NULL OR packages.search = concat_ws(' ', packages.name, packages.description)")).each do |id, name, description, evidence, disputed, search_missing|
+             Arel.sql("packages.search IS NULL OR packages.search = concat_ws(' ', packages.name, packages.description)")).each do |id, name, description, uuid, evidence, disputed, search_missing|
         source, oid = evidence.values_at("source", "oid")
         next unless (source&.end_with?("/README.md") || evidence["source_kind"] == "release_tree")
+        lookup = cache.keys(uuid, evidence)
+        next if lookup.empty?
+
         cached_oid, cached_source, cached_empty = current[id]
         same_readme = [oid, source] == [cached_oid, cached_source]
         if same_readme
@@ -79,24 +83,12 @@ namespace :custom_seed do
         end
 
         targets[oid] << [id, name, description, source, disputed, !same_readme || search_missing]
+        keys[oid].concat(lookup)
       end
 
     count = 0
     plain_text = 0
-    patterns = %w[github-readmes github-projects github-code-projects reviewed-publisher-readmes reviewed-release-readmes release-readmes].map do |directory|
-      File.join(root, "raw", directory, "*.json")
-    end
-    Dir.glob(patterns).each do |path|
-      break if targets.empty?
-
-      record = JSON.parse(File.read(path))
-      blob = record.dig("forge", "readme") || (record if record["status"] == "observed")
-      next unless blob && blob["text"] && targets.key?(blob["oid"])
-
-      oid = blob.fetch("oid")
-      raw = blob.fetch("text")
-      next unless Digest::SHA1.hexdigest("blob #{raw.bytesize}\0".b + raw.b) == oid
-
+    import = lambda do |oid, raw|
       text = raw.scrub.delete("\0").first(150_000)
       html = begin
         RDoc::Markdown.parse(text).accept(RDoc::Markup::ToHtml.new)
@@ -116,6 +108,15 @@ namespace :custom_seed do
         count += 1
       end
     end
+    keys.each do |oid, paths|
+      paths.uniq.each do |path|
+        next unless (blob = cache.read(path, targets, expected: oid))
+
+        import.call(*blob)
+        break
+      end
+    end
+    cache.each_fallback(targets, &import) unless targets.empty?
     puts "Imported or reindexed #{count} catalog README blobs (#{plain_text} plain-text fallbacks)"
   end
 

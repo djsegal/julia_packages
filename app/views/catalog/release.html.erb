@@ -20,6 +20,9 @@
       <% if @release_identity_conflict %>
         <p class="mt-2 text-sm text-gray-700">This registry release records UUID <code class="break-all"><%= @package.uuid %></code>.
           Package-attributed excerpts and install instructions are withheld for this release.</p>
+        <% if @archive_declared_package %>
+          <p class="mt-2 text-sm text-gray-700"><%= link_to "Catalog entry for the declared UUID", pkg_path(@archive_declared_package), class: "text-indigo-700 underline" %></p>
+        <% end %>
       <% end %>
       <% if identity["project_blob"] %>
         <p class="mt-2 text-sm text-gray-700">Project Git blob <code class="break-all"><%= identity["project_blob"] %></code></p>
@@ -77,6 +80,9 @@
     <dl class="my-3 space-y-3">
       <div><dt class="font-semibold">Package UUID</dt><dd class="break-all font-mono text-sm"><%= @package.uuid %></dd></div>
       <div><dt class="font-semibold">Git tree</dt><dd class="break-all font-mono text-sm"><%= @tree %></dd></div>
+      <% if !@release_identity_conflict && (authors = @release_fields&.dig("project", "authors")).present? %>
+        <div><dt class="font-semibold">Authors listed in this release</dt><dd class="break-words text-sm"><%= authors.join(", ") %></dd></div>
+      <% end %>
       <% if (subdir = @registration["subdir"]).present? %>
         <div><dt class="font-semibold">Repository subdirectory</dt><dd class="break-words"><%= subdir %></dd></div>
       <% end %>
@@ -84,7 +90,8 @@
     <% if @archive && @release_observations.none? { |observation| observation["source"] == @archive && observation["status"] == "verified_exact_tree" } %>
       <%= link_to "Package-server archive", @archive, class: "text-indigo-700 underline" %>
     <% end %>
-    <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations %>
+    <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations,
+               bare_fields: @release_identity_conflict ? nil : @bare_release_fields %>
     <div class="mt-4 border-t border-list-divider pt-3 text-sm">
       <h2 class="font-semibold">Publisher file</h2>
       <% if @publisher_file %>
@@ -262,9 +269,6 @@
     <section class="mt-7" aria-label="<%= files_heading %>">
       <h2 class="text-xl font-semibold text-gray-900"><%= files_heading %></h2>
       <p class="mt-1 text-sm text-gray-700">These files document release contents. Build and CI results appear in their own sections.</p>
-      <% if @bare_release_fields %>
-        <%= link_to "Exact source commit", @bare_release_fields.fetch("source"), class: "mt-1 inline-block text-sm text-indigo-700 underline" %>
-      <% end %>
       <ul class="mt-3 list-inside list-disc break-all text-sm">
         <% [@release_fields["project"], *@release_fields["documentation"], *@release_fields["citations"], *@release_fields["changelogs"]].compact.each do |file| %>
           <li><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive, class: "text-indigo-700 underline" %></li>

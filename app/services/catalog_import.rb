@@ -1,4 +1,5 @@
 require "csv"
+require "digest"
 require "uri"
 require "zlib"
 
@@ -6,10 +7,12 @@ class CatalogImport
   LOCK_ID = 301377
   LEGACY_ALIASES = Rails.root.join("db/legacy_package_aliases.jsonl")
 
-  def initialize(registry_path:, legacy_path:, dependencies_path: nil, delta_path: nil)
+  def initialize(registry_path:, legacy_path:, dependencies_path: nil, delta_path: nil, delta_sha256: nil)
     @registry_path = registry_path
     @dependencies_path = dependencies_path
-    @changed_uuids = if delta_path
+    @delta_path = delta_path
+    @delta_sha256 = delta_sha256
+    @changed_uuids = if delta_path && !delta_sha256
       Zlib::GzipReader.open(delta_path) do |stream|
         stream.each_line.filter_map do |line|
           row = JSON.parse(line)
@@ -32,10 +35,7 @@ class CatalogImport
       @readme_locations = Readme.pluck(:package_id, :revision, :source_url).to_h { |id, oid, source| [id, [oid, source]] }
       @labeled_ids = Label.where.not(catalog_evidence: nil).distinct.pluck(:package_id).to_set
       Category.find_or_create_by!(name: "Trending")
-      File.foreach(@registry_path) do |line|
-        record = JSON.parse(line)
-        next if @changed_uuids && !@changed_uuids.include?(record["uuid"])
-
+      each_catalog_record do |record|
         package = import_package(record)
         if record["labels"] || record["review"] || @labeled_ids.include?(package.id)
           import_labels(record, package)
@@ -48,6 +48,43 @@ class CatalogImport
   end
 
   private
+
+  def each_catalog_record
+    if @delta_path && @delta_sha256
+      each_verified_delta_record { |record| yield record }
+    else
+      File.foreach(@registry_path) do |line|
+        record = JSON.parse(line)
+        yield record unless @changed_uuids && !@changed_uuids.include?(record["uuid"])
+      end
+    end
+  end
+
+  def each_verified_delta_record
+    File.open(@delta_path, "rb") do |compressed|
+      checksum = Digest::SHA256.new
+      while (chunk = compressed.read(65_536))
+        checksum.update(chunk)
+      end
+      raise ArgumentError, "Catalog delta checksum mismatch" unless checksum.hexdigest == @delta_sha256
+
+      compressed.rewind
+      Zlib::GzipReader.wrap(compressed) do |stream|
+        stream.each_line do |line|
+          delta = JSON.parse(line)
+          next if delta["op"] == "deleted"
+
+          package = delta["package"]
+          uuid = delta["uuid"]
+          unless %w[added changed].include?(delta["op"]) && uuid.is_a?(String) &&
+                 package.is_a?(Hash) && package["uuid"] == uuid
+            raise ArgumentError, "Invalid catalog delta record"
+          end
+          yield package
+        end
+      end
+    end
+  end
 
   def apply_fixture_tombstones
     path = ENV["JULIAPACKAGES_FIXTURE_TOMBSTONES"]

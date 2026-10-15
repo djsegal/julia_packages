@@ -28,6 +28,13 @@ namespace :catalog do
          1377zzs/publisher-readmes 1377zzs/task-passages 1377zzt/publisher-readmes 1377zzt/task-passages
          1377zzu/workflow-passages 1377zzw/workflow-passages].map do |shard|
         [Rails.root.join("docs/evidence", "#{shard}.jsonl"), nil]
+      end + {
+        "exact-release-readmes.jsonl" => "ec2dd4c13d3d57da37b93ec9daa7a32975d6cec94dfac8d6fce931c7923bca36",
+        "publisher-readmes-a.jsonl" => "bb4281433ad539e5f8ae9e758daa320ff3fffdc9b07e10cce4793b19c430bcf8",
+        "publisher-readmes-b.jsonl" => "0fb8f37b8f8354b49ead251ed94624c4dfb6fa385a0e55261bcfad3bd7baa08f",
+        "publisher-readmes-c.jsonl" => "1f450bc309f8123ce0808c1b6706be5a024f31ae0c89bc1dedd98a8533e5fcfb"
+      }.map do |shard, checksum|
+        [Rails.root.join("docs/evidence/owner-publisher-readme-37c93170", shard), checksum]
       end
     end
     abort "No passage shards" if paths.empty?
@@ -57,10 +64,11 @@ namespace :catalog do
                 version = evidence["version"]
                 source_only = evidence["source_scope"] == "verified_publisher_commit"
                 package_readme = source_only && evidence["review_scope"] == "package_readme"
+                oid_pattern = EvidencePassage.git_oid_pattern(evidence)
                 valid_scope = if source_only
                   repository, commit, project_blob, readme_blob = evidence.values_at("repository", "commit", "project_blob", "readme_blob")
                   registry.nil? && version.nil? && (package_readme || evidence["task"].present?) &&
-                    [commit, project_blob, readme_blob].all? { |value| /\A[a-f0-9]{40}\z/.match?(value) } &&
+                    [commit, project_blob, readme_blob].all? { |value| oid_pattern.match?(value) } &&
                     ((repository.to_s.match?(%r{\Ahttps://github\.com/[\w.-]+/[\w.-]+\z}) &&
                       evidence["source"] == "#{repository}/blob/#{commit}/#{source_path}#L#{first_line}-L#{last_line}") ||
                       (package_readme && (EvidencePassage.explicit_gitlab_locator?(evidence) || EvidencePassage.codeberg_readme_locator?(evidence))))
@@ -68,7 +76,7 @@ namespace :catalog do
                   PackageSearch::UUID.match?(registry) && /\A\d[\w.+-]{0,62}\z/.match?(version)
                 end
                 unless PackageSearch::UUID.match?(uuid) && valid_scope &&
-                       [tree, blob].all? { |hash| /\A[a-f0-9]{40}\z/.match?(hash) } &&
+                       [tree, blob].all? { |hash| oid_pattern.match?(hash) } &&
                        %w[declaration example export heading paragraph public].include?(kind) &&
                        source_path.is_a?(String) && source_path.split("/", -1).none? { |part| ["", ".", ".."].include?(part) } &&
                        first_line.is_a?(Integer) && last_line.is_a?(Integer) && first_line.positive? && last_line >= first_line &&
@@ -78,7 +86,7 @@ namespace :catalog do
                 if package_readme
                   unless %w[example heading paragraph].include?(kind) && File.basename(source_path) == "README.md" &&
                          source_path.match?(%r{\A[\w./-]+\z}) && blob == evidence["readme_blob"] &&
-                         /\A[a-f0-9]{40}\z/.match?(evidence["module_blob"]) &&
+                         oid_pattern.match?(evidence["module_blob"]) &&
                          [true, false].include?(evidence["searchable"]) &&
                          (evidence.keys & %w[registry version julia_version compat task composition symbol source_role]).empty?
                     raise ArgumentError, "Invalid package README passage"
@@ -245,23 +253,14 @@ namespace :catalog do
 
   desc "List ordinary owners with a current registered release and no current passage"
   task passage_gaps: :environment do
-    puts EvidencePassage.connection.select_values(<<~SQL).to_json
-      SELECT p.uuid FROM packages p
-      CROSS JOIN LATERAL (
-        SELECT registration->'registry'->>'uuid' AS registry, release->>'git-tree-sha1' AS tree
-        FROM jsonb_array_elements(p.catalog_metadata->'registrations') AS registration
-        CROSS JOIN LATERAL (SELECT registration->'versions'->(p.catalog_metadata->>'latest_version') AS release) v
-        WHERE release->>'git-tree-sha1' IS NOT NULL AND release->>'yanked' IS DISTINCT FROM 'true'
-      ) current_release
-      WHERE p.uuid IS NOT NULL AND NOT p.fixture_excluded AND p.canonical_package_id IS NULL
-        AND p.catalog_metadata->'stdlib' IS NULL AND right(p.name,4) <> '_jll'
-      GROUP BY p.uuid
-      HAVING NOT bool_or(EXISTS (
-        SELECT FROM evidence_passages e WHERE e.package_uuid=p.uuid AND e.tree=current_release.tree
-          AND e.locator->>'registry'=current_release.registry
-          AND e.locator->>'version'=p.catalog_metadata->>'latest_version'
-      ))
-    SQL
+    after = ENV["JULIAPACKAGES_PASSAGE_AFTER"]
+    binds = [
+      ActiveRecord::Relation::QueryAttribute.new("after", after.presence, ActiveRecord::Type::String.new),
+      ActiveRecord::Relation::QueryAttribute.new("limit", after ? 256 : nil, ActiveRecord::Type::Integer.new)
+    ]
+    sql = Rails.root.join("db/passage_gaps.sql").read
+    row = JSON.parse(EvidencePassage.connection.select_value(sql, "Passage gaps", binds))
+    puts (after ? row : row.fetch("missing")).to_json
   end
 
   desc "Count exact source passages and their registered release coverage"

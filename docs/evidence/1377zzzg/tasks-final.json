@@ -1,0 +1,59 @@
+{
+  "catalog": "57853e7ae3b46fe477e02fb7493f6646a4ae9b339dd1a69985641bc811818acf",
+  "tasks": [
+    {
+      "query": "open a PNG file and get the decoded pixel values",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 37.93,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "read a PNG picture as an image matrix",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 34.488,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    },
+    {
+      "query": "PNG decoder for loading images from disk",
+      "first": "f57f5aa1-a3ce-4bc8-8ab9-96f992907883",
+      "exact_span": true,
+      "milliseconds": 141.727,
+      "native": true,
+      "uses": false,
+      "wrong_version": false
+    }
+  ],
+  "identity": {
+    "PNG": [
+      "7bd27601-db70-424d-bb43-ecfc4f19252b"
+    ],
+    "PNG.jl": [
+      "7bd27601-db70-424d-bb43-ecfc4f19252b"
+    ],
+    "CSV": [
+      "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+      "b80cb336-d18a-4855-aad4-5acfc9b361a0"
+    ],
+    "CSV.jl": [
+      "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+      "b80cb336-d18a-4855-aad4-5acfc9b361a0"
+    ],
+    "Graphs": [
+      "86223c79-3864-5bf0-83f7-82e725a168b6"
+    ],
+    "PNGFiles.jl": [
+      "f57f5aa1-a3ce-4bc8-8ab9-96f992907883"
+    ]
+  },
+  "adverse": {
+    "decode PNG pixel values on a GPU": false,
+    "load PNG pixels without a decoder": false,
+    "read a PNG image with no allocations": false
+  }
+}

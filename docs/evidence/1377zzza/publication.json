@@ -1,0 +1,310 @@
+{
+  "before": "ed715ae260a1c21a636fe5c4aa864abf556ac08897bb6a5eb8c2382e4bf616c1",
+  "after": "22386c29fca1d43aa2c62301a931f5c7eefab039038f0ca3324c15da3b344147",
+  "application": "2a5d9eb83e2bfc9a6066872eb89d444393f4dc9c",
+  "registry": "4f53ac0e7acb01caca7580244fe7e23436e7b84840018512dfe73546173fa00b",
+  "uuids": 44297,
+  "added_uuids": 1,
+  "identity_coordinate_changes": 0,
+  "selected_coordinate_changes": 14,
+  "retained_fields_changed": {
+    "citation_metadata": 0,
+    "documentation_evidence": 11,
+    "community_links": 0,
+    "publisher_source_tests": 0,
+    "publisher_alias": 0
+  },
+  "census": {
+    "admitted_cohort": 280,
+    "catalog_exact_coordinates": 20,
+    "durable_outcomes": {
+      "precompile_worker_exit": 1,
+      "unsupported": 2,
+      "verified": 17
+    },
+    "eligible_current": 16758,
+    "registry_generation": "4f53ac0e7acb01caca7580244fe7e23436e7b84840018512dfe73546173fa00b",
+    "registry_set_sha256": "8e9efec8b34ae8f58de1f5f761c7c7a365c24f5e6d16b5884cc26415114d652b",
+    "scheduled_tail": {
+      "admission_window_seconds": 300,
+      "cycle_seconds": 600,
+      "maximum_roots_per_cycle": 4,
+      "outcomes": {
+        "verified": 4
+      }
+    }
+  },
+  "corpus": {
+    "catalog_revision": "22386c29fca1d43aa2c62301a931f5c7eefab039038f0ca3324c15da3b344147",
+    "current_exact_release_coordinates": 14660,
+    "current_kinds": {
+      "declaration": 1077358,
+      "example": 212600,
+      "export": 72714,
+      "heading": 239722,
+      "paragraph": 917755,
+      "public": 1
+    },
+    "current_ordinary_registry_uuids": 14757,
+    "current_ordinary_uuids": 14509,
+    "current_passages": 2520150,
+    "current_pinned_github_passages": 660904,
+    "current_uuids": 14633,
+    "historical_non_yanked_passages": 67069,
+    "index_batch": {
+      "attempts": 48,
+      "current_gap_owners_processed": 0,
+      "extraction_seconds": 8.537,
+      "import_elapsed_seconds": 3.396,
+      "import_receipt": {
+        "already_present": 1277,
+        "bytes": 4105177,
+        "current": 6132,
+        "current_uuids": 48,
+        "eligible": 6132,
+        "inserted": 4855,
+        "shards": 1,
+        "staged": 6132,
+        "updated": 0,
+        "wall_seconds": 2.774
+      },
+      "outcomes": {
+        "indexed": 48
+      },
+      "shard_sha256": "cf18e6eac42acf0c6980be277f6c8ffd39999af468074b6105c6eb2b858b388f",
+      "stage": "complete"
+    },
+    "measurement_seconds": 12.88,
+    "observed_at": "2026-12-12T10:31:44.640261+00:00",
+    "publisher_readmes": {
+      "current_passages": 331,
+      "current_uuids": 40,
+      "excerpt_bytes": 44789,
+      "searchable_passages": 284
+    },
+    "registered_non_yanked_passages": 2587219,
+    "relation_bytes": 2683559936,
+    "stored_passages": 2587551
+  },
+  "delta_from": "fc15fd7864ad20ab69b4a4fdcedda6fc4df5bf6533731dfd4afb67d7690f1483",
+  "delta_rows": 42,
+  "delta_ops": {
+    "changed": 42
+  },
+  "delta_sha256": "5cb0de2aee5f9d2667e4fa94fef298640fa49cf19207fbbf6f5a48e646434315",
+  "archive_bytes": 47088359,
+  "sdk": {
+    "protocol": "2025-11-25",
+    "calls": 23
+  },
+  "feeds": {
+    "atom_entries": 40,
+    "json_snapshot": "22386c29fca1d43aa2c62301a931f5c7eefab039038f0ca3324c15da3b344147"
+  },
+  "sample": {
+    "0287c893-3980-4707-9af6-5d56f7423719": {
+      "route": "/p/h5zchunkcodecbzip2",
+      "name": "H5ZChunkCodecBzip2",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Compression"
+        ],
+        [
+          "Data and I/O",
+          "Scientific file formats"
+        ]
+      ],
+      "description": "Implements HDF5 filter 307 for bzip2 compression through the HDF5.jl filter interface."
+    },
+    "0b7a0440-c633-4ac4-9779-d1266ef64952": {
+      "route": "/p/referenceupdater",
+      "name": "ReferenceUpdater",
+      "new_pairs": [
+        [
+          "Developer tools",
+          "Testing"
+        ]
+      ],
+      "description": "Inspects rendered test-image artifacts from commits and pull requests and helps update the reference images."
+    },
+    "1457febb-a09b-4652-98c9-46b8ccd8ff53": {
+      "route": "/p/foldscudabenchmarks",
+      "name": "FoldsCUDABenchmarks",
+      "new_pairs": [],
+      "description": null
+    },
+    "172d371b-ba13-4e7e-a6ad-f169f5735fdf": {
+      "route": "/p/concurrentcollectionsbenchmarks",
+      "name": "ConcurrentCollectionsBenchmarks",
+      "new_pairs": [],
+      "description": null
+    },
+    "1766def0-c946-4dda-a59e-d0d07f8410f7": {
+      "route": "/p/abbreviatedtypes",
+      "name": "AbbreviatedTypes",
+      "new_pairs": [
+        [
+          "Algorithms and data structures",
+          "Array representations"
+        ]
+      ],
+      "description": "Defines short type aliases for compact Julia function signatures, including aliases for array types."
+    },
+    "1a566602-ad7c-42d2-967d-2280445e9c07": {
+      "route": "/p/projectbaseddemo",
+      "name": "ProjectBasedDemo",
+      "new_pairs": [],
+      "description": null
+    },
+    "21dd7ca1-9249-4d3e-b366-1b777d29ed82": {
+      "route": "/p/diffusion3d_polyester",
+      "name": "Diffusion3D_Polyester",
+      "new_pairs": [],
+      "description": null
+    },
+    "2e5a33b2-85c6-4c1d-ba34-96c24d360dce": {
+      "route": "/p/h5zchunkcodeczstd",
+      "name": "H5ZChunkCodecZstd",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Compression"
+        ],
+        [
+          "Data and I/O",
+          "Scientific file formats"
+        ]
+      ],
+      "description": "Implements HDF5 filter 32015 for Zstandard compression through the HDF5.jl filter interface."
+    },
+    "457c6e3a-b22b-4fc9-8833-02c902b651dd": {
+      "route": "/p/leviathan",
+      "name": "Leviathan",
+      "new_pairs": [
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Implements an Euler-characteristic-drop method in Julia for finding Landau singularities of Feynman integrals."
+    },
+    "5d173fe8-36d8-48cf-84f5-62a4ee20ff3e": {
+      "route": "/p/h5zzstdc",
+      "name": "H5ZzstdC",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Compression"
+        ],
+        [
+          "Data and I/O",
+          "Scientific file formats"
+        ]
+      ],
+      "description": "Registers the native C Zstandard compression filter for HDF5.jl from H5ZzstdC_jll."
+    },
+    "61727b1b-1923-47f0-bc7b-0f086361f7f4": {
+      "route": "/p/juliamoduletest",
+      "name": "JuliaModuleTest",
+      "new_pairs": [],
+      "description": null
+    },
+    "63a4f10d-0110-474a-98e0-c53dfedb1676": {
+      "route": "/p/sofia",
+      "name": "SOFIA",
+      "new_pairs": [
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Unofficial Julia translation of SOFIA for finding candidate Landau singularities of Feynman integrals."
+    },
+    "7a2b9c41-83f5-4d28-9e6a-1c5b0d2f8e33": {
+      "route": "/p/landaualphabet",
+      "name": "LandauAlphabet",
+      "new_pairs": [
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Builds and tests Feynman-integral ansätze with iterated-integral words, exact constraints, and high-precision sampling."
+    },
+    "a1172fb3-f03b-46d1-aab3-7b5cb3128a7b": {
+      "route": "/p/testpkg-6a1e47cf-26bd-4058-8172-604a295fa06c",
+      "name": "TestPkg",
+      "new_pairs": [],
+      "description": null
+    },
+    "aac712e6-b0d5-474a-aefa-bdd351e14480": {
+      "route": "/p/diffusion3d",
+      "name": "Diffusion3D",
+      "new_pairs": [],
+      "description": null
+    },
+    "ad3e51e4-1951-4c4a-9931-5d5cd769f1f6": {
+      "route": "/p/diffusion-7f316514-867b-438d-ad0a-0270629425da",
+      "name": "Diffusion",
+      "new_pairs": [],
+      "description": null
+    },
+    "b7e4c9d2-8a1f-4e3b-9c5d-2f6a8b1c3d4e": {
+      "route": "/p/gpleval",
+      "name": "GPLEval",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Special functions"
+        ],
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Evaluates generalized, harmonic, and elliptic multiple polylogarithms at arbitrary precision for Feynman-integral calculations."
+    },
+    "e1c11e60-0d0e-4d51-a2a3-6b7b1c6e9a01": {
+      "route": "/p/eichler",
+      "name": "Eichler",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Special functions"
+        ],
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Computes elliptic and modular quantities with interval enclosures for Feynman-integral calculations."
+    },
+    "e9b1f2a0-3c4d-4e5f-8a90-1b2c3d4e5f60": {
+      "route": "/p/counterweight",
+      "name": "Counterweight",
+      "new_pairs": [
+        [
+          "Mathematics",
+          "Differential equations"
+        ],
+        [
+          "Physical sciences",
+          "Physics"
+        ]
+      ],
+      "description": "Constructs an epsilon-factorized basis for coupled differential equations used in Feynman-integral calculations."
+    },
+    "fa6f421b-2462-44f9-9c95-253f78cd23c2": {
+      "route": "/p/hdf5treecompletion",
+      "name": "HDF5TreeCompletion",
+      "new_pairs": [
+        [
+          "Data and I/O",
+          "Scientific file formats"
+        ]
+      ],
+      "description": "Adds REPL tab completion for multilevel paths inside HDF5 files."
+    }
+  }
+}

@@ -75,7 +75,7 @@ class EvidenceController < ApplicationController
         passages: @linked_evidence + @passages.map { |passage| passage.evidence(reviewed_task_ids: @reviewed_task_ids) })
         .merge(@julia_version ? { julia_version: @julia_version } : {})
         .merge(@definition_callee ? { definition_lookup: { callee: @definition_callee, dispatch: "unevaluated" } } : {})
-        .merge(@passages.any?(&:source_only?) ? { release_scope: "current_publisher_commit" } : {})
+        .merge(publisher_readme_scope?(candidates, uuids) ? { release_scope: "current_publisher_commit" } : {})
         .merge(@documentation_status ? { documentation_status: @documentation_status } : {}) }
     end
   end
@@ -98,6 +98,12 @@ class EvidenceController < ApplicationController
   end
 
   private
+
+  def publisher_readme_scope?(candidates, uuids)
+    @passages.any?(&:source_only?) ||
+      (@scope == "documentation" && uuids&.one? && !@version && !@julia_version &&
+        @linked_evidence.empty? && @passages.empty? && EvidencePassage.publisher_readmes(candidates).exists?)
+  end
 
   def explicit_parameter(key)
     value = params[key]

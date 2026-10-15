@@ -8,6 +8,7 @@ class CatalogController < ApplicationController
   }.freeze
 
   skip_after_action :track_action
+  skip_before_action :track_ahoy_visit, only: %i[search_preview opensearch]
 
   def index
     scope = filter_packages(Package.where.not(uuid: nil)).order(:uuid)
@@ -119,6 +120,36 @@ class CatalogController < ApplicationController
       result
     }).merge(comparison ? { comparison_guide: comparison } : {})
       .merge(@excluded_identities ? { excluded_identities: @excluded_identities, julia_version: @package_julia_version } : {})
+  end
+
+  def search_preview
+    query = package_query
+    return render json: { packages: [] } if query.blank?
+
+    scope = filter_packages(package_dependency_scope)
+    matches = if query.downcase.start_with?("app:")
+      PackageSearch.call(scope, query, shallow: true, sorted: false)
+    else
+      PackageDiscovery.search(scope, query, fields: PackageDiscovery::PREVIEW_COLUMNS)
+    end
+    packages = matches.limit(8).to_a
+    categories = PackageDiscovery.categories(packages)
+    render json: { packages: packages.map { |package|
+      { name: package.name, description: package.description.to_s.squish.truncate(180).presence,
+        category: categories[package.id], url: pkg_path(package) }
+    } }
+  end
+
+  def opensearch
+    url = "#{packages_url}?search={searchTerms}"
+    render xml: <<~XML, content_type: "application/opensearchdescription+xml"
+      <?xml version="1.0" encoding="UTF-8"?>
+      <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+        <ShortName>Julia Packages</ShortName>
+        <Description>Search the Julia package catalog</Description>
+        <Url type="text/html" template="#{ERB::Util.html_escape(url)}"/>
+      </OpenSearchDescription>
+    XML
   end
 
   def jump
@@ -270,6 +301,7 @@ class CatalogController < ApplicationController
     return head :not_found if params[:tree] && params[:tree] != @tree
     metadata = @package.catalog_metadata
     @release_identity_conflict = @package.release_identity_conflict(params[:registry], @version, @tree)
+    @archive_declared_package = @package.catalog_package_declared_by_archive(@release_identity_conflict)
     @reviewed_topics = @package.labels.where.not(catalog_evidence: nil).pluck(:catalog_evidence).flatten(1).uniq.select do |claim|
       evidence = claim["evidence"]
       claim["method"] == "reviewed_release_purpose" && evidence &&
@@ -386,6 +418,8 @@ class CatalogController < ApplicationController
         reviewed_topics: @reviewed_topics.presence, reviewed_readme_locator: @reviewed_readme_locator,
         source_review: @release_source_review,
         examples: @examples.map { |example| example.evidence.merge("url" => evidence_path(example.id)) })
+        .merge(@archive_declared_package ? { declared_package: { uuid: @archive_declared_package.uuid,
+          name: @archive_declared_package.name, url: pkg_path(@archive_declared_package) } } : {})
         .merge(@documented_example ? { documented_example: @documented_example } : {}) }
     end
   end

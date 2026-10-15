@@ -65,11 +65,16 @@
     <p role="alert" class="font-medium text-gray-900"><%= @scope_error %></p>
   <% elsif @query.present? && @passages.empty? && @linked_evidence.empty? %>
     <p class="text-gray-700">No indexed evidence matched this query.</p>
+    <% if @scoped_package && @scope == "documentation" && !@version && !@julia_version %>
+      <%= link_to "Browse current excerpts for #{@scoped_package.name}",
+                  evidence_index_path(**evidence_filter_params, package: @scoped_package.uuid, scope: "documentation"),
+                  class: "mt-2 inline-flex min-h-11 items-center text-sm text-indigo-700 underline" %>
+    <% end %>
   <% elsif @package_evidence_preview && @passages.empty? %>
     <p class="text-gray-700">No current excerpts are indexed for this package.</p>
   <% elsif @query.present? || @package_evidence_preview %>
     <% if @documentation_status == "indexed_matches" %>
-      <p class="mb-3 text-sm text-gray-700">Indexed documentation matches.</p>
+      <p class="mb-3 text-sm text-gray-700">Indexed documentation matches. Workflow support is unverified.</p>
     <% end %>
     <% if @package_evidence_preview %>
       <h2 class="mb-3 text-lg font-semibold"><%= @passages.first.source_only? ? "Selected excerpts from the current publisher README" : "Selected excerpts from the current registered release" %></h2>

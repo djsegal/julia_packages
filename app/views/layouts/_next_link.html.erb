@@ -1,5 +1,5 @@
 <% if @pagy.next %>
   <%= link_to "Next page", url_for(request.query_parameters.merge(page: @pagy.next)),
-      id: "next_link", data: { remote: true }, rel: "next",
-      class: "block px-4 py-3 text-center text-sm font-semibold text-indigo-700" %>
+      id: "next_link", data: { remote: local_assigns.fetch(:remote, true) }, rel: "next",
+      class: "block min-h-11 px-4 py-3 text-center text-sm font-semibold text-indigo-700" %>
 <% end %>

@@ -1,0 +1,22 @@
+{
+  "locks": [
+    "maintenance/refresh-acquisition.lock",
+    "build-census/census.lock",
+    "maintenance/refresh.lock"
+  ],
+  "deferrals": {},
+  "wait_seconds": 0.01,
+  "before": {
+    "catalog": "d95bfd2c78e1ff6e7e5870d9a2ee659cd5e358a777ea3302877b2131b7fb68bb",
+    "generation": "2d2ba266a80351372859498c14d8c97220807e2a7434eb9a036d782474f23837",
+    "coverage_sha256": "adcd85e8dcd6fe8ce1fe186e5ac74fa60bd97ac44dd35a1a9d935cab88bef9a0",
+    "passage_shard": "bd0da4d9eebd7e4afd83d1ceea0315caa4fff15175eba454befd7d46f6da4ce2"
+  },
+  "after": {
+    "catalog": "d95bfd2c78e1ff6e7e5870d9a2ee659cd5e358a777ea3302877b2131b7fb68bb",
+    "generation": "2d2ba266a80351372859498c14d8c97220807e2a7434eb9a036d782474f23837",
+    "coverage_sha256": "adcd85e8dcd6fe8ce1fe186e5ac74fa60bd97ac44dd35a1a9d935cab88bef9a0",
+    "passage_shard": "bd0da4d9eebd7e4afd83d1ceea0315caa4fff15175eba454befd7d46f6da4ce2"
+  },
+  "result": "matched"
+}

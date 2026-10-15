@@ -1,10 +1,5 @@
 class PackageSearch
-  # Keep the qualified expression equivalent to the GIN index in IndexCatalogSearch.
-  VECTOR = <<~SQL.squish.freeze
-    (setweight(to_tsvector('english', coalesce(packages.name, '')), 'A') ||
-     setweight(to_tsvector('english', coalesce(packages.description, '')), 'B') ||
-     setweight(to_tsvector('english', regexp_replace(left(coalesce(packages.search, ''), 65536), '[^[:space:]]{128}[^[:space:]]*', ' ', 'g')), 'D'))
-  SQL
+  VECTOR = "packages.catalog_rank_vector".freeze
   # Keep this expression equivalent to the GIN index in IndexPackageNameComponents.
   NAME_COMPONENTS = <<~'SQL'.squish.freeze
     regexp_split_to_array(
@@ -30,15 +25,15 @@ class PackageSearch
       "lower(packages.catalog_metadata #>> '{publisher_alias,name}') = #{Package.connection.quote(token)})"
   end
 
-  def self.identity(scope, query)
+  def self.identity(scope, query, fields: "packages.*")
     if UUID.match?(query)
-      return scope.where(packages: { uuid: query.downcase }).select("packages.*", "'UUID match' AS search_reason")
+      return scope.where(packages: { uuid: query.downcase }).select(*fields, "'UUID match' AS search_reason")
     end
 
     token = query.downcase
     if token.start_with?("/p/")
       record = Package.find_permalink(token.delete_prefix("/p/"))
-      return scope.where(packages: { id: record&.id }).select("packages.*", "'Package permalink' AS search_reason")
+      return scope.where(packages: { id: record&.id }).select(*fields, "'Package permalink' AS search_reason")
     end
 
     token = token.delete_suffix(".jl")
@@ -61,7 +56,7 @@ class PackageSearch
            WHEN #{publisher_match} THEN 6
            WHEN packages.uuid IS NOT NULL THEN 7 ELSE 8 END
     SQL
-    matches.select("packages.*", "#{priority} AS identity_priority",
+    matches.select(*fields, "#{priority} AS identity_priority",
                    "CASE WHEN #{exact} AND #{UNRESOLVED_SOURCE} THEN 'Exact disputed package name' " \
                    "WHEN #{exact} THEN 'Exact name' WHEN #{publisher_match} THEN 'Verified publisher name' " \
                    "ELSE 'Package permalink' END AS search_reason")
@@ -78,6 +73,32 @@ class PackageSearch
     end
     joined = (sources + extra_sources).join(" UNION ALL ")
     scope.joins("INNER JOIN (SELECT DISTINCT id FROM (#{joined}) AS hits) AS package_matches ON package_matches.id = packages.id")
+  end
+
+  def self.adjacent_names(token)
+    token.chars.each_cons(2).with_index.filter_map do |(first, second), index|
+      next if first == second
+
+      token[0...index] + second + first + token[(index + 2)..]
+    end
+  end
+
+  def self.disputed_claim_match(token)
+    normalized = Package.connection.quote(token)
+    if token.length >= 3 && Package.connection_pool.schema_cache.indexes("packages").any? { |index|
+      index.name == "index_packages_on_disputed_claim_text" && index.valid?
+    }
+      needle = Package.connection.quote("%#{Package.sanitize_sql_like(token)}%")
+      candidate = "AND lower((packages.catalog_metadata #> '{source_authority,claims}')::text) LIKE #{needle}"
+    end
+    <<~SQL.squish
+      (NOT packages.registered AND #{UNRESOLVED_SOURCE} #{candidate} AND EXISTS (
+        SELECT FROM jsonb_array_elements(
+          CASE WHEN #{UNRESOLVED_SOURCE} THEN packages.catalog_metadata #> '{source_authority,claims}' END
+        ) AS claim
+        WHERE lower(claim->>'name') = #{normalized} AND claim->>'revision' ~ '^[a-f0-9]{40}$'
+      ))
+    SQL
   end
 
   def self.call(scope, query, shallow:, sorted:, runtime: nil, filtered: false)
@@ -99,12 +120,7 @@ class PackageSearch
     end
     claim = "false"
     if NAME_OR_SLUG.match?(token)
-      claim = <<~SQL.squish
-        CASE WHEN NOT packages.registered AND #{UNRESOLVED_SOURCE} THEN EXISTS (
-          SELECT FROM jsonb_array_elements(packages.catalog_metadata #> '{source_authority,claims}') AS claim
-          WHERE lower(claim->>'name') = #{normalized} AND claim->>'revision' ~ '^[a-f0-9]{40}$'
-        ) ELSE false END
-      SQL
+      claim = disputed_claim_match(token)
       claims = scope.where(claim)
       if !sorted && claims.exists?
         return claims.select("packages.*", "'Exact disputed source claim' AS search_reason").order(:id)
@@ -207,11 +223,7 @@ class PackageSearch
 
     adjacent_match = "false"
     if !shallow && token.match?(/\A[a-z][a-z0-9_]{5,62}\z/)
-      swaps = token.chars.each_cons(2).with_index.filter_map do |(first, second), index|
-        next if first == second
-
-        token[0...index] + second + first + token[(index + 2)..]
-      end
+      swaps = adjacent_names(token)
       corrections = scope.where(registered: true).where("lower(packages.name) IN (?)", swaps)
         .reorder(nil).limit(2).pluck(:id) unless swaps.empty?
       if corrections&.one?

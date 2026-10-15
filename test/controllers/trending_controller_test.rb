@@ -41,4 +41,32 @@ class TrendingControllerTest < ActionDispatch::IntegrationTest
     assert_select "p", "No package-server request window has been observed."
     assert_select "#packages_table li", count: 0
   end
+
+  test "uses both request dates and keeps updated and ID tie ordering" do
+    metadata = { "downloads" => { "start" => "2026-11-12", "end" => "2026-12-11",
+                                  "successful_user_requests" => 7 } }
+    older, newer, missing, other_start, legacy = 5.times.map do |index|
+      Package.create!(name: "Rank #{index}", uuid: SecureRandom.uuid, updated: Date.new(2026, 12, 10),
+                      user: packages(:one).user, catalog_metadata: metadata)
+    end
+    newer.update!(updated: Date.new(2026, 12, 11))
+    missing.update!(catalog_metadata: { "downloads" => metadata["downloads"].merge("successful_user_requests" => nil) })
+    other_start.update!(catalog_metadata: { "downloads" => metadata["downloads"].merge("start" => "2026-11-11") })
+    legacy.update!(uuid: nil)
+
+    get root_url
+    assert_select "#packages_table > li > a", count: 2 do |rows|
+      assert_equal [pkg_path(newer), pkg_path(older)], rows.map { |row| row["href"] }
+    end
+    newer.update!(updated: older.updated)
+    get root_url
+    assert_select "#packages_table > li > a", count: 2 do |rows|
+      assert_equal [pkg_path(older), pkg_path(newer)], rows.map { |row| row["href"] }
+    end
+    newer.update!(updated: nil)
+    get root_url
+    assert_select "#packages_table > li > a", count: 2 do |rows|
+      assert_equal [pkg_path(newer), pkg_path(older)], rows.map { |row| row["href"] }
+    end
+  end
 end

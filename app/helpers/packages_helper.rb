@@ -7,6 +7,16 @@ module PackagesHelper
     RegistryRelease.ordered_versions(versions)
   end
 
+  def package_issues_url(repository)
+    origin = repository.to_s.delete_suffix("/").delete_suffix(".git")
+    case origin
+    when %r{\Ahttps://github\.com/[\w.-]+/[\w.-]+\z}
+      "#{origin}/issues"
+    when %r{\Ahttps://gitlab\.com/(?:[\w.-]+/)+[\w.-]+\z}
+      "#{origin}/-/issues"
+    end
+  end
+
   def package_readme(package)
     html = Nokogiri::HTML.fragment(package.readme.html.to_s)
     html.css("script, style, iframe, object").remove

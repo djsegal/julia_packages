@@ -1,0 +1,18 @@
+<% filters = local_assigns.fetch(:filters, {}) %>
+<%= form_tag packages_path, method: :get, role: "search", aria: { label: label }, class: class_names("flex w-full gap-2", local_assigns[:submit] ? "items-end" : "items-center") do %>
+  <% filters.except("search", "s").each do |key, value| %>
+    <%= hidden_field_tag key, value, id: nil %>
+  <% end %>
+  <div class="relative min-w-0 flex-1">
+    <%= label_tag id, label, class: local_assigns[:visible_label] ? "mb-1 block text-sm text-gray-700" : "sr-only" %>
+    <%= search_field_tag :search, local_assigns[:value], id: id, autocomplete: "off", maxlength: 200,
+      placeholder: local_assigns.fetch(:placeholder, "Search packages"),
+      data: { package_search: api_v1_search_preview_path, primary_search: local_assigns[:primary] },
+      class: "block min-h-11 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 placeholder-gray-500" %>
+    <div id="<%= id %>-options" class="search-preview bg-white" role="listbox" aria-label="Package suggestions" data-search-preview hidden></div>
+    <p class="sr-only" aria-live="polite" data-search-status></p>
+  </div>
+  <% if local_assigns[:submit] %>
+    <%= submit_tag submit, name: nil, class: "min-h-11 rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
+  <% end %>
+<% end %>

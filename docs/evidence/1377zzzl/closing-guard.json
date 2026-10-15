@@ -1,0 +1,76 @@
+{
+  "catalog": "588607f9e230d747d313446b6f1c1833bf69c4210fa19a3efddfb3f93ca72332",
+  "registry": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+  "application": "4c86f0b0b4cb7a1cbb2c4f88479be9a37146b3de",
+  "coverage_sha256": "d308474b52765e998c1db20f18a457c5d1bb8ea50aa8aa313e4ab30d989e6f09",
+  "corpus_sha256": "b56ec110732848b5555929d6869d805bf65eddbe0f4c39abd0d92158ca3c74df",
+  "services": {
+    "discovery": [
+      "state = not running",
+      "runs = 38",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 3600 seconds",
+      "job state = exited"
+    ],
+    "mirror": [
+      "state = not running",
+      "runs = 195",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "unregistered-mirror": [
+      "state = running",
+      "runs = 173",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = running"
+    ],
+    "build-census": [
+      "state = not running",
+      "runs = 292",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = exited"
+    ],
+    "build-census-general": [
+      "state = running",
+      "runs = 100",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 600 seconds",
+      "job state = running"
+    ],
+    "catalog-refresh": [
+      "state = not running",
+      "runs = 41",
+      "last exit code = 0",
+      "state = active",
+      "state = active",
+      "run interval = 3600 seconds",
+      "job state = exited"
+    ],
+    "preview": [
+      "state = running",
+      "runs = 140",
+      "last exit code = 241",
+      "state = active",
+      "state = active",
+      "job state = running"
+    ]
+  },
+  "deferrals": {
+    "build-census/census.lock": 569
+  },
+  "sandia_free_bytes": 260567351296,
+  "julia_processes": 0
+}

@@ -1,0 +1,461 @@
+{
+  "observed_at": "2026-12-12T16:09:51.715358+00:00",
+  "schedule_sha256": "816e9dea3e41f49a3e69b9ee147a523a7f1d49528f224ad10017522f3873e493",
+  "talks": 354,
+  "topics": [
+    {
+      "topic": 139970,
+      "title": "[ANN] ReplExit.jl: type exit at the REPL, no parentheses needed",
+      "sha256": "a616ce23da41e3c07dfbca5b506205e687c0b0ba2837defc82ed480dec65825d",
+      "chosen": [
+        "9f306d03-dd66-4e92-980c-0d66fd852725"
+      ]
+    },
+    {
+      "topic": 139957,
+      "title": "[ANN] LowLevelFEM.jl v1.14.2 \u2013 Contact mechanics directly from weak forms",
+      "sha256": "016955158a226347cc2d52d7cc815dfd424f5e09bc0cc7dce60b6f79a5542d18",
+      "chosen": []
+    },
+    {
+      "topic": 139910,
+      "title": "[ANN] NDWaveletTransforms 1.2.3: Fast N-Dimensional Wavelet Transforms",
+      "sha256": "754f8ccf4b5ba9a3dc3c30012c1180ec4ff4e7dda35b785e744a96e5c7b733dc",
+      "chosen": []
+    },
+    {
+      "topic": 135335,
+      "title": "QILaplace.jl: tensor-network Fourier/Laplace transforms (looking for packaging & docs feedback)",
+      "sha256": "dc217d76033f40dc62e4902010f454760c4b6b4dca7d47302c443be59a0d1932",
+      "chosen": [
+        "62ad503f-14a8-4749-be6f-41098d8db53a"
+      ]
+    },
+    {
+      "topic": 135442,
+      "title": "[ANN] Mocca.jl - Modelling for carbon capture processes",
+      "sha256": "8f3f74e3449a8d89ef58dae55dfeaa5f2fda3785d87d855e419f5f2f2b20096f",
+      "chosen": []
+    },
+    {
+      "topic": 135383,
+      "title": "[ANN] AustralianElectricityMarkets.jl: Simulate the Australian electricity market",
+      "sha256": "a4ae6f5fe3b2b0ec98971eb3d2373cfffd8ff6ab6579eb8752e75c95178098e2",
+      "chosen": [
+        "1bf50fc4-d6fd-47c1-85ec-4976c2b5cc58"
+      ]
+    },
+    {
+      "topic": 96837,
+      "title": "`FillArrays.jl` is going to 1.0",
+      "sha256": "a8c8d98f656e2ab1d9804d5d12fd1e9e9495f62a4c1fb94cca256ac7b0dac1b1",
+      "chosen": []
+    },
+    {
+      "topic": 96848,
+      "title": "[ANN] PowerNetworkMatrices.jl A collection of methods to calculate network matrices commonly used in Power Systems modeling",
+      "sha256": "50885bf7875925a162b2ea30d14de52c3ae5afec0a4c7ac1763f32dc654d70d9",
+      "chosen": [
+        "bed98974-b02a-5e2f-9fe0-a103f5c450dd"
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "fe7df2fb-dcb5-4bf9-996b-0af1f7856ff2",
+      "repository": "https://github.com/Cvikli/Boilerplate.jl",
+      "title": "Julia productivity enhancement with Boilerplate.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/S8JVGK/",
+      "date": "2023-07-26",
+      "author": "Marcell Havlik",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/Cvikli/Boilerplate.jl"
+    },
+    {
+      "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9",
+      "repository": "https://github.com/EnzymeAD/Enzyme.jl.git",
+      "title": "Massively parallel inverse modelling on GPUs with Enzyme",
+      "url": "https://pretalx.com/juliacon2023/talk/YKUD8Q/",
+      "date": "2023-07-28",
+      "author": "Ludovic R\u00e4ss and Samuel Omlin and Ivan Utkin",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/EnzymeAD/Enzyme.jl"
+    },
+    {
+      "uuid": "c43c736e-a2d1-11e8-161f-af95117fbd1e",
+      "repository": "https://github.com/GenieFramework/Genie.jl.git",
+      "title": "Building a web API for dispersion modeling with Genie.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/MFGSMK/",
+      "date": "2023-07-26",
+      "author": "Tristan Carion",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/GenieFramework/Genie.jl"
+    },
+    {
+      "uuid": "0eb8d820-af6a-4919-95ae-11206f830c31",
+      "repository": "https://github.com/Julia-Tempering/Pigeons.jl.git",
+      "title": "Pigeons.jl: Distributed sampling from intractable distributions",
+      "url": "https://pretalx.com/juliacon2023/talk/YGMJXD/",
+      "date": "2023-07-28",
+      "author": "Nikola Surjanovic",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/Julia-Tempering/Pigeons.jl"
+    },
+    {
+      "uuid": "6309bf6b-a531-4b08-891e-8ee981e5c424",
+      "repository": "https://github.com/Mirage-Interactive-Fr/PerfChecker.jl.git",
+      "title": "PerfChecker.jl: tools for performance checking over versions",
+      "url": "https://pretalx.com/juliacon2023/talk/DCEGGJ/",
+      "date": "2023-07-26",
+      "author": "Jean-Fran\u00e7ois BAFFIER (azzaare@github)",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/JuliaConstraints/PerfChecker.jl"
+    },
+    {
+      "uuid": "d0879d2d-cac2-40c8-9cee-1863dc0c7391",
+      "repository": "https://github.com/JuliaDocs/MarkdownAST.jl.git",
+      "title": "MarkdownAST.jl: abstract syntax tree interface for Markdown",
+      "url": "https://pretalx.com/juliacon2023/talk/GPRCYA/",
+      "date": "2023-07-26",
+      "author": "Morten Piibeleht",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/JuliaDocs/MarkdownAST.jl"
+    },
+    {
+      "uuid": "e713c705-17e4-4cec-abe0-95bf5bf3e10c",
+      "repository": "https://github.com/JuliaEcosystem/PackageAnalyzer.jl.git",
+      "title": "PackageAnalyzer.jl: analyzing the open source ecosystem & more!",
+      "url": "https://pretalx.com/juliacon2023/talk/BTUFJX/",
+      "date": "2023-07-26",
+      "author": "Mos\u00e8 Giordano and Eric P. Hanson",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/JuliaEcosystem/PackageAnalyzer.jl"
+    },
+    {
+      "uuid": "af984530-d72f-4904-8b81-b992bbbeaf3f",
+      "repository": "https://github.com/JuliaGraphs/MultilayerGraphs.jl.git",
+      "title": "MultilayerGraphs.jl: Multilayer Network Science in Julia",
+      "url": "https://pretalx.com/juliacon2023/talk/MS7YWQ/",
+      "date": "2023-07-27",
+      "author": "Pietro Monticone and Claudio Moroni",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/JuliaGraphs/MultilayerGraphs.jl"
+    },
+    {
+      "uuid": "7decf2fc-1b41-4df3-8d24-d8c3407cdb84",
+      "repository": "https://github.com/NicolasW1/FastOPInterpolation.jl.git",
+      "title": "FastOPInterpolation.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/W78W98/",
+      "date": "2023-07-28",
+      "author": "Nicolas Wink",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/NicolasW1/FastOPInterpolation.jl"
+    },
+    {
+      "uuid": "437ce7a4-cd80-4539-9a29-b274cfe157d6",
+      "repository": "https://github.com/UniStuttgart-IKR/MINDFul.jl.git",
+      "title": "MINDFul.jl A framework for intent-driven multi-domain networking",
+      "url": "https://pretalx.com/juliacon2023/talk/7UFCSM/",
+      "date": "2023-07-27",
+      "author": "Filippos Christou",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/UniStuttgart-IKR/MINDFul.jl"
+    },
+    {
+      "uuid": "181bd894-5b11-491a-bec3-9b1779d96000",
+      "repository": "https://github.com/beacon-biosignals/OndaBatches.jl.git",
+      "title": "OndaBatches.jl: Continuous, repeatable, and distributed batching",
+      "url": "https://pretalx.com/juliacon2023/talk/TWS3EJ/",
+      "date": "2023-07-28",
+      "author": "Dave Kleinschmidt",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/beacon-biosignals/OndaBatches.jl"
+    },
+    {
+      "uuid": "85d41934-b9cd-44e1-8730-56d86f15f3ec",
+      "repository": "https://github.com/bsc-quantic/Tenet.jl",
+      "title": "Tenet.jl: Composable Tensor Network Library",
+      "url": "https://pretalx.com/juliacon2023/talk/TC7TVY/",
+      "date": "2023-07-28",
+      "author": "Sergio S\u00e1nchez Ram\u00edrez",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/bsc-quantic/Tenet.jl"
+    },
+    {
+      "uuid": "51b3953f-5e5d-4a6b-bd62-c64b6fa1518a",
+      "repository": "https://github.com/caleb-allen/VimBindings.jl.git",
+      "title": "REPL Without a Pause: Bringing VimBindings.jl to the Julia REPL",
+      "url": "https://pretalx.com/juliacon2023/talk/BFQVMX/",
+      "date": "2023-07-28",
+      "author": "Caleb Allen",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/caleb-allen/VimBindings.jl"
+    },
+    {
+      "uuid": "57cf2c78-4fcb-4d27-9f1f-369b8b08b789",
+      "repository": "https://github.com/carlodev/SyntheticEddyMethod.jl.git",
+      "title": "SyntheticEddyMethod.jl for fluid dynamics",
+      "url": "https://pretalx.com/juliacon2023/talk/N7UQRU/",
+      "date": "2023-07-26",
+      "author": "Carlo Brunelli",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/carlodev/SyntheticEddyMethod.jl"
+    },
+    {
+      "uuid": "ebce4138-bfdf-4619-8560-1f9aac1a682b",
+      "repository": "https://github.com/cswaney/NetworkHawkesProcesses.jl.git",
+      "title": "NetworkHawkesProcesses.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/E8ESXU/",
+      "date": "2023-07-26",
+      "author": "Colin Swaney",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/cswaney/NetworkHawkesProcesses.jl"
+    },
+    {
+      "uuid": "e79ef3ae-79c8-4b97-b165-63f338db30c2",
+      "repository": "https://github.com/JuliaGraphs/GraphsOptim.jl.git",
+      "title": "Graph alignment problem within GraphsOptim.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/AUBPU7/",
+      "date": "2023-07-27",
+      "author": "Aurora Rossi",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/gdalle/GraphsOptim.jl"
+    },
+    {
+      "uuid": "bcf6de08-7633-46ab-86e2-ee57f9a67390",
+      "repository": "https://github.com/hyrodium/ElasticSurfaceEmbedding.jl.git",
+      "title": "Creating smooth surface models with ElasticSurfaceEmbedding.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/RBHAER/",
+      "date": "2023-07-28",
+      "author": "Yuto Horikawa",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/hyrodium/ElasticSurfaceEmbedding.jl"
+    },
+    {
+      "uuid": "1a1b1a28-7f47-4b26-86ef-080b8200110c",
+      "repository": "https://github.com/jondeuce/Ignite.jl.git",
+      "title": "Ignite.jl: A brighter way to train neural networks",
+      "url": "https://pretalx.com/juliacon2023/talk/B3GMAE/",
+      "date": "2023-07-26",
+      "author": "Jonathan Doucette",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/jondeuce/Ignite.jl"
+    },
+    {
+      "uuid": "271df9f8-4390-4196-9d4f-bdd0b67035b3",
+      "repository": "https://github.com/lucaferranti/FuzzyLogic.jl.git",
+      "title": "FuzzyLogic.jl: productive fuzzy inference in Julia",
+      "url": "https://pretalx.com/juliacon2023/talk/HMVG8Q/",
+      "date": "2023-07-26",
+      "author": "Luca Ferranti",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/lucaferranti/FuzzyLogic.jl"
+    },
+    {
+      "uuid": "9c3856af-3e7c-4d34-a6af-a406867b22e4",
+      "repository": "https://github.com/mkyl/QuasiStableColors.jl.git",
+      "title": "Analyzing Large Graphs with QuasiStableColors.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/9JL3JZ/",
+      "date": "2023-07-27",
+      "author": "Moe Kayali",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/mkyl/QuasiStableColors.jl"
+    },
+    {
+      "uuid": "97df7862-8962-462b-83f4-d1fea1a8c26c",
+      "repository": "https://github.com/narijauskas/PRONTO.jl.git",
+      "title": "PRONTO.jl: Trajectory Optimization in Function Space",
+      "url": "https://pretalx.com/juliacon2023/talk/QUFUFV/",
+      "date": "2023-07-27",
+      "author": "Mantas Naris and Jieqiu Shao",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/narijauskas/PRONTO.jl"
+    },
+    {
+      "uuid": "9efc7ea6-d529-4241-ab29-dcf68b94af7c",
+      "repository": "https://github.com/numericalEFT/GreenFunc.jl.git",
+      "title": "GreenFunc.jl: A Toolbox for Quantum Many-Body Problems.",
+      "url": "https://pretalx.com/juliacon2023/talk/EQ9BSG/",
+      "date": "2023-07-27",
+      "author": "Tao Wang and Xiansheng Cai",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/numericalEFT/GreenFunc.jl"
+    },
+    {
+      "uuid": "d7252348-293e-4f11-8d42-c8418dda4315",
+      "repository": "https://github.com/omlins/JustSayIt.jl.git",
+      "title": "Quick Assembly of Personalized Voice Assistants with JustSayIt",
+      "url": "https://pretalx.com/juliacon2023/talk/HC8HLQ/",
+      "date": "2023-07-26",
+      "author": "Samuel Omlin",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/omlins/JustSayIt.jl"
+    },
+    {
+      "uuid": "c1912aec-9d41-432b-84fe-e17fd97255be",
+      "repository": "https://github.com/oolong-dev/OpenTelemetry.jl.git",
+      "title": "OpenTelemetry.jl: Collecting Logs, Traces, and Metrics Together",
+      "url": "https://pretalx.com/juliacon2023/talk/JUSWPE/",
+      "date": "2023-07-28",
+      "author": "Jun Tian",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/oolong-dev/OpenTelemetry.jl"
+    },
+    {
+      "uuid": "a1dcf1a9-d6bc-402b-9c1f-3b91f24644e2",
+      "repository": "https://github.com/pitsianis/AdaptiveHierarchicalRegularBinning.jl",
+      "title": "AdaptiveHierarchicalRegularBinning",
+      "url": "https://pretalx.com/juliacon2023/talk/8B3QWF/",
+      "date": "2023-07-26",
+      "author": "Antonis Skourtis",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/pitsianis/AdaptiveHierarchicalRegularBinning.jl"
+    },
+    {
+      "uuid": "1b08a953-4be3-4667-9a23-3db579824955",
+      "repository": "https://github.com/plotly/Dash.jl.git",
+      "title": "Tips for writing and maintaining Dash.jl applications",
+      "url": "https://pretalx.com/juliacon2023/talk/YGJ9SL/",
+      "date": "2023-07-26",
+      "author": "Etienne T\u00e9treault-Pinard",
+      "kind": "JuliaCon usage talk",
+      "scope": "documented_usage_workflow",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/plotly/dash.jl"
+    },
+    {
+      "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+      "repository": "https://github.com/s-fuerst/Vahana.jl.git",
+      "title": "Vahana.jl - A framework for large-scale agent-based models",
+      "url": "https://pretalx.com/juliacon2023/talk/B9DG8U/",
+      "date": "2023-07-26",
+      "author": "Steffen F\u00fcrst",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/s-fuerst/Vahana.jl"
+    },
+    {
+      "uuid": "be1275fb-6550-422f-8b88-a5943ccecfb8",
+      "repository": "https://github.com/serenity4/SymbolicGA.jl.git",
+      "title": "Geometric Algebra at compile-time with SymbolicGA.jl",
+      "url": "https://pretalx.com/juliacon2023/talk/KPXNR7/",
+      "date": "2023-07-27",
+      "author": "C\u00e9dric Belmant",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/serenity4/SymbolicGA.jl"
+    },
+    {
+      "uuid": "6cdf8678-8cf1-421e-91a2-79adcb74f780",
+      "repository": "https://github.com/varnerlab/BSTModelKit.jl.git",
+      "title": "BSTModelKit.jl Building Biochemical Systems Theory Models",
+      "url": "https://pretalx.com/juliacon2023/talk/C7WNPJ/",
+      "date": "2023-07-27",
+      "author": "Jeffrey Varner",
+      "kind": "JuliaCon package presentation",
+      "scope": "package_presentation",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/varnerlab/BSTModelKit.jl"
+    },
+    {
+      "uuid": "9f306d03-dd66-4e92-980c-0d66fd852725",
+      "repository": "https://github.com/NittanyLion/ReplExit.jl.git",
+      "title": "[ANN] ReplExit.jl: type exit at the REPL, no parentheses needed",
+      "url": "https://discourse.julialang.org/t/ann-replexit-jl-type-exit-at-the-repl-no-parentheses-needed/139970",
+      "date": "2026-10-12",
+      "author": "Joris_Pinkse",
+      "kind": "Discourse announcement",
+      "scope": "first_post_package_announcement",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/NittanyLion/ReplExit.jl"
+    },
+    {
+      "uuid": "62ad503f-14a8-4749-be6f-41098d8db53a",
+      "repository": "https://github.com/SUTD-MDQS/QILaplace.jl.git",
+      "title": "QILaplace.jl: tensor-network Fourier/Laplace transforms (looking for packaging & docs feedback)",
+      "url": "https://discourse.julialang.org/t/qilaplace-jl-tensor-network-fourier-laplace-transforms-looking-for-packaging-docs-feedback/135335",
+      "date": "2026-01-30",
+      "author": "Gautameshwar",
+      "kind": "Discourse announcement",
+      "scope": "first_post_package_announcement",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/SUTD-MDQS/QILaplace.jl"
+    },
+    {
+      "uuid": "1bf50fc4-d6fd-47c1-85ec-4976c2b5cc58",
+      "repository": "https://github.com/ymiftah/AustralianElectricityMarkets.jl.git",
+      "title": "[ANN] AustralianElectricityMarkets.jl: Simulate the Australian electricity market",
+      "url": "https://discourse.julialang.org/t/ann-australianelectricitymarkets-jl-simulate-the-australian-electricity-market/135383",
+      "date": "2026-02-01",
+      "author": "captainoblivious",
+      "kind": "Discourse announcement",
+      "scope": "first_post_package_announcement",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/ymiftah/AustralianElectricityMarkets.jl"
+    },
+    {
+      "uuid": "bed98974-b02a-5e2f-9fe0-a103f5c450dd",
+      "repository": "https://github.com/Sienna-Platform/PowerNetworkMatrices.jl.git",
+      "title": "[ANN] PowerNetworkMatrices.jl A collection of methods to calculate network matrices commonly used in Power Systems modeling",
+      "url": "https://discourse.julialang.org/t/ann-powernetworkmatrices-jl-a-collection-of-methods-to-calculate-network-matrices-commonly-used-in-power-systems-modeling/96848",
+      "date": "2023-03-30",
+      "author": "jdlara-berkeley",
+      "kind": "Discourse announcement",
+      "scope": "first_post_package_announcement",
+      "observed_at": "2026-12-12T16:09:51.715358+00:00",
+      "observed_repository": "https://github.com/NREL-SIIP/PowerNetworkMatrices.jl"
+    }
+  ]
+}

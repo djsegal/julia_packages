@@ -1,0 +1,278 @@
+{
+  "catalog": "ed715ae260a1c21a636fe5c4aa864abf556ac08897bb6a5eb8c2382e4bf616c1",
+  "fresh_controls": [
+    {
+      "path": "/api/v1/search",
+      "query": "Build a 1D histogram with observation weights and nonuniform bin edges",
+      "top": [
+        "FHist",
+        "StatsBase"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "FHist",
+        "StatsBase"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Build a 1D histogram with observation weights and nonuniform bin edges",
+      "top": [
+        "FHist",
+        "StatsBase"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "FHist",
+        "StatsBase"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Read JSON Lines as Tables.jl",
+      "top": [
+        "JSONLines",
+        "JSONTables",
+        "DataExtractor",
+        "SeqQC",
+        "TrimF1"
+      ],
+      "indexed": 20,
+      "reviewed": [
+        "JSONLines",
+        "JSONTables"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Read JSON Lines as Tables.jl",
+      "top": [
+        "JSONLines",
+        "JSONTables"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "JSONLines",
+        "JSONTables"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Check host CPU SIMD features at runtime",
+      "top": [
+        "CpuId",
+        "HostCPUFeatures"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "CpuId",
+        "HostCPUFeatures"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Check host CPU SIMD features at runtime",
+      "top": [
+        "CpuId",
+        "HostCPUFeatures"
+      ],
+      "indexed": 2,
+      "reviewed": [
+        "CpuId",
+        "HostCPUFeatures"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Find the Smith normal form for an integer matrix with left and right transformation matrices",
+      "top": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ],
+      "indexed": 5,
+      "reviewed": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ]
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Find the Smith normal form for an integer matrix with left and right transformation matrices",
+      "top": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ],
+      "indexed": 5,
+      "reviewed": [
+        "MatInt",
+        "CStarSurfaces",
+        "NormalForms",
+        "Nemo",
+        "AbstractAlgebra"
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Fit a weighted 1D histogram with explicit bin edges on a GPU",
+      "top": [
+        "Batsrus",
+        "FHist",
+        "AShareCostDistributions",
+        "BroadLineRegions",
+        "HybridPlasmaPIC"
+      ],
+      "indexed": 5,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Fit a weighted 1D histogram with explicit bin edges on a GPU",
+      "top": [
+        "Batsrus",
+        "FHist",
+        "AShareCostDistributions",
+        "FHist",
+        "BroadLineRegions"
+      ],
+      "indexed": 5,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Read JSON Lines as Tables.jl without allocations",
+      "top": [
+        "Parquet2",
+        "ReactantServerClient",
+        "Arrow",
+        "BufferIO",
+        "MRITwixTools"
+      ],
+      "indexed": 17,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Read JSON Lines as Tables.jl without allocations",
+      "top": [
+        "Parquet2",
+        "ReactantServerClient",
+        "Arrow",
+        "BufferIO",
+        "Arrow"
+      ],
+      "indexed": 20,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Compare FHist and StatsBase for weighted histogram bin edges",
+      "top": [
+        "StatsBase",
+        "Cutaway"
+      ],
+      "indexed": 2,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Compare FHist and StatsBase for weighted histogram bin edges",
+      "top": [
+        "StatsBase",
+        "Cutaway"
+      ],
+      "indexed": 2,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/search",
+      "query": "Can I exactly reconstruct the original samples from histogram counts alone?",
+      "top": [],
+      "indexed": 0,
+      "reviewed": []
+    },
+    {
+      "path": "/api/v1/evidence",
+      "query": "Can I exactly reconstruct the original samples from histogram counts alone?",
+      "top": [],
+      "indexed": 0,
+      "reviewed": []
+    }
+  ],
+  "shallow": [],
+  "feeds": [
+    {
+      "path": "/changes",
+      "options": {},
+      "entries": 40,
+      "identifiers_sha256": "299ca9dff455aec77e58545f3b9c29dff1ffe89cf4e21225eaaa60b3c465cfcf"
+    },
+    {
+      "path": "/observations",
+      "options": {},
+      "entries": 100,
+      "identifiers_sha256": "e6a4123aad0cbf57fb5930e4222c70e84b76edf733858a0adf33883b4fd0e759"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "registry_addition"
+      },
+      "entries": 25,
+      "identifiers_sha256": "a47f6e209672a4e61a37f18e1ac365cd0f4f32e148c7a0aece53339c2b4aeb46"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "first_registration"
+      },
+      "entries": 2,
+      "identifiers_sha256": "08024d1886100227d2c199b99a55537b7a4872065cbfefa9fa55f230c36ecbf5"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "registry_yank"
+      },
+      "entries": 0,
+      "identifiers_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "mirror"
+      },
+      "entries": 25,
+      "identifiers_sha256": "e7110a7548f85efb4eabeaddb0b0847f4a21a632c5c6a9c400467453fbe83c0e"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "release"
+      },
+      "entries": 25,
+      "identifiers_sha256": "3ce6a2ae17780623cc0276f94e2709cbe2ad63b4883873ff1f224572cc08011a"
+    },
+    {
+      "path": "/observations",
+      "options": {
+        "kind": "runtime_observation"
+      },
+      "entries": 25,
+      "identifiers_sha256": "26c68b8953b02564ad171bf5c417fd8ed016521ca121b68fd86a489fc573af75"
+    }
+  ],
+  "comparison": {
+    "left": "FHist",
+    "right": "StatsBase"
+  },
+  "explicit_package_filter": "JSONLines"
+}

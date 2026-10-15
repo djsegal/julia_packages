@@ -1,0 +1,63 @@
+{
+  "catalog": "57853e7ae3b46fe477e02fb7493f6646a4ae9b339dd1a69985641bc811818acf",
+  "checks": [
+    {
+      "actual_blob": "431066a71301e7e21dd7574b510c2f3bc58ceea0",
+      "commit": "75fc1c59559b9af66933a0ecf1c87a860bf79b15",
+      "content_sha256": "339643a9e36bf0fa7df66c06da61f86c38f126ebc85e5285a8ad1b1733a76a7c",
+      "encoding_classifier": "text/plain; charset=utf-16le",
+      "expected_blob": "431066a71301e7e21dd7574b510c2f3bc58ceea0",
+      "invalid_utf8_offset": 0,
+      "name": "SAC",
+      "nul_count": 10,
+      "path": "README.md",
+      "previous_status": "UnicodeDecodeError",
+      "size": 22,
+      "utf16_bom": true,
+      "uuid": "17080c02-d5d4-474d-83e9-109cd4596677",
+      "current_scope_status": "UnicodeDecodeError",
+      "decoded_for_review": "# SAC.jl"
+    },
+    {
+      "actual_blob": "ae332979ac86baffe311ce57e2be1aaa1dcafd43",
+      "commit": "d1d2fe8ffffed9df655f685d958a79295d68a526",
+      "content_sha256": "d091abd2b9a09bed8b0527c946f0a4a8bc2a18cf3918f00f7a6b3199cbc914d5",
+      "early_markdown_heading_count": 6,
+      "expected_blob": "ae332979ac86baffe311ce57e2be1aaa1dcafd43",
+      "first_120_lines_bytes": 7728,
+      "line_count": 1463,
+      "longest_line_bytes": 1256,
+      "name": "FFNOInversion",
+      "path": "FFNOInversion.jl/README.md",
+      "previous_status": "exact_coordinates_unverified",
+      "size": 111405,
+      "uuid": "5f657311-4af4-4e09-9b93-d21004ee51b8",
+      "current_scope_status": "exact_coordinates_unverified",
+      "heading_titles": [
+        "# FFNOInversion.jl",
+        "## Contents",
+        "## What one evaluation does",
+        "## Status",
+        "## Run contract: two inputs, two outputs",
+        "### Initial atmosphere (HDF5)"
+      ]
+    },
+    {
+      "actual_blob": "2a28d88cdff50d4a9eb282a55fd842aed2ca4009",
+      "commit": "73a7cdb488a2c732665fcb87280d94a191a0f660",
+      "content_sha256": "19a2afc1a4ecb45d304c93e326f9c3580f3fda347dd0cde8674ca3fbb4cb830b",
+      "encoding_classifier": "text/plain; charset=utf-16le",
+      "expected_blob": "2a28d88cdff50d4a9eb282a55fd842aed2ca4009",
+      "invalid_utf8_offset": 0,
+      "name": "DQN",
+      "nul_count": 10,
+      "path": "README.md",
+      "previous_status": "UnicodeDecodeError",
+      "size": 22,
+      "utf16_bom": true,
+      "uuid": "7f74fec5-260e-497f-a584-a002915ddfd3",
+      "current_scope_status": "UnicodeDecodeError",
+      "decoded_for_review": "# DQN.jl"
+    }
+  ]
+}
