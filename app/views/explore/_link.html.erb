@@ -1,0 +1,5 @@
+<% if respond_to?(:ui_link) %>
+  <%= ui_link(label, path) %>
+<% else %>
+  <%= link_to label, path, class: "inline-flex min-h-11 max-w-full items-center rounded-md px-2 font-semibold wrap-anywhere text-indigo-700 underline decoration-indigo-300 underline-offset-4 hover:bg-indigo-50 hover:decoration-current active:bg-indigo-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-indigo-300 dark:hover:bg-indigo-950 dark:active:bg-indigo-900 dark:focus-visible:outline-indigo-400" %>
+<% end %>

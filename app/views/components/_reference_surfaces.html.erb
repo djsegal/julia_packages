@@ -1,0 +1,165 @@
+<section id="catalog" aria-labelledby="catalog-title" class="space-y-6 rounded-lg bg-white p-6 shadow-xs ring-1 ring-gray-950/5 lg:p-10 dark:bg-gray-900 dark:ring-white/10">
+  <div class="flex flex-wrap items-start justify-between gap-6">
+    <div>
+      <h2 id="catalog-title" class="text-xl/8 font-semibold">Package catalog</h2>
+      <p class="mt-1 text-sm/6 text-gray-500 dark:text-gray-400">Search registered packages and browse by topic.</p>
+    </div>
+    <%= ui_dropdown "Filters", [["Registered", "#catalog"], ["Namespace", "#namespace"], ["No matching results", "#empty-results"]] %>
+  </div>
+  <div data-ui-current-group>
+    <%= ui_tabs [["All packages", "#catalog"], ["Releases", "#releases"], ["Namespaces", "#namespace"]], label: "Catalog views", current: "#catalog" %>
+  </div>
+  <ul class="divide-y divide-gray-950/5 rounded-xl shadow-xs ring-1 ring-gray-950/5 dark:divide-white/10 dark:ring-white/10">
+    <%= ui_list_row "Example", "#package", badge: ["Registered", :success], description: "A small package for illustrating Julia’s package workflow.", detail: "v0.5.5" %>
+    <%= ui_list_row "CSV", "#package", badge: ["Registered", :success], description: "Read and write delimited files in Julia.", detail: "v0.10.15" %>
+    <%= ui_list_row "DataFrames", "#package", badge: ["Registered", :success], description: "Work with tabular data and grouped operations.", detail: "v1.8.1" %>
+    <%= ui_list_row "Tables", "#package", badge: ["Registered", :success], description: "Common interfaces for column- and row-oriented data.", detail: "v1.12.1" %>
+  </ul>
+  <div data-ui-current-group>
+    <%= ui_pagination [[1, "#catalog"], [2, "#catalog-title"], [3, "#namespace"], [nil, nil], [8, "#releases"]], current: 1, following: "#catalog-title" %>
+  </div>
+</section>
+<section id="empty-results" aria-label="Empty search" class="rounded-lg bg-white p-6 shadow-xs ring-1 ring-gray-950/5 lg:p-10 dark:bg-gray-900 dark:ring-white/10">
+  <%= ui_empty_state "No packages found", description: "Clear your filters to search all packages.", action: ["Clear filters", "#catalog"] %>
+</section>
+<section id="loading-results" aria-labelledby="loading-title" class="rounded-lg bg-white p-6 shadow-xs ring-1 ring-gray-950/5 lg:p-10 dark:bg-gray-900 dark:ring-white/10">
+  <h2 id="loading-title" class="text-xl/8 font-semibold">Loading results</h2>
+  <div aria-busy="true">
+    <p role="status" class="sr-only">Loading packages</p>
+    <div aria-hidden="true" class="mt-4 divide-y divide-gray-950/5 dark:divide-white/10">
+      <% 2.times do %>
+        <div class="space-y-2 py-5 motion-safe:animate-pulse">
+          <div class="h-4 w-32 max-w-full rounded-md bg-gray-200 dark:bg-white/10"></div>
+          <div class="h-3 w-56 max-w-full rounded-md bg-gray-100 dark:bg-white/5"></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<section id="package" aria-labelledby="package-title" class="p-6 lg:px-8 lg:py-12">
+  <div class="grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)] xl:grid-cols-[12rem_minmax(0,1fr)_10rem]">
+    <nav aria-label="Package sections" data-ui-current-group class="space-y-0.5 lg:border-r lg:border-gray-950/5 lg:pr-4 dark:lg:border-white/10">
+      <h3 class="mb-1 px-2 text-sm/6 font-semibold">Documentation</h3>
+      <%= ui_nav_item "Overview", "#package", current: true %>
+      <%= ui_nav_item "Install", "#install" %>
+      <%= ui_nav_item "Versions", "#releases" %>
+      <%= ui_nav_item "Namespace", "#namespace" %>
+    </nav>
+    <div class="max-w-3xl space-y-8">
+      <header>
+        <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-3 text-sm/6 text-gray-500 dark:text-gray-400">
+          <%= ui_link "Packages", "#catalog" %> <span aria-hidden="true">/</span> <span aria-current="page">Example</span>
+        </nav>
+        <p class="text-sm/6 font-semibold text-indigo-700 dark:text-indigo-400">Package overview</p>
+        <h2 id="package-title" class="mt-2 text-3xl/9 font-semibold tracking-tight">Example.jl</h2>
+        <p class="mt-4 text-base/7 text-gray-600 dark:text-gray-400">Example illustrates how to install and import a package in Julia. Use it to try the package manager before adding dependencies to a project.</p>
+      </header>
+      <div id="install" class="space-y-4 border-t border-gray-950/5 pt-6 dark:border-white/10">
+        <h3 class="text-2xl/8 font-semibold">Install</h3>
+        <p class="text-base/7 text-gray-600 dark:text-gray-400">Add the package from the Julia prompt, then import it in your project. The following commands use the General registry.</p>
+        <div class="overflow-hidden rounded-xl bg-gray-900 text-gray-100 shadow-sm ring-1 ring-white/10 dark:bg-gray-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2">
+            <span class="font-mono text-xs/5 text-gray-300">Julia REPL</span>
+            <%= ui_button "Copy command", variant: :outline, hidden: true, data: { copy_command: "ui-install-code" },
+              class: "text-white! border-white/15! hover:bg-white/10! [&:focus-visible]:outline-indigo-300!" %>
+          </div>
+          <pre class="overflow-x-auto p-4 text-sm/6"><code id="ui-install-code"><span class="text-indigo-300">import</span> Pkg
+Pkg.add(<span class="text-green-300">"Example"</span>)
+<span class="text-indigo-300">using</span> Example</code></pre>
+        </div>
+      </div>
+      <aside id="registry-note" aria-labelledby="registry-note-title" class="rounded-lg bg-indigo-50 p-4 ring-1 ring-indigo-950/5 dark:bg-indigo-500/10 dark:ring-indigo-300/15">
+        <h3 id="registry-note-title" class="text-sm/6 font-semibold text-indigo-900 dark:text-indigo-200">Use a project environment</h3>
+        <p class="mt-1 text-sm/6 text-indigo-800 dark:text-indigo-200">Activate a project directory before installing dependencies that belong to a specific application.</p>
+      </aside>
+      <div id="package-metadata" class="space-y-4 border-t border-gray-950/5 pt-6 dark:border-white/10">
+        <h3 class="text-2xl/8 font-semibold">Registry metadata</h3>
+        <%= ui_description_list [["Registration", ui_badge("General", tone: :success)], ["Latest release", "0.5.5"], ["Namespace", ui_link("JuliaLang", "#namespace")]] %>
+      </div>
+    </div>
+    <nav aria-label="On this page" class="hidden space-y-0.5 self-start pl-2 xl:block">
+      <h3 class="mb-1 px-2 text-sm/6 font-semibold">On this page</h3>
+      <%= ui_nav_item "Install", "#install", current: "location" %>
+      <%= ui_nav_item "Registry note", "#registry-note" %>
+      <%= ui_nav_item "Metadata", "#package-metadata" %>
+    </nav>
+  </div>
+</section>
+
+<section id="releases" aria-labelledby="release-title" class="px-0 py-6 lg:py-8">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-10">
+    <header class="self-start px-4 py-8 lg:pl-0 lg:pr-8 lg:border-r lg:border-gray-950/10 dark:lg:border-white/10">
+      <p class="text-sm/6 font-semibold text-indigo-700 dark:text-indigo-300">General registry</p>
+      <h2 id="release-title" class="mt-4 text-4xl/10 font-semibold">Release feed</h2>
+      <p class="mt-5 max-w-sm text-base/7 text-gray-700 dark:text-gray-300">Follow version changes and see what each release means for an existing Julia project.</p>
+      <div class="mt-8 border-t border-gray-950/10 pt-6 dark:border-white/10">
+        <h3 class="text-sm/6 font-semibold">About this feed</h3>
+        <p class="mt-2 text-sm/6 text-gray-600 dark:text-gray-400">General records published versions and their source trees. The newest release appears first.</p>
+        <p class="mt-3 text-sm/6 text-gray-600 dark:text-gray-400">Open a package to find registry metadata and instructions for installing it in a project.</p>
+        <div class="mt-6"><%= ui_button "Browse packages", href: "#catalog" %></div>
+      </div>
+    </header>
+    <div class="min-w-0 rounded-xl bg-white px-6 pt-6 ring-1 ring-gray-950/5 lg:px-8 lg:pt-8 dark:bg-gray-900 dark:ring-white/10">
+      <h3 class="text-xl/8 font-semibold">Latest versions</h3>
+      <ol class="mt-4 divide-y divide-gray-950/10 border-t border-gray-950/10 dark:divide-white/10 dark:border-white/10">
+        <% [["2026-12-13", "Dec 13, 2026", "Example 0.5.5", "The installation guide now walks through importing Example in a fresh environment. The existing public interface stays available.", true],
+             ["2026-12-06", "Dec 6, 2026", "Example 0.5.4", "A patch release updates the usage examples and adds a short explanation of working with package environments.", false],
+             ["2026-11-29", "Nov 29, 2026", "Example 0.5.3", "New package authors can use a smaller starter example that runs from the Julia prompt.", false]].each do |iso, date, title, note, latest| %>
+          <li class="grid gap-x-4 py-10 lg:grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)]">
+            <time datetime="<%= iso %>" class="relative font-mono text-sm/7 text-gray-500 lg:pl-5 lg:whitespace-nowrap lg:before:absolute lg:before:left-0 lg:before:top-3.5 lg:before:h-px lg:before:w-3 lg:before:bg-gray-300 dark:text-gray-400 dark:lg:before:bg-gray-700"><%= date %></time>
+            <article>
+              <div class="mt-2 flex flex-wrap items-center gap-3 lg:mt-0">
+                <h4 class="text-2xl/8 font-semibold"><%= title %></h4>
+                <%= ui_badge "Latest", tone: :info if latest %>
+              </div>
+              <p class="mt-2 text-base/7 text-gray-700 dark:text-gray-300"><%= note %></p>
+              <% if latest %>
+                <figure class="mt-5 overflow-hidden rounded-lg bg-gray-50 text-gray-800 ring-1 ring-gray-950/10 dark:bg-gray-950 dark:text-gray-200 dark:ring-white/10">
+                  <figcaption class="border-b border-gray-950/5 px-4 py-2 font-mono text-xs/5 text-gray-600 dark:border-white/10 dark:text-gray-400">Updated usage example</figcaption>
+                  <pre class="overflow-x-auto px-4 py-3 text-sm/6"><code><span class="text-indigo-700 dark:text-indigo-300">using</span> Example
+Example.domath(7)</code></pre>
+                </figure>
+              <% end %>
+              <div class="mt-4">
+                <%= ui_button href: "#package", variant: :plain, class: "text-indigo-700! dark:text-indigo-300!" do %>
+                  Package details
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-4 shrink-0"><path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <% end %>
+              </div>
+            </article>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="namespace" aria-labelledby="namespace-title" class="p-6 lg:px-10 lg:py-12">
+  <div class="mx-auto max-w-5xl">
+    <div class="grid items-center gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-x-16">
+      <header>
+        <p class="text-sm/6 font-semibold text-indigo-700 dark:text-indigo-400">Organization on GitHub</p>
+        <h2 id="namespace-title" class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">JuliaLang</h2>
+        <p class="mt-6 max-w-xl text-lg/8 text-gray-600 dark:text-gray-300">The JuliaLang organization hosts the Julia language and the package infrastructure that supports its ecosystem.</p>
+        <p class="mt-4 max-w-xl text-base/7 text-gray-600 dark:text-gray-400">General records public package versions. Pkg uses those registry records to resolve and install compatible dependencies.</p>
+        <div class="mt-6"><%= ui_button "Browse Julia packages", href: "#catalog", variant: :outline %></div>
+      </header>
+      <div class="grid aspect-square place-items-center rounded-2xl bg-linear-to-br from-indigo-50 to-white ring-1 ring-indigo-950/10 dark:from-indigo-950 dark:to-gray-900 dark:ring-indigo-300/10" aria-hidden="true">
+        <%= image_tag "/julia.svg", alt: "", class: "w-3/5 dark:hidden" %>
+        <%= image_tag "/julia-dark.svg", alt: "", class: "hidden w-3/5 dark:block" %>
+      </div>
+    </div>
+    <div class="mt-12 border-t border-gray-950/10 pt-10 dark:border-white/10">
+      <h3 class="text-2xl/8 font-semibold tracking-tight">Projects</h3>
+      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:[&>li:first-child]:col-span-3">
+        <% project_row = "h-full min-h-28 rounded-xl bg-gray-50 ring-1 ring-gray-950/10 hover:bg-gray-100! active:bg-gray-200! [&_[data-slot=title]]:text-base/7 [&_[data-slot=description]]:text-sm/6 [&_[data-slot=description]]:whitespace-normal! [&_[data-slot=description]]:text-gray-600 [&_svg]:text-indigo-800 dark:bg-white/5 dark:ring-white/10 dark:hover:bg-white/10! dark:active:bg-white/15! dark:[&_[data-slot=description]]:text-gray-300 dark:[&_svg]:text-indigo-300" %>
+        <%= ui_list_row "Julia", "#catalog", description: "The language runtime, standard library, and contributor documentation. Its releases determine which Julia versions package authors can target.",
+              badge: ["Language", :info], class: class_names(project_row, "[&_[data-slot=description]]:max-w-2xl bg-indigo-50! hover:bg-indigo-100! active:bg-indigo-200! dark:bg-indigo-950/25! dark:hover:bg-indigo-950/50! dark:active:bg-indigo-900/50!") %>
+        <%= ui_list_row "Example", "#package", description: "A small example of the Julia package workflow.", class: project_row %>
+        <%= ui_list_row "General", "#catalog", description: "The default registry for finding and verifying Julia package releases.", class: project_row %>
+        <%= ui_list_row "Pkg", "#releases", description: "The package manager for Julia projects and reproducible environments.", class: project_row %>
+      </ul>
+    </div>
+  </div>
+</section>

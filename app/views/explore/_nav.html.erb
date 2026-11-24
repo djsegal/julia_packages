@@ -1,0 +1,13 @@
+<nav aria-label="Explore navigation" class="mb-6 flex flex-wrap gap-x-3">
+  <%= render "explore/link", label: "JuliaPackages", path: root_path %>
+  <% if current_page?(explore_path) %>
+    <span aria-current="page" class="inline-flex min-h-11 items-center px-2 font-semibold">Explore</span>
+  <% else %>
+    <%= render "explore/link", label: "Explore", path: explore_path %>
+  <% end %>
+  <% if current_page?(explore_weekly_path) %>
+    <span aria-current="page" class="inline-flex min-h-11 items-center px-2 font-semibold">What's new</span>
+  <% else %>
+    <%= render "explore/link", label: "What's new", path: explore_weekly_path %>
+  <% end %>
+</nav>

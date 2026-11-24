@@ -1,0 +1,225 @@
+{
+  "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+  "origin": "http://127.0.0.1:3778",
+  "http_status": 200,
+  "shallow_subject_search": [
+    {
+      "name": "SPDX",
+      "match_reason": "Reviewed subject",
+      "category": null,
+      "url": "/p/spdx"
+    },
+    {
+      "name": "LicenseCheck",
+      "match_reason": "Reviewed subject",
+      "category": null,
+      "url": "/p/licensecheck"
+    }
+  ],
+  "preview_subject_search": [
+    {
+      "name": "LicenseCheck",
+      "match_reason": null,
+      "category": "Developer tools",
+      "url": "/p/licensecheck"
+    },
+    {
+      "name": "SPDX",
+      "match_reason": null,
+      "category": "Data and I/O",
+      "url": "/p/spdx"
+    }
+  ],
+  "verified_citations": [
+    {
+      "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "7.8.1",
+      "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8",
+      "blob": "042b178c4b1deb6bbb25d9c8e11b125946a2cbdc",
+      "path": "docs/src/imex/IMEXBDF.md",
+      "first_line": 7,
+      "last_line": 7,
+      "source": null,
+      "url": "/evidence/93c4ebac9e5a0190135f30cd80fe3c23b0e5fbaf05758014c502de4200370f0c",
+      "sha256": "976ca47eabb8e60b7c56f060034ebff5a8f65c3d9d061211dd287569cac8d386"
+    },
+    {
+      "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "6.8.1",
+      "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d",
+      "blob": "c11a3334db013dc70e1cd28ac418f90a4cdd986e",
+      "path": "README.md",
+      "first_line": 17,
+      "last_line": 28,
+      "source": null,
+      "url": "/evidence/49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d",
+      "sha256": "c075693c45be1a0123c599f73483cb8b864a36295026b36168e77f9a6de8fee2"
+    },
+    {
+      "uuid": "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "5.14.0",
+      "tree": "ab9bcdb8c717daf7b831637ce4803a64c5033d2a",
+      "blob": "8458b4d6747884530309e97d12bb80f1ec94e90e",
+      "path": "docs/src/index.md",
+      "first_line": 17,
+      "last_line": 30,
+      "source": null,
+      "url": "/evidence/4356034012dc82810ba4b58c182cd726a356524278ccc5acec857e71a9b0cecc",
+      "sha256": "a36f501d7d817e840a745d1379118cf39a05ff7a53b6c9337f77ac62bb3721c4"
+    },
+    {
+      "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.1",
+      "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+      "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+      "path": "docs/src/dev/how_it_works.md",
+      "first_line": 3,
+      "last_line": 5,
+      "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L3-L5",
+      "url": "/evidence/7c35df6c5f83894758aa03ab86566d1d0ff6347c9dea2a3165b655628289dc4b",
+      "sha256": "c4424c6bb5b1448da3d668f338fe6652fceb664c35474e29a4ec011a6c4a2d02"
+    },
+    {
+      "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.12.2",
+      "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+      "blob": "21e594ee3ee4efe80c1a9c06def242668b912a3f",
+      "path": "README.md",
+      "first_line": 9,
+      "last_line": 9,
+      "source": null,
+      "url": "/evidence/96bdf24e0e7385b21578740cb32b058749570cc35c6f10600f38655034123f1c",
+      "sha256": "d9432f296970843496ffebd59216ef299772cd9fe129e986f878995a37dc356b"
+    },
+    {
+      "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "2.26.0",
+      "tree": "ccbf06a08573200853b1bd06203d8ccce8449578",
+      "blob": "c1e3afd1fabf184545ec14b97c4e931a37d0e3f7",
+      "path": "docs/src/index.md",
+      "first_line": 54,
+      "last_line": 60,
+      "source": "https://github.com/JuliaDiff/SparseDiffTools.jl/blob/19825453093c3fa6e8c54d838e7dd67be538d4e1/docs/src/index.md#L54-L60",
+      "url": "/evidence/ad73f9e9e330008ffdc6a3b05a4610bbdf3d3778c941abb56438dd5bd2034580",
+      "sha256": "ae0a76bc4ee5b1dd19910a59491ed5ab9b6736754934419d7b138e14942d6e72"
+    },
+    {
+      "uuid": "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.3.3",
+      "tree": "f6cfedf983ef3de01310d34c1c0a267e658c0da3",
+      "blob": "85d7f8175841fbad57d2a1c973b09679f797002e",
+      "path": "README.md",
+      "first_line": 3,
+      "last_line": 3,
+      "source": null,
+      "url": "/evidence/303b67cf95bd7f1fb8efa5d7efcbdbdcca6c42124e0cd7de2f4b76c98cc66178",
+      "sha256": "2185fa19e55942fbbb5b8355fac525265285b0caed983974cb4f6d7e3af55971"
+    },
+    {
+      "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.2.37",
+      "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+      "blob": "bc7ea1096ca096ea3c7cbe6bf1e3754187cf35dd",
+      "path": "src/write.jl",
+      "first_line": 891,
+      "last_line": 899,
+      "source": null,
+      "url": "/evidence/b974c7ddfce68f68b6ffcbc581880a10a7a0b96c952f0c042f740d28c72ef638",
+      "sha256": "e084ca519924ee9707839cfa0500e18149107ed583f0e49609745a35f1f71d9f"
+    },
+    {
+      "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.8.6",
+      "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+      "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+      "path": "src/writer.jl",
+      "first_line": 453,
+      "last_line": 458,
+      "source": null,
+      "url": "/evidence/6e1b322a3d99d095594c8177bc92bd063ddb8c8b755c5eed67410fc2ee8542dc",
+      "sha256": "a69cacb21770a302335ce7045f8de10d02b6c58b4028f107826b4d4ae95123d3"
+    },
+    {
+      "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.1",
+      "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+      "blob": "f14a6a7b8bed90a2a56e79c12b65ba846d83428e",
+      "path": "src/jacobian.jl",
+      "first_line": 6,
+      "last_line": 16,
+      "source": null,
+      "url": "/evidence/4c26332116ff7c447d846ca70dffee28c2ae82c906b3a880ebff802f6e5680f6",
+      "sha256": "bdc0bd7828173b116e3825a68c75ba759344595c9177e195d059c366233af531"
+    }
+  ],
+  "comparison_explanations": {
+    "ForwardDiff": {
+      "text": "In ForwardDiff 1.5.1, the Dual type is a key component of forward-mode automatic differentiation.",
+      "citation": {
+        "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "1.5.1",
+        "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+        "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+        "path": "docs/src/dev/how_it_works.md",
+        "first_line": 3,
+        "last_line": 5,
+        "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L3-L5",
+        "url": "/evidence/7c35df6c5f83894758aa03ab86566d1d0ff6347c9dea2a3165b655628289dc4b",
+        "sha256": "c4424c6bb5b1448da3d668f338fe6652fceb664c35474e29a4ec011a6c4a2d02",
+        "reviewed_on": "2026-12-11",
+        "name": "ForwardDiff"
+      }
+    },
+    "Zygote": {
+      "text": "In Zygote 0.7.22, reverse mode left-multiplies the Jacobian, and pullbacks are vector–Jacobian products.",
+      "citation": {
+        "uuid": "e88e6eb3-aa80-5325-afca-941959d7151f",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.7.22",
+        "tree": "7e3bb117aa08ce173ed3b09b399e17bc4f8b9701",
+        "blob": "65e3620944f8f9216e4652c3c6192900a3c43665",
+        "path": "docs/src/adjoints.md",
+        "first_line": 73,
+        "last_line": 73,
+        "source": "https://github.com/FluxML/Zygote.jl/blob/1a62168ba21a58fb2d566754d31c0a81c500327d/docs/src/adjoints.md#L73-L73",
+        "url": "/evidence/a761958d386ba46d2faf0731e1bdbd31679c66a576c74cc2773c4f386fb2f8ef",
+        "sha256": "1871ad5b5133828a827e8f76959debf90c90dd858f605849c411c15fd5f1955c",
+        "reviewed_on": "2026-12-11",
+        "name": "Zygote"
+      }
+    },
+    "Enzyme": {
+      "text": "In Enzyme 0.13.221, automatic differentiation applies to statically analyzable LLVM code.",
+      "citation": {
+        "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9",
+        "registry": "23338594-aafe-5451-b93e-139f81909106",
+        "version": "0.13.221",
+        "tree": "1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+        "blob": "4f84bf5e13713361fc9b8d55f83e80ed51d1732f",
+        "path": "docs/src/index.md",
+        "first_line": 12,
+        "last_line": 12,
+        "source": "https://github.com/EnzymeAD/Enzyme.jl/blob/7ba3c1e5df97681e2a8339bfef04a32d4d6feef7/docs/src/index.md#L12-L12",
+        "url": "/evidence/c8c1cf49625dca8434bd6e951a4ccd1e1c5b745832e48a1ac1d46d4d54f057e5",
+        "sha256": "eac2852395a36c7f5f0196b84ed31ee7235148521cc98d5c821c5b46f87b4b47",
+        "reviewed_on": "2026-12-11",
+        "name": "Enzyme"
+      }
+    }
+  },
+  "unsupported_comparison": {
+    "ForwardDiff": null,
+    "Zygote": null
+  }
+}

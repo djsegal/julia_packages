@@ -1,0 +1,23 @@
+{
+  "origin": "http://127.0.0.1:3796",
+  "live_benchmark_app": "8f7af9302182e9cbd79b57fe11c653d6bcc4e0fc",
+  "catalog": "8ce16c9300b3f012fd1b8a1cc40d199f6cc1934a33ed84d34a076033d87e48da",
+  "checks": [
+    {
+      "engine": "webkit",
+      "width": 320,
+      "colorScheme": "dark",
+      "query": "parallel HDF5",
+      "packagePath": "/p/hdf5",
+      "locator": "/evidence/86b7c4ac557eb9101e92622a47315fa22f11f071eb0174fc6fffc2e0269dc59f"
+    },
+    {
+      "engine": "chrome",
+      "width": 1440,
+      "colorScheme": "light",
+      "query": "linear mixed models",
+      "packagePath": "/p/mixedmodels",
+      "locator": "/evidence/7675475eeca4459e5bcc019ce96e6183fca8207732fe008b7737b506a98c022a"
+    }
+  ]
+}

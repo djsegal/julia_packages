@@ -1,0 +1,47 @@
+{
+  "stiff-ode": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Start at home",
+        "ms": 71111,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 30000ms exceeded."
+      },
+      {
+        "label": "Submit the task phrase “stiff ODE”",
+        "ms": 5749,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.fill: Timeout 4500ms exceeded."
+      },
+      {
+        "label": "Recover with known package query “OrdinaryDiffEq”",
+        "ms": 11113,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.fill: Timeout 4500ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 30000ms exceeded."
+      },
+      {
+        "label": "Open a solver package from the results",
+        "ms": 15633,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.click: Timeout 8000ms exceeded."
+      },
+      {
+        "label": "Recover by opening the OrdinaryDiffEq package page",
+        "ms": 47114,
+        "clicks": 0,
+        "path": "/",
+        "error": "page.goto: Timeout 45000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 30000ms exceeded."
+      }
+    ],
+    "outcome": "Blocked before the package page.",
+    "ms": 150720
+  }
+}

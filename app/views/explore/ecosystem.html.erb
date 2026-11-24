@@ -1,0 +1,33 @@
+<% content_for :page_title, @owner_name %>
+<main class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-8">
+  <header class="border-b border-panel-boundary pb-6">
+    <%= render "nav" %>
+    <h1 class="text-3xl font-semibold break-words"><%= @owner_name %></h1>
+    <p class="mt-2 text-gray-700 dark:text-gray-300"><%= @owner %> · <%= pluralize(@member_count, "catalog package") %></p>
+  </header>
+  <div class="grid gap-4 lg:grid-cols-3">
+    <%= render "signals", title: "Most requested members", rows: @ecosystem[:rankings][0], packages: @packages %>
+    <%= render "signals", title: "Most depended on by members", rows: @ecosystem[:rankings][1], packages: @packages %>
+    <%= render "signals", title: "Recent repository pushes", rows: @ecosystem[:activity], packages: @packages, date_label: "Repository push" %>
+  </div>
+  <section aria-labelledby="ecosystem-clusters">
+    <h2 id="ecosystem-clusters" class="text-xl font-semibold">Shared dependencies</h2>
+    <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">A core dependency is declared directly by more than half of the members. The list shows up to 20 shared dependencies.</p>
+    <% if @ecosystem[:clusters].empty? %>
+      <p class="mt-3">No direct dependency is shared by two or more members.</p>
+    <% end %>
+    <%= render "tiles", rows: @ecosystem[:clusters].filter_map { |row|
+      package = @packages[row[:id]]
+      [package.name, pkg_path(package), [("Core" if row[:core]), "Declared by #{row[:count]} of #{@member_count} members"].compact.join(" · ")] if package
+    } %>
+  </section>
+  <section aria-labelledby="ecosystem-members">
+    <h2 id="ecosystem-members" class="text-xl font-semibold">Members</h2>
+    <ul role="list" class="mt-3 grid gap-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+      <% @members.each do |package| %>
+        <li class="min-w-0"><%= ui_link(package.name, pkg_path(package)) %></li>
+      <% end %>
+    </ul>
+  </section>
+  <%= render "provenance" %>
+</main>

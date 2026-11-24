@@ -1,0 +1,148 @@
+{
+  "stiff-ode": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Start at home",
+        "ms": 4452,
+        "clicks": 0,
+        "path": "/"
+      },
+      {
+        "label": "Submit the task phrase “stiff ODE”",
+        "ms": 12086,
+        "clicks": 0,
+        "path": "/",
+        "error": "page.waitForURL: Timeout 12000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      },
+      {
+        "label": "Recover with known package query “OrdinaryDiffEq”",
+        "ms": 13593,
+        "clicks": 0,
+        "path": "/packages?search=OrdinaryDiffEq",
+        "error": "page.waitForURL: Timeout 12000ms exceeded."
+      },
+      {
+        "label": "Open a solver package from the results",
+        "ms": 4508,
+        "clicks": 0,
+        "path": "/packages?search=OrdinaryDiffEq",
+        "error": "locator.click: Timeout 4500ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      }
+    ],
+    "outcome": "Blocked before the package page.",
+    "ms": 34639
+  },
+  "compare": {
+    "clicks": 1,
+    "steps": [
+      {
+        "label": "Start at home",
+        "ms": 6571,
+        "clicks": 0,
+        "path": "/"
+      },
+      {
+        "label": "Open Compare from the site navigation",
+        "ms": 93,
+        "clicks": 1,
+        "path": "/compare"
+      },
+      {
+        "label": "Enter ForwardDiff and Zygote",
+        "ms": 4504,
+        "clicks": 0,
+        "path": "/compare",
+        "error": "locator.fill: Timeout 4500ms exceeded."
+      },
+      {
+        "label": "Submit the comparison",
+        "ms": 4511,
+        "clicks": 0,
+        "path": "/compare",
+        "error": "locator.click: Timeout 4500ms exceeded."
+      }
+    ],
+    "outcome": "Comparison did not reach both packages.",
+    "ms": 15679
+  },
+  "julia-1-13": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Open ForwardDiff, the package under evaluation",
+        "ms": 67354,
+        "clicks": 0,
+        "path": "/p/forwarddiff",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      },
+      {
+        "label": "Find observed Julia 1.13 build and load evidence",
+        "ms": 6733,
+        "clicks": 0,
+        "path": "/p/forwarddiff",
+        "error": "locator.scrollIntoViewIfNeeded: Timeout 4500ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      }
+    ],
+    "outcome": "No visible Julia 1.13 build verdict found on the package page.",
+    "ms": 74087
+  },
+  "physics": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Start at home",
+        "ms": 54304,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      },
+      {
+        "label": "Choose Physics in the subject navigation",
+        "ms": 6887,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.click: Timeout 4500ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      }
+    ],
+    "outcome": "Physics link was unavailable.",
+    "ms": 61191
+  },
+  "uuid": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Start at home",
+        "ms": 46833,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      },
+      {
+        "label": "Submit DifferentialEquations UUID 0c46a032-eb83-5123-abaf-570d42b7fbaa",
+        "ms": 6713,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.fill: Timeout 4500ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      },
+      {
+        "label": "Open DifferentialEquations from the UUID results",
+        "ms": 7485,
+        "clicks": 0,
+        "path": "/",
+        "error": "locator.click: Timeout 4500ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 15000ms exceeded."
+      }
+    ],
+    "outcome": "Global search did not reach a package.",
+    "ms": 61031
+  }
+}

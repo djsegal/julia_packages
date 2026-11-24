@@ -106,5 +106,39 @@ class LegacyPackageAliasTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/p/#{canonical.slug}?section=tests"
     get "/api/v1/packages/old-publisher"
     assert_equal canonical.uuid, response.parsed_body.fetch("uuid")
+
+    former_url = "https://github.com/publisher/FormerName.jl"
+    former = Package.create!(name: canonical.name, slug: "old-publisher-name", user: canonical.user,
+      github_url: former_url)
+    unrelated = Package.create!(name: canonical.name, slug: "other-publisher-name", user: canonical.user,
+      github_url: other.repository_url)
+    canonical.update!(repository_url: other.repository_url)
+    redirect_claim = claim.merge(slug: former.slug, legacy_repository: former_url,
+      canonical_repository: canonical.repository_url)
+    historical = claim.fetch(:historical_registration)
+    Tempfile.create do |file|
+      bad_redirect = { from: former_url, to: "https://github.com/unrelated/Project.jl" }
+      file.write(redirect_claim.merge(historical_registration: historical.merge(publisher_redirect: bad_redirect)).to_json)
+      file.flush
+      assert_raises(ArgumentError) { LegacyPackageAliases.apply(file.path) }
+      assert_nil former.reload.canonical_package_id
+
+      file.rewind
+      file.truncate(0)
+      redirect = { from: former_url, to: other.repository_url }
+      file.puts redirect_claim.merge(historical_registration: historical.merge(publisher_redirect: redirect)).to_json
+      file.puts claim.merge(slug: unrelated.slug,
+        canonical_repository: "https://github.com/unrelated/Project.jl").to_json
+      file.flush
+      assert_raises(ArgumentError) { LegacyPackageAliases.apply(file.path, slugs: [former.slug, "unreviewed"]) }
+      assert_nil former.reload.canonical_package_id
+      assert_difference "Package.count", -1 do
+        2.times { LegacyPackageAliases.apply(file.path, slugs: [former.slug]) }
+      end
+    end
+    assert_nil unrelated.reload.canonical_package_id
+    get "/p/old-publisher-name"
+    assert_redirected_to "/p/#{canonical.slug}"
+    assert_equal "Publisher's own description", other.reload.description
   end
 end

@@ -1,0 +1,25 @@
+<% content_for :page_title, "Julia package ecosystems" %>
+<main class="mx-auto max-w-6xl space-y-5 px-4 py-8 sm:px-8">
+  <header>
+    <%= render "nav" %>
+    <h1 class="text-3xl font-semibold">Julia package ecosystems</h1>
+    <p class="mt-2 text-gray-700 dark:text-gray-300">Repository owners with at least five catalog packages.</p>
+  </header>
+  <%= form_with url: explore_ecosystems_path, method: :get, local: true, class: "flex flex-wrap items-end gap-3" do |form| %>
+    <div>
+      <%= form.label :owner, "Repository owner", class: "block text-sm font-medium" %>
+      <%= form.search_field :owner, value: @query, class: "mt-1 min-h-11 rounded-lg border border-panel-boundary bg-white px-3 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:bg-gray-900" %>
+    </div>
+    <%= form.submit "Search", class: "min-h-11 cursor-pointer rounded-lg bg-indigo-700 px-4 font-semibold text-white hover:bg-indigo-800 active:bg-indigo-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:active:bg-indigo-700" %>
+  <% end %>
+  <p class="text-sm text-gray-700 dark:text-gray-300"><%= pluralize(@pagy.count, "matching owner") %></p>
+  <%= render "ecosystems", owners: @owners %>
+  <nav aria-label="Ecosystem pages" class="flex flex-wrap gap-3">
+    <% if @pagy.prev %>
+      <%= render "link", label: "Previous", path: explore_ecosystems_path(owner: @query.presence, page: @pagy.prev) %>
+    <% end %>
+    <% if @pagy.next %>
+      <%= render "link", label: "Next", path: explore_ecosystems_path(owner: @query.presence, page: @pagy.next) %>
+    <% end %>
+  </nav>
+</main>

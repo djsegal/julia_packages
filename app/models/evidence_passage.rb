@@ -210,6 +210,9 @@ class EvidencePassage < ApplicationRecord
     "log_heatmap_colorbar" => [/\bheatmap\b/i, /\b(?:log(?:arithmic|10)?|colorscale)\b/i, /\bcolor\s*bar\b/i],
     "time_limited_objective" => [/\b(?:time[- ]limit|timeout)\b/i, /\b(?:incumbent|primal|best feasible)\b/i, /\b(?:objective|bound)\b/i, /\bbound\b/i],
     "manual_cross_references" => [/\b(?:manual|docs|documentation|documenter)\b/i, /\bdocstrings?\b/i, /(?:\blinks?\b|\bcross[- ]reference\w*\b|@ref\b)/i],
+    "bayesian_inference_frameworks" => [
+      /\A(?:bayesian inference(?: (?:with|in) julia)?|bayesian probabilistic programming(?: in julia)?|(?:fit|infer|estimate) (?:a |the )?bayesian posterior(?: in julia)?)[.?!]?\z/i
+    ],
     "reversible_conditioning" => [/\b(?:probabilistic|DynamicPPL|Turing)\b/i, /\b(?:condition\w*|fix)\b/i, /\b(?:undo|decondition|unfix|reverse|remove)\b/i],
     "buffer_local_gzip_csv" => [/\b(?:gzip\w*|gz)\b/i, /\bcsv\b/i, /\b(?:comment\w*)\b/i, /\b(?:memory|buffer_in_memory)\b/i,
                                 /\A(?!.*\b(?:url|https?|stream\w*)\b)/i],
@@ -258,6 +261,7 @@ class EvidencePassage < ApplicationRecord
   COORDINATE_FIELDS = %w[uuid registry tree blob kind path first_line last_line].freeze
   REVIEWED_TASK_IDS = %w[1377y 1377z 1377za 1377zb 1377zc 1377zd 1377ze 1377zf 1377zh 1377zi 1377zj 1377zl 1377zo 1377zv 1377zzd 1377zzk 1377zzm 1377zzn 1377zzo 1377zzp 1377zzq 1377zzr 1377zzs 1377zzt].flat_map { |lane| Rails.root.join("docs/evidence", lane, "task-passages.jsonl").readlines }
     .concat(Rails.root.join("docs/evidence/1377zzw/workflow-passages.jsonl").readlines)
+    .concat(Rails.root.join("docs/evidence/owner-bayesian-inference/task-passages.jsonl").readlines)
     .each_with_object(Hash.new { |hash, task| hash[task] = [] }) do |line, by_task|
       row = JSON.parse(line)
       next unless row.key?("task")
@@ -458,6 +462,8 @@ class EvidencePassage < ApplicationRecord
   end
 
   def self.source_commit_match_sql(package, passage)
+    readme_path = "coalesce(#{package}.catalog_metadata #>> '{readme,path}', " \
+      "concat_ws('/', NULLIF(#{package}.catalog_metadata->>'subdir', ''), 'README.md'))"
     <<~SQL.squish
       #{passage}.locator->>'source_scope' = 'verified_publisher_commit'
       AND NOT #{package}.registered AND NOT #{package}.fixture_excluded AND #{package}.canonical_package_id IS NULL
@@ -472,7 +478,7 @@ class EvidencePassage < ApplicationRecord
              WHEN starts_with(#{passage}.locator->>'repository', 'https://codeberg.org/')
              THEN '/src/commit/' ELSE '/blob/' END || (#{passage}.locator->>'commit') || '/' ||
         CASE WHEN #{passage}.locator->>'review_scope' = 'package_readme' THEN
-          concat_ws('/', NULLIF(#{package}.catalog_metadata->>'subdir', ''), 'README.md')
+          #{readme_path}
         ELSE 'README.md' END
       AND (#{passage}.locator->>'review_scope' IS DISTINCT FROM 'package_readme' OR (
         #{package}.name = #{passage}.locator->>'name'
@@ -495,7 +501,8 @@ class EvidencePassage < ApplicationRecord
         AND #{package}.catalog_metadata #>> '{forge,isPrivate}' = 'false'
         AND #{package}.catalog_metadata #>> '{forge,url}' = #{passage}.locator->>'repository'
         AND #{package}.catalog_metadata #>> '{readme,revision}' = #{passage}.locator->>'commit'
-        AND #{passage}.locator->>'path' = concat_ws('/', NULLIF(#{package}.catalog_metadata->>'subdir', ''), 'README.md')
+        AND #{passage}.locator->>'path' = concat_ws('/', NULLIF(#{package}.catalog_metadata->>'subdir', ''),
+                                                  regexp_replace(#{readme_path}, '^.*/', ''))
         AND (NOT starts_with(#{passage}.locator->>'repository', 'https://codeberg.org/') OR (
           #{package}.catalog_metadata #>> '{readme,tree}' = #{passage}.tree
           AND #{package}.catalog_metadata #>> '{project_declarations,revision}' = #{passage}.locator->>'commit'
@@ -527,12 +534,15 @@ class EvidencePassage < ApplicationRecord
   end
 
   PUBLISHER_README_SEARCHABLE = "locator->>'searchable' = 'true'".freeze
+  PUNCTUATED_EXCERPTS = "(strpos(excerpt, '@') > 0 OR strpos(excerpt, '!') > 0)".freeze
 
   scope :attributable, -> {
     where(<<~SQL.squish)
       NOT EXISTS (
         SELECT 1 FROM packages AS owner
         WHERE owner.uuid = evidence_passages.package_uuid
+          AND (owner.catalog_metadata ? 'release_identity_conflicts'
+            OR (owner.catalog_metadata #> '{readme_source_conflict,release_project_conflict}') IS NOT NULL)
           AND #{Package.release_identity_conflict_sql("owner", "evidence_passages.locator->>'registry'",
                                                       "evidence_passages.locator->>'version'", "evidence_passages.tree::text")}
       )
@@ -562,6 +572,33 @@ class EvidencePassage < ApplicationRecord
           AND registration->'versions'->(evidence_passages.locator->>'version')->>'yanked' IS DISTINCT FROM 'true'
         )
       SQL
+  end
+
+  def self.current_coverage
+    connection.select_all(<<~SQL).to_a
+      WITH stored AS MATERIALIZED (
+        SELECT package_uuid, tree, locator->>'registry' AS registry, locator->>'version' AS version,
+               count(*) AS passages
+        FROM evidence_passages
+        GROUP BY 1, 2, 3, 4
+      ), measured AS (
+        SELECT release.package_id, sum(coalesce(stored.passages, 0)) AS passages
+        FROM current_evidence_releases AS release
+        LEFT JOIN stored USING (package_uuid, registry, version, tree)
+        GROUP BY release.package_id
+      ), cohorts AS (
+        SELECT measured.*, CASE
+          WHEN packages.catalog_metadata ? 'stdlib' THEN 'stdlib'
+          WHEN right(packages.name, 4) = '_jll' THEN 'jll'
+          WHEN nullif(packages.catalog_metadata->>'subdir', '') IS NOT NULL THEN 'monorepo'
+          ELSE 'ordinary' END AS cohort
+        FROM measured JOIN packages ON packages.id = measured.package_id
+        WHERE packages.canonical_package_id IS NULL AND NOT packages.fixture_excluded
+      )
+      SELECT cohort, count(*) AS eligible_uuids, count(*) FILTER (WHERE passages > 0) AS covered_uuids,
+             sum(passages)::bigint AS passages
+      FROM cohorts GROUP BY cohort ORDER BY cohort
+    SQL
   end
 
   def self.search(query, version: nil, packages: Package.all, distinct_packages: false, package_uuids: nil, runtime: nil,
@@ -734,11 +771,46 @@ class EvidencePassage < ApplicationRecord
     from(best, :evidence_passages).select(:id, :package_uuid).order(Arel.sql("priority, score DESC, id"))
   end
 
-  def self.search_publisher_readmes(query, packages, uuids)
+  def self.short_topic?(query)
+    query.match?(/\A[\p{L}\p{N}]+(?: +[\p{L}\p{N}]+){1,2}\z/) && !TASK_VERB.match?(query)
+  end
+
+  def self.shorter_topics(query, packages)
+    words = query.split
+    return [] unless words.length == 3 && short_topic?(query.downcase)
+
+    words.each_cons(2).map { |pair| pair.join(" ") }.uniq.select do |phrase|
+      terms = "phraseto_tsquery('english', #{connection.quote(phrase)})"
+      release_topic_passages(packages, terms).exists?
+    end
+  end
+
+  def self.release_topic_passages(packages, terms)
+    release_scope(packages.except(:order), nil)
+      .where("to_tsvector('english', excerpt) @@ #{terms}")
+      .where(kind: %w[paragraph example heading])
+      .where("locator->>'path' ~ '(^docs/|^README)' AND locator->>'review_scope' IS DISTINCT FROM 'task'")
+  end
+
+  def self.release_phrase_candidates(query, packages)
+    terms = "phraseto_tsquery('english', #{connection.quote(query)})"
+    score = "ts_rank_cd(to_tsvector('english', excerpt), #{terms}, 32)"
+    requests = "GREATEST(COALESCE(#{PackageDiscovery::DOWNLOADS}, 0), 0)"
+    current = release_topic_passages(packages, terms)
+      .joins("INNER JOIN packages ON packages.id = current_evidence_releases.package_id")
+    best = current.select(Arel.sql("DISTINCT ON (evidence_passages.package_uuid) evidence_passages.id, " \
+                                   "evidence_passages.package_uuid, #{score} AS phrase_score, " \
+                                   "(1 + log(1 + #{requests})) * #{score} AS weighted_score"))
+      .order(Arel.sql("evidence_passages.package_uuid, phrase_score DESC, evidence_passages.id"))
+    from(best, :evidence_passages).order(Arel.sql("weighted_score DESC, package_uuid"))
+  end
+
+  def self.search_publisher_readmes(query, packages, uuids = nil, distinct_packages: false, exact_phrase: false)
     normalized = query.downcase
     return none if QUALIFIED_SYMBOL.match?(normalized) || normalized.match?(/[!`@]/)
 
-    terms = "plainto_tsquery('english', #{connection.quote(normalized)})"
+    parser = exact_phrase ? "phraseto_tsquery" : "plainto_tsquery"
+    terms = "#{parser}('english', #{connection.quote(normalized)})"
     vector = "to_tsvector('english', excerpt)"
     prose = "#{vector} @@ #{terms}"
     if normalized.match?(/\A[\p{L}][\p{L}\p{N}]*(?:_[\p{L}\p{N}]+)+\z/)
@@ -746,15 +818,23 @@ class EvidencePassage < ApplicationRecord
       prose = "(#{literal} OR #{prose})"
       priority = "(#{literal}) DESC, "
     end
-    publisher_readmes(packages.except(:select, :order, :limit, :offset))
-      .where(evidence_passages: { package_uuid: uuids })
+    rows = publisher_readmes(packages.except(:select, :order, :limit, :offset))
       .where("#{PUBLISHER_README_SEARCHABLE} AND #{prose}")
-      .order(Arel.sql("#{priority}ts_rank_cd(#{vector}, #{terms}, 32) DESC, evidence_passages.id"))
+    rows = rows.where(evidence_passages: { package_uuid: uuids }) if uuids
+    score = "ts_rank_cd(#{vector}, #{terms}, 32)"
+    return rows.order(Arel.sql("#{priority}#{score} DESC, evidence_passages.id")) unless distinct_packages
+
+    best = rows.select(Arel.sql("DISTINCT ON (evidence_passages.package_uuid) evidence_passages.id, " \
+                                "evidence_passages.package_uuid, evidence_passages.locator, #{score} AS score"))
+      .order(Arel.sql("evidence_passages.package_uuid, score DESC, evidence_passages.id"))
+    from(best, :evidence_passages).select(:id, :package_uuid, :locator).order(Arel.sql("score DESC, id"))
   end
 
   def self.literal_match(symbol)
     pattern = "(^|[^[:alnum:]_!])#{Regexp.escape(symbol)}($|[^[:alnum:]_!])"
-    "lower(excerpt) ~ #{connection.quote(pattern)}"
+    # A literal substring is cheaper to reject before checking the Julia word boundaries.
+    literal = "(strpos(lower(excerpt), #{connection.quote(symbol)}) > 0 AND lower(excerpt) ~ #{connection.quote(pattern)})"
+    symbol.match?(/[@!]/) ? "(#{PUNCTUATED_EXCERPTS} AND #{literal})" : literal
   end
 
   def self.for_results(packages)
@@ -876,9 +956,9 @@ class EvidencePassage < ApplicationRecord
       locator["review_scope"] == "package_readme" &&
       %r{\Ahttps://codeberg\.org/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\z}.match?(repository) &&
       !repository.split("/").last.in?(%w[. ..]) && git_oid_pattern(locator).match?(commit) &&
-      path == "README.md" && first.is_a?(Integer) && first.positive? && last.is_a?(Integer) && last >= first
+      /\Areadme\.md\z/i.match?(path) && first.is_a?(Integer) && first.positive? && last.is_a?(Integer) && last >= first
 
-    source == "#{repository}/src/commit/#{commit}/README.md#L#{first}-L#{last}"
+    source == "#{repository}/src/commit/#{commit}/#{path}#L#{first}-L#{last}"
   end
 
   def public_source

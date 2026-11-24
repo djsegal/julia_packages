@@ -1,0 +1,15 @@
+<nav aria-label="Pagination" class="flex items-center justify-between gap-2">
+  <%= ui_button "Previous", href: previous || "#", disabled: previous.nil?, variant: :plain %>
+  <div class="hidden items-baseline gap-2 sm:flex">
+    <% pages.each do |number, href| %>
+      <% if href %>
+        <%= ui_button number, href: href, variant: (number == current ? :outline : :plain),
+          aria: { label: "Page #{number}", current: ("page" if number == current) }.compact,
+          class: "min-w-9 tabular-nums aria-[current=page]:border-indigo-600 aria-[current=page]:text-indigo-700 dark:aria-[current=page]:border-indigo-400 dark:aria-[current=page]:text-indigo-300" %>
+      <% else %>
+        <span class="w-9 text-center text-sm/6 text-gray-500 dark:text-gray-400">…</span>
+      <% end %>
+    <% end %>
+  </div>
+  <%= ui_button "Next", href: following || "#", disabled: following.nil?, variant: :plain %>
+</nav>

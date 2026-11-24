@@ -1,0 +1,49 @@
+                                                                           QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.99..1.00 rows=1 width=32) (actual rows=1.00 loops=1)
+   Buffers: shared hit=26 read=4
+   InitPlan minmax_1
+     ->  Limit  (cost=0.29..0.99 rows=1 width=32) (actual rows=1.00 loops=1)
+           Buffers: shared hit=26 read=4
+           ->  Index Scan Backward using index_packages_on_download_window_end on packages  (cost=0.29..31026.95 rows=43761 width=32) (actual rows=1.00 loops=1)
+                 Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+                 Index Searches: 1
+                 Buffers: shared hit=26 read=4
+   ->  Result  (cost=0.99..1.00 rows=1 width=32) (actual rows=1.00 loops=1)
+         Replaces: MinMaxAggregate
+         Buffers: shared hit=26 read=4
+ Planning:
+   Buffers: shared hit=450 read=73
+ Planning Time: 235.806 ms
+ Execution Time: 9.089 ms
+(16 rows)
+
+                                                                 QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..4.36 rows=1 width=32) (actual rows=1.00 loops=1)
+   Buffers: shared hit=3 read=5
+   ->  Index Scan using index_packages_on_trending_window_rank on packages  (cost=0.28..888.71 rows=218 width=32) (actual rows=1.00 loops=1)
+         Index Cond: (((catalog_metadata -> 'downloads'::text) ->> 'end'::text) = '2026-12-12'::text)
+         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+         Index Searches: 1
+         Buffers: shared hit=3 read=5
+ Planning:
+   Buffers: shared hit=2
+ Planning Time: 0.247 ms
+ Execution Time: 8.900 ms
+(11 rows)
+
+                                                                                             QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..128.62 rows=31 width=1299) (actual rows=31.00 loops=1)
+   Buffers: shared hit=109 read=87
+   ->  Index Scan using index_packages_on_trending_window_rank on packages  (cost=0.28..302.49 rows=73 width=1299) (actual rows=31.00 loops=1)
+         Index Cond: ((((catalog_metadata -> 'downloads'::text) ->> 'end'::text) = '2026-12-12'::text) AND ((((catalog_metadata #> '{downloads,trend}'::text[]) ->> 'increase'::text))::bigint > 0))
+         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+         Index Searches: 1
+         Buffers: shared hit=109 read=87
+ Planning:
+   Buffers: shared hit=77 read=8
+ Planning Time: 26.563 ms
+ Execution Time: 155.450 ms
+(11 rows)

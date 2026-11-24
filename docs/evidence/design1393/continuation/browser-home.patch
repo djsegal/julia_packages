@@ -1,0 +1,20 @@
+--- package_search_browser.cjs
++++ package_search_browser.cjs
+@@ -43 +43,2 @@
+-    const navbar = page.locator("#search");
++    assert.equal(await page.locator('input[data-package-search]:visible').count(), 1);
++    const navbar = page.locator("#landing-search");
+@@ -47 +48 @@
+-    assert.equal(await page.evaluate(() => document.activeElement.id), "search");
++    assert.equal(await page.evaluate(() => document.activeElement.id), "landing-search");
+@@ -50 +51 @@
+-    await page.locator("#landing-search").focus();
++    await page.getByRole("link", { name: "Jump", exact: true }).focus();
+@@ -52,2 +53,2 @@
+-    assert.equal(await page.evaluate(() => document.activeElement.id), "search");
+-    await page.locator("#landing-search").focus();
++    assert.equal(await page.evaluate(() => document.activeElement.id), "landing-search");
++    await page.getByRole("link", { name: "Jump", exact: true }).focus();
+@@ -55 +56 @@
+-    assert.equal(await page.evaluate(() => document.activeElement.id), "search");
++    assert.equal(await page.evaluate(() => document.activeElement.id), "landing-search");

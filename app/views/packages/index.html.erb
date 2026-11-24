@@ -14,58 +14,61 @@
     <main class="cs-index-main" <%= 'x-data onscroll="loadNextPage()"'.html_safe if package_query.blank? %>
       data-search-results="<%= package_query.present? %>" data-turbolinks="<%= package_query.blank? %>">
 
-      <%= render partial: 'layouts/index_tabs', locals: { cur_path: :packages_path, cur_id: nil } %>
+      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
+        <%= render partial: 'layouts/index_tabs', locals: { cur_path: :packages_path, cur_id: nil } %>
 
-      <%
-        is_search = params[:search].present? || params[:s].present?
-        is_dependency = params[:depender].present? || params[:dependee].present?
+        <%
+          is_search = params[:search].present? || params[:s].present?
+          is_dependency = params[:depender].present? || params[:dependee].present?
 
-        cur_header = "All"
-        ( cur_header = "Matching" ) if is_search
-        ( cur_header = "Dependency" ) if is_dependency
+          cur_header = "All"
+          ( cur_header = "Matching" ) if is_search
+          ( cur_header = "Dependency" ) if is_dependency
 
-        local_dict = {
-          is_unscoped: !is_search && !is_dependency,
-          search_recovery: is_search,
-          package_header: cur_header,
-          heading: :h1,
-        }
-      %>
+          local_dict = {
+            is_unscoped: !is_search && !is_dependency,
+            search_recovery: is_search,
+            package_header: cur_header,
+            heading: :h1,
+          }
+        %>
 
-      <% if @runtime_manual_match %>
-        <div class="mx-auto max-w-7xl px-4 py-3 text-gray-700 sm:px-6 md:px-8">
-          <%= link_to @runtime_manual_match.fetch("symbol"), evidence_index_path(**evidence_filter_params, search: package_query),
-                      class: "font-medium text-indigo-700 underline" %>
-          · Official Julia <%= @runtime_manual_match.fetch("julia_version") %> manual
+        <% if @runtime_manual_match %>
+          <div class="catalog-panel">
+            <%= link_to @runtime_manual_match.fetch("symbol"), evidence_index_path(**evidence_filter_params, search: package_query),
+                        class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>
+            · Official Julia <%= @runtime_manual_match.fetch("julia_version") %> manual
+          </div>
+        <% end %>
+        <% if @search_comparison %>
+          <p class="catalog-panel text-sm">
+            <%= link_to @search_comparison.fetch(:title), @search_comparison.fetch(:url), class: "font-medium underline" %>
+          </p>
+        <% end %>
+        <%= render partial: 'layouts/index_list', locals: local_dict %>
+        <% if @legacy_matches.present? %>
+          <p class="catalog-panel text-sm">
+            <%= link_to "Julia 0.x registry record for #{@legacy_matches.first.fetch('name')}",
+                        package_history_path(@legacy_matches.first.fetch("name")), class: "text-indigo-700 dark:text-indigo-300 underline" %>
+          </p>
+        <% end %>
+        <% if is_search %>
+          <div class="catalog-panel flex flex-wrap gap-x-4 text-sm">
+            <% if @discovery_search %>
+              <%= link_to "Search package text and evidence", packages_path(package_navigation_params.merge("depth" => "deep")),
+                class: "inline-flex min-h-11 items-center text-indigo-700 dark:text-indigo-300 underline" %>
+            <% end %>
+            <%= link_to "Search pinned release evidence", evidence_index_path(**evidence_filter_params, search: package_query),
+              class: "inline-flex min-h-11 items-center text-indigo-700 dark:text-indigo-300 underline" %>
+          </div>
+        <% end %>
+
+        <div id="div_next_link">
+          <%= render partial: 'layouts/next_link', locals: { remote: !is_search } %>
         </div>
-      <% end %>
-      <% if @search_comparison %>
-        <p class="mx-auto max-w-7xl px-4 py-3 text-sm sm:px-6 md:px-8">
-          <%= link_to @search_comparison.fetch(:title), @search_comparison.fetch(:url), class: "font-medium underline" %>
-        </p>
-      <% end %>
-      <%= render partial: 'layouts/index_list', locals: local_dict %>
-      <% if @legacy_matches.present? %>
-        <p class="mx-auto max-w-7xl px-4 pb-4 text-sm sm:px-6 md:px-8">
-          <%= link_to "Julia 0.x registry record for #{@legacy_matches.first.fetch('name')}",
-                      package_history_path(@legacy_matches.first.fetch("name")), class: "text-indigo-700 underline" %>
-        </p>
-      <% end %>
-      <% if is_search %>
-        <div class="mx-auto flex max-w-7xl flex-wrap gap-x-4 px-4 pb-4 text-sm sm:px-6 md:px-8">
-          <% if @discovery_search %>
-            <%= link_to "Search package text and evidence", packages_path(package_navigation_params.merge("depth" => "deep")),
-              class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
-          <% end %>
-          <%= link_to "Search pinned release evidence", evidence_index_path(**evidence_filter_params, search: package_query),
-            class: "inline-flex min-h-11 items-center text-indigo-700 underline" %>
-        </div>
-      <% end %>
-
-      <div id="div_next_link">
-        <%= render partial: 'layouts/next_link', locals: { remote: !is_search } %>
       </div>
 
+      <%= render "layouts/catalog_footer", in_list: true %>
     </main>
 
   </div>

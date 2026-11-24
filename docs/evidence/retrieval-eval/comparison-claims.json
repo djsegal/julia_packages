@@ -1,0 +1,59 @@
+[
+  {
+    "task": "Automatic differentiation",
+    "citation": {
+      "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "1.5.1",
+      "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+      "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+      "path": "docs/src/dev/how_it_works.md",
+      "first_line": 3,
+      "last_line": 5,
+      "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L3-L5",
+      "url": "/evidence/7c35df6c5f83894758aa03ab86566d1d0ff6347c9dea2a3165b655628289dc4b",
+      "sha256": "c4424c6bb5b1448da3d668f338fe6652fceb664c35474e29a4ec011a6c4a2d02",
+      "reviewed_on": "2026-12-11",
+      "name": "ForwardDiff"
+    },
+    "statement": "the Dual type is a key component of forward-mode automatic differentiation."
+  },
+  {
+    "task": "Automatic differentiation",
+    "citation": {
+      "uuid": "e88e6eb3-aa80-5325-afca-941959d7151f",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.7.22",
+      "tree": "7e3bb117aa08ce173ed3b09b399e17bc4f8b9701",
+      "blob": "65e3620944f8f9216e4652c3c6192900a3c43665",
+      "path": "docs/src/adjoints.md",
+      "first_line": 73,
+      "last_line": 73,
+      "source": "https://github.com/FluxML/Zygote.jl/blob/1a62168ba21a58fb2d566754d31c0a81c500327d/docs/src/adjoints.md#L73-L73",
+      "url": "/evidence/a761958d386ba46d2faf0731e1bdbd31679c66a576c74cc2773c4f386fb2f8ef",
+      "sha256": "1871ad5b5133828a827e8f76959debf90c90dd858f605849c411c15fd5f1955c",
+      "reviewed_on": "2026-12-11",
+      "name": "Zygote"
+    },
+    "statement": "reverse mode left-multiplies the Jacobian, and pullbacks are vector–Jacobian products."
+  },
+  {
+    "task": "Automatic differentiation",
+    "citation": {
+      "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "version": "0.13.221",
+      "tree": "1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+      "blob": "4f84bf5e13713361fc9b8d55f83e80ed51d1732f",
+      "path": "docs/src/index.md",
+      "first_line": 12,
+      "last_line": 12,
+      "source": "https://github.com/EnzymeAD/Enzyme.jl/blob/7ba3c1e5df97681e2a8339bfef04a32d4d6feef7/docs/src/index.md#L12-L12",
+      "url": "/evidence/c8c1cf49625dca8434bd6e951a4ccd1e1c5b745832e48a1ac1d46d4d54f057e5",
+      "sha256": "eac2852395a36c7f5f0196b84ed31ee7235148521cc98d5c821c5b46f87b4b47",
+      "reviewed_on": "2026-12-11",
+      "name": "Enzyme"
+    },
+    "statement": "automatic differentiation applies to statically analyzable LLVM code."
+  }
+]

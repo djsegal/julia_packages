@@ -1,5 +1,8 @@
 <% if @pagy.next %>
-  <%= link_to "Next page", url_for(request.query_parameters.merge(page: @pagy.next)),
+  <%= link_to url_for(request.query_parameters.merge(page: @pagy.next)),
       id: "next_link", data: { remote: local_assigns.fetch(:remote, true) }, rel: "next",
-      class: "block min-h-11 px-4 py-3 text-center text-sm font-semibold text-indigo-700" %>
+      class: "catalog-next mx-auto flex min-h-11 w-fit items-center gap-2 rounded-md px-4 py-3 text-sm font-semibold text-indigo-700 hover:bg-indigo-50 dark:text-indigo-300 dark:hover:bg-indigo-900/40" do %>
+    <span class="catalog-next-label">Next page</span>
+    <span class="catalog-next-status" role="status">Loading more packages…</span>
+  <% end %>
 <% end %>

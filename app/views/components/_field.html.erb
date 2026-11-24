@@ -1,0 +1,20 @@
+<% field_id = options.fetch(:id) { sanitize_to_id(name) } %>
+<% options = ui_attributes(UiHelper::FIELD, options) %>
+<% aria = options.fetch(:aria, {}).dup
+   aria[:invalid] = true if error %>
+<% descriptions = [aria[:describedby], ("#{field_id}-hint" if hint), ("#{field_id}-error" if error)].compact %>
+<% aria[:describedby] = descriptions.join(" ") if descriptions.any? %>
+<div class="space-y-2">
+  <%= label_tag field_id, label, class: local_assigns[:label_class] || "block text-base/6 font-medium text-gray-950 sm:text-sm/6 dark:text-white" %>
+  <% attributes = options.merge(id: field_id, aria: aria) %>
+  <% if local_assigns[:select] %>
+    <div class="grid grid-cols-1">
+      <%= control.call(attributes.merge(class: class_names(attributes[:class], "col-start-1 row-start-1 appearance-none pe-10 sm:pe-8 forced-colors:appearance-auto"))) %>
+      <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="pointer-events-none col-start-1 row-start-1 me-3 size-4 self-center justify-self-end text-gray-500 dark:text-gray-400 forced-colors:hidden"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  <% else %>
+    <%= control.call(attributes) %>
+  <% end %>
+  <% if hint %><p id="<%= field_id %>-hint" class="text-sm/6 text-gray-500 dark:text-gray-400"><%= hint %></p><% end %>
+  <% if error %><p id="<%= field_id %>-error" class="text-sm/6 text-red-600 dark:text-red-400"><%= error %></p><% end %>
+</div>

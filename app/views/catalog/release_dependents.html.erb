@@ -1,16 +1,16 @@
 <% content_for :page_title, "#{@package.name} #{@version} dependents" %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav aria-label="Release navigation" class="mb-5 flex flex-wrap gap-4 text-sm">
-    <%= link_to "Back to release", package_release_path(@release_params), class: "text-indigo-700 underline" %>
-    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 underline" %>
+    <%= link_to "Back to release", package_release_path(@release_params), class: "text-indigo-700 dark:text-indigo-300 underline" %>
+    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <%= link_to "Dependent JSON", api_release_dependents_path(@release_params.merge(request.query_parameters.symbolize_keys.slice(:symbol, :after, :snapshot))),
-                class: "text-indigo-700 underline" %>
+                class: "text-indigo-700 dark:text-indigo-300 underline" %>
   </nav>
-  <h1 class="text-3xl font-semibold text-gray-900"><%= @package.name %> <%= @version %> dependents</h1>
-  <p class="mt-2 text-sm text-gray-700"><%= @registration.dig("registry", "name") %> registry · Git tree
+  <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100"><%= @package.name %> <%= @version %> dependents</h1>
+  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= @registration.dig("registry", "name") %> registry · Git tree
     <code class="break-all"><%= @tree %></code>
   </p>
-  <p class="mt-3 text-gray-700">One non-yanked release per package in this registry. The selected version falls within its recorded dependency bounds.</p>
+  <p class="mt-3 text-gray-700 dark:text-gray-300">One non-yanked release per package in this registry. The selected version falls within its recorded dependency bounds.</p>
 
   <%= form_with url: release_dependents_path(@release_params.except(:tree)), method: :get, local: true,
                 class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
@@ -18,35 +18,35 @@
     <div class="w-full min-w-0 sm:w-96">
       <%= form.label :symbol, "Qualified symbol (optional)", class: "block text-sm font-medium" %>
       <%= form.text_field :symbol, value: @symbol, placeholder: "#{@package.name}.method", maxlength: 200,
-                          class: "w-full rounded-md border border-panel-boundary bg-white px-3 py-2" %>
+                          class: "w-full rounded-md border border-panel-boundary bg-white dark:bg-gray-900 px-3 py-2" %>
     </div>
     <%= form.submit "Find dependents", class: "rounded-md bg-indigo-600 px-4 py-2 text-white" %>
   <% end %>
 
   <section aria-labelledby="dependent-results">
-    <h2 id="dependent-results" class="text-xl font-semibold text-gray-900"><%= @symbol ? "Recorded static uses" : "Recorded dependency declarations" %></h2>
+    <h2 id="dependent-results" class="text-xl font-semibold text-gray-900 dark:text-gray-100"><%= @symbol ? "Recorded static uses" : "Recorded dependency declarations" %></h2>
     <% if @page[:rows].empty? %>
-      <p class="mt-3 text-gray-700"><%= @symbol ? "No indexed static uses matched this symbol and release context." : "No recorded dependency bounds matched this release context." %></p>
+      <p class="mt-3 text-gray-700 dark:text-gray-300"><%= @symbol ? "No indexed static uses matched this symbol and release context." : "No recorded dependency bounds matched this release context." %></p>
     <% else %>
       <% if @symbol %>
         <% assertions = @page[:rows].sum { |row| Array(row[:selected_assertions]).size } %>
         <% if assertions.positive? %>
           <% uses = @page[:rows].sum { |row| row[:static_uses].size } %>
-          <p class="mt-2 text-sm font-medium text-gray-900"><%= pluralize(uses, "static use") %> · <%= pluralize(assertions, "verified selected assertion") %> on this page</p>
+          <p class="mt-2 text-sm font-medium text-gray-900 dark:text-gray-100"><%= pluralize(uses, "static use") %> · <%= pluralize(assertions, "verified selected assertion") %> on this page</p>
         <% end %>
-        <p class="mt-2 text-gray-700">These excerpts show code in the named downstream tree. The registry bounds allow the selected dependency version.</p>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">These excerpts show code in the named downstream tree. The registry bounds allow the selected dependency version.</p>
       <% end %>
       <ul class="mt-3 divide-y divide-list-divider rounded-lg border border-panel-boundary">
         <% @page[:rows].each do |row| %>
           <li class="p-4">
             <h3 class="font-semibold"><%= link_to "#{row[:name]} #{row[:version]}",
-                  package_release_path(row.slice(:uuid, :registry, :version, :tree)), class: "text-indigo-700 underline" %></h3>
+                  package_release_path(row.slice(:uuid, :registry, :version, :tree)), class: "text-indigo-700 dark:text-indigo-300 underline" %></h3>
             <% row[:declarations].each do |claim| %>
-              <p class="mt-1 break-words text-sm text-gray-700"><%= claim[:kind].capitalize %> dependency ·
+              <p class="mt-1 break-words text-sm text-gray-700 dark:text-gray-300"><%= claim[:kind].capitalize %> dependency ·
                 <%= claim[:name] %> <%= claim[:compatibility].flat_map { |bound| Array(bound[:value]) }.uniq.join(", ") %></p>
             <% end %>
             <% Array(row[:selected_assertions]).each do |check| %>
-              <p class="mt-2 break-words text-sm text-gray-700">
+              <p class="mt-2 break-words text-sm text-gray-700 dark:text-gray-300">
                 Selected downstream assertion passed on Julia <%= check["julia"] %> · <%= check["platform"] %>.
                 <code><%= check.dig("test_source", "path") %>:<%= check.dig("test_source", "assertion_line") %></code>.
                 Full upstream suite unmeasured.
@@ -56,9 +56,9 @@
               <% id = "static-use-#{row[:uuid]}-#{index}" %>
               <div class="mt-3">
                 <p class="break-all text-sm"><%= use["observation"].humanize %> ·
-                  <%= link_to "#{use['path']}:#{use['line']}", use["source"], class: "text-indigo-700 underline" %></p>
-                <pre class="mt-1 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="<%= id %>"><%= use["excerpt"] %></code></pre>
-                <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="<%= id %>">Copy excerpt from <%= use["path"] %>, line <%= use["line"] %></button>
+                  <%= link_to "#{use['path']}:#{use['line']}", use["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %></p>
+                <pre class="mt-1 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 dark:bg-gray-800 ring-1 ring-inset ring-gray-200 dark:ring-gray-700 px-4 py-3 text-sm text-gray-800 dark:text-gray-200"><code id="<%= id %>"><%= use["excerpt"] %></code></pre>
+                <button type="button" class="mt-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:underline" hidden data-copy-command="<%= id %>">Copy excerpt from <%= use["path"] %>, line <%= use["line"] %></button>
               </div>
             <% end %>
           </li>
@@ -66,7 +66,7 @@
       </ul>
     <% end %>
     <% if @next_params %>
-      <%= link_to "Next dependents", release_dependents_path(@next_params), rel: "next", class: "mt-4 inline-block text-indigo-700 underline" %>
+      <%= link_to "Next dependents", release_dependents_path(@next_params), rel: "next", class: "mt-4 inline-block text-indigo-700 dark:text-indigo-300 underline" %>
     <% end %>
   </section>
 </main>

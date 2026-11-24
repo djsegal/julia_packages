@@ -1,87 +1,85 @@
-<header class="border-b border-gray-200 bg-white">
-  <div class="mx-auto max-w-7xl px-4 pt-7 sm:px-6 lg:px-8">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-gray-600">
-      <%= link_to "Packages", packages_path, class: "font-medium text-indigo-700 hover:underline" %>
-      <span aria-hidden="true">/</span>
-      <%= link_to @package.user.name, usr_path(@package.user), class: "min-w-0 truncate hover:underline", title: "Repository namespace" %>
-    </nav>
+<header class="catalog-panel space-y-4">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
+    <%= link_to "Packages", packages_path, class: "font-medium text-indigo-700 dark:text-indigo-300 hover:underline" %>
+    <span aria-hidden="true">/</span>
+    <%= link_to @package.user.name, usr_path(@package.user), class: "min-w-0 truncate hover:underline", title: "Repository namespace" %>
+  </nav>
 
-    <div class="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-2">
-      <h1 class="break-all text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl"><%= @package.julia_runtime? ? "Julia runtime" : "#{@package.name}.jl" %></h1>
-      <% stdlib = @package.stdlib %>
-      <% if @package.julia_runtime? %>
-        <span class="rounded-md bg-indigo-50 px-2 py-1 text-sm font-semibold text-indigo-800">Last General source version · <%= @package.catalog_metadata["latest_version"] %></span>
-      <% elsif stdlib %>
-        <span class="rounded-md bg-indigo-50 px-2 py-1 text-sm font-semibold text-indigo-800">Standard library · Julia <%= stdlib["julia_version"] %></span>
-      <% elsif @package.uuid && @package.catalog_metadata["latest_version"].present? %>
-        <span class="rounded-md bg-indigo-50 px-2 py-1 font-mono text-sm text-indigo-800"><%= @package.catalog_metadata["latest_version"] %></span>
-      <% end %>
-    </div>
-    <% @package.registry_deprecations.each do |observation| %>
-      <%= render "catalog/registry_deprecation", observation: observation %>
-    <% end %>
-    <% if @package.description.present? %>
-      <p class="mt-3 max-w-3xl text-base text-gray-700"><%= @package.description %></p>
-    <% end %>
-    <% action_style = "inline-flex min-h-11 items-center rounded-md border border-panel-boundary px-3 text-sm font-medium text-indigo-700 hover:bg-gray-50 focus-visible:outline-2" %>
-    <div class="mt-3 flex flex-wrap gap-2">
-      <%= link_to(stdlib ? "Usage" : package_action, "#install", class: action_style) %>
-      <% if manual_url %>
-        <% manual = @package.catalog_metadata.fetch("documentation_evidence", []).find { |entry| entry["url"] == manual_url } %>
-        <%= link_to "Official manual", manual_url, id: "official-manual", class: action_style, title: manual&.fetch("version_context") %>
-      <% elsif visible_sections[:readme] %>
-        <%= link_to "Docs (README)", "#readme", class: action_style %>
-      <% end %>
-      <% source = stdlib&.fetch("source", nil) || @package.repository_url.presence || @package.github_url.presence unless @package.unresolved_source? %>
-      <% if source %>
-        <%= link_to stdlib ? "Official source" : "Source", source, class: action_style %>
-        <% if (issues = package_issues_url(source)) %>
-          <%= link_to "Issues", issues, class: action_style %>
-        <% end %>
-      <% end %>
-    </div>
-    <%= render "show_stats" %>
-    <div class="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
-      <% unless stdlib %>
-        <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 underline" if @package.website.present? && @package.website != manual_url %>
-        <% @package.catalog_metadata.fetch("documentation_evidence", []).reject { |entry| entry["url"] == manual_url }.each do |entry| %>
-          <%= link_to entry["role"] == "manual" ? "Official manual" : "Documentation example", entry["url"],
-                      class: "font-medium text-indigo-700 underline", title: entry["version_context"] %>
-        <% end %>
-      <% end %>
-      <% if package_labels.any? { |label| label.catalog_evidence.present? } %>
-        <%= link_to "Reviewed topics", "#topics", class: "font-medium text-indigo-700 underline" %>
-      <% end %>
-      <% legacy_categories = package_labels.reject { |label| label.catalog_evidence.present? }.filter_map(&:category) %>
-      <% if legacy_categories.any? %>
-        <details class="text-gray-700">
-          <summary class="cursor-pointer">Legacy categories</summary>
-          <ul class="mt-1 flex flex-wrap gap-2">
-            <% legacy_categories.each do |category| %>
-              <li><%= link_to category.name, cat_path(category), class: "text-indigo-700 underline" %></li>
-            <% end %>
-          </ul>
-        </details>
-      <% end %>
-    </div>
-
-    <% sections = [] %>
-    <% sections << ["Documentation evidence", "documentation-evidence"] if @package.catalog_metadata["documentation_evidence"].present? %>
-    <% if (migration = @package.catalog_metadata.fetch("source_history", []).find { |entry| entry["kind"] == "publisher_package_migration" }) %>
-      <% sections << [migration["relationship_scope"] ? "Publisher platform history" : "Publisher migration", "related-sources"] %>
-    <% end %>
-    <% sections << ["Versions", "versions"] if @package.catalog_metadata.fetch("registrations", []).any? %>
-    <% sections << ["Activity", "activity"] if visible_sections[:activity] %>
-    <% sections << ["Upstream tests", "pkgeval"] if @package.catalog_metadata["pkgeval"] %>
-    <% sections << ["Publisher source tests", "publisher-source-tests"] if @package.catalog_metadata["publisher_source_tests"] %>
-    <% sections << ["README", "readme"] if visible_sections[:readme] %>
-    <% sections << ["Dependencies", "dependencies"] if visible_sections[:dependencies] %>
-    <% if sections.any? %>
-      <nav aria-label="On this page" class="mt-5 flex flex-wrap gap-x-5 gap-y-3 pb-4 text-sm">
-        <% sections.each do |label, id| %>
-          <%= link_to label, "##{id}", class: "font-medium text-indigo-700 hover:underline" %>
-        <% end %>
-      </nav>
+  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+    <h1 class="[overflow-wrap:anywhere] text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl"><%= @package.julia_runtime? ? "Julia runtime" : "#{@package.name}.jl" %></h1>
+    <% stdlib = @package.stdlib %>
+    <% if @package.julia_runtime? %>
+      <span class="rounded-md bg-indigo-50 dark:bg-indigo-900/40 px-2 py-1 text-sm font-semibold text-indigo-800 dark:text-indigo-200">Last General source version · <%= @package.catalog_metadata["latest_version"] %></span>
+    <% elsif stdlib %>
+      <span class="rounded-md bg-indigo-50 dark:bg-indigo-900/40 px-2 py-1 text-sm font-semibold text-indigo-800 dark:text-indigo-200">Standard library · Julia <%= stdlib["julia_version"] %></span>
+    <% elsif @package.uuid && @package.catalog_metadata["latest_version"].present? %>
+      <span class="rounded-md bg-indigo-50 dark:bg-indigo-900/40 px-2 py-1 font-mono text-sm text-indigo-800 dark:text-indigo-200"><%= @package.catalog_metadata["latest_version"] %></span>
     <% end %>
   </div>
+  <% @package.registry_deprecations.each do |observation| %>
+    <%= render "catalog/registry_deprecation", observation: observation %>
+  <% end %>
+  <% if @package.description.present? %>
+    <p class="max-w-prose text-base leading-7 text-gray-700 dark:text-gray-300"><%= @package.description %></p>
+  <% end %>
+  <% action_style = "inline-flex min-h-11 items-center rounded-md border border-panel-boundary px-2.5 text-sm sm:px-3 font-medium text-indigo-700 dark:text-indigo-300 hover:bg-gray-50 dark:hover:bg-gray-800 focus-visible:outline-2" %>
+  <div class="flex flex-wrap gap-2">
+    <%= link_to(stdlib ? "Usage" : package_action, "#install", class: "inline-flex min-h-11 items-center rounded-md bg-indigo-700 px-3 text-sm sm:px-4 font-semibold text-white hover:bg-indigo-800") %>
+    <% if manual_url %>
+      <% manual = @package.catalog_metadata.fetch("documentation_evidence", []).find { |entry| entry["url"] == manual_url } %>
+      <%= link_to "Official manual", manual_url, id: "official-manual", class: action_style, title: manual&.fetch("version_context") %>
+    <% elsif visible_sections[:readme] %>
+      <%= link_to "Docs (README)", "#readme", class: action_style %>
+    <% end %>
+    <% source = stdlib&.fetch("source", nil) || @package.repository_url.presence || @package.github_url.presence unless @package.unresolved_source? %>
+    <% if source %>
+      <%= link_to stdlib ? "Official source" : "Source", source, class: action_style %>
+      <% if (issues = package_issues_url(source)) %>
+        <%= link_to "Issues", issues, class: action_style %>
+      <% end %>
+    <% end %>
+  </div>
+  <%= render "show_stats" %>
+  <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm">
+    <% unless stdlib %>
+      <%= link_to "Homepage", @package.website, class: "font-medium text-indigo-700 dark:text-indigo-300 underline" if @package.website.present? && @package.website != manual_url %>
+      <% @package.catalog_metadata.fetch("documentation_evidence", []).reject { |entry| entry["url"] == manual_url }.each do |entry| %>
+        <%= link_to entry["role"] == "manual" ? "Official manual" : "Documentation example", entry["url"],
+                    class: "font-medium text-indigo-700 dark:text-indigo-300 underline", title: entry["version_context"] %>
+      <% end %>
+    <% end %>
+    <% if package_labels.any? { |label| label.catalog_evidence.present? } %>
+      <%= link_to "Reviewed topics", "#topics", class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>
+    <% end %>
+    <% legacy_categories = package_labels.reject { |label| label.catalog_evidence.present? }.filter_map(&:category) %>
+    <% if legacy_categories.any? %>
+      <details class="text-gray-700 dark:text-gray-300">
+        <summary class="catalog-disclosure cursor-pointer">Legacy categories</summary>
+        <ul class="mt-1 flex flex-wrap gap-2">
+          <% legacy_categories.each do |category| %>
+            <li><%= link_to category.name, cat_path(category), class: "text-indigo-700 dark:text-indigo-300 underline" %></li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+  </div>
+
+  <% sections = [] %>
+  <% sections << ["Documentation evidence", "documentation-evidence"] if @package.catalog_metadata["documentation_evidence"].present? %>
+  <% if (migration = @package.catalog_metadata.fetch("source_history", []).find { |entry| entry["kind"] == "publisher_package_migration" }) %>
+    <% sections << [migration["relationship_scope"] ? "Publisher platform history" : "Publisher migration", "related-sources"] %>
+  <% end %>
+  <% sections << ["Versions", "versions"] if @package.catalog_metadata.fetch("registrations", []).any? %>
+  <% sections << ["Activity", "activity"] if visible_sections[:activity] %>
+  <% sections << ["Upstream tests", "pkgeval"] if @package.catalog_metadata["pkgeval"] %>
+  <% sections << ["Publisher source tests", "publisher-source-tests"] if @package.catalog_metadata["publisher_source_tests"] %>
+  <% sections << ["README", "readme"] if visible_sections[:readme] %>
+  <% sections << ["Dependencies", "dependencies"] if visible_sections[:dependencies] %>
+  <% if sections.any? %>
+    <nav aria-label="On this page" class="flex flex-wrap gap-x-4 gap-y-3 text-sm">
+      <% sections.each do |label, id| %>
+        <%= link_to label, "##{id}", class: "font-medium text-indigo-700 dark:text-indigo-300 hover:underline" %>
+      <% end %>
+    </nav>
+  <% end %>
 </header>

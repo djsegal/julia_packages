@@ -1,0 +1,310 @@
+[
+  {
+    "query": "turn program command-line flags into Julia arguments",
+    "intent": "task",
+    "target_uuids": [
+      "c7e460c6-2fb9-53a9-8c5b-16f535851c63",
+      "dbc42088-9de8-42a0-8ec8-2cd114e1ea3e",
+      "863f3e99-da2a-4334-8734-de3dacbe5542"
+    ],
+    "targets": [
+      {
+        "uuid": "c7e460c6-2fb9-53a9-8c5b-16f535851c63",
+        "name": "ArgParse",
+        "version": "1.2.0",
+        "repo": "https://github.com/carlobaldassi/ArgParse.jl.git",
+        "desc": "Package for parsing command-line arguments to Julia programs.",
+        "description_source": null,
+        "readme": "https://github.com/carlobaldassi/ArgParse.jl/blob/e6c1a98ee9422267ef330e1b194f409aff7c0536/README.md",
+        "docs": [
+          [
+            "manual",
+            "https://carlobaldassi.github.io/ArgParse.jl/stable/"
+          ]
+        ],
+        "stdlib": false
+      },
+      {
+        "uuid": "dbc42088-9de8-42a0-8ec8-2cd114e1ea3e",
+        "name": "ArgMacros",
+        "version": "0.2.5",
+        "repo": "https://github.com/zachmatson/ArgMacros.jl.git",
+        "desc": "Fast, flexible, macro-based, Julia package for parsing command line arguments.",
+        "description_source": null,
+        "readme": "https://github.com/zachmatson/ArgMacros.jl/blob/30e2f9464b9fd6521dbd0f6a3a19a81321cf76cb/README.md",
+        "docs": [],
+        "stdlib": false
+      },
+      {
+        "uuid": "863f3e99-da2a-4334-8734-de3dacbe5542",
+        "name": "Comonicon",
+        "version": "1.0.8",
+        "repo": "https://github.com/comonicon/Comonicon.jl.git",
+        "desc": "Your best CLI generator in JuliaLang",
+        "description_source": null,
+        "readme": "https://github.com/comonicon/Comonicon.jl/blob/02160658b16799f4f83303a5003b1c8c4ed7fd5d/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "do arithmetic with values that have physical units",
+    "intent": "task",
+    "target_uuids": [
+      "1986cc42-f94f-5a68-af5c-568840ba703d",
+      "06fc5a27-2a28-4c7c-a15d-362465fb6821"
+    ],
+    "targets": [
+      {
+        "uuid": "1986cc42-f94f-5a68-af5c-568840ba703d",
+        "name": "Unitful",
+        "version": "1.29.0",
+        "repo": "https://github.com/JuliaPhysics/Unitful.jl.git",
+        "desc": "Physical quantities with arbitrary units",
+        "description_source": null,
+        "readme": "https://github.com/JuliaPhysics/Unitful.jl/blob/792bb46b8af91001951a2768a043d53714adb923/README.md",
+        "docs": [
+          [
+            "manual",
+            "https://juliaphysics.github.io/Unitful.jl/stable/"
+          ]
+        ],
+        "stdlib": false
+      },
+      {
+        "uuid": "06fc5a27-2a28-4c7c-a15d-362465fb6821",
+        "name": "DynamicQuantities",
+        "version": "1.14.0",
+        "repo": "https://github.com/JuliaPhysics/DynamicQuantities.jl.git",
+        "desc": "Efficient and type-stable physical quantities in Julia",
+        "description_source": null,
+        "readme": "https://github.com/JuliaPhysics/DynamicQuantities.jl/blob/cb82e6ccfd1fffec617d6f17fe71eb7bbc1bcfda/README.md",
+        "docs": [
+          [
+            "manual",
+            "https://juliaphysics.github.io/DynamicQuantities.jl/dev/"
+          ]
+        ],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "use a seeded random stream that stays stable across releases",
+    "intent": "task",
+    "target_uuids": [
+      "860ef19b-820b-49d6-a774-d7a799459cd3"
+    ],
+    "targets": [
+      {
+        "uuid": "860ef19b-820b-49d6-a774-d7a799459cd3",
+        "name": "StableRNGs",
+        "version": "1.1.0",
+        "repo": "https://github.com/JuliaRandom/StableRNGs.jl.git",
+        "desc": "A Julia RNG with stable streams",
+        "description_source": null,
+        "readme": "https://github.com/JuliaRandom/StableRNGs.jl/blob/5fabf5800319b113766f8024dc1e5132f30170fa/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "compute persistent homology for a data set",
+    "intent": "task",
+    "target_uuids": [
+      "aa79e827-bd0b-42a8-9f10-2b302677a641"
+    ],
+    "targets": [
+      {
+        "uuid": "aa79e827-bd0b-42a8-9f10-2b302677a641",
+        "name": "Ripserer",
+        "version": "0.17.0",
+        "repo": "https://github.com/mtsch/Ripserer.jl.git",
+        "desc": "Flexible and efficient persistent homology computation.",
+        "description_source": null,
+        "readme": "https://github.com/mtsch/Ripserer.jl/blob/9def962dbc2a0bc9798509bdb15cc7002944a400/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "create a two-dimensional triangulation with constrained edges",
+    "intent": "task",
+    "target_uuids": [
+      "927a84f5-c5f4-47a5-9785-b46e178433df"
+    ],
+    "targets": [
+      {
+        "uuid": "927a84f5-c5f4-47a5-9785-b46e178433df",
+        "name": "DelaunayTriangulation",
+        "version": "1.7.0",
+        "repo": "https://github.com/JuliaGeometry/DelaunayTriangulation.jl.git",
+        "desc": "Computes two-dimensional Delaunay triangulations and Voronoi tessellations, including constrained and weighted triangulations.",
+        "description_source": "https://github.com/JuliaGeometry/DelaunayTriangulation.jl.git",
+        "readme": null,
+        "docs": [
+          [
+            "manual",
+            "https://juliageometry.github.io/DelaunayTriangulation.jl/stable/"
+          ]
+        ],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "solve a two-dimensional conservation equation by finite volumes",
+    "intent": "task",
+    "target_uuids": [
+      "d4f04ab7-4f65-4d72-8a28-7087bc7f46f4"
+    ],
+    "targets": [
+      {
+        "uuid": "d4f04ab7-4f65-4d72-8a28-7087bc7f46f4",
+        "name": "FiniteVolumeMethod",
+        "version": "1.3.2",
+        "repo": "https://github.com/SciML/FiniteVolumeMethod.jl.git",
+        "desc": "Solver for two-dimensional conservation equations using the finite volume method in Julia.",
+        "description_source": null,
+        "readme": "https://github.com/SciML/FiniteVolumeMethod.jl/blob/c763fd3f7d1ada547265ed1484e128c2537cd6de/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "apply a multidimensional convolution kernel to an image array",
+    "intent": "task",
+    "target_uuids": [
+      "6a3955dd-da59-5b1f-98d4-e7296123deb5"
+    ],
+    "targets": [
+      {
+        "uuid": "6a3955dd-da59-5b1f-98d4-e7296123deb5",
+        "name": "ImageFiltering",
+        "version": "0.7.12",
+        "repo": "https://github.com/JuliaImages/ImageFiltering.jl.git",
+        "desc": "Julia implementations of multidimensional array convolution and nonlinear stencil operations",
+        "description_source": null,
+        "readme": "https://github.com/JuliaImages/ImageFiltering.jl/blob/d3c2202dc8516835aa6360d0ff65e1695fb6f615/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "transform geographic coordinates between reference systems",
+    "intent": "task",
+    "target_uuids": [
+      "0ef565a4-170c-5f04-8de2-149903a85f3d",
+      "c94c279d-25a6-4763-9509-64d165bea63e"
+    ],
+    "targets": [
+      {
+        "uuid": "0ef565a4-170c-5f04-8de2-149903a85f3d",
+        "name": "Geodesy",
+        "version": "1.2.0",
+        "repo": "https://github.com/JuliaGeo/Geodesy.jl.git",
+        "desc": "Work with points defined in various coordinate systems.",
+        "description_source": null,
+        "readme": "https://github.com/JuliaGeo/Geodesy.jl/blob/39d0a2e7d9e90e2ca470cda46802f499271d0741/README.md",
+        "docs": [],
+        "stdlib": false
+      },
+      {
+        "uuid": "c94c279d-25a6-4763-9509-64d165bea63e",
+        "name": "Proj",
+        "version": "1.9.0",
+        "repo": "https://github.com/JuliaGeo/Proj.jl.git",
+        "desc": "Julia wrapper for the PROJ cartographic projections library",
+        "description_source": null,
+        "readme": "https://github.com/JuliaGeo/Proj.jl/blob/d1ae28b2dedb332375271c8744a71a4ded99f8f6/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "validate a JSON value against a schema",
+    "intent": "task",
+    "target_uuids": [
+      "7d188eb4-7ad8-530c-ae41-71a32a6d4692"
+    ],
+    "targets": [
+      {
+        "uuid": "7d188eb4-7ad8-530c-ae41-71a32a6d4692",
+        "name": "JSONSchema",
+        "version": "1.6.0",
+        "repo": "https://github.com/JuliaIO/JSONSchema.jl.git",
+        "desc": "JSON Schema validation package for Julia",
+        "description_source": null,
+        "readme": "https://github.com/JuliaIO/JSONSchema.jl/blob/4426d3e214de5d9496640b5279ab1259bc49c997/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "read and write XML using only Julia code",
+    "intent": "task",
+    "target_uuids": [
+      "72c71f33-b9b6-44de-8c94-c961784809e2"
+    ],
+    "targets": [
+      {
+        "uuid": "72c71f33-b9b6-44de-8c94-c961784809e2",
+        "name": "XML",
+        "version": "0.4.10",
+        "repo": "https://github.com/JuliaData/XML.jl.git",
+        "desc": "Read and write XML in pure Julia",
+        "description_source": null,
+        "readme": "https://github.com/JuliaData/XML.jl/blob/dd02ee3f804033e9bb7ab4034452a07aa77ea4db/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "write chunked compressed arrays for partial reads",
+    "intent": "task",
+    "target_uuids": [
+      "0a941bbe-ad1d-11e8-39d9-ab76183a1d99"
+    ],
+    "targets": [
+      {
+        "uuid": "0a941bbe-ad1d-11e8-39d9-ab76183a1d99",
+        "name": "Zarr",
+        "version": "0.11.2",
+        "repo": "https://github.com/JuliaIO/Zarr.jl.git",
+        "desc": "Reads and writes chunked, compressed arrays in the Zarr v2 and v3 formats.",
+        "description_source": "https://github.com/JuliaIO/Zarr.jl/blob/7d744ed12e1c82a994b4a0fe40b61db7cae154e9/Zarr/README.md#L3-L4",
+        "readme": "https://github.com/JuliaIO/Zarr.jl/blob/cb06b002699675ab9c7f2f35f8b97bbf0b91163c/Zarr/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  },
+  {
+    "query": "solve simultaneous nonlinear equations numerically",
+    "intent": "task",
+    "target_uuids": [
+      "2774e3e8-f4cf-5e23-947b-6d7e65073b56"
+    ],
+    "targets": [
+      {
+        "uuid": "2774e3e8-f4cf-5e23-947b-6d7e65073b56",
+        "name": "NLsolve",
+        "version": "5.0.2",
+        "repo": "https://github.com/JuliaNLSolvers/NLsolve.jl.git",
+        "desc": "Julia solvers for systems of nonlinear equations and mixed complementarity problems",
+        "description_source": null,
+        "readme": "https://github.com/JuliaNLSolvers/NLsolve.jl/blob/cf85e57b51d9e5a53526e880c00fa00ce561887d/README.md",
+        "docs": [],
+        "stdlib": false
+      }
+    ]
+  }
+]

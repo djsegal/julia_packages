@@ -10,28 +10,44 @@
 
   <div class="flex flex-col w-0 flex-1 overflow-hidden">
 
-    <%= render partial: 'layouts/index_navbar' %>
+    <% filters = package_navigation_params %>
+    <% if @reviewed_topic && filters.fetch("topic", @category.slug) == @category.slug %>
+      <%= render "layouts/index_navbar", search_filters: filters.merge("topic" => @category.slug) %>
+    <% else %>
+      <%= render "layouts/index_navbar", search_path: cat_path(@topic_slug), search_suggestions: false %>
+    <% end %>
 
     <main class="cs-index-main" x-data onscroll="loadNextPage()">
 
-      <%= render partial: 'layouts/index_tabs', locals: { cur_path: :cat_path, cur_id: @category.slug } %>
+      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
+        <p class="px-4 text-sm text-gray-600 sm:px-6 dark:text-gray-300">
+          <% if (subject = $sub_category_map[@category.name]) %>
+            <%= link_to subject, cat_path(subject.parameterize, filters.except("topic")), class: "text-indigo-700 underline dark:text-indigo-300" %>
+            <span aria-hidden="true">·</span>
+          <% end %>
+          <% count = @taxonomy_counts.fetch(@category.name, 0) %>
+          <span><%= number_with_delimiter(count) %> labeled <%= "package".pluralize(count) %></span>
+        </p>
+        <% if (guide = TaskComparison::GUIDES[@topic_slug]) %>
+          <% left, right = guide.fetch("packages").keys %>
+          <% topic_filters = package_navigation_params.except("topic", "depender", "dependee") %>
+          <section class="catalog-panel space-y-3" aria-label="Task comparison">
+            <%= link_to guide.fetch("title"), compare_path(**topic_filters.symbolize_keys, left: left, right: right, task: guide.fetch("task"), topic: @category.slug),
+                        class: "font-semibold text-indigo-700 dark:text-indigo-300 underline" %>
+            <p class="text-sm text-gray-700 dark:text-gray-300"><%= guide.fetch("packages").values.pluck("name").join(" and ") %></p>
+          </section>
+        <% end %>
 
-      <% if (guide = TaskComparison::GUIDES[@category.slug]) %>
-        <% left, right = guide.fetch("packages").keys %>
-        <% topic_filters = package_navigation_params.except("topic", "depender", "dependee") %>
-        <section class="mx-4 my-4 rounded-lg border border-panel-boundary bg-white px-4 py-4 sm:mx-6" aria-label="Task comparison">
-          <%= link_to guide.fetch("title"), compare_path(**topic_filters.symbolize_keys, left: left, right: right, task: guide.fetch("task"), topic: @category.slug),
-                      class: "font-semibold text-indigo-700 underline" %>
-          <p class="mt-1 text-sm text-gray-700"><%= guide.fetch("packages").values.pluck("name").join(" and ") %></p>
-        </section>
-      <% end %>
+        <%= render partial: 'layouts/index_tabs', locals: { cur_path: :cat_path, cur_id: @topic_slug } %>
 
-      <%= render partial: 'layouts/index_list', locals: { package_header: @category.name, heading: :h1 } %>
+        <%= render partial: 'layouts/index_list', locals: { package_header: @category.name, heading: :h1 } %>
 
-      <div id="div_next_link">
-        <%= render partial: 'layouts/next_link' %>
+        <div id="div_next_link">
+          <%= render partial: 'layouts/next_link' %>
+        </div>
       </div>
 
+      <%= render "layouts/catalog_footer", in_list: true %>
     </main>
 
   </div>

@@ -15,7 +15,7 @@
                      "verified_software_heritage_directory" => "Verified Software Heritage directory",
                      "verified_public_archive" => "Verified package-server archive" }.fetch(observation["acquisition"], "Verified cached source archive") %>
         <p><%= link_to label,
-                       observation["source"], class: "text-indigo-700 underline" %> ·
+                       observation["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %> ·
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
         <p class="mt-1 break-all">Source archive SHA-256 <code><%= observation["archive_sha256"] %></code></p>
         <% if observation["acquisition"].in?(%w[verified_alternate_bare_mirror verified_publisher_release_tag]) %>
@@ -52,7 +52,7 @@
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time>
           · <%= time_ago_in_words(stamp) %> ago</p>
       <% elsif observation["status"] == "exact_tree_uuid_matched" %>
-        <p><%= link_to "Verified tagged Project.toml", observation["project"], class: "text-indigo-700 underline" %> ·
+        <p><%= link_to "Verified tagged Project.toml", observation["project"], class: "text-indigo-700 dark:text-indigo-300 underline" %> ·
           <time datetime="<%= stamp.iso8601 %>"><%= stamp.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
         <p class="mt-1 break-all">Source commit <code><%= observation["commit"] %></code></p>
         <p class="mt-1">Package-server observation returned HTTP 404.</p>
@@ -61,10 +61,10 @@
   <% end %>
   <% if bare_fields %>
     <p class="mt-3 border-t border-list-divider pt-3 text-sm">
-      <%= link_to "Exact source commit", bare_fields.fetch("source"), class: "text-indigo-700 underline" %>
+      <%= link_to "Exact source commit", bare_fields.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
       · Tree checked against the original Git mirror
     </p>
   <% elsif observations.empty? %>
-    <p class="mt-2 text-sm text-gray-700">Exact source verification is pending.</p>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Exact source verification is pending.</p>
   <% end %>
 </div>

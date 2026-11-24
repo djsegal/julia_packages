@@ -1,0 +1,137 @@
+{
+  "verified_roots": 20,
+  "shards": [
+    {
+      "baseline": "build-census/offline-full/current/b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e/attempts/shard-5i13gvgw/receipt.json",
+      "baseline_sha256": "561b2d973d6b2c3189abc4816742809726ed5b5e118d11ba038ce95bee74cf1d",
+      "candidate_sha256": "5d03ff80b25ca69206f9f711faee2138273a221ac4e25a55a5904df181561c65",
+      "statuses": {
+        "verified": 4
+      },
+      "mismatches": {},
+      "incomplete": {},
+      "archive_input_changes": {},
+      "identical": true
+    },
+    {
+      "baseline": "build-census/offline-full/current/b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e/attempts/shard-_rd8u66d/receipt.json",
+      "baseline_sha256": "d0d25744065a65b608ce166481abd837eb6e37ebb22760bc16f9b385654becda",
+      "candidate_sha256": "3a5cf59bac62523c55162610588ec0b658f1a5f16b5b6094f2fc82195d5ef21c",
+      "statuses": {
+        "verified": 4
+      },
+      "mismatches": {},
+      "incomplete": {},
+      "archive_input_changes": {
+        "91d2b9e428bb96cdbbee8a7bef6b1936a3ebe8e7": {
+          "name": "ClusterManagers",
+          "before": "8b3949f1d074d261c001bff7852e5495f9570c711a4487122cc2f656af3286ac",
+          "after": "cb7b8f880d0abeebcccadecc154796cfb8d7ee599609c588b067079ffc4057a8"
+        },
+        "94ba93778373a53bfd5a0caaf7d809c445292ff4": {
+          "name": "OrderedCollections",
+          "before": "bf4b035c02ba4361d24caea1b74eed7f37e156762c6cb0747d09fa11a4467732",
+          "after": "ff9f934997a102f63fe1ae3bb46e698fa63d56ab3d623c608aa74451a94329f5"
+        },
+        "34c0e9ad262e5f7fc75b10a9952ca7692cfc5fbe": {
+          "name": "Parameters",
+          "before": "0979a3f58fe60f4c8f4bb151bbd45c2b5a3ae90db275aee7ad96602bf8cbab60",
+          "after": "8e3b57a26f14e70f457610b69027f14d0a203e7e7c0f10e5259822c20151eb5e"
+        }
+      },
+      "identical": true
+    },
+    {
+      "baseline": "build-census/offline-full/current/b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e/attempts/shard-aknnabcj/receipt.json",
+      "baseline_sha256": "34c3e9a2ea65d061b4cd0a4dadde8c976f8dd4346ff9fced1f891a403996f82a",
+      "candidate_sha256": "63f494a8fd4d21fb658f98eddbd1d030fd30f1a8338816dc330b36e1007c858e",
+      "statuses": {
+        "verified": 4
+      },
+      "mismatches": {},
+      "incomplete": {},
+      "archive_input_changes": {},
+      "identical": true
+    },
+    {
+      "baseline": "build-census/offline-full/current/b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e/attempts/shard-b48b_03f/receipt.json",
+      "baseline_sha256": "fa3374f4af482660ca7371c1095272fe32a89d9c04634ee999e1c6329967162d",
+      "candidate_sha256": "b59725b422d8ceed5c6285e8f511b54e755d4c8af62045bb396f25ce46e6e1a6",
+      "statuses": {
+        "verified": 4
+      },
+      "mismatches": {},
+      "incomplete": {},
+      "archive_input_changes": {},
+      "identical": true
+    },
+    {
+      "baseline": "build-census/offline-full/current/b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e/attempts/shard-fx3nyd5f/receipt.json",
+      "baseline_sha256": "edc32c601b686bbde8ae5a88d2ff9f3c4fcb993231a57e9289070c33b61c9c14",
+      "candidate_sha256": "9b9e9b5db9e91a87cee9728dae832df4338c0a3f44ed7cc5c8367684ebbbad09",
+      "statuses": {
+        "verified": 4
+      },
+      "mismatches": {},
+      "incomplete": {},
+      "archive_input_changes": {
+        "7442a5dfe1ebb773c29cc2962a8980f47221d76c": {
+          "name": "DocStringExtensions",
+          "before": "fad55f5fd3152b18129852c4923b800f944e3a1295c65c4d6c915eac6b959677",
+          "after": "e7c52e0448586518c19342a52b24d56d882b8bda63ea9577981eb3977ea44c5e"
+        },
+        "2facd7b5863092567d54590997caf8f6db8e0b1e": {
+          "name": "Parsers",
+          "before": "10a71ed092497072a9ea8dbc51837b4578840e647d20fa5f7fda22d1662926a7",
+          "after": "10c6307d449d6270ad38c18d121605dad322dbfeac8603667c6c2db223b78db0"
+        },
+        "4e1fe97fdaed23e9dc21d4d664bea76b65fc50a0": {
+          "name": "DataStructures",
+          "before": "cc4c1b27f9e425aa3f461f89b93899c63beb38bbacf413ebac81cc3a357938ed",
+          "after": "757d019450a69b43b8c99231f5ebaa34904d511547b7ac6510913de3b587cc52"
+        },
+        "b19534d1895d702889b219c382a6e18010797f0b": {
+          "name": "DocStringExtensions",
+          "before": "6ce99b8b337978cbc7ea4447d14161b408e578e0917e3b9e87e61bcde64bcf3d",
+          "after": "0cf84a7dd97367261f57baf9f256b43e4031cc69ff22d2f44e3b117074ebccfa"
+        },
+        "47e6f4623c1db88570c7a7fa66c6528b92ba4725": {
+          "name": "LearnBase",
+          "before": "31efd6279578d64137797954d78a1fe6486ca817c9a7fea63411422945cfde62",
+          "after": "b6132b13bbdf31933b330437ab5d46e4b35b4e65d2c94339427ace12df96c9d1"
+        },
+        "13ca9e2586b89836fd20cccf56e57e2b9ae7f38f": {
+          "name": "LogExpFunctions",
+          "before": "e22a0d1547ec7706bd82f3e7c7c6dfe89b87b1db52aeabffb60c037f4db56bbf",
+          "after": "328ce4ea94dcc3213f55727470502f75a3e4a108c3d3f3861a2948975f6fb9eb"
+        },
+        "e99514e96e8b8129bb333c69e063a56ab6402b5b": {
+          "name": "MLDataPattern",
+          "before": "4f7219ea1e1dcc2b9c342b1b64a071b92046822a3e5b6fd3da3b22fd4f6e675c",
+          "after": "4c2be9371a2d788a6915cfc4e5f13098fb151e306df8ac380120bd75f36685a8"
+        },
+        "94ba93778373a53bfd5a0caaf7d809c445292ff4": {
+          "name": "OrderedCollections",
+          "before": "c8ebd2a367fcd5b624a01129271b9034794af31245b43a581edcfe363d4db5c8",
+          "after": "a0fa8a91386b1ef75bb97f8207cb1ff3f4546ac899c677750b1a03f23317dc14"
+        },
+        "34c0e9ad262e5f7fc75b10a9952ca7692cfc5fbe": {
+          "name": "Parameters",
+          "before": "ff6708039c1aed184171537504b62720bbebc7742a5a493ffd7e5b9c7b14425d",
+          "after": "a84f0258281b698bf0ab54c0b5008dcd540264991c705da249fd5b47c5b240b0"
+        },
+        "d1bf48bfcc554a3761a133fe3a9bb01488e06916": {
+          "name": "StatsBase",
+          "before": "6979d47edb5be2f006800b2dab3b1e0c5097520c9aea938e5403b51fdf65958b",
+          "after": "144e66600625556a6a366399464df066d25f34a2e7a9814fc1f29fc478659756"
+        },
+        "705ccc29d575b87cceb359dfea19f4653d06df8f": {
+          "name": "ThreadPools",
+          "before": "f4188e70665a9d38ccf677ff3004bc3831764c1d782a5c859ffbd085300fb713",
+          "after": "c0bbc50a49874c87e152ea0e3b77a96c2a3875ac55f503b7dfd2b2bd7725d8e6"
+        }
+      },
+      "identical": true
+    }
+  ]
+}

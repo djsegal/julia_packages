@@ -1,10 +1,10 @@
-<section class="mt-4 border-t border-gray-200 pt-4" aria-labelledby="usage-example">
-  <h3 id="usage-example" class="font-semibold text-gray-900"><%= example["name"] || "Example for version #{example['version']}" %></h3>
+<section class="mt-4 border-t border-gray-200 dark:border-gray-800 pt-4" aria-labelledby="usage-example">
+  <h3 id="usage-example" class="font-semibold text-gray-900 dark:text-gray-100"><%= example["name"] || (example["version"] ? "Example for version #{example['version']}" : "Documented example") %></h3>
   <% if example["prerequisite"].present? %>
-    <p class="mt-2 text-sm text-gray-700"><%= example["prerequisite"] %></p>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= example["prerequisite"] %></p>
   <% end %>
   <% if example["files"].present? %>
-    <ul class="mt-2 flex flex-wrap gap-3 text-sm text-indigo-700">
+    <ul class="mt-2 flex flex-wrap gap-3 text-sm text-indigo-700 dark:text-indigo-300">
       <% example["files"].each_key do |filename| %>
         <li><%= link_to filename, package_example_file_path(uuid: package.uuid, tree: example["tree"],
                                                            filename: filename), class: "underline" %></li>
@@ -16,22 +16,24 @@
       <% end %>
     </ul>
   <% end %>
-  <pre class="mt-2 overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="usage-command"><%= example["code"] %></code></pre>
-  <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="usage-command" data-copy-exact>Copy example</button>
-  <p class="mt-2 text-sm text-gray-700">
-    Output <code><%= example["expected"] %></code>.
+  <pre class="mt-2 overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 dark:bg-gray-800 ring-1 ring-inset ring-gray-200 dark:ring-gray-700 px-4 py-3 text-sm text-gray-800 dark:text-gray-200"><code id="usage-command"><%= example["code"] %></code></pre>
+  <button type="button" class="mt-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:underline" hidden data-copy-command="usage-command" data-copy-exact>Copy example</button>
+  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+    <% if example["expected"].present? %>
+      Output <code><%= example["expected"] %></code>.
+    <% end %>
     <% source = !on_release && example["source"] == package.documentation_url ? "#official-manual" : example["source"] %>
-    <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Upstream release source", source, class: "text-indigo-700 underline") %>
+    <%= link_to(example["scope"] == "shipped_runtime" ? "Julia manual" : "Upstream release source", source, class: "text-indigo-700 dark:text-indigo-300 underline") %>
     <% if example["scope"] != "shipped_runtime" %>
-      <code><%= example["path"] %></code>, lines <%= example["lines"].join("–") %>.
+      <code><%= example["path"] %></code><% if (label = source_line_label(example["lines"])) %>, <%= label %><% end %>.
     <% end %>
   </p>
-  <% if (observation = example["observation"]) %>
-    <p class="mt-1 text-sm text-gray-700">Ran on Julia <%= observation["julia"] %> · <%= observation["platform"] %>.</p>
+  <% if (observation = package.example_observation(example, runtime: local_assigns[:runtime], platform: local_assigns[:platform])) %>
+    <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">Ran on Julia <%= observation["julia"] %> · <%= observation["platform"] %>.</p>
     <% if observation["registry_generation"] %>
-      <p class="mt-1 break-all text-sm text-gray-700">Observed registry generation <code><%= observation["registry_generation"] %></code>.</p>
+      <p class="mt-1 break-all text-sm text-gray-700 dark:text-gray-300">Observed registry generation <code><%= observation["registry_generation"] %></code>.</p>
     <% end %>
   <% else %>
-    <p class="mt-1 text-sm text-gray-700">Documented output.</p>
+    <p class="mt-1 text-sm text-gray-700 dark:text-gray-300"><%= example["expected"].present? ? "Documented output." : "Documented example." %></p>
   <% end %>
 </section>

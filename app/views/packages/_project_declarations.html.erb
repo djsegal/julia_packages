@@ -1,7 +1,7 @@
-<section aria-labelledby="project-declarations" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 sm:px-7">
-  <h2 id="project-declarations" class="text-lg font-semibold text-gray-900">Declared dependencies</h2>
-  <p class="mt-2 text-sm text-gray-700">
-    <%= link_to declaration["path"], declaration["source"], class: "text-indigo-700 underline" %>
+<section aria-labelledby="project-declarations" class="catalog-panel wrap-anywhere space-y-4">
+  <h2 id="project-declarations" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Declared dependencies</h2>
+  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+    <%= link_to declaration["path"], declaration["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% if declaration["julia_version"] %> · Shipped in Julia <%= declaration["julia_version"] %><% end %>
     <% if declaration["version"] %> · Package version <%= declaration["version"] %><% end %>
     · <code class="break-all"><%= declaration["revision"] %></code>
@@ -11,13 +11,13 @@
   <% maps.zip(["Direct", "Weak"]).each do |entries, kind| %>
     <h3 class="mt-4 font-medium"><%= kind %> dependencies</h3>
     <% if entries.empty? %>
-      <p class="mt-1 text-sm text-gray-700">None declared.</p>
+      <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">None declared.</p>
     <% else %>
       <ul class="mt-1 space-y-1 break-all text-sm">
         <% entries.sort.each do |name, uuid| %>
           <li>
             <% if (package = packages[uuid]) %>
-              <%= link_to name, pkg_path(package), class: "text-indigo-700 underline" %>
+              <%= link_to name, pkg_path(package), class: "text-indigo-700 dark:text-indigo-300 underline" %>
             <% else %>
               <%= name %> · Unresolved
             <% end %>

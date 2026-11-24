@@ -1,8 +1,8 @@
-<section aria-labelledby="citation-records" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 sm:px-7">
-  <h2 id="citation-records" class="text-lg font-semibold text-gray-900">Cite this package</h2>
+<section aria-labelledby="citation-records" class="catalog-panel space-y-4<%= " my-6" unless controller_name == "packages" %>">
+  <h2 id="citation-records" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Cite this package</h2>
   <% citations.each do |citation| %>
-    <p class="mt-2 text-sm text-gray-700">
-      Package release <%= citation["version"] %> · <%= link_to citation["path"], citation["source"], class: "text-indigo-700 underline" %> in the verified archive
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+      Package release <%= citation["version"] %> · <%= link_to citation["path"], citation["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %> in the verified archive
       <% if citation["citation_observed_at"] %>
         · Citation file checked <time datetime="<%= citation["citation_observed_at"] %>"><%= citation["citation_observed_at"].first(10) %></time>
       <% end %>
@@ -10,7 +10,7 @@
     <ul class="mt-2 space-y-2 text-sm">
       <% citation["records"].each do |record| %>
         <li>
-          <%= link_to record["title"], "https://doi.org/#{record["doi"]}", class: "text-indigo-700 underline" %>
+          <%= link_to record["title"], "https://doi.org/#{record["doi"]}", class: "text-indigo-700 dark:text-indigo-300 underline" %>
           · <%= { "software_concept" => "Software concept DOI", "software_release" => "Software release DOI",
                   "publisher_cited_publication" => "Author-cited research work" }.fetch(record["doi_scope"], record["record_type"].tr("-", " ").capitalize) %>
           <% if record["role"] == "preferred_citation" %> · Preferred citation<% end %>
@@ -20,7 +20,7 @@
           <% elsif record["provider_version"] %>
             · Provider metadata version <%= record["provider_version"] %>
           <% end %>
-          · <%= link_to "Metadata", record["metadata_source"], class: "text-indigo-700 underline" %>
+          · <%= link_to "Metadata", record["metadata_source"], class: "text-indigo-700 dark:text-indigo-300 underline" %>
           <% observed = record["metadata_observed_at"] || citation["metadata_observed_at"] %>
           · Checked <time datetime="<%= observed %>"><%= observed.first(10) %></time>
         </li>

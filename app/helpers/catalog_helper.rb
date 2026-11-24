@@ -7,6 +7,15 @@ module CatalogHelper
     safe_join(text.to_s.split(pattern).map.with_index { |part, index| index.odd? ? tag.mark(part) : part })
   end
 
+  def source_line_label(lines)
+    positions = Array(lines).compact.uniq
+    if positions.one?
+      "line #{positions.first}"
+    elsif positions.any?
+      "lines #{positions.join('–')}"
+    end
+  end
+
   def archive_observation_label(method)
     case method
     when "verified_exact_tree" then "Verified release source tree"

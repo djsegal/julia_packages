@@ -1,0 +1,4612 @@
+{
+  "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+  "search_p95_ms": {
+    "/packages": {
+      "server_ms": 905.38,
+      "ttfb_ms": 908.48
+    },
+    "/api/v1/search": {
+      "server_ms": 910.76,
+      "ttfb_ms": 912.69
+    }
+  },
+  "routes": [
+    {
+      "path": "/",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 387.43,
+        "ttfb_ms": 391.0,
+        "bytes": 15273,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 47.24,
+          "ttfb_ms": 51.22,
+          "bytes": 15274,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 37.9,
+          "ttfb_ms": 40.81,
+          "bytes": 15269,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 35.98,
+          "ttfb_ms": 38.88,
+          "bytes": 15273,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/trending",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 1381.7,
+        "ttfb_ms": 1384.9,
+        "bytes": 15191,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 9,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1202.89,
+          "ttfb_ms": 1205.55,
+          "bytes": 15189,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1109.57,
+          "ttfb_ms": 1112.05,
+          "bytes": 15190,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1165.58,
+          "ttfb_ms": 1168.22,
+          "bytes": 15192,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/trending?view=requests",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 35.88,
+        "ttfb_ms": 39.83,
+        "bytes": 15128,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 33.56,
+          "ttfb_ms": 36.09,
+          "bytes": 15132,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 28.64,
+          "ttfb_ms": 31.27,
+          "bytes": 15124,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 28.68,
+          "ttfb_ms": 31.31,
+          "bytes": 15125,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 120.28,
+        "ttfb_ms": 122.51,
+        "bytes": 14977,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 6,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 39.46,
+          "ttfb_ms": 41.68,
+          "bytes": 14981,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 36.88,
+          "ttfb_ms": 39.24,
+          "bytes": 14978,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 41.66,
+          "ttfb_ms": 44.14,
+          "bytes": 14976,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/p",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 43.43,
+        "ttfb_ms": 46.03,
+        "bytes": 14979,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 6,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 38.82,
+          "ttfb_ms": 41.18,
+          "bytes": 14978,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 44.75,
+          "ttfb_ms": 49.85,
+          "bytes": 14977,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 46.44,
+          "ttfb_ms": 48.84,
+          "bytes": 14981,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages/example",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 275.84,
+        "ttfb_ms": 277.95,
+        "bytes": 13312,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 13,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.55,
+          "ttfb_ms": 14.71,
+          "bytes": 13313,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.82,
+          "ttfb_ms": 15.04,
+          "bytes": 13311,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.63,
+          "ttfb_ms": 18.08,
+          "bytes": 13310,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/p/example",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 14.7,
+        "ttfb_ms": 16.69,
+        "bytes": 13317,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 13,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.97,
+          "ttfb_ms": 15.04,
+          "bytes": 13313,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.8,
+          "ttfb_ms": 15.91,
+          "bytes": 13312,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.88,
+          "ttfb_ms": 18.98,
+          "bytes": 13313,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/p/example.json",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 6.91,
+        "ttfb_ms": 8.36,
+        "bytes": 47,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.98,
+          "ttfb_ms": 4.3,
+          "bytes": 47,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.58,
+          "ttfb_ms": 3.93,
+          "bytes": 47,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.4,
+          "ttfb_ms": 4.16,
+          "bytes": 47,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/p/xmlstructtools",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 28.51,
+        "ttfb_ms": 30.02,
+        "bytes": 3646,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.01,
+          "ttfb_ms": 6.75,
+          "bytes": 3646,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.35,
+          "ttfb_ms": 5.98,
+          "bytes": 3643,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.72,
+          "ttfb_ms": 7.55,
+          "bytes": 3646,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/categories",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 762.36,
+        "ttfb_ms": 764.65,
+        "bytes": 10762,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 238.47,
+          "ttfb_ms": 240.95,
+          "bytes": 10759,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 237.27,
+          "ttfb_ms": 239.9,
+          "bytes": 10761,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 229.41,
+          "ttfb_ms": 232.18,
+          "bytes": 10762,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/categories/abstract-algebra",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 273.88,
+        "ttfb_ms": 276.72,
+        "bytes": 14722,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 72.69,
+          "ttfb_ms": 75.91,
+          "bytes": 14727,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 35.64,
+          "ttfb_ms": 38.06,
+          "bytes": 14724,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 32.69,
+          "ttfb_ms": 35.43,
+          "bytes": 14726,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/c",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 216.02,
+        "ttfb_ms": 218.18,
+        "bytes": 10762,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 229.43,
+          "ttfb_ms": 231.74,
+          "bytes": 10766,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 212.95,
+          "ttfb_ms": 215.16,
+          "bytes": 10765,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 216.46,
+          "ttfb_ms": 218.85,
+          "bytes": 10760,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/c/abstract-algebra",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 39.58,
+        "ttfb_ms": 42.28,
+        "bytes": 14729,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 31.0,
+          "ttfb_ms": 33.49,
+          "bytes": 14726,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 27.24,
+          "ttfb_ms": 248.12,
+          "bytes": 14725,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 27.88,
+          "ttfb_ms": 30.49,
+          "bytes": 14727,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/users",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 1143.79,
+        "ttfb_ms": 1146.12,
+        "bytes": 10138,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 6,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 22.38,
+          "ttfb_ms": 24.12,
+          "bytes": 10137,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.76,
+          "ttfb_ms": 23.06,
+          "bytes": 10140,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.19,
+          "ttfb_ms": 31.96,
+          "bytes": 10135,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/users/jowch",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 508.4,
+        "ttfb_ms": 510.33,
+        "bytes": 13284,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.28,
+          "ttfb_ms": 16.32,
+          "bytes": 13284,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.59,
+          "ttfb_ms": 16.45,
+          "bytes": 13290,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.24,
+          "ttfb_ms": 18.15,
+          "bytes": 13284,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/u",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 20.19,
+        "ttfb_ms": 22.33,
+        "bytes": 10137,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 6,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 25.89,
+          "ttfb_ms": 28.43,
+          "bytes": 10139,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 21.68,
+          "ttfb_ms": 23.83,
+          "bytes": 10138,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 22.3,
+          "ttfb_ms": 24.02,
+          "bytes": 10135,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 6,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/u/jowch",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 19.83,
+        "ttfb_ms": 21.82,
+        "bytes": 13287,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.06,
+          "ttfb_ms": 19.03,
+          "bytes": 13290,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 15.51,
+          "ttfb_ms": 17.68,
+          "bytes": 13286,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 19.14,
+          "ttfb_ms": 21.24,
+          "bytes": 13289,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/history",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 16.75,
+        "ttfb_ms": 18.63,
+        "bytes": 12497,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 2,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.66,
+          "ttfb_ms": 14.81,
+          "bytes": 12498,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 2,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.74,
+          "ttfb_ms": 15.94,
+          "bytes": 12498,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 2,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.87,
+          "ttfb_ms": 17.06,
+          "bytes": 12498,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 2,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/history/AMG",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 10.33,
+        "ttfb_ms": 12.23,
+        "bytes": 5531,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 2,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.93,
+          "ttfb_ms": 7.79,
+          "bytes": 5530,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 2,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.01,
+          "ttfb_ms": 6.62,
+          "bytes": 5536,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 2,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.55,
+          "ttfb_ms": 6.22,
+          "bytes": 5532,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 2,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/suggestions",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 308.37,
+        "ttfb_ms": 309.96,
+        "bytes": 5815,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.98,
+          "ttfb_ms": 18.87,
+          "bytes": 5812,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 15.36,
+          "ttfb_ms": 17.15,
+          "bytes": 5814,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.3,
+          "ttfb_ms": 16.05,
+          "bytes": 5814,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/p/example/correction",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 23.21,
+        "ttfb_ms": 24.79,
+        "bytes": 7791,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.71,
+          "ttfb_ms": 11.26,
+          "bytes": 7785,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.22,
+          "ttfb_ms": 11.93,
+          "bytes": 7794,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.86,
+          "ttfb_ms": 11.62,
+          "bytes": 7768,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/analytics",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 265.43,
+        "ttfb_ms": 267.1,
+        "bytes": 5621,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 30.08,
+          "ttfb_ms": 31.76,
+          "bytes": 5624,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 28.53,
+          "ttfb_ms": 29.88,
+          "bytes": 5617,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 30.45,
+          "ttfb_ms": 32.15,
+          "bytes": 5622,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/coverage",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 16.86,
+        "ttfb_ms": 18.99,
+        "bytes": 13259,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 1,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.01,
+          "ttfb_ms": 11.98,
+          "bytes": 13263,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.79,
+          "ttfb_ms": 15.0,
+          "bytes": 13256,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.95,
+          "ttfb_ms": 14.92,
+          "bytes": 13256,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/changes",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 53.39,
+        "ttfb_ms": 55.55,
+        "bytes": 5700,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 1,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.82,
+          "ttfb_ms": 6.97,
+          "bytes": 5700,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.97,
+          "ttfb_ms": 6.67,
+          "bytes": 5701,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.97,
+          "ttfb_ms": 6.49,
+          "bytes": 5701,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/observations",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 8.88,
+        "ttfb_ms": 10.75,
+        "bytes": 12083,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.18,
+          "ttfb_ms": 8.16,
+          "bytes": 12080,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 8.73,
+          "ttfb_ms": 10.61,
+          "bytes": 12083,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.43,
+          "ttfb_ms": 7.44,
+          "bytes": 12080,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/compare?left=ForwardDiff&right=Zygote",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 1482.3,
+        "ttfb_ms": 1484.25,
+        "bytes": 6722,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.41,
+          "ttfb_ms": 37.01,
+          "bytes": 6723,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.38,
+          "ttfb_ms": 19.11,
+          "bytes": 6719,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.0,
+          "ttfb_ms": 18.6,
+          "bytes": 6721,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 22.2,
+        "ttfb_ms": 23.73,
+        "bytes": 7191,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.96,
+          "ttfb_ms": 7.58,
+          "bytes": 7191,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.57,
+          "ttfb_ms": 7.13,
+          "bytes": 7188,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.41,
+          "ttfb_ms": 7.15,
+          "bytes": 7187,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5/dependents",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 38.43,
+        "ttfb_ms": 39.86,
+        "bytes": 4262,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.6,
+          "ttfb_ms": 7.46,
+          "bytes": 4261,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.43,
+          "ttfb_ms": 8.15,
+          "bytes": 4261,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.9,
+          "ttfb_ms": 10.33,
+          "bytes": 4267,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/evidence",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 8.0,
+        "ttfb_ms": 9.73,
+        "bytes": 3969,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.87,
+          "ttfb_ms": 4.29,
+          "bytes": 3968,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.38,
+          "ttfb_ms": 3.84,
+          "bytes": 3967,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.08,
+          "ttfb_ms": 3.5,
+          "bytes": 3969,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/evidence/f062661299c4c078fc69039cf1a75e3c452fcc9bb4b60853b02f05b5e20ee91a",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 49.05,
+        "ttfb_ms": 50.69,
+        "bytes": 3759,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 1,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.96,
+          "ttfb_ms": 5.65,
+          "bytes": 3758,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.02,
+          "ttfb_ms": 7.01,
+          "bytes": 3756,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.94,
+          "ttfb_ms": 8.21,
+          "bytes": 3760,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 1,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/packages",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 46.91,
+        "ttfb_ms": 48.48,
+        "bytes": 152924,
+        "html": false,
+        "encoding": null,
+        "queries": 1,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 15.33,
+          "ttfb_ms": 17.32,
+          "bytes": 152924,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.66,
+          "ttfb_ms": 16.24,
+          "bytes": 152924,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.99,
+          "ttfb_ms": 15.37,
+          "bytes": 152924,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/packages/7876af07-990d-54b4-ab0e-23690620f79a",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 2.79,
+        "ttfb_ms": 4.07,
+        "bytes": 33878,
+        "html": false,
+        "encoding": null,
+        "queries": 2,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.0,
+          "ttfb_ms": 4.46,
+          "bytes": 33878,
+          "html": false,
+          "encoding": null,
+          "queries": 2,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.43,
+          "ttfb_ms": 3.74,
+          "bytes": 33878,
+          "html": false,
+          "encoding": null,
+          "queries": 2,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.44,
+          "ttfb_ms": 3.71,
+          "bytes": 33878,
+          "html": false,
+          "encoding": null,
+          "queries": 2,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/topics",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 195.11,
+        "ttfb_ms": 196.8,
+        "bytes": 53994,
+        "html": false,
+        "encoding": null,
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 181.01,
+          "ttfb_ms": 182.54,
+          "bytes": 53994,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 176.72,
+          "ttfb_ms": 178.24,
+          "bytes": 53994,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 169.58,
+          "ttfb_ms": 171.36,
+          "bytes": 53994,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search",
+      "cold": {
+        "status": 400,
+        "expected_status": 400,
+        "server_ms": 0.91,
+        "ttfb_ms": 2.21,
+        "bytes": 0,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 400,
+          "expected_status": 400,
+          "server_ms": 0.66,
+          "ttfb_ms": 2.31,
+          "bytes": 0,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 400,
+          "expected_status": 400,
+          "server_ms": 0.86,
+          "ttfb_ms": 2.37,
+          "bytes": 0,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 400,
+          "expected_status": 400,
+          "server_ms": 0.57,
+          "ttfb_ms": 7.79,
+          "bytes": 0,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search/preview?search=CSV",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 66.67,
+        "ttfb_ms": 67.9,
+        "bytes": 295,
+        "html": false,
+        "encoding": null,
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.92,
+          "ttfb_ms": 6.44,
+          "bytes": 295,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.43,
+          "ttfb_ms": 5.98,
+          "bytes": 295,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.58,
+          "ttfb_ms": 5.85,
+          "bytes": 295,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/jump?search=Example",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 20.22,
+        "ttfb_ms": 21.6,
+        "bytes": 1104,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.81,
+          "ttfb_ms": 6.14,
+          "bytes": 1104,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.96,
+          "ttfb_ms": 8.47,
+          "bytes": 1104,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.26,
+          "ttfb_ms": 6.75,
+          "bytes": 1104,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/compare?left=ForwardDiff&right=Zygote",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 15.2,
+        "ttfb_ms": 16.97,
+        "bytes": 18171,
+        "html": false,
+        "encoding": null,
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.73,
+          "ttfb_ms": 16.58,
+          "bytes": 18171,
+          "html": false,
+          "encoding": null,
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.07,
+          "ttfb_ms": 15.73,
+          "bytes": 18171,
+          "html": false,
+          "encoding": null,
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.13,
+          "ttfb_ms": 15.62,
+          "bytes": 18171,
+          "html": false,
+          "encoding": null,
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/evidence?search=ForwardDiff.jacobian",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 125.31,
+        "ttfb_ms": 126.81,
+        "bytes": 21664,
+        "html": false,
+        "encoding": null,
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.84,
+          "ttfb_ms": 9.34,
+          "bytes": 21664,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.69,
+          "ttfb_ms": 9.24,
+          "bytes": 21664,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.95,
+          "ttfb_ms": 9.4,
+          "bytes": 21664,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/coverage",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 7.3,
+        "ttfb_ms": 8.86,
+        "bytes": 917950,
+        "html": false,
+        "encoding": null,
+        "queries": 1,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.21,
+          "ttfb_ms": 8.71,
+          "bytes": 917950,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.67,
+          "ttfb_ms": 8.12,
+          "bytes": 917950,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.31,
+          "ttfb_ms": 10.78,
+          "bytes": 917950,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 4.23,
+        "ttfb_ms": 5.51,
+        "bytes": 9746,
+        "html": false,
+        "encoding": null,
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.08,
+          "ttfb_ms": 5.31,
+          "bytes": 9746,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.43,
+          "ttfb_ms": 19.51,
+          "bytes": 9746,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.89,
+          "ttfb_ms": 5.27,
+          "bytes": 9746,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5/dependents",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 3.33,
+        "ttfb_ms": 4.56,
+        "bytes": 2280,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.19,
+          "ttfb_ms": 4.36,
+          "bytes": 2280,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.9,
+          "ttfb_ms": 3.92,
+          "bytes": 2280,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.61,
+          "ttfb_ms": 3.56,
+          "bytes": 2280,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/opensearch.xml",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 0.67,
+        "ttfb_ms": 2.29,
+        "bytes": 325,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.42,
+          "ttfb_ms": 3.26,
+          "bytes": 325,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.56,
+          "ttfb_ms": 2.35,
+          "bytes": 325,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.54,
+          "ttfb_ms": 2.01,
+          "bytes": 325,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/robots.txt",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 0.6,
+        "ttfb_ms": 2.23,
+        "bytes": 47,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.64,
+          "ttfb_ms": 2.71,
+          "bytes": 47,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.5,
+          "ttfb_ms": 3.47,
+          "bytes": 47,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.5,
+          "ttfb_ms": 2.81,
+          "bytes": 47,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/sitemap.xml",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 349.17,
+        "ttfb_ms": 350.74,
+        "bytes": 2968055,
+        "html": false,
+        "encoding": null,
+        "queries": 46,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 336.76,
+          "ttfb_ms": 338.47,
+          "bytes": 2968055,
+          "html": false,
+          "encoding": null,
+          "queries": 46,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 344.8,
+          "ttfb_ms": 346.45,
+          "bytes": 2968055,
+          "html": false,
+          "encoding": null,
+          "queries": 46,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 336.85,
+          "ttfb_ms": 338.57,
+          "bytes": 2968055,
+          "html": false,
+          "encoding": null,
+          "queries": 46,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/llms.txt",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 8.69,
+        "ttfb_ms": 10.15,
+        "bytes": 2349,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.77,
+          "ttfb_ms": 4.82,
+          "bytes": 2349,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.66,
+          "ttfb_ms": 8.27,
+          "bytes": 2349,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.56,
+          "ttfb_ms": 3.93,
+          "bytes": 2349,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/catalog.sha256",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 0.87,
+        "ttfb_ms": 2.74,
+        "bytes": 83,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.6,
+          "ttfb_ms": 8.3,
+          "bytes": 83,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.35,
+          "ttfb_ms": 2.84,
+          "bytes": 83,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 0.71,
+          "ttfb_ms": 2.61,
+          "bytes": 83,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/catalog.jsonl.gz",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 37.97,
+        "ttfb_ms": 46.72,
+        "bytes": 54711501,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 30.94,
+          "ttfb_ms": 76.04,
+          "bytes": 54711501,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 203.76,
+          "ttfb_ms": 235.43,
+          "bytes": 54711501,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 32.77,
+          "ttfb_ms": 34.73,
+          "bytes": 54711501,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/snapshots/17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 2.74,
+        "ttfb_ms": 4.83,
+        "bytes": 302658,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.75,
+          "ttfb_ms": 3.39,
+          "bytes": 302658,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.28,
+          "ttfb_ms": 3.71,
+          "bytes": 302658,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.68,
+          "ttfb_ms": 3.03,
+          "bytes": 302658,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/snapshots/17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32/catalog.jsonl.gz",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 35.73,
+        "ttfb_ms": 37.92,
+        "bytes": 54711501,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 31.35,
+          "ttfb_ms": 34.48,
+          "bytes": 54711501,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 36.98,
+          "ttfb_ms": 45.5,
+          "bytes": 54711501,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 26.09,
+          "ttfb_ms": 28.38,
+          "bytes": 54711501,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/snapshots/17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32/delta.jsonl.gz",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 28.24,
+        "ttfb_ms": 37.91,
+        "bytes": 38018491,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 33.42,
+          "ttfb_ms": 35.23,
+          "bytes": 38018491,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 22.82,
+          "ttfb_ms": 24.67,
+          "bytes": 38018491,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 18.56,
+          "ttfb_ms": 20.5,
+          "bytes": 38018491,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/snapshots/17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32/observations.json",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 18.55,
+        "ttfb_ms": 20.35,
+        "bytes": 60590,
+        "html": false,
+        "encoding": null,
+        "queries": 0,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.53,
+          "ttfb_ms": 3.3,
+          "bytes": 60590,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.15,
+          "ttfb_ms": 2.81,
+          "bytes": 60590,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1.05,
+          "ttfb_ms": 3.02,
+          "bytes": 60590,
+          "html": false,
+          "encoding": null,
+          "queries": 0,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/sitemap.xml.gz",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 445.57,
+        "ttfb_ms": 458.57,
+        "bytes": 2968055,
+        "html": false,
+        "encoding": null,
+        "queries": 46,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 381.04,
+          "ttfb_ms": 382.77,
+          "bytes": 2968055,
+          "html": false,
+          "encoding": null,
+          "queries": 46,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 381.28,
+          "ttfb_ms": 383.34,
+          "bytes": 2968055,
+          "html": false,
+          "encoding": null,
+          "queries": 46,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 437.5,
+          "ttfb_ms": 439.32,
+          "bytes": 2968055,
+          "html": false,
+          "encoding": null,
+          "queries": 46,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages/944b1d66-785c-5afd-91f1-9de20f533193/example/970758a3d591a2a5c2a907c53f2e2f8c1b1d3537/example.jl",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 5.71,
+        "ttfb_ms": 7.42,
+        "bytes": 270,
+        "html": false,
+        "encoding": null,
+        "queries": 1,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.37,
+          "ttfb_ms": 3.84,
+          "bytes": 270,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.35,
+          "ttfb_ms": 3.83,
+          "bytes": 270,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 2.09,
+          "ttfb_ms": 3.6,
+          "bytes": 270,
+          "html": false,
+          "encoding": null,
+          "queries": 1,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=CSV",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 28.83,
+        "ttfb_ms": 30.89,
+        "bytes": 11959,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 23.36,
+          "ttfb_ms": 25.88,
+          "bytes": 11961,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 20.37,
+          "ttfb_ms": 23.02,
+          "bytes": 11962,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 19.58,
+          "ttfb_ms": 22.04,
+          "bytes": 11960,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=CSV&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 7.8,
+        "ttfb_ms": 9.56,
+        "bytes": 8777,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.97,
+          "ttfb_ms": 9.63,
+          "bytes": 8777,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.19,
+          "ttfb_ms": 11.7,
+          "bytes": 8777,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.58,
+          "ttfb_ms": 11.82,
+          "bytes": 8777,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=DataFrames",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 36.63,
+        "ttfb_ms": 38.89,
+        "bytes": 11733,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 22.55,
+          "ttfb_ms": 25.71,
+          "bytes": 11733,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 24.02,
+          "ttfb_ms": 26.84,
+          "bytes": 11735,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 19.6,
+          "ttfb_ms": 41.91,
+          "bytes": 11733,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=DataFrames&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 6.15,
+        "ttfb_ms": 16.26,
+        "bytes": 7051,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.78,
+          "ttfb_ms": 33.69,
+          "bytes": 7051,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.81,
+          "ttfb_ms": 82.32,
+          "bytes": 7051,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.67,
+          "ttfb_ms": 57.58,
+          "bytes": 7051,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=Plots",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 18.07,
+        "ttfb_ms": 20.59,
+        "bytes": 12077,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.58,
+          "ttfb_ms": 18.68,
+          "bytes": 12074,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.19,
+          "ttfb_ms": 72.71,
+          "bytes": 12074,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.29,
+          "ttfb_ms": 48.43,
+          "bytes": 12077,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=Plots&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 8.6,
+        "ttfb_ms": 29.86,
+        "bytes": 6657,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.91,
+          "ttfb_ms": 8.53,
+          "bytes": 6657,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.54,
+          "ttfb_ms": 8.13,
+          "bytes": 6657,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.82,
+          "ttfb_ms": 9.29,
+          "bytes": 6657,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=LinearAlgebra",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 50.61,
+        "ttfb_ms": 52.7,
+        "bytes": 12066,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 18.42,
+          "ttfb_ms": 138.77,
+          "bytes": 12067,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.99,
+          "ttfb_ms": 34.26,
+          "bytes": 12067,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 25.69,
+          "ttfb_ms": 28.64,
+          "bytes": 12068,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=LinearAlgebra&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 13.71,
+        "ttfb_ms": 15.58,
+        "bytes": 11060,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 11.06,
+          "ttfb_ms": 13.07,
+          "bytes": 11060,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 8.12,
+          "ttfb_ms": 10.45,
+          "bytes": 11060,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.15,
+          "ttfb_ms": 8.62,
+          "bytes": 11060,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=example.jl",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 27.41,
+        "ttfb_ms": 30.0,
+        "bytes": 13859,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 27.7,
+          "ttfb_ms": 30.7,
+          "bytes": 13859,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 33.24,
+          "ttfb_ms": 54.28,
+          "bytes": 13863,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 26.5,
+          "ttfb_ms": 29.82,
+          "bytes": 13862,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=example.jl&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 9.24,
+        "ttfb_ms": 11.31,
+        "bytes": 31468,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.01,
+          "ttfb_ms": 11.86,
+          "bytes": 31468,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 8.77,
+          "ttfb_ms": 10.72,
+          "bytes": 31468,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.31,
+          "ttfb_ms": 12.88,
+          "bytes": 31468,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=DIFFERENTIALEQUATIONS.JL",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 27.39,
+        "ttfb_ms": 30.65,
+        "bytes": 11871,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 20.41,
+          "ttfb_ms": 22.83,
+          "bytes": 11872,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 31.46,
+          "ttfb_ms": 34.44,
+          "bytes": 11870,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 22.07,
+          "ttfb_ms": 25.23,
+          "bytes": 11866,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=DIFFERENTIALEQUATIONS.JL&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 4.38,
+        "ttfb_ms": 6.36,
+        "bytes": 5982,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.09,
+          "ttfb_ms": 6.55,
+          "bytes": 5982,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.69,
+          "ttfb_ms": 11.82,
+          "bytes": 5982,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.76,
+          "ttfb_ms": 6.34,
+          "bytes": 5982,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=HTTP",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 21.65,
+        "ttfb_ms": 23.83,
+        "bytes": 11712,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 19.11,
+          "ttfb_ms": 21.28,
+          "bytes": 11708,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.55,
+          "ttfb_ms": 19.8,
+          "bytes": 11713,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.17,
+          "ttfb_ms": 19.13,
+          "bytes": 11709,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=HTTP&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 6.75,
+        "ttfb_ms": 8.31,
+        "bytes": 8781,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.9,
+          "ttfb_ms": 8.48,
+          "bytes": 8781,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.44,
+          "ttfb_ms": 8.85,
+          "bytes": 8781,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.48,
+          "ttfb_ms": 9.2,
+          "bytes": 8781,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=ForwardDiff",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 15.76,
+        "ttfb_ms": 17.87,
+        "bytes": 11737,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 8,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 36.04,
+          "ttfb_ms": 38.22,
+          "bytes": 11741,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.05,
+          "ttfb_ms": 31.81,
+          "bytes": 11745,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 15.18,
+          "ttfb_ms": 17.24,
+          "bytes": 11742,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=ForwardDiff&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 4.85,
+        "ttfb_ms": 6.33,
+        "bytes": 7832,
+        "html": false,
+        "encoding": null,
+        "queries": 3,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.22,
+          "ttfb_ms": 5.54,
+          "bytes": 7832,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.94,
+          "ttfb_ms": 5.14,
+          "bytes": 7832,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.15,
+          "ttfb_ms": 7.51,
+          "bytes": 7832,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=DataFra",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 131.38,
+        "ttfb_ms": 134.04,
+        "bytes": 12935,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 26.63,
+          "ttfb_ms": 28.83,
+          "bytes": 12933,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 32.67,
+          "ttfb_ms": 35.1,
+          "bytes": 12931,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 32.76,
+          "ttfb_ms": 36.07,
+          "bytes": 12936,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=DataFra&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 15.57,
+        "ttfb_ms": 17.18,
+        "bytes": 25661,
+        "html": false,
+        "encoding": null,
+        "queries": 5,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.84,
+          "ttfb_ms": 19.64,
+          "bytes": 25661,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 18.87,
+          "ttfb_ms": 20.59,
+          "bytes": 25661,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 16.97,
+          "ttfb_ms": 29.15,
+          "bytes": 25661,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=Differentia",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 146.17,
+        "ttfb_ms": 148.69,
+        "bytes": 15302,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 33.3,
+          "ttfb_ms": 36.18,
+          "bytes": 15302,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 30.52,
+          "ttfb_ms": 33.37,
+          "bytes": 15303,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 30.97,
+          "ttfb_ms": 34.28,
+          "bytes": 15300,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=Differentia&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 15.04,
+        "ttfb_ms": 17.76,
+        "bytes": 35832,
+        "html": false,
+        "encoding": null,
+        "queries": 5,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.6,
+          "ttfb_ms": 15.5,
+          "bytes": 35832,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.35,
+          "ttfb_ms": 19.25,
+          "bytes": 35832,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.99,
+          "ttfb_ms": 16.8,
+          "bytes": 35832,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=StaticArr",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 121.45,
+        "ttfb_ms": 132.25,
+        "bytes": 12247,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 37.06,
+          "ttfb_ms": 39.59,
+          "bytes": 12245,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 38.07,
+          "ttfb_ms": 40.51,
+          "bytes": 12245,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 37.3,
+          "ttfb_ms": 40.0,
+          "bytes": 12248,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=StaticArr&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 19.7,
+        "ttfb_ms": 21.8,
+        "bytes": 21808,
+        "html": false,
+        "encoding": null,
+        "queries": 5,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 18.8,
+          "ttfb_ms": 21.25,
+          "bytes": 21808,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.42,
+          "ttfb_ms": 15.29,
+          "bytes": 21808,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 14.52,
+          "ttfb_ms": 16.4,
+          "bytes": 21808,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=JuM",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 59.36,
+        "ttfb_ms": 62.32,
+        "bytes": 13595,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 9,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 29.98,
+          "ttfb_ms": 32.35,
+          "bytes": 13596,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 24.77,
+          "ttfb_ms": 59.0,
+          "bytes": 13589,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 32.49,
+          "ttfb_ms": 35.29,
+          "bytes": 13596,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=JuM&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 14.72,
+        "ttfb_ms": 16.68,
+        "bytes": 39867,
+        "html": false,
+        "encoding": null,
+        "queries": 4,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.72,
+          "ttfb_ms": 21.54,
+          "bytes": 39867,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.38,
+          "ttfb_ms": 18.99,
+          "bytes": 39867,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 12.9,
+          "ttfb_ms": 15.0,
+          "bytes": 39867,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=DataFrmaes",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 99.52,
+        "ttfb_ms": 101.87,
+        "bytes": 11707,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 21.92,
+          "ttfb_ms": 24.21,
+          "bytes": 11699,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 25.86,
+          "ttfb_ms": 28.38,
+          "bytes": 11710,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 22.6,
+          "ttfb_ms": 24.7,
+          "bytes": 11707,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=DataFrmaes&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 9.41,
+        "ttfb_ms": 18.74,
+        "bytes": 7053,
+        "html": false,
+        "encoding": null,
+        "queries": 5,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.1,
+          "ttfb_ms": 11.54,
+          "bytes": 7053,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.76,
+          "ttfb_ms": 11.15,
+          "bytes": 7053,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 9.06,
+          "ttfb_ms": 10.64,
+          "bytes": 7053,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=ForwadDiff",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 101.67,
+        "ttfb_ms": 104.26,
+        "bytes": 11761,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 24.41,
+          "ttfb_ms": 26.83,
+          "bytes": 11762,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 21.14,
+          "ttfb_ms": 23.19,
+          "bytes": 11761,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 17.5,
+          "ttfb_ms": 19.44,
+          "bytes": 11762,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=ForwadDiff&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 7.74,
+        "ttfb_ms": 9.13,
+        "bytes": 9287,
+        "html": false,
+        "encoding": null,
+        "queries": 5,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.7,
+          "ttfb_ms": 18.09,
+          "bytes": 9287,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 11.22,
+          "ttfb_ms": 12.92,
+          "bytes": 9287,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.32,
+          "ttfb_ms": 11.93,
+          "bytes": 9287,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=stiff+differential+equations",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 496.35,
+        "ttfb_ms": 499.81,
+        "bytes": 20635,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 14,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 199.36,
+          "ttfb_ms": 206.51,
+          "bytes": 20632,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 14,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 187.18,
+          "ttfb_ms": 190.69,
+          "bytes": 20630,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 14,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 194.44,
+          "ttfb_ms": 198.6,
+          "bytes": 20630,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 14,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=stiff+differential+equations&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 161.63,
+        "ttfb_ms": 165.34,
+        "bytes": 68849,
+        "html": false,
+        "encoding": null,
+        "queries": 9,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 146.65,
+          "ttfb_ms": 149.92,
+          "bytes": 68849,
+          "html": false,
+          "encoding": null,
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 160.76,
+          "ttfb_ms": 163.9,
+          "bytes": 68849,
+          "html": false,
+          "encoding": null,
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 160.65,
+          "ttfb_ms": 163.45,
+          "bytes": 68849,
+          "html": false,
+          "encoding": null,
+          "queries": 9,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=differential+equations",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 6930.23,
+        "ttfb_ms": 6933.67,
+        "bytes": 16691,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 16,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 642.87,
+          "ttfb_ms": 645.64,
+          "bytes": 16692,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 16,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 639.4,
+          "ttfb_ms": 642.59,
+          "bytes": 16693,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 16,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 622.98,
+          "ttfb_ms": 625.95,
+          "bytes": 16694,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 16,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=differential+equations&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 627.82,
+        "ttfb_ms": 630.17,
+        "bytes": 55988,
+        "html": false,
+        "encoding": null,
+        "queries": 11,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 560.06,
+          "ttfb_ms": 562.81,
+          "bytes": 55988,
+          "html": false,
+          "encoding": null,
+          "queries": 11,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 597.91,
+          "ttfb_ms": 600.34,
+          "bytes": 55988,
+          "html": false,
+          "encoding": null,
+          "queries": 11,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 648.41,
+          "ttfb_ms": 650.58,
+          "bytes": 55988,
+          "html": false,
+          "encoding": null,
+          "queries": 11,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=read+csv+missing+values",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 2099.74,
+        "ttfb_ms": 2104.31,
+        "bytes": 20637,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 12,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1102.37,
+          "ttfb_ms": 1106.63,
+          "bytes": 20640,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 12,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 950.82,
+          "ttfb_ms": 953.87,
+          "bytes": 20639,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 12,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 905.38,
+          "ttfb_ms": 908.48,
+          "bytes": 20638,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 12,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=read+csv+missing+values&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 1023.25,
+        "ttfb_ms": 1025.42,
+        "bytes": 61465,
+        "html": false,
+        "encoding": null,
+        "queries": 7,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 939.49,
+          "ttfb_ms": 942.08,
+          "bytes": 61465,
+          "html": false,
+          "encoding": null,
+          "queries": 7,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 879.1,
+          "ttfb_ms": 881.35,
+          "bytes": 61465,
+          "html": false,
+          "encoding": null,
+          "queries": 7,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 910.76,
+          "ttfb_ms": 912.69,
+          "bytes": 61465,
+          "html": false,
+          "encoding": null,
+          "queries": 7,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=automatic+differentiation",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 2553.03,
+        "ttfb_ms": 2557.13,
+        "bytes": 23525,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 20,
+        "repeated_selects": 1
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1226.21,
+          "ttfb_ms": 1230.12,
+          "bytes": 23521,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 20,
+          "repeated_selects": 1
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 840.99,
+          "ttfb_ms": 846.3,
+          "bytes": 23521,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 20,
+          "repeated_selects": 1
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 878.35,
+          "ttfb_ms": 882.91,
+          "bytes": 23528,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 20,
+          "repeated_selects": 1
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=automatic+differentiation&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 783.86,
+        "ttfb_ms": 786.14,
+        "bytes": 101862,
+        "html": false,
+        "encoding": null,
+        "queries": 15,
+        "repeated_selects": 1
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 799.77,
+          "ttfb_ms": 802.29,
+          "bytes": 101862,
+          "html": false,
+          "encoding": null,
+          "queries": 15,
+          "repeated_selects": 1
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1091.4,
+          "ttfb_ms": 1100.83,
+          "bytes": 101862,
+          "html": false,
+          "encoding": null,
+          "queries": 15,
+          "repeated_selects": 1
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 1161.16,
+          "ttfb_ms": 1163.99,
+          "bytes": 101862,
+          "html": false,
+          "encoding": null,
+          "queries": 15,
+          "repeated_selects": 1
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=machine+learning",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 2865.41,
+        "ttfb_ms": 2868.77,
+        "bytes": 16686,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 15,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 579.59,
+          "ttfb_ms": 582.84,
+          "bytes": 16690,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 463.63,
+          "ttfb_ms": 467.06,
+          "bytes": 16687,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 470.61,
+          "ttfb_ms": 473.64,
+          "bytes": 16689,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=machine+learning&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 454.56,
+        "ttfb_ms": 457.05,
+        "bytes": 54385,
+        "html": false,
+        "encoding": null,
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 481.13,
+          "ttfb_ms": 484.11,
+          "bytes": 54385,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 430.51,
+          "ttfb_ms": 433.01,
+          "bytes": 54385,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 452.24,
+          "ttfb_ms": 455.21,
+          "bytes": 54385,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/packages?search=sparse+matrices",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 1829.43,
+        "ttfb_ms": 1832.55,
+        "bytes": 18303,
+        "html": true,
+        "encoding": "gzip",
+        "queries": 15,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 190.24,
+          "ttfb_ms": 193.25,
+          "bytes": 18304,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 186.72,
+          "ttfb_ms": 190.17,
+          "bytes": 18303,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 186.77,
+          "ttfb_ms": 190.21,
+          "bytes": 18297,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/search?search=sparse+matrices&summary=compact",
+      "cold": {
+        "status": 200,
+        "expected_status": 200,
+        "server_ms": 572.4,
+        "ttfb_ms": 575.14,
+        "bytes": 46232,
+        "html": false,
+        "encoding": null,
+        "queries": 10,
+        "repeated_selects": 0
+      },
+      "warm": [
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 263.69,
+          "ttfb_ms": 266.48,
+          "bytes": 46232,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 229.11,
+          "ttfb_ms": 232.1,
+          "bytes": 46232,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 254.45,
+          "ttfb_ms": 282.24,
+          "bytes": 46232,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        }
+      ]
+    }
+  ],
+  "replay": null,
+  "failures": [
+    "/trending: cold server time",
+    "/trending: warm server time",
+    "/categories: cold server time",
+    "/categories: warm server time",
+    "/c: warm server time",
+    "/users: cold server time",
+    "/compare?left=ForwardDiff&right=Zygote: cold server time",
+    "/api/v1/topics: warm server time",
+    "/sitemap.xml: warm server time",
+    "/api/v1/catalog.jsonl.gz: warm server time",
+    "/sitemap.xml.gz: warm server time",
+    "/packages?search=stiff+differential+equations: warm server time",
+    "/api/v1/search?search=stiff+differential+equations&summary=compact: warm server time",
+    "/packages?search=differential+equations: cold server time",
+    "/packages?search=differential+equations: warm server time",
+    "/api/v1/search?search=differential+equations&summary=compact: cold server time",
+    "/api/v1/search?search=differential+equations&summary=compact: warm server time",
+    "/packages?search=read+csv+missing+values: cold server time",
+    "/packages?search=read+csv+missing+values: warm server time",
+    "/api/v1/search?search=read+csv+missing+values&summary=compact: cold server time",
+    "/api/v1/search?search=read+csv+missing+values&summary=compact: warm server time",
+    "/packages?search=automatic+differentiation: cold server time",
+    "/packages?search=automatic+differentiation: warm server time",
+    "/packages?search=automatic+differentiation: possible N+1",
+    "/api/v1/search?search=automatic+differentiation&summary=compact: cold server time",
+    "/api/v1/search?search=automatic+differentiation&summary=compact: warm server time",
+    "/api/v1/search?search=automatic+differentiation&summary=compact: possible N+1",
+    "/packages?search=machine+learning: cold server time",
+    "/packages?search=machine+learning: warm server time",
+    "/api/v1/search?search=machine+learning&summary=compact: warm server time",
+    "/packages?search=sparse+matrices: cold server time",
+    "/packages?search=sparse+matrices: warm server time",
+    "/api/v1/search?search=sparse+matrices&summary=compact: warm server time",
+    "/packages: warm p95 server_ms 905.38",
+    "/packages: warm p95 ttfb_ms 908.48",
+    "/api/v1/search: warm p95 server_ms 910.76",
+    "/api/v1/search: warm p95 ttfb_ms 912.69"
+  ]
+}

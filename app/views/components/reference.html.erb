@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>UI reference · Julia Packages</title>
+  <%= stylesheet_link_tag "tailwind", media: "all" %>
+  <%= favicon_link_tag "catalog-icon.png", type: "image/png" %>
+  <%= javascript_include_tag "catalog", defer: true %>
+</head>
+<body class="bg-gray-50 font-sans text-gray-950 selection:bg-indigo-100 selection:text-indigo-900 dark:bg-gray-950 dark:text-white dark:selection:bg-indigo-900 dark:selection:text-indigo-100 print:bg-white print:text-black print:[&_*]:bg-transparent! print:[&_*]:text-black! print:[&_*]:shadow-none!">
+  <% sections = [["Controls", "#controls"], ["Catalog", "#catalog"], ["Package", "#package"], ["Releases", "#releases"], ["Namespace", "#namespace"]] %>
+  <header class="border-b border-gray-950/5 bg-white dark:border-white/15 dark:bg-gray-950 print:hidden">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-2.5 lg:px-8">
+      <p class="flex items-center gap-2 text-sm/6 font-semibold">
+        <%= image_tag "/julia.svg", alt: "", class: "size-8 dark:hidden" %>
+        <%= image_tag "/julia-dark.svg", alt: "", class: "hidden size-8 dark:block" %>
+        Julia Packages
+      </p>
+      <nav aria-label="Reference sections" class="flex flex-wrap gap-2">
+        <% sections.each do |name, href| %><%= ui_button name, href:, variant: :plain, class: "min-h-11 sm:text-base/6" %><% end %>
+      </nav>
+      <%= form_tag packages_path, method: :get, role: "search", class: "flex w-full items-center gap-2 sm:w-auto" do %>
+        <div class="min-w-0 flex-1"><%= ui_input "search", type: "search", label: "Search packages", label_class: "sr-only", placeholder: "Search packages", class: "min-h-11 dark:border-white/25! dark:bg-white/10! dark:hover:border-white/40!" %></div>
+        <%= ui_button "Search", type: "submit", variant: :outline, class: "min-h-11" %>
+      <% end %>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-8 px-6 py-8 lg:px-8 lg:py-10">
+    <header>
+      <h1 class="text-2xl/8 font-semibold sm:text-xl/8">UI reference</h1>
+      <p class="mt-1 text-sm/6 text-gray-500 dark:text-gray-400">Component states and catalog layouts. The theme follows your system setting.</p>
+    </header>
+
+    <%= render "components/reference_controls" %>
+    <%= render "components/reference_surfaces" %>
+  </main>
+</body>
+</html>

@@ -15,43 +15,55 @@
   sort_options.unshift(default_option) if default_option
   default_sort = default_option ? "" : (@category&.name == "Trending" ? "updated" : "stars")
   sort = params[:sort].presence_in(sort_options.map(&:last)) || default_sort
-  order = params[:order].presence_in(%w[asc desc]) || (sort == "name" ? "asc" : "desc")
-  route_params = filters.merge(id: cur_id).compact
+  sort_label = "Sort by #{sort_options.find { |_, value| value == sort }.first.downcase}"
 %>
 
-<div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-  <details class="sm:hidden">
-    <summary class="min-h-11 cursor-pointer rounded-md border border-panel-boundary bg-white px-3 py-2.5 text-sm">
-      Sort by <%= sort_options.find { |_, value| value == sort }.first.downcase %>
-    </summary>
-    <%= form_tag public_send(cur_path, cur_id), method: "get", class: "flex flex-wrap gap-2 pt-2" do %>
-      <% filters.each do |key, value| %>
-        <%= hidden_field_tag key, value, id: nil %>
-      <% end %>
-      <% controls = [
-        [:sort, "Sort packages", options_for_select(sort_options, sort), "basis-full"],
-        [:order, "Sort direction", options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]), "shrink-0"]
-      ] %>
-      <% controls.each do |field, label, options, size| %>
-        <%= label_tag field, label, class: "sr-only" %>
-        <div class="grid min-w-0 grid-cols-1 <%= size %>">
-          <%= select_tag field, options,
-                         class: "col-start-1 row-start-1 min-h-11 w-full appearance-none rounded-md border border-panel-boundary bg-white py-2 pl-2 pr-8 text-sm forced-colors:appearance-auto" %>
-          <span aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-3 size-2 -translate-y-0.5 rotate-45 self-center justify-self-end border-r border-b border-current text-gray-600 forced-colors:hidden"></span>
-        </div>
-      <% end %>
-      <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white px-3 py-2 text-sm hover:bg-gray-50" %>
+<section class="catalog-toolbar catalog-panel space-y-3" aria-label="Package list controls">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <% if local_assigns[:window_note] %>
+      <%= yield %>
+    <% else %>
+      <span class="text-sm font-medium">Browse packages</span>
     <% end %>
-  </details>
+    <div class="flex flex-wrap items-center gap-2">
+      <details name="package-list-controls">
+        <summary aria-label="<%= sort_label %>" class="catalog-disclosure min-h-11 cursor-pointer rounded-lg border border-panel-boundary bg-white px-2 py-2.5 text-sm font-medium sm:px-3 dark:bg-gray-900">
+          <% if local_assigns[:window_note] %>
+            <span class="sm:hidden">Sort</span>
+            <span class="hidden sm:inline"><%= sort_label %></span>
+          <% else %>
+            <%= sort_label %>
+          <% end %>
+        </summary>
+        <%= form_tag public_send(cur_path, cur_id), method: "get", class: "catalog-toolbar-popover flex flex-wrap gap-3" do %>
+          <% filters.each do |key, value| %>
+            <%= hidden_field_tag key, value, id: nil %>
+          <% end %>
+          <% controls = [
+            [:sort, "Sort packages", options_for_select(sort_options, sort), "basis-full"],
+            [:order, "Sort direction", options_for_select([["Default order", ""], ["Ascending", "asc"], ["Descending", "desc"]], params[:order]), "shrink-0"]
+          ] %>
+          <% controls.each do |field, label, options, size| %>
+            <%= label_tag field, label, class: "sr-only" %>
+            <div class="grid min-w-0 grid-cols-1 <%= size %>">
+              <%= select_tag field, options,
+                             class: "col-start-1 row-start-1 min-h-11 w-full appearance-none rounded-md border border-panel-boundary bg-white dark:bg-gray-900 py-2 pl-2 pr-8 text-sm forced-colors:appearance-auto" %>
+              <span aria-hidden="true" class="pointer-events-none col-start-1 row-start-1 mr-3 size-2 -translate-y-0.5 rotate-45 self-center justify-self-end border-r border-b border-current text-gray-600 dark:text-gray-300 forced-colors:hidden"></span>
+            </div>
+          <% end %>
+          <%= submit_tag "Apply", name: nil, class: "min-h-11 rounded-md border border-panel-boundary bg-white dark:bg-gray-900 px-3 py-2 text-sm hover:bg-gray-50 dark:hover:bg-gray-800" %>
+        <% end %>
+      </details>
 
-  <nav aria-label="Sort packages" class="hidden flex-wrap gap-1 sm:flex">
-    <% sort_options.each do |label, value| %>
-      <% selected = value == sort %>
-      <% sort_params = value.present? ? { sort: value, order: selected ? (order == "asc" ? "desc" : "asc") : nil }.compact : {} %>
-      <% indicator = selected && value.present? ? (order == "asc" ? "↑ " : "↓ ") : "" %>
-      <%= link_to "#{indicator}#{label}", public_send(cur_path, route_params.merge(sort_params)),
-                  class: class_names("cs-tab", "cs-active" => selected), aria: { current: ("true" if selected) } %>
-    <% end %>
-  </nav>
-  <%= render "layouts/index_filters", cur_path: cur_path, cur_id: cur_id %>
-</div>
+      <%= render "layouts/index_filters", cur_path: cur_path, cur_id: cur_id, compact: local_assigns[:window_note].present? %>
+    </div>
+  </div>
+  <% if local_assigns[:window_note] && @trend %>
+    <details class="text-sm text-gray-600 dark:text-gray-400" data-trend-window>
+      <summary class="catalog-disclosure cursor-pointer">Request increase · 14-day windows</summary>
+      <p class="mt-1"><%= window_note %></p>
+    </details>
+  <% elsif local_assigns[:window_note] %>
+    <p class="text-sm text-gray-600 dark:text-gray-400" data-request-window><%= window_note %></p>
+  <% end %>
+</section>

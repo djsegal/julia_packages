@@ -4,7 +4,7 @@
 
 <% activity = @package.repository_activity %>
 <% readme_available = !@package.stdlib && @package.catalog_metadata.dig("source_authority", "status") != "unresolved" &&
-                      @package.readme && !@package.readme.is_empty? %>
+                  @package.readme && !@package.readme.is_empty? %>
 <% if readme_available && (pinned_readme = @package.catalog_metadata["readme"]) %>
   <% readme_available = @package.readme.revision == pinned_readme["oid"] && @package.readme.source_url == pinned_readme["source"] %>
 <% elsif @package.catalog_metadata["readme_source_conflict"] %>
@@ -25,82 +25,70 @@
    else
      "Install"
    end %>
-<div class="min-h-screen bg-gray-100">
+<div class="min-h-screen bg-gray-50 dark:bg-gray-950">
 
   <%= render partial: 'layouts/show_navbar' %>
+  <%= render "show_notice" if notice.present? %>
 
-  <div class="pb-5">
-
+  <main class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8" data-layout-grid>
     <%= render "show_header", package_labels: package_labels, package_action: package_action, manual_url: manual_url,
-               visible_sections: { readme: readme_available, dependencies: dependencies_available, activity: activity } %>
+           visible_sections: { readme: readme_available, dependencies: dependencies_available, activity: activity } %>
 
-    <main>
-
-      <% if notice.present? %>
-        <%= render partial: 'show_notice' %>
-      <% end %>
-
-      <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
-        <%= render "show_catalog", package_labels: package_labels, source_only: source_only, install_command: install_command, package_action: package_action, manual_url: manual_url %>
-        <% if @legacy_registration %>
-          <%= render "legacy_registration", entry: @legacy_registration, index: 0 %>
-        <% end %>
-        <% if @package.uuid %>
-          <div class="px-4 pb-4 sm:px-0">
-            <%= link_to "Suggest a category correction", package_correction_path(@package.slug), class: "inline-flex min-h-11 items-center rounded-md px-2 font-medium text-indigo-700 underline focus-visible:outline-2" %>
-          </div>
-        <% end %>
-        <% if (declarations = @package.catalog_metadata["project_declarations"]) %>
-          <%= render "project_declarations", declaration: declarations %>
-        <% end %>
-        <% if (advisories = @package.latest_official_advisory_status || @package.latest_advisory_status) %>
-          <%= render "catalog/advisories", observation: advisories %>
-        <% end %>
-        <% if (citations = @package.catalog_metadata["citation_metadata"]).present? %>
-          <%= render "catalog/citation_records", citations: citations %>
-        <% end %>
-
-        <% if activity %>
-          <%= render partial: "show_activity", locals: { activity: activity } %>
-        <% end %>
-
-        <% if readme_available %>
-          <%= render partial: 'show_readme' %>
-        <% end %>
-
-        <% if dependencies_available %>
-          <section aria-labelledby="dependencies">
-            <h2 id="dependencies" class="px-4 pt-3 text-lg font-semibold text-gray-900 sm:px-0">Dependencies</h2>
-            <%= render partial: 'show_dependencies' %>
-            <% if downstream.present? %>
-              <details class="my-4 rounded-xl border border-panel-boundary bg-white px-5 py-4 shadow-sm">
-                <summary class="cursor-pointer font-semibold text-gray-900">Downstream source references (<%= downstream.size %>)</summary>
-                <p class="mt-2 text-sm text-gray-700">Static source observations with declared compatibility.</p>
-                <ul class="mt-3 space-y-4 text-sm">
-                  <% downstream.each do |reference| %>
-                    <li>
-                      <%= link_to "#{reference['name']} #{reference['version']}",
-                            package_release_path(uuid: reference["uuid"], registry: reference["registry"], version: reference["version"]),
-                            class: "font-medium text-indigo-700 underline" %>
-                      <span class="text-gray-700"> · <%= reference["observation"] == "static_method_extension" ? "Method extension" : "Qualified reference" %></span>
-                      <pre class="mt-2 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-3 py-2 text-gray-100"><code><%= reference["excerpt"] %></code></pre>
-                      <%= link_to "#{reference['path']}:#{reference['line']}", reference["source"], class: "break-all text-indigo-700 underline" %>
-                      <% if (compat = reference.dig("dependency", "compat")).present? %>
-                        <span class="text-gray-700"> · Declares <%= @package.name %> <%= compat %></span>
-                      <% end %>
-                    </li>
-                  <% end %>
-                </ul>
-              </details>
-            <% end %>
-          </section>
-        <% end %>
-
+    <%= render "show_catalog", package_labels: package_labels, source_only: source_only, install_command: install_command, package_action: package_action, manual_url: manual_url %>
+    <%= render "related", package: @package %>
+    <% if @legacy_registration %>
+      <%= render "legacy_registration", entry: @legacy_registration, index: 0 %>
+    <% end %>
+    <% if @package.uuid %>
+      <div class="catalog-panel">
+        <%= link_to "Suggest a category correction", package_correction_path(@package.slug), class: "inline-flex min-h-11 items-center rounded-md font-medium text-indigo-700 dark:text-indigo-300 underline focus-visible:outline-2" %>
       </div>
+    <% end %>
+    <% if (declarations = @package.catalog_metadata["project_declarations"]) %>
+      <%= render "project_declarations", declaration: declarations %>
+    <% end %>
+    <% if (advisories = @package.latest_official_advisory_status || @package.latest_advisory_status) %>
+      <%= render "catalog/advisories", observation: advisories %>
+    <% end %>
+    <% if (citations = @package.catalog_metadata["citation_metadata"]).present? %>
+      <%= render "catalog/citation_records", citations: citations %>
+    <% end %>
 
-    </main>
+    <% if activity %>
+      <%= render partial: "show_activity", locals: { activity: activity } %>
+    <% end %>
 
-  </div>
+    <% if readme_available %>
+      <%= render partial: 'show_readme' %>
+    <% end %>
 
+    <% if dependencies_available %>
+      <section class="catalog-panel space-y-4" aria-labelledby="dependencies">
+        <h2 id="dependencies" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Dependencies</h2>
+        <%= render partial: 'show_dependencies' %>
+        <% if downstream.present? %>
+          <details class="rounded-xl border border-panel-boundary p-4 sm:p-6">
+            <summary class="cursor-pointer font-semibold text-gray-900 dark:text-gray-100">Downstream source references (<%= downstream.size %>)</summary>
+            <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Static source observations with declared compatibility.</p>
+            <ul class="mt-3 space-y-4 text-sm">
+              <% downstream.each do |reference| %>
+                <li>
+                  <%= link_to "#{reference['name']} #{reference['version']}",
+                        package_release_path(uuid: reference["uuid"], registry: reference["registry"], version: reference["version"]),
+                        class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>
+                  <span class="text-gray-700 dark:text-gray-300"> · <%= reference["observation"] == "static_method_extension" ? "Method extension" : "Qualified reference" %></span>
+                  <pre class="mt-2 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 dark:bg-gray-800 ring-1 ring-inset ring-gray-200 dark:ring-gray-700 px-3 py-2 text-gray-800 dark:text-gray-200"><code><%= reference["excerpt"] %></code></pre>
+                  <%= link_to "#{reference['path']}:#{reference['line']}", reference["source"], class: "break-all text-indigo-700 dark:text-indigo-300 underline" %>
+                  <% if (compat = reference.dig("dependency", "compat")).present? %>
+                    <span class="text-gray-700 dark:text-gray-300"> · Declares <%= @package.name %> <%= compat %></span>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          </details>
+        <% end %>
+      </section>
+    <% end %>
+
+  </main>
 </div>

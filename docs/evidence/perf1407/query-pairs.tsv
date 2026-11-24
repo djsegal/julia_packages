@@ -1,0 +1,171 @@
+intent	query_a	query_b
+identity	Arrow.jl	ARROW
+identity	SQLite.jl	SQLITE
+identity	JSON3.jl	JSON3
+identity	YAML.jl	YAML
+identity	EzXML.jl	EZXML
+identity	JLD2.jl	JLD2
+identity	NCDatasets.jl	NCDATASETS
+identity	NetCDF.jl	NETCDF
+identity	HDF5.jl	HDF5
+identity	Parquet2.jl	PARQUET2
+identity	Glob.jl	GLOB
+identity	CodecZlib.jl	CODECZLIB
+identity	TranscodingStreams.jl	TRANSCODINGSTREAMS
+identity	ZipFile.jl	ZIPFILE
+identity	Tables.jl	TABLES
+identity	StructTypes.jl	STRUCTTYPES
+identity	OrderedCollections.jl	ORDEREDCOLLECTIONS
+identity	DataStructures.jl	DATASTRUCTURES
+identity	OffsetArrays.jl	OFFSETARRAYS
+identity	FillArrays.jl	FILLARRAYS
+identity	NamedDims.jl	NAMEDDIMS
+identity	DimensionalData.jl	DIMENSIONALDATA
+identity	Unitful.jl	UNITFUL
+identity	Measurements.jl	MEASUREMENTS
+identity	IntervalArithmetic.jl	INTERVALARITHMETIC
+identity	Distributions.jl	DISTRIBUTIONS
+identity	HypothesisTests.jl	HYPOTHESISTESTS
+identity	KernelDensity.jl	KERNELDENSITY
+identity	GLM.jl	GLM
+identity	MixedModels.jl	MIXEDMODELS
+identity	Turing.jl	TURING
+identity	Gen.jl	GEN
+identity	Flux.jl	FLUX
+identity	Lux.jl	LUX
+identity	MLJ.jl	MLJ
+identity	Optim.jl	OPTIM
+identity	JuMP.jl	JUMP
+identity	HiGHS.jl	HIGHS
+identity	Ipopt.jl	IPOPT
+identity	NLopt.jl	NLOPT
+typo	Distributons	Distirbutions
+typo	Interpoaltions	Interpolatons
+typo	Datastructres	DataStrucutres
+typo	Measurments	Measuerments
+typo	SparseMatirxColorings	SparseMatrixColorngs
+typo	Symblics	Symboilcs
+typo	Polynomails	Polynomals
+typo	Sundias	Sundails
+typo	ProgresMeter	ProgressMetre
+typo	PrettyTabels	PrettyTabls
+typo	DiferentiationInterface	DifferentiationInterfaec
+typo	SpecialFunctons	SpecialFunctinos
+typo	KernelDensitiy	KernalDensity
+typo	BenchmarkTols	BenchamrkTools
+typo	PkgTempaltes	PkgTempltes
+typo	Documenetr	Documnter
+typo	WoodburryMatrices	WoodburyMatirces
+typo	NearesNeighbors	NearestNeigbors
+typo	NeuralPDEe	NueralPDE
+typo	Enyzme	Enzymee
+symbol	StatsBase.sample	StatsBase.fit
+symbol	DataFrames.groupby	DataFrames.combine
+symbol	CSV.File	CSV.read
+symbol	JSON3.read	JSON3.write
+symbol	Arrow.Table	Arrow.write
+symbol	Unitful.uconvert	Unitful.ustrip
+symbol	Distributions.pdf	Distributions.quantile
+symbol	Optim.optimize	Optim.minimizer
+symbol	Graphs.dijkstra_shortest_paths	Graphs.connected_components
+symbol	Flux.Dense	Flux.train!
+symbol	Symbolics.expand	Symbolics.jacobian
+symbol	FFTW.fft	FFTW.plan_fft
+symbol	Base.getindex	Base.view
+symbol	LinearAlgebra.eigen	LinearAlgebra.svd
+symbol	SparseArrays.sparse	SparseArrays.spzeros
+symbol	Random.seed!	Random.randperm
+symbol	Statistics.mean	Statistics.std
+symbol	Dates.Date	Dates.DateTime
+symbol	LinearAlgebra.mul!(C, A, B)	LinearAlgebra.ldiv!(A, B)
+symbol	ForwardDiff.gradient(f, x)	ForwardDiff.derivative(f, x)
+symbol	JuMP.@variable(model, x >= 0)	JuMP.@constraint(model, x <= 2)
+symbol	StaticArrays.SVector(1, 2, 3)	StaticArrays.SMatrix{2,2}
+symbol	BenchmarkTools.@benchmark f(x)	BenchmarkTools.@btime sum(xs)
+symbol	DataFrames.transform(df, :x => mean)	DataFrames.select(df, :x)
+symbol	HDF5.h5open(path, "r")	HDF5.h5write(path, "x", x)
+symbol	CSV.read("file.csv", DataFrame)	CSV.write("file.csv", df)
+symbol	Plots.scatter(x, y)	Plots.heatmap(A)
+symbol	CairoMakie.Figure()	CairoMakie.Axis(fig[1, 1])
+symbol	Printf.@sprintf("%.2f", x)	Printf.@printf("%d", n)
+symbol	QuadGK.quadgk(sin, 0, pi)	QuadGK.quadgk(x -> exp(-x^2), -Inf, Inf)
+task	I have a function and need the area under its curve	What can integrate a callable function numerically?
+task	find where a continuous function crosses zero	solve f(x) = 0 for a single real variable
+task	fit an exponential curve to noisy measurements	least squares fit for a nonlinear model
+task	I need derivatives of code with complex control flow	differentiate Julia programs in reverse mode
+task	my PDE produces a very large sparse matrix	find a few eigenvalues of a large sparse matrix
+task	solve a big linear system without storing the matrix	iterative matrix free solution for Ax=b
+task	handle a system of equations with delays in the state	solve a delay differential equation with history
+task	simulate a stochastic differential equation with Brownian noise	integrate an SDE driven by a Wiener process
+task	integrate a differential algebraic system with constraints	DAE solver for an implicit mass matrix system
+task	fit sensitivity parameters in a dynamical system	differentiate through an ODE solution for parameter fitting
+task	create a smooth curve through irregular 1d samples	interpolate values between points on a nonuniform grid
+task	resample a recorded waveform from 48kHz to 16kHz	change the sample rate of audio with anti-alias filtering
+task	extract a spectrogram from this signal	compute a short time Fourier transform over overlapping frames
+task	clean up low frequency drift in a sampled signal	apply a high pass digital filter to time series
+task	read audio samples and sample rate from a WAV file	load a wave recording as numerical samples
+task	import multi-band georeferenced raster tiles	open a GeoTIFF with its coordinate reference system
+task	turn latitude and longitude into a projected coordinate	reproject coordinate pairs into another CRS
+task	find the intersection of two geographic polygons	compute polygon overlap for vector map features
+task	work with weather fields indexed by time and latitude	load multidimensional climate grids with coordinate axes
+task	open an ESRI shapefile and inspect the feature attributes	read a .shp vector dataset as geometry and metadata
+task	find the closest vector in a point cloud	nearest neighbor lookup over points in multiple dimensions
+task	build a shortest route through a weighted network	find the minimum cost path between two graph nodes
+task	split a graph into dense communities	detect communities in a network of connected vertices
+task	group similar sample vectors automatically	k means cluster rows of measured features
+task	see whether a cloud of high dimensional points has groups	project features into 2D with t SNE or UMAP
+task	fit a random forest to tabular labels	train an ensemble of decision trees for classification
+task	train gradient boosted trees for a tabular regression problem	fit boosted decision trees to predict a numeric column
+task	predict whether an observation is positive with a logit model	fit logistic regression with a binomial response
+task	fit an ordinary least squares model using a formula	run a linear regression on table columns
+task	estimate a confidence interval from repeated resampling	bootstrap a statistic by sampling observations with replacement
+task	compare two independent groups with a t test	test whether two independent samples have different means
+task	estimate a smooth density from univariate data	kernel density estimate from a sample of measurements
+task	simulate observations from a multivariate normal distribution	draw samples from a Gaussian with a covariance matrix
+task	how can I sample a hierarchical model with NUTS	run Hamiltonian Monte Carlo on a probabilistic model
+task	inspect convergence across several MCMC chains	compute effective sample size and R hat for posterior draws
+task	forecast tomorrow from a seasonal time series	fit an ARIMA style forecasting model with seasonality
+task	fit a time series model with unobserved state	Kalman filter for noisy sequential measurements
+task	track dimensions through calculations with physical quantities	store SI units with numbers and convert between them
+task	propagate the uncertainty of independent measured values	calculations with error bars that propagate through formulas
+task	bound floating point calculations using interval arithmetic	compute with rigorous numeric ranges
+task	multiply and factor expressions symbolically	expand and simplify an algebraic expression in Julia
+task	find eigenvectors for a small dense matrix	diagonalize a square numeric array
+task	do fast 3D geometry with fixed size vectors	store small fixed length vectors without allocating at runtime
+task	store arrays whose first index is zero	use array axes with a custom non-one starting index
+task	represent a large zero matrix without allocating each zero	lazy array that repeats a constant value
+task	use a GPU array with Julia broadcasting	run broadcasted array operations on an NVIDIA GPU
+task	use Julia arrays and kernels on an AMD GPU	run GPU compute on ROCm hardware
+task	port one kernel between NVIDIA and AMD devices	write backend independent GPU kernels
+task	run the same loop in parallel on several CPU cores	multithread reductions over a collection
+task	read millions of events as a stream instead of all at once	process line delimited JSON one record at a time
+task	talk to a local SQLite database using SQL queries	execute a SELECT on an embedded SQLite database
+task	read tabular data written to an Arrow IPC file	load Apache Arrow data into Julia column vectors
+task	open an Excel workbook and read named sheets	parse a spreadsheet from an xlsx file
+task	pretty print a table of results in the terminal	format columns and headers for a terminal table
+task	build docs from Julia docstrings into a web site	generate API documentation from source docstrings
+task	make a progress bar for a long running loop	display progress and elapsed time for an iterator
+task	get stable measurements for short functions	benchmark runtime and allocations with repeated samples
+task	generate a skeleton for a new Julia package	create a starter repository with tests and CI templates
+task	structured command line argument parsing	parse named flags and positional arguments for a Julia CLI
+task	call a REST endpoint and parse the response	make an HTTP client request from Julia
+task	host a basic HTTP API with endpoints	route HTTP requests to Julia handler functions
+task	exchange arrays between Julia and Python	call a Python function from Julia with numeric arrays
+task	plot a large scatter plot rendered to SVG	export a scatterplot to a vector graphics file
+task	interactively rotate a 3D surface	plot 3D data in a live window on the desktop
+task	find a JPEG decoder to get an RGB matrix	load JPEG files as an array of image pixels
+task	resize and rotate an image	transform image coordinates and resample the pixel grid
+task	find connected foreground regions in a binary image	label connected components in a segmented image
+task	optimize a model with a nonlinear objective and bounds	minimize a nonlinear function with box constraints
+task	solve a linear program with nonnegative variables	choose a Julia solver for linear objective and constraints
+task	constrain a semidefinite matrix during optimization	solve an SDP with a positive semidefinite constraint
+alternatives	alternative to Plots for interactive plots in a browser	what else can I use besides Plots for web-based interactive figures?
+alternatives	alternative to DataFrames for labeled N-dimensional arrays	what should replace DataFrames for a grid with named axes?
+alternatives	alternative to CSV for portable binary columnar tables	which binary column store should I use instead of comma separated values?
+alternatives	alternative to ForwardDiff for gradients with many parameters	which reverse-mode tool could replace ForwardDiff for a large gradient?
+alternatives	alternative to PythonCall for Python interoperability	what else can call Python libraries in Julia besides PythonCall?
+alternatives	alternative to SQLite for local analytical queries over Parquet	what can query Parquet directly with SQL instead of SQLite?
+alternatives	alternative to JuMP for formulating convex problems	is there a Julia tool like CVXPY that I can use instead of JuMP?
+alternatives	alternative to DifferentialEquations for explicit Runge Kutta ODE solves	which smaller Julia dependency can solve explicit ODEs?
+alternatives	alternative to GLM for hierarchical regressions	what Julia package handles random effects where GLM does not?
+alternatives	alternative to Flux for functional neural network layers	which deep learning library separates model parameters from layer state?

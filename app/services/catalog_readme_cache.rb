@@ -3,7 +3,7 @@ require "tempfile"
 
 class CatalogReadmeCache
   DIRECTORIES = %w[github-readmes github-projects github-code-projects reviewed-publisher-readmes reviewed-release-readmes release-readmes].freeze
-  GITHUB_SOURCE = %r{\Ahttps://github\.com/([\w.-]+/[\w.-]+)/blob/([a-f0-9]{40}(?:[a-f0-9]{24})?)/((?:[\w.-]+/)*)README\.md\z}
+  GITHUB_SOURCE = %r{\Ahttps://github\.com/([\w.-]+/[\w.-]+)/blob/([a-f0-9]{40}(?:[a-f0-9]{24})?)/((?:[\w.-]+/)*)(?i:README\.md)\z}
   SHA1_OID = /\A[a-f0-9]{40}\z/
   SHA256_OID = /\A[a-f0-9]{64}\z/
   UUID = /\A[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\z/

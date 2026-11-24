@@ -1,58 +1,61 @@
 <% content_for :page_title, "Compare Julia packages" %>
-<main class="mx-auto max-w-5xl px-4 py-8 sm:px-8">
-  <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-indigo-700">
-    <%= link_to "JuliaPackages", root_path, class: "underline" %>
-    <%= link_to "Packages", packages_path, class: "underline" %>
-    <% if @comparison_topic %>
-      <% topic_filters = package_navigation_params.except("topic", "depender", "dependee").merge("page" => params[:page]).compact %>
-      <%= link_to @comparison_topic.name, cat_path(@comparison_topic, **topic_filters.symbolize_keys), class: "underline" %>
-    <% end %>
-  </nav>
-  <h1 class="text-3xl font-semibold text-gray-900">Compare packages</h1>
-  <% if @guide_pairs %>
-    <nav aria-label="Pairs in this guide" class="mt-4 flex flex-wrap gap-3 text-sm text-indigo-700">
-      <% @guide_pairs.each do |pair| %>
-        <% url = @julia_version ? "#{pair[:url]}&#{{ julia_version: @julia_version }.to_query}" : pair[:url] %>
-        <%= link_to pair[:names].join(" and "), url, class: "underline" %>
+<%= render "layouts/show_navbar" %>
+<main class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8" data-layout-grid>
+  <header class="catalog-panel space-y-4">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap gap-x-4 gap-y-2 text-sm text-indigo-700 dark:text-indigo-300">
+      <%= link_to "JuliaPackages", root_path, class: "underline" %>
+      <%= link_to "Packages", packages_path, class: "underline" %>
+      <% if @comparison_topic %>
+        <% topic_filters = package_navigation_params.except("topic", "depender", "dependee").merge("page" => params[:page]).compact %>
+        <%= link_to @comparison_topic.name, cat_path(@comparison_topic, **topic_filters.symbolize_keys), class: "underline" %>
       <% end %>
     </nav>
-  <% end %>
-  <% if @comparison_guide && @comparison.all? %>
-    <details class="mt-4">
-      <summary class="cursor-pointer text-sm font-medium text-indigo-700">Compare a different pair</summary>
-  <% else %>
-    <p class="mt-2 text-gray-700">Enter a package name, UUID, or path like /p/example.</p>
-  <% end %>
-  <%= form_with url: compare_path, method: :get, local: true, class: "my-5 flex flex-wrap items-end gap-3" do |form| %>
-    <%= form.hidden_field :topic, value: @comparison_guide if @comparison_guide %>
-    <% %i[left right].each_with_index do |side, index| %>
-      <% selected = @comparison[index] %>
-      <div class="min-w-0 flex-1 basis-52">
-        <%= form.label side, "Package #{index + 1}", class: "mb-1 block text-sm font-medium" %>
-        <%= form.hidden_field "#{side}_uuid", value: selected[:uuid] if selected && selected[:uuid] %>
-        <%= form.text_field side, value: selected&.fetch(:name) || @requested[index], required: true, maxlength: 200,
-                            class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
-      </div>
+    <h1 class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">Compare packages</h1>
+    <% if @guide_pairs %>
+      <nav aria-label="Pairs in this guide" class="flex flex-wrap gap-3 text-sm text-indigo-700 dark:text-indigo-300">
+        <% @guide_pairs.each do |pair| %>
+          <% url = @julia_version ? "#{pair[:url]}&#{{ julia_version: @julia_version }.to_query}" : pair[:url] %>
+          <%= link_to pair[:names].join(" and "), url, class: "underline" %>
+        <% end %>
+      </nav>
     <% end %>
-    <div class="min-w-0 flex-1 basis-52">
-      <%= form.label :task, "Task (optional)", class: "mb-1 block text-sm font-medium" %>
-      <%= form.text_field :task, value: @task, maxlength: 200,
-                          class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
-    </div>
-    <div class="min-w-0 flex-1 basis-52">
-      <%= form.label :julia_version, "Julia runtime version (optional)", class: "mb-1 block text-sm font-medium" %>
-      <%= form.text_field :julia_version, value: @julia_version, placeholder: "1.10.8", pattern: '[0-9]+\.[0-9]+\.[0-9]+',
-                          class: "w-full rounded-md border border-gray-300 bg-white px-3 py-2" %>
-    </div>
-    <%= form.submit "Compare", class: "rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
-  <% end %>
-  <% if @comparison_guide && @comparison.all? %>
-    </details>
-  <% end %>
+    <% if @comparison_guide && @comparison.all? %>
+      <details class="space-y-3">
+        <summary class="cursor-pointer text-sm font-medium text-indigo-700 dark:text-indigo-300">Compare a different pair</summary>
+    <% else %>
+      <p class="text-gray-700 dark:text-gray-300">Enter a package name, UUID, or path like /p/example.</p>
+    <% end %>
+    <%= form_with url: compare_path, method: :get, local: true, class: "grid grid-cols-2 items-end gap-3" do |form| %>
+      <%= form.hidden_field :topic, value: @comparison_guide if @comparison_guide %>
+      <% %i[left right].each_with_index do |side, index| %>
+        <% selected = @comparison[index] %>
+        <div class="min-w-0">
+          <%= form.label side, "Package #{index + 1}", class: "mb-1 block text-sm font-medium" %>
+          <%= form.hidden_field "#{side}_uuid", value: selected[:uuid] if selected && selected[:uuid] %>
+          <%= form.text_field side, value: selected&.fetch(:name) || @requested[index], required: true, maxlength: 200,
+                              class: "min-h-11 w-full rounded-md border bg-white dark:bg-gray-900 px-3 py-2" %>
+        </div>
+      <% end %>
+      <div class="min-w-0">
+        <%= form.label :task, "Task (optional)", class: "mb-1 block text-sm font-medium" %>
+        <%= form.text_field :task, value: @task, maxlength: 200,
+                            class: "min-h-11 w-full rounded-md border bg-white dark:bg-gray-900 px-3 py-2" %>
+      </div>
+      <div class="min-w-0">
+        <%= form.label :julia_version, "Julia runtime version (optional)", class: "mb-1 block text-sm font-medium" %>
+        <%= form.text_field :julia_version, value: @julia_version, placeholder: "1.10.8", pattern: '[0-9]+\.[0-9]+\.[0-9]+',
+                            class: "min-h-11 w-full rounded-md border bg-white dark:bg-gray-900 px-3 py-2" %>
+      </div>
+      <%= form.submit "Compare", class: "col-span-2 min-h-11 justify-self-start rounded-md bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800" %>
+    <% end %>
+    <% if @comparison_guide && @comparison.all? %>
+      </details>
+    <% end %>
+  </header>
   <% if @comparison_guides.present? %>
-    <section class="mt-6" aria-labelledby="guided-comparisons">
-      <h2 id="guided-comparisons" class="text-xl font-semibold text-gray-900">Guided comparisons</h2>
-      <ul class="mt-2 space-y-2 text-sm text-indigo-700">
+    <section class="catalog-panel space-y-3" aria-labelledby="guided-comparisons">
+      <h2 id="guided-comparisons" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Guided comparisons</h2>
+      <ul class="space-y-3 text-sm text-indigo-700 dark:text-indigo-300">
         <% @comparison_guides.each do |guide| %>
           <li><%= link_to guide.fetch(:title), guide.fetch(:url), class: "underline" %></li>
         <% end %>
@@ -61,28 +64,31 @@
   <% end %>
   <% @comparison.each_with_index do |package, index| %>
     <% if (choices = @comparison_choices[index]) %>
-      <p class="text-gray-700">Choose an identity for package <%= index + 1 %>.</p>
-      <ul class="mt-1 mb-4 space-y-1 break-all text-sm">
-        <% choices.each do |choice| %>
-          <% values = @requested.dup %>
-          <% values[index] = choice["uuid"] || "/p/#{choice['slug']}" %>
-          <li><%= link_to [choice["name"], choice["repository_url"], choice["uuid"]].compact.join(" · "),
-                          compare_path(left: values[0], right: values[1], task: @task, topic: @comparison_guide, julia_version: @julia_version),
-                          class: "text-indigo-700 underline" %></li>
-        <% end %>
-      </ul>
+      <section class="catalog-panel space-y-3" aria-label="Package identity choices">
+        <p class="text-gray-700 dark:text-gray-300">Choose an identity for package <%= index + 1 %>.</p>
+        <ul class="space-y-3 break-all text-sm">
+          <% choices.each do |choice| %>
+            <% values = @requested.dup %>
+            <% values[index] = choice["uuid"] || "/p/#{choice['slug']}" %>
+            <li><%= link_to [choice["name"], choice["repository_url"], choice["uuid"]].compact.join(" · "),
+                            compare_path(left: values[0], right: values[1], task: @task, topic: @comparison_guide, julia_version: @julia_version),
+                            class: "text-indigo-700 dark:text-indigo-300 underline" %></li>
+          <% end %>
+        </ul>
+      </section>
     <% elsif package.nil? && @requested[index].present? %>
-      <p class="text-gray-700">Package <%= index + 1 %> could not be resolved. <%= link_to "Search the catalog", packages_path(search: @requested[index]), class: "text-indigo-700 underline" %></p>
+      <p class="catalog-panel">Package <%= index + 1 %> could not be resolved. <%= link_to "Search the catalog", packages_path(search: @requested[index]), class: "text-indigo-700 dark:text-indigo-300 underline" %></p>
     <% end %>
   <% end %>
   <% if @comparison.all? %>
-    <div class="mt-4 overflow-hidden rounded-lg border border-panel-boundary">
+    <section class="catalog-panel space-y-4" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Comparison</h2>
       <table class="block w-full border-collapse text-sm sm:table" role="table" aria-label="Package comparison">
         <thead class="block sm:table-header-group" role="rowgroup">
-          <tr class="grid grid-cols-2 bg-gray-100 text-left sm:table-row" role="row">
+          <tr class="grid grid-cols-2 bg-gray-100 dark:bg-gray-800 text-left sm:table-row" role="row">
             <th scope="col" class="sr-only sm:not-sr-only sm:p-3" role="columnheader">Field</th>
             <% @comparison.each do |package| %>
-              <th scope="col" class="min-w-0 break-words p-3 sm:w-2/5" role="columnheader"><%= link_to safe_join(package[:name].split(/(?<=[a-z0-9])(?=[A-Z])/), tag.wbr), package[:url], aria: { label: package[:name] }, class: "text-indigo-700 underline" %></th>
+              <th scope="col" class="min-w-0 break-words p-3 sm:w-2/5" role="columnheader"><%= link_to safe_join(package[:name].split(/(?<=[a-z0-9])(?=[A-Z])/), tag.wbr), package[:url], aria: { label: package[:name] }, class: "text-indigo-700 dark:text-indigo-300 underline" %></th>
             <% end %>
           </tr>
         </thead>
@@ -95,20 +101,20 @@
                   <% if (evidence = package[:task_evidence]) %>
                     <p class="font-medium"><%= evidence["role"] %></p>
                     <% if evidence["kind"] == "official_manual" %>
-                      <%= link_to "Julia #{evidence['julia_version']} manual", evidence["url"], class: "mt-2 block text-indigo-700 underline" %>
-                      <%= link_to "Exact shipped source", evidence["source"], class: "mt-1 block text-indigo-700 underline" %>
+                      <%= link_to "Julia #{evidence['julia_version']} manual", evidence["url"], class: "mt-2 block text-indigo-700 dark:text-indigo-300 underline" %>
+                      <%= link_to "Exact shipped source", evidence["source"], class: "mt-1 block text-indigo-700 dark:text-indigo-300 underline" %>
                     <% else %>
                       <% unless evidence["role"] %>
                         <p class="whitespace-pre-wrap"><%= truncate(evidence["excerpt"].gsub(/!?\[([^\]]+)\]\s*\([^)]+\)/, '\1'), length: 240, separator: " ") %></p>
                       <% end %>
-                      <%= link_to "#{evidence["version"]} · Source excerpt", evidence["url"], class: "mt-2 block text-indigo-700 underline" %>
-                      <p class="text-xs text-gray-600"><%= safe_join(evidence["path"].split("/"), safe_join(["/", tag.wbr])) %>:<%= evidence["first_line"] %></p>
+                      <%= link_to "#{evidence["version"]} · Source excerpt", evidence["url"], class: "mt-2 block text-indigo-700 dark:text-indigo-300 underline" %>
+                      <p class="text-xs text-gray-600 dark:text-gray-300"><%= safe_join(evidence["path"].split("/"), safe_join(["/", tag.wbr])) %>:<%= evidence["first_line"] %></p>
                       <% if (proof = evidence["proof_lines"]) && evidence["proof_source"] %>
-                        <%= link_to "Release source, lines #{proof.join('–')}", evidence["proof_source"], class: "mt-1 block text-indigo-700 underline" %>
+                        <%= link_to ['Release source', source_line_label(proof)].compact.join(', '), evidence["proof_source"], class: "mt-1 block text-indigo-700 dark:text-indigo-300 underline" %>
                       <% end %>
                     <% end %>
                     <% if (reviewed = evidence["reviewed_on"]) %>
-                      <p class="mt-1 text-xs text-gray-600">Reviewed <time datetime="<%= reviewed %>"><%= reviewed %></time></p>
+                      <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">Reviewed <time datetime="<%= reviewed %>"><%= reviewed %></time></p>
                     <% end %>
                   <% else %>
                     Unknown
@@ -125,7 +131,7 @@
                   <% if (execution = package.dig(:task_evidence, "execution")) %>
                     <p>Inputs <%= execution.fetch("input").join(", ") %></p>
                     <p><%= execution.fetch("output").join(" · ").tr("=", " ") %></p>
-                    <p class="mt-1 text-xs text-gray-600">Julia <%= execution["julia"] %> · <%= execution["platform"] %> · <%= execution["observed_at"].first(10) %></p>
+                    <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">Julia <%= execution["julia"] %> · <%= execution["platform"] %> · <%= execution["observed_at"].first(10) %></p>
                   <% else %>
                     Unknown
                   <% end %>
@@ -143,13 +149,13 @@
                     <% result = capsule.fetch(key) %>
                     <p><%= result.fetch("status").humanize %></p>
                     <% if result["detail"] %><p><%= result["detail"] %></p><% end %>
-                    <p class="mt-1 text-xs text-gray-600">Julia <%= capsule["julia"] %> · <%= capsule["platform"] %> · <%= capsule["observed_at"].first(10) %></p>
+                    <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">Julia <%= capsule["julia"] %> · <%= capsule["platform"] %> · <%= capsule["observed_at"].first(10) %></p>
                     <% if (recheck = package.dig(:task_evidence, "capsule_recheck")) && (phase = recheck[key]) %>
                       <p class="mt-2 font-medium">Recheck · <%= phase.fetch("status").humanize %></p>
                       <% if phase["detail"] %><p><%= phase["detail"] %></p><% end %>
-                      <p class="mt-1 text-xs text-gray-600">Julia <%= recheck["julia"] %> · <%= recheck["platform"] %> · <%= recheck["observed_at"].first(10) %></p>
+                      <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">Julia <%= recheck["julia"] %> · <%= recheck["platform"] %> · <%= recheck["observed_at"].first(10) %></p>
                       <% if (manifest = phase["manifest_sha256"]) %>
-                        <details class="mt-1 text-xs text-gray-600">
+                        <details class="mt-1 text-xs text-gray-600 dark:text-gray-300">
                           <summary class="cursor-pointer">Pinned environment</summary>
                           <p>Manifest <code class="break-all"><%= manifest %></code></p>
                           <p>Registry <code class="break-all"><%= recheck["registry_sha256"] %></code></p>
@@ -176,9 +182,9 @@
                         <li>
                           <%= link_to "#{row.fetch('version')} · #{row.fetch('registry_name')}",
                                       package_release_path(uuid: row["uuid"], registry: row["registry"], version: row["version"], tree: row["tree"]),
-                                      class: "text-indigo-700 underline" %>
+                                      class: "text-indigo-700 dark:text-indigo-300 underline" %>
                           <p><%= row.fetch("runtime_status").humanize %> · Julia <%= row["julia"] %> · <%= row["platform"] %></p>
-                          <p class="text-xs text-gray-600">
+                          <p class="text-xs text-gray-600 dark:text-gray-300">
                             <% %w[install precompile load test].each do |phase| %>
                               <span class="inline-block"><%= phase.humanize %> <%= row.dig("phases", phase, "status")&.humanize || "unmeasured" %></span>
                             <% end %>
@@ -200,8 +206,8 @@
             "Repository subdirectory" => ->(p) { p[:subdir] },
             "Registry Julia compatibility" => ->(p) { render("catalog/julia_compatibility", checks: p[:julia_compatibility]) if @julia_version },
             "License evidence" => ->(p) { render("catalog/license_evidence", license: p[:license_evidence]) },
-            "Documentation" => ->(p) { link_to("Manual", p[:documentation], class: "text-indigo-700 underline") if p[:documentation] },
-            "Homepage" => ->(p) { link_to("Project homepage", p[:homepage], class: "text-indigo-700 underline") if p[:homepage] },
+            "Documentation" => ->(p) { link_to("Manual", p[:documentation], class: "text-indigo-700 dark:text-indigo-300 underline") if p[:documentation] },
+            "Homepage" => ->(p) { link_to("Project homepage", p[:homepage], class: "text-indigo-700 dark:text-indigo-300 underline") if p[:homepage] },
             "Local build observation" => ->(p) { p[:build]&.then { |b| [b["version"], "Julia #{b["julia"]}", b["platform"],
               {"exact_tree_matched" => "Exact tree", "version_only" => "Version-level", "tree_conflict" => "Different tree"}[p[:build_source_scope]],
               (b["load"] ? "Load passed" : b["failure_class"] unless p[:build_source_scope] == "tree_conflict")].compact.join(" · ") } },
@@ -220,8 +226,8 @@
           <% end %>
         </tbody>
       </table>
-    </div>
-    <%= link_to "Comparison JSON", "/api/v1/compare?#{request.query_parameters.slice('left', 'right', 'left_uuid', 'right_uuid', 'task', 'topic', 'julia_version').to_query}",
-                class: "mt-4 inline-block text-sm text-indigo-700 underline" %>
+      <%= link_to "Comparison JSON", "/api/v1/compare?#{request.query_parameters.slice('left', 'right', 'left_uuid', 'right_uuid', 'task', 'topic', 'julia_version').to_query}",
+                class: "inline-block text-sm text-indigo-700 dark:text-indigo-300 underline" %>
+    </section>
   <% end %>
 </main>

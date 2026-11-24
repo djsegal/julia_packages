@@ -35,6 +35,33 @@ class UsersController < ApplicationController
     unless @user.unattributed?
       @namespace_url = @user.namespace_url(@user.packages.where.not(repository_url: nil).order(:id).pick(:repository_url))
       @publisher_activity = @user.repository_activity if request.format.html?
+      if request.format.html?
+        reviews = JSON.parse(Rails.root.join("docs/evidence/vision1394c/reviewed-publisher-history.json").read)
+        verified = Package.where.not(uuid: nil).where(canonical_package_id: nil)
+        candidates = verified.where(user_id: @user.id)
+        if @namespace_url
+          previous = "#{Package.sanitize_sql_like(@namespace_url)}/%"
+          candidates = candidates.or(verified.where(<<~SQL.squish, previous))
+            EXISTS (SELECT 1 FROM jsonb_array_elements(COALESCE(catalog_metadata->'source_history', '[]')) AS event
+                    WHERE event->>'kind' = 'publisher_repository_move' AND event->>'previous_repository' ILIKE ?)
+          SQL
+        end
+        moves = reviews.fetch("moves").select do |move|
+          move.values_at("previous_repository", "repository").any? { |repository| @user.namespace_url(repository) }
+        end.group_by { |move| move.fetch("uuid") }
+        @publisher_history = candidates.or(verified.where(uuid: moves.keys)).order(:name, :uuid).filter_map do |package|
+          package.publisher_timeline(@user, reviewed_moves: moves.fetch(package.uuid, []))
+        end
+        authors = reviews.fetch("authors").select do |author|
+          author.fetch("namespaces").any? { |name| @user.name.casecmp?(name) }
+        end
+        projects = verified.where(uuid: authors.pluck("uuid")).index_by(&:uuid)
+        @author_history = authors.filter_map do |author|
+          package = projects[author.fetch("uuid")]
+          [author, package] if package&.reviewed_author_declaration?(author)
+        end.group_by { |author, _| author.fetch("account_id") }
+          .select { |_, releases| releases.map { |_, package| package.uuid }.uniq.size >= 2 }
+      end
     end
     @verified_package_count = @user.packages.where.not(uuid: nil).count
   end

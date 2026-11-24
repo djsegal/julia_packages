@@ -86,4 +86,59 @@ class ReleaseDependentsTest < ActionDispatch::IntegrationTest
     get "#{base}/1.0.0/dependents", params: { after: page.fetch("next_cursor"), symbol: "Example.adjust!" }
     assert_response :bad_request
   end
+
+  REGISTRY = "23338594-aafe-5451-b93e-139f81909106"
+  TREE = "a" * 40
+  DEPENDENT_TREE = "b" * 40
+
+  test "only tests against the selected dependency tree are attached" do
+    dependency = packages(:one)
+    depender = packages(:two)
+    coordinate = { "registry" => REGISTRY, "version" => "2.0.0", "tree" => DEPENDENT_TREE }
+    test_receipt = coordinate.merge("name" => depender.name, "uuid" => "4bd27bd4-fa2e-40f7-8fd8-328c71d4cefa",
+      "publisher_execution" => { "status" => "verified", "path" => "test/runtests.jl" },
+      "dependency_pins" => [{ "uuid" => dependency.uuid, "version" => "1.0.0", "tree" => TREE }])
+    unrelated = test_receipt.merge("dependency_pins" => [test_receipt["dependency_pins"].first.merge("tree" => "c" * 40)])
+    dependency.update!(catalog_metadata: { "registrations" => [{
+      "registry" => { "uuid" => REGISTRY }, "versions" => { "1.0.0" => { "git-tree-sha1" => TREE } }
+    }] })
+    depender.update!(uuid: test_receipt["uuid"], registered: true, catalog_metadata: {
+      "registrations" => [{ "registry" => { "uuid" => REGISTRY }, "versions" => { "2.0.0" => { "git-tree-sha1" => DEPENDENT_TREE } },
+        "dependencies" => { "2" => { dependency.name => dependency.uuid } },
+        "compat" => { "2" => { dependency.name => "1" } } }],
+      "runtime_observations" => [test_receipt, unrelated]
+    })
+    get "/api/v1/releases/#{dependency.uuid}/#{REGISTRY}/1.0.0/dependents"
+    assert_response :success
+    assert_equal [test_receipt], response.parsed_body.fetch("rows").sole.fetch("publisher_regression_tests")
+  end
+
+  test "release HTML distinguishes pending, passed and failed build phases" do
+    package = packages(:one)
+    version = "9.0.0"
+    metadata = { "latest_version" => version, "registrations" => [{
+      "registry" => { "uuid" => REGISTRY, "name" => "General" },
+      "versions" => { version => { "git-tree-sha1" => TREE } }
+    }] }
+    release = "/releases/#{package.uuid}/#{REGISTRY}/#{version}"
+    target = { "version" => version, "julia" => "1.13.5", "platform" => "test-platform",
+               "cache_mode" => "fresh_job_depot", "source_tree" => TREE }
+    [
+      [nil, "Pending", "Pending"],
+      [target.merge("install" => true, "precompile" => true, "load" => true), "Loaded", "Passed"],
+      [target.merge("install" => true, "failure_phase" => "precompile", "failure_class" => "worker_exit"),
+       "Failed at precompile", "Failed"],
+      [target.merge("failure_phase" => "install", "failure_class" => "timeout"), "Timed out", "Timed out"],
+      [target.merge("failure_class" => "missing_result"), "Infrastructure error", "Unmeasured"]
+    ].each do |build, status, phase|
+      package.update!(catalog_metadata: metadata.merge("build" => build))
+      get release
+      assert_response :success
+      assert_select "section[aria-labelledby='local-phases']" do
+        assert_select "p", text: status
+        assert_select "dd", text: phase
+        assert_select "p", text: /test-platform.*Fresh job depot/m if build
+      end
+    end
+  end
 end

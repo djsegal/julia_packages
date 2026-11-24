@@ -1,0 +1,68 @@
+{
+  "sparse jacobian": [
+    {
+      "type": "baseline",
+      "elapsed_ms": 3385.81,
+      "rows": 15
+    },
+    {
+      "type": "candidate",
+      "elapsed_ms": 1862.39,
+      "rows": 15
+    },
+    {
+      "type": "candidate",
+      "elapsed_ms": 2045.11,
+      "rows": 15
+    },
+    {
+      "type": "baseline",
+      "elapsed_ms": 2712.02,
+      "rows": 15
+    }
+  ],
+  "automatic differentiation": [
+    {
+      "type": "baseline",
+      "elapsed_ms": 1242.26,
+      "rows": 15
+    },
+    {
+      "type": "candidate",
+      "elapsed_ms": 841.8,
+      "rows": 15
+    },
+    {
+      "type": "candidate",
+      "elapsed_ms": 639.74,
+      "rows": 15
+    },
+    {
+      "type": "baseline",
+      "elapsed_ms": 919.19,
+      "rows": 15
+    }
+  ],
+  "read csv missing values": [
+    {
+      "type": "baseline",
+      "elapsed_ms": 1559.3,
+      "rows": 15
+    },
+    {
+      "type": "candidate",
+      "elapsed_ms": 1072.02,
+      "rows": 15
+    },
+    {
+      "type": "candidate",
+      "elapsed_ms": 1113.51,
+      "rows": 15
+    },
+    {
+      "type": "baseline",
+      "elapsed_ms": 1225.78,
+      "rows": 15
+    }
+  ]
+}

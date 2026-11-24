@@ -1,0 +1,12 @@
+<details class="group relative w-max" <%= "open" if open %>>
+  <%= tag.summary(**ui_attributes(class_names(UiHelper::BUTTON, UiHelper::BUTTON_STYLES.fetch(:outline), "list-none [&::-webkit-details-marker]:hidden"), options)) do %>
+    <%= label %>
+    <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" class="size-4 shrink-0 group-open:rotate-180 text-gray-500 dark:text-gray-400"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <% end %>
+  <ul class="absolute start-0 z-10 mt-2 w-max rounded-xl bg-white p-1 shadow-lg ring-1 ring-gray-950/10 dark:bg-gray-800 dark:ring-white/10">
+    <% items.each do |name, href| %>
+      <li><%= ui_button name, href: href || "#", disabled: href.nil?, variant: :plain,
+        class: "flex w-full justify-start border-0 font-normal hover:bg-indigo-700 hover:text-white focus-visible:bg-indigo-700 focus-visible:text-white dark:hover:bg-indigo-700 dark:focus-visible:bg-indigo-700 aria-disabled:pointer-events-none" %></li>
+    <% end %>
+  </ul>
+</details>

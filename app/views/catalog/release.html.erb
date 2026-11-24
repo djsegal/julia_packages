@@ -1,32 +1,40 @@
 <% content_for :page_title, "#{@package.name} #{@version}" %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-  <nav class="mb-5 flex flex-wrap gap-4 text-sm text-indigo-700">
+  <nav class="mb-5 flex flex-wrap gap-4 text-sm text-indigo-700 dark:text-indigo-300">
     <%= link_to @package.name, pkg_path(@package, anchor: "versions"), class: "underline" %>
     <%= link_to "Release JSON", "/api/v1#{request.path}?#{request.query_parameters.merge('tree' => @tree, 'compare_tree' => @compare_tree).compact.to_query}", class: "underline" %>
   </nav>
-  <h1 class="wrap-anywhere text-3xl font-semibold text-gray-900"><%= @package.julia_runtime? ? "Julia runtime source" : @package.name %> <%= @version %></h1>
+  <h1 class="wrap-anywhere text-3xl font-semibold text-gray-900 dark:text-gray-100"><%= @package.julia_runtime? ? "Julia runtime source" : @package.name %> <%= @version %></h1>
   <% if @package.julia_runtime? %>
-    <p class="mt-2 text-sm text-gray-700">Historical registry source. <%= link_to "Install Julia", Package::JULIA_INSTALL_URL, class: "font-medium text-indigo-700 underline" %>.</p>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Historical registry source. <%= link_to "Install Julia", Package::JULIA_INSTALL_URL, class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>.</p>
   <% end %>
-  <p class="mt-2 text-gray-700"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
+  <p class="mt-2 text-gray-700 dark:text-gray-300"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
+  <% if @registered_release_tag %>
+    <% timestamp = @registered_release_tag.fetch("tagged_at") %>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+      Tagged <time datetime="<%= timestamp %>"><%= timestamp.first(10) %></time> as
+      <%= link_to_if(@registered_release_tag["publisher_source"].present?, @registered_release_tag.fetch("tag"),
+                     @registered_release_tag["publisher_source"], class: "text-indigo-700 dark:text-indigo-300 underline") %>.
+    </p>
+  <% end %>
   <% if (identity = @release_identity_conflict || @release_fields&.fetch("project_identity", nil)) %>
     <details id="release-project-identity" class="mt-4 rounded-lg border border-panel-boundary px-4 py-3">
       <summary class="cursor-pointer font-semibold">Archived Project identity</summary>
-      <p class="mt-2 text-sm text-gray-700">
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
         <%= identity["project_path"] || "The archived Project file" %> declares
         <%= "#{identity['declared_name']} with" if identity["declared_name"].present? %>
         UUID <code class="break-all"><%= identity["declared_uuid"] %></code>.
       </p>
       <% if @release_identity_conflict %>
-        <p class="mt-2 text-sm text-gray-700">This registry release records UUID <code class="break-all"><%= @package.uuid %></code>.
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">This registry release records UUID <code class="break-all"><%= @package.uuid %></code>.
           Package-attributed excerpts and install instructions are withheld for this release.</p>
         <% if @archive_declared_package %>
-          <p class="mt-2 text-sm text-gray-700"><%= link_to "Catalog entry for the declared UUID", pkg_path(@archive_declared_package), class: "text-indigo-700 underline" %></p>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= link_to "Catalog entry for the declared UUID", pkg_path(@archive_declared_package), class: "text-indigo-700 dark:text-indigo-300 underline" %></p>
         <% end %>
       <% end %>
       <% if identity["project_blob"] %>
-        <p class="mt-2 text-sm text-gray-700">Project Git blob <code class="break-all"><%= identity["project_blob"] %></code></p>
-        <p class="mt-2 text-sm text-gray-700">Archive SHA-256 <code class="break-all"><%= identity["archive_sha256"] %></code></p>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Project Git blob <code class="break-all"><%= identity["project_blob"] %></code></p>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Archive SHA-256 <code class="break-all"><%= identity["archive_sha256"] %></code></p>
       <% end %>
     </details>
   <% end %>
@@ -34,10 +42,10 @@
     <%= render "catalog/registry_deprecation", observation: @registration["deprecation"].merge("registry" => @registration["registry"]) %>
   <% end %>
   <% if @historical_registry %>
-    <p class="mt-2 text-sm text-gray-700">Historical fixture registry evidence.</p>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Historical fixture registry evidence.</p>
   <% end %>
   <% @registry_events.each do |event| %>
-    <p class="mt-2 text-sm text-gray-700">
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
       <%= event["kind"] == "registry_yank" ? "Observed yank in #{@registration.dig('registry', 'name')}" : "Observed addition to #{@registration.dig('registry', 'name')}" %>
       <time datetime="<%= event['observed_at'] %>"><%= event['observed_at'].first(10) %></time>.
     </p>
@@ -46,35 +54,67 @@
     <%= form.hidden_field :tree, value: @tree %>
     <div>
       <%= form.label :julia_version, "Julia runtime version", class: "block text-sm font-medium" %>
-      <%= form.text_field :julia_version, value: @julia_version, placeholder: "1.10.8", pattern: '[0-9]+\.[0-9]+\.[0-9]+', class: "rounded-md border bg-white px-3 py-2" %>
+      <%= form.text_field :julia_version, value: @julia_version, placeholder: "1.10.8", pattern: '[0-9]+\.[0-9]+\.[0-9]+', class: "rounded-md border bg-white dark:bg-gray-900 px-3 py-2" %>
     </div>
     <% if @registration.fetch("versions").size > 1 %>
       <div>
         <%= form.label :compare_version, "Compare with release", class: "block text-sm font-medium" %>
         <%= form.select :compare_version, RegistryRelease.ordered_versions(@registration.fetch("versions").keys - [@version]),
-                        { include_blank: "Select a release", selected: @compare_version }, class: "rounded-md border bg-white px-3 py-2" %>
+                        { include_blank: "Select a release", selected: @compare_version }, class: "rounded-md border bg-white dark:bg-gray-900 px-3 py-2" %>
       </div>
     <% end %>
     <div>
       <%= form.label :platform, "Artifact platform or selectors", class: "block text-sm font-medium" %>
       <%= form.text_field :platform, value: @platform, placeholder: "arch=aarch64,os=macos", maxlength: 160,
-                          "aria-describedby": "platform-help", class: "w-full rounded-md border bg-white px-3 py-2" %>
-      <p id="platform-help" class="mt-1 text-xs text-gray-700">Find indexed declarations by triplet or comma-separated tags. Omit tags to see the broader platform family.</p>
+                          "aria-describedby": "platform-help", class: "w-full rounded-md border bg-white dark:bg-gray-900 px-3 py-2" %>
+      <p id="platform-help" class="mt-1 text-xs text-gray-700 dark:text-gray-300">Find indexed declarations by triplet or comma-separated tags. Omit tags to see the broader platform family.</p>
     </div>
     <%= form.submit "Check releases", class: "rounded-md bg-indigo-600 px-4 py-2 text-white" %>
   <% end %>
   <% if @selection %>
     <%= render "release_selection", selection: @selection %>
     <% if @compare_tree %>
+      <% snapshot = params[:comparison_snapshot].presence || @catalog_revision[:catalog_revision] %>
       <%= link_to "Permalink to this comparison", package_release_path(uuid: @package.uuid,
                   registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree,
                   compare_version: @compare_version, compare_tree: @compare_tree, platform: @platform, julia_version: @julia_version),
-                  class: "mt-2 inline-block text-sm text-indigo-700 underline" %>
+                  class: "mt-2 inline-block text-sm text-indigo-700 dark:text-indigo-300 underline" %>
+      <% registry = @registration.dig("registry", "uuid") %>
+      <% difference = ReleaseSelection.snapshot_difference(ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}"),
+                snapshot, @package.uuid, registry, before: [@compare_version, @compare_tree], after: [@version, @tree]) %>
+      <section class="mt-4 rounded-lg border border-panel-boundary p-4" aria-labelledby="snapshot-diff">
+        <h2 id="snapshot-diff" class="text-lg font-semibold">Stored release diff</h2>
+        <% if difference %>
+          <%= link_to "Permalink to stored diff", package_release_path(uuid: @package.uuid, registry: registry,
+              version: @version, tree: @tree, compare_version: @compare_version, compare_tree: @compare_tree,
+              comparison_snapshot: snapshot, anchor: "snapshot-diff"), class: "text-sm text-indigo-700 dark:text-indigo-300 underline" %>
+          <p class="break-all text-sm">Snapshot <code><%= snapshot %></code></p>
+          <% difference.fetch(:releases).each do |release| %>
+            <details class="mt-2 text-sm">
+              <summary>Release <%= release.fetch(:version) %> declarations and receipt coordinates</summary>
+              <pre class="whitespace-pre-wrap break-all"><%= JSON.pretty_generate(release.except(:files)) %></pre>
+            </details>
+          <% end %>
+          <% if difference[:files].nil? %>
+            <p class="mt-2 text-sm">The snapshot lacks indexed source files for at least one tree.</p>
+          <% elsif difference[:files].empty? %>
+            <p class="mt-2 text-sm">No blob changes among indexed release files.</p>
+          <% else %>
+            <ul class="mt-2 space-y-2 text-sm">
+              <% difference[:files].each do |path, before, after| %>
+                <li class="break-all"><strong><%= path %></strong> · <%= before || "Added" %> → <%= after || "Removed" %></li>
+              <% end %>
+            </ul>
+          <% end %>
+        <% else %>
+          <p class="mt-2 text-sm">No stored comparison matches these release coordinates.</p>
+        <% end %>
+      </section>
     <% end %>
   <% else %>
     <%= render "julia_compatibility", checks: [@julia_compatibility] %>
   <% end %>
-  <p class="mt-2 text-sm text-gray-700">Registry declarations cover this release’s Julia version constraint. Resolver, install, and execution evidence appear separately.</p>
+  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Registry declarations cover this release’s Julia version constraint. Resolver, install, and execution evidence appear separately.</p>
   <details class="mt-5 rounded-lg border border-panel-boundary px-4 py-3">
     <summary class="cursor-pointer font-semibold">Release provenance</summary>
     <dl class="my-3 space-y-3">
@@ -88,7 +128,7 @@
       <% end %>
     </dl>
     <% if @archive && @release_observations.none? { |observation| observation["source"] == @archive && observation["status"] == "verified_exact_tree" } %>
-      <%= link_to "Package-server archive", @archive, class: "text-indigo-700 underline" %>
+      <%= link_to "Package-server archive", @archive, class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% end %>
     <%= render "release_provenance", registry: @registration["registry"], observations: @release_observations,
                bare_fields: @release_identity_conflict ? nil : @bare_release_fields %>
@@ -96,24 +136,24 @@
       <h2 class="font-semibold">Publisher file</h2>
       <% if @publisher_file %>
         <%= link_to "#{@publisher_file['path']}:#{@publisher_file['first_line']}", @publisher_file["source"],
-                    class: "break-all text-indigo-700 underline" %>
-        <%= link_to "Indexed passage", @publisher_file["url"], class: "ml-2 inline-block text-indigo-700 underline" %>
+                    class: "break-all text-indigo-700 dark:text-indigo-300 underline" %>
+        <%= link_to "Indexed passage", @publisher_file["url"], class: "ml-2 inline-block text-indigo-700 dark:text-indigo-300 underline" %>
         <p class="mt-1 break-all">Git blob <code><%= @publisher_file["blob"] %></code></p>
       <% elsif !@reviewed_readme_locator %>
         <p class="mt-1">Publisher file verification pending for this release.</p>
       <% end %>
       <% if @reviewed_readme_locator %>
-        <p class="mt-1"><%= link_to "Verified publisher README", @reviewed_readme_locator.fetch("source"), class: "text-indigo-700 underline" %></p>
+        <p class="mt-1"><%= link_to "Verified publisher README", @reviewed_readme_locator.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %></p>
         <p class="break-all">Git blob <code><%= @reviewed_readme_locator["blob"] %></code></p>
       <% end %>
     </div>
   </details>
   <% if @release_source_review %>
-    <p class="mt-3 break-words text-sm text-gray-700"><%= @release_source_review["rationale"] %></p>
+    <p class="mt-3 break-words text-sm text-gray-700 dark:text-gray-300"><%= @release_source_review["rationale"] %></p>
     <% if @release_source_review["files"].present? %>
       <ul class="mt-2 space-y-1 text-sm">
         <% @release_source_review["files"].each do |file| %>
-          <li><%= link_to file["path"], file["source"], class: "break-all text-indigo-700 underline" %> · Public Git blob</li>
+          <li><%= link_to file["path"], file["source"], class: "break-all text-indigo-700 dark:text-indigo-300 underline" %> · Public Git blob</li>
         <% end %>
       </ul>
     <% end %>
@@ -121,12 +161,12 @@
   <% if @reviewed_topics.present? %>
     <details class="mt-5 rounded-lg border border-panel-boundary px-4 py-3">
       <summary class="cursor-pointer font-semibold">Topic sources</summary>
-      <ul class="mt-2 space-y-3 text-sm text-gray-700">
+      <ul class="mt-2 space-y-3 text-sm text-gray-700 dark:text-gray-300">
         <% @reviewed_topics.each do |claim| %>
           <li>
             <strong><%= claim["subcategory"] %></strong> ·
             <% if claim["source"].to_s.start_with?("https://") %>
-              <%= link_to claim.dig("evidence", "path"), claim["source"], class: "break-all text-indigo-700 underline" %>
+              <%= link_to claim.dig("evidence", "path"), claim["source"], class: "break-all text-indigo-700 dark:text-indigo-300 underline" %>
             <% else %>
               Checked local release · <code class="break-all"><%= claim.dig("evidence", "path") %></code>
             <% end %>
@@ -141,72 +181,82 @@
   <% if @cross_runtime_test %>
     <section aria-labelledby="cross-runtime-test" class="my-6 rounded-lg border border-panel-boundary px-4 py-3">
       <h2 id="cross-runtime-test" class="font-semibold">Local tests across Julia releases</h2>
-      <p class="mt-2 text-sm text-gray-700">Publisher suite and independent stream checks on <%= @cross_runtime_test.fetch("platform") %>.</p>
-      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Publisher suite and independent stream checks on <%= @cross_runtime_test.fetch("platform") %>.</p>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700 dark:text-gray-300">
         <% @cross_runtime_test.fetch("runtimes").each do |julia, run| %>
           <li>Julia <%= julia %> · <%= run.fetch("assertions_passed") %> publisher assertions passed</li>
         <% end %>
       </ul>
-      <p class="mt-2 text-sm text-gray-700"><%= @cross_runtime_test.dig("samples", "sample_values") %> sampled values matched. Registry generation <code><%= @cross_runtime_test.fetch("registry_generation").first(12) %></code>.</p>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= @cross_runtime_test.dig("samples", "sample_values") %> sampled values matched. Registry generation <code><%= @cross_runtime_test.fetch("registry_generation").first(12) %></code>.</p>
     </section>
   <% end %>
   <% if @publisher_test %>
     <section aria-labelledby="publisher-test" class="my-6 rounded-lg border border-panel-boundary px-4 py-3">
       <h2 id="publisher-test" class="font-semibold">Publisher test suite</h2>
-      <p class="mt-2 text-sm text-gray-700">Passed in the guarded local environment through <code><%= @publisher_test.dig("test_entry", "path") %></code>.</p>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Passed in the guarded local environment through <code><%= @publisher_test.dig("test_entry", "path") %></code>.</p>
       <% if (environment = @publisher_test["execution_environment"]) %>
-        <p class="mt-1 text-sm text-gray-700">
+        <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
           <%= environment.fetch("assertions_passed") %> assertions passed on Julia <%= environment.fetch("julia") %>, <%= environment.fetch("platform") %>.
           Used existing package images and compiled modules with the shipped <%= environment.fetch("test_dependencies").join(", ") %> library.
         </p>
       <% elsif @publisher_test["test_manifest_sha256"] %>
-        <p class="mt-1 break-all text-sm text-gray-700">Test Manifest SHA-256 <code><%= @publisher_test["test_manifest_sha256"] %></code></p>
+        <p class="mt-1 break-all text-sm text-gray-700 dark:text-gray-300">Test Manifest SHA-256 <code><%= @publisher_test["test_manifest_sha256"] %></code></p>
       <% end %>
     </section>
   <% end %>
   <% if @documented_example %>
-    <%= render "catalog/documented_example", package: @package, example: @documented_example, on_release: true %>
+    <%= render "catalog/documented_example", package: @package, example: @documented_example, on_release: true,
+               runtime: @julia_version, platform: @platform %>
   <% end %>
   <% if @examples.any? %>
     <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="release-examples">
       <h2 id="release-examples" class="text-lg font-semibold">Documented examples</h2>
       <% @examples.each do |example| %>
         <div class="mt-3">
-          <%= link_to "#{example.locator['path']}:#{example.locator['first_line']}", evidence_path(example.id), class: "break-all text-sm text-indigo-700 underline" %>
-          <pre class="mt-1 overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="example-<%= example.id %>"><%= example.excerpt %></code></pre>
-          <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="example-<%= example.id %>">Copy example from <%= example.locator['path'] %>, line <%= example.locator['first_line'] %></button>
+          <%= link_to "#{example.locator['path']}:#{example.locator['first_line']}", evidence_path(example.id), class: "break-all text-sm text-indigo-700 dark:text-indigo-300 underline" %>
+          <pre class="mt-1 overflow-x-auto whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 dark:bg-gray-800 ring-1 ring-inset ring-gray-200 dark:ring-gray-700 px-4 py-3 text-sm text-gray-800 dark:text-gray-200"><code id="example-<%= example.id %>"><%= example.excerpt %></code></pre>
+          <button type="button" class="mt-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:underline" hidden data-copy-command="example-<%= example.id %>">Copy example from <%= example.locator['path'] %>, line <%= example.locator['first_line'] %></button>
         </div>
       <% end %>
     </section>
   <% end %>
   <%= render "catalog/runtime_observations", observations: @runtime_observations, release_links: false %>
-  <% if @local_build %>
-    <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="local-phases">
+  <section class="mt-5 rounded-lg border border-panel-boundary px-4 py-4" aria-labelledby="local-phases">
       <h2 id="local-phases" class="text-lg font-semibold">Local build observation</h2>
-      <p class="mt-1 text-sm text-gray-700">
-        Julia <%= @local_build["julia"] %> · <%= @local_build["platform"] %> ·
+      <% local_build = @local_build if @local_build &&
+           (!@julia_version || @local_build["julia"] == @julia_version) &&
+           (!@platform || @local_build["platform"] == @platform) %>
+      <p class="mt-1 text-sm text-gray-700 dark:text-gray-300"><%= @build_source_scope == "tree_conflict" && local_build ? "Different source tree" : @package.build_status(local_build) %></p>
+      <% if local_build %>
+      <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
+        Julia <%= local_build["julia"] %> · <%= local_build["platform"] || "Unrecorded platform" %> ·
+        <%= local_build["cache_mode"]&.humanize || "Unrecorded cache mode" %> ·
         <%= {"exact_tree_matched" => "Exact source tree matched", "version_only" => "Version-level observation",
              "tree_conflict" => "Observation for a different source tree"}.fetch(@build_source_scope) %>
-        <%= @local_build["observed_at"] %>
+        <%= local_build["observed_at"] %>
       </p>
+      <% if local_build["failure_class"] %>
+        <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">Failure class <code><%= local_build["failure_class"] %></code></p>
+      <% end %>
       <% if @build_source_scope == "tree_conflict" %>
-        <p class="mt-1 break-all text-sm text-gray-700">Measured tree <code><%= @local_build["source_tree"] %></code>.</p>
-      <% else %>
+        <p class="mt-1 break-all text-sm text-gray-700 dark:text-gray-300">Measured tree <code><%= local_build["source_tree"] %></code>.</p>
+      <% end %>
+      <% end %>
+      <% unless @build_source_scope == "tree_conflict" && local_build %>
       <dl class="mt-2 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
         <% %w[install precompile load test].each do |phase| %>
           <div>
             <dt class="font-semibold"><%= phase.humanize %></dt>
-            <dd><%= @local_build[phase] ? "Passed" : (@local_build["failure_phase"] == phase ? "Failed" : "Unmeasured") %></dd>
+            <dd><%= @package.build_phase_status(local_build, phase) %></dd>
           </div>
         <% end %>
       </dl>
       <% end %>
-    </section>
-  <% end %>
+  </section>
   <% if @pkg_apps %>
     <section class="mt-7" aria-labelledby="pkg-apps">
-      <h2 id="pkg-apps" class="text-xl font-semibold text-gray-900">Declared Pkg apps</h2>
-      <p class="mt-2 text-sm"><%= link_to "Pkg app support", "https://pkgdocs.julialang.org/v1/apps/", class: "text-indigo-700 underline" %> is experimental. App installation and execution are unmeasured.</p>
+      <h2 id="pkg-apps" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Declared Pkg apps</h2>
+      <p class="mt-2 text-sm"><%= link_to "Pkg app support", "https://pkgdocs.julialang.org/v1/apps/", class: "text-indigo-700 dark:text-indigo-300 underline" %> is experimental. App installation and execution are unmeasured.</p>
       <ul class="mt-2 list-inside list-disc break-all text-sm">
         <% @pkg_apps.fetch("executables").each do |app| %>
           <li><code><%= app.fetch("executable") %></code><% if app["submodule"] %> · <%= app["submodule"] %><% end %>
@@ -214,15 +264,15 @@
         <% end %>
       </ul>
       <p class="mt-2 text-sm">
-        <%= link_to @pkg_apps.fetch("path"), @pkg_apps.fetch("source"), class: "text-indigo-700 underline" %>
+        <%= link_to @pkg_apps.fetch("path"), @pkg_apps.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
         · Git blob <code class="break-all"><%= @pkg_apps.fetch("blob") %></code>
         <% if @pkg_apps["julia_compat"] %> · Package Julia compatibility <code><%= @pkg_apps["julia_compat"] %></code><% end %>
       </p>
       <% if @pkg_apps["install_recipe"] %>
-        <details class="mt-3 text-sm text-gray-700">
+        <details class="mt-3 text-sm text-gray-700 dark:text-gray-300">
           <summary class="cursor-pointer font-medium">Install app from General at version <%= @version %></summary>
-          <pre class="mt-3 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 px-4 py-3 text-sm text-gray-100"><code id="pkg-app-command"><%= @pkg_apps["install_recipe"] %></code></pre>
-          <button type="button" class="mt-2 text-sm font-medium text-indigo-700 hover:underline" hidden data-copy-command="pkg-app-command">Copy app install command</button>
+          <pre class="mt-3 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 dark:bg-gray-800 ring-1 ring-inset ring-gray-200 dark:ring-gray-700 px-4 py-3 text-sm text-gray-800 dark:text-gray-200"><code id="pkg-app-command"><%= @pkg_apps["install_recipe"] %></code></pre>
+          <button type="button" class="mt-2 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:underline" hidden data-copy-command="pkg-app-command">Copy app install command</button>
         </details>
       <% end %>
     </section>
@@ -236,7 +286,7 @@
     <% end %>
     <% if (artifacts = @release_fields["binary_artifacts"]) %>
       <section class="mt-7" aria-labelledby="binary-artifacts">
-        <h2 id="binary-artifacts" class="text-xl font-semibold text-gray-900">Declared binary artifacts</h2>
+        <h2 id="binary-artifacts" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Declared binary artifacts</h2>
         <p class="mt-2 text-sm"><%= artifacts["packaging"] == "jll_manifest" ? "LazyJLLWrappers manifest" : "JLLWrappers source files" %></p>
         <% if artifacts["common_products"].any? %>
           <h3 class="mt-3 font-semibold">Products shared across the indexed declarations</h3>
@@ -244,7 +294,7 @@
             <% artifacts["common_products"].each do |product| %>
               <li><code><%= product["name"] %></code> · <%= product["kind"] %> ·
                 <%= link_to "#{product.dig('source', 'path')}:#{product.dig('source', 'line')}",
-                            @release_fields.fetch("source"), class: "text-indigo-700 underline" %></li>
+                            @release_fields.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %></li>
             <% end %>
           </ul>
         <% end %>
@@ -252,7 +302,7 @@
           <details class="mt-3 text-sm">
             <summary class="cursor-pointer font-medium">Declared platform entries (<%= platforms.size %>)</summary>
             <p class="mt-2"><%= link_to artifacts.dig("platform_source", "path"), @release_fields.fetch("source"),
-                                       class: "text-indigo-700 underline" %></p>
+                                       class: "text-indigo-700 dark:text-indigo-300 underline" %></p>
             <ul class="mt-2 list-inside list-disc break-words">
               <% platforms.each do |entry| %>
                 <li><%= entry["platform"] || [entry["artifact"], entry["selectors"].sort.map { |key, value| "#{key}=#{value}" }.join(", ").presence || "No platform selectors"].join(" · ") %></li>
@@ -267,11 +317,11 @@
     <% files_heading = @release_fields["verification"] == "exact_bare_git_tree" ?
       "Files in the verified release tree" : "Files in the verified release archive" %>
     <section class="mt-7" aria-label="<%= files_heading %>">
-      <h2 class="text-xl font-semibold text-gray-900"><%= files_heading %></h2>
-      <p class="mt-1 text-sm text-gray-700">These files document release contents. Build and CI results appear in their own sections.</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100"><%= files_heading %></h2>
+      <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">These files document release contents. Build and CI results appear in their own sections.</p>
       <ul class="mt-3 list-inside list-disc break-all text-sm">
         <% [@release_fields["project"], *@release_fields["documentation"], *@release_fields["citations"], *@release_fields["changelogs"]].compact.each do |file| %>
-          <li><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive, class: "text-indigo-700 underline" %></li>
+          <li><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive, class: "text-indigo-700 dark:text-indigo-300 underline" %></li>
         <% end %>
       </ul>
       <% if @release_fields["license_files"].present? || @release_fields["test_entry"] || @release_fields["ci_configs"].present? %>
@@ -288,7 +338,7 @@
                   <ul>
                     <% files.each do |file| %>
                       <li><%= link_to file["path"], file["source"] || @release_fields["source"] || @archive,
-                                      class: "text-indigo-700 underline" %></li>
+                                      class: "text-indigo-700 dark:text-indigo-300 underline" %></li>
                     <% end %>
                   </ul>
                 <% end %>
@@ -322,17 +372,17 @@
   <nav aria-label="Dependents" class="mt-4 flex flex-wrap gap-4 text-sm">
     <% unless @historical_registry %>
       <%= link_to "Dependents for this release", release_dependents_path(uuid: @package.uuid,
-                  registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree), class: "text-indigo-700 underline" %>
+                  registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% end %>
-    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 underline" %>
+    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 dark:text-indigo-300 underline" %>
   </nav>
   <% { "compat" => "Declared compatibility", "dependencies" => "Direct dependencies",
        "weak_dependencies" => "Weak dependencies", "weak_compat" => "Weak dependency compatibility" }.each do |field, heading| %>
     <% declarations = @declarations.fetch(field) %>
     <details class="mt-4 rounded-lg border border-list-divider p-3">
-      <summary class="cursor-pointer font-semibold text-gray-900"><%= heading %> (<%= declarations[:entries].size %>)</summary>
+      <summary class="cursor-pointer font-semibold text-gray-900 dark:text-gray-100"><%= heading %> (<%= declarations[:entries].size %>)</summary>
       <% if declarations[:entries].empty? %>
-        <p class="mt-2 text-sm text-gray-700">No matching declaration in this registry.</p>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">No matching declaration in this registry.</p>
       <% end %>
       <dl class="mt-2 text-sm">
         <% declarations[:entries].each do |name, claims| %>
@@ -342,11 +392,11 @@
               <% claims.each do |claim| %>
                 <div>
                   <% if %w[dependencies weak_dependencies].include?(field) && (path = @dependency_paths[claim[:value]]) %>
-                    <%= link_to claim[:value], path, class: "text-indigo-700 underline" %>
+                    <%= link_to claim[:value], path, class: "text-indigo-700 dark:text-indigo-300 underline" %>
                   <% else %>
                     <%= Array(claim[:value]).join(", ") %>
                   <% end %>
-                  <span class="text-gray-600">(release range <%= claim[:range] %>)</span>
+                  <span class="text-gray-600 dark:text-gray-300">(release range <%= claim[:range] %>)</span>
                 </div>
               <% end %>
             </dd>
@@ -354,14 +404,23 @@
         <% end %>
       </dl>
       <% if declarations[:unparsed_ranges].any? %>
-        <p class="mt-2 text-sm text-gray-700">Unparsed registry ranges <%= declarations[:unparsed_ranges].join(", ") %></p>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Unparsed registry ranges <%= declarations[:unparsed_ranges].join(", ") %></p>
       <% end %>
     </details>
   <% end %>
   <% if (advisory = @official_advisories || @advisories) %>
     <%= render "advisories", observation: advisory %>
+    <% if advisory[:identity_review].present? %>
+      <h3 class="mt-2 font-semibold">Advisory identities awaiting review</h3>
+      <ul class="mt-1 list-disc ps-6 text-sm">
+        <% advisory[:identity_review].each do |candidate| %>
+          <li><%= link_to candidate.fetch("id"), candidate.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>.
+            <%= candidate.fetch("reason") %>.</li>
+        <% end %>
+      </ul>
+    <% end %>
   <% elsif @registration.dig("registry", "name") == "General" %>
-    <p class="mt-4 text-sm text-gray-700">Official advisory matching has no recorded result for this exact release.</p>
+    <p class="mt-4 text-sm text-gray-700 dark:text-gray-300">Official advisory matching has no recorded result for this exact release.</p>
   <% end %>
   <%= render "citation_records", citations: @citations if @citations.present? %>
 </main>

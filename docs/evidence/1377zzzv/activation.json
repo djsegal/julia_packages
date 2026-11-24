@@ -1,0 +1,172 @@
+{
+  "revision": "dc9ba46bc5125880469ef1e0a949b438d0ec23ed",
+  "previous_revision": "8037492edf5a11aed8bbc2392879589a57d8c974",
+  "listener": "38683",
+  "catalog": "84edb5ddb58047bae61883de948385dcc1625b9906115e364c28a6ad9f43880d",
+  "registry_generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+  "migration": "20261213002800",
+  "lock_wait_seconds": 1276.59,
+  "lock_deferrals": {
+    "build-census/census.lock": 2505,
+    "maintenance/refresh.lock": 17
+  },
+  "restart_to_readiness_seconds": 6.336,
+  "first_search_after_restart_seconds": 0.3137,
+  "first_search_after_warmup_seconds": 0.3619,
+  "queries": [
+    {
+      "query": "plot",
+      "page_seconds": 0.3137,
+      "preview_seconds": 0.0447
+    },
+    {
+      "query": "CSV",
+      "page_seconds": 0.0481,
+      "preview_seconds": 0.0132
+    },
+    {
+      "query": "DataFrames",
+      "page_seconds": 0.036,
+      "preview_seconds": 0.0109
+    },
+    {
+      "query": "Plots",
+      "page_seconds": 0.0404,
+      "preview_seconds": 0.0088
+    },
+    {
+      "query": "LinearAlgebra",
+      "page_seconds": 0.0642,
+      "preview_seconds": 0.0128
+    },
+    {
+      "query": "example.jl",
+      "page_seconds": 0.0599,
+      "preview_seconds": 0.0191
+    },
+    {
+      "query": "DIFFERENTIALEQUATIONS.JL",
+      "page_seconds": 0.0367,
+      "preview_seconds": 0.0076
+    },
+    {
+      "query": "HTTP",
+      "page_seconds": 0.0364,
+      "preview_seconds": 0.0109
+    },
+    {
+      "query": "ForwardDiff",
+      "page_seconds": 0.0308,
+      "preview_seconds": 0.0257
+    },
+    {
+      "query": "DataFra",
+      "page_seconds": 0.1746,
+      "preview_seconds": 0.0296
+    },
+    {
+      "query": "Differentia",
+      "page_seconds": 0.2625,
+      "preview_seconds": 0.097
+    },
+    {
+      "query": "StaticArr",
+      "page_seconds": 0.1459,
+      "preview_seconds": 0.0325
+    },
+    {
+      "query": "Optimiza",
+      "page_seconds": 0.1498,
+      "preview_seconds": 0.0468
+    },
+    {
+      "query": "JuM",
+      "page_seconds": 0.147,
+      "preview_seconds": 0.0336
+    },
+    {
+      "query": "Mak",
+      "page_seconds": 0.1017,
+      "preview_seconds": 0.0461
+    },
+    {
+      "query": "DataFrmaes",
+      "page_seconds": 0.0709,
+      "preview_seconds": 0.0328
+    },
+    {
+      "query": "Pltos",
+      "page_seconds": 0.0503,
+      "preview_seconds": 0.0202
+    },
+    {
+      "query": "Exampl",
+      "page_seconds": 0.2452,
+      "preview_seconds": 0.1017
+    },
+    {
+      "query": "DifferentalEquations",
+      "page_seconds": 0.074,
+      "preview_seconds": 0.0236
+    },
+    {
+      "query": "ForwadDiff",
+      "page_seconds": 0.3919,
+      "preview_seconds": 0.0168
+    },
+    {
+      "query": "StatcArrays",
+      "page_seconds": 0.079,
+      "preview_seconds": 0.0404
+    },
+    {
+      "query": "differential equations",
+      "page_seconds": 0.293,
+      "preview_seconds": 0.0693
+    },
+    {
+      "query": "linear algebra",
+      "page_seconds": 0.2486,
+      "preview_seconds": 0.0371
+    },
+    {
+      "query": "machine learning",
+      "page_seconds": 0.3798,
+      "preview_seconds": 0.3441
+    },
+    {
+      "query": "optimization",
+      "page_seconds": 0.1006,
+      "preview_seconds": 0.0119
+    },
+    {
+      "query": "sparse matrices",
+      "page_seconds": 0.0883,
+      "preview_seconds": 0.0126
+    },
+    {
+      "query": "automatic differentiation",
+      "page_seconds": 0.2632,
+      "preview_seconds": 0.0344
+    },
+    {
+      "query": "neural networks",
+      "page_seconds": 0.0884,
+      "preview_seconds": 0.0176
+    },
+    {
+      "query": "geospatial data",
+      "page_seconds": 0.0662,
+      "preview_seconds": 0.0157
+    },
+    {
+      "query": "time series",
+      "page_seconds": 0.097,
+      "preview_seconds": 0.1413
+    }
+  ],
+  "browser_smoke": {
+    "path": "maintenance/owner-after-1377zzzn-brief/actual-search-browser-dc9ba46bc512.json",
+    "sha256": "ea9412d1f7a1db4d283d17ab7a1fbaf32d8ba121f4e6e1df5d470d5e82f1fe1b"
+  }
+}

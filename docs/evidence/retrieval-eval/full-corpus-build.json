@@ -1,0 +1,76 @@
+{
+  "index": {
+    "pin": {
+      "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+      "corpus_sha256": "179c5976e59e06f72ece1c22785b97e2fd415cd10da21c6f0a03455cba81db32",
+      "passages": 2617605,
+      "model": "minishlab/potion-retrieval-32M",
+      "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+      "preprocessing": "passage-verbatim-v1"
+    },
+    "rows": 2617605,
+    "offset": 689576789,
+    "embedded": 2265637,
+    "complete": true,
+    "seconds": 583.232
+  },
+  "export_seconds": 33.0,
+  "sample_bytes": {
+    "export": 103573,
+    "cache_allocated": 3063808
+  },
+  "sample": {
+    "passages": 655,
+    "embedded": 652,
+    "model": "minishlab/potion-retrieval-32M",
+    "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+    "preprocessing": "passage-verbatim-v1",
+    "seconds": 0.099
+  },
+  "sample_replay": {
+    "passages": 655,
+    "embedded": 0,
+    "model": "minishlab/potion-retrieval-32M",
+    "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+    "preprocessing": "passage-verbatim-v1",
+    "seconds": 10.102
+  },
+  "unsorted_pass_checkpoint": {
+    "pin": {
+      "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+      "corpus_sha256": "e50c9183f7b31d222a1c284c57aa5c9738bd503ec1663eae1905d865331d7f43",
+      "passages": 2617605,
+      "model": "minishlab/potion-retrieval-32M",
+      "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+      "preprocessing": "passage-verbatim-v1"
+    },
+    "rows": 188416,
+    "offset": 49520322,
+    "embedded": 183439
+  },
+  "artifact_bytes": {
+    "current-content-order.jsonl": 689576789,
+    "passages.sqlite": 11425857536,
+    "index/vectors.npy": 5360855168,
+    "index/owners.npy": 125645168
+  },
+  "allocated_bytes": {
+    "current-content-order.jsonl": 689577984,
+    "passages.sqlite": 11426250752,
+    "index/vectors.npy": 5360857088,
+    "index/owners.npy": 125648896
+  },
+  "free_bytes": {
+    "laptop": 33236905984,
+    "sandia": 181458317312
+  },
+  "floor_bytes": {
+    "laptop": 15000000000,
+    "sandia": 50000000000
+  },
+  "postgres_transaction_read_only": "on",
+  "real_seconds": 583.47,
+  "maximum_resident_bytes": 1516879872,
+  "resident_scoring_dtype": "float16",
+  "scoring_accumulation_dtype": "float32"
+}

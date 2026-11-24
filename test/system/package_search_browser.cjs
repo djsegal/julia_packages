@@ -5,6 +5,7 @@ const qa = process.env.BROWSER_QA || "${JULIAPACKAGES_DATA}/toolchains/browser-q
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(qa, "engines");
 const playwright = require(path.join(qa, "node_modules/playwright"));
 const origin = "http://127.0.0.1:3778";
+const timeout = Number(process.env.BROWSER_TIMEOUT || 30_000);
 
 async function visit(page, route) {
   const response = await page.goto(origin + route, { waitUntil: "domcontentloaded" });
@@ -19,7 +20,7 @@ async function preview(page, field, query) {
   assert.ok(await list.isVisible());
   assert.equal(await list.getAttribute("role"), "listbox");
   assert.equal(await list.evaluate(element => getComputedStyle(element).backgroundColor),
-    await page.evaluate(() => getComputedStyle(document.body).backgroundColor));
+    await field.evaluate(element => getComputedStyle(element).backgroundColor));
   const option = list.getByRole("option").first();
   assert.ok((await option.locator(".search-preview-name").textContent()).trim());
   assert.ok((await option.locator(".search-preview-description").textContent()).trim());
@@ -33,6 +34,7 @@ async function audit(browser, engine, width, colorScheme) {
   await context.route(/^https?:\/\/(?!127\.0\.0\.1:3778\/)/, route => route.abort());
   if (engine === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const page = await context.newPage();
+  page.setDefaultTimeout(timeout);
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
@@ -40,26 +42,27 @@ async function audit(browser, engine, width, colorScheme) {
     await page.waitForFunction(() => getComputedStyle(document.documentElement).colorScheme !== "normal");
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), colorScheme);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    const navbar = page.locator("#search");
+    assert.equal(await page.locator('input[data-package-search]:visible').count(), 1);
+    const navbar = page.locator("#landing-search");
     await navbar.waitFor({ state: "visible" });
     assert.ok((await navbar.boundingBox()).height >= 44, "navbar touch target");
     await page.keyboard.press("/");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "search");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "landing-search");
     await page.keyboard.press("/");
     assert.equal(await navbar.inputValue(), "/");
-    await page.locator("#landing-search").focus();
+    await page.getByRole("link", { name: "Search shortcut", exact: true }).focus();
     await page.keyboard.press("Control+k");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "search");
-    await page.locator("#landing-search").focus();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "landing-search");
+    await page.getByRole("link", { name: "Search shortcut", exact: true }).focus();
     await page.keyboard.press("Meta+k");
-    assert.equal(await page.evaluate(() => document.activeElement.id), "search");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "landing-search");
 
     const landing = page.locator("#landing-search");
     await preview(page, landing, "CSV");
     await landing.press("Escape");
     assert.equal(await landing.getAttribute("aria-expanded"), "false");
 
-    await page.getByRole("link", { name: "Jump", exact: true }).click();
+    await page.getByRole("link", { name: "Search shortcut", exact: true }).click();
     const jump = page.locator("#package-jump-query");
     await preview(page, jump, "CSV");
     await jump.press("Escape");
@@ -134,15 +137,13 @@ async function audit(browser, engine, width, colorScheme) {
     assert.ok(await page.locator("#packages_table mark").count());
     assert.ok(await page.locator("[data-result-stats]").count());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    if (width < 640) {
-      await page.locator("summary").filter({ hasText: "Sort by relevance" }).click();
-      await page.getByRole("combobox", { name: "Sort packages" }).selectOption("downloads");
-      await Promise.all([page.waitForURL(url => url.searchParams.get("sort") === "downloads"),
-        page.getByRole("button", { name: "Apply", exact: true }).click()]);
-    } else {
-      await Promise.all([page.waitForURL(url => url.searchParams.get("sort") === "downloads"),
-        page.getByRole("navigation", { name: "Sort packages" }).getByRole("link", { name: "Downloads" }).click()]);
-    }
+    await page.locator("summary").filter({ hasText: "Sort by relevance" }).click();
+    await page.getByRole("combobox", { name: "Sort packages" }).selectOption("downloads");
+    await Promise.all([page.waitForURL(url => url.searchParams.get("sort") === "downloads"),
+      page.getByRole("button", { name: "Apply", exact: true }).click()]);
+    await page.getByText("Filter packages", { exact: true }).click();
+    assert.ok(await page.getByLabel("Declared Julia version").isVisible());
+    await page.getByText("Filter packages", { exact: true }).click();
     assert.equal(new URL(page.url()).searchParams.get("search"), "plot");
     const main = page.locator('[data-search-results="true"]');
     const rows = main.locator("#packages_table > li > a");
@@ -173,7 +174,7 @@ async function audit(browser, engine, width, colorScheme) {
 
 async function main() {
   for (const engine of process.env.BROWSER_ENGINE ? [process.env.BROWSER_ENGINE] : ["chromium", "firefox", "webkit"]) {
-    const browser = await playwright[engine].launch(engine === "chromium" ? { channel: "chrome" } : {});
+    const browser = await playwright[engine].launch({ timeout, ...(engine === "chromium" ? { channel: "chrome" } : {}) });
     try {
       for (const width of [320, 1280]) {
         for (const theme of ["light", "dark"]) await audit(browser, engine, width, theme);
@@ -181,6 +182,7 @@ async function main() {
       const context = await browser.newContext({ javaScriptEnabled: false });
       await context.route(/^https?:\/\/(?!127\.0\.0\.1:3778\/)/, route => route.abort());
       const page = await context.newPage();
+      page.setDefaultTimeout(timeout);
       await visit(page, "/");
       const field = page.locator("#landing-search");
       await field.fill("Csv.jl");

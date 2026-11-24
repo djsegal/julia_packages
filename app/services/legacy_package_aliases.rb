@@ -1,9 +1,15 @@
 class LegacyPackageAliases
-  def self.apply(path)
-    return unless File.file?(path)
+  def self.apply(path, slugs: [])
+    return if slugs.empty? && !File.file?(path)
 
-    File.foreach(path) do |line|
-      claim = JSON.parse(line)
+    claims = File.foreach(path).lazy.map { |line| JSON.parse(line) }
+    if slugs.any?
+      claims = claims.select { |claim| slugs.include?(claim.fetch("slug")) }.to_a
+      missing = slugs - claims.map { |claim| claim.fetch("slug") }
+      raise ArgumentError, "No reviewed legacy alias for #{missing.join(', ')}" if missing.any?
+    end
+
+    claims.each do |claim|
       legacy = Package.unscoped.find_by(slug: claim.fetch("slug"))
       canonical = Package.find_by(uuid: claim.fetch("uuid"))
       next unless legacy && canonical
@@ -38,12 +44,21 @@ class LegacyPackageAliases
     conflict = metadata.fetch("readme_source_conflict")
     publisher = conflict.fetch("publisher_project")
     other = Package.find_by(uuid: proof.fetch("distinct_publisher_uuid"))
+    publisher_repository = claim.fetch("legacy_repository")
+    if (redirect = proof["publisher_redirect"])
+      unless repository_key(redirect.fetch("from")) == repository_key(publisher_repository) &&
+          repository_key(redirect.fetch("to")) == repository_key(claim.fetch("canonical_repository"))
+        raise ArgumentError, "Historical publisher redirect changed for #{legacy.slug}"
+      end
+
+      publisher_repository = redirect.fetch("to")
+    end
     registered = metadata.fetch("registrations").any? do |registration|
       registration.dig("registry", "uuid") == proof.fetch("registry") &&
         registration.dig("versions", proof.fetch("version"), "git-tree-sha1") == proof.fetch("tree")
     end
     unless canonical.registered? && canonical.name == legacy.name && registered && other&.registered? && other != canonical &&
-        repository_key(other.repository_url) == repository_key(claim.fetch("legacy_repository")) &&
+        repository_key(other.repository_url) == repository_key(publisher_repository) &&
         conflict["status"] == "different_publisher_uuid" && publisher["uuid"] == other.uuid &&
         conflict.dig("release_identity", "project", "blob") == proof.fetch("project_blob")
       raise ArgumentError, "Historical registration changed for #{legacy.slug}"

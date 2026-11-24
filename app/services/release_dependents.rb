@@ -13,6 +13,18 @@ class ReleaseDependents
   def page(after:, symbol:, tree:)
     rows = symbol ? observed_rows(after, symbol) : declared_rows(after)
     current_page = rows.first(PAGE_SIZE)
+    if current_page.any?
+      packages = Package.where(uuid: current_page.pluck(:uuid)).index_by(&:uuid)
+      current_page.each do |row|
+        observations = packages[row.fetch(:uuid)]&.runtime_observations(row.fetch(:version),
+          registry: row.fetch(:registry), tree: row.fetch(:tree))
+        checks = Array(observations).select do |observation|
+          observation["publisher_execution"].present? &&
+            Array(observation["dependency_pins"]).any? { |pin| pin.values_at("uuid", "version", "tree") == [@package.uuid, @version, tree] }
+        end
+        row[:publisher_regression_tests] = checks.first(3) if checks.any?
+      end
+    end
     @package.catalog_metadata.fetch("downstream_assertions", []).each do |check|
       next unless check.dig("dependency", "tree") == tree && check.dig("dependency", "version") == @version
       next unless check.dig("request", "registry_uuid") == @registry

@@ -1,0 +1,67 @@
+{
+  "install-handoff": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Open the known solver OrdinaryDiffEq",
+        "ms": 60106,
+        "clicks": 0,
+        "path": "/p/ordinarydiffeq",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 30000ms exceeded."
+      }
+    ],
+    "outcome": "Package route did not render.",
+    "ms": 60106
+  },
+  "build-handoff": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Open ForwardDiff versus Zygote",
+        "ms": 50207,
+        "clicks": 0,
+        "path": "/compare?left=forwarddiff&right=zygote",
+        "error": "locator.waitFor: Timeout 30000ms exceeded."
+      }
+    ],
+    "outcome": "Comparison route did not render.",
+    "ms": 50207
+  },
+  "physics-handoff": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Open Physics and inspect the subject heading",
+        "ms": 42365,
+        "clicks": 0,
+        "path": "/c/physics",
+        "error": "locator.waitFor: Timeout 30000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 30000ms exceeded."
+      }
+    ],
+    "outcome": "Physics heading did not render.",
+    "ms": 42365
+  },
+  "uuid-handoff": {
+    "clicks": 0,
+    "steps": [
+      {
+        "label": "Open package results for the DifferentialEquations UUID",
+        "ms": 37955,
+        "clicks": 0,
+        "path": "/packages?search=0c46a032-eb83-5123-abaf-570d42b7fbaa"
+      },
+      {
+        "label": "Open the matching package",
+        "ms": 8608,
+        "clicks": 0,
+        "path": "/packages?search=0c46a032-eb83-5123-abaf-570d42b7fbaa",
+        "error": "locator.click: Timeout 8000ms exceeded.",
+        "screenshotError": "page.screenshot: Timeout 30000ms exceeded."
+      }
+    ],
+    "outcome": "Exact identity was not confirmed.",
+    "ms": 46563
+  }
+}

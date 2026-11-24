@@ -41,7 +41,178 @@ class Package < ApplicationRecord
   belongs_to :user, counter_cache: true
 
   extend FriendlyId
-  friendly_id :name, use: :slugged
+  # Package member routes expose show. The workspace has a dedicated route.
+  friendly_id :slug do |config|
+    config.reserved_words = []
+  end
+
+  SLUG_LOCK_ID = 301377
+  SLUG_HISTORY_SCOPE = "package_permalink"
+  attr_accessor :defer_slug_assignment
+  around_create :assign_initial_slug, unless: -> { defer_slug_assignment || slug.present? }
+
+  def self.lock_slugs
+    connection.execute("SELECT pg_advisory_xact_lock(#{SLUG_LOCK_ID})")
+  end
+
+  def self.slug_history
+    FriendlyId::Slug.where(sluggable_type: name, scope: SLUG_HISTORY_SCOPE)
+  end
+
+  def self.reserved_package_slug?(slug)
+    slug == "xmlstructtools"
+  end
+
+  def self.suffixed_slug(base, uuid, id)
+    hex = uuid ? uuid.delete("-") : Digest::SHA256.hexdigest(id.to_s)
+    (8..hex.size).each do |length|
+      candidate = "#{base}-#{hex[0, length]}"
+      return candidate unless yield(candidate)
+    end
+    raise "No available slug for package #{id}"
+  end
+
+  def assign_initial_slug
+    self.class.lock_slugs
+    yield
+    base = name.to_s.parameterize.presence || "package"
+    taken = ->(candidate) do
+      Package.reserved_package_slug?(candidate) || Package.unscoped.exists?(slug: candidate) ||
+        Package.slug_history.exists?(slug: candidate) ||
+        (candidate.match?(/\A\d+\z/) && Package.where.not(id: id).exists?(id: candidate))
+    end
+    assigned = taken.call(base) ? Package.suffixed_slug(base, uuid, id, &taken) : base
+    update_columns(slug: assigned)
+  end
+  private :assign_initial_slug
+
+  class SlugAssignment
+    Row = Struct.new(:id, :name, :slug, :uuid, :canonical_id, :excluded, :registered, :stars, :created, :registration, :requests) do
+      def base
+        name.to_s.parameterize
+      end
+
+      def active?
+        canonical_id.nil? && !excluded
+      end
+
+      def rank
+        [registration, -requests.to_i, -stars.to_i, created ? created.to_r : Float::INFINITY, uuid || "~", id]
+      end
+    end
+
+    REGISTRATION = <<~SQL.squish.freeze
+      CASE WHEN catalog_metadata @> '#{PackageSearch::GENERAL}'::jsonb
+             OR catalog_metadata @> '{"registrations":[{"registry":{"name":"General"}}]}'::jsonb THEN 0
+           WHEN registered THEN 1 ELSE 2 END
+    SQL
+
+    attr_reader :moves, :registered_cases, :registered_resolved
+
+    def initialize
+      rows = Package.unscoped.pluck(:id, :name, :slug, :uuid, :canonical_package_id, :fixture_excluded, :registered, :stars, :created)
+        .map { |values| Row.new(*values) }
+      current = rows.filter_map { |row| [row.slug, row] if row.slug.present? }.to_h
+      history = Package.slug_history.pluck(:slug, :sluggable_id).to_h
+      by_id = rows.index_by(&:id)
+      historical_owners = history.transform_values { |id| by_id[id]&.canonical_id || id }
+      @history = history
+      active = rows.select(&:active?)
+      numeric = active.index_by { |row| row.id.to_s }
+      groups = active.group_by(&:base)
+      groups.delete("")
+      groups.reject! { |base, group| group.one? && group.first.slug == base }
+      ranked = groups.values.flatten.index_by(&:id)
+      Package.unscoped.where(id: ranked.keys).pluck(:id, Arel.sql(REGISTRATION), Arel.sql(DiscoverySignals::REQUEST_COUNT))
+        .each do |id, registration, requests|
+          ranked.fetch(id).registration = registration
+          ranked.fetch(id).requests = requests
+        end
+      @moves = []
+      @registered_cases = @registered_resolved = 0
+      assigned = {}
+      losers = []
+
+      groups.sort.each do |base, group|
+        winner = group.min_by(&:rank)
+        incumbent = current[base]
+        historical_owner = historical_owners[base]
+        reserved = Package.reserved_package_slug?(base)
+        promote_alias = !reserved && incumbent&.canonical_id == winner.id &&
+          (!historical_owner || historical_owner == winner.id)
+        # A reviewed alias, an unrelated historical URL, or a numeric URL can already own this path.
+        eligible = if incumbent
+          incumbent.id == winner.id || promote_alias ||
+            (!reserved && !historical_owner && incumbent.active? && incumbent.name.to_s.casecmp?(winner.name))
+        else
+          !reserved && [historical_owner, numeric[base]&.id].compact.all? { |id| id == winner.id }
+        end
+        registered_cases = if !incumbent&.active? || !incumbent.registered
+          group.count { |row| row.registration < 2 && row.slug.present? && row.slug != base }
+        else
+          0
+        end
+        @registered_cases += registered_cases
+
+        plain_owner = eligible ? winner : group.find { |row| row == incumbent }
+        if eligible
+          assigned[base] = winner.id
+          record_move(winner, base)
+          record_move(incumbent, nil) if promote_alias
+          @registered_resolved += registered_cases if winner.registration < 2
+        end
+        losers.concat(group.reject { |row| row == plain_owner })
+      end
+
+      losers.sort_by(&:rank).each do |row|
+        destination = Package.suffixed_slug(row.base, row.uuid, row.id) do |candidate|
+          [current[candidate]&.id, historical_owners[candidate], assigned[candidate]].compact.any? { |id| id != row.id }
+        end
+        assigned[destination] = row.id
+        record_move(row, destination)
+      end
+      @moves.sort_by! { |row, _| row.id }
+    end
+
+    def apply
+      return if moves.empty?
+
+      destinations = moves.filter_map(&:last).to_set
+      history = moves.filter_map do |row, _|
+        next if row.slug.blank? || @history.key?(row.slug)
+        # A promoted alias keeps its reviewed owner if that package later changes slugs.
+        next if destinations.include?(row.slug) && row.canonical_id.nil?
+
+        { slug: row.slug, sluggable_id: row.id }
+      end
+      Package.slug_history.insert_all!(history) if history.any?
+      Package.unscoped.where(id: moves.map { |row, _| row.id }).update_all(slug: nil)
+      connection = Package.connection
+      values = moves.filter_map do |row, destination|
+        "(#{row.id}, #{connection.quote(destination)})" if destination
+      end
+      connection.execute(<<~SQL) if values.any?
+        UPDATE packages SET slug = assignments.slug
+        FROM (VALUES #{values.join(", ")}) AS assignments(id, slug)
+        WHERE packages.id = assignments.id
+      SQL
+    end
+
+    private
+
+    def record_move(row, destination)
+      @moves << [row, destination] if row.slug != destination
+    end
+  end
+
+  def self.reassign_slugs(dry_run: false)
+    transaction do
+      lock_slugs
+      assignment = SlugAssignment.new
+      assignment.apply unless dry_run
+      assignment
+    end
+  end
 
   include PgSearch::Model
 
@@ -83,7 +254,18 @@ class Package < ApplicationRecord
 
   def self.permalink_record(value)
     slug = value.downcase
-    unscoped.find_by(slug: slug) || unscoped.find_by(slug: slug.delete_suffix(".jl"))
+    [slug, slug.delete_suffix(".jl")].uniq.each do |candidate|
+      current = unscoped.find_by(slug: candidate)
+      return current if current
+
+      historical_id = slug_history.where(slug: candidate).pick(:sluggable_id)
+      target = unscoped.find_by(id: historical_id) if historical_id
+      if target
+        return new(slug: candidate, canonical_package: target.canonical_package || target,
+                   catalog_metadata: target.catalog_metadata.slice("fixture_exclusion"))
+      end
+    end
+    nil
   end
 
   def self.find_permalink(value)
@@ -132,6 +314,65 @@ class Package < ApplicationRecord
 
       self.class.repository_activity_at(source)&.merge("registry" => registration.fetch("registry"))
     end.uniq
+  end
+
+  def verified_history_release?(record)
+    registry, version, tree = record.values_at("registry", "version", "tree")
+    return false unless record["uuid"] == uuid && tree.to_s.match?(/\A[a-f0-9]{40}\z/) &&
+      !release_identity_conflict(registry, version, tree)
+
+    catalog_metadata.values_at("registrations", "historical_registrations").compact.flatten.any? do |entry|
+      entry.dig("registry", "uuid") == registry && entry.dig("versions", version, "git-tree-sha1") == tree
+    end
+  end
+
+  def reviewed_author_declaration?(record)
+    return false unless verified_history_release?(record)
+
+    fields = Array(catalog_metadata["release_fields"]).select do |entry|
+      entry.values_at("registry", "version", "tree") == record.values_at("registry", "version", "tree")
+    end
+    fields.empty? || fields.any? do |entry|
+      entry.dig("project", "blob") == record["blob"] && entry.dig("project", "path") == record["path"]
+    end
+  end
+
+  def publisher_timeline(namespace, reviewed_moves: [])
+    current = activity_repository(catalog_metadata.fetch("publisher_repository", repository_url))
+    moves = Array(catalog_metadata["source_history"]).select do |event|
+      event["kind"] == "publisher_repository_move" &&
+        (!event["uuid"] || event["uuid"] == uuid) && event.dig("destination_project", "uuid") == uuid &&
+        activity_repository(event["repository"])&.casecmp?(current.to_s) &&
+        event["declaration_blob"].to_s.match?(/\A[a-f0-9]{40}\z/) &&
+        activity_repository(event["previous_repository"]) &&
+        URI.parse(event["source"].to_s).is_a?(URI::HTTPS)
+    rescue URI::InvalidURIError
+      false
+    end
+    moves.concat(reviewed_moves.select do |move|
+      verified_history_release?(move) && move.values_at("previous_repository", "repository").any? do |repository|
+        namespace.namespace_url(repository)
+      end
+    end)
+    involved = namespace.namespace_url(current) || moves.any? do |move|
+      move.values_at("previous_repository", "repository").any? { |repository| namespace.namespace_url(repository) }
+    end
+    return unless involved
+
+    releases = Array(catalog_metadata["release_fields"]).filter_map do |fields|
+      registry, version, tree = fields.values_at("registry", "version", "tree")
+      project = fields["project"]
+      next unless project&.fetch("authors", nil).present? && project["blob"].to_s.match?(/\A[a-f0-9]{40}\z/) &&
+        !release_identity_conflict(registry, version, tree) &&
+        build_registrations(version).any? { |entry|
+          entry.dig("registry", "uuid") == registry && entry.dig("versions", version, "git-tree-sha1") == tree
+        }
+
+      fields.slice("registry", "version", "tree", "observed_at").merge(project.slice("authors", "path", "blob"))
+    end
+    return if releases.empty? && moves.empty?
+
+    { package: self, moves: moves.sort_by { |row| row["observed_at"].to_s }, releases: releases }
   end
 
   def self.activity_repository(value)
@@ -322,6 +563,23 @@ class Package < ApplicationRecord
     build["source_tree"] == tree ? "exact_tree_matched" : "tree_conflict"
   end
 
+  def build_status(build)
+    return "Pending" unless build
+    return "Timed out" if build["failure_class"] == "timeout"
+    return "Infrastructure error" if build["failure_class"].present? && build["failure_phase"].blank?
+    return "Failed at #{build['failure_phase']}" if build["failure_phase"].present?
+    return "Loaded" if build["load"] == true
+
+    "Incomplete"
+  end
+
+  def build_phase_status(build, phase)
+    return "Passed" if build&.fetch(phase, nil) == true
+    return build["failure_class"] == "timeout" ? "Timed out" : "Failed" if build&.fetch("failure_phase", nil) == phase
+
+    build ? "Unmeasured" : "Pending"
+  end
+
   def reviewed_release_blocks_install?
     version = catalog_metadata["latest_version"]
     return catalog_metadata["readme_source_conflict"].present? if version.blank?
@@ -369,12 +627,92 @@ class Package < ApplicationRecord
     SQL
   end
 
-  def documented_examples(include_history: false)
+  def documented_examples(include_history: false, runtime: nil, platform: nil)
     current = catalog_metadata["documented_example"]
     history = catalog_metadata["historical_documented_examples"] if include_history
-    [current, *history].compact.reject do |entry|
-      release_identity_conflict(*entry.values_at("registry", "version", "tree"))
+    entries = [current, *history].compact.filter_map do |entry|
+      next if release_identity_conflict(*entry.values_at("registry", "version", "tree"))
+
+      example_observation(entry, runtime: runtime, platform: platform) ? entry : entry.except("observation")
     end
+    entries.unshift(indexed_documented_example) if current.blank? && uuid.present? && persisted?
+    entries.compact
+  end
+
+  def example_observation(example, runtime: nil, platform: nil)
+    observation = example["observation"]
+    return unless observation && observation["julia"].present? && observation["platform"].present?
+    return if (runtime && observation["julia"] != runtime) || (platform && observation["platform"] != platform)
+
+    if example["scope"] == "shipped_runtime"
+      module_blob = stdlib&.fetch("module_blob", nil) || catalog_metadata.dig("description_evidence", "module_blob")
+      return observation if stdlib && module_blob.present? && example["module_blob"] == module_blob &&
+        observation.values_at("julia", "julia_runtime_commit") == stdlib.values_at("julia_version", "julia_commit")
+      return
+    end
+
+    registry, version, tree = example.values_at("registry", "version", "tree")
+    return unless (!example["uuid"] || example["uuid"] == uuid) && tree.to_s.match?(/\A[a-f0-9]{40}\z/) &&
+      build_registrations(version).any? { |entry|
+        entry.dig("registry", "uuid") == registry && entry.dig("versions", version, "git-tree-sha1") == tree
+      }
+
+    release = observation["release"]
+    if release
+      return unless observation["state"] == "verified" &&
+        release.values_at("uuid", "version", "tree") == [uuid, version, tree] &&
+        (!release["registry"] || release["registry"] == registry)
+      return if observation["example_sha256"] && Digest::SHA256.hexdigest(example["code"].to_s) != observation["example_sha256"]
+    else
+      return unless observation["assertion"].present? && observation["observed_on"].present?
+    end
+    observation
+  end
+
+  def indexed_documented_example
+    version = catalog_metadata["latest_version"]
+    registrations = build_registrations(version)
+    selected = registrations.find { |entry| entry.dig("registry", "name") == "General" } || registrations.first
+    scope = if selected
+      registry = selected.dig("registry", "uuid")
+      tree = selected.dig("versions", version, "git-tree-sha1")
+      EvidencePassage.attributable.where(package_uuid: uuid, tree: tree)
+        .where("locator->>'registry' = ? AND locator->>'version' = ?", registry, version)
+    elsif !registered?
+      EvidencePassage.current_source_passages(self.class.where(id: id))
+    else
+      return
+    end
+    subdir = selected&.fetch("subdir", nil) || catalog_metadata["subdir"]
+    order = [Arel.sql("locator->>'path', (locator->>'first_line')::integer, evidence_passages.id")]
+    if subdir.present?
+      order.unshift(Arel.sql("starts_with(locator->>'path', ?) DESC", "#{subdir}/"))
+    end
+    passage = scope.where(kind: "example")
+      .where("locator->>'path' ~* ?", "(^|/)(docs/|README([.]|$))")
+      .where("jsonb_typeof(locator->'first_line') = 'number' AND jsonb_typeof(locator->'last_line') = 'number'")
+      .order(*order).limit(12).find do |entry|
+      entry.evidence_kind == "example"
+    end
+    return unless passage
+
+    locator = passage.locator
+    locator.slice("registry", "version", "path", "blob", "commit").merge(
+      "uuid" => uuid, "tree" => passage.tree, "code" => passage.excerpt,
+      "source" => passage.public_source || Rails.application.routes.url_helpers.evidence_path(passage.id),
+      "lines" => locator.values_at("first_line", "last_line"))
+  end
+
+  def registered_release_tag(registry: nil, version: catalog_metadata["latest_version"], tree: nil)
+    evidence = catalog_metadata["registered_release_tag"]
+    return unless evidence && evidence["version"] == version
+    return if registry && evidence["registry"] != registry
+    return if tree && evidence["tree"] != tree
+
+    declaration = catalog_metadata.fetch("registrations", []).find do |entry|
+      entry.dig("registry", "uuid") == evidence["registry"]
+    end&.dig("versions", version)
+    evidence if declaration && declaration["git-tree-sha1"] == evidence["tree"] && !declaration["yanked"]
   end
 
   def latest_repository_release_date
@@ -500,6 +838,8 @@ class Package < ApplicationRecord
       feed_sha256: feed["feed_sha256"],
       match_status: if release["advisory_ids"].present?
         "matched"
+      elsif feed["identity_review"].present?
+        "identity_review"
       elsif feed["unclassified"].present?
         "incomplete_ranges"
       else
@@ -507,7 +847,8 @@ class Package < ApplicationRecord
       end,
       advisories: release["advisory_ids"].map { |id| feed.fetch("advisories").fetch(id).merge("id" => id) },
       withdrawn: feed.fetch("withdrawn").map { |id, value| value.merge("id" => id) },
-      unsupported_ranges: feed.fetch("unclassified").map { |id, value| value.merge("id" => id) }
+      unsupported_ranges: feed.fetch("unclassified").map { |id, value| value.merge("id" => id) },
+      identity_review: feed.fetch("identity_review", {}).map { |id, value| value.merge("id" => id) }
     }
   end
 

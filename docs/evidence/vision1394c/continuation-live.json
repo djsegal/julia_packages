@@ -1,0 +1,154 @@
+{
+  "catalog_snapshot": "1481d06dbd01263cacef664a1e9c8c5c3692d4259b84afa294b7928a9c3a4ed5",
+  "example_targets": [
+    {
+      "runtime": null,
+      "platform": null,
+      "http": 200,
+      "execution_reported": true,
+      "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "code_sha256": "9dda930e79a55ac7f779c2c7590d88ad82990dee048ad4feb14c46897bc1c789"
+    },
+    {
+      "runtime": "1.13.5",
+      "platform": "arm64-apple-darwin27.2.0",
+      "http": 200,
+      "execution_reported": true,
+      "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "code_sha256": "9dda930e79a55ac7f779c2c7590d88ad82990dee048ad4feb14c46897bc1c789"
+    },
+    {
+      "runtime": "1.12.0",
+      "platform": null,
+      "http": 200,
+      "execution_reported": false,
+      "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "code_sha256": "9dda930e79a55ac7f779c2c7590d88ad82990dee048ad4feb14c46897bc1c789"
+    },
+    {
+      "runtime": null,
+      "platform": "x86_64-linux-gnu",
+      "http": 200,
+      "execution_reported": false,
+      "tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "source": "https://storage.julialang.net/package/7876af07-990d-54b4-ab0e-23690620f79a/e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+      "code_sha256": "9dda930e79a55ac7f779c2c7590d88ad82990dee048ad4feb14c46897bc1c789"
+    }
+  ],
+  "publisher_profiles": [
+    {
+      "namespace": "juliaaplavin",
+      "http": 200,
+      "author_ids": [
+        687995
+      ],
+      "transfer_ids": [],
+      "publisher_declarations": 3
+    },
+    {
+      "namespace": "aplavin",
+      "http": 200,
+      "author_ids": [
+        687995
+      ],
+      "transfer_ids": [],
+      "publisher_declarations": 0
+    },
+    {
+      "namespace": "quinnj",
+      "http": 200,
+      "author_ids": [
+        2896623
+      ],
+      "transfer_ids": [
+        36460077
+      ],
+      "publisher_declarations": 0
+    },
+    {
+      "namespace": "juliadata",
+      "http": 200,
+      "author_ids": [],
+      "transfer_ids": [
+        4992873,
+        36460077
+      ],
+      "publisher_declarations": 0
+    },
+    {
+      "namespace": "juliastats",
+      "http": 200,
+      "author_ids": [],
+      "transfer_ids": [
+        4992873
+      ],
+      "publisher_declarations": 0
+    }
+  ],
+  "scheduled_execution": {
+    "release": "1e83bf80-4336-4d27-bf5d-d5a4f845583c",
+    "version": "1.4.5",
+    "tree": "bf7e2d0d9ed9ac2a652fd598c0f784910cc759f2",
+    "registry_generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+    "publisher_fingerprint_by_receipt_count": {
+      "0": "89aa8decae88237c3065f5a2fb9055d75ce97bc3f9698fa7cafa509dd88372a0",
+      "1": "3571e24b8ef527bd459ff557605baca6a6a3141551ff7214d1b08759d6a66786",
+      "3": "e098515ad799609dde3e590eba7ae139ee9a79d9373b87998be0ca1dabbb771e"
+    },
+    "fixture_snapshot": null,
+    "receipts": [
+      {
+        "receipt_sha256": "483e34d950b805d850eac6439b54f70da1bf9e143a1028b3a838f4df13e64bd1",
+        "observed_at": "2026-12-13T08:44:06.358343+00:00",
+        "execution_key": "72d7381d36d1947872f0d4798a3f311e8b7f1f5b2b909de57e0e4f38f6525a95",
+        "runtime": "verified",
+        "test": "verified",
+        "warm_state": "verified",
+        "warm_samples_ns": [
+          1047333,
+          1059541,
+          972084
+        ],
+        "toolchain": "f7631d187504626452bee31f4609bbd0ffbcad16",
+        "method_sha256": "2d8e0f507eb709ea1b5483f4137818368b99c5a4f144ae596ff1ca34cef92ec6",
+        "manifest_sha256": "9e3c72134c3e848025c5bcb8af3ef87f7d9f8bf51daf0153fe806b38cfaa782a"
+      },
+      {
+        "receipt_sha256": "7e89950fd983c2a5279fec5c075bc7c78adaf521780c3ec217748dab1c20a05f",
+        "observed_at": "2026-12-13T08:44:55.045812+00:00",
+        "execution_key": null,
+        "runtime": "verified",
+        "test": "verified",
+        "warm_state": "julia_limit",
+        "warm_samples_ns": [],
+        "toolchain": "f7631d187504626452bee31f4609bbd0ffbcad16",
+        "method_sha256": null,
+        "manifest_sha256": "9e3c72134c3e848025c5bcb8af3ef87f7d9f8bf51daf0153fe806b38cfaa782a"
+      },
+      {
+        "receipt_sha256": "070a7c2642a815dd6516b2b889eac8b58773c47812af8a2fe40033462cbb838e",
+        "observed_at": "2026-12-13T08:45:33.429035+00:00",
+        "execution_key": "72d7381d36d1947872f0d4798a3f311e8b7f1f5b2b909de57e0e4f38f6525a95",
+        "runtime": "verified",
+        "test": "verified",
+        "warm_state": "verified",
+        "warm_samples_ns": [
+          1031167,
+          987666,
+          975708
+        ],
+        "toolchain": "f7631d187504626452bee31f4609bbd0ffbcad16",
+        "method_sha256": "2d8e0f507eb709ea1b5483f4137818368b99c5a4f144ae596ff1ca34cef92ec6",
+        "manifest_sha256": "9e3c72134c3e848025c5bcb8af3ef87f7d9f8bf51daf0153fe806b38cfaa782a"
+      }
+    ],
+    "http_json": 200,
+    "http_html": 200,
+    "previous_import_receipts": 2,
+    "final_import_receipts": 3,
+    "fixture_invocations": "One direct scheduler call and two with an idle-slot waiter around the same fenced capsule"
+  }
+}

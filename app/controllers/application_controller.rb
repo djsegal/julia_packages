@@ -71,14 +71,21 @@ class ApplicationController < ActionController::Base
     pagination[:items] = 20 if discovery
     @pagy, @packages = pagy_countless(package_scope, **pagination)
     if cur_search.present?
-      @search_passages = EvidencePassage.for_results(@packages) unless discovery
+      @search_passages = EvidencePassage.for_results(@packages)
       @reviewed_search_passage_ids = EvidencePassage.reviewed_task_ids(cur_search) if @search_passages.present?
       if controller_name == "packages" && request.format.html? && @excluded_identities.blank? && !@runtime_manual_match
-        @nearest_names = PackageDiscovery.nearest(filter_packages(unfiltered), cur_search) if @packages.empty?
-        @top_search_categories = Rails.cache.fetch(["search-top-categories", revision[:catalog_revision]], expires_in: 5.minutes) do
-          PackageDiscovery.top_categories
-        end if @packages.empty?
-        if @packages.first.try(:search_reason) == "Similar name"
+        if @packages.empty?
+          scope = filter_packages(unfiltered)
+          if params[:depth] != "shallow" && @pagy.page == 1
+            @shorter_searches = EvidencePassage.shorter_topics(cur_search, scope)
+          end
+          if @shorter_searches.blank?
+            @nearest_names = PackageDiscovery.nearest(scope, cur_search)
+            @top_search_categories = Rails.cache.fetch(["search-top-categories", revision[:catalog_revision]], expires_in: 5.minutes) do
+              PackageDiscovery.top_categories
+            end
+          end
+        elsif @packages.first.try(:search_reason) == "Similar name"
           @spelling_suggestion = @packages.first&.name if PackageDiscovery.spelling_candidate?(cur_search)
         end
       end
@@ -168,7 +175,7 @@ class ApplicationController < ActionController::Base
       end
     end
 
-    return PackageDiscovery.search(scope, query) if discovery
+    return PackageDiscovery.search(scope, query, include_evidence: true) if discovery
 
     filtered = params.values_at(:registered, :registration, :topic, :build, :julia_version,
                                 :depender, :dependee, :min_stars, :since).any?(&:present?)

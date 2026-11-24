@@ -1,0 +1,7 @@
+<% content_for :catalog_footer_rendered, "true" %>
+<% if (loaded_at = catalog_loaded_at) %>
+  <footer class="shrink-0<%= " mt-8" if local_assigns[:in_list] %> border-t border-gray-200 px-4 py-2.5 text-center text-xs text-gray-500 dark:border-gray-800 dark:text-gray-400">
+    Catalog refreshed <time datetime="<%= loaded_at.iso8601 %>"><%= l(loaded_at.utc.to_date, format: :long) %></time>
+    · <%= link_to "Catalog coverage", coverage_path, class: "underline" %>
+  </footer>
+<% end %>

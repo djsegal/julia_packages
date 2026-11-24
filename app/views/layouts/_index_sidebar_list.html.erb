@@ -14,116 +14,52 @@
 %>
 
 <div>
-  <%= link_to packages_path(init_params), class: "cs-sidebar-tab group" + current_class?(packages_path) do %>
-    <%= inline_svg_tag "database.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
+  <%= link_to packages_path(init_params), class: "cs-sidebar-tab group",
+      aria: { current: ("page" if [packages_path, pkgs_path].include?(request.path)) } do %>
+    <%= inline_svg_tag "nav-database.svg", class: "sidebar-icon" %>
     All Packages
   <% end %>
-  <%= link_to trending_path(init_params), class: "cs-sidebar-tab group" + current_class?(trending_path) + current_class?(root_path) do %>
-    <%= inline_svg_tag "stats-dots.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
+  <%= link_to trending_path(init_params), class: "cs-sidebar-tab group",
+      aria: { current: ("page" if [trending_path, root_path].include?(request.path)) } do %>
+    <%= inline_svg_tag "nav-stats-dots.svg", class: "sidebar-icon" %>
     Trending
   <% end %>
-  <%= link_to categories_path(init_params), class: "cs-sidebar-tab group" + current_class?(categories_path),
-      aria: { current: ("page" if current_page?(categories_path)) } do %>
-    <%= inline_svg_tag "folder.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
+  <%= link_to categories_path(init_params), class: "cs-sidebar-tab group",
+      aria: { current: ("page" if [categories_path, cats_path].include?(request.path)) } do %>
+    <%= inline_svg_tag "nav-folder.svg", class: "sidebar-icon" %>
     Topics
   <% end %>
-  <%= link_to users_path(init_params), class: "cs-sidebar-tab group" + current_class?(users_path) do %>
-    <%= inline_svg_tag "user.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
+  <%= link_to users_path(init_params), class: "cs-sidebar-tab group",
+      aria: { current: ("page" if [users_path, usrs_path].include?(request.path)) } do %>
+    <%= inline_svg_tag "nav-user.svg", class: "sidebar-icon" %>
     Publishers
   <% end %>
-  <div class="border-t border-gray-200 mt-7 pt-0.5"></div>
 </div>
-<div class="mt-8">
-  <h3 class="px-1.5 pb-0.5 text-xs leading-4 font-semibold text-gray-500 uppercase tracking-wider">
-    Categories
-  </h3>
-
-  <%
-    shown_categories = 8
-
-    sidebar_categories = Category.where(name: $category_map.keys).order(labels_count: :desc).first(shown_categories)
-
-    is_category_select = @category.present? && @category.name != "Trending"
-    is_sub_category_select = is_category_select && $sub_category_dict.keys.include?(@category.slug)
-
-    if is_category_select
-      active_sidebar_category = is_sub_category_select ? $sub_category_dict[@category.slug] : @category
-
-      if sidebar_categories.map(&:slug).include?(active_sidebar_category.slug)
-        category_index = sidebar_categories.map(&:slug).index active_sidebar_category.slug
-
-        top_categories = sidebar_categories.first(category_index)
-        bot_categories = sidebar_categories.last(sidebar_categories.length - (category_index+1))
-      else
-        sidebar_categories.pop
-
-        top_categories = sidebar_categories.first 2
-        bot_categories = sidebar_categories.last ( shown_categories - 3 )
-      end
-    else
-      top_categories = sidebar_categories
-      bot_categories = []
-    end
-  %>
-
-  <% top_categories.each do |sidebar_category| %>
-    <%= link_to cat_path(sidebar_category, init_params), class: "cs-sidebar-tab group" do %>
-      <%= inline_svg_tag "folder.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
-      <%= sidebar_category.name %>
-    <% end %>
+<nav class="my-4 border-y border-list-divider py-3" aria-label="Explore">
+  <h3 class="px-2 text-xs font-medium text-gray-500 dark:text-gray-400">Explore</h3>
+  <%= link_to "Compare packages", compare_path, class: "cs-sidebar-tab" %>
+  <%= link_to "Coverage", coverage_path, class: "cs-sidebar-tab" %>
+  <% if catalog_changes_available? %>
+    <%= link_to "Recent releases", changes_path, class: "cs-sidebar-tab" %>
+    <%= link_to "First observed registrations", observations_path(kind: "first_registration"), class: "cs-sidebar-tab" %>
   <% end %>
-
-  <% if is_category_select %>
-    <%= link_to cat_path(active_sidebar_category, init_params), class: "cs-sidebar-tab group active" do %>
-      <%= inline_svg_tag "folder-open.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
-      <%= active_sidebar_category.name %>
-    <% end %>
-
-    <%
-      shown_sub_categories = 8
-
-      has_more_sub_categories = Array($category_dict[active_sidebar_category.slug]).count > shown_sub_categories
-
-      sidebar_sub_categories = Array($category_dict[active_sidebar_category.slug]).first(shown_sub_categories)
-
-      if is_sub_category_select && !sidebar_sub_categories.map(&:slug).include?(@category.slug)
-        sidebar_sub_categories.pop
-
-        top_sub_categories = sidebar_sub_categories.first 2
-        bot_sub_categories = sidebar_sub_categories.last ( shown_sub_categories - 3 )
-
-        sidebar_sub_categories = top_sub_categories
-        sidebar_sub_categories << @category
-        sidebar_sub_categories += bot_sub_categories
-      end
-    %>
-
-    <% sidebar_sub_categories.each do |sidebar_sub_category| %>
-      <%= link_to cat_path(sidebar_sub_category, init_params), class: "cs-sidebar-tab group" do %>
-        <% if @category.slug == sidebar_sub_category.slug %>
-          <%= inline_svg_tag "radio-checked.svg", class: 'mr-3 h-2.5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
-          <span class="font-medium"><%= sidebar_sub_category.name %></span>
-        <% else %>
-          <%= inline_svg_tag "radio-unchecked.svg", class: 'mr-3 h-2.5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
-          <span class="font-normal"><%= sidebar_sub_category.name %></span>
-        <% end %>
-      <% end %>
-    <% end %>
-
-    <% if has_more_sub_categories %>
-      <%= link_to categories_path(init_params.merge({ sub_category: active_sidebar_category})), class: "group flex items-center pl-10 pr-2 py-3 text-sm leading-5 font-normal text-gray-600 rounded-md hover:text-gray-900 hover:bg-gray-50 focus:outline-none focus:bg-gray-100 transition ease-in-out duration-150" do %>
-        <span class="truncate">
-          View more subcategories
-        </span>
-      <% end %>
-    <% end %>
+</nav>
+<% @taxonomy_counts ||= Category.taxonomy_package_counts %>
+<% active_subject = $sub_category_map.fetch(@category&.name, @category&.name) %>
+<div class="space-y-1">
+  <h3 class="px-2 text-xs font-medium text-gray-500 dark:text-gray-400">Subjects</h3>
+  <% $category_map.each do |subject, topics| %>
+    <details data-taxonomy-subject="<%= subject.parameterize %>" <%= "open" if active_subject == subject %>>
+      <summary class="cs-sidebar-tab catalog-disclosure min-h-11 cursor-pointer gap-2 focus-visible:outline-2 focus-visible:outline-indigo-600<%= ' active' if active_subject == subject %>">
+        <span class="min-w-0 break-words"><%= subject %></span>
+        <span class="ml-auto shrink-0 tabular-nums"><%= number_with_delimiter(@taxonomy_counts.fetch(subject, 0)) %><span class="sr-only"> packages</span></span>
+      </summary>
+      <div class="ml-3 border-l border-list-divider pl-1">
+        <%= link_to subject, cat_path(subject.parameterize, init_params), class: "cs-sidebar-tab",
+                    aria: { current: ("page" if @category&.name == subject) } %>
+        <%= render "categories/topic_links", topics: topics, filters: init_params,
+                   link_classes: "cs-sidebar-tab min-h-11 gap-2" %>
+      </div>
+    </details>
   <% end %>
-
-  <% bot_categories.each do |sidebar_category| %>
-    <%= link_to cat_path(sidebar_category, init_params), class: "cs-sidebar-tab group" do %>
-      <%= inline_svg_tag "folder.svg", class: 'mr-3 h-5 w-5 text-gray-400 group-hover:text-gray-500 group-focus:text-gray-500 transition ease-in-out duration-150', style: "fill: currentcolor;" %>
-      <%= sidebar_category.name %>
-    <% end %>
-  <% end %>
-
 </div>

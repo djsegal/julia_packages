@@ -4,15 +4,19 @@ require "uri"
 require "zlib"
 
 class CatalogImport
-  LOCK_ID = 301377
+  LOCK_ID = Package::SLUG_LOCK_ID
+  SNAPSHOT_KEY = "juliapackages_catalog_snapshot"
   LEGACY_ALIASES = Rails.root.join("db/legacy_package_aliases.jsonl")
 
-  def initialize(registry_path:, legacy_path:, dependencies_path: nil, delta_path: nil, delta_sha256: nil)
+  def initialize(registry_path:, legacy_path:, dependencies_path: nil, delta_path: nil, delta_sha256: nil,
+                 snapshot: ENV["JULIAPACKAGES_IMPORT_SNAPSHOT"], delta_base: ENV["JULIAPACKAGES_IMPORT_BASE"])
     @registry_path = registry_path
     @dependencies_path = dependencies_path
     @delta_path = delta_path
     @delta_sha256 = delta_sha256
-    @changed_uuids = if delta_path && !delta_sha256
+    @snapshot = snapshot
+    @delta_base = delta_base
+    @changed_uuids = if delta_path && !delta_sha256 && !snapshot
       Zlib::GzipReader.open(delta_path) do |stream|
         stream.each_line.filter_map do |line|
           row = JSON.parse(line)
@@ -31,11 +35,15 @@ class CatalogImport
 
   def call
     Package.transaction do
-      Package.connection.execute("SELECT pg_advisory_xact_lock(#{LOCK_ID})")
+      Package.lock_slugs
+      metadata = Package.connection_pool.internal_metadata
+      projected = metadata[SNAPSHOT_KEY] if metadata.table_exists?
+      verified_delta = @delta_path && @delta_sha256 &&
+        (!@snapshot || (@delta_base && [@delta_base, @snapshot].include?(projected)))
       @readme_locations = Readme.pluck(:package_id, :revision, :source_url).to_h { |id, oid, source| [id, [oid, source]] }
       @labeled_ids = Label.where.not(catalog_evidence: nil).distinct.pluck(:package_id).to_set
       Category.find_or_create_by!(name: "Trending")
-      each_catalog_record do |record|
+      each_catalog_record(verified_delta) do |record|
         package = import_package(record)
         if record["labels"] || record["review"] || @labeled_ids.include?(package.id)
           import_labels(record, package)
@@ -43,14 +51,16 @@ class CatalogImport
       end
       apply_fixture_tombstones
       LegacyPackageAliases.apply(LEGACY_ALIASES)
+      Package.reassign_slugs
       import_dependencies if @dependencies_path && File.file?(@dependencies_path)
+      metadata[SNAPSHOT_KEY] = @snapshot if (@snapshot || projected) && metadata.table_exists?
     end
   end
 
   private
 
-  def each_catalog_record
-    if @delta_path && @delta_sha256
+  def each_catalog_record(verified_delta)
+    if verified_delta
       each_verified_delta_record { |record| yield record }
     else
       File.foreach(@registry_path) do |line|
@@ -168,7 +178,7 @@ class CatalogImport
       updated: stdlib || unresolved || readme_conflict ? nil : forge["pushedAt"] || old&.[]("updated").presence || (package.updated if same_origin),
       catalog_metadata: record.slice("registrations", "historical_registrations", "historical_registry_observation", "subdir", "project", "readme", "readme_source_conflict", "latest_version", "build", "upstream_ci", "release_fields",
                                      "publications", "documented_example", "historical_documented_examples", "community_links", "downstream_references", "downstream_assertions", "publisher_test_observations", "pkgeval", "historical_pkgeval",
-                                     "stdlib", "registry_origin", "discovery_copies", "current_source_identity", "release_observations",
+                                     "stdlib", "registry_origin", "discovery_copies", "current_source_identity", "release_observations", "registered_release_tag",
                                      "release_identity_conflicts", "publisher_alias", "publisher_observations", "publisher_discovery", "registry_source_observation", "registry_origin_redirects",
                                      "source_authority", "source_history", "archived_origins", "project_declarations", "documentation_evidence", "cross_runtime_test",
                                      "citation_metadata", "manifest_dependency", "advisory_pilot", "pkg_app_names", "runtime_observations", "current_runtime_status", "bare_release_fields", "official_advisories",
@@ -189,6 +199,7 @@ class CatalogImport
     unless same_readme && !stdlib && !unresolved
       package.search = [name, package.description].compact.join(" ")
     end
+    package.defer_slug_assignment = true
     package.save!
     if (readme_conflict || (redirected_forge && previous_readme)) && cached_readme && !same_pinned_readme
       # Keep the public raw blob evidence. Retire the rendered cache for the wrong UUID.

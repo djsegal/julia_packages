@@ -1,5 +1,5 @@
 <p class="break-words">
-  <%= link_to file["path"], file["source"] || source, class: "text-indigo-700 underline" %>
+  <%= link_to file["path"], file["source"] || source, class: "text-indigo-700 dark:text-indigo-300 underline" %>
   <% if version %>
     <span> · Release <%= version %></span>
   <% end %>
@@ -8,9 +8,9 @@
   <% end %>
 </p>
 <% if (match = file["text_match"]) %>
-  <p class="mb-2 break-words text-sm text-gray-700">
+  <p class="mb-2 break-words text-sm text-gray-700 dark:text-gray-300">
     File text matches the <%= link_to "#{match['matched_identifier']} SPDX reference", match["spdx_source"],
-                                       class: "text-indigo-700 underline" %>.
+                                       class: "text-indigo-700 dark:text-indigo-300 underline" %>.
     Git blob <code class="break-all"><%= file["blob"] %></code>
   </p>
 <% end %>

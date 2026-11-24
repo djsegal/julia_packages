@@ -1,0 +1,6 @@
+<dl class="grid grid-cols-1 text-base/6 sm:grid-cols-[min(50%,20rem)_auto] sm:text-sm/6">
+  <% entries.each do |label, value| %>
+    <dt class="border-t border-gray-950/5 pt-3 font-medium text-gray-500 sm:py-3 dark:border-white/10 dark:text-gray-400"><%= label %></dt>
+    <dd class="pt-1 pb-3 text-gray-950 sm:border-t sm:border-gray-950/5 sm:py-3 dark:text-white dark:sm:border-white/10"><%= value %></dd>
+  <% end %>
+</dl>

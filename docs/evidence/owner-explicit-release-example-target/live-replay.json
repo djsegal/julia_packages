@@ -1,0 +1,42 @@
+{
+  "baseline_port": 3777,
+  "candidate_port": 3789,
+  "candidate_patch": "4c16e6da4deebb2f173568057c5020740fd89bbc",
+  "release_path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+  "baseline_wrong_runtime_returned": "1.13.5",
+  "cases": [
+    {
+      "case": "unspecified",
+      "target": {},
+      "assertion": "Example.domath(7) == 12",
+      "kept_documented_code_and_source": true
+    },
+    {
+      "case": "matching",
+      "target": {
+        "julia_version": "1.13.5",
+        "platform": "arm64-apple-darwin27.2.0"
+      },
+      "assertion": "Example.domath(7) == 12",
+      "kept_documented_code_and_source": true
+    },
+    {
+      "case": "different_runtime",
+      "target": {
+        "julia_version": "1.12.0",
+        "platform": "arm64-apple-darwin27.2.0"
+      },
+      "assertion": null,
+      "kept_documented_code_and_source": true
+    },
+    {
+      "case": "different_platform",
+      "target": {
+        "julia_version": "1.13.5",
+        "platform": "x86_64-linux-gnu"
+      },
+      "assertion": null,
+      "kept_documented_code_and_source": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+<% visible, empty = topics.partition { |topic| @taxonomy_counts.fetch(topic, 0).positive? || topic == @category&.name } %>
+<% link_classes = local_assigns.fetch(:link_classes) %>
+<% [visible, empty].each do |names| %>
+  <% next if names.empty? %>
+  <% links = capture do %>
+    <ul class="divide-y divide-list-divider">
+      <% names.each do |name| %>
+        <li>
+          <%= link_to cat_path(name.parameterize, filters), class: link_classes,
+                      aria: { current: ("page" if name == @category&.name) } do %>
+            <span class="min-w-0 break-words"><%= name %></span>
+            <span class="ml-auto shrink-0 tabular-nums"><%= number_with_delimiter(@taxonomy_counts.fetch(name, 0)) %><span class="sr-only"> packages</span></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+  <% if names.equal?(empty) %>
+    <details>
+      <summary class="catalog-disclosure cursor-pointer rounded-md px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:text-gray-300 dark:hover:bg-gray-800">Show all subcategories</summary>
+      <%= links %>
+    </details>
+  <% else %>
+    <%= links %>
+  <% end %>
+<% end %>

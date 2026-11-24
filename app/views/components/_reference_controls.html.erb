@@ -1,0 +1,71 @@
+<section id="controls" aria-labelledby="controls-title" class="space-y-6 rounded-lg bg-white p-6 shadow-xs ring-1 ring-gray-950/5 lg:p-10 dark:bg-gray-900 dark:ring-white/10">
+  <header>
+    <h2 id="controls-title" class="text-xl/8 font-semibold">Controls</h2>
+    <p class="mt-1 text-sm/6 text-gray-500 dark:text-gray-400">Hover, focus, and press samples pin the corresponding style.</p>
+  </header>
+  <% states = [["Rest", nil], ["Hover", "hover"], ["Focus", "focus"], ["Press", "active"], ["Disabled", nil]] %>
+  <div class="overflow-x-auto p-1">
+    <table class="w-full border-separate border-spacing-0 text-left text-sm/6">
+      <thead>
+        <tr>
+          <th scope="col" class="border-b border-gray-950/10 py-2 pr-6 font-medium dark:border-white/15">Action</th>
+          <% states.each do |title, _| %><th scope="col" class="border-b border-gray-950/10 px-2 py-2 font-medium dark:border-white/15"><%= title %></th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% { primary: "Search", outline: "Compare", plain: "Cancel" }.each do |variant, action| %>
+          <tr>
+            <th scope="row" class="border-b border-gray-950/5 py-3 pr-6 font-medium text-gray-500 dark:border-white/10 dark:text-gray-400"><%= variant.capitalize %></th>
+            <% states.each do |title, preview| %>
+              <td class="border-b border-gray-950/5 px-2 py-3 dark:border-white/10"><%= ui_button action, variant:, disabled: title == "Disabled", data: { preview: preview } %></td>
+            <% end %>
+          </tr>
+        <% end %>
+        <tr>
+          <th scope="row" class="py-3 pr-6 font-medium text-gray-500 dark:text-gray-400">Text link</th>
+          <% states.each do |title, preview| %>
+            <td class="px-2 py-3"><%= ui_link "Read docs", "#package", disabled: title == "Disabled", data: { preview: preview } %></td>
+          <% end %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-3">
+    <% (states + [["Invalid", nil]]).each do |title, preview| %>
+      <% suffix = title.downcase %>
+      <div class="space-y-3">
+        <h3 class="text-sm/6 font-semibold"><%= title %></h3>
+        <%= ui_input "query-#{suffix}", label: "Package name", value: title == "Invalid" ? "Example?" : "Example",
+              disabled: title == "Disabled", data: { preview: preview },
+              error: ("Remove punctuation from the package name." if title == "Invalid") %>
+        <%= ui_select "registry-#{suffix}", [["General", "general"], ["Other", "other"]], label: "Registry", selected: "general",
+              disabled: title == "Disabled", data: { preview: preview },
+              error: ("Choose a supported registry." if title == "Invalid") %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="grid gap-6 border-t border-gray-950/5 pt-6 sm:grid-cols-2 dark:border-white/10">
+    <fieldset class="space-y-3 text-sm/6">
+      <legend class="mb-2 font-semibold">Result filters</legend>
+      <% selection = "size-4 shrink-0 cursor-pointer accent-indigo-600 hover:accent-indigo-700 active:accent-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 dark:accent-indigo-400" %>
+      <label class="flex items-center gap-4"><%= check_box_tag "registered", "yes", true, class: selection %> Registered packages</label>
+      <label class="flex items-center gap-4"><%= check_box_tag "deprecated", "yes", false, disabled: true, class: selection %> Deprecated packages</label>
+      <label class="flex items-center gap-4"><%= radio_button_tag "sort", "recent", true, class: selection %> Recent first</label>
+      <label class="flex items-center gap-4"><%= radio_button_tag "sort", "name", false, class: selection %> Name</label>
+      <label class="flex items-center gap-4"><%= check_box_tag "include-prereleases", "yes", false, role: "switch", class: "relative h-6 w-10 cursor-pointer appearance-none rounded-full bg-gray-200 ring-1 ring-gray-950/5 ring-inset transition duration-200 ease-in-out before:absolute before:left-[3px] before:top-[3px] before:size-[18px] before:rounded-full before:bg-white before:shadow-sm before:transition-transform checked:bg-indigo-600 checked:before:translate-x-4 hover:ring-gray-950/15 active:before:shadow-none dark:bg-white/5 dark:ring-white/15 dark:checked:bg-indigo-600" %> Include prereleases</label>
+    </fieldset>
+    <div class="space-y-3">
+      <h3 class="text-sm/6 font-semibold">Disclosure and dialog</h3>
+      <div class="flex flex-wrap items-start gap-3">
+        <% items = [["Package metadata", "#package"], ["Release history", "#releases"], ["Compare unavailable", nil]] %>
+        <%= ui_dropdown "Actions", items %>
+        <div class="pb-32"><%= ui_dropdown "Open actions", items, open: true %></div>
+        <%= ui_button "Review notice", variant: :outline, command: "show-modal", commandfor: "catalog-notice" %>
+        <%= ui_alert id: "catalog-notice", title: "Registry snapshot",
+              description: "Changing the snapshot may change the versions listed in the catalog." %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<% if package.uuid? %>
+  <% related = DiscoverySignals.new.related(package) %>
+  <% packages = Package.where(id: related.values.flatten.pluck(:id)).select(:id, :slug, :name).index_by(&:id) %>
+  <section class="catalog-panel space-y-3" aria-labelledby="related-packages-heading">
+    <h2 id="related-packages-heading" class="text-xl font-semibold">Related packages</h2>
+    <div class="grid gap-3 md:grid-cols-2">
+      <% if related[:together].any? %>
+        <%= render "explore/signals", title: "Often used together", packages: packages,
+          description: "These packages appear together in a sample of pinned project manifests.",
+          rows: related[:together].map { |row| row.merge(reason: "Co-installed in #{pluralize(row[:count], 'sampled project')}") } %>
+      <% end %>
+      <% if related[:alternatives].any? %>
+        <%= render "explore/signals", title: "Packages in the same subcategories", packages: packages,
+          description: "Candidates share a reviewed subcategory and have between one quarter and four times this package's request count.",
+          rows: related[:alternatives].map { |row| row.merge(reason: "Shares #{pluralize(row[:count], 'reviewed subcategory')}") } %>
+      <% end %>
+      <% if related[:builds_on].any? %>
+        <%= render "explore/signals", title: "Builds on", packages: packages,
+          rows: related[:builds_on].map { |row| row.merge(reason: "Declared as a direct dependency by #{package.name}") } %>
+      <% end %>
+      <% if related[:used_by].any? %>
+        <%= render "explore/signals", title: "Used by", packages: packages,
+          rows: related[:used_by].map { |row| row.merge(reason: "Declares #{package.name} as a direct dependency") } %>
+      <% end %>
+    </div>
+    <%= render "explore/link", label: "Explore Julia packages", path: explore_path %>
+  </section>
+<% end %>

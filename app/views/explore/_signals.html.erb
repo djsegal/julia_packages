@@ -1,0 +1,59 @@
+<section class="min-w-0 rounded-lg border border-panel-boundary bg-white p-4 dark:bg-gray-900" aria-label="<%= title %>">
+  <h2 class="text-xl font-semibold"><%= title %></h2>
+  <% if local_assigns[:description] %>
+    <p class="mt-1 text-sm text-gray-700 dark:text-gray-300"><%= description %></p>
+  <% end %>
+  <% if rows.empty? %>
+    <p class="mt-3 text-sm text-gray-700 dark:text-gray-300">No qualifying records in the available data.</p>
+  <% else %>
+    <ul role="list" class="mt-2 divide-y divide-list-divider">
+      <% rows.each do |row| %>
+        <% next unless (package = packages[row.fetch(:id)]) %>
+        <li class="py-2">
+          <%= render "explore/link", label: package.name, path: pkg_path(package) %>
+          <% if row[:source] %>
+            <%= render "explore/link", label: row[:tag], path: row[:source] %>
+          <% end %>
+          <div class="space-y-1 px-2 text-sm text-gray-700 dark:text-gray-300">
+            <% if (requests = row[:requests]) %>
+              <p><%= number_with_delimiter(requests[:count]) %> successful user requests, <%= requests[:start] %> through <%= requests[:ending] %></p>
+            <% elsif row.key?(:requests) && row.key?(:dependents) %>
+              <p>Request count unavailable for the current catalog window.</p>
+            <% end %>
+            <% if row.key?(:dependents) %>
+              <p><%= pluralize(row[:dependents], "direct dependent") %> in this group</p>
+            <% end %>
+            <% if row[:growth] %>
+              <% ending = row.fetch(:ending) %>
+              <p>+<%= number_to_percentage(row[:growth].to_f * 100, precision: 1) %> successful user requests</p>
+              <p><%= number_with_delimiter(row[:current]) %> from <%= ending - 6 %> through <%= ending %>, up from <%= number_with_delimiter(row[:previous]) %> from <%= ending - 13 %> through <%= ending - 7 %></p>
+            <% end %>
+            <% if row[:date] %>
+              <p><%= local_assigns[:date_label] %> <time datetime="<%= row[:date] %>"><%= row[:date].first(10) %></time></p>
+            <% end %>
+            <% if row[:registration_source] %>
+              <%= render "explore/link", label: "Registered package tree", path: row[:registration_source] %>
+            <% end %>
+            <% if (activity = row[:activity]) %>
+              <p><%= pluralize(activity["weekly_commits"].sum, "commit") %> on the observed default branch, <%= activity["start"] %> through <%= Date.iso8601(activity["end_exclusive"]) - 1 %></p>
+              <%= render "explore/link", label: "Repository at observed revision", path: activity["source"] + (activity["source"].include?("gitlab") ? "/-/tree/" : "/tree/") + activity["revision"] if activity["source"].start_with?("https://github.com/", "https://gitlab.com/") %>
+            <% end %>
+            <% if row[:manifests] %>
+              <details>
+                <summary class="cursor-pointer rounded-sm py-2 font-semibold hover:text-indigo-700 active:text-indigo-900 focus-visible:outline-2 focus-visible:outline-indigo-600 dark:hover:text-indigo-300 dark:active:text-indigo-100">Pinned manifests</summary>
+                <ul role="list">
+                  <% row[:manifests].each do |url| %>
+                    <li><%= render "explore/link", label: URI.parse(url).path.split("/").first(3).drop(1).join("/"), path: url %></li>
+                  <% end %>
+                </ul>
+              </details>
+            <% end %>
+            <% if (reason = row[:reason]) %>
+              <p><%= reason %></p>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

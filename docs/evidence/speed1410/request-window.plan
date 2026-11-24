@@ -1,0 +1,14 @@
+                                 QUERY PLAN                                  
+-----------------------------------------------------------------------------
+ Limit
+   ->  Index Scan using index_packages_on_request_window_rank on packages
+         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+(3 rows)
+
+                                                                                       QUERY PLAN                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using index_packages_on_request_window_rank on packages
+   Index Cond: ((((catalog_metadata -> 'downloads'::text) ->> 'end'::text) = '2026-12-12'::text) AND (((catalog_metadata -> 'downloads'::text) ->> 'start'::text) = '2026-11-13'::text))
+   Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded))
+(3 rows)
+

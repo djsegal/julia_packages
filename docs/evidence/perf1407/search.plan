@@ -1,0 +1,32 @@
+                                                        QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on packages  (cost=99.82..119.51 rows=5 width=8) (actual rows=10.00 loops=1)
+   Recheck Cond: (lower((name)::text) % 'forwaddiff'::text)
+   Rows Removed by Index Recheck: 29
+   Heap Blocks: exact=39
+   Buffers: shared hit=24 read=39
+   ->  Bitmap Index Scan on index_packages_on_name_trigrams  (cost=0.00..99.82 rows=5 width=0) (actual rows=39.00 loops=1)
+         Index Cond: (lower((name)::text) % 'forwaddiff'::text)
+         Index Searches: 1
+         Buffers: shared hit=13 read=11
+ Planning:
+   Buffers: shared hit=468 read=3
+ Planning Time: 127.845 ms
+ Execution Time: 99.358 ms
+(13 rows)
+
+                                                                                                                                      QUERY PLAN
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on labels  (cost=30.06..46.89 rows=4 width=8) (actual rows=6.00 loops=1)
+   Recheck Cond: (jsonb_to_tsvector('english'::regconfig, jsonb_path_query_array(catalog_evidence, '$[*].keyvalue()?(@."key" == "subcategory" || @."key" == "rationale")."value"'::jsonpath, '{}'::jsonb, false), '["string"]'::jsonb) @@ '''multithread'' & ''reduct'''::tsquery)
+   Heap Blocks: exact=4
+   Buffers: shared hit=5 read=6
+   ->  Bitmap Index Scan on index_labels_on_reviewed_capability  (cost=0.00..30.06 rows=4 width=0) (actual rows=6.00 loops=1)
+         Index Cond: (jsonb_to_tsvector('english'::regconfig, jsonb_path_query_array(catalog_evidence, '$[*].keyvalue()?(@."key" == "subcategory" || @."key" == "rationale")."value"'::jsonpath, '{}'::jsonb, false), '["string"]'::jsonb) @@ '''multithread'' & ''reduct'''::tsquery)
+         Index Searches: 1
+         Buffers: shared hit=5 read=2
+ Planning:
+   Buffers: shared hit=80 read=6
+ Planning Time: 16.570 ms
+ Execution Time: 14.898 ms
+(12 rows)

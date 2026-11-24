@@ -10,7 +10,7 @@
   <% if %w[heading paragraph].include?(passage.evidence_kind) %>
     <p class="my-3 break-words whitespace-pre-wrap"><%= passage.excerpt %></p>
   <% else %>
-    <pre class="my-3 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-950 p-3 text-sm text-gray-100"><code><%= passage.excerpt %></code></pre>
+    <pre class="my-3 whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 ring-1 ring-inset ring-gray-200 p-3 text-sm text-gray-800"><code><%= passage.excerpt %></code></pre>
   <% end %>
   <p class="break-words text-sm text-gray-700">
     <% if (source = passage.public_source) %>
@@ -30,7 +30,7 @@
         · Package subdirectory <code><%= locator["subdir"] %></code>
       <% end %>
     <% end %>
-    · <code><%= locator["path"] %></code> · lines <%= locator["first_line"] %>–<%= locator["last_line"] %>
+    · <code><%= locator["path"] %></code> · <%= source_line_label(locator.values_at("first_line", "last_line")) %>
     <% if passage.source_only? %>
       · Commit <code><%= locator["commit"].first(12) %></code>
     <% end %>
@@ -58,7 +58,7 @@
         <% composition.fetch("references").each do |reference| %>
           <li class="break-words">
             <% href = passage.source_only? ? reference.fetch("source") : package_release_path(uuid: reference["uuid"], registry: reference["registry"], version: reference["version"], tree: reference["tree"]) %>
-            <%= link_to "#{[reference['name'], reference['version']].compact.join(' ')} · #{reference['path']}:#{reference['first_line']}–#{reference['last_line']}", href,
+            <%= link_to "#{[reference['name'], reference['version']].compact.join(' ')} · #{reference['path']} · #{source_line_label(reference.values_at('first_line', 'last_line'))}", href,
                         class: "text-indigo-700 underline" %>
             · <%= reference.fetch("source_role").humanize %>
           </li>

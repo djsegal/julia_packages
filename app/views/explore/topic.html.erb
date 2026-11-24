@@ -1,0 +1,55 @@
+<% content_for :page_title, @topic[:name] %>
+<main class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-8">
+  <header>
+    <%= render "nav" %>
+    <h1 class="text-3xl font-semibold"><%= @topic[:name] %></h1>
+    <p class="mt-2 text-gray-700 dark:text-gray-300"><%= pluralize(@topic[:ids].size, "reviewed package") %></p>
+    <%= render "link", label: "Browse all packages in this subject", path: cat_path(params[:slug]) %>
+  </header>
+  <section aria-labelledby="topic-start">
+    <h2 id="topic-start" class="mb-3 text-2xl font-semibold">Start here</h2>
+    <div class="grid gap-4 lg:grid-cols-3">
+      <%= render "signals", title: "Most requested", rows: @topic[:rankings][0], packages: @packages %>
+      <%= render "signals", title: "Most depended on in this subject", rows: @topic[:rankings][1], packages: @packages %>
+      <%= render "signals", title: "Rising in this subject", rows: @topic[:rising], packages: @packages,
+        description: "Growth between two complete seven-day windows, with at least 100 requests in the previous window." %>
+    </div>
+  </section>
+  <section aria-labelledby="topic-map">
+    <h2 id="topic-map" class="text-xl font-semibold">Subcategories</h2>
+    <%= render "tiles", rows: @topic[:subcategories].filter_map { |row|
+      [row[:name], cat_path(row[:slug]), pluralize(row[:count], "reviewed package")] if row[:slug]
+    } %>
+  </section>
+  <section aria-labelledby="topic-examples">
+    <h2 id="topic-examples" class="text-xl font-semibold">How do I…</h2>
+    <% if @examples.empty? %>
+      <p class="mt-2 text-gray-700 dark:text-gray-300">There are no current release examples with pinned file links in the available evidence.</p>
+    <% end %>
+    <% @examples.each do |row| %>
+      <% package = row[:package] %>
+      <% passage = row[:passage] %>
+      <article class="mt-4 rounded-lg border border-panel-boundary bg-white p-4 dark:bg-gray-900">
+        <h3 class="font-semibold"><%= render "link", label: package.name, path: pkg_path(package) %></h3>
+        <pre class="overflow-x-auto rounded-md bg-gray-50 p-3 text-sm dark:bg-gray-950"><code><%= passage.excerpt %></code></pre>
+        <div class="mt-2 flex flex-wrap gap-x-2">
+          <%= render "link", label: "#{passage.locator['path']} (#{passage.locator['version']})", path: row[:permalink] %>
+          <%= render "link", label: "Indexed evidence", path: evidence_path(passage) %>
+          <% if (manual = package.documentation_url).to_s.start_with?("https://", "http://") %>
+            <%= render "link", label: "Official documentation", path: manual %>
+          <% end %>
+          <% row[:tutorials].each do |url| %>
+            <%= render "link", label: "Publisher tutorial", path: url %>
+          <% end %>
+        </div>
+      </article>
+    <% end %>
+  </section>
+  <% if @topic[:related].any? %>
+    <section aria-labelledby="topic-related">
+      <h2 id="topic-related" class="text-xl font-semibold">Related subjects</h2>
+      <%= render "tiles", rows: @topic[:related].map { |row| [row[:name], explore_topic_path(row[:slug]), pluralize(row[:count], "co-labeled package")] } %>
+    </section>
+  <% end %>
+  <%= render "provenance" %>
+</main>

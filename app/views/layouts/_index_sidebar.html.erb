@@ -1,27 +1,28 @@
+<% sidebar_links = render "layouts/index_sidebar_list" %>
 <dialog id="catalog-navigation" aria-label="Catalog navigation"
-        class="m-0 h-dvh max-h-none w-72 max-w-[calc(100%-2rem)] border-r border-panel-boundary bg-white text-gray-900 backdrop:bg-black/50 md:hidden">
+        class="m-0 h-dvh max-h-none w-72 max-w-[calc(100%-2rem)] border-r border-panel-boundary bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 backdrop:bg-gray-900/60 md:hidden">
   <div class="flex min-h-full flex-col px-2 py-4">
     <div class="flex items-center justify-between gap-2 px-2">
       <%= link_to root_path do %>
         <%= render "layouts/brand_mark" %>
       <% end %>
       <form method="dialog">
-        <button type="submit" autofocus aria-label="Close navigation" class="grid size-11 place-items-center rounded-md border border-panel-boundary hover:bg-gray-50">
+        <button type="submit" autofocus aria-label="Close navigation" class="grid size-11 place-items-center rounded-md border border-panel-boundary hover:bg-gray-50 dark:hover:bg-gray-800">
           <svg aria-hidden="true" class="size-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </form>
     </div>
-    <nav aria-label="Catalog" class="mt-4 cs-sidebar-nav__mobile">
-      <%= render "layouts/index_sidebar_list" %>
+    <nav aria-label="Browse catalog" class="mt-4 cs-sidebar-nav__mobile">
+      <%= sidebar_links %>
     </nav>
   </div>
 </dialog>
 
 <!-- Static sidebar for desktop -->
 <aside class="hidden md:flex md:flex-shrink-0" aria-label="Catalog sidebar">
-  <div class="flex flex-col w-64 border-r border-gray-200 pt-5 pb-4 bg-white">
+  <div class="flex flex-col w-56 border-r border-gray-200 dark:border-gray-800 pt-5 pb-4 bg-white dark:bg-gray-900">
     <div class="flex items-center flex-shrink-0 px-4">
       <%= link_to root_path do %>
         <%= render "layouts/brand_mark" %>
@@ -29,9 +30,9 @@
     </div>
     <div class="cs-sidebar mt-5 h-0 flex-1 flex flex-col overflow-y-auto">
       <!-- Sidebar component, swap this element with another sidebar if you like -->
-      <nav class="flex-1 px-2 bg-white cs-sidebar-nav__desktop">
+      <nav aria-label="Browse catalog" class="flex-1 px-2 bg-white dark:bg-gray-900 cs-sidebar-nav__desktop">
 
-        <%= render partial: "layouts/index_sidebar_list" %>
+        <%= sidebar_links %>
 
       </nav>
     </div>

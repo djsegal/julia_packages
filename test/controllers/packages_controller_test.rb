@@ -1,6 +1,26 @@
 require "test_helper"
 
 class PackagesControllerTest < ActionDispatch::IntegrationTest
+  test "desktop and mobile catalog navigation identify the current page" do
+    destinations = {
+      packages_path(search: "Example") => "All Packages",
+      pkgs_path => "All Packages",
+      root_path => "Trending",
+      cat_path(categories(:one)) => "Mathematics",
+      users_path => "Publishers"
+    }
+
+    destinations.each do |path, label|
+      get path
+      assert_response :success
+      assert_select "nav[aria-label='Browse catalog']", count: 2 do |menus|
+        menus.each do |menu|
+          assert_select menu, "a[aria-current='page']", count: 1, text: label
+        end
+      end
+    end
+  end
+
   test "publisher migration links resolve the related UUID for ordinary HTML and wildcard requests" do
     package, related = packages(:one), packages(:two)
     related.update!(uuid: "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a")

@@ -1,8 +1,8 @@
-<nav class="relative z-10 bg-white shadow">
+<nav class="catalog-topbar relative z-10 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
 
   <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
-    <div class="flex min-h-16 flex-wrap items-center justify-end gap-2 py-2 sm:h-16 sm:flex-nowrap sm:py-0">
-      <div class="flex min-w-0 flex-1 basis-full items-center gap-2 sm:basis-auto">
+    <div class="flex min-h-16 items-center gap-1 py-2 sm:gap-2 sm:py-0">
+      <div class="flex min-w-0 flex-1 items-center gap-2">
         <div class="flex shrink-0 items-center px-2 lg:px-0">
           <%= link_to root_path do %>
             <%= render "layouts/brand_mark" %>
@@ -16,8 +16,8 @@
         </div>
       </div>
 
-      <%= link_to "Jump", packages_path, data: { package_jump: true },
-                  class: "my-auto inline-flex min-h-11 items-center rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700" %>
+      <%= link_to "⌘K", packages_path, aria: { label: "Search shortcut", keyshortcuts: "Meta+K Control+K" }, title: "Search (⌘K or Ctrl+K)", data: { package_jump: true },
+                  class: "my-auto inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium sm:px-3 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" %>
       <%= render "layouts/settings_dropdown" %>
     </div>
   </div>

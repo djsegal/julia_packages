@@ -20,6 +20,8 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "XmlStructTools workspace"
   end
 
+  setup { SuggestionsController::RATE_LIMIT_STORE.clear }
+
   test "validates corrections and queues the pinned identity without adding a label" do
     package = packages(:one)
     category = categories(:one)
@@ -54,6 +56,16 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
       assert_response :unprocessable_entity
     end
   end
+  test "rate limits suggestion posts per client" do
+    SuggestionsController::RATE_LIMIT_STORE.clear
+    5.times { post suggestions_path, params: { suggestion: { package_slug: "x" } } }
+    post suggestions_path, params: { suggestion: { package_slug: "x" } }
+    assert_redirected_to suggestions_path
+    assert_equal "Too many suggestions. Please try again in a minute.", flash[:alert]
+  ensure
+    SuggestionsController::RATE_LIMIT_STORE.clear
+  end
+
   private
 
   def captcha_spinner

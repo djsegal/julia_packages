@@ -1,24 +1,24 @@
-<section aria-labelledby="legacy-registration-<%= index %>" class="my-4 rounded-xl border border-panel-boundary bg-white px-5 py-5 text-gray-700 shadow-sm sm:px-7">
-  <h2 id="legacy-registration-<%= index %>" class="text-lg font-semibold text-gray-900">Recorded in the Julia 0.x registry</h2>
+<section aria-labelledby="legacy-registration-<%= index %>" class="catalog-panel space-y-4">
+  <h2 id="legacy-registration-<%= index %>" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Recorded in the Julia 0.x registry</h2>
   <% snapshot = LegacyRegistry::SNAPSHOT %>
   <% release = entry.fetch("release") %>
   <p class="mt-2">
-    <%= link_to "METADATA.jl snapshot", snapshot.fetch("url"), class: "text-indigo-700 underline" %>
+    <%= link_to "METADATA.jl snapshot", snapshot.fetch("url"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     dated <time datetime="<%= snapshot.fetch("date") %>"><%= snapshot.fetch("date") %></time>.
-    <%= link_to "Registry package URL", entry.fetch("registry_origin"), class: "text-indigo-700 underline" %>
-    · <%= link_to "Original publisher repository", entry.fetch("repository").delete_suffix(".git"), class: "text-indigo-700 underline" %>
+    <%= link_to "Registry package URL", entry.fetch("registry_origin"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
+    · <%= link_to "Original publisher repository", entry.fetch("repository").delete_suffix(".git"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% if local_assigns[:archive_detail] && (slug = entry["native_slug"]) && LegacyRegistry.native_record?(entry, Package.permalink_record(slug)) %>
-      · <%= link_to "Legacy package page", pkg_path(slug), class: "text-indigo-700 underline" %>
+      · <%= link_to "Legacy package page", pkg_path(slug), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% end %>
   </p>
   <p class="mt-2 break-words">
-    <%= link_to "Recorded release #{release.fetch('version')}", release.fetch("locator"), class: "text-indigo-700 underline" %>
+    <%= link_to "Recorded release #{release.fetch('version')}", release.fetch("locator"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% if release["date"] %>
       · Source commit dated <time datetime="<%= release.fetch("date") %>"><%= release.fetch("date") %></time>
     <% end %>
     <% if (mod = entry["module"]) %>
-      · <%= link_to entry["source_role"] == "historical_mirror" ? "Historical source mirror" : "Archived release source", entry.fetch("archive_url"), class: "text-indigo-700 underline" %>
-      · Named module <%= link_to mod.fetch("path"), mod.fetch("source"), class: "text-indigo-700 underline" %>
+      · <%= link_to entry["source_role"] == "historical_mirror" ? "Historical source mirror" : "Archived release source", entry.fetch("archive_url"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
+      · Named module <%= link_to mod.fetch("path"), mod.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% else %>
       · Publisher module path unverified
     <% end %>
@@ -39,8 +39,8 @@
     <% if package && LegacyRegistry.same_origin?(package.repository_url.presence || package.github_url, replacement.fetch("repository")) %>
       <p class="mt-2">
         Publisher-recommended replacement
-        <%= link_to replacement.fetch("name"), pkg_path(package), class: "font-medium text-indigo-700 underline" %>
-        · <%= link_to "Publisher notice", replacement.fetch("evidence"), class: "text-indigo-700 underline" %>
+        <%= link_to replacement.fetch("name"), pkg_path(package), class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>
+        · <%= link_to "Publisher notice", replacement.fetch("evidence"), class: "text-indigo-700 dark:text-indigo-300 underline" %>
       </p>
     <% end %>
   <% end %>

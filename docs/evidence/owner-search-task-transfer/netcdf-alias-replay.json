@@ -1,0 +1,41 @@
+{
+  "alias_source_http": 301,
+  "canonical_task_path": "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+  "package": {
+    "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+    "name": "NetCDF",
+    "registered": true,
+    "repository": "https://github.com/meggart/NetCDF.jl",
+    "description": "NetCDF support for the julia programming language",
+    "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+  },
+  "checks": [
+    {
+      "run": "lexical-40-merged",
+      "recorded_hits": 7,
+      "additional_confirmed_identity_hits": [],
+      "task_hits_with_exact_alias": 7
+    },
+    {
+      "run": "fused-40",
+      "recorded_hits": 11,
+      "additional_confirmed_identity_hits": [
+        "read netcdf"
+      ],
+      "task_hits_with_exact_alias": 12
+    },
+    {
+      "run": "lexical-transfer-merged",
+      "recorded_hits": 5,
+      "additional_confirmed_identity_hits": [],
+      "task_hits_with_exact_alias": 5
+    },
+    {
+      "run": "fused-transfer",
+      "recorded_hits": 4,
+      "additional_confirmed_identity_hits": [],
+      "task_hits_with_exact_alias": 4
+    }
+  ],
+  "keep_original_promotion_decision": true
+}

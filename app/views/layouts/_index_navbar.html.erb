@@ -1,24 +1,30 @@
-<header class="relative z-10 flex shrink-0 min-h-16 bg-white shadow sm:h-16">
+<header class="catalog-topbar relative z-10 flex shrink-0 min-h-16 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 sm:h-16">
   <%= link_to categories_path(package_navigation_params), id: "catalog-navigation-trigger", aria: { label: "Open navigation", controls: "catalog-navigation", expanded: "false", haspopup: "dialog" },
-              class: "grid h-12 place-items-center self-start border-r border-list-divider px-3 text-gray-500 hover:bg-gray-100 sm:h-auto sm:self-stretch sm:px-4 md:hidden" do %>
+              class: "grid size-11 shrink-0 place-items-center self-center rounded-md text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800 md:hidden" do %>
     <svg aria-hidden="true" class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
     </svg>
   <% end %>
-  <div class="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2 px-2 py-2 sm:flex-nowrap sm:justify-between sm:px-4 sm:py-0">
-    <div class="flex min-h-11 min-w-0 flex-1 basis-full sm:basis-auto sm:self-stretch">
+  <div class="flex min-w-0 flex-1 items-center gap-1 px-2 py-2 sm:gap-2 sm:px-4 sm:py-0 xl:px-8">
+    <% if local_assigns[:hide_header_search] %>
+      <%= link_to root_path, class: "me-auto px-2 md:invisible" do %>
+        <%= render "layouts/brand_mark" %>
+      <% end %>
+    <% end %>
+    <div class="flex min-h-11 min-w-0 max-w-3xl flex-1 sm:me-auto<%= " hidden" if local_assigns[:hide_header_search] %>">
 
       <%= render "layouts/package_search", id: "search", label: "Search packages", value: package_query,
-        filters: package_navigation_params, primary: true %>
+        filters: local_assigns.fetch(:search_filters, package_navigation_params), primary: (true unless local_assigns[:hide_header_search]),
+        path: local_assigns.fetch(:search_path, packages_path), suggestions: local_assigns.fetch(:search_suggestions, true) %>
 
     </div>
-    <%= link_to "Jump", packages_path, data: { package_jump: true },
-                class: "my-auto inline-flex min-h-11 items-center rounded-md border border-gray-300 px-3 py-1.5 text-sm text-gray-700" %>
+    <%= link_to "⌘K", packages_path, aria: { label: "Search shortcut", keyshortcuts: "Meta+K Control+K" }, title: "Search (⌘K or Ctrl+K)", data: { package_jump: true },
+                class: "my-auto inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium sm:px-3 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" %>
     <%= render "layouts/settings_dropdown" %>
   </div>
 </header>
 <noscript>
-  <nav aria-label="Catalog navigation" class="flex flex-wrap gap-x-4 gap-y-2 border-b border-list-divider bg-white px-4 py-2 text-sm text-indigo-700 md:hidden">
+  <nav aria-label="Catalog navigation" class="flex flex-wrap gap-x-4 gap-y-2 border-b border-list-divider bg-white dark:bg-gray-900 px-4 py-2 text-sm text-indigo-700 dark:text-indigo-300 md:hidden">
     <%= link_to "Home", root_path, class: "underline" %>
     <%= link_to "Packages", packages_path, class: "underline" %>
     <%= link_to "Trending", trending_path, class: "underline" %>

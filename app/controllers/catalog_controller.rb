@@ -4,7 +4,8 @@ class CatalogController < ApplicationController
     "registry_addition" => "Registry additions",
     "registry_yank" => "Registry yanks",
     "mirror" => "Local mirror observations",
-    "runtime_observation" => "Runtime observations"
+    "runtime_observation" => "Runtime observations",
+    "runtime_regression" => "Measured runtime regressions"
   }.freeze
 
   skip_after_action :track_action
@@ -84,6 +85,7 @@ class CatalogController < ApplicationController
       advisories: package.latest_advisory_status,
       official_advisories: package.latest_official_advisory_status,
       release_observations: package.catalog_metadata["release_observations"],
+      registered_release_tag: package.registered_release_tag,
       repository_activity: package.repository_activity,
       historical_repository_activity: package.historical_repository_activity,
       publications: package.catalog_metadata["publications"],
@@ -301,6 +303,7 @@ class CatalogController < ApplicationController
     return head :not_found if params[:tree] && params[:tree] != @tree
     metadata = @package.catalog_metadata
     @release_identity_conflict = @package.release_identity_conflict(params[:registry], @version, @tree)
+    @registered_release_tag = @package.registered_release_tag(registry: params[:registry], version: @version, tree: @tree)
     @archive_declared_package = @package.catalog_package_declared_by_archive(@release_identity_conflict)
     @reviewed_topics = @package.labels.where.not(catalog_evidence: nil).pluck(:catalog_evidence).flatten(1).uniq.select do |claim|
       evidence = claim["evidence"]
@@ -313,9 +316,6 @@ class CatalogController < ApplicationController
     @release_source_review = Array(metadata["release_source_reviews"]).find do |claim|
       claim.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
     end unless @release_identity_conflict
-    @documented_example = @package.documented_examples(include_history: true).find do |entry|
-      entry.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
-    end
     @compare_version = params[:compare_version].presence
     @platform = params[:platform].presence
     return head :bad_request if @compare_version && !@compare_version.is_a?(String)
@@ -325,6 +325,9 @@ class CatalogController < ApplicationController
       return head :not_found unless @compare_tree && (params[:compare_tree].nil? || params[:compare_tree] == @compare_tree)
     elsif params[:compare_tree]
       return head :bad_request
+    end
+    @documented_example = @package.documented_examples(include_history: true, runtime: @julia_version, platform: @platform).find do |entry|
+      entry.values_at("registry", "version", "tree") == [params[:registry], @version, @tree]
     end
     observation_path = snapshot_file(revision[:catalog_revision], "observations.json")
     @registry_events = observation_path ? JSON.parse(File.read(observation_path)).select do |event|
@@ -415,6 +418,7 @@ class CatalogController < ApplicationController
         pkg_apps: @pkg_apps, citation_metadata: @citations, advisories: @advisories, official_advisories: @official_advisories, local_build: @local_build,
         build_source_scope: @build_source_scope, runtime_observations: @runtime_observations || [],
         source_observations: @release_observations, publisher_file: @publisher_file, registry_events: @registry_events, dependency_paths: @dependency_paths,
+        registered_release_tag: @registered_release_tag,
         reviewed_topics: @reviewed_topics.presence, reviewed_readme_locator: @reviewed_readme_locator,
         source_review: @release_source_review,
         examples: @examples.map { |example| example.evidence.merge("url" => evidence_path(example.id)) })
@@ -425,7 +429,11 @@ class CatalogController < ApplicationController
   end
 
   def bulk
-    path = current_archive || File.join(catalog_data, "catalog.jsonl.gz")
+    if (path = current_archive)
+      return send_snapshot_archive(revision[:catalog_revision], path)
+    end
+
+    path = File.join(catalog_data, "catalog.jsonl.gz")
     return head :not_found unless File.file?(path)
 
     send_file path, type: "application/gzip", disposition: "attachment"
@@ -462,7 +470,7 @@ class CatalogController < ApplicationController
     path = snapshot_file(params[:id], "catalog.jsonl.gz")
     return head :not_found unless path
 
-    send_file path, type: "application/gzip", disposition: "attachment"
+    send_snapshot_archive(params[:id], path)
   end
 
   def snapshot_delta
@@ -487,9 +495,16 @@ class CatalogController < ApplicationController
     @coverage = JSON.parse(File.read(path))
     @coverage["active_catalog_revision"] = active_revision
     @coverage["legacy_web_rows"] = Package.where(uuid: nil).count
+    if @coverage["catalog_revision"] == active_revision && (generation = @coverage.dig("registry_refresh", "active_generation"))
+      live_census = ReleaseSelection.campaign_coverage(catalog_data, generation: generation, include_throughput: request.format.html?)
+      (@coverage["build"] ||= {})["live_census"] = live_census if live_census
+    end
     corpus = Rails.root.join("docs/evidence/1377s/corpus.json")
     if @coverage.dig("passage_corpus", "catalog_revision") != @coverage["active_catalog_revision"]
       @coverage["historical_passage_corpus"] = @coverage.delete("passage_corpus")
+    end
+    unless @coverage["passage_corpus"]
+      @coverage["historical_passage_corpus"] ||= previous_passage_corpus(active_revision)
     end
     if !@coverage["passage_corpus"] && corpus.file?
       fallback = JSON.parse(corpus.read)
@@ -626,6 +641,46 @@ class CatalogController < ApplicationController
 
   private
 
+  def revision
+    @catalog_revision ||= begin
+      active = super
+      manifest = snapshot_manifest(active[:catalog_revision])
+      active.merge(schema_version: manifest&.[]("schema_version") || active[:schema_version])
+    end
+  end
+
+  def snapshot_manifest(id)
+    path = snapshot_file(id, "manifest-compact.json") || snapshot_file(id, "manifest.json")
+    return unless path
+
+    manifest = JSON.parse(File.read(path))
+    manifest if manifest.is_a?(Hash) && manifest["snapshot"] == id
+  rescue JSON::ParserError, Errno::ENOENT
+    nil
+  end
+
+  def previous_passage_corpus(active_revision)
+    previous = snapshot_manifest(active_revision)&.dig("delta", "from")
+    path = snapshot_file(previous, "coverage.json")
+    return unless path
+
+    coverage = JSON.parse(File.read(path))
+    return unless coverage["catalog_revision"] == previous
+
+    corpus = coverage["passage_corpus"]
+    corpus if corpus && corpus["catalog_revision"] == previous
+  rescue JSON::ParserError, Errno::ENOENT
+    nil
+  end
+
+  def send_snapshot_archive(id, path)
+    if (manifest = snapshot_manifest(id))
+      response.set_header("X-Catalog-Revision", id)
+      response.set_header("X-Catalog-Schema-Version", (manifest["schema_version"] || 1).to_s)
+    end
+    send_file path, type: "application/gzip", disposition: "attachment"
+  end
+
   def package_search_summaries(packages)
     compact = params[:summary] == "compact"
     return packages.map { |package| summary(package, compact: compact) } unless @package_julia_version
@@ -648,16 +703,14 @@ class CatalogController < ApplicationController
     @feed_filter = {}
     return true unless params.key?(:snapshot)
 
-    path = snapshot_file(params[:snapshot], "manifest-compact.json") ||
-      snapshot_file(params[:snapshot], "manifest.json")
-    unless path
+    manifest = snapshot_manifest(params[:snapshot])
+    unless manifest
       head :not_found
       return false
     end
 
-    manifest = JSON.parse(File.read(path))
     @feed_filter[:snapshot] = manifest.fetch("snapshot")
-    @revision = { schema_version: 1, catalog_revision: manifest.fetch("snapshot"),
+    @revision = { schema_version: manifest["schema_version"] || 1, catalog_revision: manifest.fetch("snapshot"),
                   catalog_loaded_at: manifest.fetch("observed_at") }
     true
   end

@@ -1,0 +1,27 @@
+                                                                                                                             QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=8820.39..8820.40 rows=1 width=32) (actual rows=1.00 loops=1)
+   Buffers: shared hit=197633 read=36186 written=5
+   ->  Aggregate  (cost=8820.39..8820.40 rows=1 width=32) (actual rows=1.00 loops=1)
+         Buffers: shared hit=197633 read=36186 written=5
+         ->  Seq Scan on packages  (cost=0.00..8492.18 rows=43761 width=435) (actual rows=10405.00 loops=1)
+               Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded) AND (uuid IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'start'::text) IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'end'::text) IS NOT NULL))
+               Rows Removed by Filter: 35804
+               Buffers: shared hit=147641 read=36186 written=5
+ Planning:
+   Buffers: shared hit=433 read=56
+ Planning Time: 18.006 ms
+ Execution Time: 3514.416 ms
+(12 rows)
+
+                                                                                                                                                                                                      QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..41.08 rows=1 width=32) (actual rows=1.00 loops=1)
+   Buffers: shared hit=26 read=6
+   ->  Seq Scan on packages  (cost=0.00..8954.82 rows=218 width=32) (actual rows=1.00 loops=1)
+         Filter: ((canonical_package_id IS NULL) AND (NOT fixture_excluded) AND (uuid IS NOT NULL) AND ((catalog_metadata #> '{downloads,trend}'::text[]) IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'start'::text) IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'end'::text) IS NOT NULL) AND (((catalog_metadata -> 'downloads'::text) ->> 'end'::text) = '2026-12-12'::text))
+         Rows Removed by Filter: 2
+         Buffers: shared hit=26 read=6
+ Planning Time: 0.181 ms
+ Execution Time: 0.200 ms
+(8 rows)

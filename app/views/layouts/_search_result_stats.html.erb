@@ -1,12 +1,13 @@
-<div class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-gray-600" data-result-stats>
+<div class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-gray-600 dark:text-gray-300" data-result-stats>
   <% release = package.latest_repository_release_date %>
-  <span>Release
-    <% if release %>
-      <time datetime="<%= release %>"><%= release %></time>
-    <% else %>
-      date unknown
-    <% end %>
-  </span>
+  <% if release %>
+    <span>Release <time datetime="<%= release %>"><%= release %></time></span>
+  <% elsif (registered_tag = package.registered_release_tag) %>
+    <% date = registered_tag.fetch("tagged_at").first(10) %>
+    <span>Tagged <time datetime="<%= date %>"><%= date %></time></span>
+  <% else %>
+    <span>Release date unknown</span>
+  <% end %>
   <% requests = package.catalog_metadata.dig("downloads", "successful_user_requests") %>
   <span title="Successful package-server requests in the observed window">
     <%= requests ? "#{number_with_delimiter(requests)} downloads" : "Downloads unknown" %>

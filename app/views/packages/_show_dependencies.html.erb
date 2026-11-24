@@ -12,7 +12,7 @@
       [other_package, dependency.shallow?] if other_package
     end.sort_by { |other_package, _| other_package.slug } %>
     <div class="px-4 pt-4 sm:px-0">
-      <section class="dependency-panel overflow-hidden rounded-lg bg-white shadow" aria-labelledby="<%= more_param %>-heading">
+      <section class="dependency-panel overflow-hidden rounded-lg bg-white dark:bg-gray-900 shadow" aria-labelledby="<%= more_param %>-heading">
         <%= render "show_dependencies_header", label: label, list_id: "#{more_param}-packages",
                    heading_id: "#{more_param}-heading", has_transitive: rows.any? { |_, shallow| !shallow } %>
         <%= render "show_dependencies_list", cur_dependencies: rows, has_more: has_more, more_param: more_param %>

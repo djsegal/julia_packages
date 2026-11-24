@@ -1,4 +1,4 @@
-<aside class="my-3 max-w-3xl rounded-md border border-panel-boundary bg-gray-50 px-3 py-2 text-sm text-gray-700">
+<aside class="my-3 max-w-3xl rounded-md border border-panel-boundary bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm text-gray-700 dark:text-gray-300">
   <% registry = observation.fetch("registry") %>
   <p class="font-semibold">Deprecated in <%= registry.fetch("name") %></p>
   <% if observation["reason"].present? %>
@@ -8,14 +8,14 @@
   <% package = Package.find_by(uuid: replacement["uuid"]) if replacement %>
   <% if package && package.catalog_metadata.fetch("registrations").any? { |claim| claim["registry"] == registry } %>
     <p class="mt-1">Registry-suggested replacement
-      <%= link_to replacement.fetch("name"), pkg_path(package), class: "text-indigo-700 underline" %>
+      <%= link_to replacement.fetch("name"), pkg_path(package), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     </p>
   <% elsif observation["alternative"].present? %>
     <p class="mt-1 break-words">Registry suggestion <%= observation["alternative"] %></p>
   <% end %>
   <p class="mt-1 break-words">
     <% if observation["source"].present? %>
-      <%= link_to "Pinned registry declaration", observation["source"], class: "text-indigo-700 underline" %>
+      <%= link_to "Pinned registry declaration", observation["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% else %>
       <%= observation["path"] %>
     <% end %>

@@ -1,7 +1,7 @@
 <% if cur_dependencies.empty? %>
 
   <div class="px-6 py-3.5">
-    <div class="text-gray-500">
+    <div class="text-gray-500 dark:text-gray-400">
       <p>
         No packages found.
       </p>
@@ -11,7 +11,7 @@
 <% else %>
 
   <% unless cur_dependencies.any?(&:last) %>
-    <p class="direct-dependencies-empty px-6 py-3.5 text-gray-500">No direct packages found.</p>
+    <p class="direct-dependencies-empty px-6 py-3.5 text-gray-500 dark:text-gray-400">No direct packages found.</p>
   <% end %>
 
   <ul id="<%= more_param %>-packages" class="max-h-[45vh] overflow-y-auto">
@@ -29,17 +29,17 @@
       %>
 
       <li class="<%= tmp_class %> <%= 'transitive-package' unless cur_shallow %>">
-        <%= link_to pkg_path(cur_dependency), class: "block hover:bg-gray-50 focus:outline-none focus:bg-gray-50 transition duration-150 ease-in-out" do %>
+        <%= link_to pkg_path(cur_dependency), class: "block hover:bg-gray-50 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-50 dark:focus:bg-gray-800 transition duration-150 ease-in-out" do %>
           <div class="px-4 py-4 flex items-center sm:px-6">
             <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
               <div>
-                <div class="text-sm leading-5 font-medium text-indigo-600 truncate">
+                <div class="text-sm leading-5 font-medium text-indigo-600 dark:text-indigo-300 truncate">
                   <%= cur_dependency.name %>
                 </div>
               </div>
             </div>
             <div class="ml-5 flex-shrink-0">
-              <svg class="h-5 w-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+              <svg class="h-5 w-5 text-gray-500 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
               </svg>
             </div>
@@ -53,7 +53,7 @@
 
   <% if has_more %>
 
-    <%= link_to packages_path(more_param => @package.slug), class: "bg-gray-50 border-t border-gray-200 block hover:bg-white focus:outline-none focus:bg-white transition duration-150 ease-in-out" do %>
+    <%= link_to packages_path(more_param => @package.slug), class: "bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-800 block hover:bg-white dark:hover:bg-gray-800 focus:outline-none focus:bg-white dark:focus:bg-gray-900 transition duration-150 ease-in-out" do %>
       <div class="py-4">
         <div class="text-sm text-center items-center justify-between">
           View all packages

@@ -1,153 +1,173 @@
 <% content_for :page_title, "Catalog coverage" %>
-<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
-  <nav class="mb-6 flex flex-wrap gap-4 text-sm">
-    <%= link_to "JuliaPackages", root_path, class: "text-indigo-700 underline" %>
-    <%= link_to "Packages", packages_path, class: "text-indigo-700 underline" %>
-    <%= link_to "Coverage JSON", "/api/v1/coverage", class: "text-indigo-700 underline" %>
-  </nav>
-  <h1 class="text-3xl font-semibold text-gray-900">Catalog coverage</h1>
-  <% if (observed = @coverage["observed_at"]) %>
-    <p class="mt-2 text-gray-700">Observed <time datetime="<%= observed %>"><%= Time.iso8601(observed).utc.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
-  <% end %>
-  <% if @coverage["active_catalog_revision"].present? && @coverage["active_catalog_revision"] != @coverage["catalog_revision"] %>
-    <p class="mt-2 text-sm text-gray-700">
-      Counts are from catalog <code><%= @coverage["catalog_revision"].to_s.first(12) %></code>.
-      Coverage for active catalog <code><%= @coverage["active_catalog_revision"].first(12) %></code> is pending.
-    </p>
-  <% end %>
-  <% counts = @coverage.fetch("packages_by_host") %>
-  <% mirror = @coverage["mirror"] || {} %>
-  <% build = @coverage.dig("build", "counts") || {} %>
-  <% census = @coverage.dig("build", "census") || {} %>
-  <% evidence = @coverage["evidence_coverage"] || {} %>
-  <% label_review = @coverage["label_review"] %>
-  <dl class="my-6 grid grid-cols-2 gap-3 sm:gap-4">
-    <% {
-      "Registered UUIDs" => counts.fetch("registered").values.sum,
-      "Observed unregistered UUIDs" => counts.fetch("unregistered").values.sum,
-      "Unregistered UUIDs with unresolved source" => @coverage.dig("evidence_coverage", "unresolved_source_uuids"),
-      "UUIDs with a reviewed purpose" => label_review&.fetch("with_reviewed_purpose", nil) || evidence["uuids_with_first_reviewed_purpose"],
-      "Reviewed without enough public evidence" => label_review&.fetch("without_public_description", nil),
-      "Awaiting a taxonomy decision" => label_review&.fetch("pending_taxonomy", nil),
-      "Reviewed with only an operational label" => label_review&.fetch("with_operational_label_only", nil),
-      "Awaiting label review" => label_review&.fetch("awaiting_label_review", nil),
-      "UUIDs without a reviewed purpose" => (evidence["uuids_awaiting_first_reviewed_purpose"] unless label_review),
-      "No reviewed purpose (no source dispute)" => (evidence["uuids_awaiting_review_without_source_dispute"] unless label_review),
-      "No reviewed purpose (source unresolved)" => (evidence["uuids_awaiting_review_with_unresolved_source"] unless label_review),
-      "UUIDs with multiple reviewed purposes" => evidence["uuids_with_multiple_reviewed_purposes"],
-      "Catalog UUIDs with a source-backed description" => evidence["displayed_catalog_description"],
-      "Packages with official manuals" => @coverage.dig("evidence_coverage", "official_package_manuals"),
-      "Standard library UUIDs" => @coverage.dig("evidence_coverage", "standard_library"),
-      "Shipped without a registry entry" => counts.fetch("stdlib_only", {}).values.sum,
-      "Registry identities" => @coverage.fetch("registry_identities"),
-      "Legacy web listings awaiting UUID verification" => @coverage.fetch("legacy_web_rows"),
-      "Verified registered histories" => (number_with_delimiter(mirror["verified_bare"]) + " of " + number_with_delimiter(mirror["eligible"]) if mirror["eligible"]),
-      "Verified unregistered histories" => (number_with_delimiter(mirror["unregistered_verified_bare"]) + " of " +
-        number_with_delimiter(mirror["unregistered_eligible"]) if mirror["unregistered_eligible"]) || mirror["unregistered_verified_bare"],
-      "Exact release trees recovered" => mirror["distinct_recovered_trees"],
-      "Current registry release claims with a verified archive" => (
-        "#{number_with_delimiter(evidence["current_registered_release_claims_with_verified_archive"])} of #{number_with_delimiter(evidence["current_registered_release_claims"])}" if evidence["current_registered_release_claims"]
-      ),
-      "Current license files matched to SPDX references" => evidence["current_license_reference_matches"],
-      "Current release claims with an archive HTTP 404" => evidence["current_release_archive_http_404"],
-      "Current release claims over the compressed archive limit" => evidence["current_release_archive_compressed_size_limit"],
-      "Current release claims over the expanded archive limit" => evidence["current_release_archive_uncompressed_size_limit"],
-      "Current release claims over the archive file count limit" => evidence["current_release_archive_member_limit"],
-      "Current release claims with unsupported archive entries" => evidence["current_release_archive_unsupported_member"],
-      "Unregistered UUIDs with pinned module proof" => @coverage.dig("evidence_coverage", "unregistered_pinned_module"),
-      "Registered UUIDs with exact Pkg app evidence" => @coverage.dig("evidence_coverage", "registered_archive_pkg_apps"),
-      "Eligible build census roots" => census["eligible"],
-      "Verified build census roots" => census["verified"],
-      "Build census roots with a recorded failure" => census["failed"],
-      "Build census roots awaiting an outcome" => census["pending"],
-      "Initial queue observations" => (number_with_delimiter(build.fetch("observed", 0)) + " of " + number_with_delimiter(build["queued"]) if build["queued"])
-    }.compact.each do |label, value| %>
-      <div class="rounded-lg border border-panel-boundary p-3 sm:p-4">
-        <dt class="text-gray-700"><%= label %></dt>
-        <dd class="mt-1 text-xl font-semibold text-gray-900"><%= number_with_delimiter(value) %></dd>
-      </div>
+<%= render "layouts/show_navbar" %>
+<main class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8" data-layout-grid>
+  <header class="catalog-panel space-y-3">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap gap-4 text-sm">
+      <%= link_to "JuliaPackages", root_path, class: "text-indigo-700 dark:text-indigo-300 underline" %>
+      <%= link_to "Packages", packages_path, class: "text-indigo-700 dark:text-indigo-300 underline" %>
+      <%= link_to "Coverage JSON", "/api/v1/coverage", class: "text-indigo-700 dark:text-indigo-300 underline" %>
+    </nav>
+    <h1 class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">Catalog coverage</h1>
+    <% if (observed = @coverage["observed_at"]) %>
+      <p class="mt-2 text-gray-700 dark:text-gray-300">Observed <time datetime="<%= observed %>"><%= Time.iso8601(observed).utc.strftime("%Y-%m-%d %H:%M UTC") %></time></p>
     <% end %>
-  </dl>
-  <% if (sample = @coverage["label_review_sample"]).present? %>
-    <% if (export = sample["export_counts"]).present? %>
-      <p class="mb-4 text-sm text-gray-700">
-        The integrated label review recorded <%= number_with_delimiter(export.fetch("labeled")) %> labeled packages,
-        <%= number_with_delimiter(export.fetch("no_public_description")) %> without enough public description, and
-        <%= number_with_delimiter(export.fetch("pending_taxonomy")) %> awaiting a taxonomy decision.
+    <% if @coverage["active_catalog_revision"].present? && @coverage["active_catalog_revision"] != @coverage["catalog_revision"] %>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+        Counts are from catalog <code><%= @coverage["catalog_revision"].to_s.first(12) %></code>.
+        Coverage for active catalog <code><%= @coverage["active_catalog_revision"].first(12) %></code> is pending.
       </p>
     <% end %>
-    <p class="mb-4 text-sm text-gray-700">
-      Pooled review of <%= number_with_delimiter(sample.fetch("sampled_uuids")) %> packages measured
-      <%= number_to_percentage(sample.fetch("precision") * 100, precision: 1) %> label precision
-      <% if sample["precision_ci95"] %>
-        (95% interval <%= sample["precision_ci95"].map { |bound| number_to_percentage(bound * 100, precision: 1) }.join("–") %>)
+  </header>
+  <% counts = @coverage.fetch("packages_by_host") %>
+  <% mirror = @coverage["mirror"] || {} %>
+  <% snapshot_counts = mirror.fetch("unregistered_latest_by_host", {}).values.filter_map { |host| host["current_by_history_scope"] } %>
+  <% build = @coverage.dig("build", "counts") || {} %>
+  <% campaign = @coverage.dig("build", "live_census") %>
+  <% census = campaign || @coverage.dig("build", "census") || {} %>
+  <% evidence = @coverage["evidence_coverage"] || {} %>
+  <% label_review = @coverage["label_review"] %>
+  <% registry_coverage = @coverage["registry_reconciliation"] %>
+  <section class="catalog-panel space-y-4" aria-labelledby="coverage-counts">
+    <h2 id="coverage-counts" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Catalog counts</h2>
+    <dl class=" grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+      <% {
+        "Catalog package identities" => @coverage["catalog_uuids"],
+        "Registered UUIDs" => counts.fetch("registered").values.sum,
+        "Observed unregistered UUIDs" => counts.fetch("unregistered").values.sum,
+        "Unregistered UUIDs with unresolved source" => @coverage.dig("evidence_coverage", "unresolved_source_uuids"),
+        "UUIDs with a reviewed purpose" => label_review&.fetch("with_reviewed_purpose", nil) || evidence["uuids_with_first_reviewed_purpose"],
+        "Reviewed without enough public evidence" => label_review&.fetch("without_public_description", nil),
+        "Awaiting a taxonomy decision" => label_review&.fetch("pending_taxonomy", nil),
+        "Awaiting source identity review" => label_review&.fetch("pending_source_resolution", nil),
+        "Reviewed with only an operational label" => label_review&.fetch("with_operational_label_only", nil),
+        "Awaiting label review" => label_review&.fetch("awaiting_label_review", nil),
+        "UUIDs without a reviewed purpose" => (evidence["uuids_awaiting_first_reviewed_purpose"] unless label_review),
+        "No reviewed purpose (no source dispute)" => (evidence["uuids_awaiting_review_without_source_dispute"] unless label_review),
+        "No reviewed purpose (source unresolved)" => (evidence["uuids_awaiting_review_with_unresolved_source"] unless label_review),
+        "UUIDs with multiple reviewed purposes" => evidence["uuids_with_multiple_reviewed_purposes"],
+        "Catalog UUIDs with a source-backed description" => evidence["displayed_catalog_description"],
+        "Packages with official manuals" => @coverage.dig("evidence_coverage", "official_package_manuals"),
+        "Standard library UUIDs" => @coverage.dig("evidence_coverage", "standard_library"),
+        "Shipped without a registry entry" => counts.fetch("stdlib_only", {}).values.sum,
+        "Registries represented" => @coverage.fetch("registry_identities"),
+        "Active registry package coverage" => (
+          "#{number_with_delimiter(registry_coverage["cataloged_uuids"])} of #{number_with_delimiter(registry_coverage["eligible_uuids"])}" if registry_coverage
+        ),
+        "Missing active registration claims" => registry_coverage&.fetch("missing_registration_claims"),
+        "Legacy web listings awaiting UUID verification" => @coverage.fetch("legacy_web_rows"),
+        "Verified registered histories" => (number_with_delimiter(mirror["verified_bare"]) + " of " + number_with_delimiter(mirror["eligible"]) if mirror["eligible"]),
+        "Verified unregistered histories" => (number_with_delimiter(mirror["unregistered_verified_bare"]) + " of " +
+          number_with_delimiter(mirror["unregistered_eligible"]) if mirror["unregistered_eligible"]) || mirror["unregistered_verified_bare"],
+        "Unregistered packages with a current shallow snapshot" =>
+          (snapshot_counts.sum { |counts| counts.fetch("depth_one_blob_limit_1m", 0) } if snapshot_counts.any?),
+        "Exact release trees recovered" => mirror["distinct_recovered_trees"],
+        "Current registry release claims with a verified archive" => (
+          "#{number_with_delimiter(evidence["current_registered_release_claims_with_verified_archive"])} of #{number_with_delimiter(evidence["current_registered_release_claims"])}" if evidence["current_registered_release_claims"]
+        ),
+        "Current license files matched to SPDX references" => evidence["current_license_reference_matches"],
+        "Current release claims with an archive HTTP 404" => evidence["current_release_archive_http_404"],
+        "Current release claims over the compressed archive limit" => evidence["current_release_archive_compressed_size_limit"],
+        "Current release claims over the expanded archive limit" => evidence["current_release_archive_uncompressed_size_limit"],
+        "Current release claims over the archive file count limit" => evidence["current_release_archive_member_limit"],
+        "Current release claims with unsupported archive entries" => evidence["current_release_archive_unsupported_member"],
+        "Unregistered UUIDs with pinned module proof" => @coverage.dig("evidence_coverage", "unregistered_pinned_module"),
+        "Registered UUIDs with exact Pkg app evidence" => @coverage.dig("evidence_coverage", "registered_archive_pkg_apps"),
+        "Eligible build census roots" => census["eligible"],
+        "Verified build census roots" => census["verified"],
+        "Build census roots with other recorded outcomes" => census["failed"],
+        "Build census roots with policy outcomes only" => census["policy_only"],
+        "Build census roots awaiting an outcome" => census["pending"],
+        "Initial queue observations" => (number_with_delimiter(build.fetch("observed", 0)) + " of " + number_with_delimiter(build["queued"]) if build["queued"])
+      }.compact.each do |label, value| %>
+        <div class="flex flex-col-reverse justify-end gap-1 rounded-lg bg-gray-50 p-4 sm:p-6 dark:bg-gray-800">
+          <dt class="text-sm leading-5 text-gray-700 dark:text-gray-300"><%= label %></dt>
+          <dd class="text-xl font-semibold tracking-tight tabular-nums text-gray-900 sm:text-2xl dark:text-gray-100"><%= number_with_delimiter(value) %></dd>
+        </div>
       <% end %>
-      and <%= number_to_percentage(sample.fetch("recall") * 100, precision: 1) %> recall<% if sample["recall_ci95"] %>
-        (95% interval <%= sample["recall_ci95"].map { |bound| number_to_percentage(bound * 100, precision: 1) }.join("–") %>)<% end %>.
-    </p>
-  <% end %>
-  <% if mirror["sandia_free_bytes"] && mirror["sandia_floor_bytes"] %>
-    <p class="mb-3 text-sm text-gray-700">
-      Sandia had <%= number_to_human_size(mirror["sandia_free_bytes"]) %> free at the coverage observation.
-      The disk floor is <%= mirror["sandia_floor_bytes"] / 1_000_000_000 %> GB.
-    </p>
-  <% end %>
-  <% if (tranche = mirror["unregistered_tranche"]).present? %>
-    <p class="mb-4 text-sm text-gray-700">
-      The unregistered mirror tranche observed at <%= tranche["observed_at"] %> verified <%= tranche["verified"] %> of <%= tranche["selected"] %> selected origins.
-      The tranche allocated <%= number_to_human_size(tranche["allocated_bytes"]) %> and held
-      <%= number_to_human_size(tranche["registered_reserve_bytes"]) %> for the registered pass.
-    </p>
-  <% end %>
-  <% if (plan = mirror["registered_plan"]) && plan["measured_at"] && plan["remaining_budget_bytes"] %>
-    <p class="mb-4 text-sm text-gray-700">
-      The registered mirror plan reserved <%= number_to_human_size(plan["remaining_budget_bytes"]) %>
-      at <%= Time.at(plan["measured_at"]).utc.iso8601 %>.
-    </p>
-  <% end %>
-  <h2 class="text-xl font-semibold text-gray-900">Packages by host</h2>
-  <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Coverage table">
-    <% if (projects = @coverage["archived_only_projects"]).present? %>
-      <details class="mb-4 text-sm text-gray-700">
-        <summary class="cursor-pointer">Verified historical sources with unavailable current publishers</summary>
-        <ul class="mt-2 space-y-2">
-          <% projects.each do |project| %>
-            <li class="break-words">
-              <strong><%= project.fetch("name") %></strong> · <%= project.fetch("uuid") %>
-              · <%= link_to "Archived revision at Software Heritage",
-                            "https://archive.softwareheritage.org/browse/revision/#{project.fetch('revision')}/",
-                            class: "text-indigo-700 underline" %>
-              · Archive visit <time datetime="<%= project.fetch("observed_visit_at") %>"><%= project.fetch("observed_visit_at").first(10) %></time>
-              · Publisher unavailable on <time datetime="<%= project.fetch("current_checked_at") %>"><%= project.fetch("current_checked_at").first(10) %></time>
-            </li>
-          <% end %>
-        </ul>
-      </details>
-    <% end %>
-    <table class="w-full border-collapse text-sm">
-      <thead><tr class="bg-gray-100 text-left">
-        <th scope="col" class="p-3">Host</th>
-        <th scope="col" class="p-3 text-right">Registered</th>
-        <th scope="col" class="p-3 text-right">Unregistered</th>
-        <% if counts.key?("stdlib_only") %><th scope="col" class="p-3 text-right">Shipped only</th><% end %>
-      </tr></thead>
-      <tbody>
-        <% counts.values.flat_map(&:keys).uniq.sort.each do |host| %>
-          <tr class="border-b border-list-divider">
-            <th scope="row" class="p-3 text-left font-medium"><%= host %></th>
-            <td class="p-3 text-right"><%= number_with_delimiter(counts.dig("registered", host) || 0) %></td>
-            <td class="p-3 text-right"><%= number_with_delimiter(counts.dig("unregistered", host) || 0) %></td>
-            <% if counts.key?("stdlib_only") %><td class="p-3 text-right"><%= number_with_delimiter(counts.dig("stdlib_only", host) || 0) %></td><% end %>
-          </tr>
+    </dl>
+    <% if (sample = @coverage["label_review_sample"]).present? %>
+      <% if (export = sample["export_counts"]).present? %>
+        <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+          The integrated label review recorded <%= number_with_delimiter(export.fetch("labeled")) %> labeled packages,
+          <%= number_with_delimiter(export.fetch("no_public_description")) %> without enough public description, and
+          <%= number_with_delimiter(export.fetch("pending_taxonomy")) %> awaiting a taxonomy decision.
+        </p>
+      <% end %>
+      <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+        <%= sample["evaluation"] == "fresh_test" ? "Fresh test of" : "Tuning review of" %> <%= number_with_delimiter(sample.fetch("sampled_uuids")) %> packages measured
+        <%= number_to_percentage(sample.fetch("precision") * 100, precision: 1) %> label precision
+        <% if sample["precision_ci95"] %>
+          (95% interval <%= sample["precision_ci95"].map { |bound| number_to_percentage(bound * 100, precision: 1) }.join("–") %>)
         <% end %>
-      </tbody>
-    </table>
-  </div>
+        and <%= number_to_percentage(sample.fetch("recall") * 100, precision: 1) %> recall<% if sample["recall_ci95"] %>
+          (95% interval <%= sample["recall_ci95"].map { |bound| number_to_percentage(bound * 100, precision: 1) }.join("–") %>)<% end %>.
+      </p>
+    <% end %>
+    <% if mirror["sandia_free_bytes"] && mirror["sandia_floor_bytes"] %>
+      <p class="mb-3 text-sm text-gray-700 dark:text-gray-300">
+        Sandia had <%= number_to_human_size(mirror["sandia_free_bytes"]) %> free at the coverage observation.
+        The disk floor is <%= mirror["sandia_floor_bytes"] / 1_000_000_000 %> GB.
+      </p>
+    <% end %>
+    <% if (tranche = mirror["unregistered_tranche"]).present? %>
+      <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+        The unregistered mirror tranche observed at <%= tranche["observed_at"] %> verified <%= tranche["verified"] %> of <%= tranche["selected"] %> selected origins.
+        The tranche allocated <%= number_to_human_size(tranche["allocated_bytes"]) %> and held
+        <%= number_to_human_size(tranche["registered_reserve_bytes"]) %> for the registered pass.
+      </p>
+    <% end %>
+    <% if (plan = mirror["registered_plan"]) && plan["measured_at"] && plan["remaining_budget_bytes"] %>
+      <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+        The registered mirror plan reserved <%= number_to_human_size(plan["remaining_budget_bytes"]) %>
+        at <%= Time.at(plan["measured_at"]).utc.iso8601 %>.
+      </p>
+    <% end %>
+  </section>
+  <section class="catalog-panel space-y-4" aria-labelledby="coverage-hosts">
+    <h2 id="coverage-hosts" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Packages by host</h2>
+    <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Coverage table">
+      <% if (projects = @coverage["archived_only_projects"]).present? %>
+        <details class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+          <summary class="cursor-pointer">Verified historical sources with unavailable current publishers</summary>
+          <ul class="mt-2 space-y-2">
+            <% projects.each do |project| %>
+              <li class="break-words">
+                <strong><%= project.fetch("name") %></strong> · <%= project.fetch("uuid") %>
+                · <%= link_to "Archived revision at Software Heritage",
+                              "https://archive.softwareheritage.org/browse/revision/#{project.fetch('revision')}/",
+                              class: "text-indigo-700 dark:text-indigo-300 underline" %>
+                · Archive visit <time datetime="<%= project.fetch("observed_visit_at") %>"><%= project.fetch("observed_visit_at").first(10) %></time>
+                · Publisher unavailable on <time datetime="<%= project.fetch("current_checked_at") %>"><%= project.fetch("current_checked_at").first(10) %></time>
+              </li>
+            <% end %>
+          </ul>
+        </details>
+      <% end %>
+      <table class="w-full border-collapse text-sm">
+        <thead><tr class="bg-gray-100 dark:bg-gray-800 text-left">
+          <th scope="col" class="p-3">Host</th>
+          <th scope="col" class="p-3 text-right">Registered</th>
+          <th scope="col" class="p-3 text-right">Unregistered</th>
+          <% if counts.key?("stdlib_only") %><th scope="col" class="p-3 text-right">Shipped only</th><% end %>
+        </tr></thead>
+        <tbody>
+          <% counts.values.flat_map(&:keys).uniq.sort.each do |host| %>
+            <tr class="border-b border-list-divider">
+              <th scope="row" class="p-3 text-left font-medium"><%= host %></th>
+              <td class="p-3 text-right"><%= number_with_delimiter(counts.dig("registered", host) || 0) %></td>
+              <td class="p-3 text-right"><%= number_with_delimiter(counts.dig("unregistered", host) || 0) %></td>
+              <% if counts.key?("stdlib_only") %><td class="p-3 text-right"><%= number_with_delimiter(counts.dig("stdlib_only", host) || 0) %></td><% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
   <% if (leaves = @coverage.dig("discovery", "github", "reconciliation")).present? %>
-    <section class="mt-6" aria-labelledby="github-reconciliation">
-      <h2 id="github-reconciliation" class="text-xl font-semibold text-gray-900">GitHub discovery gaps</h2>
-      <p class="mt-2 text-sm text-gray-700"><%= pluralize(leaves.size, "partition") %> have fewer cached repositories than GitHub advertised.</p>
-      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+    <section class="catalog-panel space-y-4" aria-labelledby="github-reconciliation">
+      <h2 id="github-reconciliation" class="text-xl font-semibold text-gray-900 dark:text-gray-100">GitHub discovery gaps</h2>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= pluralize(leaves.size, "partition") %> have fewer cached repositories than GitHub advertised.</p>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700 dark:text-gray-300">
         <% leaves.each do |leaf| %>
           <li><%= leaf["partition"].delete_prefix("github-") %> · <%= leaf["unique_repositories"] %> of <%= leaf["advertised"] %></li>
         <% end %>
@@ -155,13 +175,13 @@
     </section>
   <% end %>
   <% if (code = @coverage.dig("discovery", "github-code")).present? %>
-    <section class="mt-6" aria-labelledby="github-project-coverage">
-      <h2 id="github-project-coverage" class="text-xl font-semibold text-gray-900">GitHub project-file coverage</h2>
-      <p class="mt-2 text-sm text-gray-700">
+    <section class="catalog-panel space-y-4" aria-labelledby="github-project-coverage">
+      <h2 id="github-project-coverage" class="text-xl font-semibold text-gray-900 dark:text-gray-100">GitHub project-file coverage</h2>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
         Last checked <time datetime="<%= code.fetch('last_observed_at') %>"><%= code.fetch('last_observed_at').first(10) %></time>.
         Counts describe search partitions. Repositories can appear in more than one partition.
       </p>
-      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+      <ul class="mt-2 space-y-1 text-sm text-gray-700 dark:text-gray-300">
         <% code.fetch("partitions").sort.each do |status, count| %>
           <li><%= status.humanize %> · <%= number_with_delimiter(count) %></li>
         <% end %>
@@ -169,9 +189,9 @@
     </section>
   <% end %>
   <% if (sources = @coverage.fetch("discovery", {}).except("github", "github-code")).present? %>
-    <section class="mt-6" aria-labelledby="forge-coverage">
-      <h2 id="forge-coverage" class="text-xl font-semibold text-gray-900">Other discovery sources</h2>
-      <ul class="mt-2 space-y-1 text-sm text-gray-700">
+    <section class="catalog-panel space-y-4" aria-labelledby="forge-coverage">
+      <h2 id="forge-coverage" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Other discovery sources</h2>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700 dark:text-gray-300">
         <% sources.sort.each do |source, entry| %>
           <li><%= source.humanize %> · <time datetime="<%= entry.fetch('last_observed_at') %>"><%= entry.fetch('last_observed_at').first(10) %></time>
             · <%= entry.fetch("partitions").map { |status, count| "#{status.humanize} #{count}" }.join(", ") %></li>
@@ -180,14 +200,14 @@
     </section>
   <% end %>
   <% if (sources = @coverage["linked_discovery"]).present? %>
-    <section class="mt-6" aria-labelledby="linked-discovery">
-      <h2 id="linked-discovery" class="text-xl font-semibold text-gray-900">Community and research discovery</h2>
-      <p class="mt-2 text-sm text-gray-700">These checks count repository links in public listings. Package pages show links verified for that package.</p>
+    <section class="catalog-panel space-y-4" aria-labelledby="linked-discovery">
+      <h2 id="linked-discovery" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Community and research discovery</h2>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">These checks count repository links in public listings. Package pages show links verified for that package.</p>
       <dl class="mt-3 divide-y divide-panel-boundary rounded-lg border border-panel-boundary">
         <% sources.each_value do |source| %>
           <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4">
-            <dt class="font-medium text-gray-900"><%= source.fetch("name") %></dt>
-            <dd class="text-sm text-gray-700 sm:col-span-2">
+            <dt class="font-medium text-gray-900 dark:text-gray-100"><%= source.fetch("name") %></dt>
+            <dd class="text-sm text-gray-700 dark:text-gray-300 sm:col-span-2">
               <p><%= source.fetch("scope") %></p>
               <% if (success = source["last_success"]) %>
                 <p><%= pluralize(success.fetch("repository_link_pairs"), "repository link") %> on
@@ -207,29 +227,53 @@
       </dl>
     </section>
   <% end %>
+  <% if (checks = @coverage["linked_project_checks"]).present? %>
+    <% outcomes = { "same_source" => "cataloged at the linked repository",
+                    "cataloged_with_different_source" => "cataloged at another repository",
+                    "source_unresolved" => "awaiting publisher review",
+                    "not_in_catalog" => "outside this catalog snapshot" } %>
+    <section class="catalog-panel space-y-4" aria-labelledby="linked-project-checks">
+      <h2 id="linked-project-checks" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Linked repository verification</h2>
+      <dl class="mt-3 divide-y divide-panel-boundary rounded-lg border border-panel-boundary">
+        <% checks.each_value do |check| %>
+          <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+            <dt class="font-medium text-gray-900 dark:text-gray-100"><%= check.fetch("name") %></dt>
+            <dd class="space-y-1 text-sm text-gray-700 dark:text-gray-300 sm:col-span-2">
+              <p><%= pluralize(check.fetch("linked_repositories"), "linked repository") %>.
+                <%= check.fetch("observations").map { |status, count| "#{number_with_delimiter(count)} #{status.tr('_', ' ')}" }.join(" · ") %>
+              </p>
+              <% if check.fetch("catalog_outcomes").present? %>
+                <p><%= check.fetch("catalog_outcomes").map { |status, count| "#{number_with_delimiter(count)} #{outcomes.fetch(status)}" }.join(" · ") %></p>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+  <% end %>
   <% if (corpus = @coverage["passage_corpus"] || @coverage["historical_passage_corpus"]) %>
-    <section class="mt-6" aria-labelledby="passage-coverage">
-      <h2 id="passage-coverage" class="text-xl font-semibold text-gray-900">Exact release search coverage</h2>
+    <section class="catalog-panel space-y-4" aria-labelledby="passage-coverage">
+      <h2 id="passage-coverage" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Exact release search coverage</h2>
       <% unless @coverage["passage_corpus"] %>
-        <p class="mt-2 text-gray-700">A current measurement is pending. The counts below describe an earlier catalog.</p>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">A current measurement is pending. The counts below describe an earlier catalog.</p>
       <% end %>
       <% if corpus["refresh_status"] == "retained_after_measurement_failure" %>
-        <p class="mt-2 text-gray-700">The latest measurement failed. The counts below show the last completed measurement.</p>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">The latest measurement failed. The counts below show the last completed measurement.</p>
       <% elsif corpus.dig("index_batch", "stage") == "disk_reserve" %>
-        <p class="mt-2 text-gray-700">Passage indexing paused at the disk reserve.</p>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">Passage indexing paused at the disk reserve.</p>
       <% elsif corpus.dig("index_batch", "stage") == "failed" %>
-        <p class="mt-2 text-gray-700">The latest indexing batch failed. These counts reflect the stored index.</p>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">The latest indexing batch failed. These counts reflect the stored index.</p>
       <% end %>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(corpus["current_ordinary_uuids"]) %> of
         <%= number_with_delimiter(corpus["current_ordinary_registry_uuids"]) %> current ordinary registered packages had indexed passages<% if (observed_at = corpus["observed_at"]).present? %>
           on <time datetime="<%= observed_at %>"><%= Time.iso8601(observed_at).utc.strftime("%Y-%m-%d %H:%M UTC") %></time><% end %>.
         The index held <%= number_with_delimiter(corpus["current_passages"]) %> current passages and
         <%= number_with_delimiter(corpus["historical_non_yanked_passages"]) %> passages from earlier non-yanked releases.
-        <%= link_to "Search release evidence", evidence_index_path, class: "text-indigo-700 underline" %>.
+        <%= link_to "Search release evidence", evidence_index_path, class: "text-indigo-700 dark:text-indigo-300 underline" %>.
       </p>
       <% if (readmes = corpus["publisher_readmes"]) && readmes.fetch("current_uuids").positive? %>
-        <p class="mt-2 text-gray-700">
+        <p class="mt-2 text-gray-700 dark:text-gray-300">
           Publisher README pilot covers <%= number_with_delimiter(readmes["current_uuids"]) %> unregistered packages.
           <%= number_with_delimiter(readmes["searchable_passages"]) %> of <%= number_with_delimiter(readmes["current_passages"]) %> excerpts are searchable by package.
           The excerpts total <%= number_with_delimiter(readmes["excerpt_bytes"]) %> bytes.
@@ -237,35 +281,101 @@
       <% end %>
     </section>
   <% end %>
-  <% if build.present? %>
-    <h2 class="mt-6 text-xl font-semibold text-gray-900">Build census on Julia <%= @coverage.dig("build", "julia") %></h2>
-    <p class="mt-2 text-sm text-gray-700">Production runtime admission requires verified offline inputs and isolated execution. Reviewed scratch pilots have separate receipts.</p>
-    <p class="mt-2 text-gray-700"><%= number_with_delimiter(build.fetch("pending")) %> pending.
-      <%= number_with_delimiter(build.fetch("exact_tree_matched", 0)) %> exact-tree receipts.
-      <%= number_with_delimiter(build.fetch("retry", 0)) %> pending with an earlier observation.</p>
-    <p class="mt-2 text-gray-700">Exact-tree phases passed.
-      <%= number_with_delimiter(build.fetch("install_passed", 0)) %> installed,
-      <%= number_with_delimiter(build.fetch("precompile_passed", 0)) %> precompiled,
-      <%= number_with_delimiter(build.fetch("load_passed", 0)) %> loaded,
-      <%= number_with_delimiter(build.fetch("test_passed", 0)) %> tested.</p>
-    <p class="mt-2 text-gray-700">Queue <code><%= @coverage.dig("build", "queue") %></code>.
-      <%= number_with_delimiter(build.fetch("version_only", 0)) %> version-level receipts.
-      <% if (tranche = @coverage.dig("build", "first_tranche")) %>
-        First tranche <%= tranche.fetch("attempts").size %> attempts.
-      <% else %>
-        First tranche pending.
+  <% if (tiers = census["tiers"]).present? %>
+    <section class="catalog-panel space-y-4" aria-labelledby="census-tiers">
+      <h2 id="census-tiers" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Build census tiers</h2>
+      <% if (window = census["observation_window"]).present? %>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          Package-server requests from <time><%= window.fetch("start") %></time> through <time><%= window.fetch("end") %></time>.
+        </p>
       <% end %>
-    </p>
-    <% if build.key?("production_pending") %>
-      <p class="mt-2 text-gray-700">
-        <%= number_with_delimiter(build["production_pending"]) %> targets pending in the full-registry bootstrap queue.
-        <%= number_with_delimiter(build.fetch("resolver_rejected", 0)) %> pinned resolver rejections.
-        <%= number_with_delimiter(build["historical_target_superseded"]) %> historical targets superseded.
+      <dl class="mt-3 divide-y divide-panel-boundary rounded-lg border border-panel-boundary">
+        <% { "1" => "Tier 1 · 100 or more requests", "2" => "Tier 2 · 1–99 requests",
+             "3" => "Tier 3 · No observed requests" }.each do |tier, title| %>
+          <% totals = tiers.fetch(tier) %>
+          <div class="px-4 py-3 sm:grid sm:grid-cols-3 sm:gap-4">
+            <dt class="font-medium text-gray-900 dark:text-gray-100"><%= title %></dt>
+            <dd class="space-y-1 text-sm text-gray-700 dark:text-gray-300 sm:col-span-2">
+              <p><%= number_with_delimiter(totals.fetch("done", 0)) %> of <%= number_with_delimiter(totals.fetch("eligible", 0)) %> with an outcome ·
+                <%= number_with_delimiter(totals.fetch("pending", 0)) %> pending</p>
+              <% if tier == "3" %>
+                <p><%= number_with_delimiter(totals.fetch("not_built_no_observed_use", 0)) %> skipped because no use was observed.</p>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+      <% if (completed_at = census["tier_1_completed_at"]) %>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Tier 1 completed <time datetime="<%= completed_at %>"><%= Time.iso8601(completed_at).utc.strftime("%Y-%m-%d %H:%M UTC") %></time>.</p>
+      <% end %>
+      <% if (jll = census["jll"]).present? %>
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          <%= number_with_delimiter(jll.fetch("exercised_by_dependent", 0)) %> of <%= number_with_delimiter(jll.fetch("eligible", 0)) %> JLL binary wrappers were exercised by a verified dependent.
+        </p>
+      <% end %>
+      <% if (platforms = census["platforms"]).present? %>
+        <h3 class="mt-4 font-semibold text-gray-900 dark:text-gray-100">Outcomes by platform</h3>
+        <dl class="mt-2 space-y-2 text-sm text-gray-700 dark:text-gray-300">
+          <% platforms.each do |platform, outcomes| %>
+            <div>
+              <dt class="font-medium text-gray-900 dark:text-gray-100"><%= platform %></dt>
+              <dd><%= outcomes.map { |status, count| "#{number_with_delimiter(count)} #{status.tr('_', ' ')}" }.join(" · ") %></dd>
+            </div>
+          <% end %>
+        </dl>
+      <% end %>
+    </section>
+  <% end %>
+  <% if build.present? %>
+    <section class="catalog-panel space-y-4" aria-labelledby="coverage-build">
+    <h2 id="coverage-build" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Build census on Julia <%= @coverage.dig("build", "julia") %></h2>
+    <% if campaign %>
+      <h3 class="mt-4 font-semibold">Scheduled census progress</h3>
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
+        Census counts updated <time datetime="<%= campaign["published_at"] %>"><%= Time.iso8601(campaign["published_at"]).utc.strftime("%Y-%m-%d %H:%M UTC") %></time>.
       </p>
+      <% if campaign["roots_per_hour"] %>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">
+          <%= number_with_precision(campaign["roots_per_hour"], precision: 2) %> roots per elapsed hour
+          across <%= number_with_delimiter(campaign["attempted"]) %> distinct scheduled attempts,
+          through <time datetime="<%= campaign["observed_at"].iso8601 %>"><%= campaign["observed_at"].utc.iso8601 %></time>.
+        </p>
+      <% end %>
     <% end %>
+    <details class="mt-4">
+      <summary class="cursor-pointer font-semibold">Build census bootstrap</summary>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Production runtime admission requires verified offline inputs and isolated execution. Reviewed scratch pilots have separate receipts.</p>
+      <p class="mt-2 text-gray-700 dark:text-gray-300"><%= number_with_delimiter(build.fetch("pending")) %> pending.
+        <%= number_with_delimiter(build.fetch("exact_tree_matched", 0)) %> exact-tree receipts.
+        <%= number_with_delimiter(build.fetch("retry", 0)) %> pending with an earlier observation.</p>
+      <p class="mt-2 text-gray-700 dark:text-gray-300">Exact-tree phases passed.
+        <%= number_with_delimiter(build.fetch("install_passed", 0)) %> installed,
+        <%= number_with_delimiter(build.fetch("precompile_passed", 0)) %> precompiled,
+        <%= number_with_delimiter(build.fetch("load_passed", 0)) %> loaded,
+        <%= number_with_delimiter(build.fetch("test_passed", 0)) %> tested.</p>
+      <p class="mt-2 text-gray-700 dark:text-gray-300">Queue <code><%= @coverage.dig("build", "queue") %></code>.
+        <%= number_with_delimiter(build.fetch("version_only", 0)) %> version-level receipts.
+        <% if (tranche = @coverage.dig("build", "first_tranche")) %>
+          First tranche <%= tranche.fetch("attempts").size %> attempts.
+          <% if (summary = tranche["summary"]) %>
+            <%= summary["attempts_per_wall_day"] %> attempts per wall day.
+            <%= number_with_delimiter(summary["added_allocated_bytes"]) %> allocated bytes added.
+          <% end %>
+        <% else %>
+          First tranche pending.
+        <% end %>
+      </p>
+      <% if build.key?("production_pending") %>
+        <p class="mt-2 text-gray-700 dark:text-gray-300">
+          <%= number_with_delimiter(build["production_pending"]) %> targets pending in the full-registry bootstrap queue.
+          <%= number_with_delimiter(build.fetch("resolver_rejected", 0)) %> pinned resolver rejections.
+          <%= number_with_delimiter(build["historical_target_superseded"]) %> historical targets superseded.
+        </p>
+      <% end %>
+    </details>
     <% if (full = @coverage.dig("build", "offline_full")).present? %>
       <h3 class="mt-4 font-semibold">Original full-registry census</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(full.fetch("source_ready_attempted")) %> of
         <%= number_with_delimiter(full.fetch("source_ready")) %> source-ready roots attempted through the durable queue.
         <%= number_with_delimiter(full.dig("durable_outcomes", "verified") || 0) %> verified runtime outcomes in the durable ledger.
@@ -274,7 +384,7 @@
     <% end %>
     <% if (full = @coverage.dig("build", "offline_current_full")).present? %>
       <h3 class="mt-4 font-semibold">Current full-registry census</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(full.fetch("catalog_exact_coordinates")) %> of
         <%= number_with_delimiter(full.fetch("admitted_cohort")) %> admitted roots have an observation in this registry generation.
         <%= number_with_delimiter(full.dig("durable_outcomes", "verified") || 0) %> verified runtime outcomes.
@@ -282,7 +392,7 @@
       </p>
     <% end %>
     <% if (tail = @coverage.dig("build", "offline_current_full", "scheduled_tail")) %>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(tail.dig("outcomes", "verified") || 0) %> verified roots from the scheduled tail in this generation.
         The tail can start up to <%= tail.fetch("maximum_roots_per_cycle") %> source-ready roots after the original
         full-registry shard in each census cycle.
@@ -290,7 +400,7 @@
     <% end %>
     <% @coverage.dig("build", "offline_general").to_h.each do |scope, observation| %>
       <h3 class="mt-4 font-semibold"><%= scope.capitalize %> General-only census</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(observation.fetch("pending_after")) %> of
         <%= number_with_delimiter(observation.dig("targets", "general")) %> General targets pending.
         <%= number_with_delimiter(observation.dig("targets", "other_registry_deferred")) %> targets require another registry scope.
@@ -304,7 +414,7 @@
           Observed <time datetime="<%= observation["observed_at"] %>"><%= observation["observed_at"] %></time>.
         <% end %>
       </p>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <% if (phases = observation["phase_totals"]) %>
           <%= number_with_delimiter(phases.dig("install", "verified") || 0) %> installed,
           <%= number_with_delimiter(phases.dig("precompile", "verified") || 0) %> precompiled,
@@ -316,7 +426,7 @@
         <% end %>
       </p>
       <% if observation["phase_unobserved"] %>
-        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 text-sm text-gray-700">
+        <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 text-sm text-gray-700 dark:text-gray-300">
           <% phases.each do |phase, totals| %>
             <dt><%= phase.capitalize %></dt>
             <dd>
@@ -328,11 +438,11 @@
         </dl>
       <% end %>
       <% if observation["historically_verified_exact_releases"].to_i.positive? %>
-        <p class="mt-2 text-sm text-gray-700">
+        <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
           <%= number_with_delimiter(observation["historically_verified_exact_releases"]) %> exact releases also have verified runtime observations in earlier or other registry sets.
           These observations use the registry sets recorded at execution.
         </p>
-        <ul class="mt-1 list-disc ps-6 text-sm text-gray-700">
+        <ul class="mt-1 list-disc ps-6 text-sm text-gray-700 dark:text-gray-300">
           <% observation["historical_environment_counts"].each do |registry_set, count| %>
             <li><%= count %> · <code class="break-all"><%= registry_set %></code></li>
           <% end %>
@@ -341,7 +451,7 @@
     <% end %>
     <% @coverage.dig("build", "alternate_preflight").to_h.each do |scope, scan| %>
       <h3 class="mt-4 font-semibold"><%= scope == "original_alternate" ? "Original" : "Current" %> alternate registry census</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(scan["verified_candidates"]) %> of
         <%= number_with_delimiter(scan.dig("counts", "direct_dependencies_in_scope")) %> admitted roots verified through load.
         <%= number_with_delimiter(scan["observed_registry_sets"]) %> of
@@ -352,7 +462,7 @@
     <% end %>
     <% @coverage.dig("build", "alternate_admission").to_a.each do |observation| %>
       <h3 class="mt-4 font-semibold"><%= observation["queue_scope"] == "original_alternate" ? "Original" : "Current" %> General and <%= observation["registry_name"] %> admission</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(observation.dig("outcomes", "verified") || 0) %> of <%= number_with_delimiter(observation["selected"]) %>
         selected roots verified through load. Observed <time datetime="<%= observation["observed_at"] %>"><%= observation["observed_at"] %></time>.
         Registry set <code class="break-all"><%= observation["registry_set_sha256"] %></code>.
@@ -360,7 +470,7 @@
     <% end %>
     <% if (generation = @coverage.dig("build", "current_generation")) %>
       <h3 class="mt-4 font-semibold">Full-registry bootstrap queue for the current generation</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(generation.dig("counts", "production_classified")) %> of
         <%= number_with_delimiter(generation.dig("counts", "production_eligible")) %> production targets classified.
         <%= { "waiting_for_initial_classification" => "The original full-registry bootstrap queue still has unclassified targets.",
@@ -371,7 +481,7 @@
     <% end %>
     <% if (smoke = @coverage.dig("build", "sandbox_smoke", 0)) %>
       <h3 class="mt-4 font-semibold">Local sandbox smoke check</h3>
-      <p class="mt-2 text-gray-700">
+      <p class="mt-2 text-gray-700 dark:text-gray-300">
         <%= smoke["name"] %> <%= smoke["version"] %> · Julia <%= smoke["julia"] %> ·
         <time datetime="<%= smoke['observed_at'] %>"><%= smoke["observed_at"] %></time>.
         <%= smoke["platform"] %>.
@@ -383,13 +493,14 @@
         <% end %>
       </p>
     <% end %>
+    </section>
   <% end %>
   <% Array(@coverage["pkgeval"]).each do |report| %>
-    <section class="mt-6 rounded-lg border border-panel-boundary p-4" aria-label="Upstream PkgEval coverage">
-      <h2 class="text-xl font-semibold text-gray-900">Upstream PkgEval tests</h2>
-      <p class="mt-2 text-sm text-gray-700">
+    <section class="catalog-panel space-y-4" aria-label="Upstream PkgEval coverage">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Upstream PkgEval tests</h2>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
         <%= number_with_delimiter(report["matched_latest"]) %> current General versions matched the
-        <%= link_to "#{report["date"]} daily report", report["source"], class: "text-indigo-700 underline" %>.
+        <%= link_to "#{report["date"]} daily report", report["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %>.
         <% if report.key?("matched_historical") %>
           <%= number_with_delimiter(report["matched_historical"]) %> historical General versions matched by name and version.
           <%= number_with_delimiter(report["publisher_identity_conflicts"]) %> matched releases have publisher Project UUID conflicts.
@@ -400,18 +511,18 @@
     </section>
   <% end %>
   <% if (coverage = @coverage["evidence_coverage"]) && coverage.key?("registered_upstream_ci_checked") %>
-    <section class="mt-6 rounded-lg border border-panel-boundary p-4" aria-label="Registered release evidence coverage">
-      <h2 class="text-xl font-semibold text-gray-900">Registered release evidence</h2>
+    <section class="catalog-panel space-y-4" aria-label="Registered release evidence coverage">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100">Registered release evidence</h2>
       <dl class="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
         <% { "Commit check rollups" => "upstream_ci_observed", "Verified project files" => "archive_project",
              "Manual entry files" => "archive_documentation", "Citation files" => "archive_citations" }.each do |label, key| %>
           <div>
-            <dt class="text-gray-700"><%= label %></dt>
+            <dt class="text-sm leading-5 text-gray-700 dark:text-gray-300"><%= label %></dt>
             <dd class="font-semibold"><%= number_with_delimiter(coverage.fetch("registered_#{key}", 0)) %></dd>
           </div>
         <% end %>
       </dl>
-      <p class="mt-3 text-sm text-gray-700"><%= number_with_delimiter(coverage.fetch("registered_upstream_ci_checked")) %> UUIDs checked for release commit results.</p>
+      <p class="mt-3 text-sm text-gray-700 dark:text-gray-300"><%= number_with_delimiter(coverage.fetch("registered_upstream_ci_checked")) %> UUIDs checked for release commit results.</p>
     </section>
   <% end %>
 </main>

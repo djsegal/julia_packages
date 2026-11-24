@@ -1,5 +1,5 @@
 <section aria-labelledby="release-selection" class="mt-4">
-  <h2 id="release-selection" class="text-xl font-semibold text-gray-900">Release evidence</h2>
+  <h2 id="release-selection" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Release evidence</h2>
   <div class="mt-2 grid gap-3 sm:grid-cols-2">
     <% selection.each do |row| %>
       <article class="min-w-0 break-words rounded-lg border border-panel-boundary p-4 text-sm">
@@ -13,7 +13,7 @@
               <%= { "unknown" => "Unknown for this selection", "indexed" => "Indexed platform entries",
                     "declared_entries" => "Matching declared entries", "no_matching_indexed_entry" => "No matching indexed entry" }.fetch(artifacts[:status]) %>
               <% if artifacts[:source] %>
-                · <%= link_to artifacts.dig(:locator, "path"), artifacts[:source], class: "text-indigo-700 underline" %>
+                · <%= link_to artifacts.dig(:locator, "path"), artifacts[:source], class: "text-indigo-700 dark:text-indigo-300 underline" %>
               <% end %>
               <% if artifacts[:matches].present? %>
                 <ul class="mt-1 list-inside list-disc">

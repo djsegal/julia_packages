@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "ui", to: "ui#show", format: false if Rails.env.development? || ENV["JULIAPACKAGES_PREVIEW"] == "1"
 
   get "api/v1/catalog.jsonl.gz", to: "catalog#bulk", format: false
   get "api/v1/catalog.sha256", to: "catalog#checksum", format: false
@@ -28,6 +29,11 @@ Rails.application.routes.draw do
   get "coverage", to: "catalog#coverage"
   get "compare", to: "catalog#compare"
   get "changes", to: "catalog#changes"
+  get "explore", to: "explore#index", as: :explore
+  get "explore/ecosystems", to: "explore#ecosystems", as: :explore_ecosystems
+  get "explore/ecosystems/*owner", to: "explore#ecosystem", as: :explore_ecosystem, format: false
+  get "explore/topics/:slug", to: "explore#topic", as: :explore_topic
+  get "explore/weekly", to: "explore#weekly", as: :explore_weekly
   get "observations", to: "catalog#observations"
   get "releases/:uuid/:registry/:version/dependents", to: "catalog#release_dependents",
       as: :release_dependents, constraints: { version: /[^\/]+/ }, format: false

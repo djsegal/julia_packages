@@ -1,7 +1,7 @@
 <% keys = %i[registration registered depth min_stars since topic build julia_version] %>
-<% controls = "min-h-11 min-w-0 w-full rounded-md border border-panel-boundary bg-white px-2 py-2 text-sm" %>
+<% controls = "min-h-11 min-w-0 w-full rounded-md border border-panel-boundary bg-white dark:bg-gray-900 px-2 py-2 text-sm" %>
 <% select_controls = "#{controls} appearance-none pr-8 forced-colors:appearance-auto" %>
-<% select_arrow = "relative after:pointer-events-none after:absolute after:right-3 after:top-1/2 after:size-2 after:-translate-y-3/4 after:rotate-45 after:border-r after:border-b after:border-current after:text-gray-600 forced-colors:after:hidden" %>
+<% select_arrow = "relative after:pointer-events-none after:absolute after:right-3 after:top-1/2 after:size-2 after:-translate-y-3/4 after:rotate-45 after:border-r after:border-b after:border-current after:text-gray-600 dark:after:text-gray-300 forced-colors:after:hidden" %>
 <% scope = params[:registered] == "true" ? "registered" : params[:registration] %>
 <% scopes = [["All identities", ""], ["Registered", "registered"], ["Standard library", "stdlib"],
              ["Verified unregistered", "unregistered"], ["Legacy", "legacy"]] %>
@@ -19,17 +19,23 @@
 <% applied << builds.find { |_, value| value == params[:build] }&.first if params[:build].present? %>
 <% applied << "Declares Julia #{params[:julia_version]} support" if RegistryRelease.runtime?(params[:julia_version]) %>
 <% applied.compact! %>
-<details class="mt-3 rounded-md border border-panel-boundary bg-white px-4 open:pb-3 sm:py-3">
-  <summary class="-mx-4 min-h-11 cursor-pointer px-4 py-3 text-sm font-semibold sm:mx-0 sm:min-h-0 sm:px-0 sm:py-1">
-    Filter packages
-    <% if applied.any? %>
-      <span class="mt-1 block break-words font-normal"><%= applied.join(" · ") %></span>
+<details name="package-list-controls">
+  <summary aria-label="Filter packages<%= " (#{applied.size} active)" if applied.any? %>" class="catalog-disclosure min-h-11 cursor-pointer rounded-lg border border-panel-boundary px-2 py-2.5 text-sm font-medium sm:px-3">
+    <% if local_assigns[:compact] %>
+      <span class="sm:hidden">Filters</span>
+      <span class="hidden sm:inline">Filter packages</span>
+    <% else %>
+      Filter packages
     <% end %>
+    <%= "(#{applied.size})" if applied.any? %>
   </summary>
   <%= form_with url: public_send(cur_path, cur_id), method: :get, local: true, namespace: "package_filters",
-                class: "mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
+                class: "catalog-toolbar-popover grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
     <% package_navigation_params.except(*keys.map(&:to_s)).each do |key, value| %>
       <%= hidden_field_tag key, value, id: nil %>
+    <% end %>
+    <% if applied.any? %>
+      <p class="col-span-full text-gray-600 dark:text-gray-400"><%= applied.join(" · ") %></p>
     <% end %>
     <div>
       <%= form.label :registration, "Package scope", class: "mb-1 block" %>
@@ -73,7 +79,7 @@
       <%= form.submit "Apply filters", name: nil, class: "min-h-11 rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
       <% if applied.any? %>
         <%= link_to "Clear filters", public_send(cur_path, request.query_parameters.except(*keys.map(&:to_s), "page").merge(id: cur_id).compact),
-                    class: "rounded-md px-2 py-2 text-indigo-700 underline" %>
+                    class: "rounded-md px-2 py-2 text-indigo-700 dark:text-indigo-300 underline" %>
       <% end %>
     </div>
   <% end %>

@@ -1,5 +1,5 @@
 <% if observations.present? %>
-  <section class="my-4 rounded-lg border border-panel-boundary bg-white p-4 text-sm">
+  <section class="catalog-panel space-y-4<%= " my-4" unless controller_name == "packages" %> text-sm">
     <h2 class="text-lg font-semibold">Local runtime observations</h2>
     <% observations.group_by { |row| row.values_at("registry", "version", "tree") }.each_value do |rows| %>
       <% rows.each_with_index do |row, index| %>
@@ -9,6 +9,7 @@
             <%= case row["queue_scope"]
                 when "original_full" then "Original full registry environment"
                 when "current_full" then row["environment_current"] ? "Current full registry environment" : "Earlier full registry environment"
+                when "stratified_execution" then row["execution_stratum"]&.humanize || "Pinned dependent execution"
                 else row["environment_current"] ? "Current registry environment" : "Earlier registry environment"
                 end %> ·
             <%= Time.iso8601(row["observed_at"]).utc.to_date %>
@@ -24,6 +25,18 @@
           <% if (subset = row["publisher_test_subset"]) %>
             <p class="mt-1">Publisher test subset <%= subset.fetch("status").humanize %> · <code class="break-all"><%= subset.fetch("path") %></code></p>
             <p class="mt-1 break-all">Subset receipt <code><%= subset.fetch("receipt_sha256") %></code></p>
+          <% end %>
+          <% if (test = row["publisher_execution"]) %>
+            <p class="mt-1">Publisher test <%= test.fetch("status").humanize %> <code><%= test["path"] %></code></p>
+            <% if test["sha256"] %>
+              <p class="mt-1 break-all">Test entry SHA-256 <code><%= test["sha256"] %></code>.
+                Test manifest SHA-256 <code><%= test["manifest_sha256"] || "Unrecorded" %></code>.</p>
+            <% end %>
+          <% end %>
+          <% if row["dependency_pins"].present? %>
+            <p class="mt-1 break-all">Pinned dependencies
+              <%= row["dependency_pins"].map { |pin| "#{pin['name']} #{pin['version']} (#{pin['tree']})" }.join(", ") %>.
+            </p>
           <% end %>
           <% if (warm = row["warm_import"]) %>
             <details class="mt-1">
@@ -41,6 +54,10 @@
                 </tbody>
               </table>
               <p class="mt-1 break-all">Measurement receipt <code><%= warm["receipt_sha256"] %></code></p>
+              <% if warm["median_require_ns"] %>
+                <p class="mt-1">Median <%= number_with_precision(warm["median_require_ns"] / 1_000_000.0, precision: 3) %> ms.
+                  Range <%= warm["range_require_ns"].map { |ns| number_with_precision(ns / 1_000_000.0, precision: 3) }.join("–") %> ms.</p>
+              <% end %>
             </details>
           <% end %>
           <% if (diagnostic = row["diagnostic"]) %>
@@ -48,7 +65,7 @@
           <% end %>
           <% if release_links %>
             <%= link_to "Exact release", package_release_path(uuid: row["uuid"], registry: row["registry"],
-                        version: row["version"], tree: row["tree"]), class: "mt-1 inline-block text-indigo-700 underline" %>
+                        version: row["version"], tree: row["tree"]), class: "mt-1 inline-block text-indigo-700 dark:text-indigo-300 underline" %>
           <% end %>
           <details class="mt-1">
             <summary class="cursor-pointer">Build provenance</summary>

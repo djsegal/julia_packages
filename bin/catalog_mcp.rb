@@ -7,7 +7,9 @@ require "uri"
 PROTOCOL = "2025-11-25"
 PORT = Integer(ENV.fetch("JULIAPACKAGES_MCP_PORT", "3777"), 10)
 raise ArgumentError, "Expected a local catalog port" unless (1024..65_535).cover?(PORT)
-ORIGIN = "http://127.0.0.1:#{PORT}"
+HOST = ENV.fetch("JULIAPACKAGES_MCP_HOST", "127.0.0.1")
+raise ArgumentError, "Expected a loopback catalog host" unless %w[127.0.0.1 ::1].include?(HOST)
+ORIGIN = "http://#{HOST == '::1' ? '[::1]' : HOST}:#{PORT}"
 UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
 TOOLS = {
   "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Choose an evidence scope for release passages, publisher READMEs, or verified manual anchors. An empty query with a package UUID previews its evidence. Pass summary=compact to omit the stdlib symbol map from package search results.", %w[query], %w[scope version package topic registration depth julia_version summary]],
@@ -34,7 +36,7 @@ def read_catalog(path, query = {})
   uri = URI(ORIGIN + path)
   uri.query = URI.encode_www_form(query) unless query.empty?
   # The preview uses local transport even when the caller has HTTP_PROXY configured.
-  Net::HTTP.start(uri.host, uri.port, nil, open_timeout: 2, read_timeout: 15) do |http|
+  Net::HTTP.start(uri.hostname, uri.port, nil, open_timeout: 2, read_timeout: 15) do |http|
     http.request(Net::HTTP::Get.new(uri)) do |response|
       raise IOError, "Catalog HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess) || %w[400 410].include?(response.code)
 

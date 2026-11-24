@@ -1,0 +1,21 @@
+<% content_for :page_title, "What's new in Julia packages" %>
+<% content_for :head do %>
+  <%= auto_discovery_link_tag :atom, explore_weekly_url(format: :atom), title: "What's new in Julia packages" %>
+<% end %>
+<main class="mx-auto max-w-4xl space-y-5 px-4 py-8 sm:px-8">
+  <header>
+    <%= render "nav" %>
+    <h1 class="text-3xl font-semibold">What's new in Julia packages</h1>
+    <p class="mt-2 text-gray-700 dark:text-gray-300"><%= @ending - 6 %> through <%= @ending %> UTC</p>
+    <%= render "link", label: "Atom feed", path: explore_weekly_path(format: :atom) %>
+  </header>
+  <%= render "signals", title: "New and notable", rows: @notable, packages: @packages,
+    description: "First observed registrations with at least 10 successful user requests in the displayed request window.",
+    date_label: "Registration first observed" %>
+  <%= render "signals", title: "Rising packages", rows: @rising, packages: @packages,
+    description: "Growth between the two latest complete seven-day windows, with at least 100 requests in the previous window." %>
+  <%= render "signals", title: "Major releases", rows: @releases, packages: @packages,
+    description: "Stable publisher tags of the form N.0.0, starting at 1.0.0.",
+    date_label: "Publisher release" %>
+  <%= render "provenance" %>
+</main>

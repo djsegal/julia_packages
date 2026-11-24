@@ -1,15 +1,15 @@
 <% content_for :page_title, @workspace.fetch("name") %>
 <main class="mx-auto max-w-3xl px-4 py-8">
-  <h1 class="text-2xl font-bold text-gray-900"><%= @workspace.fetch("name") %> workspace</h1>
-  <p class="mt-2 text-gray-700">This historical listing referred to a repository with separate Julia packages.</p>
+  <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100"><%= @workspace.fetch("name") %> workspace</h1>
+  <p class="mt-2 text-gray-700 dark:text-gray-300">This historical listing referred to a repository with separate Julia packages.</p>
   <% tree = "#{@workspace.fetch('repository')}/tree/#{@workspace.fetch('revision')}" %>
-  <%= link_to "Pinned workspace source", tree, class: "mt-3 inline-block text-indigo-700 underline" %>
-  <ul class="mt-4 divide-y divide-list-divider rounded-xl border border-panel-boundary bg-white px-4">
+  <%= link_to "Pinned workspace source", tree, class: "mt-3 inline-block text-indigo-700 dark:text-indigo-300 underline" %>
+  <ul class="mt-4 divide-y divide-list-divider rounded-xl border border-panel-boundary bg-white dark:bg-gray-900 px-4">
     <% @workspace.fetch("members").each do |member| %>
       <li class="py-3">
         <% package = @members[member.fetch("uuid")] %>
-        <%= link_to member.fetch("name"), package ? pkg_path(package) : "#{tree}/#{member.fetch('subdir')}", class: "text-indigo-700 underline" %>
-        <span class="ml-1 text-sm text-gray-700"><%= member.fetch("subdir") %></span>
+        <%= link_to member.fetch("name"), package ? pkg_path(package) : "#{tree}/#{member.fetch('subdir')}", class: "text-indigo-700 dark:text-indigo-300 underline" %>
+        <span class="ml-1 text-sm text-gray-700 dark:text-gray-300"><%= member.fetch("subdir") %></span>
       </li>
     <% end %>
   </ul>

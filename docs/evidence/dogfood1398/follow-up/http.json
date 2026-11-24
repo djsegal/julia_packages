@@ -1,0 +1,23 @@
+[
+  {
+    "route": "/p/ordinarydiffeq",
+    "http": 200,
+    "installCommand": "import Pkg\nPkg.add(name=\"OrdinaryDiffEq\", uuid=\"1dea7af3-3e70-54e6-95c3-0bf5283fa5ed\")\nusing OrdinaryDiffEq",
+    "wallMs": 7053
+  },
+  {
+    "route": "/p/forwarddiff",
+    "http": 200,
+    "mentionsJulia1_13_5": true,
+    "wallMs": 5050
+  },
+  {
+    "route": "/packages?search=stiff+ODE",
+    "http": 200,
+    "candidatePackageLinks": [
+      "/p/sundials",
+      "/p/ordinarydiffeq"
+    ],
+    "wallMs": 3719
+  }
+]

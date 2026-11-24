@@ -26,7 +26,7 @@ namespace :catalog do
          1377zzn/task-passages 1377zzn/source-passages 1377zzo/task-passages 1377zzp/task-passages
          1377zzq/publisher-readmes 1377zzq/task-passages 1377zzr/task-passages
          1377zzs/publisher-readmes 1377zzs/task-passages 1377zzt/publisher-readmes 1377zzt/task-passages
-         1377zzu/workflow-passages 1377zzw/workflow-passages].map do |shard|
+         1377zzu/workflow-passages 1377zzw/workflow-passages owner-bayesian-inference/task-passages].map do |shard|
         [Rails.root.join("docs/evidence", "#{shard}.jsonl"), nil]
       end + {
         "exact-release-readmes.jsonl" => "ec2dd4c13d3d57da37b93ec9daa7a32975d6cec94dfac8d6fce931c7923bca36",
@@ -84,7 +84,7 @@ namespace :catalog do
                   raise ArgumentError, "Invalid release passage coordinate or excerpt"
                 end
                 if package_readme
-                  unless %w[example heading paragraph].include?(kind) && File.basename(source_path) == "README.md" &&
+                  unless %w[example heading paragraph].include?(kind) && File.basename(source_path).casecmp?("README.md") &&
                          source_path.match?(%r{\A[\w./-]+\z}) && blob == evidence["readme_blob"] &&
                          oid_pattern.match?(evidence["module_blob"]) &&
                          [true, false].include?(evidence["searchable"]) &&
@@ -212,6 +212,12 @@ namespace :catalog do
           evidence_passages.locator->>'source_role' IS NULL
           AND EXCLUDED.locator->>'source_role' = 'qualified_docstring'
         SQL
+        readme_search_retirement = <<~SQL.squish
+          EXCLUDED.locator->>'review_scope' = 'package_readme'
+          AND EXCLUDED.locator->>'searchable' = 'false'
+          AND evidence_passages.locator->>'searchable' = 'true'
+          AND (evidence_passages.locator - 'searchable') = (EXCLUDED.locator - 'searchable')
+        SQL
         locator_upgrade = [pinned_file_upgrade, reviewed_task_upgrade, archived_directory_upgrade].map { |check| "(#{check})" }.join(" OR ")
         <<~SQL
           INSERT INTO evidence_passages (#{columns}) SELECT #{columns} FROM eligible
@@ -224,11 +230,12 @@ namespace :catalog do
                              'source_role', EXCLUDED.locator->'source_role')
                            WHEN #{namespace_upgrade} THEN evidence_passages.locator || jsonb_build_object(
                              'declaration_namespace', EXCLUDED.locator->'declaration_namespace')
+                           WHEN #{readme_search_retirement} THEN evidence_passages.locator || jsonb_build_object('searchable', false)
                            ELSE evidence_passages.locator END
           WHERE evidence_passages.locator->'parser' IS NOT DISTINCT FROM EXCLUDED.locator->'parser'
             AND evidence_passages.excerpt = EXCLUDED.excerpt
             AND ((EXCLUDED.symbol IS NOT NULL AND evidence_passages.symbol IS DISTINCT FROM EXCLUDED.symbol)
-                 OR #{locator_upgrade} OR #{namespace_upgrade} OR #{docstring_upgrade})
+                 OR #{locator_upgrade} OR #{namespace_upgrade} OR #{docstring_upgrade} OR #{readme_search_retirement})
           RETURNING id, (xmax = 0) AS new_row
         SQL
       end
@@ -272,5 +279,18 @@ namespace :catalog do
     current, owners, bytes, searchable = readmes.pick(*measures.map { |sql| Arel.sql(sql) })
     puts counts.merge(publisher_readmes: { current_passages: current, current_uuids: owners,
       excerpt_bytes: bytes, searchable_passages: searchable }).to_json
+  end
+
+  desc "Measure current projected passage coverage for a pinned catalog snapshot"
+  task current_passage_coverage: :environment do
+    expected = ENV.fetch("JULIAPACKAGES_PASSAGE_SNAPSHOT")
+    receipt = Pathname.new(ENV.fetch("JULIAPACKAGES_DATA")).join("maintenance/catalog-refresh.json")
+    active = -> { JSON.parse(receipt.read).fetch("catalog_sha256") }
+    abort "Catalog snapshot differs from requested snapshot" unless expected == active.call
+
+    counts = EvidencePassage.current_coverage
+    abort "Catalog snapshot changed during measurement" unless expected == active.call
+
+    puts({ catalog_revision: expected, cohorts: counts }.to_json)
   end
 end

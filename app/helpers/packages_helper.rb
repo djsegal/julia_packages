@@ -3,8 +3,26 @@ require "uri"
 module PackagesHelper
   README_TABLE_TAGS = %w[table caption thead tbody tfoot tr th td colgroup col].freeze
 
+  def package_search_excerpt(passage)
+    excerpt = passage.excerpt
+    if passage.source_only? && passage.locator["review_scope"] == "package_readme"
+      excerpt = excerpt.lines.reject { |line| line.match?(/\A[ \t]*(?:`{3,}|~{3,})(?:[ \t]*[\w+-]+)?[ \t]*\r?\n?\z/) }.join
+    end
+    return excerpt unless passage.kind.in?(%w[paragraph heading])
+
+    excerpt.gsub(%r{\[([^\[\]\n]+)\]\((?:https?://[^\s)]+|@(?:ref|id)\b[^)\n]*)\)}, '\1')
+  end
+
   def ordered_registry_versions(versions)
     RegistryRelease.ordered_versions(versions)
+  end
+
+  def package_name_counts(packages)
+    names = packages.filter_map { |package| package.name&.downcase&.delete_suffix(".jl") }.uniq
+    return {} if names.empty?
+
+    Package.where("lower(name) IN (?)", names.flat_map { |name| [name, "#{name}.jl"] })
+      .pluck(Arel.sql("lower(name)")).map { |name| name.delete_suffix(".jl") }.tally
   end
 
   def package_issues_url(repository)

@@ -1,0 +1,143 @@
+{
+  "fixture": {
+    "example_install": false,
+    "fixture": {
+      "after": "50e992d728ba0c653229381243c6b65e39f45b67fd9fc4f30edfc139712abe31",
+      "before": "38cb2d776970c74bdbbe767d73b64da780041bd376f74bf62b4cf1e39122aaff",
+      "delta_sha256": "c47d10a4a1b54f2c8a23ecac9d872d5bd7014162f534597dff9ecb18088e2fda"
+    },
+    "snapshot_rows": 4,
+    "tombstone": {
+      "op": "deleted",
+      "reason": "reviewed_fixture_exclusion",
+      "uuid": "545cf9b9-f575-4090-a54a-9a5287d37f74"
+    },
+    "tree": {
+      "2bf68f77-8830-43e0-9a61-af3789da6e0a": {
+        "history_scope": "depth_one_blob_limit_1m",
+        "observed_at": "2026-12-13T08:00:47.080733+00:00",
+        "revision": "c0e3032ff004a84017403e0dfff671409ba9e45f",
+        "tree": "34ebeed8dd74961ff50e723a84018613959d5edf"
+      }
+    },
+    "weekly": {
+      "forge_partitions": {
+        "codeberg": {
+          "http_429": 1
+        },
+        "github": {
+          "pages_observed": 204,
+          "repository_count_mismatch": 11
+        },
+        "github-code": {
+          "missing_pages": 10,
+          "project_count_mismatch": 61,
+          "stable": 6
+        },
+        "gitlab": {
+          "terminal_page_observed": 2
+        }
+      },
+      "observed_at": "2026-12-13T07:57:47.483502+00:00",
+      "registries": {
+        "unchanged": 182,
+        "verified_archive": 6
+      },
+      "window_days": 7
+    }
+  },
+  "label_gaps_no_new_uuids_exit_code": 0,
+  "live_catalog": {
+    "packages": [
+      {
+        "build_source_scope": "pending",
+        "documentation": null,
+        "latest_version": null,
+        "name": "ReactiveKernelsBatchingExamples",
+        "registered": false,
+        "url": "/p/reactivekernelsbatchingexamples",
+        "uuid": "00050de8-5ab0-44ad-ad08-8f6b0ddc01dd"
+      },
+      {
+        "build_source_scope": "pending",
+        "documentation": null,
+        "latest_version": "0.1.0",
+        "name": "OutMacro",
+        "registered": true,
+        "url": "/p/outmacro",
+        "uuid": "0ae4d431-9932-4135-a8f1-51ee5e017775"
+      },
+      {
+        "build_source_scope": "pending",
+        "documentation": null,
+        "latest_version": "0.1.10",
+        "name": "VoronoiSpheres",
+        "registered": true,
+        "url": "/p/voronoispheres",
+        "uuid": "75509e46-8d8c-4f7e-9072-0d95c5edd9e4"
+      },
+      {
+        "build_source_scope": "version_only",
+        "documentation": "https://julialang.github.io/Example.jl/stable/",
+        "latest_version": "0.5.5",
+        "name": "Example",
+        "registered": true,
+        "url": "/p/example",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+      }
+    ],
+    "rows": 44544,
+    "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+  },
+  "read_only_sandia_summary": {
+    "latest_unregistered_project_dispositions_by_host": {
+      "codeberg.org": {
+        "awaiting_matching_mirror_receipt": 11,
+        "commit_verified_tree_unrecorded": 2
+      },
+      "git.sr.ht": {
+        "no_pinned_revision": 2
+      },
+      "github.com": {
+        "awaiting_matching_mirror_receipt": 24388,
+        "commit_verified_tree_unrecorded": 1857
+      },
+      "gitlab.com": {
+        "awaiting_matching_mirror_receipt": 53,
+        "commit_verified_tree_unrecorded": 3
+      },
+      "gitlab.emse.fr": {
+        "awaiting_matching_mirror_receipt": 1
+      }
+    },
+    "unregistered_eligible_origins": 24482,
+    "unregistered_verified_bare_origins": 8655
+  },
+  "replay": {
+    "baseline": {
+      "identity_top_one": 0,
+      "identity_total": 10,
+      "median_ms": 2615.25,
+      "queries": 40,
+      "task_top_five": 6,
+      "task_total": 14,
+      "zero_results": 6
+    },
+    "exit_code": 0,
+    "identity": {
+      "loaded_at": "2026-12-13T06:24:47.378608+00:00",
+      "rails_projection_sha256": "1d51686f9eee5ae8fa3b1cf9288ecee1be978a9ca71b333d7b7b06e2723834d6",
+      "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130"
+    },
+    "observed_at": "2026-12-13T08:00:39.472526+00:00",
+    "summary": {
+      "identity_top_one": 10,
+      "identity_total": 10,
+      "median_ms": 179.2605,
+      "queries": 40,
+      "task_top_five": 7,
+      "task_total": 14,
+      "zero_results": 0
+    }
+  }
+}

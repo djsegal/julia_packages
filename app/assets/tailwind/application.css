@@ -11,21 +11,17 @@
   height: --spacing(11);
 }
 
-:root {
-  color-scheme: light;
-  --page-text: #1f2937;
-  --panel-background: #fff;
-  --focus-ring: #4338ca;
-  --panel-boundary: #6b7280;
-  --list-divider: #7b8799;
-}
+html {
+  @apply scheme-light dark:scheme-dark;
+  --focus-ring: var(--color-indigo-700);
+  --panel-boundary: var(--color-gray-200);
+  --list-divider: var(--color-gray-200);
 
-body {
-  color: var(--page-text);
-}
-
-.bg-white {
-  background-color: var(--panel-background);
+  @variant dark {
+    --focus-ring: var(--color-indigo-300);
+    --panel-boundary: color-mix(in oklab, var(--color-white) 10%, transparent);
+    --list-divider: var(--panel-boundary);
+  }
 }
 
 html :is(a, button, input, select, summary, [tabindex]):focus-visible {
@@ -33,87 +29,29 @@ html :is(a, button, input, select, summary, [tabindex]):focus-visible {
   outline-offset: 3px;
 }
 
-.markdown-body {
-  overflow-wrap: anywhere;
+#packages_table[data-headingless] > li:first-child {
+  border-top: 0;
 }
 
-.markdown-body a[href] {
-  text-decoration: underline;
-  text-underline-offset: .13em;
-}
-
-@media (prefers-color-scheme: light) {
-  .markdown-body .highlight pre .pl-k {
-    color: #b31d28;
-  }
-}
-
-.markdown-body pre,
-.markdown-body pre > code {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page-text: #e5e7eb;
-    --panel-background: #161d2e;
-    --focus-ring: #a5b4fc;
-    --panel-boundary: #64748b;
-    --list-divider: #5d708c;
-    --color-gray-50: #1e293b;
-    --color-gray-100: #111827;
-    --color-gray-200: #36445c;
-    --color-gray-300: #64748b;
-    --color-gray-400: #94a3b8;
-    --color-gray-500: #aebbd0;
-    --color-gray-600: #bac6d8;
-    --color-gray-700: #cbd5e1;
-    --color-gray-800: #dce5f2;
-    --color-gray-900: #f1f5f9;
-    --color-gray-950: #f8fafc;
-    --color-indigo-50: #29345e;
-    --color-indigo-100: #333d69;
-    --color-indigo-200: #414e81;
-    --color-indigo-600: #a5b4fc;
-    --color-indigo-700: #c7d2fe;
-    --color-indigo-800: #e0e7ff;
-  }
-
-  .bg-gray-950 {
-    background-color: #080e1a;
-    color: #e2e8f0;
-  }
-
-  .bg-indigo-600 {
-    background-color: #4338ca;
-  }
-
-  .markdown-body,
-  .markdown-body :is(blockquote, kbd, .highlight pre, .highlight pre span) {
-    color: var(--page-text);
-  }
-
-  .markdown-body :is(table tr, .highlight pre, pre, code, kbd) {
-    background-color: #111827;
-  }
-
-  .markdown-body table tr:nth-child(2n) {
-    background-color: #1e293b;
-  }
-
-  .markdown-body :is(td, th, tr, h1, h2, blockquote, kbd) {
-    border-color: var(--color-gray-200);
-  }
-
-  .markdown-body a {
-    color: var(--color-indigo-700);
-  }
+#packages_table > li > a:focus-visible {
+  outline-offset: -3px;
 }
 
 @media (forced-colors: active) {
-  :root { --focus-ring: Highlight; }
+  html { --focus-ring: Highlight; }
+}
+
+/* Unlabeled control boundaries need a stronger cue than decoration. */
+:is(input:not([type="submit"], [type="hidden"], [type="checkbox"], [type="radio"]), select, textarea):is(.border, .native-select):not(.package-search-field) {
+  @apply border-gray-500 dark:border-gray-400;
+}
+
+.package-search-field {
+  @apply border-gray-300 hover:border-gray-400 dark:border-gray-500 dark:hover:border-gray-400;
+}
+
+:is(input, textarea)::placeholder {
+  @apply text-gray-500 opacity-100 dark:text-gray-400;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -124,33 +62,12 @@ html :is(a, button, input, select, summary, [tabindex]):focus-visible {
   }
 }
 
-a.cs-tab:not(.cs-active) {
-  @apply px-3 py-2 font-medium text-sm leading-5 rounded-md text-gray-600;
-  &:hover {
-    @apply text-gray-800;
-  }
-  &:focus {
-    @apply outline-none text-gray-800 bg-gray-200;
-  }
+a.cs-tab {
+  @apply rounded-md px-3 py-2 text-sm font-medium leading-5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100;
 }
 
 a.cs-tab.cs-active {
-  @apply px-3 py-2 font-medium text-sm leading-5 rounded-md text-gray-800 bg-gray-200;
-  &:focus {
-    @apply outline-none bg-gray-300;
-  }
-}
-
-.markdown-body li {
-  list-style: initial;
-}
-
-.markdown-body img {
-  max-width: 90% !important;
-  display: initial;
-  padding-left: 2%;
-  padding-right: 2%;
-  @apply py-1.5;
+  @apply bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200;
 }
 
 .cs-index-main {
@@ -165,7 +82,7 @@ body:has(> .cs-index-shell) {
 }
 
 .cs-index-shell {
-  @apply flex min-h-0 flex-1 overflow-hidden bg-gray-100;
+  @apply flex min-h-0 flex-1 overflow-hidden bg-gray-50 dark:bg-gray-950;
 }
 
 .autocomplete-suggestions {
@@ -182,29 +99,34 @@ body:has(> .cs-index-shell) {
 }
 
 .cs-sidebar-tab {
-  @apply mt-1 flex items-center px-2 py-2 font-medium rounded-md transition ease-in-out duration-150;
+  @apply mt-1 flex items-center rounded-md px-2 py-2 font-medium transition-colors;
+}
+
+.sidebar-icon {
+  @apply me-3 size-5 shrink-0 text-gray-400;
+}
+
+.cs-sidebar-tab:is(.active, [aria-current="page"]) .sidebar-icon {
+  @apply text-indigo-600 dark:text-indigo-300;
+}
+
+.cs-sidebar-tab:is(.active, [aria-current="page"]) {
+  @apply text-indigo-700 bg-indigo-50 dark:bg-indigo-900/40 dark:text-indigo-200;
+  &:hover {
+    @apply text-indigo-700 bg-indigo-50 dark:bg-indigo-900/40 dark:text-indigo-200;
+  }
   &:focus {
-    @apply outline-none;
+    @apply bg-gray-100 dark:bg-gray-800;
   }
 }
 
-.cs-sidebar-tab.active {
-  @apply text-gray-900 bg-gray-100;
+.cs-sidebar-tab:not(.active, [aria-current="page"]) {
+  @apply text-gray-600 dark:text-gray-300;
   &:hover {
-    @apply text-gray-900 bg-gray-100;
+    @apply text-gray-900 bg-gray-50 dark:bg-gray-800 dark:text-gray-100;
   }
   &:focus {
-    @apply bg-gray-200;
-  }
-}
-
-.cs-sidebar-tab:not(.active) {
-  @apply text-gray-600;
-  &:hover {
-    @apply text-gray-900 bg-gray-50;
-  }
-  &:focus {
-    @apply text-gray-900 bg-gray-100;
+    @apply text-indigo-700 bg-indigo-50 dark:bg-indigo-900/40 dark:text-indigo-200;
   }
 }
 
@@ -221,19 +143,19 @@ body:has(> .cs-index-shell) {
 }
 
 .cs-category-tab.active {
-  @apply border-indigo-500 text-indigo-600;
+  @apply border-indigo-600 text-indigo-700 dark:border-indigo-300 dark:text-indigo-300;
   &:focus {
-    @apply outline-none text-indigo-800 border-indigo-700;
+    @apply border-indigo-700 dark:border-indigo-200;
   }
 }
 
 .cs-category-tab:not(.active) {
-  @apply border-transparent text-gray-500;
+  @apply border-transparent text-gray-500 dark:text-gray-400;
   &:hover {
-    @apply text-gray-700 border-gray-300;
+    @apply text-gray-700 border-gray-300 dark:text-gray-200 dark:border-gray-600;
   }
   &:focus {
-    @apply outline-none text-gray-700 border-gray-300;
+    @apply text-gray-700 border-gray-300 dark:text-gray-200 dark:border-gray-600;
   }
 }
 
@@ -244,7 +166,7 @@ body:has(> .cs-index-shell) {
 
 .dependency-panel:has(.transitive-toggle:checked) ul li:not(:first-child),
 .dependency-panel:not(:has(.transitive-toggle:checked)) ul li:not(.cs-no-border) {
-  @apply border-t border-gray-200;
+  @apply border-t border-list-divider;
 }
 
 .month-picker {
@@ -260,11 +182,11 @@ body:has(> .cs-index-shell) {
 }
 
 .month-picker-next .ui-button:not(.ui-state-disabled):hover, .month-picker-previous .ui-button:not(.ui-state-disabled):hover {
-  @apply bg-gray-50;
+  @apply bg-gray-50 dark:bg-gray-800;
 }
 
 .month-picker-next .ui-button:not(.ui-state-disabled):focus, .month-picker-previous .ui-button:not(.ui-state-disabled):focus {
-  @apply outline-none bg-gray-50;
+  @apply bg-gray-50 dark:bg-gray-800;
 }
 
 .month-picker .ui-button.ui-state-disabled {
@@ -272,19 +194,19 @@ body:has(> .cs-index-shell) {
 }
 
 .tippy-box {
-  @apply bg-gray-600;
+  @apply bg-gray-700 text-gray-50;
 }
 
 .tippy-box[data-placement^='left'] > .tippy-arrow::before {
-  border-left-color: #4b5563;
+  border-left-color: var(--color-gray-700);
 }
 
 .cs-pagination-button {
-  @apply rounded-md border border-panel-boundary px-3 py-2 text-sm text-gray-700;
+  @apply rounded-md border border-panel-boundary px-3 py-2 text-sm text-gray-700 dark:text-gray-300;
 }
 
 a.cs-pagination-button:hover {
-  @apply bg-gray-100 text-gray-900;
+  @apply bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-gray-100;
 }
 
 .autocomplete-suggestions {
@@ -296,16 +218,16 @@ a.cs-pagination-button:hover {
 }
 
 .search-preview {
-  @apply absolute inset-x-0 top-full z-30 mt-1 max-h-[min(22rem,45vh)] overflow-auto rounded-md border border-panel-boundary py-1 shadow-lg;
+  @apply absolute inset-x-0 top-full z-30 mt-1 max-h-[min(22rem,45vh)] overflow-auto rounded-lg border border-panel-boundary py-1 shadow-lg;
 }
 
 .search-preview > [role="option"] {
-  @apply grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2 px-3 py-2 text-sm text-gray-900;
+  @apply grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-2 px-3 py-2 text-sm text-gray-900 dark:text-gray-100;
 }
 
 .search-preview > [role="option"]:hover,
 .search-preview > [aria-selected="true"] {
-  @apply bg-indigo-100;
+  @apply bg-indigo-50 dark:bg-indigo-900/50;
 }
 
 .search-preview-name {
@@ -313,17 +235,160 @@ a.cs-pagination-button:hover {
 }
 
 .search-preview-description {
-  @apply col-span-2 row-start-2 truncate text-gray-700;
+  @apply col-span-2 row-start-2 line-clamp-2 text-gray-700 dark:text-gray-300 sm:line-clamp-1;
 }
 
 .search-preview-category {
-  @apply max-w-24 truncate text-xs text-gray-600 sm:max-w-40;
+  @apply max-w-24 truncate text-xs text-gray-500 sm:max-w-40 dark:text-gray-400;
 }
 
 #packages_table mark {
-  @apply rounded-sm bg-indigo-100 text-gray-950;
+  @apply rounded-sm bg-indigo-100 text-indigo-900 dark:bg-indigo-900 dark:text-indigo-100;
 }
 
 #package-jump .search-preview {
   @apply static;
+}
+
+.catalog-next-status,
+.catalog-next[data-loading] .catalog-next-label {
+  display: none;
+}
+
+.catalog-next[data-loading] .catalog-next-status {
+  display: inline;
+}
+
+/* Publisher README typography uses the catalog palette. */
+.markdown-body {
+  @apply text-base leading-7 text-gray-700 dark:text-gray-300;
+  overflow-wrap: anywhere;
+}
+
+.markdown-body > :where(:not(:first-child)) {
+  @apply mt-4;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  @apply mt-6 font-semibold leading-tight tracking-tight text-gray-900 dark:text-gray-100;
+}
+
+.markdown-body :is(h1, h2) { @apply text-2xl; }
+.markdown-body h3 { @apply text-xl; }
+.markdown-body h4 { @apply text-lg; }
+
+.markdown-body a[href] {
+  @apply text-indigo-700 underline underline-offset-2 dark:text-indigo-300;
+}
+
+.markdown-body ul { @apply list-disc ps-6; }
+.markdown-body ol { @apply list-decimal ps-6; }
+.markdown-body li + li { @apply mt-1; }
+.markdown-body li > p + p { @apply mt-2; }
+.markdown-body summary { @apply cursor-pointer; }
+.markdown-body hr { @apply border-list-divider; }
+
+.markdown-body blockquote {
+  @apply border-s-2 border-panel-boundary ps-4 text-gray-600 dark:text-gray-300;
+}
+
+.markdown-body :is(pre, :not(pre) > code, kbd) {
+  @apply rounded-md bg-gray-50 font-mono text-sm text-gray-700 ring-1 ring-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:ring-gray-700;
+}
+
+.markdown-body :is(code, kbd) { @apply px-1; }
+.markdown-body pre {
+  @apply rounded-lg p-4 leading-6;
+  white-space: pre-wrap;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  white-space: inherit;
+  overflow-wrap: anywhere;
+}
+
+.markdown-body :is(.pl-k, .pl-en, .pl-c1, .pl-s) {
+  @apply text-indigo-700 dark:text-indigo-300;
+}
+
+.markdown-body .pl-c { @apply text-gray-600 dark:text-gray-300; }
+.markdown-body img { @apply inline max-w-full; }
+.markdown-body .octicon { @apply inline-block fill-current; }
+
+.markdown-body :is(td, th) { @apply border border-list-divider px-3 py-2 text-start; }
+.markdown-body :is(thead, tbody tr:nth-child(even)) { @apply bg-gray-50 dark:bg-gray-800; }
+.markdown-body mark { @apply rounded-sm bg-indigo-100 text-indigo-900 dark:bg-indigo-900 dark:text-indigo-100; }
+
+/* Shared layout also hosts older catalog views. Their light utilities are still in use. */
+.catalog-legacy :where(.bg-white:not([class*="dark:bg-"])) { @apply dark:bg-gray-900; }
+.catalog-legacy :where(.bg-gray-50:not([class*="dark:bg-"]), .bg-gray-100:not([class*="dark:bg-"])) { @apply dark:bg-gray-800; }
+.catalog-legacy :where(.text-gray-500:not([class*="dark:text-"])) { @apply dark:text-gray-400; }
+.catalog-legacy :where(.text-gray-600:not([class*="dark:text-"]), .text-gray-700:not([class*="dark:text-"])) { @apply dark:text-gray-300; }
+.catalog-legacy :where(.text-gray-800:not([class*="dark:text-"]), .text-gray-900:not([class*="dark:text-"])) { @apply dark:text-gray-100; }
+.catalog-legacy :where(.text-indigo-600:not([class*="dark:text-"]), .text-indigo-700:not([class*="dark:text-"])) { @apply dark:text-indigo-300; }
+.catalog-legacy :where(.border-gray-200:not([class*="dark:border-"]), .border-gray-300:not([class*="dark:border-"])) { @apply dark:border-white/10; }
+
+@media (width < 40rem) {
+  .catalog-topbar form[role="search"] > .relative {
+    position: static;
+  }
+
+  .catalog-topbar .search-preview {
+    @apply inset-x-3 mt-1;
+  }
+
+}
+
+.catalog-disclosure {
+  list-style: none;
+}
+
+.catalog-disclosure::-webkit-details-marker {
+  display: none;
+}
+
+.catalog-disclosure::before {
+  @apply me-2 inline-block size-1.5 -translate-y-0.5 -rotate-45 border-r border-b border-current transition-transform;
+  content: "";
+}
+
+details[open] > .catalog-disclosure::before {
+  @apply -translate-y-1 rotate-45;
+}
+
+.ranking-tabs a.cs-tab {
+  @apply rounded-none border-b-2 border-transparent bg-transparent px-0 dark:bg-transparent;
+}
+
+.ranking-tabs a.cs-active {
+  @apply border-indigo-700 dark:border-indigo-300;
+}
+
+.cs-index-main:has(footer) {
+  @apply pb-0;
+}
+
+.catalog-panel {
+  @apply rounded-xl bg-white p-4 ring-1 ring-inset ring-panel-boundary sm:p-6 dark:bg-gray-900;
+}
+
+.catalog-panel.catalog-list-panel {
+  @apply p-0;
+}
+
+.catalog-toolbar {
+  @apply relative;
+}
+
+.catalog-toolbar .catalog-disclosure::before {
+  @apply me-1 sm:me-2;
+}
+
+.catalog-toolbar-popover {
+  @apply absolute inset-x-0 top-full z-10 rounded-xl border border-panel-boundary bg-white p-4 shadow-lg sm:p-6 dark:bg-gray-900;
+}
+
+.catalog-toolbar-popover:has(#sort) {
+  @apply sm:start-auto sm:w-88;
 }

@@ -1,0 +1,1 @@
+<%= render "tiles", rows: owners.map { |owner, group| [group[:name], explore_ecosystem_path(owner), "#{pluralize(group[:ids].size, "package")} · #{owner.split('/').first}"] } %>

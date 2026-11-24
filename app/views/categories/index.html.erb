@@ -1,34 +1,26 @@
 <% content_for :page_title, "Topics" %>
 <%= render "layouts/show_navbar" %>
 
-<main class="min-h-screen bg-gray-50 px-4 py-10 sm:px-6 lg:px-8">
-  <div class="mx-auto max-w-7xl">
-    <h1 class="text-3xl font-semibold tracking-tight text-gray-950">Browse by topic</h1>
-    <% if @subjects.empty? %>
-      <p class="mt-4 text-gray-700">Topic assignments appear here when the catalog has label evidence.</p>
-    <% end %>
-    <% filters = package_navigation_params.except("topic", "depender", "dependee") %>
-    <div class="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-      <% @subjects.each do |subject, rows| %>
-        <section class="rounded-xl border border-gray-200 bg-white p-5">
-          <h2 class="text-lg font-semibold text-gray-950">
-            <%= link_to subject, cat_path(@links.fetch(subject), filters), class: "hover:text-indigo-700 hover:underline" %>
+<main class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:px-8" data-layout-grid>
+  <header class="catalog-panel space-y-3">
+    <h1 class="text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">Browse by topic</h1>
+  </header>
+  <% filters = package_navigation_params.except("topic", "depender", "dependee") %>
+  <% if @subjects.size == 1 %>
+    <%= link_to "All topics", categories_path(filters), class: "text-indigo-700 underline dark:text-indigo-300" %>
+  <% end %>
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <% @subjects.each do |subject, topics| %>
+      <section class="catalog-panel space-y-3" data-taxonomy-subject="<%= subject.parameterize %>">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+            <%= link_to subject, cat_path(subject.parameterize, filters), class: "hover:text-indigo-700 dark:hover:text-indigo-300 hover:underline" %>
           </h2>
-          <ul class="mt-3 divide-y divide-list-divider">
-            <% rows.each do |row| %>
-              <% topic = @links[row.fetch("topic")] %>
-              <% if topic %>
-                <li>
-                  <%= link_to cat_path(topic, filters), class: "flex items-baseline justify-between gap-3 py-2 text-sm text-indigo-700 hover:underline" do %>
-                    <%= topic.name %>
-                    <span class="tabular-nums text-gray-600"><%= number_with_delimiter(row.fetch("package_count")) %><span class="sr-only"> packages</span></span>
-                  <% end %>
-                </li>
-              <% end %>
-            <% end %>
-          </ul>
-        </section>
-      <% end %>
-    </div>
+          <span class="shrink-0 tabular-nums text-gray-600 dark:text-gray-300"><%= number_with_delimiter(@taxonomy_counts.fetch(subject, 0)) %><span class="sr-only"> packages</span></span>
+        </div>
+        <%= render "categories/topic_links", topics: topics, filters: filters,
+                   link_classes: "flex items-baseline gap-3 py-2 text-sm text-indigo-700 dark:text-indigo-300 hover:underline" %>
+      </section>
+    <% end %>
   </div>
 </main>

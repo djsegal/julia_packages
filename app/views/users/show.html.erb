@@ -14,47 +14,100 @@
 
     <main class="cs-index-main" x-data onscroll="loadNextPage()">
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 pb-12">
-  <div class="bg-white shadow overflow-hidden  sm:rounded-lg">
-    <div class="px-4 py-5 sm:px-6">
-      <div class="flex items-center gap-4">
-        <%= render "avatar", user: @user, namespace: @namespace_url, size: "h-16 w-16" %>
-        <div class="min-w-0">
-          <h1 class="break-words text-xl font-medium text-gray-900"><%= @user.display_name %></h1>
-          <p class="mt-1 text-sm text-gray-700">
-            <% year = @user.packages.minimum(:created)&.year %>
-            <%= pluralize(@verified_package_count, "verified package") %><%= " · first repository in #{year}" if year && !@user.unattributed? %>
-          </p>
-          <%= link_to "Forge namespace", @namespace_url, class: "mt-1 inline-block text-sm text-indigo-700 underline" if @namespace_url %>
-        </div>
-      </div>
-      <% if (activity = @publisher_activity) %>
-        <section aria-labelledby="publisher-activity" class="mt-4 border-t border-panel-boundary pt-3 text-sm text-gray-700">
-          <h2 id="publisher-activity" class="font-semibold text-gray-900">Repository activity</h2>
-          <p class="mt-1">
-            <%= l(activity[:start], format: :long) %> through <%= l(activity[:finish] - 1, format: :long) %> UTC.
-            Observed <%= activity[:known] %> of <%= activity[:eligible] %> eligible repositories in this namespace.
-          </p>
-          <% if activity[:known].positive? %>
-            <p><%= pluralize(activity[:commits], "commit") %> in observed repository heads.</p>
-          <% else %>
-            <p>Commit count unknown.</p>
-          <% end %>
-          <% if activity[:checked] < activity[:eligible] %>
-            <p>Checked receipts for <%= activity[:checked] %> repositories.</p>
-          <% end %>
+      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
+        <section class="catalog-panel space-y-4">
+            <div class="flex items-center gap-4">
+              <%= render "avatar", user: @user, namespace: @namespace_url, size: "h-16 w-16" %>
+              <div class="min-w-0">
+                <h1 class="break-words text-xl font-medium text-gray-900"><%= @user.display_name %></h1>
+                <p class="mt-1 text-sm text-gray-700">
+                  <% year = @user.packages.minimum(:created)&.year %>
+                  <%= pluralize(@verified_package_count, "verified package") %><%= " · first repository in #{year}" if year && !@user.unattributed? %>
+                </p>
+                <%= link_to "Forge namespace", @namespace_url, class: "mt-1 inline-block text-sm text-indigo-700 underline" if @namespace_url %>
+              </div>
+            </div>
+            <% if (activity = @publisher_activity) %>
+              <section aria-labelledby="publisher-activity" class="mt-4 border-t border-panel-boundary pt-3 text-sm text-gray-700">
+                <h2 id="publisher-activity" class="font-semibold text-gray-900">Repository activity</h2>
+                <p class="mt-1">
+                  <%= l(activity[:start], format: :long) %> through <%= l(activity[:finish] - 1, format: :long) %> UTC.
+                  Observed <%= activity[:known] %> of <%= activity[:eligible] %> eligible repositories in this namespace.
+                </p>
+                <% if activity[:known].positive? %>
+                  <p><%= pluralize(activity[:commits], "commit") %> in observed repository heads.</p>
+                <% else %>
+                  <p>Commit count unknown.</p>
+                <% end %>
+                <% if activity[:checked] < activity[:eligible] %>
+                  <p>Checked receipts for <%= activity[:checked] %> repositories.</p>
+                <% end %>
+              </section>
+            <% end %>
+            <% if @publisher_history.present? %>
+              <section aria-labelledby="publisher-history" class="mt-4 border-t border-panel-boundary pt-3 text-sm text-gray-700">
+                <h2 id="publisher-history" class="font-semibold text-gray-900">Publisher history and declared release authors</h2>
+                <% @publisher_history.each do |entry| %>
+                  <% package = entry.fetch(:package) %>
+                  <details class="mt-2">
+                    <summary class="cursor-pointer font-medium"><%= package.name %></summary>
+                    <ul class="mt-1 space-y-1">
+                      <% entry.fetch(:moves).each do |move| %>
+                        <li class="break-words">
+                          <%= link_to (move["repository_id"] ? "Forge-verified repository transfer" : "Documented repository move"),
+                              move.fetch("source"), class: "text-indigo-700 underline" %>
+                          from <%= move.fetch("previous_repository") %> to <%= move.fetch("repository") %>.
+                          <% observed = move["observed_at"] || move.dig("destination_project", "observed_at") %>
+                          <%= "Observed #{observed.first(10)}." if observed %>
+                          <% if move["repository_id"] %>
+                            <%= link_to "Release #{move['version']}", package_release_path(uuid: package.uuid, registry: move["registry"],
+                                version: move["version"], tree: move["tree"]), class: "text-indigo-700 underline" %>
+                          <% end %>
+                        </li>
+                      <% end %>
+                      <% entry.fetch(:releases).each do |release| %>
+                        <li>
+                          <%= link_to "Release #{release['version']}", package_release_path(uuid: package.uuid, registry: release["registry"],
+                              version: release["version"], tree: release["tree"]), class: "text-indigo-700 underline" %>
+                          lists <%= release.fetch("authors").join(", ") %> in <code><%= release.fetch("path") %></code>.
+                        </li>
+                      <% end %>
+                    </ul>
+                  </details>
+                <% end %>
+              </section>
+            <% end %>
+            <% if @author_history.present? %>
+              <section aria-labelledby="author-history" class="mt-4 border-t border-panel-boundary pt-3 text-sm text-gray-700">
+                <h2 id="author-history" class="font-semibold text-gray-900">Reviewed authors across projects</h2>
+                <% @author_history.each do |account_id, releases| %>
+                  <% author = releases.first.first %>
+                  <h3 class="mt-2 font-medium">
+                    <%= link_to author.fetch("name"), "https://api.github.com/user/#{account_id}", class: "text-indigo-700 underline" %>
+                  </h3>
+                  <p><%= link_to "Identity evidence", author.fetch("identity_source"), class: "text-indigo-700 underline" %></p>
+                  <ul class="mt-1 space-y-1">
+                    <% releases.sort_by { |release, package| [release.fetch("observed_at"), package.name] }.each do |release, package| %>
+                      <li>
+                        <%= link_to "#{package.name} #{release['version']}", package_release_path(uuid: package.uuid,
+                            registry: release["registry"], version: release["version"], tree: release["tree"]),
+                            class: "text-indigo-700 underline" %>
+                        · declared in <code><%= release.fetch("path") %></code>, observed <%= release.fetch("observed_at").first(10) %>.
+                      </li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </section>
+            <% end %>
         </section>
-      <% end %>
-    </div>
-  </div>
-</div>
 
-      <%= render partial: 'layouts/index_tabs', locals: { cur_path: :usr_path, cur_id: @user.slug } %>
+        <%= render partial: 'layouts/index_tabs', locals: { cur_path: :usr_path, cur_id: @user.slug } %>
 
-      <%= render partial: 'layouts/index_list', locals: { package_header: ("Namespace" unless @user.unattributed?) } %>
+        <%= render partial: 'layouts/index_list', locals: { package_header: ("Namespace" unless @user.unattributed?) } %>
 
-      <div id="div_next_link">
-        <%= render partial: 'layouts/next_link' %>
+        <div id="div_next_link">
+          <%= render partial: 'layouts/next_link' %>
+        </div>
       </div>
 
     </main>

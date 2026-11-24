@@ -1,0 +1,11 @@
+<p class="text-sm text-gray-700 dark:text-gray-300">
+  Successful user requests are responses with HTTP status 200 or 302 from the Julia package-server request logs.
+  Direct dependencies come from the catalog's shallow dependency graph.
+</p>
+<nav aria-label="Discovery data sources" class="flex flex-wrap gap-x-3">
+  <%= render "explore/link", label: "Request logs", path: "https://julialang-logs.s3.amazonaws.com/public_outputs/current/package_requests_by_date.csv.gz" %>
+  <%= render "explore/link", label: "Catalog coverage", path: coverage_path %>
+  <% if (id = @snapshot[:catalog_revision]) %>
+    <%= render "explore/link", label: "Catalog snapshot", path: "/api/v1/snapshots/#{id}" %>
+  <% end %>
+</nav>

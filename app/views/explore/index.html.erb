@@ -1,0 +1,28 @@
+<% content_for :page_title, "Explore Julia packages" %>
+<main class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-8">
+  <header>
+    <%= render "nav" %>
+    <h1 class="text-3xl font-semibold">Explore Julia packages</h1>
+  </header>
+  <section aria-labelledby="explore-subjects">
+    <h2 id="explore-subjects" class="text-xl font-semibold">Subjects</h2>
+    <%= render "tiles", rows: @subjects.map { |row| [row[:name], explore_topic_path(row[:slug]), pluralize(row[:count], "reviewed package")] } %>
+  </section>
+  <div class="grid gap-4 lg:grid-cols-3">
+    <%= render "signals", title: "Rising packages", rows: @rising, packages: @packages,
+      description: "Growth between two complete seven-day windows, with at least 100 requests in the previous window." %>
+    <%= render "signals", title: "New and notable", rows: @notable, packages: @packages,
+      description: "First observed in the last 60 days, with at least 10 requests in the displayed window.",
+      date_label: "Registration first observed" %>
+    <%= render "signals", title: "Recently updated favorites", rows: @favorites, packages: @packages,
+      description: "Repository pushes in the last 30 days for packages with at least 100 requests in the displayed window.",
+      date_label: "Repository push" %>
+  </div>
+  <section aria-labelledby="explore-ecosystems">
+    <h2 id="explore-ecosystems" class="text-xl font-semibold">Ecosystems</h2>
+    <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">Repository owners with at least five catalog packages.</p>
+    <%= render "ecosystems", owners: @owners %>
+    <%= render "link", label: "Browse repository owners", path: explore_ecosystems_path %>
+  </section>
+  <%= render "provenance" %>
+</main>

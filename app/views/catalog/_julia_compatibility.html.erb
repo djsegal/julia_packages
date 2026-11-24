@@ -6,7 +6,7 @@
 <% end %>
 <% checks.each do |check| %>
   <p class="break-words text-sm">
-    <%= link_to "#{check.dig(:registry, 'name')} #{check[:release]}", check[:url], class: "text-indigo-700 underline" %>
+    <%= link_to "#{check.dig(:registry, 'name')} #{check[:release]}", check[:url], class: "text-indigo-700 dark:text-indigo-300 underline" %>
     · <%= { "declared_match" => "Declares support for Julia #{check[:julia_version]}",
             "declared_mismatch" => "Excludes Julia #{check[:julia_version]}",
             "conflicting" => "Conflicting Julia declarations", "unparsed" => "Unparsed Julia declaration",

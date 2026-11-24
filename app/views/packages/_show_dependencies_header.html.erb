@@ -1,8 +1,8 @@
-<div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-4 sm:px-6">
-  <h3 id="<%= heading_id %>" class="text-lg font-medium text-gray-900"><%= label %></h3>
+<div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 dark:border-gray-800 px-4 py-4 sm:px-6">
+  <h3 id="<%= heading_id %>" class="text-lg font-medium text-gray-900 dark:text-gray-100"><%= label %></h3>
   <% if has_transitive %>
-    <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-gray-700">
-      <input type="checkbox" class="transitive-toggle size-4 accent-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+    <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+      <input type="checkbox" class="transitive-toggle size-4 accent-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300"
              aria-controls="<%= list_id %>">
       Include transitive packages
     </label>

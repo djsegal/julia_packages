@@ -1,0 +1,10 @@
+<dialog id="<%= id %>" aria-labelledby="<%= id %>-title" aria-describedby="<%= id %>-description"
+  role="<%= variant == :alert ? "alertdialog" : "dialog" %>"
+  class="m-auto w-full max-w-sm rounded-2xl bg-white p-8 text-gray-950 shadow-lg ring-1 ring-gray-950/10 backdrop:bg-gray-950/25 sm:p-6 dark:bg-gray-900 dark:text-white dark:ring-white/10 dark:backdrop:bg-gray-950/50">
+  <h2 id="<%= id %>-title" class="text-center text-base/6 font-semibold text-balance sm:text-left sm:text-sm/6"><%= title %></h2>
+  <p id="<%= id %>-description" class="mt-2 text-center text-sm/6 text-pretty text-gray-500 sm:text-left dark:text-gray-400"><%= description %></p>
+  <div class="mt-6 flex flex-col-reverse justify-end gap-3 sm:mt-4 sm:flex-row">
+    <%= ui_button "Close", variant: :outline, command: "close", commandfor: id, autofocus: true %>
+    <%= capture(&actions) if actions %>
+  </div>
+</dialog>

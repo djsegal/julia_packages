@@ -1,0 +1,171 @@
+{
+  "revision": "8037492edf5a11aed8bbc2392879589a57d8c974",
+  "previous_revision": "e05d184058885cbe56a2941d9445cd46e8638994",
+  "listener": "90316",
+  "catalog": "900588dbc890d27d4f80a7b6943dc170d2e1da5902d1bbdf21540f242757b881",
+  "registry_generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+  "migration": "20261213002800",
+  "lock_wait_seconds": 53.277,
+  "lock_deferrals": {
+    "build-census/census.lock": 99
+  },
+  "restart_to_readiness_seconds": 3.521,
+  "first_search_after_restart_seconds": 0.2367,
+  "first_search_after_warmup_seconds": 0.1158,
+  "queries": [
+    {
+      "query": "plot",
+      "page_seconds": 0.2367,
+      "preview_seconds": 0.0533
+    },
+    {
+      "query": "CSV",
+      "page_seconds": 0.0577,
+      "preview_seconds": 0.021
+    },
+    {
+      "query": "DataFrames",
+      "page_seconds": 0.0439,
+      "preview_seconds": 0.011
+    },
+    {
+      "query": "Plots",
+      "page_seconds": 0.0475,
+      "preview_seconds": 0.0127
+    },
+    {
+      "query": "LinearAlgebra",
+      "page_seconds": 0.0727,
+      "preview_seconds": 0.0107
+    },
+    {
+      "query": "example.jl",
+      "page_seconds": 0.0505,
+      "preview_seconds": 0.0139
+    },
+    {
+      "query": "DIFFERENTIALEQUATIONS.JL",
+      "page_seconds": 0.0409,
+      "preview_seconds": 0.0108
+    },
+    {
+      "query": "HTTP",
+      "page_seconds": 0.035,
+      "preview_seconds": 0.0115
+    },
+    {
+      "query": "ForwardDiff",
+      "page_seconds": 0.0354,
+      "preview_seconds": 0.0095
+    },
+    {
+      "query": "DataFra",
+      "page_seconds": 0.071,
+      "preview_seconds": 0.031
+    },
+    {
+      "query": "Differentia",
+      "page_seconds": 0.0787,
+      "preview_seconds": 0.0426
+    },
+    {
+      "query": "StaticArr",
+      "page_seconds": 0.0832,
+      "preview_seconds": 0.024
+    },
+    {
+      "query": "Optimiza",
+      "page_seconds": 0.094,
+      "preview_seconds": 0.0404
+    },
+    {
+      "query": "JuM",
+      "page_seconds": 0.0922,
+      "preview_seconds": 0.0289
+    },
+    {
+      "query": "Mak",
+      "page_seconds": 0.0798,
+      "preview_seconds": 0.0316
+    },
+    {
+      "query": "DataFrmaes",
+      "page_seconds": 0.0505,
+      "preview_seconds": 0.0205
+    },
+    {
+      "query": "Pltos",
+      "page_seconds": 0.0533,
+      "preview_seconds": 0.0354
+    },
+    {
+      "query": "Exampl",
+      "page_seconds": 0.1825,
+      "preview_seconds": 0.0519
+    },
+    {
+      "query": "DifferentalEquations",
+      "page_seconds": 0.054,
+      "preview_seconds": 0.0215
+    },
+    {
+      "query": "ForwadDiff",
+      "page_seconds": 0.0484,
+      "preview_seconds": 0.0194
+    },
+    {
+      "query": "StatcArrays",
+      "page_seconds": 0.0571,
+      "preview_seconds": 0.0254
+    },
+    {
+      "query": "differential equations",
+      "page_seconds": 0.1789,
+      "preview_seconds": 0.0326
+    },
+    {
+      "query": "linear algebra",
+      "page_seconds": 0.1381,
+      "preview_seconds": 0.0289
+    },
+    {
+      "query": "machine learning",
+      "page_seconds": 0.2766,
+      "preview_seconds": 0.1175
+    },
+    {
+      "query": "optimization",
+      "page_seconds": 0.0386,
+      "preview_seconds": 0.0083
+    },
+    {
+      "query": "sparse matrices",
+      "page_seconds": 0.1124,
+      "preview_seconds": 0.0121
+    },
+    {
+      "query": "automatic differentiation",
+      "page_seconds": 0.2115,
+      "preview_seconds": 0.0229
+    },
+    {
+      "query": "neural networks",
+      "page_seconds": 0.0843,
+      "preview_seconds": 0.0226
+    },
+    {
+      "query": "geospatial data",
+      "page_seconds": 0.0571,
+      "preview_seconds": 0.0126
+    },
+    {
+      "query": "time series",
+      "page_seconds": 0.0817,
+      "preview_seconds": 0.0238
+    }
+  ],
+  "browser_smoke": {
+    "path": "maintenance/owner-after-1377zzzn-brief/actual-search-browser-8037492edf5a.json",
+    "sha256": "4d2cbde2da18cdd86e9ad12969042d09829baa3f6df65ef7d133f4e4421614b5"
+  }
+}

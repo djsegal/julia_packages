@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_002800) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_183000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -98,6 +98,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_002800) do
     t.text "excerpt", null: false
     t.jsonb "locator", null: false
     t.index "lower((symbol)::text)", name: "index_evidence_passages_on_symbol"
+    t.index "lower(excerpt) gin_trgm_ops", name: "index_evidence_passages_on_punctuated_excerpt", where: "((strpos(excerpt, '@'::text) > 0) OR (strpos(excerpt, '!'::text) > 0))", using: :gin
+    t.index "package_uuid, ((locator ->> 'commit'::text)), ((locator ->> 'readme_blob'::text))", name: "index_evidence_passages_on_publisher_readme_coordinates", where: "(((locator ->> 'source_scope'::text) = 'verified_publisher_commit'::text) AND ((locator ->> 'review_scope'::text) = 'package_readme'::text))"
     t.index "to_tsvector('english'::regconfig, excerpt)", name: "index_evidence_passages_on_excerpt", using: :gin
     t.index ["package_uuid", "tree"], name: "index_evidence_passages_on_package_uuid_and_tree"
   end
@@ -161,6 +163,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_002800) do
     t.index ["user_id"], name: "index_packages_on_user_id"
     t.index ["uuid"], name: "index_packages_on_stdlib_uuid", where: "((uuid IS NOT NULL) AND ((catalog_metadata -> 'stdlib'::text) IS NOT NULL))"
     t.index ["uuid"], name: "index_packages_on_uuid", unique: true
+    t.index ["uuid"], name: "index_packages_with_release_identity_conflicts", where: "((catalog_metadata ? 'release_identity_conflicts'::text) OR ((catalog_metadata #> '{readme_source_conflict,release_project_conflict}'::text[]) IS NOT NULL))"
     t.check_constraint "canonical_package_id IS NULL OR uuid IS NULL AND canonical_package_id <> id", name: "legacy_package_alias"
   end
 

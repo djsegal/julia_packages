@@ -6,13 +6,13 @@
   "30-day Pkg server requests" => (number_with_delimiter(downloads["successful_user_requests"]) if downloads)
 }.compact %>
 <% if facts.present? %>
-  <dl aria-label="Repository and request activity" class="mt-4 grid grid-cols-2 gap-3 rounded-lg border border-panel-boundary bg-gray-50 px-3 py-2 text-sm sm:grid-cols-4 sm:px-4" data-package-facts>
+  <dl aria-label="Repository and request activity" class="mt-5 grid grid-cols-2 gap-4 rounded-lg bg-gray-50 px-4 py-3 text-sm sm:grid-cols-4 dark:bg-gray-800" data-package-facts>
     <% facts.each do |label, value| %>
       <div>
-        <dt class="text-xs text-gray-600"><%= label %></dt>
-        <dd class="font-semibold text-gray-900"><%= value %></dd>
+        <dt class="min-h-[2lh] text-xs sm:min-h-0 text-gray-600 dark:text-gray-300"><%= label %></dt>
+        <dd class="font-semibold tabular-nums text-gray-900 dark:text-gray-100"><%= value %></dd>
         <% if label == "30-day Pkg server requests" %>
-          <dd class="text-xs text-gray-600">Through <%= downloads["end"] %></dd>
+          <dd class="text-xs text-gray-600 dark:text-gray-300">Through <%= downloads["end"] %></dd>
         <% end %>
       </div>
     <% end %>
@@ -22,23 +22,23 @@
 <% if (counts = downloads&.fetch("daily_counts", nil)) %>
   <% start = Date.iso8601(downloads.fetch("start")) %>
   <% maximum = [counts.compact.max, 1].compact.max %>
-  <section class="mt-4 rounded-lg border border-panel-boundary px-3 py-3 text-sm text-gray-700 sm:px-4" aria-labelledby="daily-requests-heading">
-    <h2 id="daily-requests-heading" class="font-semibold text-gray-900">Daily Pkg server requests</h2>
+  <section class="mt-4 rounded-lg border border-panel-boundary px-4 py-3 text-sm text-gray-700 dark:text-gray-300 sm:px-4" aria-labelledby="daily-requests-heading">
+    <h2 id="daily-requests-heading" class="font-semibold tabular-nums text-gray-900 dark:text-gray-100">Daily Pkg server requests</h2>
     <p class="mt-1 text-xs"><time><%= start %></time> to <time><%= downloads.fetch("end") %></time> · <%= counts.compact.size %> of <%= counts.size %> days observed</p>
-    <div aria-hidden="true" class="mt-2 flex h-10 max-w-md items-end gap-px border-b border-panel-boundary sm:gap-0.5">
+    <div aria-hidden="true" class="mt-3 flex h-12 items-end gap-px border-b border-panel-boundary sm:gap-0.5">
       <% counts.each do |count| %>
         <% if count.nil? %>
-          <span class="h-1 flex-1 border-b border-dashed border-current text-gray-500"></span>
+          <span class="h-1 flex-1 border-b border-dashed border-current text-gray-500 dark:text-gray-400"></span>
         <% elsif count.zero? %>
-          <span class="flex flex-1 justify-center"><span class="mb-px size-1 rounded-full bg-indigo-700"></span></span>
+          <span class="flex flex-1 justify-center"><span class="mb-px size-1 rounded-full bg-indigo-700 dark:bg-indigo-400"></span></span>
         <% else %>
-          <span class="min-h-0.5 flex-1 rounded-t-sm bg-indigo-700" style="height: <%= 100.0 * count / maximum %>%"></span>
+          <span class="min-h-0.5 flex-1 rounded-t-sm bg-indigo-700 dark:bg-indigo-400" style="height: <%= 100.0 * count / maximum %>%"></span>
         <% end %>
       <% end %>
     </div>
     <p class="mt-2 text-xs">Relative to this package’s busiest day. Dots mark observed zero. Dashes mark no observation.</p>
     <details class="mt-2">
-      <summary class="cursor-pointer">Daily request counts</summary>
+      <summary class="catalog-disclosure cursor-pointer">Daily request counts</summary>
       <table class="mt-2 w-full max-w-md text-left">
         <caption class="sr-only">Daily successful user requests</caption>
         <thead class="border-b border-panel-boundary"><tr><th scope="col" class="py-1">Date</th><th scope="col" class="py-1 text-right">Requests</th></tr></thead>
@@ -57,8 +57,8 @@
 <% end %>
 
 <% if (trend = downloads&.fetch("trend", nil)) %>
-  <details class="mt-2 text-sm text-gray-700">
-    <summary class="cursor-pointer">14-day Pkg server request windows</summary>
+  <details class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+    <summary class="catalog-disclosure cursor-pointer">14-day Pkg server request windows</summary>
     <table class="mt-2 w-full max-w-md text-left">
       <caption class="sr-only">Successful user requests by date window</caption>
       <thead><tr><th scope="col">Date window</th><th scope="col" class="text-right">Requests</th></tr></thead>

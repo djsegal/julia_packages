@@ -1,0 +1,3899 @@
+{
+  "pins": {
+    "rails_main_and_live_preview": "2a02b2c90dad0174e8a2e6bac7cd40b8c55b70b5",
+    "julia_main": "d1cd617f2e77ffd4dcf133ef0d47ceb30d12e402",
+    "julia_initial_main": "eb3e063f8b20579e25db1998a8c573bd71ee9531",
+    "julia_live_census_merge": "1ec84a449a2d",
+    "catalog": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+    "catalog_observed_at": "2026-12-13T21:00:39.149943+00:00",
+    "registry_generation": "0870da4165dd9410b92c05b8e863f1fdff4ec634f95740f6a4ef6bd7c73bf5c6"
+  },
+  "http_gets": {
+    "coverage": {
+      "path": "/api/v1/coverage",
+      "status": 200,
+      "ms": 20.1,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "active_catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "observed_at": "2026-12-13T21:00:39.149943+00:00"
+      },
+      "collections": {}
+    },
+    "category_filter": {
+      "path": "/api/v1/search?search=Example.jl&topic=audit-nonexistent-topic&registration=registered",
+      "status": 200,
+      "ms": 55.3,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 0
+      }
+    },
+    "changes": {
+      "path": "/changes.atom",
+      "status": 200,
+      "ms": 22.1,
+      "Content-Type": "application/atom+xml; charset=utf-8",
+      "entries": 40
+    },
+    "checksum": {
+      "path": "/api/v1/catalog.sha256",
+      "status": 200,
+      "ms": 3.6,
+      "Content-Type": "text/plain; charset=utf-8",
+      "checks": {}
+    },
+    "compare": {
+      "path": "/api/v1/compare?left=OrdinaryDiffEq&right=Sundials&task=stiff+differential+equations",
+      "status": 200,
+      "ms": 203.3,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 2
+      }
+    },
+    "compare_html": {
+      "path": "/compare?left=Example&right=CSV",
+      "status": 200,
+      "ms": 135.2,
+      "Content-Type": "text/html; charset=utf-8",
+      "checks": {
+        "/api/v1/search": true,
+        "/coverage": true
+      }
+    },
+    "coverage_html": {
+      "path": "/coverage",
+      "status": 200,
+      "ms": 1583.7,
+      "Content-Type": "text/html; charset=utf-8",
+      "checks": {
+        "/api/v1/search": true,
+        "/api/v1/coverage": true,
+        "/coverage": true
+      }
+    },
+    "csv": {
+      "path": "/api/v1/packages/336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+      "status": 200,
+      "ms": 18.2,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+        "name": "CSV",
+        "subdir": null,
+        "latest_version": "1.3.0",
+        "build_source_scope": "pending"
+      },
+      "collections": {}
+    },
+    "deletion_manifest": {
+      "path": "/api/v1/snapshots/42ef965b01bb0a82581e3a462b2ceeae58cd31805a44b6918622198a9310c030?view=compact",
+      "status": 200,
+      "ms": 11.0,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "observed_at": "2026-12-12T15:43:52.376283+00:00"
+      },
+      "collections": {}
+    },
+    "evidence_fields": {
+      "path": "/api/v1/evidence?search=ForwardDiff.jacobian",
+      "status": 200,
+      "ms": 80.0,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "version": null
+      },
+      "collections": {
+        "passages": 20
+      }
+    },
+    "evidence_permalink": {
+      "path": "/evidence/4b38ef21c62915c4efcc9ff08419d24c553d8d244cd46dc2e5f9eaed879b0662",
+      "status": 200,
+      "ms": 25.5,
+      "Content-Type": "text/html; charset=utf-8",
+      "checks": {
+        "/api/v1/search": true,
+        "/coverage": true
+      }
+    },
+    "example_package": {
+      "path": "/api/v1/packages/7876af07-990d-54b4-ab0e-23690620f79a",
+      "status": 200,
+      "ms": 6.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "name": "Example",
+        "subdir": null,
+        "latest_version": "0.5.5",
+        "build_source_scope": "version_only"
+      },
+      "collections": {},
+      "sample": {
+        "documentation": "https://julialang.github.io/Example.jl/stable/",
+        "install": "Pkg.add(name=\"Example\", uuid=\"7876af07-990d-54b4-ab0e-23690620f79a\")",
+        "build": {
+          "cache_mode": "shared_depot",
+          "install": true,
+          "install_seconds": 0.895177292,
+          "julia": "1.13.5",
+          "load": true,
+          "load_seconds": 0.196498583,
+          "name": "Example",
+          "platform": "arm64-apple-darwin27.2.0",
+          "precompile": true,
+          "precompile_seconds": 0.209496167,
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "version": "0.5.5",
+          "observed_at": "2026-12-10T15:58:47Z"
+        },
+        "source_install_recipe": null
+      }
+    },
+    "historical_diff": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?compare_version=0.5.4&tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf&compare_tree=0000000000000000000000000000000000000000",
+      "status": 404,
+      "ms": 6.1,
+      "Content-Type": "application/json"
+    },
+    "historical_valid": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?compare_version=0.5.4&tree=e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf&compare_tree=11820aa9c229fd3833d4bd69e5e75ef4e7273bf1",
+      "status": 200,
+      "ms": 82.1,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "subdir": null,
+        "build_source_scope": "version_only"
+      },
+      "collections": {
+        "examples": 0
+      }
+    },
+    "http_mcp": {
+      "path": "/mcp",
+      "status": 404,
+      "ms": 18.8,
+      "Content-Type": "text/html; charset=UTF-8"
+    },
+    "identity": {
+      "path": "/api/v1/search?search=Example.jl",
+      "status": 200,
+      "ms": 52.8,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 19
+      }
+    },
+    "list": {
+      "path": "/api/v1/packages.json",
+      "status": 200,
+      "ms": 111.0,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 100
+      }
+    },
+    "missing_docs_pkg": {
+      "path": "/api/v1/packages/0ae4d431-9932-4135-a8f1-51ee5e017775",
+      "status": 200,
+      "ms": 26.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "0ae4d431-9932-4135-a8f1-51ee5e017775",
+        "name": "OutMacro",
+        "subdir": null,
+        "latest_version": "0.1.0",
+        "build_source_scope": "pending"
+      },
+      "collections": {},
+      "sample": {
+        "documentation": null,
+        "install": "Pkg.add(name=\"OutMacro\", uuid=\"0ae4d431-9932-4135-a8f1-51ee5e017775\")",
+        "build": null,
+        "source_install_recipe": null
+      }
+    },
+    "non_general_pkg": {
+      "path": "/api/v1/packages/75509e46-8d8c-4f7e-9072-0d95c5edd9e4",
+      "status": 200,
+      "ms": 44.1,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "75509e46-8d8c-4f7e-9072-0d95c5edd9e4",
+        "name": "VoronoiSpheres",
+        "subdir": null,
+        "latest_version": "0.1.10",
+        "build_source_scope": "pending"
+      },
+      "collections": {},
+      "sample": {
+        "documentation": null,
+        "install": null,
+        "build": null,
+        "source_install_recipe": null
+      }
+    },
+    "observations": {
+      "path": "/observations.json",
+      "status": 200,
+      "ms": 9.9,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "observations": 100
+      }
+    },
+    "pending": {
+      "path": "/api/v1/packages.json?build=pending",
+      "status": 200,
+      "ms": 3301.9,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 100
+      }
+    },
+    "png": {
+      "path": "/api/v1/search?search=decode+a+PNG+into+a+pixel+array",
+      "status": 200,
+      "ms": 54.5,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 5
+      }
+    },
+    "preview": {
+      "path": "/api/v1/search/preview?search=Example",
+      "status": 200,
+      "ms": 17.8,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {},
+      "collections": {
+        "packages": 8
+      }
+    },
+    "regressions": {
+      "path": "/observations.atom?kind=runtime_regression",
+      "status": 200,
+      "ms": 5.1,
+      "Content-Type": "application/atom+xml; charset=utf-8",
+      "entries": 0
+    },
+    "release": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "status": 200,
+      "ms": 8.9,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "subdir": null,
+        "build_source_scope": "version_only"
+      },
+      "collections": {
+        "examples": 0
+      }
+    },
+    "release_detail": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "status": 200,
+      "ms": 18.7,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "subdir": null,
+        "build_source_scope": "version_only"
+      },
+      "collections": {
+        "examples": 0
+      }
+    },
+    "release_diff": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?compare_version=0.5.4",
+      "status": 200,
+      "ms": 14.9,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "subdir": null,
+        "build_source_scope": "version_only"
+      },
+      "collections": {
+        "examples": 0
+      }
+    },
+    "release_html": {
+      "path": "/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5",
+      "status": 200,
+      "ms": 26.5,
+      "Content-Type": "text/html; charset=utf-8",
+      "checks": {
+        "/api/v1/search": true,
+        "/coverage": true
+      }
+    },
+    "release_match_Graphs": {
+      "path": "/api/v1/packages/86223c79-3864-5bf0-83f7-82e725a168b6",
+      "status": 200,
+      "ms": 32.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "86223c79-3864-5bf0-83f7-82e725a168b6",
+        "name": "Graphs",
+        "subdir": null,
+        "latest_version": "1.15.0",
+        "build_source_scope": "pending"
+      },
+      "collections": {}
+    },
+    "release_match_MbedTLS": {
+      "path": "/api/v1/packages/739be429-bea8-5141-9913-cc70e7f3736d",
+      "status": 200,
+      "ms": 19.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "739be429-bea8-5141-9913-cc70e7f3736d",
+        "name": "MbedTLS",
+        "subdir": null,
+        "latest_version": "1.2.0",
+        "build_source_scope": "pending"
+      },
+      "collections": {}
+    },
+    "release_match_NCDatasets": {
+      "path": "/api/v1/packages/85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+      "status": 200,
+      "ms": 19.3,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+        "name": "NCDatasets",
+        "subdir": null,
+        "latest_version": "0.14.16",
+        "build_source_scope": "pending"
+      },
+      "collections": {}
+    },
+    "release_match_TruncateSingularValues": {
+      "path": "/api/v1/packages/357bc9ad-624a-42cc-9d6f-9de79f1717da",
+      "status": 200,
+      "ms": 7.8,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "357bc9ad-624a-42cc-9d6f-9de79f1717da",
+        "name": "TruncateSingularValues",
+        "subdir": null,
+        "latest_version": null,
+        "build_source_scope": "pending"
+      },
+      "collections": {}
+    },
+    "runtime_feed": {
+      "path": "/observations.json?kind=runtime_observation",
+      "status": 200,
+      "ms": 2.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "observations": 25
+      }
+    },
+    "runtime_pkg": {
+      "path": "/api/v1/packages/410a4b4d-49e4-4fbc-ab6d-cb71b17b3775",
+      "status": 200,
+      "ms": 9.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "410a4b4d-49e4-4fbc-ab6d-cb71b17b3775",
+        "name": "Tricks",
+        "subdir": null,
+        "latest_version": "0.1.13",
+        "build_source_scope": "pending"
+      },
+      "collections": {}
+    },
+    "stiff": {
+      "path": "/api/v1/search?search=stiff+differential+equations",
+      "status": 200,
+      "ms": 928.0,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 20
+      }
+    },
+    "symbol": {
+      "path": "/api/v1/search?search=ForwardDiff.jacobian",
+      "status": 200,
+      "ms": 35.4,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 2
+      }
+    },
+    "tables_dependents": {
+      "path": "/api/v1/releases/bd369af6-aec1-5ad0-b16a-f7cc5008161c/23338594-aafe-5451-b93e-139f81909106/1.14.0/dependents",
+      "status": 200,
+      "ms": 325.0,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {}
+    },
+    "unreg_mono_pkg": {
+      "path": "/api/v1/packages/00050de8-5ab0-44ad-ad08-8f6b0ddc01dd",
+      "status": 200,
+      "ms": 13.9,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "00050de8-5ab0-44ad-ad08-8f6b0ddc01dd",
+        "name": "ReactiveKernelsBatchingExamples",
+        "subdir": "packages/ReactiveKernelsBatchingExamples",
+        "latest_version": null,
+        "build_source_scope": "pending"
+      },
+      "collections": {},
+      "sample": {
+        "documentation": null,
+        "install": "Pkg.add(Pkg.PackageSpec(name=\"ReactiveKernelsBatchingExamples\", uuid=\"00050de8-5ab0-44ad-ad08-8f6b0ddc01dd\", url=\"https://github.com/nsiccha/ReactiveKernels.jl\", rev=\"a484079a6ff69f401ab180131d49c302c7d9a5ec\", subdir=\"packages/ReactiveKernelsBatchingExamples\"))",
+        "build": null,
+        "source_install_recipe": {
+          "name": "ReactiveKernelsBatchingExamples",
+          "uuid": "00050de8-5ab0-44ad-ad08-8f6b0ddc01dd",
+          "url": "https://github.com/nsiccha/ReactiveKernels.jl",
+          "rev": "a484079a6ff69f401ab180131d49c302c7d9a5ec",
+          "subdir": "packages/ReactiveKernelsBatchingExamples",
+          "status": "verified_commit"
+        }
+      }
+    },
+    "unsupported": {
+      "path": "/api/v1/search?search=guarantee+lossless+throttling+for+imaginary+quadratures",
+      "status": 200,
+      "ms": 6.9,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 0
+      }
+    },
+    "uuid": {
+      "path": "/api/v1/search?search=7876af07-990d-54b4-ab0e-23690620f79a",
+      "status": 200,
+      "ms": 3.6,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 1
+      }
+    },
+    "yanks": {
+      "path": "/observations.atom?kind=registry_yank",
+      "status": 200,
+      "ms": 1.9,
+      "Content-Type": "application/atom+xml; charset=utf-8",
+      "entries": 0
+    },
+    "target_exact": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?julia_version=1.13.5&platform=arm64-apple-darwin27.2.0",
+      "status": 200,
+      "ms": 7.4,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "subdir": null,
+        "build_source_scope": "version_only"
+      },
+      "collections": {
+        "examples": 0
+      }
+    },
+    "target_mismatch": {
+      "path": "/api/v1/releases/7876af07-990d-54b4-ab0e-23690620f79a/23338594-aafe-5451-b93e-139f81909106/0.5.5?julia_version=1.0.0&platform=wrong-platform",
+      "status": 200,
+      "ms": 7.7,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "version": "0.5.5",
+        "source_tree": "e1f0e1a832ccd8e97d6d0348dec33ee139a5aeaf",
+        "subdir": null,
+        "build_source_scope": "version_only"
+      },
+      "collections": {
+        "examples": 0
+      }
+    },
+    "llms": {
+      "path": "/llms.txt",
+      "status": 200,
+      "ms": 4.8,
+      "Content-Type": "text/plain; charset=utf-8",
+      "checks": {
+        "/api/v1/catalog.jsonl.gz": true,
+        "/api/v1/search": true,
+        "/api/v1/coverage": true,
+        "/coverage": true
+      }
+    },
+    "sitemap": {
+      "path": "/sitemap.xml",
+      "status": 200,
+      "ms": 513.7,
+      "Content-Type": "application/xml; charset=utf-8",
+      "checks": {
+        "/coverage": true,
+        "<urlset": true
+      }
+    },
+    "opensearch": {
+      "path": "/opensearch.xml",
+      "status": 200,
+      "ms": 2.9,
+      "Content-Type": "application/opensearchdescription+xml; charset=utf-8",
+      "checks": {
+        "OpenSearch": true
+      }
+    },
+    "comparison_reviewed": {
+      "path": "/api/v1/compare?left=ForwardDiff&right=Zygote&task=automatic+differentiation",
+      "status": 200,
+      "ms": 119.3,
+      "Content-Type": "application/json; charset=utf-8",
+      "coordinates": {
+        "schema_version": 1,
+        "catalog_revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      },
+      "collections": {
+        "packages": 2
+      }
+    },
+    "bulk": {
+      "path": "/api/v1/snapshots/17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32/catalog.jsonl.gz",
+      "status": 200,
+      "ms": 89.7,
+      "X-Catalog-Revision": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+      "X-Catalog-Schema-Version": "1",
+      "Content-Type": "application/gzip",
+      "bytes": 54711501,
+      "sha256": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+      "unique_uuids": 44549,
+      "registration": {
+        "registered": 16793,
+        "unregistered": 27730,
+        "stdlib_only": 26
+      },
+      "label_keys": {
+        "labels": 43620
+      }
+    },
+    "delta": {
+      "path": "/api/v1/snapshots/17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32/delta.jsonl.gz",
+      "status": 200,
+      "ms": 87.9,
+      "Content-Type": "application/gzip",
+      "sha256": "3e5a3c8d9c5e440a78a34c75cbf40222163145c4ee767b1882d291af271f602e",
+      "operations": {
+        "changed": 15202,
+        "added": 6
+      }
+    },
+    "deleted_delta": {
+      "path": "/api/v1/snapshots/42ef965b01bb0a82581e3a462b2ceeae58cd31805a44b6918622198a9310c030/delta.jsonl.gz",
+      "status": 200,
+      "ms": 17.7,
+      "Content-Type": "application/gzip",
+      "sha256": "ba1451c5dd1a2fe0d20e5eb2eb867d6bacf9e8358662edbfaf0c9f92443e1ca8",
+      "operations": {
+        "changed": 39,
+        "added": 11,
+        "deleted": 1
+      }
+    }
+  },
+  "stock_frozen": {
+    "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+    "baseline": {
+      "queries": 40,
+      "identity_top_one": 0,
+      "identity_total": 10,
+      "task_top_five": 6,
+      "task_total": 14,
+      "zero_results": 6,
+      "median_ms": 2615.25
+    },
+    "summary": {
+      "queries": 40,
+      "identity_top_one": 10,
+      "identity_total": 10,
+      "task_top_five": 14,
+      "task_total": 14,
+      "zero_results": 0,
+      "median_ms": 497.27049999999997
+    },
+    "results": [
+      {
+        "intent": "identity",
+        "query": "Example",
+        "ms": 12717.341,
+        "targets": [
+          "example"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/example",
+          "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+          "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+          "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+          "/p/example-24737460-d699-470d-babd-176301b49870"
+        ],
+        "matches": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e83e49e0-9c73-11ea-0f72-7b2612c12766",
+            "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e7912160-ecff-48a0-884f-bb41edbba5ea",
+            "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "4b09cd0b-9172-4840-a79f-b48550c7f881",
+            "url": "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "5556c4b5-2cf8-4f84-b0e7-e12e93698712",
+            "url": "/p/example-24737460-d699-470d-babd-176301b49870",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "Example.jl",
+        "ms": 24.159,
+        "targets": [
+          "example"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/example",
+          "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+          "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+          "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+          "/p/example-24737460-d699-470d-babd-176301b49870"
+        ],
+        "matches": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e83e49e0-9c73-11ea-0f72-7b2612c12766",
+            "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e7912160-ecff-48a0-884f-bb41edbba5ea",
+            "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "4b09cd0b-9172-4840-a79f-b48550c7f881",
+            "url": "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "5556c4b5-2cf8-4f84-b0e7-e12e93698712",
+            "url": "/p/example-24737460-d699-470d-babd-176301b49870",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "Makie",
+        "ms": 72.169,
+        "targets": [
+          "makie"
+        ],
+        "target_uuids": [
+          "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+        ],
+        "first_five": [
+          "/p/makie"
+        ],
+        "matches": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "CSV",
+        "ms": 81.54,
+        "targets": [
+          "csv"
+        ],
+        "target_uuids": [
+          "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+        ],
+        "first_five": [
+          "/p/csv",
+          "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a"
+        ],
+        "matches": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "CSV",
+            "uuid": "b80cb336-d18a-4855-aad4-5acfc9b361a0",
+            "url": "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "DataFrames",
+        "ms": 24.979,
+        "targets": [
+          "dataframes"
+        ],
+        "target_uuids": [
+          "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        ],
+        "first_five": [
+          "/p/dataframes"
+        ],
+        "matches": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "Plots",
+        "ms": 35.43,
+        "targets": [
+          "plots"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/plots",
+          "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+          "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a"
+        ],
+        "matches": [
+          {
+            "name": "Plots",
+            "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+            "url": "/p/plots",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Plots",
+            "uuid": "90851b43-1319-4523-8ba0-be51ac244080",
+            "url": "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "plots",
+            "uuid": "4cf51e78-14cf-4c74-b016-0058f85bafb7",
+            "url": "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "OrdinaryDiffEq",
+        "ms": 60.628,
+        "targets": [
+          "ordinarydiffeq"
+        ],
+        "target_uuids": [
+          "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+        ],
+        "first_five": [
+          "/p/ordinarydiffeq"
+        ],
+        "matches": [
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "StatsBase",
+        "ms": 21.827,
+        "targets": [
+          "statsbase"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/statsbase"
+        ],
+        "matches": [
+          {
+            "name": "StatsBase",
+            "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+            "url": "/p/statsbase",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "CairoMakie",
+        "ms": 41.09,
+        "targets": [
+          "cairomakie"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/cairomakie"
+        ],
+        "matches": [
+          {
+            "name": "CairoMakie",
+            "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+            "url": "/p/cairomakie",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "ms": 18.512,
+        "targets": [
+          "example"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/example"
+        ],
+        "matches": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "match_reason": "UUID match"
+          }
+        ]
+      },
+      {
+        "intent": "typo",
+        "query": "Dataframse",
+        "ms": 243.862,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/dataframes",
+          "/p/dataframedbs"
+        ],
+        "matches": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "DataFrameDBs",
+            "uuid": "5cc002ec-8380-45e7-9294-52b8dd080882",
+            "url": "/p/dataframedbs",
+            "match_reason": "Similar name"
+          }
+        ]
+      },
+      {
+        "intent": "typo",
+        "query": "OrdinayDiffEq",
+        "ms": 85.169,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/ordinarydiffeq"
+        ],
+        "matches": [
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "match_reason": "Similar name"
+          }
+        ]
+      },
+      {
+        "intent": "typo",
+        "query": "Makiee",
+        "ms": 77.973,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/makie",
+          "/p/makieextra",
+          "/p/makieextras",
+          "/p/makierc",
+          "/p/makieapp"
+        ],
+        "matches": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "MakieExtra",
+            "uuid": "54e234d5-9986-40d8-815f-a5e42de435f6",
+            "url": "/p/makieextra",
+            "match_reason": "Name prefix"
+          },
+          {
+            "name": "MakieExtras",
+            "uuid": "298d008f-8aeb-4429-988e-255aefbbbef8",
+            "url": "/p/makieextras",
+            "match_reason": "Name prefix"
+          },
+          {
+            "name": "Makierc",
+            "uuid": "bb99d6b5-8312-4a68-a88b-7d9bf4c5e89f",
+            "url": "/p/makierc",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "MakieApp",
+            "uuid": "37d4a051-6180-4ae2-9c2f-4e37d2b7b260",
+            "url": "/p/makieapp",
+            "match_reason": "Similar name"
+          }
+        ]
+      },
+      {
+        "intent": "typo",
+        "query": "CairoMaki",
+        "ms": 1198.243,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/cairomakie",
+          "/p/cairomakie_demos",
+          "/p/modiaplot_cairomakie",
+          "/p/signaltablesinterface_cairomakie",
+          "/p/fancymakie"
+        ],
+        "matches": [
+          {
+            "name": "CairoMakie",
+            "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+            "url": "/p/cairomakie",
+            "match_reason": "Name prefix"
+          },
+          {
+            "name": "cairomakie_demos",
+            "uuid": "9796ea4b-f020-471f-aaf0-caebd971be60",
+            "url": "/p/cairomakie_demos",
+            "match_reason": "Name prefix"
+          },
+          {
+            "name": "ModiaPlot_CairoMakie",
+            "uuid": "9f8f4483-481e-4903-91bb-7ade42e914e0",
+            "url": "/p/modiaplot_cairomakie",
+            "match_reason": "Name match"
+          },
+          {
+            "name": "SignalTablesInterface_CairoMakie",
+            "uuid": "9a677d73-819a-4685-8db0-bdf9b06384c4",
+            "url": "/p/signaltablesinterface_cairomakie",
+            "match_reason": "Name match"
+          },
+          {
+            "name": "FancyMakie",
+            "uuid": "aa8846d6-bb89-4e5c-8db1-9add4ad434f9",
+            "url": "/p/fancymakie",
+            "match_reason": "Description match"
+          }
+        ]
+      },
+      {
+        "intent": "typo",
+        "query": "StatBase",
+        "ms": 84.355,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/statsbase",
+          "/p/stanbase"
+        ],
+        "matches": [
+          {
+            "name": "StatsBase",
+            "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+            "url": "/p/statsbase",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "StanBase",
+            "uuid": "d0ee94f6-a23d-54aa-bbe9-7f572d6da7f5",
+            "url": "/p/stanbase",
+            "match_reason": "Similar name"
+          }
+        ]
+      },
+      {
+        "intent": "typo",
+        "query": "Plotss",
+        "ms": 94.122,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/plots",
+          "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+          "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+          "/p/plotsvg",
+          "/p/plotslh"
+        ],
+        "matches": [
+          {
+            "name": "Plots",
+            "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+            "url": "/p/plots",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "Plots",
+            "uuid": "90851b43-1319-4523-8ba0-be51ac244080",
+            "url": "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "plots",
+            "uuid": "4cf51e78-14cf-4c74-b016-0058f85bafb7",
+            "url": "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "PlotSVG",
+            "uuid": "38244590-38c0-4f85-8105-e5c469effcd5",
+            "url": "/p/plotsvg",
+            "match_reason": "Similar name"
+          },
+          {
+            "name": "PlotsLH",
+            "uuid": "3b0e1a96-b255-4d83-a0e1-e023bc9c9868",
+            "url": "/p/plotslh",
+            "match_reason": "Similar name"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "stiff differential equations",
+        "ms": 3329.11,
+        "targets": [
+          "dassl",
+          "delaydiffeq",
+          "ordinarydiffeq",
+          "ordinarydiffeqbdf",
+          "ordinarydiffeqrosenbrock",
+          "sundials"
+        ],
+        "target_uuids": [
+          "e993076c-0cfd-5d6b-a1ac-36489fdf7917",
+          "bcd4f6db-9728-5f36-b5f7-82caef46ccdb",
+          "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+          "6ad6398a-0878-4a85-9266-38940aa047c8",
+          "43230ef6-c299-4910-a778-202eb28ce4ce",
+          "c3572dad-4567-51f8-b174-8c6c989267f4"
+        ],
+        "first_five": [
+          "/p/sundials",
+          "/p/parameterizedfunctions",
+          "/p/seetodee",
+          "/p/ordinarydiffeq",
+          "/p/hestia"
+        ],
+        "matches": [
+          {
+            "name": "Sundials",
+            "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+            "url": "/p/sundials",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "ParameterizedFunctions",
+            "uuid": "65888b18-ceab-5e60-b2b9-181511a3b968",
+            "url": "/p/parameterizedfunctions",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SeeToDee",
+            "uuid": "1c904df7-48cd-41e7-921b-d889ed9a470c",
+            "url": "/p/seetodee",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Hestia",
+            "uuid": "75036a29-a2ca-4eb4-a964-4c35e636f9a9",
+            "url": "/p/hestia",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "read csv missing values",
+        "ms": 1684.106,
+        "targets": [
+          "csv",
+          "csvfiles"
+        ],
+        "target_uuids": [
+          "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "5d742f6a-9f54-50ce-8119-2520741973ca"
+        ],
+        "first_five": [
+          "/p/csv",
+          "/p/fluorescencecorrelationfitting",
+          "/p/mice",
+          "/p/tidierfiles",
+          "/p/jumpconverter"
+        ],
+        "matches": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "FluorescenceCorrelationFitting",
+            "uuid": "4b8222f9-91d6-4fc3-8988-c3d342909eae",
+            "url": "/p/fluorescencecorrelationfitting",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Mice",
+            "uuid": "d4678d24-b338-4f96-a2c8-a66549d61c16",
+            "url": "/p/mice",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "TidierFiles",
+            "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+            "url": "/p/tidierfiles",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "JuMPConverter",
+            "uuid": "8688f9d9-1483-4eb8-83e1-9bdd47b3f0f9",
+            "url": "/p/jumpconverter",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "linear mixed models",
+        "ms": 774.674,
+        "targets": [
+          "metida",
+          "mixedmodels",
+          "mixedmodelsim"
+        ],
+        "target_uuids": [
+          "a1dec852-9fe5-11e9-361f-8d9fde67cfa2",
+          "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+          "d5ae56c5-23ca-4a1f-b505-9fc4796fc1fe"
+        ],
+        "first_five": [
+          "/p/flxqtl",
+          "/p/bulklmm",
+          "/p/mixedmodelsdatasets",
+          "/p/fastlmmlight",
+          "/p/mixedmodelssim"
+        ],
+        "matches": [
+          {
+            "name": "FlxQTL",
+            "uuid": "ede81e08-c6d8-4fe3-94c2-f928d9d678ed",
+            "url": "/p/flxqtl",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "BulkLMM",
+            "uuid": "b8d15608-0852-4141-ae38-222578e2ed7b",
+            "url": "/p/bulklmm",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "MixedModelsDatasets",
+            "uuid": "7e9fb7ac-9f67-43bf-b2c8-96ba0796cbb6",
+            "url": "/p/mixedmodelsdatasets",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "FaSTLMMlight",
+            "uuid": "26e330ee-2514-4fac-b42d-929ac0d6997d",
+            "url": "/p/fastlmmlight",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MixedModelsSim",
+            "uuid": "d5ae56c5-23ca-4a1f-b505-9fc4796fc1fe",
+            "url": "/p/mixedmodelssim",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "automatic differentiation",
+        "ms": 5083.678,
+        "targets": [
+          "differentiationinterface",
+          "diffractor",
+          "enzyme",
+          "finitediff",
+          "forwarddiff",
+          "reversediff",
+          "zygote"
+        ],
+        "target_uuids": [
+          "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+          "9f5e2b26-1114-432f-b630-d3fe2085c51c",
+          "7da242da-08ed-463a-9acd-ee780be4f1d9",
+          "6a86dc24-6348-571c-b903-95158fe2bd41",
+          "f6369f11-7733-5829-9624-2563aa707210",
+          "37e2e3b7-166d-5795-8a7a-e32c996b4267",
+          "e88e6eb3-aa80-5325-afca-941959d7151f"
+        ],
+        "first_five": [
+          "/p/forwarddiff",
+          "/p/characteristicinvfourier",
+          "/p/optimization",
+          "/p/integrals",
+          "/p/roots"
+        ],
+        "matches": [
+          {
+            "name": "ForwardDiff",
+            "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+            "url": "/p/forwarddiff",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "CharacteristicInvFourier",
+            "uuid": "a9d857e3-08c1-4480-86de-23e87aa49497",
+            "url": "/p/characteristicinvfourier",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Optimization",
+            "uuid": "7f7a1694-90dd-40f0-9382-eb1efda571ba",
+            "url": "/p/optimization",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Integrals",
+            "uuid": "de52edbc-65ea-441a-8357-d3a637375a31",
+            "url": "/p/integrals",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Roots",
+            "uuid": "f2b01f46-fcfa-551c-844a-d8ac1e96c665",
+            "url": "/p/roots",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "sparse linear solve",
+        "ms": 1230.725,
+        "targets": [
+          "iterativesolvers",
+          "klu",
+          "krylov",
+          "linearsolve",
+          "pardiso",
+          "sparsearrays"
+        ],
+        "target_uuids": [
+          "42fd0dbc-a981-5370-80f2-aaf504508153",
+          "ef3ab10e-7fda-4108-b977-705223b18434",
+          "ba0b0d4f-ebba-5204-a429-3ac8c609bfb7",
+          "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae",
+          "46dd5b70-b6fb-5a00-ae2d-e8fea33afaf2",
+          "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+        ],
+        "first_five": [
+          "/p/krylovsubspacemethods",
+          "/p/raytraceheattransfer",
+          "/p/linearsolve",
+          "/p/powernetworkmatrices-91548531-4764-4f43-bab7-f40e31473e94",
+          "/p/visualgeometrytoolkitestimation"
+        ],
+        "matches": [
+          {
+            "name": "KrylovSubspaceMethods",
+            "uuid": "9e8b6824-14be-4b37-8378-62f0e0ada108",
+            "url": "/p/krylovsubspacemethods",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "RayTraceHeatTransfer",
+            "uuid": "7cf1493d-886e-405c-b582-53b49fa147b6",
+            "url": "/p/raytraceheattransfer",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "LinearSolve",
+            "uuid": "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae",
+            "url": "/p/linearsolve",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PowerNetworkMatrices",
+            "uuid": "bed98974-b02a-5e2f-9fe0-a103f5c450dd",
+            "url": "/p/powernetworkmatrices-91548531-4764-4f43-bab7-f40e31473e94",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "VisualGeometryToolkitEstimation",
+            "uuid": "9a478df9-9a37-4dc7-9070-58617efe7573",
+            "url": "/p/visualgeometrytoolkitestimation",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "read netcdf",
+        "ms": 974.103,
+        "targets": [
+          "ncdatasets",
+          "netcdf"
+        ],
+        "target_uuids": [
+          "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+          "30363a11-5582-574a-97bb-aa9a979735b9"
+        ],
+        "first_five": [
+          "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+          "/p/seismicwavepc",
+          "/p/yaxarrays",
+          "/p/springsteel",
+          "/p/climaanalysis"
+        ],
+        "matches": [
+          {
+            "name": "NetCDF",
+            "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+            "url": "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SeismicWavePC",
+            "uuid": "2a62f5b1-65eb-4f43-9ac1-72d262d189d8",
+            "url": "/p/seismicwavepc",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "YAXArrays",
+            "uuid": "c21b50f5-aa40-41ea-b809-c0f5e47bfa5c",
+            "url": "/p/yaxarrays",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Springsteel",
+            "uuid": "66b52f22-0fad-4358-9559-2105d4560aaf",
+            "url": "/p/springsteel",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "ClimaAnalysis",
+            "uuid": "29b5916a-a76c-4e73-9657-3c8fd22e65e6",
+            "url": "/p/climaanalysis",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "fourier transform",
+        "ms": 2702.554,
+        "targets": [
+          "abstractffts",
+          "dsp",
+          "fasttransforms",
+          "fftw",
+          "nfft"
+        ],
+        "target_uuids": [
+          "621f4979-c628-5d54-868e-fcf4e3e8185c",
+          "717857b8-e6f2-59f4-9121-6e50c889abd2",
+          "057dd010-8810-581a-b7be-e3fc3b93f78c",
+          "7a1cc6ca-52ef-59f5-83cd-3a7055c09341",
+          "efe261a4-0d2b-5849-be55-fc731d526b0d"
+        ],
+        "first_five": [
+          "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+          "/p/pnufft",
+          "/p/scimloperators",
+          "/p/vlbiskymodels",
+          "/p/nfft"
+        ],
+        "matches": [
+          {
+            "name": "FourierTransforms",
+            "uuid": "e12684bc-438d-4bdc-9b38-afa7db36157b",
+            "url": "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "Pnufft",
+            "uuid": "023b42a8-6582-4d22-97c6-73cb7e203889",
+            "url": "/p/pnufft",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "SciMLOperators",
+            "uuid": "c0aeaf25-5076-4817-a8d5-81caf7dfa961",
+            "url": "/p/scimloperators",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "VLBISkyModels",
+            "uuid": "d6343c73-7174-4e0f-bb64-562643efbeca",
+            "url": "/p/vlbiskymodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "NFFT",
+            "uuid": "efe261a4-0d2b-5849-be55-fc731d526b0d",
+            "url": "/p/nfft",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "sparse jacobian",
+        "ms": 5243.483,
+        "targets": [
+          "differentiationinterface",
+          "finitediff",
+          "forwarddiff",
+          "sparsedifftools",
+          "sparsematrixcolorings"
+        ],
+        "target_uuids": [
+          "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+          "6a86dc24-6348-571c-b903-95158fe2bd41",
+          "f6369f11-7733-5829-9624-2563aa707210",
+          "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+          "0a514795-09f3-496d-8182-132a7b665d35"
+        ],
+        "first_five": [
+          "/p/powerfulcore",
+          "/p/abstractdifferentiation",
+          "/p/sparsedifftools",
+          "/p/nlpmodels",
+          "/p/differentiationinterface-476ebb3e-6e46-415a-9bf4-81c1462c7f2d"
+        ],
+        "matches": [
+          {
+            "name": "PowerfulCore",
+            "uuid": "7ec54247-6ba0-49ff-bb80-8518a6c4e144",
+            "url": "/p/powerfulcore",
+            "match_reason": "Pinned publisher source"
+          },
+          {
+            "name": "AbstractDifferentiation",
+            "uuid": "c29ec348-61ec-40c8-8164-b8c60e9d9f3d",
+            "url": "/p/abstractdifferentiation",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SparseDiffTools",
+            "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+            "url": "/p/sparsedifftools",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "NLPModels",
+            "uuid": "a4795742-8479-5a88-8948-cc11e1c8c1a6",
+            "url": "/p/nlpmodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "DifferentiationInterface",
+            "uuid": "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+            "url": "/p/differentiationinterface-476ebb3e-6e46-415a-9bf4-81c1462c7f2d",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "bayesian inference",
+        "ms": 581.457,
+        "targets": [
+          "bayesbase",
+          "dynamicppl",
+          "gen",
+          "soss",
+          "stan",
+          "stansample",
+          "turing"
+        ],
+        "target_uuids": [
+          "b4ee3484-f114-42fe-b91c-797d54a0c67e",
+          "366bfd00-2699-11ea-058f-f148b4cae6d8",
+          "ea4f424c-a589-11e8-07c0-fd5c91b9da4a",
+          "8ce77f84-9b61-11e8-39ff-d17a774bf41c",
+          "682df890-35be-576f-97d0-3d8c8b33a550",
+          "c1514b29-d3a0-5178-b312-660c88baa699",
+          "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
+        ],
+        "first_five": [
+          "/p/turing",
+          "/p/gen",
+          "/p/rxinfer",
+          "/p/stansample",
+          "/p/reactivemp"
+        ],
+        "matches": [
+          {
+            "name": "Turing",
+            "uuid": "fce5fe82-541a-59a6-adf8-730c64b5f9a0",
+            "url": "/p/turing",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Gen",
+            "uuid": "ea4f424c-a589-11e8-07c0-fd5c91b9da4a",
+            "url": "/p/gen",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "RxInfer",
+            "uuid": "86711068-29c9-4ff7-b620-ae75d7495b3d",
+            "url": "/p/rxinfer",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "StanSample",
+            "uuid": "c1514b29-d3a0-5178-b312-660c88baa699",
+            "url": "/p/stansample",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "ReactiveMP",
+            "uuid": "a194aa59-28ba-4574-a09c-4a745416d6e3",
+            "url": "/p/reactivemp",
+            "match_reason": "Description match"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "integer programming",
+        "ms": 1048.983,
+        "targets": [
+          "cbc",
+          "cplex",
+          "glpk",
+          "gurobi",
+          "highs",
+          "jump",
+          "scip"
+        ],
+        "target_uuids": [
+          "9961bab8-2fa3-5c5a-9d89-47fab24efd76",
+          "a076750e-1247-5638-91d2-ce28b192dca0",
+          "60bf3e95-4087-53dc-ae20-288a0d20c6a6",
+          "2e9cd046-0924-5485-92f1-d5272153d98b",
+          "87dc4568-4c63-4d18-b0c0-bb2238e4078b",
+          "4076af6c-e467-56ae-b986-b466b2749572",
+          "82193955-e24f-5292-bf16-6f2c5261a85f"
+        ],
+        "first_five": [
+          "/p/guessworkquantumsideinfo",
+          "/p/powerwatermodels",
+          "/p/layeredlayouts",
+          "/p/simplegraphalgorithms",
+          "/p/glpk"
+        ],
+        "matches": [
+          {
+            "name": "GuessworkQuantumSideInfo",
+            "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+            "url": "/p/guessworkquantumsideinfo",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PowerWaterModels",
+            "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+            "url": "/p/powerwatermodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "LayeredLayouts",
+            "uuid": "f4a74d36-062a-4d48-97cd-1356bad1de4e",
+            "url": "/p/layeredlayouts",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SimpleGraphAlgorithms",
+            "uuid": "41400c72-0c58-5c16-8579-4ecbce768449",
+            "url": "/p/simplegraphalgorithms",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "GLPK",
+            "uuid": "60bf3e95-4087-53dc-ae20-288a0d20c6a6",
+            "url": "/p/glpk",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "survival analysis",
+        "ms": 909.858,
+        "targets": [
+          "survival",
+          "survivalmodels"
+        ],
+        "target_uuids": [
+          "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+          "230d35e3-bb2c-48f4-adfc-0b42c4b39395"
+        ],
+        "first_five": [
+          "/p/bayesian_survival_analysis",
+          "/p/discretedynamicsurvivalanalysis",
+          "/p/survivaldistributions",
+          "/p/survivalmodels",
+          "/p/epibranch"
+        ],
+        "matches": [
+          {
+            "name": "Bayesian_Survival_Analysis",
+            "uuid": "f56b9ea8-bbf9-4a2c-8f86-275e29a62cea",
+            "url": "/p/bayesian_survival_analysis",
+            "match_reason": "Name match"
+          },
+          {
+            "name": "DiscreteDynamicSurvivalAnalysis",
+            "uuid": "4fe4a33c-7f64-4fb5-9872-eaaefb88660f",
+            "url": "/p/discretedynamicsurvivalanalysis",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "SurvivalDistributions",
+            "uuid": "7121986e-ae89-4673-ae4e-1cb822919a18",
+            "url": "/p/survivaldistributions",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SurvivalModels",
+            "uuid": "230d35e3-bb2c-48f4-adfc-0b42c4b39395",
+            "url": "/p/survivalmodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "EpiBranch",
+            "uuid": "d1aa5d78-c683-4158-9743-7109392647a5",
+            "url": "/p/epibranch",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "write parquet",
+        "ms": 602.987,
+        "targets": [
+          "parquet",
+          "parquet2"
+        ],
+        "target_uuids": [
+          "626c502c-15b0-58ad-a749-f091afb673ae",
+          "98572fba-bba0-415d-956f-fa77e587d26d"
+        ],
+        "first_five": [
+          "/p/parquet",
+          "/p/parquet2",
+          "/p/banyandataframes",
+          "/p/tidierfiles",
+          "/p/quansiftmarketdata"
+        ],
+        "matches": [
+          {
+            "name": "Parquet",
+            "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+            "url": "/p/parquet",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Parquet2",
+            "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+            "url": "/p/parquet2",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "BanyanDataFrames",
+            "uuid": "dfdd4555-3ad7-41cc-a503-a251c9c652f9",
+            "url": "/p/banyandataframes",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "TidierFiles",
+            "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+            "url": "/p/tidierfiles",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "QuansiftMarketData",
+            "uuid": "1316d3df-ea13-4eef-8810-037e2b70086f",
+            "url": "/p/quansiftmarketdata",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "parallel hdf5",
+        "ms": 742.424,
+        "targets": [
+          "hdf5",
+          "mpihdf5"
+        ],
+        "target_uuids": [
+          "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+        ],
+        "first_five": [
+          "/p/vahana",
+          "/p/pencilarrays",
+          "/p/hdf5",
+          "/p/carlo",
+          "/p/pincflow"
+        ],
+        "matches": [
+          {
+            "name": "Vahana",
+            "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+            "url": "/p/vahana",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PencilArrays",
+            "uuid": "0e08944d-e94e-41b1-9406-dcf66b6a9d2e",
+            "url": "/p/pencilarrays",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "HDF5",
+            "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+            "url": "/p/hdf5",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Carlo",
+            "uuid": "780c37f4-4e5a-43de-9e79-65c261e525a4",
+            "url": "/p/carlo",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PinCFlow",
+            "uuid": "230a4047-f24c-41d9-8d93-b3b8a5ef3847",
+            "url": "/p/pincflow",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "spectral clustering",
+        "ms": 462.974,
+        "targets": [
+          "clustering",
+          "graphs",
+          "spectralclustering"
+        ],
+        "target_uuids": [
+          "aaaa29a8-35af-508c-8bc3-b662a17a0fe5",
+          "86223c79-3864-5bf0-83f7-82e725a168b6",
+          "a9453432-0461-11e9-1276-9b1ac3d3d0c6"
+        ],
+        "first_five": [
+          "/p/graphclustering",
+          "/p/spectralclustering",
+          "/p/pccaplus",
+          "/p/sgcrnas",
+          "/p/similaritynetworkfusion"
+        ],
+        "matches": [
+          {
+            "name": "GraphClustering",
+            "uuid": "8ff72e77-ac1c-440e-8064-6af5ea7625d8",
+            "url": "/p/graphclustering",
+            "match_reason": "Description match"
+          },
+          {
+            "name": "SpectralClustering",
+            "uuid": "a9453432-0461-11e9-1276-9b1ac3d3d0c6",
+            "url": "/p/spectralclustering",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PCCAPlus",
+            "uuid": "f48fc343-7e38-490c-be15-e66d68689cd5",
+            "url": "/p/pccaplus",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SGCRNAs",
+            "uuid": "4c411929-775e-4429-ac3f-feb95d997042",
+            "url": "/p/sgcrnas",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SimilarityNetworkFusion",
+            "uuid": "6c1fd854-37c7-5216-bfd6-aad91993916b",
+            "url": "/p/similaritynetworkfusion",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "DataFrames.select!",
+        "ms": 112.959,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/dataframes",
+          "/p/bioprofiling",
+          "/p/keyedframes"
+        ],
+        "matches": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "BioProfiling",
+            "uuid": "cef322dc-4d82-11ea-04a7-113231db804d",
+            "url": "/p/bioprofiling",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "KeyedFrames",
+            "uuid": "ddd84059-9b64-5d1b-85eb-da48df743e32",
+            "url": "/p/keyedframes",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "CSV.File",
+        "ms": 101.567,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/csv"
+        ],
+        "matches": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "Makie.Figure",
+        "ms": 321.049,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/makie",
+          "/p/manifoldmakie"
+        ],
+        "matches": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "ManifoldMakie",
+            "uuid": "9d80ff41-dd3c-46f9-b125-88bb271360e5",
+            "url": "/p/manifoldmakie",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "LinearAlgebra.mul!",
+        "ms": 751.137,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/linearalgebra-966c3bde-44e8-464b-95bd-76933576f634",
+          "/p/cusparse-73afeafa-0bba-43fd-b292-ab35d50d67a4",
+          "/p/fields",
+          "/p/invariantmeasures",
+          "/p/markovmodels"
+        ],
+        "matches": [
+          {
+            "name": "LinearAlgebra",
+            "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+            "url": "/p/linearalgebra-966c3bde-44e8-464b-95bd-76933576f634",
+            "match_reason": "Official Julia manual"
+          },
+          {
+            "name": "cuSPARSE",
+            "uuid": "b26da814-b3bc-49ef-b0ee-c816305aa060",
+            "url": "/p/cusparse-73afeafa-0bba-43fd-b292-ab35d50d67a4",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Fields",
+            "uuid": "54c0c897-3bff-4ba2-acae-d4c1acf2c14a",
+            "url": "/p/fields",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "InvariantMeasures",
+            "uuid": "07926553-d30c-41c2-8456-6c4d18765e90",
+            "url": "/p/invariantmeasures",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MarkovModels",
+            "uuid": "c2ae6250-d0a1-11ea-0991-234599ce5244",
+            "url": "/p/markovmodels",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "solve!",
+        "ms": 1402.225,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/dampedlinearsolve",
+          "/p/powermatricescore",
+          "/p/hypre",
+          "/p/juliavariables",
+          "/p/tumorgrowth"
+        ],
+        "matches": [
+          {
+            "name": "DampedLinearSolve",
+            "uuid": "d0bc3897-303a-4c2a-8def-9d5e444f89b8",
+            "url": "/p/dampedlinearsolve",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PowerMatricesCore",
+            "uuid": "d468fdeb-a9d8-47d1-a5e6-1c14dd2e267b",
+            "url": "/p/powermatricescore",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "HYPRE",
+            "uuid": "b5ffcf37-a2bd-41ab-a3da-4bd9bc8ad771",
+            "url": "/p/hypre",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "JuliaVariables",
+            "uuid": "b14d175d-62b4-44ba-8fb7-3064adc8c3ec",
+            "url": "/p/juliavariables",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "TumorGrowth",
+            "uuid": "f6b3d34e-977a-4e7e-a738-d5ddf4b5a606",
+            "url": "/p/tumorgrowth",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "@variable",
+        "ms": 470.893,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/relog",
+          "/p/setprog",
+          "/p/switchonsafety",
+          "/p/mkltwostagero",
+          "/p/cdclsat"
+        ],
+        "matches": [
+          {
+            "name": "RELOG",
+            "uuid": "a2afcdf7-cf04-4913-85f9-c0d81ddf2008",
+            "url": "/p/relog",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SetProg",
+            "uuid": "39881422-4b75-5582-a5c7-0feb14562a65",
+            "url": "/p/setprog",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SwitchOnSafety",
+            "uuid": "ceb7f16a-07bf-5f4a-9354-b68f01b1610f",
+            "url": "/p/switchonsafety",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MKLTwoStageRO",
+            "uuid": "93898484-63e5-4ba9-b4a0-175f12ac17f3",
+            "url": "/p/mkltwostagero",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "CDCLsat",
+            "uuid": "b71133ba-6b01-47a0-b4fe-e7a9e8ed2c06",
+            "url": "/p/cdclsat",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "alternatives",
+        "query": "alternatives to DataFrames",
+        "ms": 470.589,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/fracdemand",
+          "/p/powerdyndata",
+          "/p/sugarkelp",
+          "/p/ordinalmultinomialmodels",
+          "/p/pptx"
+        ],
+        "matches": [
+          {
+            "name": "FRACDemand",
+            "uuid": "876e2209-f438-4469-a9ec-3c471b9a3293",
+            "url": "/p/fracdemand",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PowerDynData",
+            "uuid": "8af9307f-baed-4afb-b455-e9e9cc62a748",
+            "url": "/p/powerdyndata",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SugarKelp",
+            "uuid": "7cd05660-c499-409f-9aa8-d8700f4bb051",
+            "url": "/p/sugarkelp",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "OrdinalMultinomialModels",
+            "uuid": "b51826c6-2bc1-4eb0-a3af-c080fd29f1d0",
+            "url": "/p/ordinalmultinomialmodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PPTX",
+            "uuid": "14a86994-10a4-4a7d-b9ad-ef6f3b1fac6a",
+            "url": "/p/pptx",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "alternatives",
+        "query": "alternatives to Plots",
+        "ms": 618.822,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/eftfitter",
+          "/p/gradus-ea6e6cce-ab81-4eb4-bec6-db9c6bf0ec7d",
+          "/p/agents",
+          "/p/kernelinterpolation",
+          "/p/domaincoloring"
+        ],
+        "matches": [
+          {
+            "name": "EFTfitter",
+            "uuid": "2a2a6a96-a4ec-477f-941b-476720990667",
+            "url": "/p/eftfitter",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Gradus",
+            "uuid": "c5b7b928-ea15-451c-ad6f-a331a0f3e4b7",
+            "url": "/p/gradus-ea6e6cce-ab81-4eb4-bec6-db9c6bf0ec7d",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Agents",
+            "uuid": "46ada45e-f475-11e8-01d0-f70cc89e6671",
+            "url": "/p/agents",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "KernelInterpolation",
+            "uuid": "95686e15-3c94-4443-8f08-76d06d509f7b",
+            "url": "/p/kernelinterpolation",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "DomainColoring",
+            "uuid": "c24f3079-adb7-4533-8329-9f66732e5e85",
+            "url": "/p/domaincoloring",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "alternatives",
+        "query": "ODE solvers with events",
+        "ms": 965.215,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/bloodflowtrixi",
+          "/p/quantizedsystemsolver",
+          "/p/fmiexchange",
+          "/p/catalyst",
+          "/p/kinematicdriver"
+        ],
+        "matches": [
+          {
+            "name": "BloodFlowTrixi",
+            "uuid": "7b46d5ad-635f-4b66-9393-904f183e39b5",
+            "url": "/p/bloodflowtrixi",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "QuantizedSystemSolver",
+            "uuid": "1012ed6b-4eb4-43ec-b9f7-8dc4179649a3",
+            "url": "/p/quantizedsystemsolver",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "FMIExchange",
+            "uuid": "d0f58030-e4f1-4214-a600-bc055fa6d38e",
+            "url": "/p/fmiexchange",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Catalyst",
+            "uuid": "479239e8-5488-4da2-87a7-35f2df7eef83",
+            "url": "/p/catalyst",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "KinematicDriver",
+            "uuid": "83200819-b45f-4027-aa6a-8223b29c73a7",
+            "url": "/p/kinematicdriver",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "alternatives",
+        "query": "CSV readers with streaming",
+        "ms": 523.648,
+        "targets": [],
+        "target_uuids": [],
+        "first_five": [
+          "/p/opencage",
+          "/p/celestialmechanics",
+          "/p/practicalmechanicalsimulation",
+          "/p/rxnhelperutils",
+          "/p/miniobserve"
+        ],
+        "matches": [
+          {
+            "name": "OpenCage",
+            "uuid": "e1e3fe5e-4688-4726-96ed-777e2723f4c1",
+            "url": "/p/opencage",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "CelestialMechanics",
+            "uuid": "af6ca793-50c9-46f3-a3bd-2b03a7581173",
+            "url": "/p/celestialmechanics",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PracticalMechanicalSimulation",
+            "uuid": "13f7075a-5e82-49ea-8d80-8386663f0f42",
+            "url": "/p/practicalmechanicalsimulation",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "RxnHelperUtils",
+            "uuid": "58b8660e-aa37-4837-a287-8893ee0015f8",
+            "url": "/p/rxnhelperutils",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MiniObserve",
+            "uuid": "fcdc8f60-d396-456b-adf3-1a67625f7fcb",
+            "url": "/p/miniobserve",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      }
+    ]
+  },
+  "stock_transfer": {
+    "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+    "summary": {
+      "queries": 23,
+      "identity_total": 10,
+      "task_total": 6,
+      "identity_top_one": 10,
+      "task_top_five": 5,
+      "symbol_top_five": 3,
+      "negative_abstentions": 3,
+      "median_ms": 36.041
+    },
+    "results": [
+      {
+        "intent": "identity",
+        "query": "Example",
+        "ms": 39.796,
+        "targets": [
+          "7876af07-990d-54b4-ab0e-23690620f79a"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/example",
+          "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+          "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+          "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+          "/p/example-24737460-d699-470d-babd-176301b49870"
+        ],
+        "matches": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e83e49e0-9c73-11ea-0f72-7b2612c12766",
+            "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e7912160-ecff-48a0-884f-bb41edbba5ea",
+            "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "4b09cd0b-9172-4840-a79f-b48550c7f881",
+            "url": "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "5556c4b5-2cf8-4f84-b0e7-e12e93698712",
+            "url": "/p/example-24737460-d699-470d-babd-176301b49870",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "Example.jl",
+        "ms": 19.986,
+        "targets": [
+          "7876af07-990d-54b4-ab0e-23690620f79a"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/example",
+          "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+          "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+          "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+          "/p/example-24737460-d699-470d-babd-176301b49870"
+        ],
+        "matches": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e83e49e0-9c73-11ea-0f72-7b2612c12766",
+            "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "e7912160-ecff-48a0-884f-bb41edbba5ea",
+            "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "4b09cd0b-9172-4840-a79f-b48550c7f881",
+            "url": "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Example",
+            "uuid": "5556c4b5-2cf8-4f84-b0e7-e12e93698712",
+            "url": "/p/example-24737460-d699-470d-babd-176301b49870",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "Makie",
+        "ms": 12.534,
+        "targets": [
+          "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/makie"
+        ],
+        "matches": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "CSV",
+        "ms": 14.692,
+        "targets": [
+          "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/csv",
+          "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a"
+        ],
+        "matches": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "CSV",
+            "uuid": "b80cb336-d18a-4855-aad4-5acfc9b361a0",
+            "url": "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "DataFrames",
+        "ms": 13.164,
+        "targets": [
+          "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/dataframes"
+        ],
+        "matches": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "Plots",
+        "ms": 19.091,
+        "targets": [
+          "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/plots",
+          "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+          "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a"
+        ],
+        "matches": [
+          {
+            "name": "Plots",
+            "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+            "url": "/p/plots",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "Plots",
+            "uuid": "90851b43-1319-4523-8ba0-be51ac244080",
+            "url": "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+            "match_reason": "Exact name"
+          },
+          {
+            "name": "plots",
+            "uuid": "4cf51e78-14cf-4c74-b016-0058f85bafb7",
+            "url": "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "OrdinaryDiffEq",
+        "ms": 15.414,
+        "targets": [
+          "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/ordinarydiffeq"
+        ],
+        "matches": [
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "StatsBase",
+        "ms": 12.819,
+        "targets": [
+          "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/statsbase"
+        ],
+        "matches": [
+          {
+            "name": "StatsBase",
+            "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+            "url": "/p/statsbase",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "CairoMakie",
+        "ms": 11.531,
+        "targets": [
+          "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/cairomakie"
+        ],
+        "matches": [
+          {
+            "name": "CairoMakie",
+            "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+            "url": "/p/cairomakie",
+            "match_reason": "Exact name"
+          }
+        ]
+      },
+      {
+        "intent": "identity",
+        "query": "7876af07-990d-54b4-ab0e-23690620f79a",
+        "ms": 6.976,
+        "targets": [
+          "7876af07-990d-54b4-ab0e-23690620f79a"
+        ],
+        "target_uuids": [],
+        "first_five": [
+          "/p/example"
+        ],
+        "matches": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "match_reason": "UUID match"
+          }
+        ]
+      },
+      {
+        "intent": "negative",
+        "query": "guarantee lossless throttling for imaginary quadratures",
+        "ms": 8.447,
+        "targets": [
+          "-"
+        ],
+        "target_uuids": [],
+        "first_five": [],
+        "matches": []
+      },
+      {
+        "intent": "negative",
+        "query": "StatsModels.imaginaryNoSuchTerm",
+        "ms": 55.325,
+        "targets": [
+          "-"
+        ],
+        "target_uuids": [],
+        "first_five": [],
+        "matches": []
+      },
+      {
+        "intent": "negative",
+        "query": "Create a password-protected Tar stream with built-in AES encryption",
+        "ms": 416.48,
+        "targets": [
+          "-"
+        ],
+        "target_uuids": [],
+        "first_five": [],
+        "matches": []
+      },
+      {
+        "intent": "task",
+        "query": "bit flag enumeration",
+        "ms": 363.36,
+        "targets": [
+          "flagsets"
+        ],
+        "target_uuids": [
+          "c7ad171a-416d-44a6-be7b-07ee749f090e"
+        ],
+        "first_five": [
+          "/p/cenum",
+          "/p/replibuild",
+          "/p/bitflags",
+          "/p/flagsets",
+          "/p/frontpane"
+        ],
+        "matches": [
+          {
+            "name": "CEnum",
+            "uuid": "fa961155-64e5-5f13-b03f-caf6b980ea82",
+            "url": "/p/cenum",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "RepliBuild",
+            "uuid": "4450f29b-7b71-45c6-8742-e7520a479938",
+            "url": "/p/replibuild",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "BitFlags",
+            "uuid": "d1d4a3ce-64b1-5f1a-9ba4-7e7e69966f35",
+            "url": "/p/bitflags",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "FlagSets",
+            "uuid": "c7ad171a-416d-44a6-be7b-07ee749f090e",
+            "url": "/p/flagsets",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "FrontPane",
+            "uuid": "a08fe05d-d568-4674-a0ae-365d40055f13",
+            "url": "/p/frontpane",
+            "match_reason": "Package text match"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "parse and write GenBank",
+        "ms": 347.259,
+        "targets": [
+          "genomicannotations",
+          "biosequences",
+          "genomicfeatures"
+        ],
+        "target_uuids": [
+          "4f8a0a0a-376d-5ac0-ab14-e88793df67f0",
+          "7e6ae17a-c86d-528c-b3b9-7f778a29fe59",
+          "899a7d2d-5c61-547b-bef9-6698a8d05446"
+        ],
+        "first_five": [
+          "/p/genomicannotations"
+        ],
+        "matches": [
+          {
+            "name": "GenomicAnnotations",
+            "uuid": "4f8a0a0a-376d-5ac0-ab14-e88793df67f0",
+            "url": "/p/genomicannotations",
+            "match_reason": "Package text match"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "compute SHAPLEY feature importance",
+        "ms": 396.821,
+        "targets": [
+          "shapley",
+          "shap",
+          "shapml"
+        ],
+        "target_uuids": [
+          "855ca7ad-a6ef-4de2-9ca8-726fe2a39065",
+          "8523bd24-6f66-414b-9e1e-b02db3916d64"
+        ],
+        "first_five": [
+          "/p/shapley",
+          "/p/shapml",
+          "/p/sdemo",
+          "/p/betaml",
+          "/p/invariantcausalprediction"
+        ],
+        "matches": [
+          {
+            "name": "Shapley",
+            "uuid": "855ca7ad-a6ef-4de2-9ca8-726fe2a39065",
+            "url": "/p/shapley",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "ShapML",
+            "uuid": "8523bd24-6f66-414b-9e1e-b02db3916d64",
+            "url": "/p/shapml",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "SDeMo",
+            "uuid": "3e5feb82-bcca-434d-9cd5-c11731a21467",
+            "url": "/p/sdemo",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "BetaML",
+            "uuid": "024491cd-cc6b-443e-8034-08ea7eb7db2b",
+            "url": "/p/betaml",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "InvariantCausalPrediction",
+            "uuid": "5fe40f08-422b-4ec7-90aa-ba60e31ac74e",
+            "url": "/p/invariantcausalprediction",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "integer linear programming model",
+        "ms": 466.978,
+        "targets": [
+          "jump",
+          "highs",
+          "mathoptinterface",
+          "scip",
+          "cplex",
+          "gurobi",
+          "cbc",
+          "glpk"
+        ],
+        "target_uuids": [
+          "4076af6c-e467-56ae-b986-b466b2749572",
+          "87dc4568-4c63-4d18-b0c0-bb2238e4078b",
+          "b8f27783-ece8-5eb3-8dc8-9495eed66fee",
+          "82193955-e24f-5292-bf16-6f2c5261a85f",
+          "a076750e-1247-5638-91d2-ce28b192dca0",
+          "2e9cd046-0924-5485-92f1-d5272153d98b",
+          "9961bab8-2fa3-5c5a-9d89-47fab24efd76",
+          "60bf3e95-4087-53dc-ae20-288a0d20c6a6"
+        ],
+        "first_five": [
+          "/p/guessworkquantumsideinfo",
+          "/p/powerwatermodels",
+          "/p/ooesalgorithm",
+          "/p/decisionprogramming",
+          "/p/mkltwostagero"
+        ],
+        "matches": [
+          {
+            "name": "GuessworkQuantumSideInfo",
+            "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+            "url": "/p/guessworkquantumsideinfo",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PowerWaterModels",
+            "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+            "url": "/p/powerwatermodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "OOESAlgorithm",
+            "uuid": "b729bf19-12cd-5270-a5a7-361c22ea64b8",
+            "url": "/p/ooesalgorithm",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "DecisionProgramming",
+            "uuid": "0e836bf4-a496-11ea-2c13-edcbe498ce6b",
+            "url": "/p/decisionprogramming",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MKLTwoStageRO",
+            "uuid": "93898484-63e5-4ba9-b4a0-175f12ac17f3",
+            "url": "/p/mkltwostagero",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "bifurcation continuation",
+        "ms": 588.305,
+        "targets": [
+          "bifurcationkit",
+          "continuation",
+          "matcont"
+        ],
+        "target_uuids": [
+          "0f109fa4-8a5d-4b75-95aa-f515264e7665",
+          "a88878f4-81de-4718-8ef2-0d5b47c6289d"
+        ],
+        "first_five": [
+          "/p/dynamicalresilience",
+          "/p/mappyds",
+          "/p/bifurcationkit",
+          "/p/ddebifurcationkit",
+          "/p/morfe"
+        ],
+        "matches": [
+          {
+            "name": "DynamicalResilience",
+            "uuid": "54629d0c-0bd5-4489-a333-4d325b057304",
+            "url": "/p/dynamicalresilience",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MappyDS",
+            "uuid": "dc692248-7fca-4550-9de6-3b8cf1554f02",
+            "url": "/p/mappyds",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "BifurcationKit",
+            "uuid": "0f109fa4-8a5d-4b75-95aa-f515264e7665",
+            "url": "/p/bifurcationkit",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "DDEBifurcationKit",
+            "uuid": "954e4062-bdb8-4e3f-9eee-d47105dd3e65",
+            "url": "/p/ddebifurcationkit",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MORFE",
+            "uuid": "5d3630f1-b769-440d-b6a6-faf39c53b66e",
+            "url": "/p/morfe",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "task",
+        "query": "read Julia package TOML configuration",
+        "ms": 411.064,
+        "targets": [
+          "paramio",
+          "toml",
+          "configurations",
+          "preferences"
+        ],
+        "target_uuids": [
+          "938a3ac2-d340-473c-bcf1-88af577e4ccf",
+          "fa267f1f-6049-4f14-aa54-33bafae1ed76",
+          "5218b696-f38b-4ac9-8b61-a12ec717816d",
+          "21216c6a-2e73-6563-6e65-726566657250"
+        ],
+        "first_five": [
+          "/p/sweeprunner",
+          "/p/wflow",
+          "/p/atmostransport",
+          "/p/databentoapi",
+          "/p/paramio"
+        ],
+        "matches": [
+          {
+            "name": "SweepRunner",
+            "uuid": "be946ad2-3cb3-4b6e-8f7e-4a5ecc3c255b",
+            "url": "/p/sweeprunner",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "Wflow",
+            "uuid": "d48b7d99-76e7-47ae-b1d5-ff0c1cf9a818",
+            "url": "/p/wflow",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "AtmosTransport",
+            "uuid": "fcfdcc98-126e-435e-9a83-ddb11e65593a",
+            "url": "/p/atmostransport",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "DatabentoAPI",
+            "uuid": "feb0aed8-3291-460b-9688-521dcb17a4bf",
+            "url": "/p/databentoapi",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "ParamIO",
+            "uuid": "938a3ac2-d340-473c-bcf1-88af577e4ccf",
+            "url": "/p/paramio",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "CSV.Rows",
+        "ms": 36.041,
+        "targets": [
+          "csv"
+        ],
+        "target_uuids": [
+          "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+        ],
+        "first_five": [
+          "/p/csv"
+        ],
+        "matches": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "DataFrames.transform!",
+        "ms": 106.993,
+        "targets": [
+          "dataframes"
+        ],
+        "target_uuids": [
+          "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+        ],
+        "first_five": [
+          "/p/dataframes",
+          "/p/abnormalreturns"
+        ],
+        "matches": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "AbnormalReturns",
+            "uuid": "f9c80461-2ebf-4c7c-9c1c-d30d9d100fd8",
+            "url": "/p/abnormalreturns",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "Makie.Observable",
+        "ms": 22.016,
+        "targets": [
+          "makie",
+          "observables"
+        ],
+        "target_uuids": [
+          "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+          "510215fc-4207-5dde-b226-833fc4488ee2"
+        ],
+        "first_five": [
+          "/p/makie"
+        ],
+        "matches": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      },
+      {
+        "intent": "symbol",
+        "query": "@constraint",
+        "ms": 293.026,
+        "targets": [
+          "jump"
+        ],
+        "target_uuids": [
+          "4076af6c-e467-56ae-b986-b466b2749572"
+        ],
+        "first_five": [
+          "/p/gasmodels",
+          "/p/terminaluserinterfaces",
+          "/p/petroleummodels",
+          "/p/mathoptai",
+          "/p/tighterinformedbound"
+        ],
+        "matches": [
+          {
+            "name": "GasModels",
+            "uuid": "5e113713-6c35-5477-b766-e1109486666f",
+            "url": "/p/gasmodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "TerminalUserInterfaces",
+            "uuid": "408767e4-586b-40c7-9657-f9758988469a",
+            "url": "/p/terminaluserinterfaces",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "PetroleumModels",
+            "uuid": "5779e974-1f92-11eb-9f64-57741d3a5e0e",
+            "url": "/p/petroleummodels",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "MathOptAI",
+            "uuid": "e52c2cb8-508e-4e12-9dd2-9c4755b60e73",
+            "url": "/p/mathoptai",
+            "match_reason": "Pinned release evidence"
+          },
+          {
+            "name": "TighterInformedBound",
+            "uuid": "2afd7a37-1555-438f-a2e5-6641a1612ac9",
+            "url": "/p/tighterinformedbound",
+            "match_reason": "Pinned release evidence"
+          }
+        ]
+      }
+    ]
+  },
+  "initial_slug_replay": {
+    "summary": {
+      "http_200": 39,
+      "identity_correct": 10,
+      "identities": 10,
+      "tasks_hit": 11,
+      "tasks": 14,
+      "empty": 0,
+      "median_ms": 399.2,
+      "snapshots": [
+        "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      ]
+    },
+    "exceptions": [
+      {
+        "query": "linear mixed models",
+        "intent": "task",
+        "read": {
+          "path": "/api/v1/search?search=linear+mixed+models&summary=compact",
+          "status": 200,
+          "ms": 1065.2,
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "top_five": [
+          "/p/flxqtl",
+          "/p/bulklmm",
+          "/p/mixedmodelsdatasets",
+          "/p/fastlmmlight",
+          "/p/mixedmodelssim"
+        ],
+        "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "exact": null,
+        "task_hit": false
+      },
+      {
+        "query": "read netcdf",
+        "intent": "task",
+        "read": {
+          "path": "/api/v1/search?search=read+netcdf&summary=compact",
+          "status": 200,
+          "ms": 759.9,
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "top_five": [
+          "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+          "/p/seismicwavepc",
+          "/p/yaxarrays",
+          "/p/springsteel",
+          "/p/climaanalysis"
+        ],
+        "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+        "exact": null,
+        "task_hit": false
+      },
+      {
+        "query": "sparse jacobian",
+        "intent": "task",
+        "read": {
+          "path": "/api/v1/search?search=sparse+jacobian&summary=compact",
+          "error": "timed out"
+        },
+        "top_five": [],
+        "snapshot": null,
+        "exact": null,
+        "task_hit": false
+      }
+    ]
+  },
+  "mcp_wire": {
+    "protocol": "2025-11-25",
+    "tools": [
+      "search",
+      "get_package",
+      "get_release",
+      "get_release_dependents",
+      "get_example",
+      "list_comparisons",
+      "compare",
+      "list_topics",
+      "coverage"
+    ],
+    "checks": [
+      {
+        "name": "get_package",
+        "arguments": {
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+        },
+        "same": true
+      },
+      {
+        "name": "get_package",
+        "arguments": {
+          "uuid": "75509e46-8d8c-4f7e-9072-0d95c5edd9e4"
+        },
+        "same": true
+      },
+      {
+        "name": "get_package",
+        "arguments": {
+          "uuid": "00050de8-5ab0-44ad-ad08-8f6b0ddc01dd"
+        },
+        "same": true
+      },
+      {
+        "name": "get_package",
+        "arguments": {
+          "uuid": "0ae4d431-9932-4135-a8f1-51ee5e017775"
+        },
+        "same": true
+      },
+      {
+        "name": "get_example",
+        "arguments": {
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a"
+        },
+        "same": true
+      },
+      {
+        "name": "get_release",
+        "arguments": {
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "version": "0.5.5"
+        },
+        "same": true
+      },
+      {
+        "name": "compare",
+        "arguments": {
+          "left": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "right": "LinearAlgebra"
+        },
+        "same": true
+      },
+      {
+        "name": "search",
+        "arguments": {
+          "query": "Example.jl",
+          "summary": "compact"
+        },
+        "same": true
+      },
+      {
+        "name": "search",
+        "arguments": {
+          "query": "Tables.rows",
+          "summary": "compact"
+        },
+        "same": true
+      },
+      {
+        "name": "search",
+        "arguments": {
+          "query": "Printf.@printf",
+          "summary": "compact"
+        },
+        "same": true
+      },
+      {
+        "name": "search",
+        "arguments": {
+          "query": "ForwardDiff.jacobian",
+          "summary": "compact"
+        },
+        "same": true
+      }
+    ],
+    "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+  },
+  "reviewed_claims_and_unsupported_control": [
+    {
+      "path": "/api/v1/compare?left=ForwardDiff&right=Zygote&task=Automatic+differentiation&topic=automatic-differentiation",
+      "packages": [
+        {
+          "name": "ForwardDiff",
+          "proof": {
+            "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "1.5.1",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+            "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+            "path": "docs/src/dev/how_it_works.md",
+            "first_line": 3,
+            "last_line": 5,
+            "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L3-L5",
+            "url": "/evidence/7c35df6c5f83894758aa03ab86566d1d0ff6347c9dea2a3165b655628289dc4b",
+            "sha256": "c4424c6bb5b1448da3d668f338fe6652fceb664c35474e29a4ec011a6c4a2d02",
+            "reviewed_on": "2026-12-11",
+            "name": "ForwardDiff"
+          }
+        },
+        {
+          "name": "Zygote",
+          "proof": {
+            "uuid": "e88e6eb3-aa80-5325-afca-941959d7151f",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.7.22",
+            "tree": "7e3bb117aa08ce173ed3b09b399e17bc4f8b9701",
+            "blob": "65e3620944f8f9216e4652c3c6192900a3c43665",
+            "path": "docs/src/adjoints.md",
+            "first_line": 73,
+            "last_line": 73,
+            "source": "https://github.com/FluxML/Zygote.jl/blob/1a62168ba21a58fb2d566754d31c0a81c500327d/docs/src/adjoints.md#L73-L73",
+            "url": "/evidence/a761958d386ba46d2faf0731e1bdbd31679c66a576c74cc2773c4f386fb2f8ef",
+            "sha256": "1871ad5b5133828a827e8f76959debf90c90dd858f605849c411c15fd5f1955c",
+            "reviewed_on": "2026-12-11",
+            "name": "Zygote"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/compare?left=ForwardDiff&right=Enzyme&task=Automatic+differentiation&topic=automatic-differentiation",
+      "packages": [
+        {
+          "name": "ForwardDiff",
+          "proof": {
+            "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "1.5.1",
+            "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+            "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+            "path": "docs/src/dev/how_it_works.md",
+            "first_line": 3,
+            "last_line": 5,
+            "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L3-L5",
+            "url": "/evidence/7c35df6c5f83894758aa03ab86566d1d0ff6347c9dea2a3165b655628289dc4b",
+            "sha256": "c4424c6bb5b1448da3d668f338fe6652fceb664c35474e29a4ec011a6c4a2d02",
+            "reviewed_on": "2026-12-11",
+            "name": "ForwardDiff"
+          }
+        },
+        {
+          "name": "Enzyme",
+          "proof": {
+            "uuid": "7da242da-08ed-463a-9acd-ee780be4f1d9",
+            "registry": "23338594-aafe-5451-b93e-139f81909106",
+            "version": "0.13.221",
+            "tree": "1bcf1132ee15e79a3202304ea67b6c87c04fae3a",
+            "blob": "4f84bf5e13713361fc9b8d55f83e80ed51d1732f",
+            "path": "docs/src/index.md",
+            "first_line": 12,
+            "last_line": 12,
+            "source": "https://github.com/EnzymeAD/Enzyme.jl/blob/7ba3c1e5df97681e2a8339bfef04a32d4d6feef7/docs/src/index.md#L12-L12",
+            "url": "/evidence/c8c1cf49625dca8434bd6e951a4ccd1e1c5b745832e48a1ac1d46d4d54f057e5",
+            "sha256": "eac2852395a36c7f5f0196b84ed31ee7235148521cc98d5c821c5b46f87b4b47",
+            "reviewed_on": "2026-12-11",
+            "name": "Enzyme"
+          }
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/compare?left=Example&right=CSV&task=Automatic+differentiation&topic=automatic-differentiation",
+      "packages": [
+        {
+          "name": "Example",
+          "proof": null
+        },
+        {
+          "name": "CSV",
+          "proof": null
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "host_counts": {
+      "registered": {
+        "codeberg.org": 10,
+        "git.noc.ruhr-uni-bochum.de": 1,
+        "git.sr.ht": 2,
+        "github.com": 16578,
+        "gitlab.com": 79,
+        "gitlab.emse.fr": 1,
+        "gitlab.esa.int": 3,
+        "gitlab.eudat.eu": 1,
+        "gitlab.git.nrw": 1,
+        "gitlab.gwdg.de": 5,
+        "gitlab.stce.rwth-aachen.de": 3,
+        "repos.wias-berlin.de": 1,
+        "unknown": 108
+      },
+      "stdlib_only": {
+        "github.com": 26
+      },
+      "unregistered": {
+        "codeberg.org": 17,
+        "git.sr.ht": 2,
+        "github.com": 26682,
+        "gitlab.com": 82,
+        "gitlab.emse.fr": 1,
+        "unknown": 946
+      }
+    },
+    "registry_authorities": 188,
+    "registry_reconciliation": {
+      "active_registration_claims": 17034,
+      "catalog_claims_outside_active_inventory": 0,
+      "cataloged_uuids": 16793,
+      "eligible_uuids": 16793,
+      "matched_registration_claims": 17034,
+      "missing_registration_claims": 0
+    },
+    "weekly": {
+      "forge_partitions": {
+        "codeberg": {
+          "http_429": 1
+        },
+        "github": {
+          "pages_observed": 204,
+          "repository_count_mismatch": 11
+        },
+        "github-code": {
+          "missing_pages": 10,
+          "project_count_mismatch": 61,
+          "stable": 6
+        },
+        "gitlab": {
+          "terminal_page_observed": 2
+        }
+      },
+      "observed_at": "2026-12-13T21:00:39.149943+00:00",
+      "registries": {
+        "unchanged": 184,
+        "verified_archive": 4
+      },
+      "window_days": 7
+    },
+    "labels": {
+      "awaiting_label_review": 0,
+      "pending_source_resolution": 70,
+      "pending_taxonomy": 179,
+      "with_operational_label_only": 2,
+      "with_reviewed_purpose": 39363,
+      "without_public_description": 4935
+    },
+    "label_spot_check": {
+      "evaluation": "fresh_test",
+      "export_counts": {
+        "labeled": 39376,
+        "no_public_description": 4988,
+        "pending_taxonomy": 180
+      },
+      "precision": 0.5441595441595442,
+      "precision_ci95": [
+        0.4914772727272727,
+        0.5982905982905983
+      ],
+      "recall": 0.8925233644859814,
+      "recall_ci95": [
+        0.8481012658227848,
+        0.9333333333333333
+      ],
+      "review_export_catalog_sha256": "331ee2562e6dc4ce38e54175309dc85375a6fe6d3357db69da3a0b35e16065fa",
+      "rule": "1392",
+      "sampled_uuids": 200,
+      "seed": 1395
+    },
+    "mirror": {
+      "eligible": 15977,
+      "verified_bare": 15696,
+      "unregistered_eligible": 24502,
+      "unregistered_verified_bare": 8642,
+      "distinct_recovered_trees": 16606,
+      "release_recovery_outcomes": {
+        "compressed_size_limit": 205,
+        "http_404": 222,
+        "uncompressed_size_limit": 1,
+        "verified_exact_tree": 16691
+      },
+      "sandia_free_bytes": 146045468672,
+      "sandia_floor_bytes": 50000000000
+    },
+    "unregistered_latest_by_host": {
+      "codeberg.org": {
+        "current_by_history_scope": {
+          "depth_one_blob_limit_1m": 15,
+          "whole_history": 2
+        },
+        "last_verified_at": "2026-12-13T11:57:45.245986+00:00",
+        "latest": {
+          "tree_verified": 17
+        }
+      },
+      "git.sr.ht": {
+        "current_by_history_scope": {
+          "whole_history": 2
+        },
+        "last_verified_at": "2026-12-13T15:20:33.491036+00:00",
+        "latest": {
+          "tree_verified": 2
+        }
+      },
+      "github.com": {
+        "current_by_history_scope": {
+          "depth_one_blob_limit_1m": 4136,
+          "whole_history": 1166
+        },
+        "last_verified_at": "2026-12-13T20:30:27.526640+00:00",
+        "latest": {
+          "awaiting_matching_mirror_receipt": 20921,
+          "commit_verified_tree_unrecorded": 1991,
+          "tree_verified": 3311
+        }
+      },
+      "gitlab.com": {
+        "current_by_history_scope": {
+          "depth_one_blob_limit_1m": 15,
+          "whole_history": 37
+        },
+        "last_verified_at": "2026-12-13T20:30:30.569334+00:00",
+        "latest": {
+          "awaiting_matching_mirror_receipt": 30,
+          "commit_verified_tree_unrecorded": 2,
+          "tree_verified": 50
+        }
+      },
+      "gitlab.emse.fr": {
+        "current_by_history_scope": {},
+        "last_verified_at": null,
+        "latest": {
+          "awaiting_matching_mirror_receipt": 1
+        }
+      }
+    },
+    "live_census": {
+      "registry_generation": "0870da4165dd9410b92c05b8e863f1fdff4ec634f95740f6a4ef6bd7c73bf5c6",
+      "eligible": 16791,
+      "verified": 2171,
+      "failed": 223,
+      "pending": 8398,
+      "policy_only": 5999,
+      "anvil_reserved": 0,
+      "anvil_reservation_scope": "all_registry_generations",
+      "observation_window": {
+        "start": "2026-11-13",
+        "end": "2026-12-12"
+      },
+      "tiers": {
+        "1": {
+          "eligible": 3948,
+          "not_built_no_observed_use": 0,
+          "exercised_by_dependent": 86,
+          "done": 1344,
+          "pending": 2604
+        },
+        "2": {
+          "eligible": 6234,
+          "not_built_no_observed_use": 0,
+          "exercised_by_dependent": 12,
+          "done": 440,
+          "pending": 5794
+        },
+        "3": {
+          "eligible": 6609,
+          "not_built_no_observed_use": 5968,
+          "exercised_by_dependent": 0,
+          "done": 6609
+        }
+      },
+      "platforms": {
+        "arm64 macOS laptop": {
+          "verified": 2171,
+          "resolver_job_error": 5,
+          "unsupported": 134,
+          "load_worker_exit": 1,
+          "coverage_gap": 67,
+          "artifact_metadata_failed": 1,
+          "general_resolver_rejected": 5,
+          "precompile_worker_exit": 3,
+          "source_or_manifest_proof_failed": 4,
+          "runtime_job_error": 2,
+          "exercised_by_dependent": 31,
+          "precompile_timeout": 1
+        }
+      },
+      "jll": {
+        "eligible": 1989,
+        "exercised_by_dependent": 98
+      },
+      "tier_1_completed_at": null,
+      "published_at": "2026-12-13T21:31:33Z"
+    },
+    "visible_scheduled_rate": false,
+    "passage_corpus": {
+      "current_uuids": 14577,
+      "current_passages": 2579517,
+      "current_kinds": {
+        "declaration": 1125464,
+        "example": 215518,
+        "export": 76449,
+        "heading": 235567,
+        "paragraph": 926518,
+        "public": 1
+      },
+      "current_exact_release_coordinates": 14609
+    }
+  },
+  "archive_manifest": {
+    "delta": {
+      "counts": {
+        "added": 6,
+        "changed": 15202,
+        "deleted": 0,
+        "unchanged": 29341
+      },
+      "from": "90304450ab60d68144e22186aabfbc5730f97dbc78d67a2eb6828bf306e940da",
+      "sha256": "3e5a3c8d9c5e440a78a34c75cbf40222163145c4ee767b1882d291af271f602e"
+    },
+    "observations_sha256": "8eeb56c336abbf95bbd0d351a7fd591107232b9ac5f7cb2a5c1c2278af40a9e6",
+    "observed_at": "2026-12-13T20:58:24.185938+00:00",
+    "package_feed_shards": 4026,
+    "packages": 44549,
+    "pkgeval_history_sha256": "6b6b739cf2cb8d034532f9120c902f47558d023af469de9ea9f5bf8e53559f6b",
+    "registry_generation": "0870da4165dd9410b92c05b8e863f1fdff4ec634f95740f6a4ef6bd7c73bf5c6",
+    "schema_version": 1,
+    "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+  },
+  "release_evidence": {
+    "example_matching_target": {
+      "julia": "1.13.5",
+      "platform": "arm64-apple-darwin27.2.0",
+      "assertion": "Example.domath(7) == 12",
+      "cache_mode": "existing_package_image",
+      "observed_on": "2026-12-10"
+    },
+    "example_other_target_observation": null,
+    "example_disk_receipt": "build-census/julia-1.13.5/7876af07-990d-54b4-ab0e-23690620f79a-0.5.5.json",
+    "same_receipt_fields": true,
+    "example_build": {
+      "cache_mode": "shared_depot",
+      "install": true,
+      "install_seconds": 0.895177292,
+      "julia": "1.13.5",
+      "load": true,
+      "load_seconds": 0.196498583,
+      "name": "Example",
+      "platform": "arm64-apple-darwin27.2.0",
+      "precompile": true,
+      "precompile_seconds": 0.209496167,
+      "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+      "version": "0.5.5",
+      "observed_at": "2026-12-10T15:58:47Z",
+      "source_scope": "version_only"
+    },
+    "example_request_windows": {
+      "end": "2026-12-12",
+      "start": "2026-11-29",
+      "increase": -723,
+      "requests": 20217,
+      "previous_end": "2026-11-28",
+      "previous_start": "2026-11-15",
+      "previous_requests": 20940
+    },
+    "example_documentation_observed_at": "2026-12-11T09:11:43.139075+00:00",
+    "pngfiles_example": {
+      "path": "README.md",
+      "version": "0.4.5",
+      "observation": null
+    },
+    "historical_diff": {
+      "package_version_now": "2.1.1",
+      "comparison_versions": [
+        "2.0.0",
+        "2.0.1"
+      ],
+      "unchanged_section_sha256": "f83fd80ef708d2bb7b1cea8143b97c5788846bbaf72effa7d4462a08febc2387",
+      "news_blobs": [
+        "2554df2c5605966f4909bf6870223ab0f091015f",
+        "9f0c29de74a78225a9192e1f26b921a1dea28621"
+      ]
+    },
+    "evidence_locator": {
+      "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+      "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+      "blob": "f14a6a7b8bed90a2a56e79c12b65ba846d83428e",
+      "path": "src/jacobian.jl",
+      "version": "1.5.1",
+      "registry": "23338594-aafe-5451-b93e-139f81909106",
+      "first_line": 6,
+      "last_line": 16,
+      "url": "/evidence/4c26332116ff7c447d846ca70dffee28c2ae82c906b3a880ebff802f6e5680f6"
+    }
+  },
+  "operations": {
+    "daily_publication": {
+      "catalog_uuids": 44549,
+      "delta": {
+        "counts": {
+          "added": 6,
+          "changed": 15202,
+          "deleted": 0,
+          "unchanged": 29341
+        },
+        "from": "90304450ab60d68144e22186aabfbc5730f97dbc78d67a2eb6828bf306e940da",
+        "sha256": "3e5a3c8d9c5e440a78a34c75cbf40222163145c4ee767b1882d291af271f602e"
+      },
+      "observed_at": "2026-12-13T21:07:38.310906+00:00",
+      "registry_generation": "0870da4165dd9410b92c05b8e863f1fdff4ec634f95740f6a4ef6bd7c73bf5c6",
+      "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+      "weekly_reconciliation": {
+        "forge_partitions": {
+          "codeberg": {
+            "http_429": 1
+          },
+          "github": {
+            "pages_observed": 204,
+            "repository_count_mismatch": 11
+          },
+          "github-code": {
+            "missing_pages": 10,
+            "project_count_mismatch": 61,
+            "stable": 6
+          },
+          "gitlab": {
+            "terminal_page_observed": 2
+          }
+        },
+        "observed_at": "2026-12-13T21:00:39.149943+00:00",
+        "registries": {
+          "unchanged": 184,
+          "verified_archive": 4
+        },
+        "window_days": 7
+      }
+    },
+    "scheduled_search": {
+      "observed_at": "2026-12-13T21:07:57.997311+00:00",
+      "exit_code": 0,
+      "identity": {
+        "loaded_at": "2026-12-13T21:05:34.435585+00:00",
+        "rails_projection_sha256": "01a01caa0b53068a23c1d1981b8a13813281afd100a808b11abc800ec02e7b44",
+        "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32"
+      }
+    },
+    "scheduled_search_summary": {
+      "identity_top_one": 10,
+      "identity_total": 10,
+      "median_ms": 291.751,
+      "queries": 40,
+      "task_top_five": 14,
+      "task_total": 14,
+      "zero_results": 0
+    },
+    "scheduled_label_gap": {
+      "log": "~/Library/Logs/org.juliapackages.sandia-catalog-refresh.log",
+      "last_observed_exit": 0
+    },
+    "launchd_health": {
+      "at": "2026-12-13T21:21:18.244322+00:00",
+      "jobs": [
+        {
+          "label": "org.juliapackages.sandia-build-census-general",
+          "state": "not running",
+          "runs": "3",
+          "last exit code": "0",
+          "run interval": "600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-build-census",
+          "state": "running",
+          "runs": "1",
+          "pid": "871",
+          "last exit code": "(never exited)",
+          "run interval": "600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-catalog-refresh",
+          "state": "not running",
+          "runs": "1",
+          "last exit code": "0",
+          "run interval": "3600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-discovery",
+          "state": "not running",
+          "runs": "1",
+          "last exit code": "0",
+          "run interval": "3600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-manual-validation",
+          "state": "not running",
+          "runs": "1",
+          "last exit code": "0",
+          "run interval": "3600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-mirror",
+          "state": "not running",
+          "runs": "3",
+          "last exit code": "0",
+          "run interval": "600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-postgres",
+          "state": "running",
+          "runs": "1",
+          "pid": "887",
+          "last exit code": "(never exited)"
+        },
+        {
+          "label": "org.juliapackages.sandia-preview",
+          "state": "running",
+          "runs": "2",
+          "pid": "59934",
+          "last exit code": "241"
+        },
+        {
+          "label": "org.juliapackages.sandia-runtime-projection",
+          "state": "not running",
+          "runs": "1",
+          "last exit code": "0",
+          "run interval": "3600 seconds"
+        },
+        {
+          "label": "org.juliapackages.sandia-unregistered-mirror",
+          "state": "not running",
+          "runs": "3",
+          "last exit code": "0",
+          "run interval": "600 seconds"
+        }
+      ]
+    },
+    "runtime_deferral": "campaign_active",
+    "preview_activation": {
+      "at": "2026-12-13T21:30:25.206296+00:00",
+      "application": "2a02b2c90dad0174e8a2e6bac7cd40b8c55b70b5",
+      "previous": "fd6e53778aa53adcf52b51d16ea57443126979d3",
+      "listener": "85879",
+      "catalog": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+      "staged_catalog": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+      "registry_generation": "0870da4165dd9410b92c05b8e863f1fdff4ec634f95740f6a4ef6bd7c73bf5c6",
+      "migration": null,
+      "readiness_seconds": 3.69,
+      "browser_checks": 9,
+      "browser_sha256": "a56c558aa8223befe14633111d107ad59cafb724b4fb61d8e1341c0dfa494bc3"
+    }
+  }
+}

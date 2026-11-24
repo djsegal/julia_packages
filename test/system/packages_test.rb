@@ -7,6 +7,7 @@ class PackagesTest < ApplicationSystemTestCase
     assert_selector "h1", text: "Example.jl"
     assert_selector "h2", text: "Install"
     assert_text 'Pkg.add("Example")'
+    labels(:one).update!(catalog_evidence: { "category" => "Mathematics", "subcategory" => "Abstract algebra" })
     visit category_path(categories(:one))
     assert_text "Example.jl"
   end

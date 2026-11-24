@@ -1,17 +1,17 @@
-<section aria-labelledby="advisories" class="my-6 rounded-xl border border-panel-boundary bg-white px-5 py-5 sm:px-7">
-  <h2 id="advisories" class="text-lg font-semibold text-gray-900">Julia security advisories</h2>
-  <p class="mt-2 text-sm text-gray-700">
-    General release <%= observation[:version] %> · <%= link_to "Julia OSV feed", observation[:source], class: "text-indigo-700 underline" %>
+<section aria-labelledby="advisories" class="catalog-panel space-y-4<%= " my-6" unless controller_name == "packages" %>">
+  <h2 id="advisories" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Julia security advisories</h2>
+  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+    General release <%= observation[:version] %> · <%= link_to "Julia OSV feed", observation[:source], class: "text-indigo-700 dark:text-indigo-300 underline" %>
     · <time datetime="<%= observation[:observed_at] %>"><%= observation[:observed_at].first(10) %></time>
   </p>
   <% if observation[:match_status] == "incomplete_ranges" %>
-    <p class="mt-2 text-sm text-gray-700">Some published ranges could not be matched to this release.</p>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Some published ranges could not be matched to this release.</p>
   <% elsif observation[:advisories].empty? %>
-    <p class="mt-2 text-sm text-gray-700">No published advisory in this feed snapshot matched this release.</p>
+    <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">No published advisory in this feed snapshot matched this release.</p>
   <% else %>
     <ul class="mt-2 space-y-1 text-sm">
       <% observation[:advisories].each do |advisory| %>
-        <li><%= link_to advisory["id"], advisory["source"], class: "text-indigo-700 underline" %></li>
+        <li><%= link_to advisory["id"], advisory["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %></li>
       <% end %>
     </ul>
   <% end %>
@@ -22,7 +22,7 @@
         <summary class="cursor-pointer"><%= label %> (<%= records.length %>)</summary>
         <ul class="mt-1 space-y-1">
           <% records.each do |record| %>
-            <li><%= link_to record["id"], record["source"], class: "text-indigo-700 underline" %><%= " · #{record['withdrawn'].first(10)}" if record["withdrawn"] %></li>
+            <li><%= link_to record["id"], record["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %><%= " · #{record['withdrawn'].first(10)}" if record["withdrawn"] %></li>
           <% end %>
         </ul>
       </details>

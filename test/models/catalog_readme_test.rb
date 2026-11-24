@@ -146,7 +146,7 @@ class CatalogReadmeTest < ActiveSupport::TestCase
     Rails.application.load_tasks unless Rake::Task.task_defined?("custom_seed:catalog_readmes")
     task = Rake::Task["custom_seed:catalog_readmes"]
     package = packages(:one)
-    source = "https://github.com/display/example/blob/#{'a' * 40}/README.md"
+    source = "https://github.com/display/example/blob/#{'a' * 40}/readme.md"
     old_data = ENV["JULIAPACKAGES_DATA"]
 
     Dir.mktmpdir do |dir|

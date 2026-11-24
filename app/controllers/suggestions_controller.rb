@@ -1,4 +1,11 @@
 class SuggestionsController < ApplicationController
+  RATE_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new
+
+  rate_limit to: 5, within: 1.minute, only: :create, name: "suggestions-minute", store: RATE_LIMIT_STORE,
+             with: -> { redirect_back fallback_location: suggestions_path, alert: "Too many suggestions. Please try again in a minute." }
+  rate_limit to: 30, within: 1.day, only: :create, name: "suggestions-day", store: RATE_LIMIT_STORE,
+             with: -> { redirect_back fallback_location: suggestions_path, alert: "Daily suggestion limit reached. Please try again tomorrow." }
+
   invisible_captcha only: :create, honeypot: :sub_package_slug, on_spam: :spam_redirect
 
   SORTS = %w[date package category sub_category].freeze

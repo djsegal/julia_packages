@@ -67,6 +67,31 @@ class PackageDiscoveryTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", packages_path(topic: "mathematics"), "Mathematics"
   end
 
+  test "an empty short task offers shorter searches with current evidence in the same scope" do
+    package = packages(:one)
+    registry = PackageSearch::GENERAL.then { |value| JSON.parse(value).dig("registrations", 0, "registry", "uuid") }
+    tree = "a" * 40
+    package.update!(catalog_metadata: { "latest_version" => "1.0.0", "registrations" => [{
+      "registry" => { "uuid" => registry, "name" => "General" },
+      "versions" => { "1.0.0" => { "git-tree-sha1" => tree } }
+    }] })
+    EvidencePassage.create!(id: "c" * 64, package_uuid: package.uuid, tree: tree, kind: "paragraph",
+                            excerpt: "Works with banded matrices.", locator: { "path" => "README.md", "registry" => registry,
+                              "version" => "1.0.0", "first_line" => 1, "last_line" => 1 })
+    get packages_path, params: { search: "banded matrices arithmetic", registration: "registered" }
+    assert_response :ok
+    assert_select "p", "Try a shorter search"
+    assert_select "p", text: "Nearest package names", count: 0
+    link = packages_path(search: "banded matrices", registration: "registered", depth: "deep")
+    assert_select "a[href=?]", link, text: "banded matrices"
+    get link
+    assert_select "#packages_table a[href=?]", pkg_path(package), minimum: 1
+    get packages_path, params: { search: "banded matrices arithmetic", registration: "unregistered" }
+    assert_select "p", text: "Try a shorter search", count: 0
+    get packages_path, params: { search: "banded matrices arithmetic", depth: "shallow" }
+    assert_select "p", text: "Try a shorter search", count: 0
+  end
+
   test "sorts and filters survive shared URLs and rows include observed release date, downloads, and stars" do
     right = packages(:one)
     left = packages(:two)

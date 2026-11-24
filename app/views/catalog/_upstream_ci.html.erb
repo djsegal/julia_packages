@@ -1,11 +1,11 @@
 <% if observations.any? %>
-  <section class="my-5 rounded-lg border border-list-divider p-4" aria-label="Upstream commit checks">
-    <h2 class="font-semibold text-gray-900">Upstream commit checks</h2>
+  <section class="catalog-panel space-y-4<%= " my-5" unless controller_name == "packages" %>" aria-label="Upstream commit checks">
+    <h2 class="font-semibold text-gray-900 dark:text-gray-100">Upstream commit checks</h2>
     <% observations.each do |observation| %>
-      <div class="mt-2 text-sm text-gray-700">
+      <div class="mt-2 text-sm text-gray-700 dark:text-gray-300">
         <p>Release <%= observation["version"] %> · checked <%= observation["observed_at"].to_s.first(10) %></p>
         <% if observation["commit"] %>
-          <%= link_to "Commit #{observation["commit"].first(12)}", observation["source"], class: "text-indigo-700 underline" %>
+          <%= link_to "Commit #{observation["commit"].first(12)}", observation["source"], class: "text-indigo-700 dark:text-indigo-300 underline" %>
         <% end %>
         <% if (rollup = observation["rollup"]) %>
           <p>Repository check status <%= rollup["state"].to_s.humanize %></p>

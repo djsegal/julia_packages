@@ -1,0 +1,70 @@
+{
+  "launch_agent_run": 47,
+  "launch_agent_exit": 0,
+  "started_at": "2026-12-13T09:33:05+00:00",
+  "label_gaps_exit": 0,
+  "search_replay_exit": 0,
+  "search_replay_observed_at": "2026-12-13T10:12:08.638415+00:00",
+  "search_replay": "snapshots/c2f637c9649964331ca46d02b76d9292ea7fc4eb02eb33b5148c0c2ff6bac897/search-replay.json",
+  "search_replay_sha256": "79e2de8912f43837e2b1b7fe1d9a9ee46bf7d319c95a3dbe79150f1c5a84e1a9",
+  "search_summary": {
+    "identity_top_one": 10,
+    "identity_total": 10,
+    "median_ms": 494.36400000000003,
+    "queries": 40,
+    "task_top_five": 7,
+    "task_total": 14,
+    "zero_results": 0
+  },
+  "catalog": "c2f637c9649964331ca46d02b76d9292ea7fc4eb02eb33b5148c0c2ff6bac897",
+  "rails_revision": "dc9ba46bc5125880469ef1e0a949b438d0ec23ed",
+  "runtime_projection_observations": [
+    {
+      "name": "Preferences",
+      "version": "1.6.1",
+      "receipt_visible": true,
+      "runtime_status": "verified"
+    },
+    {
+      "name": "StaticArraysCore",
+      "version": "1.4.5",
+      "receipt_visible": true,
+      "runtime_status": "verified"
+    },
+    {
+      "name": "OpenSpecFun_jll",
+      "version": "0.5.6+0",
+      "receipt_visible": true,
+      "runtime_status": "unsupported"
+    },
+    {
+      "name": "DifferentiationInterface",
+      "version": "0.7.22",
+      "receipt_visible": true,
+      "runtime_status": "verified"
+    }
+  ],
+  "label_gap_batch": "batch-gap-002.jsonl",
+  "label_gap_checks": {
+    "01638be4-cac8-462e-b79a-0b27efdc50dd": {
+      "disposition": "no_public_description",
+      "published": true
+    },
+    "a3ea6408-4f0f-48e9-adcd-c36f4f8c8d51": {
+      "disposition": "labeled",
+      "published": true
+    },
+    "b23218b7-182e-4a6f-8a2f-fd0b28659b4a": {
+      "disposition": "labeled",
+      "published": true
+    },
+    "bcf7bb36-e4bf-4a49-9b4d-da80504696a5": {
+      "disposition": "no_public_description",
+      "published": true
+    },
+    "ffd87723-e6a9-4cd7-9586-e664a87b5988": {
+      "disposition": "labeled",
+      "published": true
+    }
+  }
+}

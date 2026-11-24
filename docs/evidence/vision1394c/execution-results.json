@@ -1,0 +1,566 @@
+[
+  {
+    "fence": "loopback_denied_source_read_only_sibling_denied",
+    "generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+    "julia": "1.13.5",
+    "observed_at": "2026-12-13T08:01:15.170216+00:00",
+    "platform": "arm64 macOS laptop",
+    "results": [
+      {
+        "execution_key": "02bc695bfef0c9407c9c60e100b821adc0f0962a466dd387fbe1be240c133023",
+        "load_manifest_sha256": "d5b2c7c8697f83e2351fd7e4fb8b31920340b7c8d01ada4d5272c0e52ca349ff",
+        "publisher_test": {
+          "reason": null,
+          "status": "upstream_test_failed",
+          "test_entry": {
+            "path": "test/runtests.jl",
+            "sha256": "aec4c805e788ebaf04e771f687151d6c7b8f70773709957fbe761737f85ba57b"
+          }
+        },
+        "reason": null,
+        "resolved_manifest_sha256": "d5b2c7c8697f83e2351fd7e4fb8b31920340b7c8d01ada4d5272c0e52ca349ff",
+        "status": "verified",
+        "target": {
+          "dependencies": true,
+          "measure_warm_import": true,
+          "name": "Preferences",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "stratum": "with_dependencies",
+          "subdir": null,
+          "tree": "aef1987d90dcc2e2cbd919ad10b2d25bcce4f418",
+          "upstream_test": true,
+          "uuid": "21216c6a-2e73-6563-6e65-726566657250",
+          "version": "1.6.1"
+        },
+        "test_phase": {
+          "cpu_seconds": 7.996,
+          "depot_delta_bytes": 0,
+          "job_allocated_bytes": 57344,
+          "job_disk_limit_bytes": 268435456,
+          "manifest_after": "0af9bf2d4c85f5a07744263a83d53fee69ea12bda6a331d2bc69acbd0c72d4ec",
+          "manifest_before": "0af9bf2d4c85f5a07744263a83d53fee69ea12bda6a331d2bc69acbd0c72d4ec",
+          "status": "worker_exit",
+          "wall_seconds": 6.938
+        },
+        "warm_import": {
+          "cache_flags": [
+            "--pkgimages=existing",
+            "--compiled-modules=existing"
+          ],
+          "compiled_cache": {
+            "files": 1,
+            "sha256": "7e9ff0f70fe976adbd513928f391829f0053d209b6be4258eb3b0f4f70a132d9"
+          },
+          "manifest_sha256": "d5b2c7c8697f83e2351fd7e4fb8b31920340b7c8d01ada4d5272c0e52ca349ff",
+          "measurement_program_sha256": "efbee7366270875fb0b01bede2263b803e098b6c9b41a3d66bd7c18353a3db81",
+          "median_require_ns": 1328792,
+          "range_require_ns": [
+            1047833,
+            1629875
+          ],
+          "samples": [
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "429f083baf9ad4939a67d655abced9f955bb503ea47cd2c23385dd8ada1a8508",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.604165,
+              "require_ns": 1629875,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "088c684cba136550e7f79afa4581f8257f54bea078e7ce51b30ff9a0af0ae4e4",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.610616,
+              "require_ns": 1328792,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "5c49af86a82dfc223369b261dd77a99d9bf69b3b47d42bbd71b8284768b4b800",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.590067,
+              "require_ns": 1047833,
+              "status": "verified"
+            }
+          ],
+          "status": "verified"
+        }
+      },
+      {
+        "execution_key": "d7d943a0e7201e4ccb618d80e4d3c7fff2983b8d2cd6174e94bef2ac0950e838",
+        "load_manifest_sha256": "9e3c72134c3e848025c5bcb8af3ef87f7d9f8bf51daf0153fe806b38cfaa782a",
+        "publisher_test": {
+          "reason": null,
+          "status": "verified",
+          "test_entry": {
+            "path": "test/runtests.jl",
+            "sha256": "4663583d4a2ad0457282c4ca268be26312b08eda2c799212d1a0f18c1e259f70"
+          }
+        },
+        "reason": null,
+        "resolved_manifest_sha256": "9e3c72134c3e848025c5bcb8af3ef87f7d9f8bf51daf0153fe806b38cfaa782a",
+        "status": "verified",
+        "target": {
+          "dependencies": false,
+          "measure_warm_import": true,
+          "name": "StaticArraysCore",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "stratum": "without_dependencies",
+          "subdir": null,
+          "tree": "bf7e2d0d9ed9ac2a652fd598c0f784910cc759f2",
+          "upstream_test": true,
+          "uuid": "1e83bf80-4336-4d27-bf5d-d5a4f845583c",
+          "version": "1.4.5"
+        },
+        "test_phase": {
+          "cpu_seconds": 2.891,
+          "depot_delta_bytes": 0,
+          "job_allocated_bytes": 36864,
+          "job_disk_limit_bytes": 268435456,
+          "manifest_after": "fa9b232f827145120ca64b1c099c19b7dfeb4e7121f4cb1c50f426f3bf121fd4",
+          "manifest_before": "fa9b232f827145120ca64b1c099c19b7dfeb4e7121f4cb1c50f426f3bf121fd4",
+          "status": "verified",
+          "wall_seconds": 2.736
+        },
+        "warm_import": {
+          "cache_flags": [
+            "--pkgimages=existing",
+            "--compiled-modules=existing"
+          ],
+          "compiled_cache": {
+            "files": 1,
+            "sha256": "bd79a31be3a86c64511088238cbdd71c5615874fcaa96012259e21c5f2ed488c"
+          },
+          "manifest_sha256": "9e3c72134c3e848025c5bcb8af3ef87f7d9f8bf51daf0153fe806b38cfaa782a",
+          "measurement_program_sha256": "efbee7366270875fb0b01bede2263b803e098b6c9b41a3d66bd7c18353a3db81",
+          "median_require_ns": 1048875,
+          "range_require_ns": [
+            1004750,
+            1062291
+          ],
+          "samples": [
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "91dee41a04d3852ee6d6624b304a54f27918f0724b3df5385c6b8bf27dee960d",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.078456,
+              "require_ns": 1004750,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "f3aba49a3615df171145a4556f539407a3f58a157d2235458e0791655cd2a641",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.098999,
+              "require_ns": 1062291,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "d50fb3ef08f035651e39153107d1150662c7133d1c6c47e327d9f2b92ce7e39d",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.087938,
+              "require_ns": 1048875,
+              "status": "verified"
+            }
+          ],
+          "status": "verified"
+        }
+      },
+      {
+        "execution_key": null,
+        "load_manifest_sha256": null,
+        "publisher_test": {
+          "reason": null,
+          "status": null,
+          "test_entry": null
+        },
+        "reason": "archive_unavailable: 201325fc8af9a80438583a3eeddb30a713014c1d",
+        "resolved_manifest_sha256": "339dbba80c07afd251adcaf8e8efb6c7e2dee4a3e34185432124506ec35a2321",
+        "status": "unsupported",
+        "target": {
+          "dependencies": true,
+          "measure_warm_import": true,
+          "name": "OpenSpecFun_jll",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "stratum": "jll",
+          "subdir": null,
+          "tree": "1346c9208249809840c91b26703912dff463d335",
+          "upstream_test": true,
+          "uuid": "efe28fd5-8261-553b-a9e1-b2916fc3738e",
+          "version": "0.5.6+0"
+        },
+        "test_phase": null,
+        "warm_import": {}
+      },
+      {
+        "execution_key": "e949384229ca98b6374f7380e4ee9fc89cd53bbacbaf57db4ec0db9aea7340c6",
+        "load_manifest_sha256": "42e978edf3fdf176a7c0b6e1ace8af1c693c4c501b445674f0d3f0eab9505290",
+        "publisher_test": {
+          "reason": "test_project_scope",
+          "status": "unsupported_test_environment",
+          "test_entry": null
+        },
+        "reason": null,
+        "resolved_manifest_sha256": "fbae0471c79a6211db68d7ae4379c35fba6edfb60cd4b8f94b2e801134fa4472",
+        "status": "verified",
+        "target": {
+          "dependencies": true,
+          "measure_warm_import": true,
+          "name": "DifferentiationInterface",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "stratum": "monorepo",
+          "subdir": "DifferentiationInterface",
+          "tree": "4b6690f3770daf596a0a092203a2e6130d34c53b",
+          "upstream_test": true,
+          "uuid": "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+          "version": "0.7.22"
+        },
+        "test_phase": null,
+        "warm_import": {
+          "cache_flags": [
+            "--pkgimages=existing",
+            "--compiled-modules=existing"
+          ],
+          "compiled_cache": {
+            "files": 4,
+            "sha256": "ce407582d5d3b02842d968799c059af4ba2c9aa76a399b69c425afcf26ac6027"
+          },
+          "manifest_sha256": "42e978edf3fdf176a7c0b6e1ace8af1c693c4c501b445674f0d3f0eab9505290",
+          "measurement_program_sha256": "efbee7366270875fb0b01bede2263b803e098b6c9b41a3d66bd7c18353a3db81",
+          "median_require_ns": 13504125,
+          "range_require_ns": [
+            12639375,
+            16318458
+          ],
+          "samples": [
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "6a53f0d58c35fc2613685d903ec86d72facdb57619f727ffaaa4eb0d2e5e8e91",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.097615,
+              "require_ns": 16318458,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "874f5511051bfd44869beb0b2aeb61fcec28a8e065183f459935864fc4810ed1",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.107216,
+              "require_ns": 12639375,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "c5435f38505e26631dfa4226ec7980202e6a15504a362153e8faf2c92f93fda2",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.079411,
+              "require_ns": 13504125,
+              "status": "verified"
+            }
+          ],
+          "status": "verified"
+        }
+      }
+    ],
+    "run": "capsules-j19bk1eu",
+    "sha256": "45bee2b179ab14e5c8c7a9c263ec612806a38e4aca986be86d297ed56a477842"
+  },
+  {
+    "fence": "loopback_denied_source_read_only_sibling_denied",
+    "generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+    "julia": "1.13.5",
+    "observed_at": "2026-12-13T08:09:25.517598+00:00",
+    "platform": "arm64 macOS laptop",
+    "results": [
+      {
+        "execution_key": null,
+        "load_manifest_sha256": null,
+        "publisher_test": {
+          "reason": null,
+          "status": null,
+          "test_entry": null
+        },
+        "reason": "archive_unavailable: 201325fc8af9a80438583a3eeddb30a713014c1d",
+        "resolved_manifest_sha256": "248bb3e9400f71cfaccff68b7ecb8b948e1399897b423663eb8a55dcd1e9015a",
+        "status": "unsupported",
+        "target": {
+          "dependencies": true,
+          "dependency_pins": [
+            {
+              "name": "ForwardDiff",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "version": "1.5.1"
+            }
+          ],
+          "measure_warm_import": true,
+          "name": "DynamicDiff",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "subdir": null,
+          "tree": "2a949d26327926d20c6f4c7af431099af3d90876",
+          "upstream_test": true,
+          "uuid": "7317a516-7a03-4707-b902-c6dba1468ba0",
+          "version": "0.3.2"
+        },
+        "test_phase": null,
+        "warm_import": {}
+      },
+      {
+        "execution_key": null,
+        "load_manifest_sha256": null,
+        "publisher_test": {
+          "reason": null,
+          "status": null,
+          "test_entry": null
+        },
+        "reason": "archive_unavailable: 0d50780cdc45911825d65a8937174055889f2f3e",
+        "resolved_manifest_sha256": "b4d49499a7ad0325c2a696c293a66117ecea8743321bff81aeab6ed0d4ff8c6c",
+        "status": "unsupported",
+        "target": {
+          "dependencies": true,
+          "dependency_pins": [
+            {
+              "name": "ForwardDiff",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "version": "1.5.1"
+            }
+          ],
+          "measure_warm_import": true,
+          "name": "MathOptInterface",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "subdir": null,
+          "tree": "48883cf3d4bd7bd4bd3ea3dd8b3b4e13a4e42afc",
+          "upstream_test": true,
+          "uuid": "b8f27783-ece8-5eb3-8dc8-9495eed66fee",
+          "version": "1.56.1"
+        },
+        "test_phase": null,
+        "warm_import": {}
+      }
+    ],
+    "run": "capsules-lk5x827v",
+    "sha256": "290d051e091875846bfdc38b736d0de56405f982b4a1ce6e053d978779386c4c"
+  },
+  {
+    "fence": "loopback_denied_source_read_only_sibling_denied",
+    "generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+    "julia": "1.13.5",
+    "observed_at": "2026-12-13T08:16:10.183024+00:00",
+    "platform": "arm64 macOS laptop",
+    "results": [
+      {
+        "execution_key": "9c3df73f44591166e71b1fe2a4d0edb8a9412032dc96a77e9c69b870c66d0b59",
+        "load_manifest_sha256": "b82431cfb7fbb49e601db312c5f396a45c542b5cd1e388ad1dbbcdb6373f0c24",
+        "publisher_test": {
+          "reason": null,
+          "status": "upstream_test_failed",
+          "test_entry": {
+            "path": "test/runtests.jl",
+            "sha256": "03bb7989e7dd8f49e01cefb4e34f9a4affc37fd49955e10bc0c54e3c65b490ef"
+          }
+        },
+        "reason": null,
+        "resolved_manifest_sha256": "b4d49499a7ad0325c2a696c293a66117ecea8743321bff81aeab6ed0d4ff8c6c",
+        "status": "verified",
+        "target": {
+          "dependencies": true,
+          "dependency_pins": [
+            {
+              "name": "ForwardDiff",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "version": "1.5.1"
+            }
+          ],
+          "measure_warm_import": true,
+          "name": "MathOptInterface",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "subdir": null,
+          "tree": "48883cf3d4bd7bd4bd3ea3dd8b3b4e13a4e42afc",
+          "upstream_test": true,
+          "uuid": "b8f27783-ece8-5eb3-8dc8-9495eed66fee",
+          "version": "1.56.1"
+        },
+        "test_phase": {
+          "cpu_seconds": 47.402,
+          "depot_delta_bytes": 0,
+          "job_allocated_bytes": 81920,
+          "job_disk_limit_bytes": 268435456,
+          "manifest_after": "64900b804f8ee2369a5ed70e635331cb3ef81dd1a4bd2615ad9f34e2fd045a29",
+          "manifest_before": "64900b804f8ee2369a5ed70e635331cb3ef81dd1a4bd2615ad9f34e2fd045a29",
+          "status": "worker_exit",
+          "wall_seconds": 49.689
+        },
+        "warm_import": {
+          "cache_flags": [
+            "--pkgimages=existing",
+            "--compiled-modules=existing"
+          ],
+          "compiled_cache": {
+            "files": 28,
+            "sha256": "64ab1dccac1be7e1032cfe64e91065013bebea7e5bdd758feb69f517d6c5f4db"
+          },
+          "manifest_sha256": "b82431cfb7fbb49e601db312c5f396a45c542b5cd1e388ad1dbbcdb6373f0c24",
+          "measurement_program_sha256": "efbee7366270875fb0b01bede2263b803e098b6c9b41a3d66bd7c18353a3db81",
+          "median_require_ns": 1289579583,
+          "range_require_ns": [
+            1193984584,
+            1532166958
+          ],
+          "samples": [
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "50977e652ad920ee39037e47c054768ca8d674f6bb572c0ecee35f2b3a6e8357",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 2.709339,
+              "require_ns": 1289579583,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "5321639d29acd0d572e15aab528227cc919170e37c639441c855e92a5c55c3f4",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 2.698972,
+              "require_ns": 1532166958,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "2657859c01faa26802084c3fb29fee0a5e351b825625cdd6ba7434dfde2fb48e",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 2.685657,
+              "require_ns": 1193984584,
+              "status": "verified"
+            }
+          ],
+          "status": "verified"
+        }
+      }
+    ],
+    "run": "capsules-qsfr3qxv",
+    "sha256": "2ee279c5a5e7d0ee8a0b45069dc6945e94fca6eb37391b9b352f66f00dce5191"
+  },
+  {
+    "fence": "loopback_denied_source_read_only_sibling_denied",
+    "generation": "b6671d79bf06b9dac062ae76f71e3509546fcbe10c62b55b308779dc3c6ca35e",
+    "julia": "1.13.5",
+    "observed_at": "2026-12-13T08:11:03.091058+00:00",
+    "platform": "arm64 macOS laptop",
+    "results": [
+      {
+        "execution_key": "0f9e0970cdd86c09c47d12292f8ac091e814c4cd7540512944c01777e832003e",
+        "load_manifest_sha256": "aaebba1e13ac97bd2ab8f7bca045598920c343bd9b1feb4708623a085b1b3f61",
+        "publisher_test": {
+          "reason": "test_project_scope",
+          "status": "unsupported_test_environment",
+          "test_entry": null
+        },
+        "reason": null,
+        "resolved_manifest_sha256": "248bb3e9400f71cfaccff68b7ecb8b948e1399897b423663eb8a55dcd1e9015a",
+        "status": "verified",
+        "target": {
+          "dependencies": true,
+          "dependency_pins": [
+            {
+              "name": "ForwardDiff",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "version": "1.5.1"
+            }
+          ],
+          "measure_warm_import": true,
+          "name": "DynamicDiff",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "subdir": null,
+          "tree": "2a949d26327926d20c6f4c7af431099af3d90876",
+          "upstream_test": true,
+          "uuid": "7317a516-7a03-4707-b902-c6dba1468ba0",
+          "version": "0.3.2"
+        },
+        "test_phase": null,
+        "warm_import": {
+          "cache_flags": [
+            "--pkgimages=existing",
+            "--compiled-modules=existing"
+          ],
+          "compiled_cache": {
+            "files": 26,
+            "sha256": "0b72cea79150a49a21fe10bfaaa596fcf55f971f3c5860121a04600803768472"
+          },
+          "manifest_sha256": "aaebba1e13ac97bd2ab8f7bca045598920c343bd9b1feb4708623a085b1b3f61",
+          "measurement_program_sha256": "efbee7366270875fb0b01bede2263b803e098b6c9b41a3d66bd7c18353a3db81",
+          "median_require_ns": 172741375,
+          "range_require_ns": [
+            148638709,
+            178291125
+          ],
+          "samples": [
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "72ef873e8a7b515aefe2e11cfa429019f1cdd46c800b22406bdbb79a3db8d9dd",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.621547,
+              "require_ns": 148638709,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "77576d8a1ca1681eab10a3fd3bbca14612f258e8a215812ed0eb0e3c19252d1b",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.61433,
+              "require_ns": 172741375,
+              "status": "verified"
+            },
+            {
+              "hardware": "apple-m3:aarch64:8",
+              "output_sha256": "8342c95000885041f9d282f796df104163048abeab15acea57c5fafa64186192",
+              "platform": "aarch64-apple-darwin-libgfortran5-cxx11-julia_version+1.13.5",
+              "process_wall_s": 1.619789,
+              "require_ns": 178291125,
+              "status": "verified"
+            }
+          ],
+          "status": "verified"
+        }
+      },
+      {
+        "execution_key": null,
+        "load_manifest_sha256": null,
+        "publisher_test": {
+          "reason": null,
+          "status": null,
+          "test_entry": null
+        },
+        "reason": "Julia slot busy",
+        "resolved_manifest_sha256": "b4d49499a7ad0325c2a696c293a66117ecea8743321bff81aeab6ed0d4ff8c6c",
+        "status": "runtime_job_error",
+        "target": {
+          "dependencies": true,
+          "dependency_pins": [
+            {
+              "name": "ForwardDiff",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "version": "1.5.1"
+            }
+          ],
+          "measure_warm_import": true,
+          "name": "MathOptInterface",
+          "registry_uuid": "23338594-aafe-5451-b93e-139f81909106",
+          "subdir": null,
+          "tree": "48883cf3d4bd7bd4bd3ea3dd8b3b4e13a4e42afc",
+          "upstream_test": true,
+          "uuid": "b8f27783-ece8-5eb3-8dc8-9495eed66fee",
+          "version": "1.56.1"
+        },
+        "test_phase": null,
+        "warm_import": {}
+      }
+    ],
+    "run": "capsules-rmx9du69",
+    "sha256": "198605aa843fbdf64b6decc42c389e59eddfc1d8f21fe248b7a90310bd9cbbaf"
+  }
+]

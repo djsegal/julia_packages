@@ -1,15 +1,22 @@
+<% name_counts = package_name_counts(@packages) %>
 <% @packages.each do |package| %>
 
   <li class="border-t border-list-divider">
     <% claim = package.matched_source_claim(params[:s] || params[:search]) %>
-    <%= link_to pkg_path(package), class: "block transition hover:bg-gray-50 focus:bg-gray-50 focus-visible:-outline-offset-2" do %>
-      <div class="px-4 py-4 sm:px-6">
+    <%= link_to pkg_path(package), class: "block transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/40" do %>
+      <div class="px-4 py-3 sm:px-6 sm:py-4">
         <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-          <div class="max-w-full min-w-0 text-md leading-5 text-heavy text-indigo-600 [overflow-wrap:anywhere]">
+          <div class="max-w-full min-w-0 text-base font-semibold leading-6 text-indigo-700 sm:leading-5 dark:text-indigo-300 [overflow-wrap:anywhere]">
             <% if package.julia_runtime? %>
               Julia runtime
             <% else %>
               <%= highlight_package_match(package.name) %><%= ".jl" if package.registered? && !package.name.to_s.end_with?(".jl") %>
+            <% end %>
+            <% if name_counts.fetch(package.name.to_s.downcase.delete_suffix(".jl"), 0) > 1 %>
+              <% origin = Package.activity_repository(package.repository_url) %>
+              <span class="mt-1 block text-xs font-normal text-gray-600 dark:text-gray-300" data-package-source>
+                <%= origin ? [origin.delete_prefix("https://"), package.catalog_metadata["subdir"].presence].compact.join(" · ") : package.uuid || package.slug %>
+              </span>
             <% end %>
           </div>
           <% requests = package.catalog_metadata.dig("downloads", "successful_user_requests") if @package_header == "Most requested" && params[:sort] != "stars" %>
@@ -19,7 +26,7 @@
           <% elsif @package_browse_sort.in?(%w[updated created]) %>
             <% pushed = @package_browse_sort == "updated" %>
             <% observed = pushed ? package.updated : package.created %>
-            <span class="ms-auto text-sm text-gray-600">
+            <span class="text-sm tabular-nums text-gray-500 dark:text-gray-400 ms-auto">
               <%= pushed ? "Pushed" : "Repository created" %>
               <% if observed %>
                 <time datetime="<%= observed.iso8601 %>"><%= l(observed.to_date, format: :long) %></time>
@@ -28,11 +35,13 @@
               <% end %>
             </span>
           <% elsif increase || requests || package.stars || @package_header != "Most requested" %>
-            <span class="ms-auto text-sm text-gray-600">
+            <% request_format = { units: { thousand: "k", million: "M", billion: "B" }, precision: (increase || requests).to_i >= 1_000_000 ? 2 : 1, significant: false, format: "%n%u" } %>
+            <span class="text-sm tabular-nums text-gray-500 dark:text-gray-400 ms-auto"
+                  title="<%= number_with_delimiter(increase || requests || package.stars) %>">
               <%= if increase
-                    "+#{number_with_delimiter(increase)} requests"
+                    "+#{number_to_human(increase, **request_format)} requests"
                   elsif requests
-                    "#{number_with_delimiter(requests)} requests"
+                    "#{number_to_human(requests, **request_format)} requests"
                   elsif package.stars
                     label = package.catalog_metadata["subdir"].present? ? "repository star" : "star"
                     "#{number_with_delimiter(package.stars)} #{label.pluralize(package.stars)}"
@@ -43,20 +52,20 @@
           <% end %>
         </div>
         <% if package.stdlib %>
-          <p class="mt-1 text-xs font-semibold text-indigo-700">Standard library · Julia <%= package.stdlib["julia_version"] %></p>
+          <p class="mt-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300">Standard library · Julia <%= package.stdlib["julia_version"] %></p>
         <% end %>
         <% if (reason = package.try(:search_reason)) %>
-          <p class="mt-1 text-xs text-gray-600">
+          <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">
             <%= reason %>
             <% if !claim && package.registered? %> · Registered<% elsif !claim && !package.stdlib && !package.unresolved_source? %> · <%= package.uuid ? "Verified unregistered" : "Legacy" %><% end %>
             <% if reason == "Exact name" && package.uuid %> · <%= package.uuid %><% end %>
           </p>
         <% end %>
         <% if package.registry_deprecations.any? %>
-          <p class="mt-1 text-xs font-medium text-gray-700">Deprecated in <%= package.registry_deprecations.map { |row| row.dig("registry", "name") }.uniq.join(", ") %></p>
+          <p class="mt-1 text-xs font-medium text-gray-700 dark:text-gray-300">Deprecated in <%= package.registry_deprecations.map { |row| row.dig("registry", "name") }.uniq.join(", ") %></p>
         <% end %>
         <% if package.description.present? %>
-          <p class="mt-2 break-words text-sm leading-5 text-gray-600" data-package-description>
+          <p class="mt-1 wrap-anywhere text-sm leading-5 text-gray-700 dark:text-gray-400" data-package-description>
             <%= highlight_package_match(package.description) %>
           </p>
         <% end %>
@@ -65,25 +74,25 @@
     <% if claim %>
       <div class="px-4 pb-4 text-sm sm:px-6">
         <%= link_to claim["name"], pkg_path(package, source_claim: claim["name"], anchor: "source-claims"),
-                    class: "inline-flex min-h-6 items-center text-indigo-700 underline" %>
+                    class: "inline-flex min-h-6 items-center text-indigo-700 dark:text-indigo-300 underline" %>
       </div>
     <% end %>
     <% if (manual = package.stdlib_match) %>
-      <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
-        <%= link_to manual["symbol"], manual["source"], class: "break-words font-medium text-indigo-700 underline" %>
+      <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
+        <%= link_to manual["symbol"], manual["source"], class: "break-words font-medium text-indigo-700 dark:text-indigo-300 underline" %>
       </div>
     <% elsif (passage = @search_passages&.[](package.try(:search_passage_id))) %>
-      <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
+      <div class="mx-4 mb-4 rounded-md border border-list-divider bg-gray-50 dark:bg-gray-800 px-3 py-2 text-sm sm:mx-6" data-match-evidence>
         <% reviewed = @reviewed_search_passage_ids&.include?(passage.id) %>
         <% composition = passage.current_composition if reviewed %>
-        <p class="line-clamp-5 break-words whitespace-pre-wrap text-gray-700 sm:line-clamp-8"><%= composition&.fetch("finding") || passage.excerpt %></p>
-        <p class="mt-2 break-words text-xs text-gray-600">
+        <p class="line-clamp-5 break-words whitespace-pre-wrap text-gray-700 dark:text-gray-300 sm:line-clamp-8"><%= composition&.fetch("finding") || package_search_excerpt(passage) %></p>
+        <p class="mt-2 break-words text-xs text-gray-600 dark:text-gray-300">
           <%= link_to(passage.source_only? ? "Pinned publisher source" : "Version #{passage.locator['version']} source",
-                      evidence_path(passage.id, julia_version: @package_julia_version), class: "font-medium text-indigo-700 underline") %>
-          · <%= passage.evidence_role.humanize %> · <%= passage.locator["path"] %> · lines <%= passage.locator.values_at("first_line", "last_line").join("–") %>
+                      evidence_path(passage.id, julia_version: @package_julia_version), class: "font-medium text-indigo-700 dark:text-indigo-300 underline") %>
+          · <%= passage.evidence_role.humanize %> · <%= passage.locator["path"] %> · <%= source_line_label(passage.locator.values_at("first_line", "last_line")) %>
           <% if reviewed %>
             · <%= link_to "Workflow evidence", evidence_index_path(**evidence_filter_params, search: package_query, package: package.uuid),
-                           class: "font-medium text-indigo-700 underline" %>
+                           class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>
           <% end %>
         </p>
       </div>

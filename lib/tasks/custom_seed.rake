@@ -13,6 +13,15 @@ namespace :custom_seed do
     end
   end
 
+  desc "Reconcile reviewed legacy package aliases independently of a catalog refresh"
+  task :legacy_aliases, [:slug] => :environment do |_, args|
+    slugs = [args[:slug], *args.extras].compact
+    Package.transaction do
+      Package.connection.execute("SELECT pg_advisory_xact_lock(#{CatalogImport::LOCK_ID})")
+      LegacyPackageAliases.apply(CatalogImport::LEGACY_ALIASES, slugs: slugs)
+    end
+  end
+
   desc "Import preserved README snapshots for matching package repositories"
   task readmes: :environment do
     root = Pathname.new(ENV.fetch("JULIAPACKAGES_JULIA_ROOT", Rails.root.join("../JuliaPackages.jl")))
@@ -68,7 +77,7 @@ namespace :custom_seed do
              Arel.sql("catalog_metadata->'label_review'->'readme_conflict'->>'revision'"),
              Arel.sql("packages.search IS NULL OR packages.search = concat_ws(' ', packages.name, packages.description)")).each do |id, name, description, uuid, evidence, disputed, search_missing|
         source, oid = evidence.values_at("source", "oid")
-        next unless (source&.end_with?("/README.md") || evidence["source_kind"] == "release_tree")
+        next unless (source&.match?(%r{/README\.md\z}i) || evidence["source_kind"] == "release_tree")
         lookup = cache.keys(uuid, evidence)
         next if lookup.empty?
 

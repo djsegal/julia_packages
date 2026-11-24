@@ -1,0 +1,3272 @@
+{
+  "snapshot": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+  "corpus_sha256": "b96f50c1ed52c0036f6061f76c92008311f6b6542b2ac1bc6c6dcdb91310b1f7",
+  "vectors_sha256": "b71e59c3e1b0a71d0685545ef2dc269776982f411c439430cac33f1dd5763fd9",
+  "model": "minishlab/potion-retrieval-32M",
+  "model_revision": "6fc8051fab2a1e0ee76689cf08c853792ac285e7",
+  "preprocessing": "passage-verbatim-v1",
+  "eligible_passages": 533991,
+  "retained_passages": 553778,
+  "ranking_floor": 0.55,
+  "compute_hour_rate": 0.0,
+  "minimum_task_hits": 11,
+  "metrics": {
+    "lexical": {
+      "identity_top_one": 10,
+      "symbol_top_five": 3,
+      "task_top_five": 7,
+      "retrieval_negative_abstentions": 3,
+      "negative_abstentions": 3,
+      "supported_answers": 2,
+      "emitted_answers": 2,
+      "median_ms": 135.082,
+      "elapsed_seconds_per_useful_answer": 13.9088755,
+      "estimated_compute_cost_per_useful_answer": 0.0,
+      "external_api_cost": 0
+    },
+    "fused": {
+      "identity_top_one": 10,
+      "symbol_top_five": 3,
+      "task_top_five": 11,
+      "retrieval_negative_abstentions": 3,
+      "negative_abstentions": 3,
+      "supported_answers": 6,
+      "emitted_answers": 6,
+      "median_ms": 135.088,
+      "elapsed_seconds_per_useful_answer": 5.936853166666666,
+      "estimated_compute_cost_per_useful_answer": 0.0,
+      "external_api_cost": 0
+    }
+  },
+  "semantic_promotion": true,
+  "results": [
+    {
+      "query": "Example",
+      "intent": "identity",
+      "targets": [
+        "7876af07-990d-54b4-ab0e-23690620f79a"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 83.347,
+        "packages": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 83.35,
+        "packages": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "Example.jl",
+      "intent": "identity",
+      "targets": [
+        "7876af07-990d-54b4-ab0e-23690620f79a"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 15.114,
+        "packages": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 15.117,
+        "packages": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "Makie",
+      "intent": "identity",
+      "targets": [
+        "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 22.125,
+        "packages": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 22.127,
+        "packages": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "CSV",
+      "intent": "identity",
+      "targets": [
+        "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 41.895,
+        "packages": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 41.897,
+        "packages": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "DataFrames",
+      "intent": "identity",
+      "targets": [
+        "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 40.401,
+        "packages": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 40.403,
+        "packages": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "Plots",
+      "intent": "identity",
+      "targets": [
+        "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 18.912,
+        "packages": [
+          {
+            "name": "Plots",
+            "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+            "url": "/p/plots",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 18.914,
+        "packages": [
+          {
+            "name": "Plots",
+            "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+            "url": "/p/plots",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "OrdinaryDiffEq",
+      "intent": "identity",
+      "targets": [
+        "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 7.902,
+        "packages": [
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 7.904,
+        "packages": [
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "StatsBase",
+      "intent": "identity",
+      "targets": [
+        "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 8.793,
+        "packages": [
+          {
+            "name": "StatsBase",
+            "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+            "url": "/p/statsbase",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 8.795,
+        "packages": [
+          {
+            "name": "StatsBase",
+            "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+            "url": "/p/statsbase",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "CairoMakie",
+      "intent": "identity",
+      "targets": [
+        "13f3f980-e62b-5c42-98c6-ff1f3baf88f0"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 9.217,
+        "packages": [
+          {
+            "name": "CairoMakie",
+            "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+            "url": "/p/cairomakie",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 9.218,
+        "packages": [
+          {
+            "name": "CairoMakie",
+            "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+            "url": "/p/cairomakie",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "7876af07-990d-54b4-ab0e-23690620f79a",
+      "intent": "identity",
+      "targets": [
+        "7876af07-990d-54b4-ab0e-23690620f79a"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 2.956,
+        "packages": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 2.958,
+        "packages": [
+          {
+            "name": "Example",
+            "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+            "url": "/p/example",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "stiff differential equations",
+      "intent": "task",
+      "targets": [
+        "dassl",
+        "delaydiffeq",
+        "ordinarydiffeq",
+        "ordinarydiffeqbdf",
+        "ordinarydiffeqrosenbrock",
+        "sundials"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 566.583,
+        "packages": [
+          {
+            "name": "Sundials",
+            "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+            "url": "/p/sundials",
+            "evidence": {
+              "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "6.8.1",
+              "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d",
+              "blob": "c11a3334db013dc70e1cd28ac418f90a4cdd986e",
+              "path": "README.md",
+              "first_line": 17,
+              "last_line": 28,
+              "url": "/evidence/49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d",
+              "source": null,
+              "sha256": "c075693c45be1a0123c599f73483cb8b864a36295026b36168e77f9a6de8fee2"
+            }
+          },
+          {
+            "name": "ParameterizedFunctions",
+            "uuid": "65888b18-ceab-5e60-b2b9-181511a3b968",
+            "url": "/p/parameterizedfunctions",
+            "evidence": {
+              "uuid": "65888b18-ceab-5e60-b2b9-181511a3b968",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "5.27.2",
+              "tree": "76a0c2ae981d55b5b04b10628040869f17da6d61",
+              "blob": "2f2e4ef7e7e5e39c7bf0ccb8bd943155f2cdd122",
+              "path": "README.md",
+              "first_line": 24,
+              "last_line": 51,
+              "url": "/evidence/2d9fadd81fb8bd87fd78cf2f51c965ec13882b1d0ec7ea359d5c5a54ed79e71e",
+              "source": "https://github.com/SciML/ParameterizedFunctions.jl/blob/076d393ea16d03991ed4c3486b05417501a26e33/README.md#L24-L51",
+              "sha256": "a23bd3f4c28cdb4b65299f03816c73b0d49b3cb59107ec4f95502a655a32034d"
+            }
+          },
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "evidence": {
+              "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "7.8.1",
+              "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8",
+              "blob": "042b178c4b1deb6bbb25d9c8e11b125946a2cbdc",
+              "path": "docs/src/imex/IMEXBDF.md",
+              "first_line": 7,
+              "last_line": 7,
+              "url": "/evidence/93c4ebac9e5a0190135f30cd80fe3c23b0e5fbaf05758014c502de4200370f0c",
+              "source": null,
+              "sha256": "976ca47eabb8e60b7c56f060034ebff5a8f65c3d9d061211dd287569cac8d386"
+            }
+          },
+          {
+            "name": "SciMLWorkshop",
+            "uuid": "6821e370-b0bb-497c-beb7-809790cbeb12",
+            "url": "/p/scimlworkshop",
+            "evidence": {
+              "uuid": "6821e370-b0bb-497c-beb7-809790cbeb12",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.3",
+              "tree": "9e2ffad6f50ba6cf1f519919ca82aa827e88e61c",
+              "blob": "591b976a225be0372c39d1c6e0ee8f7f2ac4baea",
+              "path": "docs/src/exercises/stiffbio_uncertainty.md",
+              "first_line": 33,
+              "last_line": 39,
+              "url": "/evidence/c1acd20848670feb9f0a1aded61f95a33bccef4464868d2866140ece4e1084e8",
+              "source": "https://github.com/SciML/SciMLWorkshop.jl/blob/6894176ee5a76b040245970dd0ad832179bdb755/docs/src/exercises/stiffbio_uncertainty.md#L33-L39",
+              "sha256": "8b3ab61eab12ce8cc6b656a78332797ce47cfd8aedc19d660f56e2a962be56a6"
+            }
+          },
+          {
+            "name": "EarthSciMLBase",
+            "uuid": "e53f1632-a13c-4728-9402-0c66d48804b0",
+            "url": "/p/earthscimlbase",
+            "evidence": {
+              "uuid": "e53f1632-a13c-4728-9402-0c66d48804b0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.25.14",
+              "tree": "8ad4c33d73c9871d6c5a483e4d9d343bfbd215c2",
+              "blob": "92d9a43acc0532908c07f149b922676e0f6ad23e",
+              "path": "src/solver_strategies.jl",
+              "first_line": 9,
+              "last_line": 23,
+              "url": "/evidence/0adcf208eecd1691bc01ac353cce0c94195ec3654ab560f86900d0e4b64f7774",
+              "source": null,
+              "sha256": "17e99cc37635ef9333d1ec5f9d729d847f18fca5c603bc78b827f80d213736a3"
+            }
+          }
+        ],
+        "answer": {
+          "blob": "c11a3334db013dc70e1cd28ac418f90a4cdd986e",
+          "name": "Sundials",
+          "path": "README.md",
+          "commit": null,
+          "sha256": "c075693c45be1a0123c599f73483cb8b864a36295026b36168e77f9a6de8fee2",
+          "source": null,
+          "version": "6.8.1",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 28,
+          "first_line": 17,
+          "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+          "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d",
+          "kind": "paragraph",
+          "symbol": null,
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d"
+        }
+      },
+      "fused": {
+        "hit": true,
+        "ms": 6995.35,
+        "packages": [
+          {
+            "name": "OrdinaryDiffEq",
+            "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+            "url": "/p/ordinarydiffeq",
+            "evidence": {
+              "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "7.8.1",
+              "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8",
+              "blob": "042b178c4b1deb6bbb25d9c8e11b125946a2cbdc",
+              "path": "docs/src/imex/IMEXBDF.md",
+              "first_line": 7,
+              "last_line": 7,
+              "url": "/evidence/93c4ebac9e5a0190135f30cd80fe3c23b0e5fbaf05758014c502de4200370f0c",
+              "source": null,
+              "sha256": "976ca47eabb8e60b7c56f060034ebff5a8f65c3d9d061211dd287569cac8d386"
+            }
+          },
+          {
+            "name": "SciMLWorkshop",
+            "uuid": "6821e370-b0bb-497c-beb7-809790cbeb12",
+            "url": "/p/scimlworkshop",
+            "evidence": {
+              "uuid": "6821e370-b0bb-497c-beb7-809790cbeb12",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.3",
+              "tree": "9e2ffad6f50ba6cf1f519919ca82aa827e88e61c",
+              "blob": "591b976a225be0372c39d1c6e0ee8f7f2ac4baea",
+              "path": "docs/src/exercises/stiffbio_uncertainty.md",
+              "first_line": 33,
+              "last_line": 39,
+              "url": "/evidence/c1acd20848670feb9f0a1aded61f95a33bccef4464868d2866140ece4e1084e8",
+              "source": "https://github.com/SciML/SciMLWorkshop.jl/blob/6894176ee5a76b040245970dd0ad832179bdb755/docs/src/exercises/stiffbio_uncertainty.md#L33-L39",
+              "sha256": "8b3ab61eab12ce8cc6b656a78332797ce47cfd8aedc19d660f56e2a962be56a6"
+            }
+          },
+          {
+            "name": "DiffEqSensitivity",
+            "uuid": "41bf760c-e81c-5289-8e54-58b1f1f8abe2",
+            "url": "/p/diffeqsensitivity-94c71781-7145-4575-bf90-fe053551c6d4",
+            "evidence": {
+              "uuid": "41bf760c-e81c-5289-8e54-58b1f1f8abe2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "6.79.0",
+              "tree": "87fd2c08bd8749906cdf253a240b21a5c92b7214",
+              "blob": "8716a0923e009a06dcb404bb061e10810ec59d61",
+              "path": "docs/src/dae_fitting/physical_constraints.md",
+              "first_line": 3,
+              "last_line": 9,
+              "url": "/evidence/0a74731d67ce453089bd915054de14eea8d8eb43f32d3b1262f69e1cf0fe0130",
+              "source": "https://github.com/SciML/DiffEqSensitivity.jl/blob/9f7d78d103729127b746c3be5aa50ca8720d9162/docs/src/dae_fitting/physical_constraints.md#L3-L9",
+              "sha256": "d6f7de1addf72bd7ea3a92aae3ceeb1f53327edb9abda2e40d431f51005a811e"
+            }
+          },
+          {
+            "name": "CollocationIRK",
+            "uuid": "3779a08a-8b2c-4d19-ac40-7acb68237a94",
+            "url": "/p/collocationirk",
+            "evidence": {
+              "uuid": "3779a08a-8b2c-4d19-ac40-7acb68237a94",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "28ffd8a63e085631d66cd2739950256c64eed924",
+              "blob": "817c8d70d2a5b04cacce63f03321c9cab047064a",
+              "path": "README.md",
+              "first_line": 101,
+              "last_line": 103,
+              "url": "/evidence/67396ec71a9dfa15e97bdb79195603f376a5004bdae6b93b1effa5794d0628f0",
+              "source": "https://github.com/Sreeram-Shankar/CollocationIRK.jl/blob/dce844892622552a48ae2e72f6b43f2350ac7fec/README.md#L101-L103",
+              "sha256": "2a17718e8692ffb2931e872050e5cd55b3be52e622c0bd18c31944783c8ca91c"
+            }
+          },
+          {
+            "name": "Sundials",
+            "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+            "url": "/p/sundials",
+            "evidence": {
+              "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "6.8.1",
+              "tree": "e63628d3388c7071d3b20bf8c9268bc01775932d",
+              "blob": "c11a3334db013dc70e1cd28ac418f90a4cdd986e",
+              "path": "README.md",
+              "first_line": 17,
+              "last_line": 28,
+              "url": "/evidence/49734f8edc60cc7ba4c6e208c0fe912ac3b30af21736e84d00f204e60219828d",
+              "source": null,
+              "sha256": "c075693c45be1a0123c599f73483cb8b864a36295026b36168e77f9a6de8fee2"
+            }
+          }
+        ],
+        "answer": {
+          "blob": "042b178c4b1deb6bbb25d9c8e11b125946a2cbdc",
+          "name": "OrdinaryDiffEq",
+          "path": "docs/src/imex/IMEXBDF.md",
+          "commit": null,
+          "sha256": "976ca47eabb8e60b7c56f060034ebff5a8f65c3d9d061211dd287569cac8d386",
+          "source": null,
+          "version": "7.8.1",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 7,
+          "first_line": 7,
+          "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+          "tree": "bae9b8e5f1d00e51c554648e5094e215164a19f8",
+          "kind": "paragraph",
+          "symbol": null,
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/93c4ebac9e5a0190135f30cd80fe3c23b0e5fbaf05758014c502de4200370f0c"
+        }
+      }
+    },
+    {
+      "query": "read csv missing values",
+      "intent": "task",
+      "targets": [
+        "csv",
+        "csvfiles"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 2600.575,
+        "packages": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "evidence": {
+              "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+              "blob": "e33448cf4e2e94313cee0dec2539028e22b7d60d",
+              "path": "docs/src/reading.md",
+              "first_line": 197,
+              "last_line": 203,
+              "url": "/evidence/6263beb7d57b89c53bbef8d0e68676a086df1807b355a9ce32b53bedd636cefa",
+              "source": null,
+              "sha256": "12e2a21053e4ae4ccfa79fc4933355a7126ad7ccb9ea0cdd8f2ca41e336ef362"
+            }
+          },
+          {
+            "name": "FluorescenceCorrelationFitting",
+            "uuid": "4b8222f9-91d6-4fc3-8988-c3d342909eae",
+            "url": "/p/fluorescencecorrelationfitting",
+            "evidence": {
+              "uuid": "4b8222f9-91d6-4fc3-8988-c3d342909eae",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.2",
+              "tree": "217338d6823aca917fca9e129aefe9ec9e2812d6",
+              "blob": "afcfc4d9c7d849942440b8c8b3fdbbff0550887e",
+              "path": "src/reading.jl",
+              "first_line": 42,
+              "last_line": 42,
+              "url": "/evidence/0c021967399979d400591b74668ff4ad79876845c8b5011ea999fd5a4cce618d",
+              "source": null,
+              "sha256": "fd1eb555f0a73a1694d49532a171f0ddfdc51cca415ded408ff9e48a46ed2f6d"
+            }
+          },
+          {
+            "name": "Mice",
+            "uuid": "d4678d24-b338-4f96-a2c8-a66549d61c16",
+            "url": "/p/mice",
+            "evidence": {
+              "uuid": "d4678d24-b338-4f96-a2c8-a66549d61c16",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.4.1",
+              "tree": "8593930de0e218ce775241047ad06db55cb62223",
+              "blob": "84d800bfe4b7be1ce5ae05fe7a2eac4a16f1cadb",
+              "path": "docs/src/multithreading.md",
+              "first_line": 8,
+              "last_line": 23,
+              "url": "/evidence/28bd699963254034e7efbc5a14ece2ab9226f28ea9b6a03ca11bf86219313e4c",
+              "source": null,
+              "sha256": "b3f90416d469acf01ed93bc3befc53ab04d42e15eafd8d7e536a54237859e7f4"
+            }
+          },
+          {
+            "name": "TidierFiles",
+            "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+            "url": "/p/tidierfiles",
+            "evidence": {
+              "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.2",
+              "tree": "b8fb03ef777ca8230710c83ebe779cf0eaa2e717",
+              "blob": "d2ffd868e5c374de38deb5f2ac526611b3138aac",
+              "path": "README.md",
+              "first_line": 16,
+              "last_line": 31,
+              "url": "/evidence/63e96ae6a0c98ba3d3fe0b0d3e83e4528231d5b08e6f60750a566e87aeb9e034",
+              "source": "https://github.com/TidierOrg/TidierFiles.jl/blob/ad7fc93a8321746353c8aa7e3bf5437c02642790/README.md#L16-L31",
+              "sha256": "92c6194fc96e41c8bfe7e541b8f602edafa24f981b075db2d448441f8948d981"
+            }
+          },
+          {
+            "name": "JuMPConverter",
+            "uuid": "8688f9d9-1483-4eb8-83e1-9bdd47b3f0f9",
+            "url": "/p/jumpconverter",
+            "evidence": {
+              "uuid": "8688f9d9-1483-4eb8-83e1-9bdd47b3f0f9",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "3c39829f848f7d5fee88b990fdb571c6ebf45192",
+              "blob": "d05cef8916e42dcf12fa1214f91f526fbd85c4b3",
+              "path": "src/AMPL/csv.jl",
+              "first_line": 146,
+              "last_line": 154,
+              "url": "/evidence/e6c2a7474114684c0f9176d2e8a175ee0ed4162259d3a7993bc062e6562f5078",
+              "source": null,
+              "sha256": "00c0bfd6d940d373d33cad4a2712c284e96b42da142674a21deaf3f845c3ffd7"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 2700.212,
+        "packages": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "evidence": {
+              "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+              "blob": "e33448cf4e2e94313cee0dec2539028e22b7d60d",
+              "path": "docs/src/reading.md",
+              "first_line": 197,
+              "last_line": 203,
+              "url": "/evidence/6263beb7d57b89c53bbef8d0e68676a086df1807b355a9ce32b53bedd636cefa",
+              "source": null,
+              "sha256": "12e2a21053e4ae4ccfa79fc4933355a7126ad7ccb9ea0cdd8f2ca41e336ef362"
+            }
+          },
+          {
+            "name": "CurricularAnalytics",
+            "uuid": "593ffa3d-269e-5d81-88bc-c3b6809c35a6",
+            "url": "/p/curricularanalytics",
+            "evidence": {
+              "uuid": "593ffa3d-269e-5d81-88bc-c3b6809c35a6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.5.1",
+              "tree": "3048a55726aaba9db346349479d7780b4f682a11",
+              "blob": "c3ee279791b32c70a2b3a3eeb69b0a22ba0836e6",
+              "path": "src/DataHandler.jl",
+              "first_line": 9,
+              "last_line": 23,
+              "url": "/evidence/ac6980c3d257788014c0c6622a4f434db27460fc90b82c9a30faf396f4762d95",
+              "source": null,
+              "sha256": "cb10442583914823bc263082c6763a6b8cfaec58837e284602e48a365abe1701"
+            }
+          },
+          {
+            "uuid": "9d95f2ec-7b3d-5a63-8d20-e2491e220bb9",
+            "name": "TypedTables",
+            "passage_id": "1bb759940a2dd0e53cf28991fd748b92387134d2e2d42c1acbc5fb82a4465143"
+          },
+          {
+            "name": "FluorescenceCorrelationFitting",
+            "uuid": "4b8222f9-91d6-4fc3-8988-c3d342909eae",
+            "url": "/p/fluorescencecorrelationfitting",
+            "evidence": {
+              "uuid": "4b8222f9-91d6-4fc3-8988-c3d342909eae",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.2",
+              "tree": "217338d6823aca917fca9e129aefe9ec9e2812d6",
+              "blob": "afcfc4d9c7d849942440b8c8b3fdbbff0550887e",
+              "path": "src/reading.jl",
+              "first_line": 42,
+              "last_line": 42,
+              "url": "/evidence/0c021967399979d400591b74668ff4ad79876845c8b5011ea999fd5a4cce618d",
+              "source": null,
+              "sha256": "fd1eb555f0a73a1694d49532a171f0ddfdc51cca415ded408ff9e48a46ed2f6d"
+            }
+          },
+          {
+            "uuid": "9b87118b-4619-50d2-8e1e-99f35a4d4d9d",
+            "name": "PackageCompiler",
+            "passage_id": "0cd2a43c2d10287bd0ffc158b505e1d3f6fdc33658f1891d110bce60cf175443"
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "linear mixed models",
+      "intent": "task",
+      "targets": [
+        "metida",
+        "mixedmodels",
+        "mixedmodelsim"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 440.485,
+        "packages": [
+          {
+            "name": "FlxQTL",
+            "uuid": "ede81e08-c6d8-4fe3-94c2-f928d9d678ed",
+            "url": "/p/flxqtl",
+            "evidence": null
+          },
+          {
+            "name": "BulkLMM",
+            "uuid": "b8d15608-0852-4141-ae38-222578e2ed7b",
+            "url": "/p/bulklmm",
+            "evidence": null
+          },
+          {
+            "name": "FaSTLMMlight",
+            "uuid": "26e330ee-2514-4fac-b42d-929ac0d6997d",
+            "url": "/p/fastlmmlight",
+            "evidence": null
+          },
+          {
+            "name": "BulkLMM",
+            "uuid": "654ff64a-de8a-4d95-ac2a-94859e9c1c25",
+            "url": "/p/bulklmm-ac088af4-5685-4765-82d7-2ae9ca905a46",
+            "evidence": null
+          },
+          {
+            "name": "FaSTLMM",
+            "uuid": "18d3ab0b-97fc-5e2b-aa05-5bdf3eee57bb",
+            "url": "/p/fastlmm",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 541.03,
+        "packages": [
+          {
+            "name": "Margins",
+            "uuid": "883ce5cb-1d42-4db9-84e7-eea888f0a17e",
+            "url": "/p/margins",
+            "evidence": {
+              "uuid": "883ce5cb-1d42-4db9-84e7-eea888f0a17e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "3.1.0",
+              "tree": "953080463a16551f775d2f9d5a97e665cbbbc121",
+              "blob": "b33c2a8fbb176340ca2469a9f56ada721a91acc8",
+              "path": "docs/src/index.md",
+              "first_line": 163,
+              "last_line": 163,
+              "url": "/evidence/b647a297266826ea810800e29583237cb5f0686718511795f2dc2de2ce6983e6",
+              "source": "https://github.com/emfeltham/Margins.jl/blob/d50507f9ddc041325b403c040c5d5952316b586c/docs/src/index.md#L163-L163",
+              "sha256": "c530e7df3d33ab27366ab58b1c91f76379c477f3be798c7948a3c0de9f94ca56"
+            }
+          },
+          {
+            "name": "MixedModels",
+            "uuid": "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+            "url": "/p/mixedmodels",
+            "evidence": {
+              "uuid": "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "5.14.0",
+              "tree": "ab9bcdb8c717daf7b831637ce4803a64c5033d2a",
+              "blob": "8458b4d6747884530309e97d12bb80f1ec94e90e",
+              "path": "docs/src/index.md",
+              "first_line": 17,
+              "last_line": 30,
+              "url": "/evidence/4356034012dc82810ba4b58c182cd726a356524278ccc5acec857e71a9b0cecc",
+              "source": null,
+              "sha256": "a36f501d7d817e840a745d1379118cf39a05ff7a53b6c9337f77ac62bb3721c4"
+            }
+          },
+          {
+            "name": "Metida",
+            "uuid": "a1dec852-9fe5-11e9-361f-8d9fde67cfa2",
+            "url": "/p/metida",
+            "evidence": {
+              "uuid": "a1dec852-9fe5-11e9-361f-8d9fde67cfa2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.17.3",
+              "tree": "49a4a7c1974d29ddbe2f954f2f43c4313d105dcc",
+              "blob": "a42bf86027a4e7c9af6c61088cfc2395dc813dfb",
+              "path": "docs/src/index.md",
+              "first_line": 9,
+              "last_line": 9,
+              "url": "/evidence/c72257a2e7dcbfcaa75347415ac8a3a87428ab3c90e81a1d5e0ea23d378e1f30",
+              "source": "https://storage.julialang.net/package/a1dec852-9fe5-11e9-361f-8d9fde67cfa2/49a4a7c1974d29ddbe2f954f2f43c4313d105dcc",
+              "sha256": "16c8ff20a7cdb09130f595358ad3778953d83b79bb62448c53dd51fc386b2375"
+            }
+          },
+          {
+            "name": "Effects",
+            "uuid": "8f03c58b-bd97-4933-a826-f71b64d2cca2",
+            "url": "/p/effects",
+            "evidence": {
+              "uuid": "8f03c58b-bd97-4933-a826-f71b64d2cca2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.7.1",
+              "tree": "a7341cb28382499457099dbfb2c064d9c03ddfba",
+              "blob": "0a6f36ab3e8aac059747a1bd983996fee68518f7",
+              "path": "docs/src/emmeans.md",
+              "first_line": 81,
+              "last_line": 90,
+              "url": "/evidence/cfdf93fc0d6ff1720313cb58c30453806ae283e20296577f56fc38b4b5d87a3e",
+              "source": "https://github.com/beacon-biosignals/Effects.jl/blob/958ed97874aec23d2f377b16ff1dbf710aa3f0cb/docs/src/emmeans.md#L81-L90",
+              "sha256": "1c376e0dfadf66230bc10b3a8e05a038384d4d24fa4e1caf749d0bc65a59fb76"
+            }
+          },
+          {
+            "name": "FlxQTL",
+            "uuid": "ede81e08-c6d8-4fe3-94c2-f928d9d678ed",
+            "url": "/p/flxqtl",
+            "evidence": null
+          }
+        ],
+        "answer": {
+          "blob": "8458b4d6747884530309e97d12bb80f1ec94e90e",
+          "name": "MixedModels",
+          "path": "docs/src/index.md",
+          "commit": null,
+          "sha256": "a36f501d7d817e840a745d1379118cf39a05ff7a53b6c9337f77ac62bb3721c4",
+          "source": null,
+          "version": "5.14.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 30,
+          "first_line": 17,
+          "uuid": "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+          "tree": "ab9bcdb8c717daf7b831637ce4803a64c5033d2a",
+          "kind": "paragraph",
+          "symbol": null,
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/4356034012dc82810ba4b58c182cd726a356524278ccc5acec857e71a9b0cecc"
+        }
+      }
+    },
+    {
+      "query": "automatic differentiation",
+      "intent": "task",
+      "targets": [
+        "differentiationinterface",
+        "diffractor",
+        "enzyme",
+        "finitediff",
+        "forwarddiff",
+        "reversediff",
+        "zygote"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 3642.31,
+        "packages": [
+          {
+            "name": "FinancialMonteCarlo",
+            "uuid": "078f23cc-2637-5a1d-aba6-8a9ba9a6ff83",
+            "url": "/p/financialmontecarlo",
+            "evidence": {
+              "uuid": "078f23cc-2637-5a1d-aba6-8a9ba9a6ff83",
+              "registry": "11f9c9f4-3b5d-4bcd-a025-3bf672513579",
+              "version": "0.11.0",
+              "tree": "55db5f722e71f64aaa36cfdff0b290b24cdc139b",
+              "blob": "75ec671761fb9c70de51f18e23aadb1724d56e7b",
+              "path": "src/06_batches/multi_threading.jl",
+              "first_line": 2,
+              "last_line": 11,
+              "url": "/evidence/06511a7c2557cfc8c19fa761b9bb854881784a06ead67d84806bcc0faf42ecab",
+              "source": null,
+              "sha256": "a97017ef8c5243a49737829ab4c8ad367dcbd8ce0bfb06a55bac25bbaf257261"
+            }
+          },
+          {
+            "name": "ForwardDiff",
+            "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+            "url": "/p/forwarddiff",
+            "evidence": {
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.5.1",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+              "path": "docs/src/dev/how_it_works.md",
+              "first_line": 54,
+              "last_line": 61,
+              "url": "/evidence/c6f1c1643df620df87bbe9c6ade9abb2f287b6c28ff3170d321b059881d6d2fe",
+              "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L54-L61",
+              "sha256": "4587ac0a1a89d2d3fc55f010bef4842ffdc8d74d3ebb70468879bf5a2447652c"
+            }
+          },
+          {
+            "name": "CharacteristicInvFourier",
+            "uuid": "a9d857e3-08c1-4480-86de-23e87aa49497",
+            "url": "/p/characteristicinvfourier",
+            "evidence": {
+              "uuid": "a9d857e3-08c1-4480-86de-23e87aa49497",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "e324a726e6c9de5c233bde98319bfd1333d34136",
+              "blob": "ed8229f2932333cd34075942a96abcd03c42f307",
+              "path": "docs/src/methodology.md",
+              "first_line": 50,
+              "last_line": 59,
+              "url": "/evidence/1991bb5ad89c9c10b8ab4dae2da186616ce032625f5ec1f7c693572209b51168",
+              "source": null,
+              "sha256": "417375e55500f12ee355b4852b327900651ade8f687f5bf2f98aeedf456a2c88"
+            }
+          },
+          {
+            "name": "QuantumGradientGenerators",
+            "uuid": "a563f35e-61db-434d-8c01-8b9e3ccdfd85",
+            "url": "/p/quantumgradientgenerators",
+            "evidence": {
+              "uuid": "a563f35e-61db-434d-8c01-8b9e3ccdfd85",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.1",
+              "tree": "04aaf714a1d6ab03f0b4f50390434c26dc192863",
+              "blob": "c87c706f49f486ffcfeb4896008f87e62caee973",
+              "path": "docs/src/background.md",
+              "first_line": 370,
+              "last_line": 370,
+              "url": "/evidence/0b691a8bd9dcf63e7b7efb20516995ff716a35cb0f0553683d6402fb2781e943",
+              "source": "https://github.com/JuliaQuantumControl/QuantumGradientGenerators.jl/blob/575ee4a7e7416ad1018f1eaf3ba90a578dee7256/docs/src/background.md#L370-L370",
+              "sha256": "867e2069efd5c1b708c68d1256fd0517c572b3a931b2f361a1237c1dc0c42498"
+            }
+          },
+          {
+            "name": "Mooncake",
+            "uuid": "da2b9cff-9c12-43a0-ae48-6db2b0edb7d6",
+            "url": "/p/mooncake",
+            "evidence": {
+              "uuid": "da2b9cff-9c12-43a0-ae48-6db2b0edb7d6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.74",
+              "tree": "e1ee980fd49c117d1abef7c03ba5532b92100e4e",
+              "blob": "fdb2e21045d704020d20e720ec6cd39852750a96",
+              "path": "docs/src/developer_documentation/forwards_mode_design.md",
+              "first_line": 26,
+              "last_line": 35,
+              "url": "/evidence/1d0f56627d99f66c720f6aaf29903fa250ca12586654c3d18dcaac0ac43bc291",
+              "source": "https://github.com/chalk-lab/Mooncake.jl/blob/bacfd789712adce63f6e40c948b8c9a36140aac5/docs/src/developer_documentation/forwards_mode_design.md#L26-L35",
+              "sha256": "2cec7f3b0fd55380c177ae2cf566a4fecb0a3f8f891dbba98826c0752d0e5ccc"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 3762.186,
+        "packages": [
+          {
+            "uuid": "7861f83d-ce22-4070-aa20-44578e274a9b",
+            "name": "AD4SM",
+            "passage_id": "9bce6c14f0280b3f325e2ff2c2dc869dc556b21f86d4e7c1a83f8e3ae3be2b6d",
+            "evidence": {
+              "uuid": "7861f83d-ce22-4070-aa20-44578e274a9b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.1",
+              "tree": "ad8175767a5be926cb3cb3f5bfff9fc197818667",
+              "blob": "e419bed7210a2ff5c110b15b5c8fa9c349dd9a5c",
+              "path": "README.md",
+              "first_line": 27,
+              "last_line": 28,
+              "url": "/evidence/9bce6c14f0280b3f325e2ff2c2dc869dc556b21f86d4e7c1a83f8e3ae3be2b6d",
+              "source": "https://github.com/avigliotti/AD4SM.jl/blob/87ecb69fe948c9368f4b0b7de021b842d8113e9c/README.md#L27-L28",
+              "sha256": "bbce903118451d7c8717e47b03859c52d2eaa38ab342b23f0cec05eb7b8ba442"
+            }
+          },
+          {
+            "name": "FinancialMonteCarlo",
+            "uuid": "078f23cc-2637-5a1d-aba6-8a9ba9a6ff83",
+            "url": "/p/financialmontecarlo",
+            "evidence": {
+              "uuid": "078f23cc-2637-5a1d-aba6-8a9ba9a6ff83",
+              "registry": "11f9c9f4-3b5d-4bcd-a025-3bf672513579",
+              "version": "0.11.0",
+              "tree": "55db5f722e71f64aaa36cfdff0b290b24cdc139b",
+              "blob": "75ec671761fb9c70de51f18e23aadb1724d56e7b",
+              "path": "src/06_batches/multi_threading.jl",
+              "first_line": 2,
+              "last_line": 11,
+              "url": "/evidence/06511a7c2557cfc8c19fa761b9bb854881784a06ead67d84806bcc0faf42ecab",
+              "source": null,
+              "sha256": "a97017ef8c5243a49737829ab4c8ad367dcbd8ce0bfb06a55bac25bbaf257261"
+            }
+          },
+          {
+            "uuid": "5b9d1343-a731-5a90-8730-7bf8d89bf3eb",
+            "name": "SolarPosition",
+            "passage_id": "82658c527690c54696067516889abb4e81a1be433bfce0fc59146e5841acd2b6",
+            "evidence": {
+              "uuid": "5b9d1343-a731-5a90-8730-7bf8d89bf3eb",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.1",
+              "tree": "6113449f29da56bc822648e480a109612f518388",
+              "blob": "5b0e7c30ad1674d47dbae4c350f1735589c960d5",
+              "path": "docs/src/guides/autodiff.md",
+              "first_line": 1,
+              "last_line": 1,
+              "url": "/evidence/82658c527690c54696067516889abb4e81a1be433bfce0fc59146e5841acd2b6",
+              "source": "https://github.com/JuliaAstro/SolarPosition.jl/blob/ecaf02c89ed8c626d60065747d9e6d44246ee735/docs/src/guides/autodiff.md#L1-L1",
+              "sha256": "80600cc4f2cc387df705c7793ea110e7a98cd24b79852448d23419ec7f90e49b"
+            }
+          },
+          {
+            "name": "ForwardDiff",
+            "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+            "url": "/p/forwarddiff",
+            "evidence": {
+              "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.5.1",
+              "tree": "ba05449e1d19e1ddcfcaa9aa9e2831a47e730d10",
+              "blob": "c8746cc34b3ca9dc63c565bc4a5bd0af6eada316",
+              "path": "docs/src/dev/how_it_works.md",
+              "first_line": 54,
+              "last_line": 61,
+              "url": "/evidence/c6f1c1643df620df87bbe9c6ade9abb2f287b6c28ff3170d321b059881d6d2fe",
+              "source": "https://github.com/JuliaDiff/ForwardDiff.jl/blob/a1c3deab302c9759eb2942a9b931b57366f7a1b8/docs/src/dev/how_it_works.md#L54-L61",
+              "sha256": "4587ac0a1a89d2d3fc55f010bef4842ffdc8d74d3ebb70468879bf5a2447652c"
+            }
+          },
+          {
+            "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+            "name": "Measurements",
+            "passage_id": "45442e706223970a11471148126246a89e2e80b8b3b667f41bb252be03c9d617",
+            "evidence": {
+              "uuid": "eff96d63-e80a-5855-80a2-b1b0885c5ab7",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.14.1",
+              "tree": "cb47f69a1cab9dcec7ff4a5d6e163410d6905866",
+              "blob": "416fc3ad4aebcdc7d4a659c4e727d8a84281a412",
+              "path": "docs/src/examples.md",
+              "first_line": 544,
+              "last_line": 544,
+              "url": "/evidence/45442e706223970a11471148126246a89e2e80b8b3b667f41bb252be03c9d617",
+              "source": "https://github.com/JuliaPhysics/Measurements.jl/blob/d175f23730dba534452e7b3dce3bb05e4a033a5d/docs/src/examples.md#L544-L544",
+              "sha256": "49fd808410d22aea4a76917607625a3d20e3cba94bb58c9269dc84bc6bbc9189"
+            }
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "sparse linear solve",
+      "intent": "task",
+      "targets": [
+        "iterativesolvers",
+        "klu",
+        "krylov",
+        "linearsolve",
+        "pardiso",
+        "sparsearrays"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 267.737,
+        "packages": [
+          {
+            "name": "KrylovSubspaceMethods",
+            "uuid": "9e8b6824-14be-4b37-8378-62f0e0ada108",
+            "url": "/p/krylovsubspacemethods",
+            "evidence": null
+          },
+          {
+            "name": "RayTraceHeatTransfer",
+            "uuid": "7cf1493d-886e-405c-b582-53b49fa147b6",
+            "url": "/p/raytraceheattransfer",
+            "evidence": null
+          },
+          {
+            "name": "QRMumps",
+            "uuid": "422b30a1-cc69-4d85-abe7-cc07b540c444",
+            "url": "/p/qrmumps",
+            "evidence": {
+              "uuid": "422b30a1-cc69-4d85-abe7-cc07b540c444",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.2",
+              "tree": "b1f6bd43daf5c42e8567700441e67e5dee051e94",
+              "blob": "12918e797514ad034b1e6d4f47ab04eb8c51e30f",
+              "path": "README.md",
+              "first_line": 34,
+              "last_line": 37,
+              "url": "/evidence/9505261ac8ecaf8780b21dc21935a8f0a0db51afc83516f71bd1cf09ba32c0fb",
+              "source": "https://github.com/JuliaSmoothOptimizers/QRMumps.jl/blob/8622ad5c664c879a794840ceb58122abb57ab45d/README.md#L34-L37",
+              "sha256": "eead8473c33588a49947f09e837562ccd989906fece7251ec0680f885af5ce96"
+            }
+          },
+          {
+            "name": "PlautBeamColumnElement",
+            "uuid": "a45b55a3-f080-4392-acba-796e05a72a03",
+            "url": "/p/plautbeamcolumnelement",
+            "evidence": {
+              "uuid": "a45b55a3-f080-4392-acba-796e05a72a03",
+              "registry": "407ac96f-52f6-497f-aeca-d16f73898ecd",
+              "version": "0.4.0",
+              "tree": "c83752849c295bac02d48c5a174cc178eea3ab6b",
+              "blob": "190cd504c503df588b9431bba42b64e9dc401bb0",
+              "path": "src/PlautBeamColumnElement.jl",
+              "first_line": 891,
+              "last_line": 900,
+              "url": "/evidence/80fd1461d20f72884497ea087785674f73a2d267e9a5ad497dc7533cb99fe284",
+              "source": null,
+              "sha256": "f2986bd0ba23ce165f7e41901c6c59c5d6272aa09a4c4bcfd7126533a6653c5f"
+            }
+          },
+          {
+            "name": "DataCollocations",
+            "uuid": "9454e98c-75cb-4dbc-9573-481819719962",
+            "url": "/p/datacollocations",
+            "evidence": {
+              "uuid": "9454e98c-75cb-4dbc-9573-481819719962",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.1",
+              "tree": "7348df91654599f7c310291f6fc8cdcbebf0c96d",
+              "blob": "d749a321f3a8db5d39635d4b44596d3e509fdca4",
+              "path": "docs/src/datainterpolations.md",
+              "first_line": 86,
+              "last_line": 101,
+              "url": "/evidence/8ccccd2eab90eb817db78467d99ccabc8fd918322e9de32002d05bb498612c3f",
+              "source": "https://github.com/SciML/DataCollocations.jl/blob/6d0d301f9ef94917085aa593fdc0952d06586091/docs/src/datainterpolations.md#L86-L101",
+              "sha256": "2283d4a8476f846e37445a5db39e31e6641729707faa2666c92923b640ec9bee"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 362.177,
+        "packages": [
+          {
+            "name": "Sparspak",
+            "uuid": "e56a9233-b9d6-4f03-8d0f-1825330902ac",
+            "url": "/p/sparspak",
+            "evidence": {
+              "uuid": "e56a9233-b9d6-4f03-8d0f-1825330902ac",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.15",
+              "tree": "c942cb0b0e929a28eb6fedd5a3cbfb4440633d53",
+              "blob": "a97cf5270183cae7b551add5eb80d42d6704f893",
+              "path": "README.md",
+              "first_line": 9,
+              "last_line": 13,
+              "url": "/evidence/79b186c4a365d8384a871f0ca46eea040971a704866fc475c1978849a0d44690",
+              "source": "https://storage.julialang.net/package/e56a9233-b9d6-4f03-8d0f-1825330902ac/c942cb0b0e929a28eb6fedd5a3cbfb4440633d53",
+              "sha256": "fb7a4e69c064e82c558c38f5e309b9434510d3673b413e3a46dc1af6aa3d1a65"
+            }
+          },
+          {
+            "name": "KrylovSubspaceMethods",
+            "uuid": "9e8b6824-14be-4b37-8378-62f0e0ada108",
+            "url": "/p/krylovsubspacemethods",
+            "evidence": null
+          },
+          {
+            "uuid": "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae",
+            "name": "LinearSolve",
+            "passage_id": "9877ca6ac065c303c9df730f14b231a8d552346db984236fe4a874c1a95b07e3"
+          },
+          {
+            "name": "RayTraceHeatTransfer",
+            "uuid": "7cf1493d-886e-405c-b582-53b49fa147b6",
+            "url": "/p/raytraceheattransfer",
+            "evidence": null
+          },
+          {
+            "uuid": "aeaa251e-9d76-11e9-311b-83636bf44738",
+            "name": "LazyAlgebra",
+            "passage_id": "5979fd9eb93fc0aa37edfa0d81f96d2599a6f2e857d607d58462a1b211de7af5"
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "read netcdf",
+      "intent": "task",
+      "targets": [
+        "ncdatasets",
+        "netcdf"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 648.581,
+        "packages": [
+          {
+            "name": "SeismicWavePC",
+            "uuid": "2a62f5b1-65eb-4f43-9ac1-72d262d189d8",
+            "url": "/p/seismicwavepc",
+            "evidence": {
+              "uuid": "2a62f5b1-65eb-4f43-9ac1-72d262d189d8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.7",
+              "tree": "68d6520c91afde623c4de0d5e55c3b57eb3c4248",
+              "blob": "c0649ba154ecb334e381894aee46cdd1f6aec420",
+              "path": "docs/src/models.md",
+              "first_line": 327,
+              "last_line": 329,
+              "url": "/evidence/f8d5b3962e36a2df21cd90ce208a2fc12b2359549e2df1082c6d12f9a254513a",
+              "source": "https://github.com/JuliaGeodynamics/SeismicWavePC.jl/blob/a01ea422fe31035d2ecdf95337d359783c4c5b75/docs/src/models.md#L327-L329",
+              "sha256": "12d8102d67554cafbd937fb98c78716d2b35ce49b889273de143e77aecea984b"
+            }
+          },
+          {
+            "name": "YAXArrays",
+            "uuid": "c21b50f5-aa40-41ea-b809-c0f5e47bfa5c",
+            "url": "/p/yaxarrays",
+            "evidence": {
+              "uuid": "c21b50f5-aa40-41ea-b809-c0f5e47bfa5c",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.7.8",
+              "tree": "da4526af189f2c1653e10813f952f77f895976ab",
+              "blob": "6fa505070a40b9e19e0e83650347e00ce6122a26",
+              "path": "docs/src/UserGuide/read.md",
+              "first_line": 89,
+              "last_line": 98,
+              "url": "/evidence/48b6c1b74f6d52913adb684ea253422e7400c928e4f3957db55d56397f37d913",
+              "source": "https://github.com/JuliaDataCubes/YAXArrays.jl/blob/ca837766aad5dd4bcf1af9a6aac452d6301fd732/docs/src/UserGuide/read.md#L89-L98",
+              "sha256": "8e42229b2dbbe38563bfdd0e39c3416b794f9439569582826240110e38cf3db4"
+            }
+          },
+          {
+            "name": "Springsteel",
+            "uuid": "66b52f22-0fad-4358-9559-2105d4560aaf",
+            "url": "/p/springsteel",
+            "evidence": {
+              "uuid": "66b52f22-0fad-4358-9559-2105d4560aaf",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.4.0",
+              "tree": "817402b3b767ff61e7b5cd214d8afb1dfe32ffc9",
+              "blob": "422b0fe0572a9fa0d124cdf4a12048305e378f77",
+              "path": "src/Springsteel.jl",
+              "first_line": 271,
+              "last_line": 271,
+              "url": "/evidence/5860ac7fad160af648e550e7780b83df733baf117d1973f7fc527edb39f4bb6a",
+              "source": null,
+              "sha256": "a4a17e809a4297a7374b8d98ab4ab26cf8f80e8bb713ea63a73d52db0631baa3"
+            }
+          },
+          {
+            "name": "ClimaAnalysis",
+            "uuid": "29b5916a-a76c-4e73-9657-3c8fd22e65e6",
+            "url": "/p/climaanalysis",
+            "evidence": {
+              "uuid": "29b5916a-a76c-4e73-9657-3c8fd22e65e6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.25",
+              "tree": "d7ef84ce609fa8af281f74fb40f1cba0aca1ee1e",
+              "blob": "237360dc82495517f3248529f6d8ce932960c259",
+              "path": "docs/src/developer.md",
+              "first_line": 5,
+              "last_line": 7,
+              "url": "/evidence/2c54109895fcac6ce1e977b1b691b2ccd615080cba871866575cfca9a74e81f0",
+              "source": "https://github.com/CliMA/ClimaAnalysis.jl/blob/972e014dd95141ca16c18aa40bb02519f3c357a5/docs/src/developer.md#L5-L7",
+              "sha256": "767494b5e38226eff900771880288d130366fe0563e4647c307e4a8bf281437c"
+            }
+          },
+          {
+            "name": "Climatology",
+            "uuid": "9e9a4d37-2d2e-41e3-8b85-f7978328d9c7",
+            "url": "/p/climatology",
+            "evidence": {
+              "uuid": "9e9a4d37-2d2e-41e3-8b85-f7978328d9c7",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.7.1",
+              "tree": "71b541144c65b5b84159958253a9a01308f38818",
+              "blob": "f64160049f60c188657e46f8c209291ca6816a4d",
+              "path": "src/ECCO.jl",
+              "first_line": 582,
+              "last_line": 592,
+              "url": "/evidence/82b66f0973740a49a226e82f253632ce2b66eb8da6927f38c397b96bc42b5e99",
+              "source": "https://storage.julialang.net/package/9e9a4d37-2d2e-41e3-8b85-f7978328d9c7/71b541144c65b5b84159958253a9a01308f38818",
+              "sha256": "4aae4174ab882d9a06c89b7bbbfa3d204828278652b349bc377f905bceeac3fb"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 775.533,
+        "packages": [
+          {
+            "name": "GeoArrays",
+            "uuid": "2fb1d81b-e6a0-5fc5-82e6-8e06903437ab",
+            "url": "/p/geoarrays",
+            "evidence": {
+              "uuid": "2fb1d81b-e6a0-5fc5-82e6-8e06903437ab",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.9.5",
+              "tree": "519468ebb38c1fb7509445a94b3aa24108a7d85e",
+              "blob": "25e4c7fe3a5894e96702db9dd6061f6002fde105",
+              "path": "src/io.jl",
+              "first_line": 2,
+              "last_line": 14,
+              "url": "/evidence/11c3ea236f9eca9130feb9768886230cc00cc01c5011e5277dde69cef0b75f8e",
+              "source": null,
+              "sha256": "3822079f7d32639cfd350c8933f517765baa8d6c90136f4ea4fa6a88c1ac3b3b"
+            }
+          },
+          {
+            "name": "NetCDF",
+            "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+            "url": "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+            "evidence": {
+              "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.12.2",
+              "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+              "blob": "21e594ee3ee4efe80c1a9c06def242668b912a3f",
+              "path": "README.md",
+              "first_line": 9,
+              "last_line": 9,
+              "url": "/evidence/96bdf24e0e7385b21578740cb32b058749570cc35c6f10600f38655034123f1c",
+              "source": null,
+              "sha256": "d9432f296970843496ffebd59216ef299772cd9fe129e986f878995a37dc356b"
+            }
+          },
+          {
+            "name": "ClimaAnalysis",
+            "uuid": "29b5916a-a76c-4e73-9657-3c8fd22e65e6",
+            "url": "/p/climaanalysis",
+            "evidence": {
+              "uuid": "29b5916a-a76c-4e73-9657-3c8fd22e65e6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.25",
+              "tree": "d7ef84ce609fa8af281f74fb40f1cba0aca1ee1e",
+              "blob": "237360dc82495517f3248529f6d8ce932960c259",
+              "path": "docs/src/developer.md",
+              "first_line": 5,
+              "last_line": 7,
+              "url": "/evidence/2c54109895fcac6ce1e977b1b691b2ccd615080cba871866575cfca9a74e81f0",
+              "source": "https://github.com/CliMA/ClimaAnalysis.jl/blob/972e014dd95141ca16c18aa40bb02519f3c357a5/docs/src/developer.md#L5-L7",
+              "sha256": "767494b5e38226eff900771880288d130366fe0563e4647c307e4a8bf281437c"
+            }
+          },
+          {
+            "name": "NCTiles",
+            "uuid": "4c1fdd90-559f-11e9-1abf-07ceafc4ffc0",
+            "url": "/p/nctiles",
+            "evidence": {
+              "uuid": "4c1fdd90-559f-11e9-1abf-07ceafc4ffc0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.1",
+              "tree": "9851e205d8632a2179afbe37b7e926e79b80a718",
+              "blob": "084dbebea44996995d81ad25b0f84349922d8134",
+              "path": "src/read.jl",
+              "first_line": 43,
+              "last_line": 47,
+              "url": "/evidence/289b906ad6212e631260c8cf23824c109a33035a85a07f345498206fedbcc6f6",
+              "source": null,
+              "sha256": "00ef54bb59e8371a56f650bacd24af6f81c45440ae9cedab1f41b3b565f76b8f"
+            }
+          },
+          {
+            "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+            "name": "NCDatasets",
+            "passage_id": "bda9d61fc19d43809600e483fed8575695c75cb346dc7c7f80b5df40dc858709",
+            "evidence": {
+              "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.14.16",
+              "tree": "ffef6cf90302171ab0dc7204a5582830435f167f",
+              "blob": "a76cf732ec8e15d7562177eb834d77c20eb73f7a",
+              "path": "README.md",
+              "first_line": 38,
+              "last_line": 41,
+              "url": "/evidence/bda9d61fc19d43809600e483fed8575695c75cb346dc7c7f80b5df40dc858709",
+              "source": null,
+              "sha256": "b0d0909e9c7d55b51cd9fd88c7b3a175852e889bb24179b7dce78d40684e3840"
+            }
+          }
+        ],
+        "answer": {
+          "blob": "21e594ee3ee4efe80c1a9c06def242668b912a3f",
+          "name": "NetCDF",
+          "path": "README.md",
+          "commit": null,
+          "sha256": "d9432f296970843496ffebd59216ef299772cd9fe129e986f878995a37dc356b",
+          "source": null,
+          "version": "0.12.2",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 9,
+          "first_line": 9,
+          "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+          "tree": "853b381b2164bbe980b94e8411324a6b3b811dd6",
+          "kind": "paragraph",
+          "symbol": null,
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/96bdf24e0e7385b21578740cb32b058749570cc35c6f10600f38655034123f1c"
+        }
+      }
+    },
+    {
+      "query": "fourier transform",
+      "intent": "task",
+      "targets": [
+        "abstractffts",
+        "dsp",
+        "fasttransforms",
+        "fftw",
+        "nfft"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 2724.966,
+        "packages": [
+          {
+            "name": "FourierTransforms",
+            "uuid": "e12684bc-438d-4bdc-9b38-afa7db36157b",
+            "url": "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+            "evidence": null
+          },
+          {
+            "name": "Pnufft",
+            "uuid": "023b42a8-6582-4d22-97c6-73cb7e203889",
+            "url": "/p/pnufft",
+            "evidence": null
+          },
+          {
+            "name": "NFFTOperators",
+            "uuid": "35a93202-2abf-4a13-bc94-0aee2f861ee0",
+            "url": "/p/nfftoperators",
+            "evidence": null
+          },
+          {
+            "name": "FFTIndexing",
+            "uuid": "71991d8d-1ef0-4564-8bfb-550f91a1a974",
+            "url": "/p/fftindexing",
+            "evidence": null
+          },
+          {
+            "name": "FFTL",
+            "uuid": "b53ef638-a7f0-46a4-97a9-16ee08a896af",
+            "url": "/p/fftl",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 2828.44,
+        "packages": [
+          {
+            "uuid": "424e878d-f74a-44ed-9ae4-e4144b72a8ff",
+            "name": "Fourier",
+            "passage_id": "039d357ee5db539de37031f34e398a918e40e1fe43103f2567f6651193b3ea6a"
+          },
+          {
+            "name": "FourierTransforms",
+            "uuid": "e12684bc-438d-4bdc-9b38-afa7db36157b",
+            "url": "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+            "evidence": null
+          },
+          {
+            "uuid": "2aec4490-903f-5c70-9b11-9bed06a700e1",
+            "name": "FourierFlows",
+            "passage_id": "6e1214e4be47149aa8fcbecdded5add8aef63b6d42957f51df4bf6bc9f0ecc04"
+          },
+          {
+            "name": "Pnufft",
+            "uuid": "023b42a8-6582-4d22-97c6-73cb7e203889",
+            "url": "/p/pnufft",
+            "evidence": null
+          },
+          {
+            "name": "NFFTOperators",
+            "uuid": "35a93202-2abf-4a13-bc94-0aee2f861ee0",
+            "url": "/p/nfftoperators",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "sparse jacobian",
+      "intent": "task",
+      "targets": [
+        "differentiationinterface",
+        "finitediff",
+        "forwarddiff",
+        "sparsedifftools",
+        "sparsematrixcolorings"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 5247.635,
+        "packages": [
+          {
+            "name": "AbstractDifferentiation",
+            "uuid": "c29ec348-61ec-40c8-8164-b8c60e9d9f3d",
+            "url": "/p/abstractdifferentiation",
+            "evidence": {
+              "uuid": "c29ec348-61ec-40c8-8164-b8c60e9d9f3d",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.2",
+              "tree": "d29ce82ed1d4c37135095e1a4d799c93d7be2361",
+              "blob": "4a14e43e1b00a347cecf8504d617b31ad14e2594",
+              "path": "docs/src/implementer_guide.md",
+              "first_line": 28,
+              "last_line": 41,
+              "url": "/evidence/20541a00c6e67e9945b42c2cf5c194b2fe78228a2ce32dad5efb448b846c18f4",
+              "source": "https://github.com/JuliaDiff/AbstractDifferentiation.jl/blob/462225bc7527b921505f827f8c882cf970eead69/docs/src/implementer_guide.md#L28-L41",
+              "sha256": "0d52c5cce042dfe0597ddc0c9ed90043c657c35437606d68f82a7bf4cc77b6e2"
+            }
+          },
+          {
+            "name": "QuantizedSystemSolver",
+            "uuid": "1012ed6b-4eb4-43ec-b9f7-8dc4179649a3",
+            "url": "/p/quantizedsystemsolver",
+            "evidence": {
+              "uuid": "1012ed6b-4eb4-43ec-b9f7-8dc4179649a3",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.1.0",
+              "tree": "0fad9dcb1ad3ff7b4c2ac200c3d74e9a787ea1f3",
+              "blob": "f62582f48a8c11f8757b1975eef3393684a03b15",
+              "path": "src/simulator/quantizers/quantizerLiqss2.jl",
+              "first_line": 8,
+              "last_line": 18,
+              "url": "/evidence/2b92144c0c2bde18bf6289f5ad1caf674b31d2340753c74e68f9b4469a190424",
+              "source": null,
+              "sha256": "341e4d9e9057233bd0bab936fe3c7bca9c8ee9b04bd50edd7aa49ba0f9ba1832"
+            }
+          },
+          {
+            "name": "NormalSplines",
+            "uuid": "89968063-813d-4860-bc5c-8f3bf1ba74c5",
+            "url": "/p/normalsplines",
+            "evidence": {
+              "uuid": "89968063-813d-4860-bc5c-8f3bf1ba74c5",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.2",
+              "tree": "3d7a43dd9432332c97d2064783b6808b9c2cee02",
+              "blob": "b93f85a8d883662375d60de935f422c360414f12",
+              "path": "src/NormalSplines.jl",
+              "first_line": 60,
+              "last_line": 68,
+              "url": "/evidence/7de24e3f3a8c0935848e1334c9375aea3cd2def6b17493f7dd007b1141b2879b",
+              "source": "https://storage.julialang.net/package/89968063-813d-4860-bc5c-8f3bf1ba74c5/3d7a43dd9432332c97d2064783b6808b9c2cee02",
+              "sha256": "a2163b58e5530a74d97f5b1504e6e0d50894a928ce38200c43d83efc83c59f87"
+            }
+          },
+          {
+            "name": "ParallelMCMC",
+            "uuid": "1a970f40-4406-51c9-a967-cb3143c111e8",
+            "url": "/p/parallelmcmc",
+            "evidence": {
+              "uuid": "1a970f40-4406-51c9-a967-cb3143c111e8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.1",
+              "tree": "31d1e09b0cfeaaf00a081184f0e7661be8a84761",
+              "blob": "d520225f9a1905739ff905e1b1786c79d1e074c0",
+              "path": "docs/src/10-getting-started.md",
+              "first_line": 127,
+              "last_line": 130,
+              "url": "/evidence/ad31d6eb0b51c4f4546ad1786737588894d0da3e4597a0edcdd62150e3febc2f",
+              "source": null,
+              "sha256": "97d160e969b6f2f2638598ccaa96d543100b59bb4b2a51fbbcc35a00080422df"
+            }
+          },
+          {
+            "name": "RiemannTheta",
+            "uuid": "803aa692-84f0-5eed-9cc1-fbb46710dded",
+            "url": "/p/riemanntheta",
+            "evidence": {
+              "uuid": "803aa692-84f0-5eed-9cc1-fbb46710dded",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "6c1feeafe75f76983c6f06f4807a8baa3913ffcc",
+              "blob": "2c64a46ff58aacf345c8f5fa9984ca6f17301583",
+              "path": "src/finite_sum.jl",
+              "first_line": 42,
+              "last_line": 61,
+              "url": "/evidence/382ae2159cec27c0b4c10a252254c6d3de22ab3db17185edddd9611943af3597",
+              "source": null,
+              "sha256": "ed83ae8424935861c28d851022b11cd79fc87f6a5eebe73e7e2ec50c7183393d"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 5364.819,
+        "packages": [
+          {
+            "name": "ParallelMCMC",
+            "uuid": "1a970f40-4406-51c9-a967-cb3143c111e8",
+            "url": "/p/parallelmcmc",
+            "evidence": {
+              "uuid": "1a970f40-4406-51c9-a967-cb3143c111e8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.1",
+              "tree": "31d1e09b0cfeaaf00a081184f0e7661be8a84761",
+              "blob": "d520225f9a1905739ff905e1b1786c79d1e074c0",
+              "path": "docs/src/10-getting-started.md",
+              "first_line": 127,
+              "last_line": 130,
+              "url": "/evidence/ad31d6eb0b51c4f4546ad1786737588894d0da3e4597a0edcdd62150e3febc2f",
+              "source": null,
+              "sha256": "97d160e969b6f2f2638598ccaa96d543100b59bb4b2a51fbbcc35a00080422df"
+            }
+          },
+          {
+            "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+            "name": "SparseDiffTools",
+            "passage_id": "ad73f9e9e330008ffdc6a3b05a4610bbdf3d3778c941abb56438dd5bd2034580",
+            "evidence": {
+              "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.26.0",
+              "tree": "ccbf06a08573200853b1bd06203d8ccce8449578",
+              "blob": "c1e3afd1fabf184545ec14b97c4e931a37d0e3f7",
+              "path": "docs/src/index.md",
+              "first_line": 54,
+              "last_line": 60,
+              "url": "/evidence/ad73f9e9e330008ffdc6a3b05a4610bbdf3d3778c941abb56438dd5bd2034580",
+              "source": "https://github.com/JuliaDiff/SparseDiffTools.jl/blob/19825453093c3fa6e8c54d838e7dd67be538d4e1/docs/src/index.md#L54-L60",
+              "sha256": "ae0a76bc4ee5b1dd19910a59491ed5ab9b6736754934419d7b138e14942d6e72"
+            }
+          },
+          {
+            "name": "Decapodes",
+            "uuid": "679ab3ea-c928-4fe6-8d59-fd451142d391",
+            "url": "/p/decapodes",
+            "evidence": {
+              "uuid": "679ab3ea-c928-4fe6-8d59-fd451142d391",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.6.9",
+              "tree": "2457bd872a64443b8fae2ff73c1c82a038f1ff5d",
+              "blob": "2d6c593464f7f184a1cd82938bde158c2f589818",
+              "path": "docs/src/calibrate/calibration.md",
+              "first_line": 153,
+              "last_line": 153,
+              "url": "/evidence/e84e6936440c1d3d9a06f67f9a5ed8859ad2f8ea015d17fbe863174a688dda05",
+              "source": "https://github.com/AlgebraicJulia/Decapodes.jl/blob/4c4873a978cb33b78bed8c5c447f3ef787b2da1e/docs/src/calibrate/calibration.md#L153-L153",
+              "sha256": "a0e23402d208a69b259d250918e91fb76ac4ea548a7f2215ba17aaac36173832"
+            }
+          },
+          {
+            "uuid": "77ddf47f-b2ab-4ded-95ee-54f4fa148129",
+            "name": "SymbolicTracingUtils",
+            "passage_id": "5d38d927bbd570fee90f5264946a4126242a5f75852079cf41f8e62a48b53ed2",
+            "evidence": {
+              "uuid": "77ddf47f-b2ab-4ded-95ee-54f4fa148129",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.0",
+              "tree": "1dc1e189955715b8de37a02de053c6fb8117e609",
+              "blob": "c68aceb28ee7cde40fc5e5355b58d2ed158af761",
+              "path": "README.md",
+              "first_line": 55,
+              "last_line": 57,
+              "url": "/evidence/5d38d927bbd570fee90f5264946a4126242a5f75852079cf41f8e62a48b53ed2",
+              "source": "https://github.com/JuliaGameTheoreticPlanning/SymbolicTracingUtils.jl/blob/568b94cbd84f473dc6a9d0528b3fef3b6a3e1469/README.md#L55-L57",
+              "sha256": "92d58af7c1d1caf9fa82daf24b0d067b978227870bf806b8b10570ca0628ff18"
+            }
+          },
+          {
+            "name": "NLPModels",
+            "uuid": "a4795742-8479-5a88-8948-cc11e1c8c1a6",
+            "url": "/p/nlpmodels",
+            "evidence": {
+              "uuid": "a4795742-8479-5a88-8948-cc11e1c8c1a6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.21.12",
+              "tree": "5919b1be82ca6ebfc9754cb22ddfb54f56f1d9ac",
+              "blob": "4239168cd8839c05c6d1b8f2853643d57ad2353c",
+              "path": "docs/src/guidelines.md",
+              "first_line": 53,
+              "last_line": 63,
+              "url": "/evidence/171321b90d839afca781df07585f86734c91fc82309ba73e2017c55ef6aebc80",
+              "source": "https://github.com/JuliaSmoothOptimizers/NLPModels.jl/blob/3a2f671e3dbf864708e4e6eb391cb99957b4a0bf/docs/src/guidelines.md#L53-L63",
+              "sha256": "09ed353b9309a9720f252465001cc6b0cd44fb496a574e3f5332a2eb8fd6740b"
+            }
+          }
+        ],
+        "answer": {
+          "schema_version": 1,
+          "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+          "catalog_loaded_at": "2026-12-13T06:24:47.378608+00:00",
+          "blob": "c1e3afd1fabf184545ec14b97c4e931a37d0e3f7",
+          "name": "SparseDiffTools",
+          "path": "docs/src/index.md",
+          "commit": "19825453093c3fa6e8c54d838e7dd67be538d4e1",
+          "sha256": "ae0a76bc4ee5b1dd19910a59491ed5ab9b6736754934419d7b138e14942d6e72",
+          "source": "https://github.com/JuliaDiff/SparseDiffTools.jl/blob/19825453093c3fa6e8c54d838e7dd67be538d4e1/docs/src/index.md#L54-L60",
+          "version": "2.26.0",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 60,
+          "first_line": 54,
+          "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+          "tree": "ccbf06a08573200853b1bd06203d8ccce8449578",
+          "kind": "paragraph",
+          "symbol": null,
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "pinned_forge_file",
+          "url": "/evidence/ad73f9e9e330008ffdc6a3b05a4610bbdf3d3778c941abb56438dd5bd2034580"
+        }
+      }
+    },
+    {
+      "query": "bayesian inference",
+      "intent": "task",
+      "targets": [
+        "bayesbase",
+        "dynamicppl",
+        "gen",
+        "soss",
+        "stan",
+        "stansample",
+        "turing"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 1150.902,
+        "packages": [
+          {
+            "name": "NonparametricVI",
+            "uuid": "2fb14f58-0ee9-4f79-83b0-fac5a8c3c025",
+            "url": "/p/nonparametricvi",
+            "evidence": null
+          },
+          {
+            "name": "PyBayesianInference",
+            "uuid": "d122d8d1-e425-46db-8770-26312790ade9",
+            "url": "/p/pybayesianinference",
+            "evidence": null
+          },
+          {
+            "name": "BarBay",
+            "uuid": "3e4a4fdd-3c42-44bf-ab95-e818c96fb7a6",
+            "url": "/p/barbay",
+            "evidence": null
+          },
+          {
+            "name": "BayesianWorkflows",
+            "uuid": "64b1dfe5-38b5-4452-b182-10904051b5fd",
+            "url": "/p/bayesianworkflows",
+            "evidence": null
+          },
+          {
+            "name": "DPOMPs",
+            "uuid": "080596c8-d784-11ea-1240-a92991e03e9d",
+            "url": "/p/dpomps",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 1249.907,
+        "packages": [
+          {
+            "name": "NonparametricVI",
+            "uuid": "2fb14f58-0ee9-4f79-83b0-fac5a8c3c025",
+            "url": "/p/nonparametricvi",
+            "evidence": null
+          },
+          {
+            "uuid": "86711068-29c9-4ff7-b620-ae75d7495b3d",
+            "name": "RxInfer",
+            "passage_id": "fc5ea6d18800686d8d78756ec70bf164786de5624792196ccac6f14994a01bb4"
+          },
+          {
+            "name": "PyBayesianInference",
+            "uuid": "d122d8d1-e425-46db-8770-26312790ade9",
+            "url": "/p/pybayesianinference",
+            "evidence": null
+          },
+          {
+            "uuid": "b5cf5a8d-e756-4ee3-b014-01d49d192c00",
+            "name": "InferenceObjects",
+            "passage_id": "858548a214af9d3e5930d26b13f74b9ff439eb5c33eca8c4ea44fb812af29e5d"
+          },
+          {
+            "name": "BarBay",
+            "uuid": "3e4a4fdd-3c42-44bf-ab95-e818c96fb7a6",
+            "url": "/p/barbay",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "integer programming",
+      "intent": "task",
+      "targets": [
+        "cbc",
+        "cplex",
+        "glpk",
+        "gurobi",
+        "highs",
+        "jump",
+        "scip"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 787.157,
+        "packages": [
+          {
+            "name": "GuessworkQuantumSideInfo",
+            "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+            "url": "/p/guessworkquantumsideinfo",
+            "evidence": {
+              "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.2",
+              "tree": "2f8f4dba5a8bf0aff3b7af5f2181d9aac0014529",
+              "blob": "7d42c89e9eb75c72f87b027a9be300e0ffb58a76",
+              "path": "src/MISDP_formulation.jl",
+              "first_line": 25,
+              "last_line": 32,
+              "url": "/evidence/619eadd2427c8fbc703c2732064223714aef6f4edfb40bb0446e57485c270f65",
+              "source": null,
+              "sha256": "5a040be4061c3e8bdd9fa722f5d836ae02453fe4d2050f7a8e91119d04126eab"
+            }
+          },
+          {
+            "name": "PowerWaterModels",
+            "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+            "url": "/p/powerwatermodels",
+            "evidence": {
+              "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.1",
+              "tree": "86c98585031527cf20ab309137aca3c8ca559043",
+              "blob": "f169444958783194273f68ec3731faa1193750e5",
+              "path": "docs/src/quickguide.md",
+              "first_line": 21,
+              "last_line": 25,
+              "url": "/evidence/2049319713c8b6ed80f517f791dbb7e3904953ac58d871f9496ed2a67373982a",
+              "source": null,
+              "sha256": "4ccb97c44afa345c3f087bfb4e092291482d306ea38d877c619be1fbf354621b"
+            }
+          },
+          {
+            "name": "OOESAlgorithm",
+            "uuid": "b729bf19-12cd-5270-a5a7-361c22ea64b8",
+            "url": "/p/ooesalgorithm",
+            "evidence": {
+              "uuid": "b729bf19-12cd-5270-a5a7-361c22ea64b8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.3",
+              "tree": "e3910c6bd5d790b9b0a8ab98ac4f9b98172e547a",
+              "blob": "ce46f5601fa61fb48bb40c52bac75bf26aaaa19f",
+              "path": "README.md",
+              "first_line": 39,
+              "last_line": 40,
+              "url": "/evidence/2ea1b92188894f023acfc9b64032ece91e04e82a67d9439d9d15a377eaaa3d9a",
+              "source": "https://github.com/alvsierra286/OOESAlgorithm.jl/blob/5219249ed93e4b8d54ed39b8abb84234e048f0c8/README.md#L39-L40",
+              "sha256": "046911e3ea860ecc6db430e73d7964938654378814c350274f7b59316b987889"
+            }
+          },
+          {
+            "name": "DecisionProgramming",
+            "uuid": "0e836bf4-a496-11ea-2c13-edcbe498ce6b",
+            "url": "/p/decisionprogramming",
+            "evidence": {
+              "uuid": "0e836bf4-a496-11ea-2c13-edcbe498ce6b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "2.0.1",
+              "tree": "80fbebe809091d47b938719a0d22a32d9cac8194",
+              "blob": "61b2895fc59621000cc4a19d8563b5cf0dd0e490",
+              "path": "docs/src/decision-programming/path-based-model.md",
+              "first_line": 265,
+              "last_line": 265,
+              "url": "/evidence/d3bd32217ca0f08eb07878ad4e894afec5b0307ca7e97e20c93b3ed2d6a3082e",
+              "source": null,
+              "sha256": "a60d4defe60b9571a6de0384e7b8e99a5a2ea7fc9058e6e88c1b89d0a1c64248"
+            }
+          },
+          {
+            "name": "MKLTwoStageRO",
+            "uuid": "93898484-63e5-4ba9-b4a0-175f12ac17f3",
+            "url": "/p/mkltwostagero",
+            "evidence": {
+              "uuid": "93898484-63e5-4ba9-b4a0-175f12ac17f3",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.2",
+              "tree": "de6f1baa64ad92f5b03cfbc241a18bd49c32d9aa",
+              "blob": "f9d45be6c4115ad9cc00f9d1bf0f553084603615",
+              "path": "src/column_and_constraint_generation_method.jl",
+              "first_line": 19,
+              "last_line": 22,
+              "url": "/evidence/c9c66e1296db90f3dbf7e06e8c1457eafcff7cac44124623978219128236e119",
+              "source": null,
+              "sha256": "c7f66de4851e7de713d095efc712cdcbee4cf2bbbb60d76697e2fa35755013c9"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 894.815,
+        "packages": [
+          {
+            "name": "GuessworkQuantumSideInfo",
+            "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+            "url": "/p/guessworkquantumsideinfo",
+            "evidence": {
+              "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.2",
+              "tree": "2f8f4dba5a8bf0aff3b7af5f2181d9aac0014529",
+              "blob": "7d42c89e9eb75c72f87b027a9be300e0ffb58a76",
+              "path": "src/MISDP_formulation.jl",
+              "first_line": 25,
+              "last_line": 32,
+              "url": "/evidence/619eadd2427c8fbc703c2732064223714aef6f4edfb40bb0446e57485c270f65",
+              "source": null,
+              "sha256": "5a040be4061c3e8bdd9fa722f5d836ae02453fe4d2050f7a8e91119d04126eab"
+            }
+          },
+          {
+            "uuid": "a0d8a0e1-65bc-4be1-9afb-79a704359442",
+            "name": "SymbolicSMT",
+            "passage_id": "b82eb1b91fa9cedf8ed2c9b78a0cc91ba78af6fea5a4228959dd78e6ac3037b2"
+          },
+          {
+            "name": "PowerWaterModels",
+            "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+            "url": "/p/powerwatermodels",
+            "evidence": {
+              "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.1",
+              "tree": "86c98585031527cf20ab309137aca3c8ca559043",
+              "blob": "f169444958783194273f68ec3731faa1193750e5",
+              "path": "docs/src/quickguide.md",
+              "first_line": 21,
+              "last_line": 25,
+              "url": "/evidence/2049319713c8b6ed80f517f791dbb7e3904953ac58d871f9496ed2a67373982a",
+              "source": null,
+              "sha256": "4ccb97c44afa345c3f087bfb4e092291482d306ea38d877c619be1fbf354621b"
+            }
+          },
+          {
+            "uuid": "88634af6-177f-5301-88b8-7819386cfa38",
+            "name": "SaferIntegers",
+            "passage_id": "f2897b0a1a73be7de9a143d4d37c7718d1e0c7d3976e118ef4a17f5d122451e6"
+          },
+          {
+            "name": "OOESAlgorithm",
+            "uuid": "b729bf19-12cd-5270-a5a7-361c22ea64b8",
+            "url": "/p/ooesalgorithm",
+            "evidence": {
+              "uuid": "b729bf19-12cd-5270-a5a7-361c22ea64b8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.3",
+              "tree": "e3910c6bd5d790b9b0a8ab98ac4f9b98172e547a",
+              "blob": "ce46f5601fa61fb48bb40c52bac75bf26aaaa19f",
+              "path": "README.md",
+              "first_line": 39,
+              "last_line": 40,
+              "url": "/evidence/2ea1b92188894f023acfc9b64032ece91e04e82a67d9439d9d15a377eaaa3d9a",
+              "source": "https://github.com/alvsierra286/OOESAlgorithm.jl/blob/5219249ed93e4b8d54ed39b8abb84234e048f0c8/README.md#L39-L40",
+              "sha256": "046911e3ea860ecc6db430e73d7964938654378814c350274f7b59316b987889"
+            }
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "survival analysis",
+      "intent": "task",
+      "targets": [
+        "survival",
+        "survivalmodels"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 568.656,
+        "packages": [
+          {
+            "name": "Bayesian_Survival_Analysis",
+            "uuid": "f56b9ea8-bbf9-4a2c-8f86-275e29a62cea",
+            "url": "/p/bayesian_survival_analysis",
+            "evidence": null
+          },
+          {
+            "name": "DiscreteDynamicSurvivalAnalysis",
+            "uuid": "4fe4a33c-7f64-4fb5-9872-eaaefb88660f",
+            "url": "/p/discretedynamicsurvivalanalysis",
+            "evidence": null
+          },
+          {
+            "name": "BayesianSurvival",
+            "uuid": "397a51c9-aa1e-4c06-9799-c451da7f7981",
+            "url": "/p/bayesiansurvival",
+            "evidence": null
+          },
+          {
+            "name": "Survival",
+            "uuid": "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+            "url": "/p/survival",
+            "evidence": null
+          },
+          {
+            "name": "SurvivalMakie",
+            "uuid": "bf023337-e061-4fef-9675-391287eaa549",
+            "url": "/p/survivalmakie",
+            "evidence": null
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 676.069,
+        "packages": [
+          {
+            "uuid": "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+            "name": "Survival",
+            "passage_id": "303b67cf95bd7f1fb8efa5d7efcbdbdcca6c42124e0cd7de2f4b76c98cc66178",
+            "evidence": {
+              "uuid": "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.3",
+              "tree": "f6cfedf983ef3de01310d34c1c0a267e658c0da3",
+              "blob": "85d7f8175841fbad57d2a1c973b09679f797002e",
+              "path": "README.md",
+              "first_line": 3,
+              "last_line": 3,
+              "url": "/evidence/303b67cf95bd7f1fb8efa5d7efcbdbdcca6c42124e0cd7de2f4b76c98cc66178",
+              "source": null,
+              "sha256": "2185fa19e55942fbbb5b8355fac525265285b0caed983974cb4f6d7e3af55971"
+            }
+          },
+          {
+            "name": "SurvivalModels",
+            "uuid": "230d35e3-bb2c-48f4-adfc-0b42c4b39395",
+            "url": "/p/survivalmodels",
+            "evidence": {
+              "uuid": "230d35e3-bb2c-48f4-adfc-0b42c4b39395",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.7",
+              "tree": "07c8dfc0e7f45d6be2389f6df926a31ff2263547",
+              "blob": "713cbe76808e016c4838a842c12f4791e1487c0e",
+              "path": "docs/src/parametric/baselines.md",
+              "first_line": 3,
+              "last_line": 3,
+              "url": "/evidence/f2860c3b83659551a86907e86aeecba04e8664cbca87960f68fca8267d425964",
+              "source": "https://github.com/JuliaSurv/SurvivalModels.jl/blob/a964682f881b277ae7f9d6640b9ca676c4cdf8b6/docs/src/parametric/baselines.md#L3-L3",
+              "sha256": "11640d0f2f5099bbba6bff9a0233702e6c177410aeff197d3b55bc4c9b4ad4d2"
+            }
+          },
+          {
+            "name": "EpiBranch",
+            "uuid": "d1aa5d78-c683-4158-9743-7109392647a5",
+            "url": "/p/epibranch",
+            "evidence": {
+              "uuid": "d1aa5d78-c683-4158-9743-7109392647a5",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.0",
+              "tree": "fdbc382db49166bb68a9b26ce6b511a39937f9f4",
+              "blob": "93a161c056c7c52354b2f58099255501297777ff",
+              "path": "docs/src/design.md",
+              "first_line": 23,
+              "last_line": 28,
+              "url": "/evidence/62b7a8ba7aab90f9e23fc80035f9f4bdc4d488fb256f20a8030361057041a347",
+              "source": "https://github.com/epiforecasts/EpiBranch.jl/blob/fd7142ba6011c3ae10f69505378a1f21cec40286/docs/src/design.md#L23-L28",
+              "sha256": "c29aa7236a18f36b2cce0f4b4185ef9e74ace657a6f2d0a3b125d13c6dbccf01"
+            }
+          },
+          {
+            "name": "NetSurvival",
+            "uuid": "8f9d5d0e-dd2e-4568-92d4-f8c5d34f25cf",
+            "url": "/p/netsurvival",
+            "evidence": {
+              "uuid": "8f9d5d0e-dd2e-4568-92d4-f8c5d34f25cf",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.2",
+              "tree": "de1fa9721b835ba240a1077c5cf08f1f1f3428f1",
+              "blob": "adc5c97eebf618f3d3c4bb2dd34525956521181d",
+              "path": "README.md",
+              "first_line": 17,
+              "last_line": 17,
+              "url": "/evidence/f81f7f4a8acee995e390cb02066bddc3579c8f17e8636e47e04eeb305b8d5236",
+              "source": "https://github.com/JuliaSurv/NetSurvival.jl/blob/10feff78014c22688a3f3decf86632fb3390331a/README.md#L17-L17",
+              "sha256": "5d838f8c8e5e6ce559356aa397a61512f73a2d223a7f93198d145ee4cc54846e"
+            }
+          },
+          {
+            "uuid": "edbbf5c1-874b-40a5-8c9f-d8fc918aacaa",
+            "name": "LSurvival",
+            "passage_id": "311a019bfe12a1e0ccadca6cb10e05854c34efc45786ed794f1f64d41af1a0c9",
+            "evidence": {
+              "uuid": "edbbf5c1-874b-40a5-8c9f-d8fc918aacaa",
+              "registry": "26539dc5-a174-43eb-a619-f6f40fb70910",
+              "version": "1.7.10",
+              "tree": "914ae8deb5dd41f06b82a9243f98e2d3c627ad43",
+              "blob": "8fbcb74e3391601e5ca481214bf89adc33155342",
+              "path": "docs/src/index.md",
+              "first_line": 7,
+              "last_line": 12,
+              "url": "/evidence/311a019bfe12a1e0ccadca6cb10e05854c34efc45786ed794f1f64d41af1a0c9",
+              "source": "https://github.com/alexpkeil1/LSurvival.jl/blob/5ef080a99c50c59acec36db2158b58eeb1332abb/docs/src/index.md#L7-L12",
+              "sha256": "a7aa1b55c58bf48ab8c0e62edbaba2a99c987523a200cf1a0627bda8bf106577"
+            }
+          }
+        ],
+        "answer": {
+          "schema_version": 1,
+          "catalog_revision": "808d1a2c3bc72f2035ff09544b4ef069dc1fc653cc09ed3a342c3efc4f079130",
+          "catalog_loaded_at": "2026-12-13T06:24:47.378608+00:00",
+          "blob": "85d7f8175841fbad57d2a1c973b09679f797002e",
+          "name": "Survival",
+          "path": "README.md",
+          "commit": null,
+          "sha256": "2185fa19e55942fbbb5b8355fac525265285b0caed983974cb4f6d7e3af55971",
+          "source": null,
+          "version": "0.3.3",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 3,
+          "first_line": 3,
+          "uuid": "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+          "tree": "f6cfedf983ef3de01310d34c1c0a267e658c0da3",
+          "kind": "paragraph",
+          "symbol": null,
+          "evidence_role": "documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/303b67cf95bd7f1fb8efa5d7efcbdbdcca6c42124e0cd7de2f4b76c98cc66178"
+        }
+      }
+    },
+    {
+      "query": "write parquet",
+      "intent": "task",
+      "targets": [
+        "parquet",
+        "parquet2"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 399.739,
+        "packages": [
+          {
+            "name": "Parquet",
+            "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+            "url": "/p/parquet",
+            "evidence": {
+              "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.8.6",
+              "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+              "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+              "path": "src/writer.jl",
+              "first_line": 453,
+              "last_line": 458,
+              "url": "/evidence/6e1b322a3d99d095594c8177bc92bd063ddb8c8b755c5eed67410fc2ee8542dc",
+              "source": null,
+              "sha256": "a69cacb21770a302335ce7045f8de10d02b6c58b4028f107826b4d4ae95123d3"
+            }
+          },
+          {
+            "name": "Parquet2",
+            "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+            "url": "/p/parquet2",
+            "evidence": {
+              "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.37",
+              "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+              "blob": "bc7ea1096ca096ea3c7cbe6bf1e3754187cf35dd",
+              "path": "src/write.jl",
+              "first_line": 891,
+              "last_line": 899,
+              "url": "/evidence/b974c7ddfce68f68b6ffcbc581880a10a7a0b96c952f0c042f740d28c72ef638",
+              "source": null,
+              "sha256": "e084ca519924ee9707839cfa0500e18149107ed583f0e49609745a35f1f71d9f"
+            }
+          },
+          {
+            "name": "BanyanDataFrames",
+            "uuid": "dfdd4555-3ad7-41cc-a503-a251c9c652f9",
+            "url": "/p/banyandataframes",
+            "evidence": {
+              "uuid": "dfdd4555-3ad7-41cc-a503-a251c9c652f9",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.4.1",
+              "tree": "985a8d205c72c0b8bd9894a314b6999c12eb422e",
+              "blob": "69ef44ecd4d8b00fdf39d8ac03ea9787f1b38f0d",
+              "path": "src/BanyanDataFrames.jl",
+              "first_line": 23,
+              "last_line": 23,
+              "url": "/evidence/56fba893ad23a63601173c3b65c3eff4d46353b77cb97d2979fd78383364682c",
+              "source": null,
+              "sha256": "d87f370835c25f88dfdb17d37b305bce8fa468c22944cb2d32c736e9b51921a3"
+            }
+          },
+          {
+            "name": "TidierFiles",
+            "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+            "url": "/p/tidierfiles",
+            "evidence": {
+              "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.2",
+              "tree": "b8fb03ef777ca8230710c83ebe779cf0eaa2e717",
+              "blob": "ea68b5dab722c64c46d8056e27091401b3c7021a",
+              "path": "src/TidierFiles.jl",
+              "first_line": 22,
+              "last_line": 22,
+              "url": "/evidence/467dff2c27175fa72040cbdce01fdcc8746f35c07c8130f9a6c44be2c9228bb8",
+              "source": null,
+              "sha256": "91664197605ea839f9f064c1d05c50f23f935f9e30ca58925fce8e718b8f89e0"
+            }
+          },
+          {
+            "name": "QuansiftMarketData",
+            "uuid": "1316d3df-ea13-4eef-8810-037e2b70086f",
+            "url": "/p/quansiftmarketdata",
+            "evidence": {
+              "uuid": "1316d3df-ea13-4eef-8810-037e2b70086f",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "3.0.0",
+              "tree": "ff032af1d895d8037a8125f474603cf07c076458",
+              "blob": "be8d66fc83e6d52dc7c3bc6a656be8a882d34309",
+              "path": "docs/src/index.md",
+              "first_line": 62,
+              "last_line": 69,
+              "url": "/evidence/73785853d22ff02e7698a22dc430e29ea6f8f143888cbb6a2c879b09f3811f32",
+              "source": null,
+              "sha256": "59ea9b2978d2c6754d0d609c637796e3ae8d2224c73a4031f79b303989d3dd33"
+            }
+          }
+        ],
+        "answer": {
+          "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+          "name": "Parquet",
+          "path": "src/writer.jl",
+          "commit": null,
+          "sha256": "a69cacb21770a302335ce7045f8de10d02b6c58b4028f107826b4d4ae95123d3",
+          "source": null,
+          "version": "0.8.6",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 458,
+          "first_line": 453,
+          "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+          "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+          "kind": "paragraph",
+          "symbol": "write_parquet",
+          "evidence_role": "api_documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/6e1b322a3d99d095594c8177bc92bd063ddb8c8b755c5eed67410fc2ee8542dc"
+        }
+      },
+      "fused": {
+        "hit": true,
+        "ms": 496.527,
+        "packages": [
+          {
+            "name": "Parquet2",
+            "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+            "url": "/p/parquet2",
+            "evidence": {
+              "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.37",
+              "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+              "blob": "bc7ea1096ca096ea3c7cbe6bf1e3754187cf35dd",
+              "path": "src/write.jl",
+              "first_line": 891,
+              "last_line": 899,
+              "url": "/evidence/b974c7ddfce68f68b6ffcbc581880a10a7a0b96c952f0c042f740d28c72ef638",
+              "source": null,
+              "sha256": "e084ca519924ee9707839cfa0500e18149107ed583f0e49609745a35f1f71d9f"
+            }
+          },
+          {
+            "name": "Parquet",
+            "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+            "url": "/p/parquet",
+            "evidence": {
+              "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.8.6",
+              "tree": "b34432cb917ae43123f1648eeb2a87ae8c5d2aa0",
+              "blob": "d8fecb98817d8ac4c5e71bf1f3574cc988b59b6f",
+              "path": "src/writer.jl",
+              "first_line": 453,
+              "last_line": 458,
+              "url": "/evidence/6e1b322a3d99d095594c8177bc92bd063ddb8c8b755c5eed67410fc2ee8542dc",
+              "source": null,
+              "sha256": "a69cacb21770a302335ce7045f8de10d02b6c58b4028f107826b4d4ae95123d3"
+            }
+          },
+          {
+            "name": "SimpleFeatures",
+            "uuid": "afcd3178-a774-4cb1-a6b9-c159da09e922",
+            "url": "/p/simplefeatures",
+            "evidence": {
+              "uuid": "afcd3178-a774-4cb1-a6b9-c159da09e922",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.2",
+              "tree": "23e0e3f499b750daba054613bf3f5f7aeca5f8e4",
+              "blob": "c0fccdac259f7c1916d772023b299070e9827ba3",
+              "path": "docs/src/getting_started.md",
+              "first_line": 13,
+              "last_line": 13,
+              "url": "/evidence/65187ef1479c3c600b0c16b9021d4462492ab5ce6d8eb384f486d9455141072d",
+              "source": "https://github.com/acgold/SimpleFeatures.jl/blob/f950c57be6b156bdb6d9a3f14e541ce7ff376325/docs/src/getting_started.md#L13-L13",
+              "sha256": "156ec70401000e5c089b1c653ff51ecd1d39d5c678a912830346e4aad631c0ff"
+            }
+          },
+          {
+            "name": "OutputVault",
+            "uuid": "73131c07-f5bc-4fd3-b98a-1e5f3b14898e",
+            "url": "/p/outputvault",
+            "evidence": {
+              "uuid": "73131c07-f5bc-4fd3-b98a-1e5f3b14898e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.4.1",
+              "tree": "2526d73b04096ff21d78e25225af7a4acd159eec",
+              "blob": "d90b661887d5c079efd8045d564f039ab11f6664",
+              "path": "docs/src/guide/tables.md",
+              "first_line": 55,
+              "last_line": 57,
+              "url": "/evidence/110fdf1fce02b3f56ce6bed03454b8fa0eda98a55c115587755cabfafab7a507",
+              "source": "https://github.com/elenev/OutputVault.jl/blob/eb7bbe4fe0435b108862015bf40ddad3a8dd7ba1/docs/src/guide/tables.md#L55-L57",
+              "sha256": "deed6466c546a81c7f431bb57e129af25ec48b6a452b8bd4cd3fb11539c8e5b7"
+            }
+          },
+          {
+            "name": "Serde",
+            "uuid": "db9b398d-9517-45f8-9a95-92af99003e0e",
+            "url": "/p/serde",
+            "evidence": {
+              "uuid": "db9b398d-9517-45f8-9a95-92af99003e0e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "4.0.0",
+              "tree": "167c8a0d3ad8f54d38c6bc7a297aba99d2002f85",
+              "blob": "8a29737c862db556746137f7032840f67b481a98",
+              "path": "src/formats/Parquet.jl",
+              "first_line": 112,
+              "last_line": 112,
+              "url": "/evidence/c65b44aa379af781c9d4f013e810cd185f7d27f10ac6547d59117680f5989ae4",
+              "source": null,
+              "sha256": "abc6f351c3f49e58bf441b180c8d4c99734acfa5f2a2ddae66e92d8af8144620"
+            }
+          }
+        ],
+        "answer": {
+          "blob": "bc7ea1096ca096ea3c7cbe6bf1e3754187cf35dd",
+          "name": "Parquet2",
+          "path": "src/write.jl",
+          "commit": null,
+          "sha256": "e084ca519924ee9707839cfa0500e18149107ed583f0e49609745a35f1f71d9f",
+          "source": null,
+          "version": "0.2.37",
+          "registry": "23338594-aafe-5451-b93e-139f81909106",
+          "last_line": 899,
+          "first_line": 891,
+          "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+          "tree": "aeae7be9cad591ca022544c0b6645f33c3a3e69f",
+          "kind": "paragraph",
+          "symbol": "writefile",
+          "evidence_role": "api_documentation",
+          "deprecation_source": false,
+          "source_scope": "exact_release_locator",
+          "url": "/evidence/b974c7ddfce68f68b6ffcbc581880a10a7a0b96c952f0c042f740d28c72ef638"
+        }
+      }
+    },
+    {
+      "query": "parallel hdf5",
+      "intent": "task",
+      "targets": [
+        "hdf5",
+        "mpihdf5"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 186.262,
+        "packages": [
+          {
+            "name": "Vahana",
+            "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+            "url": "/p/vahana",
+            "evidence": {
+              "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.4.7",
+              "tree": "66e097efbdce5b6cca4092969aa2501ef07bb101",
+              "blob": "69732465c63075a939e3884b63a9840647d57ba3",
+              "path": "src/Vahana.jl",
+              "first_line": 111,
+              "last_line": 122,
+              "url": "/evidence/ff454a7db15bc869191c3de97b577f8b442464d32c023bd2c634845cb66a9ebe",
+              "source": null,
+              "sha256": "141c7f1a2ff93c113d2d9fc27a272e41d695394c45b0c4fe3904971f6b738208"
+            }
+          },
+          {
+            "name": "PencilArrays",
+            "uuid": "0e08944d-e94e-41b1-9406-dcf66b6a9d2e",
+            "url": "/p/pencilarrays",
+            "evidence": {
+              "uuid": "0e08944d-e94e-41b1-9406-dcf66b6a9d2e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.19.13",
+              "tree": "d9d103d21b729b403578c510edd96fe165841669",
+              "blob": "2328a16eccba63951f1928d6a920ad81530bb5a2",
+              "path": "docs/src/PencilIO.md",
+              "first_line": 110,
+              "last_line": 117,
+              "url": "/evidence/389e29ad3cb0e800988ec3c43f8346435c4935bc4084a19b618d314fc3a50e3b",
+              "source": null,
+              "sha256": "40152e2a15de6b64542242564130b4f4d11543d666b7a77d8fe7cfc0929db200"
+            }
+          },
+          {
+            "name": "HDF5",
+            "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+            "url": "/p/hdf5",
+            "evidence": {
+              "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.17.5",
+              "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+              "blob": "6f5b3b70fa4927271fcace3f8c834794c9cec920",
+              "path": "docs/src/mpi.md",
+              "first_line": 34,
+              "last_line": 34,
+              "url": "/evidence/86b7c4ac557eb9101e92622a47315fa22f11f071eb0174fc6fffc2e0269dc59f",
+              "source": null,
+              "sha256": "e91137855644c8f8c1af1cabc9fcb8e1156b16febccc1a0d9cb010ab0c8082a2"
+            }
+          },
+          {
+            "name": "Carlo",
+            "uuid": "780c37f4-4e5a-43de-9e79-65c261e525a4",
+            "url": "/p/carlo",
+            "evidence": {
+              "uuid": "780c37f4-4e5a-43de-9e79-65c261e525a4",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.5",
+              "tree": "85dc7deafd24749abf9d64caf7acbad5ca262c3e",
+              "blob": "464cba2c7482db2aaeda0a834fe782fcfc5f8a3c",
+              "path": "docs/src/parallel_run_mode.md",
+              "first_line": 28,
+              "last_line": 28,
+              "url": "/evidence/b78f684eb1551f4077c45d094f03d310766bb5151a1c2c4d3ee5a9209a9f9a73",
+              "source": null,
+              "sha256": "96deeb5dd19b864903394722931d52429f997de475143d9404b62c076ef83fe0"
+            }
+          },
+          {
+            "name": "PinCFlow",
+            "uuid": "230a4047-f24c-41d9-8d93-b3b8a5ef3847",
+            "url": "/p/pincflow",
+            "evidence": {
+              "uuid": "230a4047-f24c-41d9-8d93-b3b8a5ef3847",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "5.0.1",
+              "tree": "0124aa27aa403ae0ffe2e19df65beec4c2a12b7e",
+              "blob": "195a70e4ac84d7dd64e5e10f7068f97c73ec754e",
+              "path": "README.md",
+              "first_line": 114,
+              "last_line": 114,
+              "url": "/evidence/ef75e6957e7828eb2e135d0df5fb79e14fd3e50f6973c47b1944d89cd17d0719",
+              "source": "https://github.com/Atmospheric-Dynamics-GUF/PinCFlow.jl/blob/bcca9aacdd7f512c0a16d0a059ca1b66d9211e04/README.md#L114-L114",
+              "sha256": "77cde22aaf172aaa2e5ca208e518f02c578f5ecb237a7c86d2c1087442df84e5"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 289.69,
+        "packages": [
+          {
+            "name": "HDF5",
+            "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+            "url": "/p/hdf5",
+            "evidence": {
+              "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.17.5",
+              "tree": "b1fd67f981c94389d9b2a00857320a1236231943",
+              "blob": "6f5b3b70fa4927271fcace3f8c834794c9cec920",
+              "path": "docs/src/mpi.md",
+              "first_line": 34,
+              "last_line": 34,
+              "url": "/evidence/86b7c4ac557eb9101e92622a47315fa22f11f071eb0174fc6fffc2e0269dc59f",
+              "source": null,
+              "sha256": "e91137855644c8f8c1af1cabc9fcb8e1156b16febccc1a0d9cb010ab0c8082a2"
+            }
+          },
+          {
+            "name": "Vahana",
+            "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+            "url": "/p/vahana",
+            "evidence": {
+              "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.4.7",
+              "tree": "66e097efbdce5b6cca4092969aa2501ef07bb101",
+              "blob": "69732465c63075a939e3884b63a9840647d57ba3",
+              "path": "src/Vahana.jl",
+              "first_line": 111,
+              "last_line": 122,
+              "url": "/evidence/ff454a7db15bc869191c3de97b577f8b442464d32c023bd2c634845cb66a9ebe",
+              "source": null,
+              "sha256": "141c7f1a2ff93c113d2d9fc27a272e41d695394c45b0c4fe3904971f6b738208"
+            }
+          },
+          {
+            "name": "PencilArrays",
+            "uuid": "0e08944d-e94e-41b1-9406-dcf66b6a9d2e",
+            "url": "/p/pencilarrays",
+            "evidence": {
+              "uuid": "0e08944d-e94e-41b1-9406-dcf66b6a9d2e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.19.13",
+              "tree": "d9d103d21b729b403578c510edd96fe165841669",
+              "blob": "2328a16eccba63951f1928d6a920ad81530bb5a2",
+              "path": "docs/src/PencilIO.md",
+              "first_line": 110,
+              "last_line": 117,
+              "url": "/evidence/389e29ad3cb0e800988ec3c43f8346435c4935bc4084a19b618d314fc3a50e3b",
+              "source": null,
+              "sha256": "40152e2a15de6b64542242564130b4f4d11543d666b7a77d8fe7cfc0929db200"
+            }
+          },
+          {
+            "uuid": "7098961b-d60d-42aa-8832-e11a9f96377b",
+            "name": "HDF5Vectors",
+            "passage_id": "b7b9fdcbc5726c052e5847e406f4ca00a0dc013b2c472ef5611afb98fb9cab33"
+          },
+          {
+            "uuid": "033835bb-8acc-5ee8-8aae-3f567f8a3819",
+            "name": "JLD2",
+            "passage_id": "49bb3be35ee1e4dcf5c4f0bf0143f6e78b551db1d7d7d4fc63a691ef5c6ef9ed"
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "spectral clustering",
+      "intent": "task",
+      "targets": [
+        "clustering",
+        "graphs",
+        "spectralclustering"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 268.076,
+        "packages": [
+          {
+            "name": "GraphClustering",
+            "uuid": "8ff72e77-ac1c-440e-8064-6af5ea7625d8",
+            "url": "/p/graphclustering",
+            "evidence": null
+          },
+          {
+            "name": "SpectralClustering",
+            "uuid": "a9453432-0461-11e9-1276-9b1ac3d3d0c6",
+            "url": "/p/spectralclustering",
+            "evidence": {
+              "uuid": "a9453432-0461-11e9-1276-9b1ac3d3d0c6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.2",
+              "tree": "085361b986546da28d16474cfcb8b28479b80d2d",
+              "blob": "a54d510997ea679a26ecb7a1dd6ec4b2e3dda7cf",
+              "path": "docs/src/index.md",
+              "first_line": 30,
+              "last_line": 30,
+              "url": "/evidence/b77c9e51299ac59fda1f5f9eda7299984092c4d64b868bb520716a93eef38bce",
+              "source": null,
+              "sha256": "0311a07fc9327582cdc829970d7dc556fc97f577a603a3f57ab3e7186b0f8878"
+            }
+          },
+          {
+            "name": "SimilarityNetworkFusion",
+            "uuid": "6c1fd854-37c7-5216-bfd6-aad91993916b",
+            "url": "/p/similaritynetworkfusion",
+            "evidence": {
+              "uuid": "6c1fd854-37c7-5216-bfd6-aad91993916b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "a41e32aaf32ccd075980256df8c903924139547e",
+              "blob": "478cf7a61fce9dbfe48dee3cd2f07ad6d04f0b0d",
+              "path": "src/spectralClustering.jl",
+              "first_line": 3,
+              "last_line": 12,
+              "url": "/evidence/5a5ac13c901cd2de730983a23ed5b360d709740dced696a49a94adf49aab3ec3",
+              "source": "https://github.com/nadavrap/SimilarityNetworkFusion.jl/blob/b0e707bf1895f240f07484ffc82b9a4655ade8b3/src/spectralClustering.jl#L3-L12",
+              "sha256": "139af687344e9ba92a96e544b7e374d0ace21c8f1b73d4a5032ca2fac544033f"
+            }
+          },
+          {
+            "name": "PCCAPlus",
+            "uuid": "f48fc343-7e38-490c-be15-e66d68689cd5",
+            "url": "/p/pccaplus",
+            "evidence": {
+              "uuid": "f48fc343-7e38-490c-be15-e66d68689cd5",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.1.3",
+              "tree": "131b51785ddc3e27e4a9dc3690d5e2895676acf4",
+              "blob": "bc89a1fe60ab880d12c7c76a3a62f784202b7498",
+              "path": "README.md",
+              "first_line": 35,
+              "last_line": 37,
+              "url": "/evidence/85afb2b885e1ec1a2e5ff8db5434a44dd19bf82915adce8131195ee98f012cdf",
+              "source": "https://github.com/axsk/PCCAPlus.jl/blob/74aeecfc73ee75d54a9e8c65bd1059d8745d6cc6/README.md#L35-L37",
+              "sha256": "3437dbaf6bedb1b9f5782899151f8920a2eb9ce009e06837d557ada689ea72ea"
+            }
+          },
+          {
+            "name": "GeoClustering",
+            "uuid": "7472b188-6dde-460e-bd07-96c4bc049f7e",
+            "url": "/p/geoclustering",
+            "evidence": {
+              "uuid": "7472b188-6dde-460e-bd07-96c4bc049f7e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.5.2",
+              "tree": "9cf7e1798eee928cce99feeed569eea93a931c1d",
+              "blob": "37b3e0f08b08a525dcd1efabe1db4483a9697751",
+              "path": "src/clustering/gsc.jl",
+              "first_line": 8,
+              "last_line": 9,
+              "url": "/evidence/5251c1123ff55d57eb064bcffc5112ef7c18ca423ea87a5650a425bb04dacb05",
+              "source": null,
+              "sha256": "1334f5a654a50365f168ac837518b59d34193313f6016d31c8af5632bd4d9552"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 366.236,
+        "packages": [
+          {
+            "name": "SpectralClustering",
+            "uuid": "a9453432-0461-11e9-1276-9b1ac3d3d0c6",
+            "url": "/p/spectralclustering",
+            "evidence": {
+              "uuid": "a9453432-0461-11e9-1276-9b1ac3d3d0c6",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.2",
+              "tree": "085361b986546da28d16474cfcb8b28479b80d2d",
+              "blob": "a54d510997ea679a26ecb7a1dd6ec4b2e3dda7cf",
+              "path": "docs/src/index.md",
+              "first_line": 30,
+              "last_line": 30,
+              "url": "/evidence/b77c9e51299ac59fda1f5f9eda7299984092c4d64b868bb520716a93eef38bce",
+              "source": null,
+              "sha256": "0311a07fc9327582cdc829970d7dc556fc97f577a603a3f57ab3e7186b0f8878"
+            }
+          },
+          {
+            "name": "MotifCluster",
+            "uuid": "daa9fd3b-41af-4965-b715-a21506bae1e4",
+            "url": "/p/motifcluster",
+            "evidence": {
+              "uuid": "daa9fd3b-41af-4965-b715-a21506bae1e4",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.2.3",
+              "tree": "6dfbd496a075b87f476be748f33031b5111f047a",
+              "blob": "e18e332f80cb7ab1e5400ce1181b6729437ff7f6",
+              "path": "docs/src/index.md",
+              "first_line": 13,
+              "last_line": 16,
+              "url": "/evidence/351b0a2dc4ef46000ebc57c9a02f6ec98638d5a7e2b89c810341690f3a55214c",
+              "source": null,
+              "sha256": "7803dc4fd3245d7854c4bd134301bf32ac74799a38da3a0ca099f28d89076e5b"
+            }
+          },
+          {
+            "name": "GraphClustering",
+            "uuid": "8ff72e77-ac1c-440e-8064-6af5ea7625d8",
+            "url": "/p/graphclustering",
+            "evidence": null
+          },
+          {
+            "uuid": "aaaa29a8-35af-508c-8bc3-b662a17a0fe5",
+            "name": "Clustering",
+            "passage_id": "a1658f2861f4994d22aca61e5c1e657329704c81ea9b992bda1a771bda72b818"
+          },
+          {
+            "uuid": "2b0dec9d-f767-4f95-9e73-7df56487de68",
+            "name": "SpectralDistances",
+            "passage_id": "a7724fd7179481e75487891d34bf17be5fa97b43fb154d21e2c5d3d9fc946242"
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "CSV.Rows",
+      "intent": "symbol",
+      "targets": [
+        "csv"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 43.755,
+        "packages": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "evidence": {
+              "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+              "blob": "1c07eb7bd138b28f222326b9dc457eff88aa85f1",
+              "path": "docs/src/examples.md",
+              "first_line": 920,
+              "last_line": 932,
+              "url": "/evidence/03d87b40a0f13f3cd0f51619e4ab4a1cf7ee5780ba059bb70a79b77cad79d5d1",
+              "source": null,
+              "sha256": "bac343ac032b40e1ed92794a04da4cfd1b425572d43073975d0ead80c4dd5100"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 43.758,
+        "packages": [
+          {
+            "name": "CSV",
+            "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+            "url": "/p/csv",
+            "evidence": {
+              "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.3.0",
+              "tree": "feb15aa037b0004ed9a988a05bb6f5833a670ac7",
+              "blob": "1c07eb7bd138b28f222326b9dc457eff88aa85f1",
+              "path": "docs/src/examples.md",
+              "first_line": 920,
+              "last_line": 932,
+              "url": "/evidence/03d87b40a0f13f3cd0f51619e4ab4a1cf7ee5780ba059bb70a79b77cad79d5d1",
+              "source": null,
+              "sha256": "bac343ac032b40e1ed92794a04da4cfd1b425572d43073975d0ead80c4dd5100"
+            }
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "DataFrames.transform!",
+      "intent": "symbol",
+      "targets": [
+        "dataframes"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 35.957,
+        "packages": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "evidence": {
+              "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.8.3",
+              "tree": "fd798b61b03b15dda0715aac807885397e6ded88",
+              "blob": "b3d49bc2e2838c41fbf222a1b4dbf1aff25d8bc4",
+              "path": "src/abstractdataframe/selection.jl",
+              "first_line": 1008,
+              "last_line": 1008,
+              "url": "/evidence/839fa2563240a63374f6b2367698767b053e9a6a696d2d4cddff976c02fcfa44",
+              "source": null,
+              "sha256": "6398abc76bec3e750598a8de900934321a1dcf1d69e9e16698be64ed553b00d4"
+            }
+          },
+          {
+            "name": "AbnormalReturns",
+            "uuid": "f9c80461-2ebf-4c7c-9c1c-d30d9d100fd8",
+            "url": "/p/abnormalreturns",
+            "evidence": {
+              "uuid": "f9c80461-2ebf-4c7c-9c1c-d30d9d100fd8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.0",
+              "tree": "bd11a5492a2b50db534baec5826029e5f80a4445",
+              "blob": "a22a97856f55f6174fa9e816980168801ba1caed",
+              "path": "src/timelineData.jl",
+              "first_line": 787,
+              "last_line": 787,
+              "url": "/evidence/214333e6f93b47006dc1bf8530267dff55abb06e0408da45f2778ab026b3a803",
+              "source": null,
+              "sha256": "74eca50bc812c9a193648066f004049da4fdcbeba74101920a9787e41781e363"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 35.959,
+        "packages": [
+          {
+            "name": "DataFrames",
+            "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+            "url": "/p/dataframes",
+            "evidence": {
+              "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.8.3",
+              "tree": "fd798b61b03b15dda0715aac807885397e6ded88",
+              "blob": "b3d49bc2e2838c41fbf222a1b4dbf1aff25d8bc4",
+              "path": "src/abstractdataframe/selection.jl",
+              "first_line": 1008,
+              "last_line": 1008,
+              "url": "/evidence/839fa2563240a63374f6b2367698767b053e9a6a696d2d4cddff976c02fcfa44",
+              "source": null,
+              "sha256": "6398abc76bec3e750598a8de900934321a1dcf1d69e9e16698be64ed553b00d4"
+            }
+          },
+          {
+            "name": "AbnormalReturns",
+            "uuid": "f9c80461-2ebf-4c7c-9c1c-d30d9d100fd8",
+            "url": "/p/abnormalreturns",
+            "evidence": {
+              "uuid": "f9c80461-2ebf-4c7c-9c1c-d30d9d100fd8",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.3.0",
+              "tree": "bd11a5492a2b50db534baec5826029e5f80a4445",
+              "blob": "a22a97856f55f6174fa9e816980168801ba1caed",
+              "path": "src/timelineData.jl",
+              "first_line": 787,
+              "last_line": 787,
+              "url": "/evidence/214333e6f93b47006dc1bf8530267dff55abb06e0408da45f2778ab026b3a803",
+              "source": null,
+              "sha256": "74eca50bc812c9a193648066f004049da4fdcbeba74101920a9787e41781e363"
+            }
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "Makie.Observable",
+      "intent": "symbol",
+      "targets": [
+        "makie"
+      ],
+      "lexical": {
+        "hit": true,
+        "ms": 33.596,
+        "packages": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "evidence": {
+              "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.24.17",
+              "tree": "8ff1cd11162828e9f517e32d83b49d2af63391c6",
+              "blob": "f4d14cbeaed1ea84c630e417133b97403ee15100",
+              "path": "src/Makie.jl",
+              "first_line": 276,
+              "last_line": 276,
+              "url": "/evidence/b757015bb803f767a6266ba47324135bb39164188540aaa953dd42875a2a5905",
+              "source": null,
+              "sha256": "eb63f0dab196e7471272c9ddd2a93b5cf0da6f5ec87c0fc38f7f5ff5c3877b76"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": true,
+        "ms": 33.599,
+        "packages": [
+          {
+            "name": "Makie",
+            "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+            "url": "/p/makie",
+            "evidence": {
+              "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.24.17",
+              "tree": "8ff1cd11162828e9f517e32d83b49d2af63391c6",
+              "blob": "f4d14cbeaed1ea84c630e417133b97403ee15100",
+              "path": "src/Makie.jl",
+              "first_line": 276,
+              "last_line": 276,
+              "url": "/evidence/b757015bb803f767a6266ba47324135bb39164188540aaa953dd42875a2a5905",
+              "source": null,
+              "sha256": "eb63f0dab196e7471272c9ddd2a93b5cf0da6f5ec87c0fc38f7f5ff5c3877b76"
+            }
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "@constraint",
+      "intent": "symbol",
+      "targets": [
+        "jump"
+      ],
+      "lexical": {
+        "hit": false,
+        "ms": 7719.131,
+        "packages": [
+          {
+            "name": "GasModels",
+            "uuid": "5e113713-6c35-5477-b766-e1109486666f",
+            "url": "/p/gasmodels",
+            "evidence": {
+              "uuid": "5e113713-6c35-5477-b766-e1109486666f",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.13.5",
+              "tree": "63182224ccda1fa677314b114b10d03f0ea022ea",
+              "blob": "beb57a1f9a7cf0f38b3d44079938233f74494cf4",
+              "path": "src/core/constraint.jl",
+              "first_line": 165,
+              "last_line": 165,
+              "url": "/evidence/18f2955c49dbefe81309da45ec59dc238c5f520414d3f4210d2f6fd3a9951179",
+              "source": null,
+              "sha256": "5339bb8c56ea79ce3d0c10b25dcd317bba0d5caad861493c99ea93f07620897d"
+            }
+          },
+          {
+            "name": "TerminalUserInterfaces",
+            "uuid": "408767e4-586b-40c7-9657-f9758988469a",
+            "url": "/p/terminaluserinterfaces",
+            "evidence": {
+              "uuid": "408767e4-586b-40c7-9657-f9758988469a",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.8.1",
+              "tree": "3c82fc8664c97fb183d8f20807282e69866a5734",
+              "blob": "c4396bc59e2addf8734c28169d08eba37f8f444e",
+              "path": "src/layout.jl",
+              "first_line": 132,
+              "last_line": 132,
+              "url": "/evidence/3f69ad846fd858f7034da5bc906436a7d2a1031f98eeffa9c50766a208e5e69d",
+              "source": null,
+              "sha256": "7bdea55f2f567740b0e647dac744734dfc9f1b923bb16507a815127d725d9bc0"
+            }
+          },
+          {
+            "name": "PetroleumModels",
+            "uuid": "5779e974-1f92-11eb-9f64-57741d3a5e0e",
+            "url": "/p/petroleummodels",
+            "evidence": {
+              "uuid": "5779e974-1f92-11eb-9f64-57741d3a5e0e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "490e9b68d7981906dfc97fb240fcd121ecb6e616",
+              "blob": "7a152d82fdaa0f3049c720f3ba0a9c1a426dfafb",
+              "path": "src/core/constraint.jl",
+              "first_line": 25,
+              "last_line": 25,
+              "url": "/evidence/6e2cddd0f3430bc4949f9a8ef4ff510bf51bf24d2df524bd7cc53d9d05289a2c",
+              "source": null,
+              "sha256": "e35f73e35b626bc2cb7baba406114129fc76728bbe32086a940c67020a1df778"
+            }
+          },
+          {
+            "name": "MathOptAI",
+            "uuid": "e52c2cb8-508e-4e12-9dd2-9c4755b60e73",
+            "url": "/p/mathoptai",
+            "evidence": {
+              "uuid": "e52c2cb8-508e-4e12-9dd2-9c4755b60e73",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.0",
+              "tree": "e33ad20bcde45d41754b7ddcfa103826d72e41b4",
+              "blob": "74e802ff7203eac9b432d399cf25995fba28888d",
+              "path": "src/predictors/MaxPool2dBigM.jl",
+              "first_line": 138,
+              "last_line": 138,
+              "url": "/evidence/238d32de5e6cfe102ea0eb11c5ca0e46a8d02a8d5c72792680bde51f9bb5b5fc",
+              "source": null,
+              "sha256": "723f7bcae6f1d78535eeb231772807b40fc0803e46f86e454dc7a09c0e50095e"
+            }
+          },
+          {
+            "name": "TighterInformedBound",
+            "uuid": "2afd7a37-1555-438f-a2e5-6641a1612ac9",
+            "url": "/p/tighterinformedbound",
+            "evidence": {
+              "uuid": "2afd7a37-1555-438f-a2e5-6641a1612ac9",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.0",
+              "tree": "ba50258f4de349ad5fce05a512804e1e16e9f9be",
+              "blob": "68566a74e5c8269b083b257b8dc5adacafde8f37",
+              "path": "src/Weights.jl",
+              "first_line": 280,
+              "last_line": 280,
+              "url": "/evidence/5f5f66c56963513528570c5b2b67c83d61dec1d952e89ba2d9359e6feca9c58f",
+              "source": null,
+              "sha256": "6d313a3cc54d76f0c38ddca08e3c37c7e0206bec70c9629e8a65632089fde255"
+            }
+          }
+        ],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 7719.134,
+        "packages": [
+          {
+            "name": "GasModels",
+            "uuid": "5e113713-6c35-5477-b766-e1109486666f",
+            "url": "/p/gasmodels",
+            "evidence": {
+              "uuid": "5e113713-6c35-5477-b766-e1109486666f",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.13.5",
+              "tree": "63182224ccda1fa677314b114b10d03f0ea022ea",
+              "blob": "beb57a1f9a7cf0f38b3d44079938233f74494cf4",
+              "path": "src/core/constraint.jl",
+              "first_line": 165,
+              "last_line": 165,
+              "url": "/evidence/18f2955c49dbefe81309da45ec59dc238c5f520414d3f4210d2f6fd3a9951179",
+              "source": null,
+              "sha256": "5339bb8c56ea79ce3d0c10b25dcd317bba0d5caad861493c99ea93f07620897d"
+            }
+          },
+          {
+            "name": "TerminalUserInterfaces",
+            "uuid": "408767e4-586b-40c7-9657-f9758988469a",
+            "url": "/p/terminaluserinterfaces",
+            "evidence": {
+              "uuid": "408767e4-586b-40c7-9657-f9758988469a",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.8.1",
+              "tree": "3c82fc8664c97fb183d8f20807282e69866a5734",
+              "blob": "c4396bc59e2addf8734c28169d08eba37f8f444e",
+              "path": "src/layout.jl",
+              "first_line": 132,
+              "last_line": 132,
+              "url": "/evidence/3f69ad846fd858f7034da5bc906436a7d2a1031f98eeffa9c50766a208e5e69d",
+              "source": null,
+              "sha256": "7bdea55f2f567740b0e647dac744734dfc9f1b923bb16507a815127d725d9bc0"
+            }
+          },
+          {
+            "name": "PetroleumModels",
+            "uuid": "5779e974-1f92-11eb-9f64-57741d3a5e0e",
+            "url": "/p/petroleummodels",
+            "evidence": {
+              "uuid": "5779e974-1f92-11eb-9f64-57741d3a5e0e",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "0.1.0",
+              "tree": "490e9b68d7981906dfc97fb240fcd121ecb6e616",
+              "blob": "7a152d82fdaa0f3049c720f3ba0a9c1a426dfafb",
+              "path": "src/core/constraint.jl",
+              "first_line": 25,
+              "last_line": 25,
+              "url": "/evidence/6e2cddd0f3430bc4949f9a8ef4ff510bf51bf24d2df524bd7cc53d9d05289a2c",
+              "source": null,
+              "sha256": "e35f73e35b626bc2cb7baba406114129fc76728bbe32086a940c67020a1df778"
+            }
+          },
+          {
+            "name": "MathOptAI",
+            "uuid": "e52c2cb8-508e-4e12-9dd2-9c4755b60e73",
+            "url": "/p/mathoptai",
+            "evidence": {
+              "uuid": "e52c2cb8-508e-4e12-9dd2-9c4755b60e73",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.0",
+              "tree": "e33ad20bcde45d41754b7ddcfa103826d72e41b4",
+              "blob": "74e802ff7203eac9b432d399cf25995fba28888d",
+              "path": "src/predictors/MaxPool2dBigM.jl",
+              "first_line": 138,
+              "last_line": 138,
+              "url": "/evidence/238d32de5e6cfe102ea0eb11c5ca0e46a8d02a8d5c72792680bde51f9bb5b5fc",
+              "source": null,
+              "sha256": "723f7bcae6f1d78535eeb231772807b40fc0803e46f86e454dc7a09c0e50095e"
+            }
+          },
+          {
+            "name": "TighterInformedBound",
+            "uuid": "2afd7a37-1555-438f-a2e5-6641a1612ac9",
+            "url": "/p/tighterinformedbound",
+            "evidence": {
+              "uuid": "2afd7a37-1555-438f-a2e5-6641a1612ac9",
+              "registry": "23338594-aafe-5451-b93e-139f81909106",
+              "version": "1.0.0",
+              "tree": "ba50258f4de349ad5fce05a512804e1e16e9f9be",
+              "blob": "68566a74e5c8269b083b257b8dc5adacafde8f37",
+              "path": "src/Weights.jl",
+              "first_line": 280,
+              "last_line": 280,
+              "url": "/evidence/5f5f66c56963513528570c5b2b67c83d61dec1d952e89ba2d9359e6feca9c58f",
+              "source": null,
+              "sha256": "6d313a3cc54d76f0c38ddca08e3c37c7e0206bec70c9629e8a65632089fde255"
+            }
+          }
+        ],
+        "answer": null
+      }
+    },
+    {
+      "query": "guarantee lossless throttling for imaginary quadratures",
+      "intent": "negative",
+      "targets": [],
+      "lexical": {
+        "hit": false,
+        "ms": 7.363,
+        "packages": [],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 7.365,
+        "packages": [],
+        "answer": null
+      }
+    },
+    {
+      "query": "StatsModels.imaginaryNoSuchTerm",
+      "intent": "negative",
+      "targets": [],
+      "lexical": {
+        "hit": false,
+        "ms": 135.082,
+        "packages": [],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 135.088,
+        "packages": [],
+        "answer": null
+      }
+    },
+    {
+      "query": "Create a password-protected Tar stream with built-in AES encryption",
+      "intent": "negative",
+      "targets": [],
+      "lexical": {
+        "hit": false,
+        "ms": 92.541,
+        "packages": [],
+        "answer": null
+      },
+      "fused": {
+        "hit": false,
+        "ms": 92.542,
+        "packages": [],
+        "answer": null
+      }
+    }
+  ]
+}
