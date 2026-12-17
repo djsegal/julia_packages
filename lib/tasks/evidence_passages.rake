@@ -26,7 +26,8 @@ namespace :catalog do
          1377zzn/task-passages 1377zzn/source-passages 1377zzo/task-passages 1377zzp/task-passages
          1377zzq/publisher-readmes 1377zzq/task-passages 1377zzr/task-passages
          1377zzs/publisher-readmes 1377zzs/task-passages 1377zzt/publisher-readmes 1377zzt/task-passages
-         1377zzu/workflow-passages 1377zzw/workflow-passages owner-bayesian-inference/task-passages].map do |shard|
+         1377zzu/workflow-passages 1377zzw/workflow-passages owner-bayesian-inference/task-passages
+         comparison-sources].map do |shard|
         [Rails.root.join("docs/evidence", "#{shard}.jsonl"), nil]
       end + {
         "exact-release-readmes.jsonl" => "ec2dd4c13d3d57da37b93ec9daa7a32975d6cec94dfac8d6fce931c7923bca36",
@@ -47,6 +48,7 @@ namespace :catalog do
         CREATE TEMP TABLE passage_intake (LIKE evidence_passages, versioned_id text NOT NULL) ON COMMIT DROP
       SQL
       columns = "id, package_uuid, tree, kind, symbol, excerpt, locator"
+      corrections = {}
       postgres = connection.raw_connection
       postgres.copy_data("COPY passage_intake (#{columns}, versioned_id) FROM STDIN WITH (FORMAT CSV)") do
         paths.each do |path, checksum|
@@ -118,9 +120,22 @@ namespace :catalog do
                    !EvidencePassage.explicit_gitlab_locator?(locator)
                   raise ArgumentError, "Invalid pinned GitLab file locator"
                 end
-                postgres.put_copy_data(CSV.generate_line([Digest::SHA256.hexdigest(identity.to_json),
-                  uuid, tree, kind, evidence["symbol"], excerpt, locator.to_json,
-                  Digest::SHA256.hexdigest([*identity, version].to_json)]))
+                id = Digest::SHA256.hexdigest(identity.to_json)
+                versioned_id = Digest::SHA256.hexdigest([*identity, version].to_json)
+                if (rules = PassageLineCorrections::FILES[blob]) && (rule = rules[[versioned_id, locator["sha256"]]])
+                  raise ArgumentError, "Conflicting passage source" unless rule.accepts_source?(locator, versioned_id)
+
+                  id = versioned_id = rule.id
+                  locator.merge!(rule.locator)
+                  excerpt = rule.replacement || excerpt
+                  corrections[rule.previous_id] = rule
+                elsif rules && PassageLineCorrections::COORDINATES.include?(versioned_id)
+                  raise ArgumentError, "Conflicting passage excerpt"
+                elsif PassageLineCorrections::ALIASES.key?(id)
+                  id = versioned_id
+                end
+                postgres.put_copy_data(CSV.generate_line([id, uuid, tree, kind, evidence["symbol"], excerpt,
+                                                          locator.to_json, versioned_id]))
               rescue JSON::ParserError, KeyError, TypeError, ArgumentError => error
                 raise ArgumentError, "#{path}:#{file.lineno}: #{error.message}"
               end
@@ -137,7 +152,9 @@ namespace :catalog do
           SELECT DISTINCT package_uuid, tree, locator->>'registry' AS registry, locator->>'version' AS version
           FROM passage_intake
         ), releases AS MATERIALIZED (
-          SELECT coordinates.*, packages.catalog_metadata->>'latest_version' = coordinates.version AS current
+          SELECT coordinates.*, packages.catalog_metadata->>'latest_version' = coordinates.version
+            AND #{Package.release_identity_conflict_sql("packages", "coordinates.registry",
+                                                        "coordinates.version", "coordinates.tree::text")} IS NOT TRUE AS current
           FROM coordinates JOIN packages ON packages.uuid = coordinates.package_uuid
           WHERE NOT packages.fixture_excluded AND packages.canonical_package_id IS NULL AND EXISTS (
             SELECT 1 FROM jsonb_array_elements(packages.catalog_metadata->'registrations') AS registration
@@ -157,6 +174,7 @@ namespace :catalog do
                      THEN intake.id
                    ELSE intake.versioned_id
                  END AS id,
+                 legacy.id AS legacy_id, versioned.id AS versioned_id,
                  intake.package_uuid, intake.tree, intake.kind, intake.symbol, intake.excerpt, intake.locator, releases.current
           FROM passage_intake AS intake JOIN releases
             ON intake.package_uuid = releases.package_uuid AND intake.tree = releases.tree
@@ -170,9 +188,11 @@ namespace :catalog do
           )
         )
       SQL
+      repaired = 0
       insert = if ENV["JULIAPACKAGES_PASSAGE_AUDIT"] == "1"
         "SELECT NULL AS id, false AS new_row WHERE false"
       else
+        repaired = PassageLineCorrections.upgrade(connection, eligibility, corrections)
         pinned_file_upgrade = <<~SQL.squish
           evidence_passages.locator->>'commit' IS NULL
           AND EXCLUDED.locator->>'commit' ~ '^[0-9a-f]{40}$'
@@ -244,12 +264,17 @@ namespace :catalog do
         SELECT (SELECT count(*) FROM passage_intake) AS staged,
                count(*) AS eligible, count(*) FILTER (WHERE current) AS current,
                count(DISTINCT eligible.package_uuid) FILTER (WHERE current) AS current_uuids,
-               count(stored.id) AS already_present, (SELECT count(*) FROM written WHERE new_row) AS inserted,
+               count(*) FILTER (WHERE id = legacy_id OR id = versioned_id) AS already_present,
+               (SELECT count(*) FROM written WHERE new_row) AS inserted,
                (SELECT count(*) FROM written WHERE NOT new_row) AS updated
-        FROM eligible LEFT JOIN evidence_passages AS stored ON stored.id = eligible.id
+        FROM eligible
       SQL
+      counts["updated"] += repaired
       if ENV["JULIAPACKAGES_PASSAGE_CURRENT_ONLY"] == "1" && counts["staged"] != counts["current"]
         abort "Passage batch no longer matches the current catalog"
+      end
+      if counts["inserted"].positive? || counts["updated"].positive?
+        Package.connection_pool.internal_metadata[DiscoverySignals::PROJECTION_KEY] = nil
       end
       connection.execute("DROP TABLE passage_intake")
       counts

@@ -1,25 +1,16 @@
-<div class="py-1">
-  <a href="https://github.com/djsegal/julia_packages" class="<%= cur_class %>">
-    <%= inline_svg_tag "github.svg", class: 'mr-3 h-5 w-5 text-gray-500 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-400 group-focus:text-gray-500 dark:group-focus:text-gray-400', height: "20px", width: "20px", style: "fill: currentcolor;" %>
-    Visit Github
-  </a>
-  <a href="https://github.com/djsegal/julia_packages/issues" class="<%= cur_class %>">
-    <%= inline_svg_tag "pencil.svg", class: 'mr-3 h-5 w-5 text-gray-500 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-400 group-focus:text-gray-500 dark:group-focus:text-gray-400', height: "20px", width: "20px", style: "fill: currentcolor;" %>
-    File Issue
-  </a>
-  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dan@seg.al&su=Julia+Packages+Suggestion" class="<%= cur_class %>">
-    <%= inline_svg_tag "envelop.svg", class: 'mr-3 h-5 w-5 text-gray-500 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-400 group-focus:text-gray-500 dark:group-focus:text-gray-400', height: "20px", width: "20px", style: "fill: currentcolor;" %>
-    Email Request
-  </a>
-</div>
-<div class="border-t border-list-divider py-1">
-  <%= link_to "Julia 0.x package history", package_history_index_path, class: cur_class %>
-  <a href="javascript:void(0)" class="js-learn-more <%= cur_class %>" x-show="true" style="display: none;">
-    <%= inline_svg_tag "info.svg", class: 'mr-3 h-5 w-5 text-gray-500 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-400 group-focus:text-gray-500 dark:group-focus:text-gray-400', height: "20px", width: "20px", style: "fill: currentcolor;" %>
-    Learn More
-  </a>
-  <a href="https://github.com/sponsors/djsegal" class="<%= cur_class %>">
-    <%= inline_svg_tag "heart.svg", class: 'mr-3 h-5 w-5 text-gray-500 dark:text-gray-400 group-hover:text-gray-500 dark:group-hover:text-gray-400 group-focus:text-gray-500 dark:group-focus:text-gray-400', height: "20px", width: "20px", style: "fill: currentcolor;" %>
-    Sponsor Project
-  </a>
-</div>
+<% project = "https://github.com/djsegal/julia_packages" %>
+<% items = [
+  ["info", "About JuliaPackages", coverage_path, { data: { about_project: true }, aria: { haspopup: "dialog", controls: "about-project" } }],
+  ["history", "Julia 0.x history", package_history_index_path, { title: "Julia 0.x package history" }],
+  ["github", "View on GitHub", project],
+  ["pencil", "Report an issue", "#{project}/issues/new"],
+  ["envelop", "Email feedback", "mailto:dan@seg.al?subject=JuliaPackages%20feedback"],
+  ["heart", "Sponsor the project", "https://github.com/sponsors/djsegal"]
+] %>
+<% items.each do |icon, label, destination, options| %>
+  <% if icon == "github" %><hr aria-hidden="true"><% end %>
+  <%= link_to destination, options || {} do %>
+    <%= inline_svg_tag "#{icon}.svg", aria_hidden: true, width: "18", height: "18" %>
+    <%= label %>
+  <% end %>
+<% end %>

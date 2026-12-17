@@ -14,6 +14,8 @@
     "esbuild": "^0.28.0"
   },
   "scripts": {
-    "build": "esbuild app/javascript/packs/application.js --bundle --minify --outfile=app/assets/builds/catalog.js && esbuild app/javascript/packs/analytics.js --bundle --minify --outfile=app/assets/builds/analytics.js"
+    "build:browser": "node lib/package_browser/build.cjs > public/jp-browse.js",
+    "test:browser": "node --test test/javascript/package_browser_test.cjs",
+    "build": "esbuild app/javascript/packs/application.js --bundle --minify --outfile=app/assets/builds/catalog.js && esbuild app/javascript/packs/analytics.js --bundle --minify --outfile=app/assets/builds/analytics.js && npm run build:browser"
   }
 }

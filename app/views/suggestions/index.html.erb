@@ -8,6 +8,10 @@
     </div>
   </div>
   <p class="mt-2 text-gray-700">Community submissions may use historical categories. Verified package labels have their own source evidence.</p>
-  <%= render "suggestions_list" %>
-  <%= render "suggestions_pagination" %>
+  <% if @suggestions.any? %>
+    <%= render "suggestions_list" %>
+    <%= render "suggestions_pagination" %>
+  <% else %>
+    <p class="mt-5 text-gray-700">No category suggestions yet.</p>
+  <% end %>
 </main>

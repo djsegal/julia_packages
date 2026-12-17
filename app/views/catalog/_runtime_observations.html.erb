@@ -15,6 +15,9 @@
             <%= Time.iso8601(row["observed_at"]).utc.to_date %>
           </summary>
           <p class="mt-1">Julia <%= row["julia"] %> · <%= row["platform"] %></p>
+          <% if row["runtime_status"] == "unsupported" && (closure = row["source_closure_limit"]) %>
+            <p class="mt-1">This run required <%= closure["publisher_sources"] %> package sources. The limit was <%= closure["source_limit"] %>, so testing did not start.</p>
+          <% end %>
           <ul class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
             <% phases = %w[install precompile load test] %>
             <% phases.unshift("artifacts") if row["queue_scope"].in?(%w[original_full current_full]) %>
@@ -27,7 +30,10 @@
             <p class="mt-1 break-all">Subset receipt <code><%= subset.fetch("receipt_sha256") %></code></p>
           <% end %>
           <% if (test = row["publisher_execution"]) %>
-            <p class="mt-1">Publisher test <%= test.fetch("status").humanize %> <code><%= test["path"] %></code></p>
+            <p class="mt-1">Publisher test <%= test.fetch("status").humanize %>
+              <% if test["reason"].present? %> · <%= test["reason"].humanize %><% end %>
+              <% if test["path"].present? %> <code><%= test["path"] %></code><% end %>
+            </p>
             <% if test["sha256"] %>
               <p class="mt-1 break-all">Test entry SHA-256 <code><%= test["sha256"] %></code>.
                 Test manifest SHA-256 <code><%= test["manifest_sha256"] || "Unrecorded" %></code>.</p>
@@ -70,6 +76,12 @@
           <details class="mt-1">
             <summary class="cursor-pointer">Build provenance</summary>
             <dl class="mt-1 space-y-1">
+              <% if (selection = row["execution_selection"]) %>
+                <dt class="font-medium">Execution</dt>
+                <dd><%= selection.fetch("scheduled") ? "Scheduled" : "Manual" %></dd>
+                <dt class="font-medium">Previous registry generation</dt>
+                <dd class="break-all"><code><%= selection["previous_generation"] || "None selected" %></code></dd>
+              <% end %>
               <% { "Source tree" => "tree", "Julia revision" => "julia_revision", "Registry set SHA-256" => "registry_set_sha256",
                    "Registry archive SHA-256" => "registry_archive_sha256", "Registry generation" => "registry_generation",
                    "Sandbox profile SHA-256" => "profile_sha256", "Final manifest SHA-256" => "final_manifest_sha256",

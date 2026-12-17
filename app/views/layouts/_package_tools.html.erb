@@ -1,0 +1,7 @@
+<nav aria-label="Packages" class="jp-browse-nav" data-tool-nav data-turbolinks="false">
+  <% [["Packages", packages_path, nil], ["Saved", saved_packages_path, "saved"], ["Compare", selected_packages_path, "compare"], ["Charts", package_charts_path, nil]].each do |label, path, count| %>
+    <%= link_to path, aria: { current: ("page" if request.path == path || (label == "Packages" && controller_name == "packages")) } do %>
+      <%= label %><% if count %><span data-<%= count %>-count></span><% end %>
+    <% end %>
+  <% end %>
+</nav>

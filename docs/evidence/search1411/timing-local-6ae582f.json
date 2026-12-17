@@ -1,0 +1,1979 @@
+{
+  "warm_p95_ms": {
+    "/packages": {
+      "server_ms": 39.0,
+      "ttfb_ms": 42.23
+    },
+    "/api/v1/search": {
+      "server_ms": 15.69,
+      "ttfb_ms": 16.89
+    }
+  },
+  "status_failures": 0,
+  "routes": {
+    "/packages": [
+      {
+        "query": "CSV",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 203.67,
+          "ttfb_ms": 206.02,
+          "bytes": 21782,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 18.04,
+            "ttfb_ms": 19.82,
+            "bytes": 21783,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 18.04,
+            "ttfb_ms": 19.8,
+            "bytes": 21779,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 17.26,
+            "ttfb_ms": 19.06,
+            "bytes": 21780,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DataFrames",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 167.56,
+          "ttfb_ms": 169.42,
+          "bytes": 21554,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 16.56,
+            "ttfb_ms": 18.3,
+            "bytes": 21549,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 23.3,
+            "ttfb_ms": 25.08,
+            "bytes": 21548,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 18.58,
+            "ttfb_ms": 20.27,
+            "bytes": 21549,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "Plots",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 166.95,
+          "ttfb_ms": 168.8,
+          "bytes": 21897,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 17.63,
+            "ttfb_ms": 19.36,
+            "bytes": 21902,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 17.26,
+            "ttfb_ms": 19.06,
+            "bytes": 21900,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 17.44,
+            "ttfb_ms": 19.25,
+            "bytes": 21901,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "LinearAlgebra",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 165.38,
+          "ttfb_ms": 167.23,
+          "bytes": 21897,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 16.95,
+            "ttfb_ms": 18.81,
+            "bytes": 21897,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 24.15,
+            "ttfb_ms": 26.14,
+            "bytes": 21901,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 20.7,
+            "ttfb_ms": 22.49,
+            "bytes": 21899,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "example.jl",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 160.91,
+          "ttfb_ms": 162.85,
+          "bytes": 23744,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 20.37,
+            "ttfb_ms": 22.34,
+            "bytes": 23744,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 20.18,
+            "ttfb_ms": 22.04,
+            "bytes": 23746,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 20.49,
+            "ttfb_ms": 22.51,
+            "bytes": 23742,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DIFFERENTIALEQUATIONS.JL",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 156.96,
+          "ttfb_ms": 158.82,
+          "bytes": 21714,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.55,
+            "ttfb_ms": 21.57,
+            "bytes": 21715,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 20.61,
+            "ttfb_ms": 22.49,
+            "bytes": 21714,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.35,
+            "ttfb_ms": 21.19,
+            "bytes": 21720,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "HTTP",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 265.45,
+          "ttfb_ms": 267.53,
+          "bytes": 21525,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.58,
+            "ttfb_ms": 21.39,
+            "bytes": 21523,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.03,
+            "ttfb_ms": 20.72,
+            "bytes": 21526,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 17.46,
+            "ttfb_ms": 19.13,
+            "bytes": 21523,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "ForwardDiff",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 184.6,
+          "ttfb_ms": 186.48,
+          "bytes": 21564,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.0,
+            "ttfb_ms": 20.71,
+            "bytes": 21565,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 17.91,
+            "ttfb_ms": 19.87,
+            "bytes": 21565,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 16.59,
+            "ttfb_ms": 18.41,
+            "bytes": 21563,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 7,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DataFra",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 230.48,
+          "ttfb_ms": 232.36,
+          "bytes": 22762,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 25.7,
+            "ttfb_ms": 27.55,
+            "bytes": 22759,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 25.61,
+            "ttfb_ms": 27.61,
+            "bytes": 22762,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 24.76,
+            "ttfb_ms": 26.73,
+            "bytes": 22764,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "Differentia",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 179.27,
+          "ttfb_ms": 181.38,
+          "bytes": 25127,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 30.89,
+            "ttfb_ms": 33.14,
+            "bytes": 25127,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 29.23,
+            "ttfb_ms": 31.39,
+            "bytes": 25132,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 26.39,
+            "ttfb_ms": 28.57,
+            "bytes": 25131,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "StaticArr",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 169.89,
+          "ttfb_ms": 171.83,
+          "bytes": 22071,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 27.6,
+            "ttfb_ms": 29.54,
+            "bytes": 22070,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 27.24,
+            "ttfb_ms": 29.09,
+            "bytes": 22070,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 31.16,
+            "ttfb_ms": 33.1,
+            "bytes": 22071,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "JuM",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 168.25,
+          "ttfb_ms": 170.21,
+          "bytes": 23407,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 9,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 24.91,
+            "ttfb_ms": 26.82,
+            "bytes": 23408,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 8,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 23.2,
+            "ttfb_ms": 25.2,
+            "bytes": 23410,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 8,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 22.72,
+            "ttfb_ms": 24.79,
+            "bytes": 23406,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 8,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DataFrmaes",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 159.15,
+          "ttfb_ms": 161.11,
+          "bytes": 21524,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.52,
+            "ttfb_ms": 21.39,
+            "bytes": 21521,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 24.04,
+            "ttfb_ms": 25.83,
+            "bytes": 21522,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.91,
+            "ttfb_ms": 21.63,
+            "bytes": 21517,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "ForwadDiff",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 162.55,
+          "ttfb_ms": 164.48,
+          "bytes": 21578,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.71,
+            "ttfb_ms": 21.72,
+            "bytes": 21575,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 19.45,
+            "ttfb_ms": 21.25,
+            "bytes": 21584,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 18.89,
+            "ttfb_ms": 20.79,
+            "bytes": 21581,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 9,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "stiff differential equations",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 320.41,
+          "ttfb_ms": 323.35,
+          "bytes": 30299,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 15,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 31.99,
+            "ttfb_ms": 34.69,
+            "bytes": 30299,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 29.73,
+            "ttfb_ms": 32.33,
+            "bytes": 30302,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 27.72,
+            "ttfb_ms": 30.42,
+            "bytes": 30303,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "differential equations",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 570.51,
+          "ttfb_ms": 574.2,
+          "bytes": 26528,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 17,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 33.81,
+            "ttfb_ms": 37.06,
+            "bytes": 26522,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 34.53,
+            "ttfb_ms": 37.89,
+            "bytes": 26523,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 34.63,
+            "ttfb_ms": 37.95,
+            "bytes": 26524,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "read csv missing values",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 217.65,
+          "ttfb_ms": 220.18,
+          "bytes": 26027,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 13,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 27.51,
+            "ttfb_ms": 30.04,
+            "bytes": 26029,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 29.63,
+            "ttfb_ms": 32.15,
+            "bytes": 26030,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 29.05,
+            "ttfb_ms": 31.29,
+            "bytes": 26030,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "automatic differentiation",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 455.09,
+          "ttfb_ms": 458.94,
+          "bytes": 33441,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 18,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 39.0,
+            "ttfb_ms": 42.23,
+            "bytes": 33441,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 8,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 36.35,
+            "ttfb_ms": 39.82,
+            "bytes": 33442,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 8,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 34.09,
+            "ttfb_ms": 37.54,
+            "bytes": 33442,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 8,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "machine learning",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 627.17,
+          "ttfb_ms": 633.3,
+          "bytes": 26534,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 16,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 49.48,
+            "ttfb_ms": 55.49,
+            "bytes": 26541,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 49.11,
+            "ttfb_ms": 54.75,
+            "bytes": 26532,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 54.2,
+            "ttfb_ms": 59.62,
+            "bytes": 26533,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "sparse matrices",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 309.63,
+          "ttfb_ms": 312.68,
+          "bytes": 28153,
+          "html": true,
+          "encoding": "gzip",
+          "queries": 16,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 24.61,
+            "ttfb_ms": 27.42,
+            "bytes": 28157,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 25.73,
+            "ttfb_ms": 28.48,
+            "bytes": 28151,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 26.01,
+            "ttfb_ms": 29.14,
+            "bytes": 28155,
+            "html": true,
+            "encoding": "gzip",
+            "queries": 6,
+            "repeated_selects": 0
+          }
+        ]
+      }
+    ],
+    "/api/v1/search": [
+      {
+        "query": "CSV",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.87,
+          "ttfb_ms": 8.62,
+          "bytes": 8777,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.04,
+            "ttfb_ms": 5.66,
+            "bytes": 8777,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.55,
+            "ttfb_ms": 5.07,
+            "bytes": 8777,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 3.91,
+            "ttfb_ms": 4.78,
+            "bytes": 8777,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DataFrames",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 4.27,
+          "ttfb_ms": 4.92,
+          "bytes": 7051,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.2,
+            "ttfb_ms": 4.73,
+            "bytes": 7051,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 3.27,
+            "ttfb_ms": 3.79,
+            "bytes": 7051,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.8,
+            "ttfb_ms": 3.26,
+            "bytes": 7051,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "Plots",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.94,
+          "ttfb_ms": 6.54,
+          "bytes": 6657,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.38,
+            "ttfb_ms": 4.9,
+            "bytes": 6657,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.08,
+            "ttfb_ms": 4.53,
+            "bytes": 6657,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.13,
+            "ttfb_ms": 4.64,
+            "bytes": 6657,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "LinearAlgebra",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.81,
+          "ttfb_ms": 6.43,
+          "bytes": 11060,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.75,
+            "ttfb_ms": 5.37,
+            "bytes": 11060,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.8,
+            "ttfb_ms": 6.4,
+            "bytes": 11060,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.56,
+            "ttfb_ms": 6.23,
+            "bytes": 11060,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "example.jl",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 6.73,
+          "ttfb_ms": 7.4,
+          "bytes": 31468,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.72,
+            "ttfb_ms": 6.28,
+            "bytes": 31468,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.02,
+            "ttfb_ms": 5.88,
+            "bytes": 31468,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.71,
+            "ttfb_ms": 5.16,
+            "bytes": 31468,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DIFFERENTIALEQUATIONS.JL",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.68,
+          "ttfb_ms": 4.32,
+          "bytes": 5982,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.46,
+            "ttfb_ms": 2.95,
+            "bytes": 5982,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.27,
+            "ttfb_ms": 2.72,
+            "bytes": 5982,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.37,
+            "ttfb_ms": 2.83,
+            "bytes": 5982,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "HTTP",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 5.63,
+          "ttfb_ms": 6.18,
+          "bytes": 8781,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.44,
+            "ttfb_ms": 5.0,
+            "bytes": 8781,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.54,
+            "ttfb_ms": 5.03,
+            "bytes": 8781,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 4.38,
+            "ttfb_ms": 4.87,
+            "bytes": 8781,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "ForwardDiff",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 3.57,
+          "ttfb_ms": 4.13,
+          "bytes": 7832,
+          "html": false,
+          "encoding": null,
+          "queries": 3,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.66,
+            "ttfb_ms": 3.13,
+            "bytes": 7832,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.55,
+            "ttfb_ms": 3.02,
+            "bytes": 7832,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 2.63,
+            "ttfb_ms": 3.09,
+            "bytes": 7832,
+            "html": false,
+            "encoding": null,
+            "queries": 3,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DataFra",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 13.33,
+          "ttfb_ms": 14.06,
+          "bytes": 25661,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 12.01,
+            "ttfb_ms": 12.64,
+            "bytes": 25661,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 11.44,
+            "ttfb_ms": 12.02,
+            "bytes": 25661,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 11.23,
+            "ttfb_ms": 11.82,
+            "bytes": 25661,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "Differentia",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 10.66,
+          "ttfb_ms": 11.33,
+          "bytes": 35832,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.98,
+            "ttfb_ms": 9.68,
+            "bytes": 35832,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.92,
+            "ttfb_ms": 9.5,
+            "bytes": 35832,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.71,
+            "ttfb_ms": 9.32,
+            "bytes": 35832,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "StaticArr",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 11.46,
+          "ttfb_ms": 12.12,
+          "bytes": 21808,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 9.05,
+            "ttfb_ms": 9.7,
+            "bytes": 21808,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.89,
+            "ttfb_ms": 9.5,
+            "bytes": 21808,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.4,
+            "ttfb_ms": 8.96,
+            "bytes": 21808,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "JuM",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 11.99,
+          "ttfb_ms": 12.78,
+          "bytes": 39867,
+          "html": false,
+          "encoding": null,
+          "queries": 4,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 9.83,
+            "ttfb_ms": 10.53,
+            "bytes": 39867,
+            "html": false,
+            "encoding": null,
+            "queries": 4,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.94,
+            "ttfb_ms": 9.54,
+            "bytes": 39867,
+            "html": false,
+            "encoding": null,
+            "queries": 4,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.26,
+            "ttfb_ms": 8.83,
+            "bytes": 39867,
+            "html": false,
+            "encoding": null,
+            "queries": 4,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "DataFrmaes",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.67,
+          "ttfb_ms": 8.43,
+          "bytes": 7053,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 6.16,
+            "ttfb_ms": 6.73,
+            "bytes": 7053,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 7.03,
+            "ttfb_ms": 7.68,
+            "bytes": 7053,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 7.47,
+            "ttfb_ms": 8.19,
+            "bytes": 7053,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "ForwadDiff",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 7.15,
+          "ttfb_ms": 7.8,
+          "bytes": 9287,
+          "html": false,
+          "encoding": null,
+          "queries": 5,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.67,
+            "ttfb_ms": 6.2,
+            "bytes": 9287,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.39,
+            "ttfb_ms": 5.89,
+            "bytes": 9287,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.38,
+            "ttfb_ms": 5.86,
+            "bytes": 9287,
+            "html": false,
+            "encoding": null,
+            "queries": 5,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "stiff differential equations",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 49.36,
+          "ttfb_ms": 50.26,
+          "bytes": 68002,
+          "html": false,
+          "encoding": null,
+          "queries": 10,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.38,
+            "ttfb_ms": 9.04,
+            "bytes": 68002,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.43,
+            "ttfb_ms": 9.09,
+            "bytes": 68002,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 8.12,
+            "ttfb_ms": 8.68,
+            "bytes": 68002,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "differential equations",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 163.44,
+          "ttfb_ms": 165.24,
+          "bytes": 55988,
+          "html": false,
+          "encoding": null,
+          "queries": 12,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 14.43,
+            "ttfb_ms": 15.98,
+            "bytes": 55988,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 13.52,
+            "ttfb_ms": 15.0,
+            "bytes": 55988,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 14.04,
+            "ttfb_ms": 15.71,
+            "bytes": 55988,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "read csv missing values",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 24.96,
+          "ttfb_ms": 25.75,
+          "bytes": 58399,
+          "html": false,
+          "encoding": null,
+          "queries": 8,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 7.66,
+            "ttfb_ms": 8.33,
+            "bytes": 58399,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 6.58,
+            "ttfb_ms": 7.13,
+            "bytes": 58399,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 6.52,
+            "ttfb_ms": 7.06,
+            "bytes": 58399,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "automatic differentiation",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 165.34,
+          "ttfb_ms": 166.85,
+          "bytes": 101862,
+          "html": false,
+          "encoding": null,
+          "queries": 13,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 13.58,
+            "ttfb_ms": 14.84,
+            "bytes": 101862,
+            "html": false,
+            "encoding": null,
+            "queries": 4,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 15.69,
+            "ttfb_ms": 16.89,
+            "bytes": 101862,
+            "html": false,
+            "encoding": null,
+            "queries": 4,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 15.04,
+            "ttfb_ms": 16.24,
+            "bytes": 101862,
+            "html": false,
+            "encoding": null,
+            "queries": 4,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "machine learning",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 300.45,
+          "ttfb_ms": 304.65,
+          "bytes": 54385,
+          "html": false,
+          "encoding": null,
+          "queries": 11,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 31.09,
+            "ttfb_ms": 34.97,
+            "bytes": 54385,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 29.44,
+            "ttfb_ms": 33.39,
+            "bytes": 54385,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 31.84,
+            "ttfb_ms": 35.75,
+            "bytes": 54385,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          }
+        ]
+      },
+      {
+        "query": "sparse matrices",
+        "cold": {
+          "status": 200,
+          "expected_status": 200,
+          "server_ms": 67.1,
+          "ttfb_ms": 68.23,
+          "bytes": 46232,
+          "html": false,
+          "encoding": null,
+          "queries": 11,
+          "repeated_selects": 0
+        },
+        "warm": [
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 6.87,
+            "ttfb_ms": 7.7,
+            "bytes": 46232,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 5.72,
+            "ttfb_ms": 6.45,
+            "bytes": 46232,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          },
+          {
+            "status": 200,
+            "expected_status": 200,
+            "server_ms": 6.45,
+            "ttfb_ms": 7.12,
+            "bytes": 46232,
+            "html": false,
+            "encoding": null,
+            "queries": 2,
+            "repeated_selects": 0
+          }
+        ]
+      }
+    ]
+  }
+}

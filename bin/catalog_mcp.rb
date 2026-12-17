@@ -14,7 +14,7 @@ UUID = /\A[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\z/i
 TOOLS = {
   "search" => ["Find packages or declared Pkg apps with optional topic, registration, and declared Julia version filters. Choose an evidence scope for release passages, publisher READMEs, or verified manual anchors. An empty query with a package UUID previews its evidence. Pass summary=compact to omit the stdlib symbol map from package search results.", %w[query], %w[scope version package topic registration depth julia_version summary]],
   "get_package" => ["Read release, registry, build, and evidence fields for a Julia package.", %w[uuid]],
-  "get_release" => ["Read an exact registry release, including declared Pkg apps, and optionally compare runtime and artifact evidence.", %w[uuid registry version], %w[tree julia_version platform compare_version compare_tree]],
+  "get_release" => ["Read an exact registry release, including declared Pkg apps, and optionally compare runtime and artifact evidence. For a stored diff supply comparison_snapshot, tree, compare_version and compare_tree without runtime or platform filters.", %w[uuid registry version], %w[tree julia_version platform compare_version compare_tree comparison_snapshot]],
   "get_release_dependents" => ["Read same-registry dependent releases whose declared bounds include this version, optionally with exact downstream static references and selected assertion receipts.", %w[uuid registry version], %w[tree symbol after snapshot]],
   "get_example" => ["Read a documented usage example. Supply registry and version together for an exact release, with an optional tree pin.", %w[uuid], %w[registry version tree]],
   "list_comparisons" => ["Read the available evidence-backed comparison guides.", []],
@@ -88,11 +88,11 @@ def call_tool(params)
   when "compare"
     read_catalog("/api/v1/compare", arguments)
   when "list_comparisons"
-    read_catalog("/api/v1/compare").slice("catalog_revision", "guides")
+    read_catalog("/api/v1/compare").slice("schema_version", "catalog_revision", "guides")
   when "list_topics"
     read_catalog("/api/v1/topics")
   when "coverage"
-    read_catalog("/api/v1/coverage")
+    read_catalog("/api/v1/coverage", summary: "compact")
   when "get_release", "get_release_dependents", "get_example"
     uuid, registry, version = arguments.values_at("uuid", "registry", "version")
     unless UUID.match?(uuid) && UUID.match?(registry) && /\A[0-9][0-9A-Za-z.+-]*\z/.match?(version)
@@ -108,6 +108,17 @@ def call_tool(params)
 
       read_catalog(path, arguments.slice("tree")).slice("schema_version", "catalog_revision", "uuid",
                                                       "registry", "version", "source_tree", "documented_example")
+    elsif arguments.key?("comparison_snapshot")
+      unless /\A[a-f0-9]{64}\z/.match?(arguments["comparison_snapshot"]) &&
+          %w[tree compare_tree].all? { |key| /\A[a-f0-9]{40}\z/.match?(arguments[key]) } &&
+          /\A[0-9][0-9A-Za-z.+-]*\z/.match?(arguments["compare_version"])
+        raise ArgumentError, "Stored comparisons require a snapshot SHA-256, both tree hashes and a comparison version"
+      end
+      if arguments.key?("julia_version") || arguments.key?("platform")
+        raise ArgumentError, "Stored comparisons cannot filter current runtime or platform evidence"
+      end
+
+      read_catalog(path, arguments.slice("comparison_snapshot", "tree", "compare_version", "compare_tree"))
     else
       read_catalog(path, arguments.slice("tree", "julia_version", "platform", "compare_version", "compare_tree"))
     end
@@ -151,6 +162,8 @@ def dispatch(request)
 rescue ArgumentError => error
   { jsonrpc: "2.0", id: request["id"], error: { code: -32602, message: error.message } }
 end
+
+return unless $PROGRAM_NAME == __FILE__
 
 # MCP stdio uses UTF-8 independently of the caller's locale.
 $stdin.set_encoding(Encoding::UTF_8)

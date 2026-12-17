@@ -1,7 +1,8 @@
 <% name_counts = package_name_counts(@packages) %>
 <% @packages.each do |package| %>
 
-  <li class="border-t border-list-divider">
+  <% browser_card = package_browser_card(package) %>
+  <li class="border-t border-list-divider"<% if browser_card %> data-package-card="<%= browser_card.to_json %>"<% end %>>
     <% claim = package.matched_source_claim(params[:s] || params[:search]) %>
     <%= link_to pkg_path(package), class: "block transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/40" do %>
       <div class="px-4 py-3 sm:px-6 sm:py-4">
@@ -10,7 +11,7 @@
             <% if package.julia_runtime? %>
               Julia runtime
             <% else %>
-              <%= highlight_package_match(package.name) %><%= ".jl" if package.registered? && !package.name.to_s.end_with?(".jl") %>
+              <%= highlight_package_match(package.name) %>
             <% end %>
             <% if name_counts.fetch(package.name.to_s.downcase.delete_suffix(".jl"), 0) > 1 %>
               <% origin = Package.activity_repository(package.repository_url) %>
@@ -34,7 +35,7 @@
                 · date unknown
               <% end %>
             </span>
-          <% elsif increase || requests || package.stars || @package_header != "Most requested" %>
+          <% elsif increase || requests || package.stars %>
             <% request_format = { units: { thousand: "k", million: "M", billion: "B" }, precision: (increase || requests).to_i >= 1_000_000 ? 2 : 1, significant: false, format: "%n%u" } %>
             <span class="text-sm tabular-nums text-gray-500 dark:text-gray-400 ms-auto"
                   title="<%= number_with_delimiter(increase || requests || package.stars) %>">
@@ -42,11 +43,9 @@
                     "+#{number_to_human(increase, **request_format)} requests"
                   elsif requests
                     "#{number_to_human(requests, **request_format)} requests"
-                  elsif package.stars
+                  else
                     label = package.catalog_metadata["subdir"].present? ? "repository star" : "star"
                     "#{number_with_delimiter(package.stars)} #{label.pluralize(package.stars)}"
-                  else
-                    "Stars unknown"
                   end %>
             </span>
           <% end %>

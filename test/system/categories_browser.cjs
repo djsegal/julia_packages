@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const path = require("node:path");
 
-const qa = process.env.BROWSER_QA || "${JULIAPACKAGES_DATA}/toolchains/browser-qa";
+const qa = process.env.BROWSER_QA || `${process.env.JULIAPACKAGES_DATA || "data"}/toolchains/browser-qa`;
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(qa, "engines");
 const playwright = require(path.join(qa, "node_modules/playwright"));
 const origin = new URL(process.env.CATALOG_ORIGIN || "http://127.0.0.1:3778");

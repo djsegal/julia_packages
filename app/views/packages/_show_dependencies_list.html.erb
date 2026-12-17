@@ -10,25 +10,9 @@
 
 <% else %>
 
-  <% unless cur_dependencies.any?(&:last) %>
-    <p class="direct-dependencies-empty px-6 py-3.5 text-gray-500 dark:text-gray-400">No direct packages found.</p>
-  <% end %>
-
   <ul id="<%= more_param %>-packages" class="max-h-[45vh] overflow-y-auto">
-
-    <% has_shallow = false %>
-
-    <% cur_dependencies.each do |cur_dependency, cur_shallow| %>
-
-      <%
-        tmp_class =""
-        if cur_shallow and !has_shallow
-          has_shallow = true
-          tmp_class = "cs-no-border"
-        end
-      %>
-
-      <li class="<%= tmp_class %> <%= 'transitive-package' unless cur_shallow %>">
+    <% cur_dependencies.each_with_index do |cur_dependency, index| %>
+      <li class="<%= 'cs-no-border' if index.zero? %>">
         <%= link_to pkg_path(cur_dependency), class: "block hover:bg-gray-50 dark:hover:bg-gray-800 focus:outline-none focus:bg-gray-50 dark:focus:bg-gray-800 transition duration-150 ease-in-out" do %>
           <div class="px-4 py-4 flex items-center sm:px-6">
             <div class="min-w-0 flex-1 sm:flex sm:items-center sm:justify-between">
@@ -51,12 +35,20 @@
 
   </ul>
 
-  <% if has_more %>
+  <% if page > 1 || has_more %>
+    <% page_params = { (indirect ? :indirect : :direct) => direction, anchor: anchor, filter_key => term.presence }.compact %>
+    <nav aria-label="<%= indirect ? 'Indirect packages' : 'Direct packages' %>" class="flex items-center justify-between gap-3 border-t border-list-divider px-4 py-3 text-sm sm:px-6">
+      <%= link_to "Previous", pkg_path(@package, **page_params, page: page - 1), class: "cs-pagination-button" if page > 1 %>
+      <span>Page <%= page %></span>
+      <%= link_to "Next", pkg_path(@package, **page_params, page: page + 1), class: "cs-pagination-button" if has_more %>
+    </nav>
+  <% end %>
+  <% if !indirect && (has_more || page > 1) %>
 
     <%= link_to packages_path(more_param => @package.slug), class: "bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-800 block hover:bg-white dark:hover:bg-gray-800 focus:outline-none focus:bg-white dark:focus:bg-gray-900 transition duration-150 ease-in-out" do %>
       <div class="py-4">
         <div class="text-sm text-center items-center justify-between">
-          View all packages
+          View all direct packages
         </div>
       </div>
     <% end %>

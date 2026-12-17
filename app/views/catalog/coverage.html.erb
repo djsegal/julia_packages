@@ -29,6 +29,18 @@
   <% registry_coverage = @coverage["registry_reconciliation"] %>
   <section class="catalog-panel space-y-4" aria-labelledby="coverage-counts">
     <h2 id="coverage-counts" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Catalog counts</h2>
+    <% if (paused_at = campaign&.dig("storage_pause_observed_at")) %>
+      <p id="census-storage-pause" class="mt-2 text-gray-700 dark:text-gray-300">
+        New builds were paused to preserve disk space at
+        <time datetime="<%= paused_at %>"><%= Time.iso8601(paused_at).utc.strftime("%Y-%m-%d %H:%M UTC") %></time>.
+        The worker waits for five minutes of sufficient space before resuming.
+      </p>
+    <% end %>
+    <% if !campaign && census.present? %>
+      <p>Build census counts come from the catalog snapshot<% if census["registry_generation"].present? %> for registry generation <code><%= census["registry_generation"].first(8) %></code><% end %>. No matching live update is available.</p>
+    <% elsif census.blank? && (generation = @coverage.dig("registry_refresh", "active_generation")).present? %>
+      <p>Build census counts are unavailable for registry generation <code><%= generation.first(8) %></code>.</p>
+    <% end %>
     <dl class=" grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
       <% {
         "Catalog package identities" => @coverage["catalog_uuids"],
@@ -85,16 +97,24 @@
         </div>
       <% end %>
     </dl>
-    <% if (sample = @coverage["label_review_sample"]).present? %>
+    <% if (check = @label_batches&.dig("catalog_check")).present? %>
+      <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+        The <%= link_to "label export check", "#label-batches", class: "text-indigo-700 underline dark:text-indigo-300" %>
+        sampled <%= number_with_delimiter(check.fetch("sample")) %> packages across batches on <%= check.fetch("date") %>.
+        Label precision was <%= number_to_percentage(check.fetch("precision") * 100, precision: 1) %>
+        and recall was <%= number_to_percentage(check.fetch("recall") * 100, precision: 1) %>.
+        These scores exclude labels added during release reviews.
+      </p>
+    <% elsif (sample = @coverage["label_review_sample"]).present? %>
       <% if (export = sample["export_counts"]).present? %>
         <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
-          The integrated label review recorded <%= number_with_delimiter(export.fetch("labeled")) %> labeled packages,
+          The earlier label export recorded <%= number_with_delimiter(export.fetch("labeled")) %> labeled packages,
           <%= number_with_delimiter(export.fetch("no_public_description")) %> without enough public description, and
           <%= number_with_delimiter(export.fetch("pending_taxonomy")) %> awaiting a taxonomy decision.
         </p>
       <% end %>
       <p class="mb-4 text-sm text-gray-700 dark:text-gray-300">
-        <%= sample["evaluation"] == "fresh_test" ? "Fresh test of" : "Tuning review of" %> <%= number_with_delimiter(sample.fetch("sampled_uuids")) %> packages measured
+        <%= sample["evaluation"] == "fresh_test" ? "Historical test of" : "Historical tuning review of" %> <%= number_with_delimiter(sample.fetch("sampled_uuids")) %> packages measured
         <%= number_to_percentage(sample.fetch("precision") * 100, precision: 1) %> label precision
         <% if sample["precision_ci95"] %>
           (95% interval <%= sample["precision_ci95"].map { |bound| number_to_percentage(bound * 100, precision: 1) }.join("–") %>)
@@ -107,6 +127,21 @@
       <p class="mb-3 text-sm text-gray-700 dark:text-gray-300">
         Sandia had <%= number_to_human_size(mirror["sandia_free_bytes"]) %> free at the coverage observation.
         The disk floor is <%= mirror["sandia_floor_bytes"] / 1_000_000_000 %> GB.
+      </p>
+    <% end %>
+    <% source_hosts = mirror.fetch("unregistered_latest_by_host", {}).values %>
+    <% if source_hosts.any? && source_hosts.all? { |host| host["latest"].present? } %>
+      <% total = source_hosts.sum { |host| host["latest"].values.sum } %>
+      <% verified = source_hosts.sum { |host| host["latest"].fetch("tree_verified", 0) } %>
+      <p id="unregistered-source-trees" class="mb-4 text-sm text-gray-700 dark:text-gray-300">
+        Local mirrors verify the exact source tree for
+        <strong><%= number_with_delimiter(verified) %> of <%= number_with_delimiter(total) %></strong>
+        unregistered packages with a public source outside the registered repositories.
+        <%= number_with_delimiter(total - verified) %> still need verification.
+        Both shallow and full mirrors can verify a tree at a specific commit.
+        <% if (checked = mirror.dig("source_verification", "observed_at")).present? %>
+          Source check completed <time datetime="<%= checked %>"><%= checked %></time>.
+        <% end %>
       </p>
     <% end %>
     <% if (tranche = mirror["unregistered_tranche"]).present? %>
@@ -123,6 +158,10 @@
       </p>
     <% end %>
   </section>
+  <% if (origins = mirror["origin_reconciliation"]).present? %>
+    <%= render "mirror_origins", origins: origins %>
+  <% end %>
+  <%= render "label_batches", data: @label_batches if @label_batches %>
   <section class="catalog-panel space-y-4" aria-labelledby="coverage-hosts">
     <h2 id="coverage-hosts" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Packages by host</h2>
     <div class="mt-3 overflow-x-auto" tabindex="0" role="region" aria-label="Coverage table">
@@ -289,6 +328,27 @@
           Package-server requests from <time><%= window.fetch("start") %></time> through <time><%= window.fetch("end") %></time>.
         </p>
       <% end %>
+      <% if (breakdown = PackageCensus.outcome_breakdown(census["tier_outcomes"])) %>
+        <p id="census-outcome-breakdown" class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          Outcome split:
+          <strong><%= number_with_delimiter(breakdown["verified"]) %> verified</strong> (install, precompile, and load; upstream tests separate) ·
+          <%= number_with_delimiter(breakdown["policy_only"]) %> policy only ·
+          <strong><%= number_with_delimiter(breakdown["package_failures"]) %> observed package failures</strong> ·
+          <%= number_with_delimiter(breakdown["platform_unsupported"]) %> platform unsupported ·
+          <%= number_with_delimiter(breakdown["infrastructure_or_coverage"]) %> infrastructure and coverage limits
+          (<%= number_with_delimiter(breakdown["coverage_gaps"]) %> coverage gaps,
+          <%= number_with_delimiter(breakdown["infrastructure_errors"]) %> quota, resolver, or runtime job errors; not confirmed package defects).
+        </p>
+      <% end %>
+      <% if !campaign && (throughput = PackageCensus.throughput_summary(census)) %>
+        <p id="census-snapshot-throughput" class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+          Measured throughput: <%= number_with_precision(throughput["roots_per_hour"], precision: 2) %> roots per elapsed hour
+          across <%= number_with_delimiter(throughput["attempted"]) %> distinct scheduled roots for registry generation
+          <code><%= census["registry_generation"].to_s.first(8) %></code>,
+          from <time datetime="<%= throughput["started_at"].iso8601 %>"><%= throughput["started_at"].iso8601 %></time>
+          through <time datetime="<%= throughput["observed_at"].iso8601 %>"><%= throughput["observed_at"].iso8601 %></time>.
+        </p>
+      <% end %>
       <dl class="mt-3 divide-y divide-panel-boundary rounded-lg border border-panel-boundary">
         <% { "1" => "Tier 1 · 100 or more requests", "2" => "Tier 2 · 1–99 requests",
              "3" => "Tier 3 · No observed requests" }.each do |tier, title| %>
@@ -298,6 +358,22 @@
             <dd class="space-y-1 text-sm text-gray-700 dark:text-gray-300 sm:col-span-2">
               <p><%= number_with_delimiter(totals.fetch("done", 0)) %> of <%= number_with_delimiter(totals.fetch("eligible", 0)) %> with an outcome ·
                 <%= number_with_delimiter(totals.fetch("pending", 0)) %> pending</p>
+              <% if totals.key?("verified") %>
+                <p><%= number_with_delimiter(totals["verified"]) %> verified ·
+                  <%= number_with_delimiter(totals.fetch("done", 0) - totals["verified"]) %> classified by reason</p>
+              <% end %>
+              <% if (reasons = census.dig("tier_outcomes", tier)).present? %>
+                <p>Outcomes: <%= reasons.sort_by { |name, count| [-count, name] }.map { |name, count| "#{number_with_delimiter(count)} #{name.tr('_', ' ')}" }.join(" · ") %></p>
+              <% end %>
+              <% if (generations = census.dig("tier_generations", tier)).present? %>
+                <details>
+                  <summary class="cursor-pointer">Registry generations for build attempts (excludes policy-only outcomes)</summary>
+                  <p><%= generations.sort_by { |name, count| [-count, name] }.map { |name, count|
+                    next "#{number_with_delimiter(count)} unrecorded" if name == "unrecorded"
+                    label = name == census["registry_generation"] ? "#{name[0, 8]} (#{campaign ? 'active' : 'snapshot'})" : name[0, 8]
+                    "#{number_with_delimiter(count)} at #{label}" }.join(" · ") %></p>
+                </details>
+              <% end %>
               <% if tier == "3" %>
                 <p><%= number_with_delimiter(totals.fetch("not_built_no_observed_use", 0)) %> skipped because no use was observed.</p>
               <% end %>
@@ -334,11 +410,13 @@
       <p class="mt-2 text-gray-700 dark:text-gray-300">
         Census counts updated <time datetime="<%= campaign["published_at"] %>"><%= Time.iso8601(campaign["published_at"]).utc.strftime("%Y-%m-%d %H:%M UTC") %></time>.
       </p>
-      <% if campaign["roots_per_hour"] %>
+      <% if (throughput = PackageCensus.throughput_summary(campaign)) %>
         <p class="mt-2 text-gray-700 dark:text-gray-300">
-          <%= number_with_precision(campaign["roots_per_hour"], precision: 2) %> roots per elapsed hour
-          across <%= number_with_delimiter(campaign["attempted"]) %> distinct scheduled attempts,
-          through <time datetime="<%= campaign["observed_at"].iso8601 %>"><%= campaign["observed_at"].utc.iso8601 %></time>.
+          <%= number_with_precision(throughput["roots_per_hour"], precision: 2) %> roots per elapsed hour
+          across <%= number_with_delimiter(throughput["attempted"]) %> distinct scheduled roots for registry generation
+          <code><%= campaign["registry_generation"].first(8) %></code>,
+          from <time datetime="<%= throughput["started_at"].iso8601 %>"><%= throughput["started_at"].iso8601 %></time>
+          through <time datetime="<%= throughput["observed_at"].iso8601 %>"><%= throughput["observed_at"].iso8601 %></time>.
         </p>
       <% end %>
     <% end %>

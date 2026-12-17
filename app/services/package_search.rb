@@ -85,15 +85,17 @@ class PackageSearch
     end
   end
 
-  def self.reviewed_subject_match(token)
-    subjects = Label.joins(:category).where.not(catalog_evidence: nil)
+  def self.reviewed_subjects(token)
+    Label.joins(:category).where.not(catalog_evidence: nil)
       .where("to_tsvector('english', categories.name) @@ plainto_tsquery('english', ?)", token)
-      .select(:package_id)
-    "packages.id IN (#{subjects.to_sql})"
+  end
+
+  def self.reviewed_subject_match(token)
+    "packages.id IN (#{reviewed_subjects(token).select(:package_id).to_sql})"
   end
 
   def self.field_match(field, terms)
-    "to_tsvector('english', coalesce(packages.#{field}, '')) @@ #{terms}"
+    "packages.#{field}_vector @@ #{terms}"
   end
 
   def self.disputed_claim_match(token)
@@ -114,7 +116,60 @@ class PackageSearch
     SQL
   end
 
-  def self.call(scope, query, shallow:, sorted:, runtime: nil, filtered: false)
+  def self.call(scope, query, shallow:, sorted:, runtime: nil, filtered: false, result_limit: nil)
+    search = lambda do |preference = nil|
+      ranked_search(scope, query, shallow: shallow, sorted: sorted, runtime: runtime, filtered: filtered,
+                    preference: preference)
+    end
+    if ENV["JULIAPACKAGES_TASK_RANKING"] == "1" && !shallow && !sorted && !runtime && !filtered &&
+        semantic_port(query).blank? &&
+        query.match?(/\p{L}\s+\p{L}/) && !query.match?(/[.!`@]/) &&
+        Rails.application.config.action_controller.perform_caching && CatalogCacheVersion.read
+      return cached_prose(scope, query, result_limit: result_limit, &search)
+    end
+
+    search.call
+  end
+
+  def self.cached_prose(scope, query, result_limit: nil)
+    rows = PackagePassageCache.fetch("ordered-prose-v2-#{result_limit}", scope, query) do
+      preference = {}
+      relation = yield(preference)
+      columns = %w[reason passage_id].map do |name|
+        Arel.sql(relation.select_values.grep(/ AS search_#{name}\z/).last || "NULL")
+      end
+      relation = relation.limit(result_limit) if result_limit
+      rows = relation.pluck(Arel.sql("packages.id"), *columns, :uuid)
+      if (phrases = preference[:phrases])
+        # Exact phrases can introduce owners outside the lexical window. Fetch only
+        # those missing owners, without evaluating the lexical search a second time.
+        leading = rows.first(2).map(&:last).compact
+        missing = phrases.keys - rows.map(&:last)
+        scope.where(uuid: missing).pluck(:id, :uuid).each do |id, uuid|
+          rows << [id, "Pinned release evidence", phrases.fetch(uuid), uuid]
+        end
+        preferred = (leading + phrases.keys).uniq
+        rows = rows.each_with_index.sort_by { |row, index| [preferred.index(row.last) || preferred.size, index] }.map(&:first)
+        rows = rows.first(result_limit) if result_limit
+      end
+      rows.map { |row| row.first(3) }
+    end
+    return scope.none if rows.empty?
+
+    ids, reasons, passages = rows.transpose
+    connection = Package.connection
+    reasons = reasons.map { |reason| connection.quote(reason) }.join(", ")
+    passages = passages.map { |passage| connection.quote(passage) }.join(", ")
+    scope.joins(<<~SQL.squish)
+      INNER JOIN unnest(ARRAY[#{ids.join(', ')}]::bigint[], ARRAY[#{reasons}]::text[],
+        ARRAY[#{passages}]::text[]) WITH ORDINALITY AS ranked(id, reason, passage_id, position)
+      ON ranked.id = packages.id
+    SQL
+      .select("packages.*", "ranked.reason AS search_reason", "ranked.passage_id AS search_passage_id")
+      .reorder(Arel.sql("ranked.position"))
+  end
+
+  def self.ranked_search(scope, query, shallow:, sorted:, runtime:, filtered:, preference: nil)
     return identity(scope, query) if explicit_identity?(query)
     return scope.none if RuntimeManual.malformed_qualification?(query)
 
@@ -189,6 +244,18 @@ class PackageSearch
     end
 
     unsupported_task = !filtered && EvidencePassage.unsupported_task?(query)
+    if ENV["JULIAPACKAGES_TASK_RANKING"] == "1" &&
+        !shallow && !sorted && !runtime && !expression && !unsupported_task &&
+        (EvidencePassage.reviewed_task_ids(token).empty? ||
+          (EvidencePassage.short_topic?(token) &&
+           EvidencePassage.reviewed_task(token, version: nil, packages: scope.reorder(nil)).empty?)) &&
+        !EvidencePassage.task_query(token) && !EvidencePassage.writer_search_format(token) &&
+        !EvidencePassage::POINT_DISTANCE_TASK.match?(query) &&
+        !token.match?(/\b(?:as an? exact|exactly as)\b/) &&
+        named_evidence_packages(scope, query).empty?
+      ranked = PackageTaskRanking.search(scope, query, port: (semantic_port(query) unless filtered))
+      return ranked if ranked
+    end
     passages = if !shallow && !unsupported_task && token.match?(/[\s.!@]/)
       rows = PackagePassageCache.fetch("deep", scope, query, runtime: runtime) do
         candidates = evidence_candidates(scope, query, runtime: runtime)
@@ -293,20 +360,24 @@ class PackageSearch
       CASE WHEN #{adjacent_match} THEN 0 ELSE 1 END,
       (#{similarity} + #{rank}) DESC, packages.updated DESC NULLS LAST, packages.id
     SQL
-    port = ENV["JULIAPACKAGES_SEMANTIC_PORT"]
+    port = semantic_port(query)
     if port.blank? && !shallow && !runtime && !symbol && !unsupported_task && !exact_operation &&
         EvidencePassage.short_topic?(token) && EvidencePassage.reviewed_task_ids(token).empty?
       phrase_passages = PackagePassageCache.fetch("release-phrase", scope, query) do
         EvidencePassage.release_phrase_candidates(query, scope).limit(3).pluck(:package_uuid, :id)
       end
       if phrase_passages.any?
-        leading = matches.order(order).limit(2).pluck(:uuid)
         exact_uuids = phrase_passages.map { |uuid, _| connection.quote(uuid) }
-        preferred = (leading.compact.map { |uuid| connection.quote(uuid) } + exact_uuids).uniq
-        positions = preferred.each_with_index.map { |uuid, index| "WHEN #{uuid} THEN #{index}" }
-        order = [Arel.sql("CASE packages.uuid #{positions.join(' ')} END"), order]
-        lexical_ids = matches.reselect("packages.id").reorder(nil)
-        matches = scope.where("packages.id IN (#{lexical_ids.to_sql}) OR packages.uuid IN (#{exact_uuids.join(', ')})")
+        if preference
+          deferred = { phrases: phrase_passages.to_h }
+        else
+          lexical_ids = matches.reselect("packages.id").reorder(nil)
+          leading = matches.order(order).limit(2).pluck(:uuid)
+          preferred = (leading.compact.map { |uuid| connection.quote(uuid) } + exact_uuids).uniq
+          positions = preferred.each_with_index.map { |uuid, index| "WHEN #{uuid} THEN #{index}" }
+          order = [Arel.sql("CASE packages.uuid #{positions.join(' ')} END"), order]
+          matches = scope.where("packages.id IN (#{lexical_ids.to_sql}) OR packages.uuid IN (#{exact_uuids.join(', ')})")
+        end
         reason = "CASE WHEN packages.uuid IN (#{exact_uuids.join(', ')}) THEN 'Pinned release evidence' ELSE (#{reason}) END"
         passage_cases = phrase_passages.map { |uuid, id| "WHEN #{connection.quote(uuid)} THEN #{connection.quote(id)}" } + passage_cases
       end
@@ -329,6 +400,7 @@ class PackageSearch
       owner = expression[:binding].split(".", 2).first
       return identity(scope, owner)
     end
+    preference&.merge!(deferred) if deferred
     with_search_evidence(matches, reason, passage_cases).order(*order)
   end
 
@@ -341,10 +413,34 @@ class PackageSearch
 
   def self.fuse_task(scope, matches, order, query, port)
     lexical = matches.order(order).limit(20).pluck("packages.id")
-    return if lexical.empty?
 
+    semantic, packages = semantic_matches(scope, query, port)
+    return if semantic.empty?
+
+    scores = Hash.new(0.0)
+    [lexical, semantic.keys.map { |uuid| packages.fetch(uuid) }].each do |ranking|
+      ranking.each_with_index { |id, index| scores[id] += 1.0 / (61 + index) }
+    end
+    preferred = scores.keys.sort_by.with_index { |id, index| [-scores[id], index] }
+    return if preferred.empty?
+
+    combined = if lexical.empty?
+      scope.where(packages: { id: preferred })
+    else
+      lexical_ids = matches.reselect("packages.id").reorder(nil)
+      scope.where(packages: { id: lexical_ids }).or(scope.where(packages: { id: preferred }))
+    end
+    [combined, preferred, semantic]
+  end
+
+  def self.semantic_port(query)
+    # Short topics and file formats depend on exact lexical evidence.
+    ENV["JULIAPACKAGES_SEMANTIC_PORT"] if ENV["JULIAPACKAGES_TASK_RANKING"] != "1" || PackageTaskSearch.task?(query)
+  end
+
+  def self.semantic_matches(scope, query, port)
     candidates = semantic_candidates(query, port)
-    return if candidates.empty?
+    return [{}, {}] if candidates.empty?
 
     passages = EvidencePassage.release_scope(scope, nil).where(id: candidates)
       .pluck(:id, :package_uuid).to_h
@@ -354,20 +450,11 @@ class PackageSearch
       uuid = passages[passage_id]
       semantic[uuid] ||= passage_id if packages.key?(uuid)
     end
-    return if semantic.empty?
-
-    scores = Hash.new(0.0)
-    [lexical, semantic.keys.map { |uuid| packages.fetch(uuid) }].each do |ranking|
-      ranking.each_with_index { |id, index| scores[id] += 1.0 / (61 + index) }
-    end
-    preferred = scores.keys.sort_by.with_index { |id, index| [-scores[id], index] }
-    lexical_ids = matches.reselect("packages.id").reorder(nil)
-    combined = scope.where(packages: { id: lexical_ids }).or(scope.where(packages: { id: preferred }))
-    [combined, preferred, semantic]
+    [semantic, packages]
   end
 
   def self.semantic_candidates(query, port)
-    data = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    data = ENV.fetch("JULIAPACKAGES_DATA") { Rails.root.join("data").to_s }
     receipt = File.join(data, "maintenance", "catalog-refresh.json")
     snapshot = JSON.parse(File.read(receipt)).fetch("catalog_sha256")
     return [] unless snapshot.is_a?(String) && snapshot.match?(/\A[a-f0-9]{64}\z/)
@@ -428,7 +515,7 @@ class PackageSearch
     if preferred.empty? && readmes.any? && query.scan(/[\p{L}\p{N}]+/).length.between?(2, 5)
       candidates = leading_releases + readmes
       phrase_ids = EvidencePassage.where(id: candidates.map(&:id))
-        .where("to_tsvector('english', excerpt) @@ phraseto_tsquery('english', ?)", query).pluck(:id)
+        .where("excerpt_vector @@ phraseto_tsquery('english', ?)", query).pluck(:id)
       unless leading_releases.any? { |passage| phrase_ids.include?(passage.id) }
         if (exact_readme = readmes.find { |passage| phrase_ids.include?(passage.id) })
           readmes.delete(exact_readme)

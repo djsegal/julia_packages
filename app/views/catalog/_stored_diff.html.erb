@@ -1,0 +1,28 @@
+<section class="mt-4 rounded-lg border border-panel-boundary p-4" aria-labelledby="snapshot-diff">
+  <h2 id="snapshot-diff" class="text-lg font-semibold">Stored release diff</h2>
+  <% if difference %>
+    <%= link_to "Permalink to stored diff", package_release_path(uuid: uuid, registry: registry,
+        version: @version, tree: @tree, compare_version: @compare_version, compare_tree: @compare_tree,
+        comparison_snapshot: snapshot, anchor: "snapshot-diff"), class: "text-sm text-indigo-700 dark:text-indigo-300 underline" %>
+    <p class="break-all text-sm">Snapshot <code><%= snapshot %></code></p>
+    <% difference.fetch(:releases).each do |release| %>
+      <details class="mt-2 text-sm">
+        <summary>Release <%= release.fetch(:version) %> declarations and receipt coordinates</summary>
+        <pre class="whitespace-pre-wrap break-all"><%= JSON.pretty_generate(release.except(:files)) %></pre>
+      </details>
+    <% end %>
+    <% if difference[:files].nil? %>
+      <p class="mt-2 text-sm">The snapshot lacks indexed source files for at least one tree.</p>
+    <% elsif difference[:files].empty? %>
+      <p class="mt-2 text-sm">No blob changes among indexed release files.</p>
+    <% else %>
+      <ul class="mt-2 space-y-2 text-sm">
+        <% difference[:files].each do |path, before, after| %>
+          <li class="break-all"><strong><%= path %></strong> · <%= before || "Added" %> → <%= after || "Removed" %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  <% else %>
+    <p class="mt-2 text-sm">No stored comparison matches these release coordinates.</p>
+  <% end %>
+</section>

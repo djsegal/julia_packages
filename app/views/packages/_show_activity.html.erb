@@ -1,29 +1,75 @@
-<% counts = activity.fetch("weekly_commits") %>
-<% start = Date.iso8601(activity.fetch("start")) %>
-<% last_day = Date.iso8601(activity.fetch("end_exclusive")) - 1 %>
-<% max_count = [counts.max, 1].max %>
-<section aria-labelledby="activity" class="catalog-panel space-y-4">
-  <h2 id="activity" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Repository activity</h2>
-  <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
-    <%= pluralize(counts.sum, "commit") %> on the default branch of
-    <%= link_to "the upstream repository", activity.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>.
-    <%= l(start, format: :long) %> through <%= l(last_day, format: :long) %>.
-  </p>
-  <div aria-hidden="true" class="mt-4 flex h-24 items-end gap-1 border-b border-gray-200 dark:border-gray-800 sm:gap-2">
-    <% counts.each do |count| %>
-      <div class="flex-1 rounded-t-sm bg-indigo-600" style="height:<%= 100 * count / max_count %>%"></div>
+<section class="catalog-panel space-y-4 jp-activity" aria-labelledby="activity">
+  <h2 id="activity" class="text-lg font-semibold text-gray-900 dark:text-gray-100">Activity</h2>
+  <div class="jp-grid">
+    <% if activity %>
+      <% counts = activity.fetch("weekly_commits") %>
+      <% start = Date.iso8601(activity.fetch("start")) %>
+      <% last_day = Date.iso8601(activity.fetch("end_exclusive")) - 1 %>
+      <section class="jp-series" aria-labelledby="weekly-commits-heading">
+        <h3 id="weekly-commits-heading">Repository activity</h3>
+        <p><strong><%= pluralize(counts.sum, "commit") %></strong> in <%= counts.size %> weeks on the default branch of
+          <%= link_to "the upstream repository", activity.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>.</p>
+        <%= render "series_bars", counts: counts, start: start, last_day: last_day, daily: false %>
+        <details class="mt-4 text-sm text-gray-700 dark:text-gray-300">
+            <summary class="cursor-pointer font-medium">Weekly counts and observation date</summary>
+            <table class="mt-3 w-full text-left">
+              <thead><tr><th scope="col">Week of</th><th scope="col">Commits</th></tr></thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                <% counts.each_with_index do |count, index| %>
+                  <tr><th scope="row" class="py-1 font-normal"><%= l(start + index.weeks, format: :long) %></th><td><%= count %></td></tr>
+                <% end %>
+              </tbody>
+            </table>
+            <p class="mt-3">Observed <%= l(Date.iso8601(activity.fetch("observed_at").first(10)), format: :long) %> at commit <code><%= activity.fetch("revision").first(12) %></code>.</p>
+          </details>
+      </section>
+    <% end %>
+    <% if (counts = downloads&.fetch("daily_counts", nil)) %>
+      <% start = Date.iso8601(downloads.fetch("start")) %>
+      <% last_day = Date.iso8601(downloads.fetch("end")) %>
+      <section class="jp-series" aria-labelledby="daily-requests-heading">
+        <h3 id="daily-requests-heading">Daily Pkg server requests</h3>
+        <p><strong><%= number_with_delimiter(counts.compact.sum) %> requests</strong> · <%= counts.compact.size %> of <%= counts.size %> days observed</p>
+        <%= render "series_bars", counts: counts, start: start, last_day: last_day, daily: true %>
+        <details class="mt-2">
+              <summary class="catalog-disclosure cursor-pointer">Daily request counts</summary>
+              <table class="mt-2 w-full max-w-md text-left">
+                <caption class="sr-only">Daily successful user requests</caption>
+                <thead class="border-b border-panel-boundary"><tr><th scope="col" class="py-1">Date</th><th scope="col" class="py-1 text-right">Requests</th></tr></thead>
+                <tbody class="divide-y divide-panel-boundary">
+                  <% counts.each_with_index do |count, index| %>
+                    <tr>
+                      <th scope="row" class="py-1 font-normal"><time><%= start + index %></time></th>
+                      <td class="py-1 text-right tabular-nums"><%= count.nil? ? "No observation" : number_with_delimiter(count) %></td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+              <p>Successful user requests (HTTP <%= downloads.fetch("http_statuses").join(" and ") %>).</p>
+            </details>
+      </section>
     <% end %>
   </div>
-  <details class="mt-4 text-sm text-gray-700 dark:text-gray-300">
-    <summary class="cursor-pointer font-medium">Weekly counts and observation date</summary>
-    <table class="mt-3 w-full text-left">
-      <thead><tr><th scope="col">Week of</th><th scope="col">Commits</th></tr></thead>
-      <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
-        <% counts.each_with_index do |count, index| %>
-          <tr><th scope="row" class="py-1 font-normal"><%= l(start + index.weeks, format: :long) %></th><td><%= count %></td></tr>
+  <% if (trend = downloads&.fetch("trend", nil)) %>
+    <details class="mt-2 text-sm text-gray-700 dark:text-gray-300">
+      <summary class="catalog-disclosure cursor-pointer">14-day Pkg server request windows</summary>
+      <table class="mt-2 w-full max-w-md text-left">
+        <caption class="sr-only">Successful user requests by date window</caption>
+        <thead><tr><th scope="col">Date window</th><th scope="col" class="text-right">Requests</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="font-normal"><%= trend.fetch("start") %> to <%= trend.fetch("end") %></th><td class="text-right"><%= number_with_delimiter(trend.fetch("requests")) %></td></tr>
+          <tr><th scope="row" class="font-normal"><%= trend.fetch("previous_start") %> to <%= trend.fetch("previous_end") %></th><td class="text-right"><%= number_with_delimiter(trend.fetch("previous_requests")) %></td></tr>
+        </tbody>
+      </table>
+    </details>
+  <% end %>
+    <% if (history = @package_feeds).present? %>
+      <nav aria-label="Package updates" class="mt-2 flex flex-wrap gap-4 text-sm text-indigo-700 dark:text-indigo-300">
+        <% if history["releases"].present? %>
+          <%= link_to "Release activity", changes_path(uuid: @package.uuid), class: "underline" %>
+          <%= link_to "Follow releases (Atom)", changes_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" %>
         <% end %>
-      </tbody>
-    </table>
-    <p class="mt-3">Observed <%= l(Date.iso8601(activity.fetch("observed_at").first(10)), format: :long) %> at commit <code><%= activity.fetch("revision").first(12) %></code>.</p>
-  </details>
+        <%= link_to "Follow observations (Atom)", observations_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["observations"].present? %>
+      </nav>
+    <% end %>
 </section>

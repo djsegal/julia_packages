@@ -12,17 +12,33 @@ class LegacyPackageAliases
     claims.each do |claim|
       legacy = Package.unscoped.find_by(slug: claim.fetch("slug"))
       canonical = Package.find_by(uuid: claim.fetch("uuid"))
-      next unless legacy && canonical
-      next if legacy == canonical || legacy.canonical_package_id == canonical.id
+      next unless canonical
+      next if legacy == canonical || legacy&.canonical_package_id == canonical.id
 
-      repository = legacy.repository_url.presence || legacy.github_url
       verified_repositories = [canonical.repository_url, canonical.catalog_metadata.dig("registry_origin", "repository"),
                                *canonical.catalog_metadata.fetch("registrations", []).pluck("repository"),
                                *canonical.catalog_metadata.fetch("discovery_copies", []).pluck("repository")]
+      origin_matches = verified_repositories.compact.any? do |url|
+        repository_key(url) == repository_key(claim.fetch("canonical_repository"))
+      end
+      unless legacy
+        # A fresh import has no retired row to protect the reviewed URL from a namesake.
+        slug = claim.fetch("slug")
+        # A targeted repair can also restore a missing permalink after the first import.
+        if (canonical.slug.blank? || slugs.include?(slug)) && claim["evidence"].present? &&
+            !claim.key?("historical_registration") && !Package.reserved_package_slug?(slug) &&
+            !slug.match?(/\A[0-9]+\z/) && !Package.slug_history.exists?(slug: slug) &&
+            (origin_matches || reviewed_revision?(canonical, claim))
+          Package.slug_history.insert_all!([{ slug: slug, sluggable_id: canonical.id }])
+        end
+        next
+      end
+
+      repository = legacy.repository_url.presence || legacy.github_url
       unless legacy.uuid.nil? && legacy.canonical_package_id.nil? &&
           legacy.name == claim.fetch("legacy_name") &&
           repository_key(repository) == repository_key(claim.fetch("legacy_repository")) &&
-          verified_repositories.compact.any? { |url| repository_key(url) == repository_key(claim.fetch("canonical_repository")) }
+          origin_matches
         raise ArgumentError, "Legacy identity changed for #{legacy.slug}"
       end
 
@@ -33,6 +49,21 @@ class LegacyPackageAliases
       end
     end
   end
+
+  # A historical URL can identify a UUID without resolving its current publisher.
+  # Never use this fallback to merge legacy rows or their labels.
+  def self.reviewed_revision?(canonical, claim)
+    metadata = canonical.catalog_metadata
+    observations = Array(metadata["publisher_observations"]) + Array(metadata.dig("source_authority", "claims"))
+    observations.any? do |row|
+      next false unless row.is_a?(Hash) && row["revision"].to_s.match?(/\A[a-f0-9]{40}\z/)
+      next false if row["uuid"] && row["uuid"] != canonical.uuid
+      next false unless repository_key(row["repository"]) == repository_key(claim.fetch("canonical_repository"))
+
+      claim.fetch("evidence").any? { |proof| proof["revision"] == row["revision"] }
+    end
+  end
+  private_class_method :reviewed_revision?
 
   def self.repository_key(url)
     url.to_s.downcase.sub(%r{/+\z}, "").delete_suffix(".git")

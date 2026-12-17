@@ -1,8 +1,11 @@
 <% content_for :page_title, @package.name %>
+<% content_for :share_title, "#{@package.name.delete_suffix('.jl')}.jl" %>
 <% content_for :page_description, @package.description %>
 <% content_for :canonical_url, "#{Rails.configuration.x.catalog_origin}#{pkg_path(@package)}" %>
 
 <% activity = @package.repository_activity %>
+<% downloads = @package.catalog_metadata["downloads"] %>
+<% activity_available = activity || downloads&.key?("daily_counts") || downloads&.key?("trend") || @package_feeds.present? %>
 <% readme_available = !@package.stdlib && @package.catalog_metadata.dig("source_authority", "status") != "unresolved" &&
                   @package.readme && !@package.readme.is_empty? %>
 <% if readme_available && (pinned_readme = @package.catalog_metadata["readme"]) %>
@@ -12,7 +15,7 @@
 <% end %>
 <% downstream = @package.catalog_metadata["downstream_references"] %>
 <% dependencies_available = downstream.present? || @package.depending.exists? || @package.dependents.exists? %>
-<% package_labels = @package.labels.includes(:category).to_a %>
+<% package_labels = @package.labels.in_category_order.preload(:category).to_a %>
 <% install_command = @package.install_command %>
 <% manual_url = @package.documentation_url %>
 <% source_only = (@legacy_archive || @legacy_registration&.fetch("module", nil)) && install_command.blank? && @package.verified_install_command.blank? %>
@@ -20,6 +23,8 @@
      "Source claims"
    elsif @package.reviewed_release_blocks_install?
      "Release provenance"
+   elsif @package.source_entry_issue
+     "Source check"
    elsif source_only
      "Source"
    else
@@ -30,11 +35,14 @@
   <%= render partial: 'layouts/show_navbar' %>
   <%= render "show_notice" if notice.present? %>
 
-  <main class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8" data-layout-grid>
+  <main class="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8" data-layout-grid data-package-page>
     <%= render "show_header", package_labels: package_labels, package_action: package_action, manual_url: manual_url,
-           visible_sections: { readme: readme_available, dependencies: dependencies_available, activity: activity } %>
+           visible_sections: { readme: readme_available } %>
+    <%= render "sections", dependencies: dependencies_available, activity: activity_available %>
 
+    <%= render "show_overview", package_labels: package_labels, manual_url: manual_url, visible_sections: { readme: readme_available } %>
     <%= render "show_catalog", package_labels: package_labels, source_only: source_only, install_command: install_command, package_action: package_action, manual_url: manual_url %>
+    <%= render "show_activity", activity: activity, downloads: downloads if activity_available %>
     <%= render "related", package: @package %>
     <% if @legacy_registration %>
       <%= render "legacy_registration", entry: @legacy_registration, index: 0 %>
@@ -52,10 +60,6 @@
     <% end %>
     <% if (citations = @package.catalog_metadata["citation_metadata"]).present? %>
       <%= render "catalog/citation_records", citations: citations %>
-    <% end %>
-
-    <% if activity %>
-      <%= render partial: "show_activity", locals: { activity: activity } %>
     <% end %>
 
     <% if readme_available %>

@@ -46,6 +46,216 @@ class Package < ApplicationRecord
     config.reserved_words = []
   end
 
+  # Reviewed package URLs from the pre-retirement catalog.
+  RETIRED_SLUGS = {
+    "adfixtures" => "f4c5db17-3a4c-4f8b-b1de-e1f76a5b8e84",
+    "adfixtures-114781d2" => "114781d2-3049-4c58-b3ab-bb4a1376abee",
+    "adfixtures-38d65565" => "38d65565-7409-4a25-8dde-f48d00d9209f",
+    "adfixtures-41449461" => "41449461-b2c2-488a-a321-893cd7010c89",
+    "adfixtures-87deffd3" => "87deffd3-0d35-4a6b-a94a-2bf7fee064e7",
+    "adfixtures-88035cd3" => "88035cd3-dce1-471d-b78e-eb10797b6387",
+    "adfixtures-a039981f" => "a039981f-f823-4177-b744-be8de6cdc156",
+    "adfixtures-a4d4e52d" => "a4d4e52d-27b0-4ae9-bfb9-48ccee6e83bd",
+    "adfixtures-ec1ee8ad" => "ec1ee8ad-3b9d-4294-a190-df7eed043993",
+    "adfixtures-f886e973" => "f886e973-ddfd-4000-952a-93f7b8fb1b55",
+    "allplugins" => "c51a4d33-e9a4-4efb-a257-e0de888ecc28",
+    "appproject" => "e15c76da-89c0-4887-b28e-6f026571847c",
+    "apptestpkg" => "7b8d5a21-0f43-4c11-9c2e-000000000042",
+    "artifactselectordependency" => "b8df255f-45df-4e3b-8d04-6a7f7496dbd4",
+    "artifactselectorwithdependency" => "7c6079c5-a915-4b4f-9520-edc242524eb1",
+    "asyncfinalizerstests" => "ae016fc0-df51-49ef-8961-817465c70c6b",
+    "b" => "7d3a1c52-5b8e-4f0a-9c61-2e4b8f1d6a02",
+    "bar-ab000000" => "ab000000-0000-0000-0000-000000000002",
+    "basedirs_testbadassign" => "994b7027-e696-44ef-83f8-780abb4563ff",
+    "basedirs_testjuliac" => "51044e4b-aae8-44a4-aff2-cd76144ddcb7",
+    "basedirs_testpromiseassign" => "f4a540fd-5d51-4f4c-9df2-89402e76b06c",
+    "basic-1a2b3c4d" => "1a2b3c4d-0000-4000-8000-000000000001",
+    "basicpkg" => "3a1e1c62-9a5f-4a7f-8e0a-9b2c1d5e7f01",
+    "basicpkg-b19a1c2f" => "b19a1c2f-3d4e-4a5b-8c6d-7e8f9a0b1c2d",
+    "benchmarkconfigsweepstests" => "16b1812c-0fc2-4241-a58b-cd8b08f763a6",
+    "benchperfconfigsweepstests" => "9adaed9a-5e85-4496-abec-2a8a76483f3a",
+    "benchperftests" => "dbd6d7b4-c1be-4615-9593-44fde9a99c40",
+    "bootcamp" => "98c81609-3304-41f6-b6a4-a9a447268426",
+    "c-4ee78ca3" => "4ee78ca3-4e78-462f-a078-747ed543fa85",
+    "chromo" => "c7dd2e2e-c9e0-463d-b06a-307d4ad59388",
+    "colorpackage" => "a1b2c3d4-0001-0002-0003-000000000008",
+    "concurrentcollectionstests" => "b7fbf168-c556-43a0-bc7b-f61cbc17117d",
+    "concurrentutilstests" => "71323e17-78a0-422b-bf72-5bc6433f3048",
+    "conformance" => "8f0b6e7c-2a41-4d3b-b5e9-7c1d0a6f4e22",
+    "contextmanagerstests" => "89da2dd1-b8ac-4288-9790-72044e7c261b",
+    "continuoustimesemtestcache" => "ee500ddf-c2d6-485a-8e4b-fa975ad33c0a",
+    "convertbindings" => "b9fd2403-60cc-4f4d-b465-724966541a04",
+    "counterbindings" => "3292aef8-ef02-43fa-a7c8-8b985cdffd5b",
+    "cputargetdep" => "6c0f1e50-f17c-460a-8e84-8cb2c32eafcc",
+    "customtestset" => "19d8228f-71fc-4fca-a505-eca906948e95",
+    "day01-e98bf66b" => "e98bf66b-9717-42b0-9fc5-e7945bd2d42f",
+    "defaultsapp" => "4cf74bde-7528-458f-ac65-cfcafbde3308",
+    "defaultshandlers" => "4ce6d3d1-4c2f-4029-ae1b-9b1a3ef2983c",
+    "defaultshost" => "6cac0fce-5921-4254-9b36-303909735a84",
+    "demo-e92d82a4" => "e92d82a4-9180-4642-a63d-d5464dca6941",
+    "differentcompatworkspace" => "77777777-7777-7777-7777-777777777777",
+    "diffusion3d_amdgpu" => "a4dced44-8a7a-478b-bd8d-24d2cfa57376",
+    "diffusion3d_polyester" => "21dd7ca1-9249-4d3e-b366-1b777d29ed82",
+    "diffusion3d_threads" => "763c5dee-143d-409d-8529-7cbbae6ea527",
+    "doc-ff35efbe" => "ff35efbe-6abb-426a-8b85-b644a1a15761",
+    "documentationoverviewtests" => "55f181ea-0cf7-4857-a33b-81fe70267f9c",
+    "dontpass" => "550ce164-60c1-53a9-8c5b-16f535851c87",
+    "dummypackage" => "d56c877c-c572-4b7f-9f2e-7d24fd6b5b05",
+    "equalitycompatpackage" => "99999999-9999-9999-9999-999999999999",
+    "externaldocstringstests" => "1570c503-9603-4b85-9715-da1e886a80c4",
+    "fakeci" => "1a2b3c4d-0000-4000-8000-000000000010",
+    "fakepackage" => "e7710330-f5bf-4dfb-9db8-d5891941acbf",
+    "fakepackage1" => "9c6a4105-e713-43d4-8113-9b9a5020bb71",
+    "fakepackage2" => "7d4b04ae-8520-4e92-a646-6dc642468aac",
+    "fakepackage3" => "64ea69ba-22bc-4917-97b4-c93519e8787c",
+    "faulty" => "1a2b3c4d-0000-4000-8000-000000000002",
+    "fixturepkg" => "ab9d5715-5e5b-44e1-9dac-b53f957de7e2",
+    "foldschainrulestests" => "dca4b7c6-7df9-4a53-90df-efd94d53b4e7",
+    "foldscudatests" => "d11caea5-3c98-4cd5-8a56-9589fe6662ee",
+    "foldspreviewtests" => "289937aa-a121-4eb3-89fd-857dabee71e0",
+    "fromfiletestpack" => "71320c77-e188-469a-8a6e-ddfae32094c5",
+    "generateddemo" => "9138ff2b-a869-4fe2-9ac4-af6de9d79200",
+    "gitlabjuliademo" => "e39a1088-0b52-11e9-0e07-0737281375f9",
+    "glob-5b1c6f1e" => "5b1c6f1e-7c3a-4e57-9a52-0f6d4e7a3b07",
+    "greeter" => "6a4b8f1e-2d93-4c7a-b0e5-91d3c7f5a826",
+    "greeting" => "0d5a1c55-3f7b-4a6e-9a51-6c1f4f9e2b10",
+    "hangingpackage" => "a1b2c3d4-0001-0002-0003-000000000005",
+    "hangpkg" => "7c4d2b1e-5f8a-4e3b-9a6c-2d1e8f7b3a45",
+    "hellobindings" => "35c22c9e-e49c-4fcf-8c0a-7ff7e6d96b31",
+    "hellopurifier" => "5b0e3c4e-7c1e-4f0c-9e5a-2f3a6b1d8c41",
+    "historictests" => "6514567b-2c5b-4ad7-84b6-99f3aadd4f5a",
+    "images-0084eb82" => "0084eb82-b3cd-46ad-99fe-fd2b924b919f",
+    "inferopttestutils" => "da316ebf-0808-4679-97b0-38aabd8f7bf9",
+    "invalida" => "be40ca7b-3ee8-492f-a3f1-50c058e54caf",
+    "invalidb" => "a42b4e8e-6a4b-44b6-b248-98d749f72523",
+    "invalidc" => "ac24b6e5-9ce8-4da6-b046-32dfc5c72d9b",
+    "invalidd" => "4e53dc45-bfb2-4a6a-a95b-d850d77a7d07",
+    "invalide" => "f916d1c3-0cdb-4773-9621-29945992b959",
+    "issue67" => "733e8c71-a500-4b08-a77e-fd5a6a04edc3",
+    "jllpackage" => "88888888-8888-8888-8888-888888888888",
+    "jnvkernelonly" => "6f1c3b0e-8c1d-4c2a-9a55-2d6b0e7a4f13",
+    "jottest1" => "bcff64d5-0a12-4a31-acf1-7f1783a164c6",
+    "jottest2" => "cb606d4f-d953-4654-8ee2-f423335c1d07",
+    "juliamoduletest" => "61727b1b-1923-47f0-bc7b-0f086361f7f4",
+    "juliaprojectformattertests" => "46fc3162-3df7-478a-8758-796bb2c7b1b4",
+    "juliotests" => "0aa1c9e4-4aed-40bd-8113-938f83d0ae35",
+    "leftrighttests" => "832fe779-4fad-4b66-9a3d-2a375a6b8281",
+    "librarypackage" => "12345678-1234-5678-1234-567812345679",
+    "lintpkg" => "5c8b2a41-7d3e-4b6a-9f12-3e4d5a6b7c02",
+    "localpkg-fcf55292" => "fcf55292-0d03-4e8a-9e0b-701580031fc3",
+    "localutils" => "5c1f8d2a-3b7e-4f0a-9c61-2d84e0b7a913",
+    "locationpackage" => "a1b2c3d4-0001-0002-0003-000000000007",
+    "lockstests" => "c5ebefd3-8e39-476f-959e-963cef48f80f",
+    "loglevelpkg" => "9d4f1c07-2a6b-4e35-8f10-000000000077",
+    "magictests" => "86b2ee99-db01-4838-bcee-86a7c5c1c23f",
+    "memoryaccessestests" => "a9ac46e4-ce2f-4ad3-8de6-60d61f935837",
+    "memorypackage" => "a1b2c3d4-0001-0002-0003-000000000006",
+    "mimefileextensionstests" => "d803c80a-76ae-4fd1-8a98-78562abd182a",
+    "minibude" => "2f7434cc-9e25-426a-818f-4b8ba496e7fb",
+    "miplearnt" => "92db8938-9c6a-4af6-8bcc-af424cd0e2d5",
+    "moda" => "a32e2e01-01a9-418d-9b94-b3b59314d0cc",
+    "modb" => "1f443fa9-d801-49d7-85a0-b381b1f56192",
+    "modc" => "df9190fa-7efd-4656-b7a4-f08ddd3526a5",
+    "mossquantumdemobackend" => "f77d1565-7c82-45b1-9c81-5c55c170c2ea",
+    "mossquantumdemogates" => "37c753f1-5e35-4d6d-9b2b-344d3495cb33",
+    "myapp" => "4076af6c-e467-56ae-b986-b466b2749574",
+    "myapp-db720973" => "db720973-4501-4752-a6cf-243dbe42b2b4",
+    "myifeproject" => "6bd80645-0264-59fc-8d3b-8039681d527f",
+    "nodeps" => "2520ce14-60c1-53a9-8c5b-16f535851c44",
+    "oldtestreportsindeps" => "19d8228f-71fc-4fca-a505-eca906948e9b",
+    "orihimetests" => "0d3ec76d-bbba-4425-a4fe-4e2b94030c8b",
+    "parallelidmappingstests" => "43b734e9-27c8-44ff-89de-761cb6b68464",
+    "parallelismhintstests" => "5ebc813a-7c03-4281-95bc-f49dfcbebc5a",
+    "parametricinversiontestutils" => "c9df7d97-9b3b-4ef1-a62f-8dc2fdc1a53b",
+    "pars" => "76967ceb-6cca-4f43-becf-c25fd4941580",
+    "pkg1-0d733eb5" => "0d733eb5-97ac-4a4a-9738-0f33664ba196",
+    "pkg2" => "df0ae394-da6f-45d5-857b-fe46f2dd6ae6",
+    "pkg3" => "8e8c87e8-d389-41a9-b801-d72778e29757",
+    "pkgc" => "c8e0c308-2b2c-4e17-bb0b-031502754b83",
+    "pkgd" => "3a5fa9f4-f0a4-4856-859e-2bf0c30232a7",
+    "pkge" => "06e9d836-39c2-490c-9c31-7a346e629b57",
+    "pkgf" => "b2b4d567-0c8b-42d7-ac82-20f7ad6e670c",
+    "pkgtest1" => "75041775-571a-4e75-8a15-6eeecd70cfb9",
+    "pkgtest2" => "26174172-8916-43b6-ab8f-c89589f490e3",
+    "pkgtest3" => "daf9d384-9d40-4df0-97e5-2d9f5c5e46fb",
+    "precompile2" => "b5c165e8-4546-4a1a-b4d9-14b364552181",
+    "precompiletest" => "e6c8e1e0-1a2b-4c3d-9e5f-6a7b8c9d0e1f",
+    "preludedictstests" => "0c956f18-cfd4-43a4-9cf0-5e3ab6807e97",
+    "reagentstests" => "898c1cac-031f-4e89-a542-23d13fb5dfe5",
+    "recyclerstests" => "58427fc8-500b-4c12-a1c9-29e8507b25cf",
+    "relappproject" => "706ac13b-b18e-4f00-9ffc-1dbfdac0cb20",
+    "relogt" => "d5238ab2-e29b-4856-ba0f-d2b80f40b47d",
+    "routesapp" => "7730445b-5107-456b-8a06-87afb93eab9e",
+    "run-f4b56f4d" => "f4b56f4d-1903-47e9-bd5a-ecb8d5c6e142",
+    "runtimefixture" => "af8fd2c9-973c-4c8b-b1db-3d64b6d2987a",
+    "samplemockedtests" => "9c5793d0-c1ca-4a19-9188-deee6ccc60f0",
+    "samplemultiplepackage1" => "d38b7c11-9bf5-4594-91af-f0bff3bcde4c",
+    "samplemultiplepackage2" => "68dff80f-e50b-41d4-ad3c-54d433a60e6f",
+    "samplesimplepass" => "77bf0cf7-c919-404c-862c-9772cfe75c05",
+    "schedulerstests" => "f0e49c10-f119-4175-b044-89dfaffbd5e9",
+    "selfdevtestmanifest" => "1cda0850-20f2-4a85-a119-95c26fe5cbc8",
+    "selftestpkg" => "46b07633-27a9-4e36-b0c5-b8d299604425",
+    "shop-5a3c7e61" => "5a3c7e61-1b2f-4c8e-9d61-0f5e2b7c4a11",
+    "showgraphviztests" => "8fae9341-98ff-4d90-97f0-805ed17700d6",
+    "sims" => "4e7970e2-b009-4747-a1d4-46ec310c6c67",
+    "skippkg" => "5c1b9e42-3f8a-4d77-9a21-6b0e4c8f1d33",
+    "slope-93c09503" => "93c09503-6421-44a9-a6eb-23231edc7ba1",
+    "stalec" => "f6b5ece7-60fa-49fc-ba7e-b783050e37f1",
+    "standalone" => "1a2b3c4d-0000-4000-8000-000000000005",
+    "staticstoragestests" => "7a10d888-f896-4a40-96b5-15e81063b5de",
+    "stopwatchestests" => "77cc460b-29e5-458f-bd5e-ba4a9db4c8e3",
+    "strictnegative" => "9fb20513-a6ae-48a4-b0de-04280096f1f5",
+    "strictpositive" => "b799c4c9-85ca-4197-a5c7-f5b56df68181",
+    "subpackagea" => "55555555-5555-5555-5555-555555555555",
+    "subpackageb" => "66666666-6666-6666-6666-666666666666",
+    "syncbarrierstests" => "7eeaeb1c-33e6-4196-80b0-eeb5933ce8e9",
+    "tandemrngpurerngsconformance" => "e5e8d4d5-1497-4f10-8297-32343aaf7de8",
+    "tandemrngpurerngscpuconformance" => "0f74e21b-79d2-4795-aa9c-60b7a7457148",
+    "tandemrngreactantconformance" => "e8916ae2-b027-445e-bc19-d194d916e2c7",
+    "tapirbenchmarks2tests" => "3e7720be-5f94-4c50-abb8-90376fb81528",
+    "tapirschedulerstests" => "e1d0b974-9045-4267-96ef-7df8a1129a11",
+    "taskdaganalyzerstests" => "a1e3c549-56d2-453a-8203-9849ee68728f",
+    "terminatorstests" => "baadddeb-8572-40dc-aab6-c94c27e0cc9a",
+    "test" => "18a1604b-bf8b-4013-a677-65860b13cafc",
+    "test-7afedf44" => "7afedf44-bc39-4166-a2ea-30705e49fb70",
+    "test-b57be33d" => "b57be33d-b7d6-4d6f-872f-82ea046ceb0b",
+    "testdirectextension" => "f446dfe5-66ce-4684-9abf-53561df9f9a0",
+    "testendexpr" => "4560ce14-60c1-53a9-8c5b-16f535851c77",
+    "testfunctionrunnertests" => "963707da-884f-4883-884e-c5fbb4a60bda",
+    "testpackage-2474edba" => "2474edba-f46f-47d4-968b-3ddd452486df",
+    "testpackage-3de84ad7" => "3de84ad7-74ec-4978-af9b-7fbc7fd80352",
+    "testpackage-5558094e" => "5558094e-8230-4a5f-be5d-17f6d252e568",
+    "testpackage-ccdc5d33" => "ccdc5d33-6a99-482d-ae46-fe24bd621026",
+    "testpackage1" => "9065cccb-c020-4d69-8e72-36b399042d86",
+    "testpackage2-e96a28cf" => "e96a28cf-4dd7-4c6b-9ef5-ef7977717e23",
+    "testparseerror" => "2ef9bb80-a223-4d9a-b8c4-554ae5050560",
+    "testpkg" => "a1172fb3-f03b-46d1-aab3-7b5cb3128a7b",
+    "testpkg-0b677583" => "0b677583-7719-5417-97d5-0bb959d9de70",
+    "testpkg-87ba5f82" => "87ba5f82-8271-4dfc-8d8f-dcd99beeaf9d",
+    "testpkg-9d101d48" => "9d101d48-6957-4f1f-b48a-494f3e7aeffb",
+    "testpkg-ca9a62f7" => "ca9a62f7-276b-467a-b2c2-a144e0b54646",
+    "testprecompile" => "9b46bfa1-7e7a-4e73-b8d6-7c4c57d090ce",
+    "testprecompile2" => "7fd9c7c1-bae8-496a-aa66-4a9878cd045a",
+    "testprojectfile" => "7770ce14-60c1-53a9-8c5b-16f535851c88",
+    "testproviderpkg" => "0abfdf01-ee0b-4279-9694-f097aec3ad32",
+    "testsinsrc" => "3520ce14-60c1-53a9-8c5b-16f535851c45",
+    "testswithdeps" => "3ef0d59a-7f5b-48e9-8833-7baa3598d41d",
+    "testusingnames" => "ad5af708-d1e5-4d28-9e91-6798178ddbab",
+    "threadedscanstests" => "7ec95962-34a4-42ed-99a6-872b255397a0",
+    "tinygeometry" => "b882dd89-6096-44b0-8cba-e0fcc828fead",
+    "toystencilstests" => "86c2100d-3765-405c-965a-5563b8fee3a5",
+    "trytests" => "18ac1dc4-3454-4077-bdbe-c46d281bdc32",
+    "undefinedpositive" => "ae00e74d-c9d1-4c5b-96ae-a89e2373d18f",
+    "unionarrayscudatests" => "8106f4ae-0388-4bd1-9e3f-399fe7ea23bc",
+    "unionarraystests" => "a66ddc63-82b4-4fd3-8fb7-6a8ed6db2f9a",
+    "unitcommitmentt" => "a3b7a17a-ab64-45e4-a924-cd5ae7dc644e",
+    "usescompiletimepreferences" => "ae19552e-0746-a912-f9bf-d305dc8664c6",
+    "utils-8f1e0d2c" => "8f1e0d2c-3b4a-4c5d-8e6f-7a8b9c0d1e2f",
+    "versioned2" => "3a4c0187-8e98-47c1-abc0-783d1a175621",
+    "versionedmanifestpackage" => "33333333-3333-3333-3333-333333333333",
+    "virtualexecutionfixture" => "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+  }.freeze
+
   SLUG_LOCK_ID = 301377
   SLUG_HISTORY_SCOPE = "package_permalink"
   attr_accessor :defer_slug_assignment
@@ -59,8 +269,12 @@ class Package < ApplicationRecord
     FriendlyId::Slug.where(sluggable_type: name, scope: SLUG_HISTORY_SCOPE)
   end
 
-  def self.reserved_package_slug?(slug)
-    slug == "xmlstructtools"
+  def self.reserved_package_slug?(slug, uuid = nil)
+    slug == "xmlstructtools" || retired_namesake?(slug, uuid)
+  end
+
+  def self.retired_namesake?(slug, uuid)
+    RETIRED_SLUGS.key?(slug) && RETIRED_SLUGS[slug] != uuid
   end
 
   def self.suffixed_slug(base, uuid, id)
@@ -77,7 +291,7 @@ class Package < ApplicationRecord
     yield
     base = name.to_s.parameterize.presence || "package"
     taken = ->(candidate) do
-      Package.reserved_package_slug?(candidate) || Package.unscoped.exists?(slug: candidate) ||
+      Package.reserved_package_slug?(candidate, uuid) || Package.unscoped.exists?(slug: candidate) ||
         Package.slug_history.exists?(slug: candidate) ||
         (candidate.match?(/\A\d+\z/) && Package.where.not(id: id).exists?(id: candidate))
     end
@@ -121,7 +335,9 @@ class Package < ApplicationRecord
       numeric = active.index_by { |row| row.id.to_s }
       groups = active.group_by(&:base)
       groups.delete("")
-      groups.reject! { |base, group| group.one? && group.first.slug == base }
+      groups.reject! do |base, group|
+        group.one? && group.first.slug == base && !Package.retired_namesake?(base, group.first.uuid)
+      end
       ranked = groups.values.flatten.index_by(&:id)
       Package.unscoped.where(id: ranked.keys).pluck(:id, Arel.sql(REGISTRATION), Arel.sql(DiscoverySignals::REQUEST_COUNT))
         .each do |id, registration, requests|
@@ -136,8 +352,9 @@ class Package < ApplicationRecord
       groups.sort.each do |base, group|
         winner = group.min_by(&:rank)
         incumbent = current[base]
+        incumbent = nil if incumbent && Package.retired_namesake?(base, incumbent.uuid)
         historical_owner = historical_owners[base]
-        reserved = Package.reserved_package_slug?(base)
+        reserved = Package.reserved_package_slug?(base, winner.uuid)
         promote_alias = !reserved && incumbent&.canonical_id == winner.id &&
           (!historical_owner || historical_owner == winner.id)
         # A reviewed alias, an unrelated historical URL, or a numeric URL can already own this path.
@@ -166,7 +383,8 @@ class Package < ApplicationRecord
 
       losers.sort_by(&:rank).each do |row|
         destination = Package.suffixed_slug(row.base, row.uuid, row.id) do |candidate|
-          [current[candidate]&.id, historical_owners[candidate], assigned[candidate]].compact.any? { |id| id != row.id }
+          Package.reserved_package_slug?(candidate, row.uuid) ||
+            [current[candidate]&.id, historical_owners[candidate], assigned[candidate]].compact.any? { |id| id != row.id }
         end
         assigned[destination] = row.id
         record_move(row, destination)
@@ -179,7 +397,7 @@ class Package < ApplicationRecord
 
       destinations = moves.filter_map(&:last).to_set
       history = moves.filter_map do |row, _|
-        next if row.slug.blank? || @history.key?(row.slug)
+        next if row.slug.blank? || @history.key?(row.slug) || Package.retired_namesake?(row.slug, row.uuid)
         # A promoted alias keeps its reviewed owner if that package later changes slugs.
         next if destinations.include?(row.slug) && row.canonical_id.nil?
 
@@ -259,13 +477,26 @@ class Package < ApplicationRecord
       return current if current
 
       historical_id = slug_history.where(slug: candidate).pick(:sluggable_id)
-      target = unscoped.find_by(id: historical_id) if historical_id
-      if target
-        return new(slug: candidate, canonical_package: target.canonical_package || target,
-                   catalog_metadata: target.catalog_metadata.slice("fixture_exclusion"))
-      end
+      next unless historical_id
+
+      target = unscoped.find_by(id: historical_id)
+      return unless target
+
+      return new(slug: candidate, canonical_package: target.canonical_package || target,
+                 catalog_metadata: target.catalog_metadata.slice("fixture_exclusion"))
     end
-    nil
+
+    # A fresh import has no slug history for a namesake promoted to the plain URL.
+    match = /\A(.+)-([0-9a-f]{8,32})\z/.match(slug.delete_suffix(".jl"))
+    return unless match
+
+    base, prefix = match.captures
+    matches = unscoped.where(uuid: prefix.ljust(32, "0")..prefix.ljust(32, "f")).limit(2).to_a
+    target = matches.first if matches.one?
+    return unless target && target.slug == base && target.name.to_s.parameterize == base &&
+      !target.fixture_excluded? && !target.canonical_package_id
+
+    new(slug: slug, canonical_package: target)
   end
 
   def self.find_permalink(value)
@@ -282,6 +513,12 @@ class Package < ApplicationRecord
     case exclusions.map { |record| record["disposition"] }.uniq
     when ["repository_benchmark_environment"] then "historical_application_environment"
     when ["repository_generated_sample"] then "historical_generated_sample"
+    when ["repository_ci_tutorial"] then "historical_tutorial"
+    when ["repository_exercise_solution"] then "historical_exercise_solution"
+    when ["repository_placeholder_module"] then "historical_placeholder"
+    when ["repository_documentation_environment"] then "historical_documentation_environment"
+    when ["repository_reproduction_environment"] then "historical_reproduction_environment"
+    when ["repository_example_scaffold"] then "historical_example_scaffold"
     else "historical_fixture"
     end
   end
@@ -394,7 +631,7 @@ class Package < ApplicationRecord
   def self.repository_activity_at(source, alternate = nil)
     return unless source
 
-    root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    root = CatalogCacheVersion.data_root.to_s
     [source, activity_repository(alternate)].compact.uniq.each do |url|
       next unless source.casecmp?(url)
 
@@ -437,7 +674,7 @@ class Package < ApplicationRecord
   def catalog_build(version = catalog_metadata["latest_version"])
     julia = ENV.fetch("JULIAPACKAGES_CENSUS_JULIA", "1.13.5")
     if uuid && version.to_s.match?(/\A[\w.+-]+\z/) && julia.match?(/\A\d+\.\d+\.\d+\z/)
-      root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+      root = CatalogCacheVersion.data_root.to_s
       path = File.join(root, "build-census", "julia-#{julia}", "#{uuid}-#{version}.json")
       if File.file?(path)
         observation = JSON.parse(File.read(path))
@@ -469,7 +706,7 @@ class Package < ApplicationRecord
     return unless build&.fetch("install", false) && build["version"] == catalog_metadata["latest_version"]
     return unless registered? && uuid
 
-    registrations = catalog_metadata.fetch("registrations")
+    registrations = install_registrations(build["version"])
     trees = build_registrations(build["version"]).map { |entry| entry.dig("versions", build["version"], "git-tree-sha1") }.compact.uniq
     return if build_source_scope(build) == "tree_conflict" || trees.many?
 
@@ -578,6 +815,20 @@ class Package < ApplicationRecord
     return build["failure_class"] == "timeout" ? "Timed out" : "Failed" if build&.fetch("failure_phase", nil) == phase
 
     build ? "Unmeasured" : "Pending"
+  end
+
+  # A version discrepancy does not imply a different package UUID.
+  RELEASE_VERSION_NOTES = JSON.parse(Rails.root.join("db/release_project_versions.json").read, freeze: true)
+    .group_by { |note| note.fetch("uuid") }.freeze
+
+  def release_version_notes
+    RELEASE_VERSION_NOTES.fetch(uuid, []).select do |note|
+      note["name"] == name && catalog_metadata.fetch("registrations", []).any? do |entry|
+        entry.dig("registry", "uuid") == note["registry"] &&
+          entry.dig("versions", note["version"], "git-tree-sha1") == note["tree"] &&
+          !release_identity_conflict(note["registry"], note["version"], note["tree"])
+      end
+    end
   end
 
   def reviewed_release_blocks_install?
@@ -721,14 +972,26 @@ class Package < ApplicationRecord
     catalog_metadata.dig("forge", "latestRelease", "publishedAt").to_s[/\A\d{4}-\d{2}-\d{2}/]
   end
 
+  # Legacy records can omit the version index. An explicit empty index is evidence.
+  def install_registrations(version = nil)
+    catalog_metadata.fetch("registrations", []).select do |entry|
+      versions = entry["versions"]
+      next true unless versions
+
+      version ? (versions[version] && !versions[version]["yanked"]) : versions.any? { |_, release| !release["yanked"] }
+    end
+  end
+
+  PACKAGE_MODE = JSON.parse(Rails.root.join("config/package_mode.json").read, freeze: true)
+
   def general_shortcut_commands
     return [] if stdlib || julia_runtime? || reviewed_release_blocks_install?
     return [] unless registered? && name.match?(/\A[A-Za-z][A-Za-z0-9_]*\z/)
 
     registrations = catalog_metadata.fetch("registrations", [])
-    return [] unless registrations.empty? || registrations.any? { |record| record.dig("registry", "name") == "General" }
+    return [] unless registrations.empty? || install_registrations.any? { |record| record.dig("registry", "name") == "General" }
 
-    ["] add #{name}", "using Pkg; Pkg.add(#{julia_literal(name)})"]
+    [format(PACKAGE_MODE.fetch("command"), name: name), "using Pkg; Pkg.add(#{julia_literal(name)})"]
   end
 
   def install_command
@@ -738,7 +1001,9 @@ class Package < ApplicationRecord
       return "julia --startup-file=no -e '@assert VERSION == v\"#{shipped.fetch('julia_version')}\"; empty!(LOAD_PATH); push!(LOAD_PATH, \"@stdlib\"); using #{name}'"
     end
 
-    registrations = catalog_metadata.fetch("registrations", [])
+    registrations = install_registrations
+    return if registrations.empty? && catalog_metadata["registrations"].present?
+
     general = registrations.any? { |record| record.dig("registry", "name") == "General" }
     return "Pkg.add(name=" + julia_literal(name) + ", uuid=" + julia_literal(uuid) + ")" if general && uuid
     return "Pkg.add(" + julia_literal(name) + ")" if registered && registrations.empty?
@@ -794,7 +1059,33 @@ class Package < ApplicationRecord
     end
   end
 
+  SOURCE_ENTRY_REVIEWS = JSON.parse(Rails.root.join("config/source_entry_reviews.json").read, freeze: true)
+
+  def source_entry_issue
+    review = SOURCE_ENTRY_REVIEWS[uuid]
+    return unless review && !registered? && !unresolved_source? && !fixture_excluded?
+    return if catalog_metadata["registrations"].present? || stdlib
+    return unless review["subdir"].presence == catalog_metadata["subdir"].presence
+    return unless review.values_at("name", "repository") == [name, repository_url]
+    return unless review["revision"] == catalog_metadata.dig("forge", "defaultBranchRef", "target", "oid")
+
+    proof = catalog_metadata["project_declarations"]
+    return if proof.is_a?(Hash) && proof["revision"].present? && proof["revision"] != review["revision"]
+
+    observed_project_blob = catalog_metadata["project_blob"].presence ||
+      (proof.is_a?(Hash) && proof["project_blob"].presence)
+    return if review["project_blob"].present? && observed_project_blob.present? &&
+      observed_project_blob != review["project_blob"]
+    return if review["module_blob"].present? && catalog_metadata["module_oid"].present? &&
+      catalog_metadata["module_oid"] != review["module_blob"]
+
+    source = "#{repository_url}/tree/#{review.fetch('revision')}"
+    source = "#{source}/#{review['subdir']}" if review["subdir"].present?
+    review.merge("source" => source)
+  end
+
   def source_install_recipe
+    return if source_entry_issue
     return if julia_runtime? || registered? || stdlib || fixture_excluded? || catalog_metadata.key?("fixture_exclusion")
     return if unresolved_source? || catalog_metadata.dig("project_declarations", "scope") == "verified_workspace_commit"
     origin = repository_url.to_s.match(%r{\Ahttps://([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/([a-zA-Z0-9_~./-]+)\z})
@@ -806,8 +1097,13 @@ class Package < ApplicationRecord
                          subdir.split("/", -1).any? { |part| ["", ".", "..", ".git"].include?(part.downcase) })
 
     proof = catalog_metadata["project_declarations"]
-    revision = proof["revision"] if proof.is_a?(Hash) && proof["scope"] == "verified_repository_commit" &&
-      proof.values_at("repository", "subdir") == [repository_url, subdir] && proof["revision"].to_s.match?(/\A(?:[0-9a-f]{40}|[0-9a-f]{64})\z/)
+    if proof.is_a?(Hash) && proof["scope"] == "verified_repository_commit"
+      return if proof.key?("uuid") && proof["uuid"] != uuid
+      return if proof.key?("name") && proof["name"] != name
+
+      revision = proof["revision"] if proof.values_at("repository", "subdir") == [repository_url, subdir] &&
+        proof["revision"].to_s.match?(/\A(?:[0-9a-f]{40}|[0-9a-f]{64})\z/)
+    end
     url = repository_url
     if revision && url.match?(%r{\Ahttps://gitlab\.emse\.fr/pierrat/[a-zA-Z0-9_-]+\.jl\z})
       url += ".git"

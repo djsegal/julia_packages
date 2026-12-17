@@ -97,16 +97,22 @@ document.addEventListener("submit", event => {
 document.addEventListener("mousedown", event => {
   if (event.target.closest("[data-search-preview] [role=option]")) event.preventDefault();
 });
+function openPackageJump(event) {
+  const dialog = document.getElementById("package-jump");
+  if (typeof dialog?.showModal !== "function" || document.querySelector("dialog[open]")) return;
+
+  event.preventDefault();
+  dialog.showModal();
+  const field = dialog.querySelector(fieldSelector);
+  field.focus();
+  field.select();
+}
+
 document.addEventListener("click", event => {
   const trigger = event.target.closest("[data-package-jump]");
   if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-  const dialog = document.getElementById("package-jump");
-  if (typeof dialog?.showModal !== "function") return;
-
-  event.preventDefault();
-  dialog.showModal();
-  dialog.querySelector(fieldSelector).focus();
+  openPackageJump(event);
 });
 
 document.addEventListener("keydown", event => {
@@ -123,6 +129,8 @@ document.addEventListener("keydown", event => {
       event.preventDefault();
       target.focus();
       target.select();
+    } else {
+      openPackageJump(event);
     }
     return;
   }

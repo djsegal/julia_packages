@@ -1,10 +1,15 @@
 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 dark:border-gray-800 px-4 py-4 sm:px-6">
-  <h3 id="<%= heading_id %>" class="text-lg font-medium text-gray-900 dark:text-gray-100"><%= label %></h3>
-  <% if has_transitive %>
-    <label class="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-      <input type="checkbox" class="transitive-toggle size-4 accent-indigo-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:focus-visible:outline-indigo-300"
-             aria-controls="<%= list_id %>">
-      Include transitive packages
-    </label>
+  <h3 id="<%= heading_id %>" class="scroll-mt-20 text-lg font-medium text-gray-900 dark:text-gray-100"><%= label %> <span class="jp-total"><%= number_with_delimiter(count) %></span></h3>
+  <% if switchable %>
+    <nav aria-label="<%= label %> depth" class="flex items-center gap-1 text-sm">
+      <% [["Direct", false], ["Indirect", true]].each do |text, selected| %>
+        <% if indirect == selected %>
+          <span aria-current="true" class="rounded-md bg-gray-100 px-3 py-2 font-medium dark:bg-gray-800"><%= text %></span>
+        <% else %>
+          <%= link_to text, pkg_path(@package, indirect: (direction if selected), anchor: heading_id),
+                      class: "rounded-md px-3 py-2 font-medium text-indigo-700 hover:bg-gray-50 dark:text-indigo-300 dark:hover:bg-gray-800" %>
+        <% end %>
+      <% end %>
+    </nav>
   <% end %>
 </div>

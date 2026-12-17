@@ -1,3 +1,4 @@
+<% content_for :page_title, request.path == root_path ? "Find Julia packages" : "Package rankings" %>
 <p id="notice"><%= notice %></p>
 
 <%= render partial: 'layouts/index_javascript' %>
@@ -11,41 +12,22 @@
     <% show_landing = request.path == root_path && @pagy.page == 1 %>
     <%= render "layouts/index_navbar", hide_header_search: show_landing %>
 
-    <main class="cs-index-main" x-data onscroll="loadNextPage()">
+    <main class="cs-index-main flex flex-col" x-data onscroll="loadNextPage()">
 
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
+      <div class="mx-auto w-full max-w-6xl grow shrink-0 space-y-4 px-4 sm:px-6 lg:px-8" data-layout-grid>
         <% if show_landing %>
           <section class="catalog-panel space-y-4" aria-labelledby="landing-title">
             <h1 id="landing-title" class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl dark:text-gray-100">Find Julia packages</h1>
             <div class="max-w-2xl">
-              <%= render "layouts/package_search", id: "landing-search", label: "Package name, UUID, or task",
-                visible_label: true, primary: true, value: package_query, filters: package_navigation_params, placeholder: "e.g. stiff ODEs", submit: "Search" %>
+              <%= render "layouts/package_search", id: "landing-search", label: "Name, UUID, or task",
+                visible_label: true, primary: true, value: package_query, filters: package_navigation_params.except("view", "sort", "order"), placeholder: "e.g. CSV", submit: "Search" %>
             </div>
           </section>
+        <% else %>
+          <h1 class="text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">Package rankings</h1>
         <% end %>
 
-        <% ranking_path = request.path == root_path ? :root_path : :trending_path %>
-        <% ranking_filters = package_navigation_params.except("view") %>
-        <% rising = request.path != root_path && params[:view] != "requests" %>
-        <% window_note = capture do %>
-          <% if @trend %>
-            Request increase: <%= @trend["start"] %> through <%= @trend["end"] %> compared with
-            <%= @trend["previous_start"] %> through <%= @trend["previous_end"] %>. Both 14-day windows are required.
-          <% elsif rising %>
-            Trending requires two complete 14-day request windows.
-          <% elsif @request_window %>
-            <span title="Successful Julia package-server user requests">Pkg server requests</span> ·
-            <time datetime="<%= @request_window.first %>"><%= @request_window.first %></time>–<time datetime="<%= @request_window.last %>"><%= @request_window.last %></time>
-          <% else %>
-            No package-server request window has been observed.
-          <% end %>
-        <% end %>
-        <%= render layout: "layouts/index_tabs", locals: { cur_path: ranking_path, cur_id: nil, window_note: window_note } do %>
-          <nav class="ranking-tabs flex flex-wrap gap-x-3" aria-label="Request ranking">
-            <%= link_to "Trending", trending_path(ranking_filters), class: class_names("cs-tab", "cs-active" => rising), aria: { current: ("page" if rising) } %>
-            <%= link_to "Most requested", trending_path(ranking_filters.merge("view" => "requests")), class: class_names("cs-tab", "cs-active" => !rising), aria: { current: ("page" unless rising) } %>
-          </nav>
-        <% end %>
+        <%= render "rankings" %>
 
         <%= render partial: 'layouts/index_list', locals: { package_header: "", hide_heading: true } %>
 

@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const fs = require("node:fs/promises");
 
-const qa = process.env.BROWSER_QA || "${JULIAPACKAGES_DATA}/toolchains/browser-qa";
+const qa = process.env.BROWSER_QA || `${process.env.JULIAPACKAGES_DATA || "data"}/toolchains/browser-qa`;
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(qa, "engines");
 const { chromium } = require(path.join(qa, "node_modules/playwright"));
 const origin = new URL(process.env.CATALOG_ORIGIN || "http://127.0.0.1:3778");
@@ -73,8 +73,11 @@ async function run() {
               await page.waitForFunction(() => getComputedStyle(document.documentElement).colorScheme !== "normal");
               const state = await page.evaluate(() => ({
                 width: document.documentElement.scrollWidth,
+                outerScroll: document.querySelector(".cs-index-shell")
+                  ? document.documentElement.scrollHeight - window.innerHeight : 0,
                 scheme: getComputedStyle(document.documentElement).colorScheme,
               }));
+              assert.equal(state.outerScroll, 0, "Catalog navigation must stay inside the viewport");
               assert.equal(state.width, width, "page overflows viewport");
               assert.equal(state.scheme, colorScheme);
               if (directory) await page.screenshot({ path: path.join(directory, profile + ".png"), animations: "disabled" });

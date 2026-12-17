@@ -96,9 +96,11 @@ class ReleaseDependentsTest < ActionDispatch::IntegrationTest
     depender = packages(:two)
     coordinate = { "registry" => REGISTRY, "version" => "2.0.0", "tree" => DEPENDENT_TREE }
     test_receipt = coordinate.merge("name" => depender.name, "uuid" => "4bd27bd4-fa2e-40f7-8fd8-328c71d4cefa",
+      "receipt_sha256" => "d" * 64, "julia" => "1.13.5",
+      "phases" => { "test" => { "status" => "verified", "output_sha256" => "f" * 64 } },
       "publisher_execution" => { "status" => "verified", "path" => "test/runtests.jl" },
       "dependency_pins" => [{ "uuid" => dependency.uuid, "version" => "1.0.0", "tree" => TREE }])
-    unrelated = test_receipt.merge("dependency_pins" => [test_receipt["dependency_pins"].first.merge("tree" => "c" * 40)])
+    unrelated = test_receipt.merge("receipt_sha256" => "e" * 64, "dependency_pins" => [test_receipt["dependency_pins"].first.merge("tree" => "c" * 40)])
     dependency.update!(catalog_metadata: { "registrations" => [{
       "registry" => { "uuid" => REGISTRY }, "versions" => { "1.0.0" => { "git-tree-sha1" => TREE } }
     }] })
@@ -111,6 +113,18 @@ class ReleaseDependentsTest < ActionDispatch::IntegrationTest
     get "/api/v1/releases/#{dependency.uuid}/#{REGISTRY}/1.0.0/dependents"
     assert_response :success
     assert_equal [test_receipt], response.parsed_body.fetch("rows").sole.fetch("publisher_regression_tests")
+    assert_equal "publisher_test_observed", response.parsed_body.fetch("executed_tests")
+    get "/releases/#{dependency.uuid}/#{REGISTRY}/1.0.0/dependents"
+    assert_response :success
+    assert_select "p", /Publisher test · Verified/
+    assert_includes response.body, "d" * 64
+    assert_not_includes response.body, "e" * 64
+    unverified = test_receipt.merge("publisher_execution" => { "status" => "unverified", "reason" => "test_output_checksum_missing" }, "phases" => {})
+    depender.update!(catalog_metadata: depender.catalog_metadata.merge("runtime_observations" => [unverified]))
+    get "/api/v1/releases/#{dependency.uuid}/#{REGISTRY}/1.0.0/dependents"
+    assert_equal "unmeasured", response.parsed_body.fetch("executed_tests")
+    get "/releases/#{dependency.uuid}/#{REGISTRY}/1.0.0/dependents"
+    assert_select "p", /Publisher test · Unverified.*Test output checksum missing/m
   end
 
   test "release HTML distinguishes pending, passed and failed build phases" do

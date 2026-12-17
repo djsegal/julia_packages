@@ -7,10 +7,32 @@
   <% unless local_assigns[:hide_heading] %>
     <div class="space-y-3 p-4 sm:p-6">
       <% heading = local_assigns.fetch(:heading, :h2) %>
-      <%= content_tag heading, class: "break-words text-2xl font-semibold leading-7 tracking-tight text-gray-900 dark:text-gray-100" do %>
-        <%= package_header %> Packages
-      <% end %>
-      <% if package_query.present? %>
+      <div class="@container" x-data="{ filtersOpen: false }">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <%= content_tag heading, class: "break-words text-2xl font-semibold leading-7 tracking-tight text-gray-900 dark:text-gray-100" do %>
+            <%= @name_matches ? "Packages" : local_assigns[:list_title] || "#{package_header} Packages".strip %>
+          <% end %>
+          <% if local_assigns[:cur_path] %>
+            <div class="flex max-w-full items-center gap-2">
+              <%= render "layouts/index_tabs", cur_path: cur_path, cur_id: cur_id %>
+              <button type="button" style="display: none" x-show="true" x-on:click="filtersOpen = !filtersOpen"
+                      aria-controls="package-filters" x-bind:aria-expanded="filtersOpen"
+                      class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border border-panel-boundary px-3 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>
+                </svg>
+                Filters
+              </button>
+            </div>
+          <% end %>
+        </div>
+        <% if local_assigns[:cur_path] %>
+          <%= render "layouts/index_filters", cur_path: cur_path, cur_id: cur_id %>
+        <% end %>
+      </div>
+      <% if @name_matches %>
+        <p data-result-count role="status" class="text-sm text-gray-600 dark:text-gray-300"><%= pluralize(number_with_delimiter(@name_matches[:total]), "package") %> · <%= pluralize(number_with_delimiter(@name_matches[:exact]), "exact name") %> · <%= pluralize(number_with_delimiter(@name_matches[:broader]), "broader match") %></p>
+      <% elsif package_query.present? %>
         <p class="break-words text-sm text-gray-600 dark:text-gray-400"><%= package_query %></p>
       <% end %>
       <% if @spelling_suggestion %>

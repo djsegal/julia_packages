@@ -7,8 +7,11 @@
                 class: "text-indigo-700 dark:text-indigo-300 underline" %>
   </nav>
   <h1 class="text-3xl font-semibold text-gray-900 dark:text-gray-100"><%= @package.name %> <%= @version %> dependents</h1>
-  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= @registration.dig("registry", "name") %> registry · Git tree
+  <p class="mt-2 text-sm text-gray-700 dark:text-gray-300"><%= @registration.dig("registry", "name") %> registry · <%= @commit_root ? "Registry commit" : "Git tree" %>
     <code class="break-all"><%= @tree %></code>
+    <% if @commit_root %>
+      · Root tree <code class="break-all"><%= @commit_root %></code>
+    <% end %>
   </p>
   <p class="mt-3 text-gray-700 dark:text-gray-300">One non-yanked release per package in this registry. The selected version falls within its recorded dependency bounds.</p>
 
@@ -45,11 +48,22 @@
               <p class="mt-1 break-words text-sm text-gray-700 dark:text-gray-300"><%= claim[:kind].capitalize %> dependency ·
                 <%= claim[:name] %> <%= claim[:compatibility].flat_map { |bound| Array(bound[:value]) }.uniq.join(", ") %></p>
             <% end %>
+            <% Array(row[:publisher_regression_tests]).each do |check| %>
+              <% test = check.fetch("publisher_execution") %>
+              <p class="mt-2 break-words text-sm text-gray-700 dark:text-gray-300">
+                Publisher test · <%= test.fetch("status").humanize %>
+                <% if test["reason"].present? %> · <%= test["reason"].humanize %><% end %>
+                <% if check["julia"].present? %> · Julia <%= check["julia"] %><% end %>
+                <% if check["platform"].present? %> · <%= check["platform"] %><% end %>
+                <% if check["observed_at"].present? %> · <time><%= check["observed_at"] %></time><% end %>
+                <% if check["receipt_sha256"].present? %> · Receipt <code class="break-all"><%= check["receipt_sha256"] %></code><% end %>
+              </p>
+            <% end %>
             <% Array(row[:selected_assertions]).each do |check| %>
               <p class="mt-2 break-words text-sm text-gray-700 dark:text-gray-300">
                 Selected downstream assertion passed on Julia <%= check["julia"] %> · <%= check["platform"] %>.
                 <code><%= check.dig("test_source", "path") %>:<%= check.dig("test_source", "assertion_line") %></code>.
-                Full upstream suite unmeasured.
+                This assertion covers only the selected check.
               </p>
             <% end %>
             <% row[:static_uses].each_with_index do |use, index| %>

@@ -102,6 +102,18 @@ body:has(> .cs-index-shell) {
   @apply mt-1 flex items-center rounded-md px-2 py-2 font-medium transition-colors;
 }
 
+.subject-links li + li {
+  @apply mt-1;
+}
+
+.subject-links a.cs-sidebar-tab {
+  @apply my-0 min-h-11 items-baseline gap-3 py-3 font-normal;
+}
+
+.subject-links a.cs-sidebar-tab .tabular-nums {
+  @apply text-xs font-medium text-gray-500 dark:text-gray-400;
+}
+
 .sidebar-icon {
   @apply me-3 size-5 shrink-0 text-gray-400;
 }
@@ -371,6 +383,11 @@ details[open] > .catalog-disclosure::before {
 
 .catalog-panel {
   @apply rounded-xl bg-white p-4 ring-1 ring-inset ring-panel-boundary sm:p-6 dark:bg-gray-900;
+}
+
+header.catalog-panel > p.max-w-prose,
+[aria-labelledby="related-packages-heading"] li > a {
+  overflow-wrap: anywhere;
 }
 
 .catalog-panel.catalog-list-panel {

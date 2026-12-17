@@ -23,16 +23,15 @@ class ExploreController < ApplicationController
     @owner_name = group.fetch(:name)
     ids = group.fetch(:ids)
     @member_count = ids.size
-    @ecosystem = @signals.ecosystem(ids)
+    @ecosystem = @signals.ecosystem_page(@owner, ids)
     @members = Package.where(id: ids).select(:id, :name, :slug).order(:name, :id)
     load_packages(*@ecosystem[:rankings], @ecosystem[:clusters], @ecosystem[:activity])
   end
 
   def topic
-    @topic = @signals.topic(params[:slug])
+    @topic, @examples = @signals.topic_page(params[:slug])
     return head :not_found unless @topic
 
-    @examples = @signals.examples(@topic[:ids])
     load_packages(*@topic[:rankings], @topic[:rising])
   end
 
@@ -54,6 +53,6 @@ class ExploreController < ApplicationController
   end
 
   def load_packages(*lists)
-    @packages = Package.where(id: lists.flatten.pluck(:id)).select(:id, :name, :slug).index_by(&:id)
+    @packages = Package.where(id: lists.flatten.pluck(:id)).select(:id, :name, :slug, :uuid).index_by(&:id)
   end
 end

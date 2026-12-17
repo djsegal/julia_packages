@@ -13,7 +13,7 @@
      "Earlier registry environment observed for #{metadata['latest_version']}"
    elsif build
      [build["version"], "Julia #{build['julia']}", build["platform"]].compact.join(" · ")
-   elsif metadata["latest_version"]
+   elsif metadata["latest_version"] && !@package_census
      "Pending for #{metadata['latest_version']}"
    end %>
 <% release = forge["latestRelease"] %>
@@ -24,15 +24,6 @@
 <section aria-labelledby="install" class="catalog-panel catalog-list-panel overflow-hidden">
   <div class="p-4 sm:p-6">
     <h2 id="install" tabindex="-1" class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= stdlib ? "Use with Julia #{stdlib['julia_version']}" : package_action %></h2>
-    <% if (history = @package_feeds).present? %>
-      <nav aria-label="Package updates" class="mt-2 flex flex-wrap gap-4 text-sm text-indigo-700 dark:text-indigo-300">
-        <% if history["releases"].present? %>
-          <%= link_to "Release activity", changes_path(uuid: @package.uuid), class: "underline" %>
-          <%= link_to "Follow releases (Atom)", changes_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" %>
-        <% end %>
-        <%= link_to "Follow observations (Atom)", observations_path(format: :atom, uuid: @package.uuid), class: "underline", type: "application/atom+xml" if history["observations"].present? %>
-      </nav>
-    <% end %>
     <% if @package.julia_runtime? %>
       <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
         <%= link_to "Install Julia", Package::JULIA_INSTALL_URL, class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>.
@@ -53,11 +44,17 @@
     <% end %>
     <% @package.general_shortcut_commands.zip(["Copy REPL command", "Copy Julia command"]).each_with_index do |(command, label), index| %>
       <% command_id = "install-shortcut-#{index}" %>
+      <% if index.zero? %>
+        <p id="package-mode-help" class="mt-3 text-sm text-gray-700 dark:text-gray-300"><%= Package::PACKAGE_MODE.fetch("guidance") %></p>
+      <% end %>
       <div class="mt-2 flex flex-wrap items-center gap-x-3">
         <pre class="whitespace-pre-wrap wrap-anywhere rounded-lg bg-gray-50 dark:bg-gray-800 ring-1 ring-inset ring-gray-200 dark:ring-gray-700 px-3 py-2 text-sm text-gray-800 dark:text-gray-200"><code id="<%= command_id %>"><%= command %></code></pre>
         <button type="button" class="min-h-11 rounded-md border border-panel-boundary px-3 text-sm font-medium text-indigo-700 dark:text-indigo-300"
           hidden data-copy-command="<%= command_id %>"><%= label %></button>
       </div>
+    <% end %>
+    <% if !stdlib && !@package.julia_runtime? && registries.any? && @package.install_registrations.empty? %>
+      <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">The listed registries have no available release for this UUID.</p>
     <% end %>
     <% if install_command %>
       <% if stdlib %>
@@ -78,6 +75,24 @@ using <%= @package.name %><% end %></code></pre>
           <% end %>
         </p>
       <% end %>
+    <% elsif (issue = @package.source_entry_issue) %>
+      <p id="source-entry-issue" class="mt-2 wrap-anywhere text-sm text-gray-700 dark:text-gray-300">
+        At <%= link_to "commit #{issue.fetch('revision').first(10)}", issue.fetch("source"), class: "text-indigo-700 dark:text-indigo-300 underline" %>,
+        Julia expects <code><%= issue.fetch("entry") %></code>.
+        <% case issue.fetch("reason")
+           when "empty" %>
+          That file is empty.
+        <% when "case_mismatch" %>
+          The filename uses different capitalization.
+        <% when "module_declaration_mismatch" %>
+          That file does not declare module <code><%= @package.name %></code>.
+        <% when "unavailable_pinned_source" %>
+          The pinned source was unavailable (HTTP 404).
+        <% else %>
+          That file is missing.
+        <% end %>
+        Check the current repository before installing.
+      </p>
     <% elsif @package.unresolved_source? %>
       <div id="source-claims">
         <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Observed UUID <code class="break-all"><%= @package.uuid %></code>. Multiple source locations claim this identity. Install instructions are pending source verification.</p>
@@ -117,6 +132,18 @@ using <%= @package.name %><% end %></code></pre>
             <% end %>
           <% end %>
         </details>
+      </div>
+    <% elsif !@package.reviewed_release_blocks_install? && !@package.julia_runtime? && @package.uuid.present? &&
+             (registry = @package.install_registrations.first&.dig("registry")) && registry["url"].blank? %>
+      <div id="registry-setup" class="mt-3 text-sm text-gray-700 dark:text-gray-300">
+        <p>Ask the maintainer of <strong class="break-all"><%= registry["name"] %></strong> for setup instructions.
+          The catalog has no setup URL for this registry.</p>
+        <% if registry["uuid"].present? %>
+          <p class="mt-2">Registry UUID <code class="break-all"><%= registry["uuid"] %></code></p>
+        <% end %>
+        <p class="mt-2">Package UUID <code id="install-package-uuid" class="break-all"><%= @package.uuid %></code></p>
+        <button type="button" class="mt-2 min-h-11 rounded-md border border-panel-boundary px-3 text-sm font-medium text-indigo-700 dark:text-indigo-300 hover:underline"
+          hidden data-copy-command="install-package-uuid">Copy package UUID</button>
       </div>
     <% end %>
     <% if metadata.dig("source_authority", "status") == "reviewed_primary_origin" %>
@@ -217,6 +244,14 @@ using <%= @package.name %><% end %></code></pre>
         Publisher name <%= link_to publisher["name"], publisher.dig("project", "source"), class: "underline" %>
       </p>
     <% end %>
+    <% @package.release_version_notes.each do |note| %>
+      <% next unless note["version"] == latest %>
+      <p class="mt-3 text-sm text-gray-700 dark:text-gray-300">
+        <%= release_version_message(note) %>
+        <%= link_to "Check the archived project", package_release_path(uuid: @package.uuid, registry: note.fetch("registry"),
+                    version: latest, tree: note.fetch("tree"), anchor: "release-project-version"), class: "underline" %>
+      </p>
+    <% end %>
     <% if (archive = @package.selected_release_identity_conflict) %>
       <p class="mt-3 text-sm text-gray-700 dark:text-gray-300">
         The archive for release <%= archive.fetch("version") %> declares a different package UUID.
@@ -247,7 +282,14 @@ using <%= @package.name %><% end %></code></pre>
           with UUID <code class="break-all"><%= project.fetch("uuid") %></code>.
           Its <%= link_to "publisher README", conflict.dig("publisher_readme", "source"), class: "underline" %> describes that checkout.</p>
         <% if conflict["readme_disposition"] == "checked_release" %>
-          <p class="mt-1">The README on this page comes from checked release <%= metadata.dig("readme", "version") %> for <%= @package.name %>.</p>
+          <p class="mt-1">
+            <% if metadata.dig("readme", "source_scope") == "pinned_forge_file" %>
+              <%= link_to "View the verified README", metadata.dig("readme", "source"), class: "underline" %>
+              for <%= @package.name %> <%= metadata.dig("readme", "version") %>.
+            <% else %>
+              The README was verified against the release archive for <%= @package.name %> <%= metadata.dig("readme", "version") %>.
+            <% end %>
+          </p>
         <% else %>
           <p class="mt-1"><%= latest ? "A checked README for release #{latest} is unavailable." : "This package has no selected release." %></p>
         <% end %>
@@ -447,15 +489,16 @@ using <%= @package.name %><% end %></code></pre>
       "License evidence" => render("catalog/license_evidence", license: @package.license_evidence),
       "Forks" => forge["forkCount"],
       "Build check" => runtime_summary,
+      "Build census" => (render("packages/census", outcome: @package_census) if @package_census),
       "Build source tree" => build && (build["source_tree"] ? tag.code(build["source_tree"], class: "break-all") : "Unrecorded"),
       "Build source scope" => ({"version_only" => "Version-level observation", "tree_conflict" => "Different registry tree",
                                "exact_tree_matched" => "Selected registry tree"}[build_scope] if build),
       "Build observed at" => build&.fetch("observed_at", nil),
-      "Local build" => (@package.build_status(build_for_tree) unless build_scope == "tree_conflict"),
-      "Install check" => (@package.build_phase_status(build_for_tree, "install") unless build_scope == "tree_conflict"),
-      "Precompile check" => (@package.build_phase_status(build_for_tree, "precompile") unless build_scope == "tree_conflict"),
-      "Load check" => (@package.build_phase_status(build_for_tree, "load") unless build_scope == "tree_conflict"),
-      "Test check" => (@package.build_phase_status(build_for_tree, "test") unless build_scope == "tree_conflict"),
+      "Local build" => (@package.build_status(build_for_tree) if build_for_tree),
+      "Install check" => (@package.build_phase_status(build_for_tree, "install") if build_for_tree),
+      "Precompile check" => (@package.build_phase_status(build_for_tree, "precompile") if build_for_tree),
+      "Load check" => (@package.build_phase_status(build_for_tree, "load") if build_for_tree),
+      "Test check" => (@package.build_phase_status(build_for_tree, "test") if build_for_tree),
       "Load time" => build_for_tree&.fetch("load_seconds", nil) && "#{number_with_precision(build["load_seconds"], precision: 3)} s",
       "Build cache" => build&.fetch("cache_mode", nil)&.tr("_", " "),
       "Failure class" => build && build["failure_class"],
@@ -559,9 +602,8 @@ using <%= @package.name %><% end %></code></pre>
         <li><%= topic %><%= " (low confidence)" if low_confidence %></li>
       <% end %>
     </ul>
-    <% topics_with_sources = evidence.flat_map { |label| Array.wrap(label.catalog_evidence) }.uniq.select do |claim|
-         claim["method"].in?(%w[reviewed_release_purpose exact_current_unregistered_readme_review]) &&
-           claim["source"].to_s.start_with?("https://", "urn:git:tree:")
+    <% topics_with_sources = evidence.flat_map { |label| Array.wrap(label.catalog_evidence) }.uniq.filter_map do |claim|
+         topic_source(@package, claim)
        end %>
     <% if topics_with_sources.any? %>
       <details class="mt-3 text-sm text-gray-700 dark:text-gray-300">
@@ -599,7 +641,7 @@ using <%= @package.name %><% end %></code></pre>
 <% end %>
 <% if registries.any? %>
   <section aria-labelledby="versions" class="catalog-panel space-y-4">
-    <h2 id="versions" class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= "Registry " if stdlib %>versions and compatibility</h2>
+    <h2 id="versions" class="text-lg font-semibold text-gray-900 dark:text-gray-100"><%= stdlib ? "Registry versions" : "Versions" %> and compatibility</h2>
     <% registries.each do |registration| %>
       <% versions = ordered_registry_versions(registration.fetch("versions", {}).keys) %>
       <% next if versions.empty? %>

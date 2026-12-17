@@ -1,0 +1,13 @@
+<% content_for :page_title, @title %>
+<%= render "layouts/show_navbar" %>
+<main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8" data-layout-grid>
+  <%= render "layouts/package_tools" %>
+  <section data-package-tool="<%= @section %>" data-fields="<%= @fields %>" aria-label="<%= @title %>">
+    <h1 class="text-2xl font-semibold"><%= @title %></h1>
+    <p role="status" class="mt-4 text-sm">Loading package data…</p>
+    <noscript>Enable JavaScript for local lists and interactive charts. <%= link_to "Browse packages", packages_path %></noscript>
+  </section>
+  <% if @section == "compare" %>
+    <%= link_to "Compare by name or Julia version", compare_path, class: "inline-flex min-h-11 items-center text-sm text-indigo-700 dark:text-indigo-300 underline" %>
+  <% end %>
+</main>

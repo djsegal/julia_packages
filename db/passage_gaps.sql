@@ -3,7 +3,11 @@ WITH owners AS MATERIALIZED (
   WHERE $1::uuid IS NULL OR package_uuid > $1::uuid
   ORDER BY package_uuid LIMIT $2::integer
 ), current_releases AS MATERIALIZED (
-  SELECT r.package_uuid, r.registry, r.tree, r.version
+  SELECT r.package_uuid, r.registry, r.tree, r.version,
+         (p.catalog_metadata->'release_identity_conflicts' @> jsonb_build_array(jsonb_build_object(
+            'registry',r.registry,'version',r.version,'tree',r.tree))) IS TRUE
+         OR (p.catalog_metadata #> '{readme_source_conflict,release_project_conflict}' @> jsonb_build_object(
+            'registry',r.registry,'release',r.version,'tree',r.tree)) IS TRUE AS disputed
   FROM owners o JOIN current_evidence_releases r USING (package_uuid)
   JOIN packages p ON p.id=r.package_id
   WHERE p.uuid IS NOT NULL AND NOT p.fixture_excluded AND p.canonical_package_id IS NULL
@@ -17,6 +21,7 @@ WITH owners AS MATERIALIZED (
       AND e.locator->>'registry'=r.registry AND e.locator->>'version'=r.version
     LIMIT 1
   ) present
+  WHERE NOT r.disputed
 )
 SELECT json_build_object(
   'through', (SELECT package_uuid::text FROM owners ORDER BY package_uuid DESC LIMIT 1),

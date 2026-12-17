@@ -2,6 +2,38 @@ require "test_helper"
 require "open3"
 
 class RetrievalQualityTest < ActiveSupport::TestCase
+  test "phrase winners respect exact registry conflicts, version, path, scope and ties" do
+    package = packages(:one)
+    first, second = SecureRandom.uuid, SecureRandom.uuid
+    tree = "a" * 40
+    registrations = [first, second].map do |registry|
+      { "registry" => { "uuid" => registry }, "versions" => { "1.0" => { "git-tree-sha1" => tree } } }
+    end
+    conflict = { "registry" => first, "version" => "1.0", "tree" => tree }
+    package.update!(catalog_metadata: { "latest_version" => "1.0", "registrations" => registrations,
+                                        "release_identity_conflicts" => [conflict] })
+    locator = { "registry" => second, "version" => "1.0", "path" => "docs/topic.md" }
+    query = "elliptic filters"
+    variants = { "conflict" => { "registry" => first }, "past" => { "version" => "0.9" },
+                 "path" => { "path" => "src/topic.jl" }, "task" => { "review_scope" => "task" },
+                 "tie-b" => {}, "tie-a" => {} }
+    variants.each do |id, overrides|
+      EvidencePassage.create!(id: id, package_uuid: package.uuid, tree: tree, kind: "paragraph",
+                              excerpt: overrides.empty? ? query : "#{query} and #{query}",
+                              locator: locator.merge(overrides))
+    end
+    candidates = ->(scope) { EvidencePassage.release_phrase_candidates(query, scope).limit(3).pluck(:package_uuid, :id) }
+    assert_equal [[package.uuid, "tie-a"]], candidates.call(Package.all)
+    evidence = ->(scope, uuid) { PackageTaskRanking.documentation(scope, [uuid], %w[ellipt filter]) }
+    assert_equal({ package.uuid => "tie-a" }, evidence.call(Package.all, package.uuid))
+    assert_empty evidence.call(Package.where.not(id: package.id), package.uuid)
+    assert_empty evidence.call(Package.all, SecureRandom.uuid)
+    assert_empty candidates.call(Package.where.not(id: package.id))
+    package.update!(catalog_metadata: package.catalog_metadata.except("release_identity_conflicts"))
+    assert_equal [[package.uuid, "conflict"]], candidates.call(Package.all)
+    assert_equal({ package.uuid => "conflict" }, evidence.call(Package.all, package.uuid))
+  end
+
   test "relevance ranks identity, name, description, and reviewed subject" do
     names = %w[Zebra ZebraTools PlainTools ReviewedTools LegacyTools]
     rows = names.map do |name|
@@ -24,11 +56,125 @@ class RetrievalQualityTest < ActiveSupport::TestCase
     assert_equal reviewed, PackageDiscovery.search(scope.where(id: reviewed.id), "Zebra").first
   end
 
+  test "bounded discovery preserves English stems and falls back for a sparse scope" do
+    category = Category.create!(name: "Zebra models")
+    rows = %w[Stems Direct Also Other Tail].zip(["Zebra model", "Zebra models", "Zebra models", "Zebra models", nil]).map do |name, text|
+      package = Package.create!(name: name, description: text, user_id: users(:one).id, registered: true,
+                                uuid: SecureRandom.uuid, stars: name == "Stems" ? 100 : 0)
+      package.labels.create!(category: category, catalog_evidence: [{}])
+      package
+    end
+    query = "zebra models"
+    scope = Package.where(id: rows.map(&:id))
+    assert_not_includes Package.shallow_search(query).pluck(:id), rows.first.id
+    full = PackageDiscovery.search(scope, query).to_a
+    assert_equal rows.first.id, full.first.id
+    assert_equal rows.last.id, full.last.id
+    [scope, scope.where(id: [rows.first.id, rows.last.id]), scope.where.not(id: rows.first.id)].each do |visible|
+      [1, 2, 3, 5].each do |limit|
+        expected = PackageDiscovery.search(visible, query).limit(limit)
+        actual = PackageDiscovery.search(visible, query, result_limit: limit).limit(limit)
+        assert_equal expected.map { |r| [r.id, r.search_reason] }, actual.map { |r| [r.id, r.search_reason] }
+      end
+    end
+  end
+
+  test "task ranking uses reviewed capabilities and excludes the named alternative" do
+    category = Category.find_or_create_by!(name: "Logging and observability")
+    packages = %w[WorkConsole BatchMeter AnalysisResult].map do |name|
+      Package.create!(name: name, user_id: users(:one).id, uuid: SecureRandom.uuid, registered: true)
+    end
+    anchor, candidate, incidental = packages
+    [anchor, candidate].each do |package|
+      package.labels.create!(category: category, catalog_evidence: [{
+        "subcategory" => category.name, "rationale" => "Displays progress bars for batch jobs."
+      }])
+    end
+    incidental.update!(description: "Analytical results of batch processing")
+    scope = Package.where(id: packages.map(&:id))
+    query = "alternative to WorkConsole for a progress bar during batch processing"
+    results = PackageTaskRanking.search(scope, query).to_a
+
+    assert_equal candidate.id, results.first.id
+    assert_not_includes results.map(&:id), anchor.id
+  end
+
+  test "cached prose retains evidence, order, and pagination" do
+    first = packages(:one)
+    second = packages(:two)
+    scope = Package.where(id: [first.id, second.id])
+    results = PackageSearch.cached_prose(scope, "a prose query") do
+      scope.in_order_of(:id, [second.id, first.id])
+        .select("packages.*", "'Pinned release evidence' AS search_reason", "'test-passage' AS search_passage_id")
+    end
+
+    assert_equal [second.id, first.id], results.map(&:id)
+    assert_equal "Pinned release evidence", results.first.search_reason
+    assert_equal "test-passage", results.limit(1).offset(1).first.search_passage_id
+  end
+
+  test "cached prose puts the two leading lexical matches, then exact phrase owners, first" do
+    lexical = 3.times.map { |index| Package.create!(name: "Lexical#{index}", user_id: users(:one).id, uuid: SecureRandom.uuid) }
+    phrase = Package.create!(name: "PhraseOwner", user_id: users(:one).id, uuid: SecureRandom.uuid)
+    scope = Package.where(id: [*lexical, phrase].map(&:id))
+    results = PackageSearch.cached_prose(scope, "another prose query") do |preference|
+      preference[:phrases] = { phrase.uuid => "outside", lexical.first.uuid => "inside" }
+      scope.in_order_of(:id, lexical.map(&:id)).select("packages.*", "'Package text match' AS search_reason")
+    end
+
+    assert_equal [lexical[0], lexical[1], phrase, lexical[2]].map(&:id), results.map(&:id)
+    assert_equal "outside", results.third.search_passage_id
+    assert_equal "Pinned release evidence", results.third.search_reason
+  end
+
+  test "a bounded search includes an out-of-window phrase and respects the filtered scope" do
+    items = 6.times.map { |i| Package.create!(name: "Owner#{i}", user_id: users(:one).id, uuid: SecureRandom.uuid) }
+    scope = Package.where(id: items.first(5).map(&:id))
+    rows = PackageSearch.cached_prose(scope, "short phrase", result_limit: 4) do |preference|
+      preference[:phrases] = {items.last.uuid => "excluded", items[4].uuid => "included"}
+      scope.in_order_of(:id, items.map(&:id))
+    end
+    assert_equal [0, 1, 4, 2].map { |i| items[i].id }, rows.map(&:id)
+    assert_equal "included", rows.third.search_passage_id
+  end
+
+  test "short capability queries can find packages without literal phrase matches" do
+    relevant = Package.create!(name: "PredictionTools", description: "Gaussian processes for regression",
+                               user_id: users(:one).id, registered: true, uuid: SecureRandom.uuid)
+    scope = Package.where(id: relevant.id)
+    assert_equal [relevant.id], PackageTaskRanking.search(scope, "predictive uncertainty").map(&:id)
+  end
+
   test "a registered adjacent spelling stays eligible even with weak trigrams" do
     package = Package.create!(name: "Sundials", user_id: users(:one).id, uuid: SecureRandom.uuid, registered: true)
     result = PackageSearch.call(Package.where(id: package.id), "Sundails", shallow: false, sorted: false).first
     assert_equal package, result
     assert_equal "Similar name", result.search_reason
+  end
+
+  test "a declaration mentioning a macro or mutating function does not define it" do
+    registry = "23338594-aafe-5451-b93e-139f81909106"
+    tree = "a" * 40
+    metadata = { "latest_version" => "2.0", "registrations" => [{
+      "registry" => { "uuid" => registry }, "versions" => { "2.0" => { "git-tree-sha1" => tree } }
+    }] }
+    owner, author, consumer = %w[Definition Manual Client].map do |name|
+      Package.create!(name: name, user_id: users(:one).id, uuid: SecureRandom.uuid, registered: true, catalog_metadata: metadata)
+    end
+    scope = Package.where(id: [owner, author, consumer])
+    %w[@stamp stamp!].each do |binding|
+      base = { tree: tree, locator: { "registry" => registry, "version" => "2.0", "path" => "src/main.jl" } }
+      EvidencePassage.create!(**base, id: "owner-#{binding}", package_uuid: owner.uuid, symbol: binding,
+        kind: "declaration", excerpt: "#{binding}(x)")
+      EvidencePassage.create!(**base, id: "example-#{binding}", package_uuid: author.uuid, symbol: binding,
+        kind: "example", excerpt: "#{binding}(y)")
+      EvidencePassage.create!(**base, id: "client-#{binding}", package_uuid: consumer.uuid, symbol: "demo",
+        kind: "declaration", excerpt: "demo(x) = #{binding}(#{binding}(x))")
+      results = EvidencePassage.search(binding, packages: scope, distinct_packages: true)
+      assert_equal [owner.uuid, author.uuid, consumer.uuid], results.pluck(:package_uuid)
+      assert_equal [author.uuid, consumer.uuid], EvidencePassage.search(binding,
+        packages: scope.where.not(id: owner.id), distinct_packages: true).pluck(:package_uuid)
+    end
   end
 
   test "a pasted qualified call can identify its package owner" do
@@ -186,5 +332,50 @@ class RetrievalQualityTest < ActiveSupport::TestCase
     refute TaskComparison.evidence(package, guide).key?("explanation")
   ensure
     Rails.cache = previous_cache
+  end
+  test "a specialist can add a missing capability without dropping distinct coverage or changing the first pair" do
+    rows = [
+      [1, "one", 1.0, %w[network]],
+      [2, "two", 0.9, %w[network]],
+      [3, "three", 0.8, %w[network]],
+      [4, "four", 0.7, %w[network]],
+      [5, "five", 0.6, %w[cluster]],
+      [6, "six", 0.59, %w[network segment]]
+    ]
+    ranked = PackageTaskRanking.diversify_matches(rows, %w[network cluster segment])
+    assert_equal [1, 2, 3, 5, 6, 4], ranked.map(&:first)
+    assert_equal (1..6).to_a, rows.map(&:first)
+  end
+
+  test "one incidental term or an unrelated result cannot displace a useful match" do
+    rows = 5.times.map { |i| [i, i.to_s, 1.0, %w[network]] }
+    rows << [5, "other", 0.99, %w[segment]]
+    rows << [6, "weak", 0.01, %w[network segment]]
+    assert_equal rows, PackageTaskRanking.diversify_matches(rows, %w[network segment])
+  end
+
+  test "long tasks retrieve a specialist outside the popularity shortlist within the requested scope" do
+    names = %w[ArchiveDesk ArchiveHelper RemoteArchive]
+    specialist, incidental, excluded = names.map do |name|
+      Package.create!(name: name, user_id: users(:one).id, uuid: SecureRandom.uuid, registered: true)
+    end
+    specialist.update!(description: "Decode damaged archive headers")
+    incidental.update!(description: "Decode messages", stars: 50000)
+    excluded.update!(description: "Decode damaged archive headers", stars: 100000)
+    scope = Package.where(id: [specialist.id, incidental.id])
+    query = "decode damaged archive headers"
+    assert_equal [[specialist.id, specialist.uuid]], PackageTaskRanking.specific_tasks(scope, query)
+    results = PackageTaskRanking.search(scope, query).to_a
+    assert_includes results, specialist
+    assert_not_includes results, excluded
+    assert_equal results.uniq, results
+  end
+
+  test "repetition and a single incidental match cannot supply two distinct search terms" do
+    row = Package.create!(name: "TextCollector", description: "harvest harvest harvest",
+      user_id: users(:one).id, uuid: SecureRandom.uuid, registered: true)
+    scope = Package.where(id: row.id)
+    assert_empty PackageTaskRanking.specific_tasks(scope, "harvest harvest seasonal produce")
+    assert_nil PackageTaskRanking.specific_tasks(scope, "harvest harvest harvest harvest")
   end
 end

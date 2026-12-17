@@ -4,6 +4,14 @@ Owner: `juliapackages-owner` · Card: JULIAPACKAGES-V3 · Baseline: December 13,
 
 Keep the catalog current by advancing from the last successful source pins. Diff registry releases and origin claims, check publisher revisions for README or manual changes, and enqueue only affected work. Build new Tier 1 releases nightly on Anvil once the Linux receipt path is verified. Keep the laptop as the current publisher while the owner measures a week of the change-driven schedule. Daniel owns the hosting decision.
 
+## Release controls
+
+The installed December 16 catalog job can submit label requests even with `--local-only`. The candidate refresh uses saved judgments and leaves queued preview activation requests untouched. Verify the installed scheduler revision before assuming these protections apply. If the job reports a new submission, preserve the batch identifier and alert the scheduler owner privately. Do not replay the batch.
+
+Keep labels unchanged. Model labeling, pilots, mass reruns, activation and deployment each require fresh approval from Daniel. The proposed schedule and estimates below do not authorize any of those actions.
+
+For the shared database boundary, publication checks and rollback, see the [preview handoff](../README.md#sandia-preview).
+
 ## Installed jobs and failure checks
 
 The table describes the laptop's installed `org.juliapackages.sandia-*` launch agents. Most interval agents also run at load. A trigger can be deferred by an existing process, shared lock, provider backoff, or host sleep. A success timestamp should come from the job's usable output or a healthy no-change receipt. The alerts below are operating thresholds. Route missed thresholds to the JuliaPackages owner on JULIAPACKAGES-V3 with the failed stage, last accepted pin, and oldest queued item. The owner should check them at each daily review until an independent heartbeat monitor is available.

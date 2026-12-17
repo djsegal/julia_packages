@@ -1,12 +1,69 @@
 require "test_helper"
 
 class PackagesControllerTest < ActionDispatch::IntegrationTest
+  test "package topics are alphabetical regardless of label insertion order" do
+    package = packages(:one)
+    evidence = [{ "method" => "registry" }]
+    labels(:one).update!(catalog_evidence: evidence)
+    category = Category.create!(name: "Algorithms")
+    first = { "method" => "reviewed_release_purpose" }
+    package.labels.create!(category: category, catalog_evidence: [first, first])
+
+    get pkg_path(package)
+    assert_response :success
+    links = css_select("section[aria-labelledby=topics] > ul > li > a")
+    assert_equal [cat_path(category), cat_path(categories(:one))], links.map { |link| link["href"] }
+
+    get "/api/v1/packages/#{package.uuid}"
+    assert_response :success
+    assert_equal [first, *evidence], response.parsed_body.fetch("labels")
+  end
+
+  test "topic links require the exact current README blob, commit and line" do
+    package = packages(:one)
+    commit = "a" * 40
+    url = "#{package.repository_url}/blob/#{commit}/README.md"
+    readme = { "source" => url, "status" => "observed", "revision" => commit, "oid" => "b" * 40 }
+    package.update!(catalog_metadata: { "readme" => readme })
+    claim = { "method" => "astra_evidence_review", "source" => "#{url}#L12",
+              "subcategory" => "Examples and tutorials", "revision" => readme["oid"] }
+    labels(:one).update!(catalog_evidence: [
+      claim, claim, claim.merge("revision" => "c" * 40), claim.merge("source" => "#{url}#L0"),
+      claim.merge("source" => "#{url}#L12?next=1"), claim.merge("source" => "#{url.sub(commit, "d" * 40)}#L12")
+    ])
+    get pkg_path(package)
+    assert_response :success
+    assert_select "section[aria-labelledby=topics] details li", count: 1, text: /Examples and tutorials · line 12/
+    assert_select "section[aria-labelledby=topics] details a[href=?]", claim["source"], count: 1
+
+    conflict = { "status" => "different_publisher_uuid", "catalog_scope" => { "repository" => package.repository_url },
+                 "publisher_project" => { "name" => "Other", "uuid" => SecureRandom.uuid,
+                                          "source" => url.sub("README.md", "Project.toml") },
+                 "publisher_readme" => { "source" => url } }
+    package.update!(catalog_metadata: { "readme" => readme, "readme_source_conflict" => conflict })
+    get pkg_path(package)
+    assert_response :success
+    assert_select "section[aria-labelledby=topics] details", count: 0
+
+    release_url = url.sub(commit, "d" * 40)
+    release = readme.merge("source_scope" => "pinned_forge_file", "source" => release_url,
+                           "revision" => "d" * 40, "version" => "1.0.0")
+    package.update!(catalog_metadata: { "readme" => release,
+                                        "readme_source_conflict" => conflict.merge("readme_disposition" => "checked_release") })
+    get pkg_path(package)
+    assert_response :success
+    assert_select "details a[href=?]", release_url, text: "View the verified README"
+    assert_select "#readme", count: 0
+    assert_not_includes response.body, "The README on this page"
+  end
+
   test "desktop and mobile catalog navigation identify the current page" do
     destinations = {
       packages_path(search: "Example") => "All Packages",
       pkgs_path => "All Packages",
-      root_path => "Trending",
-      cat_path(categories(:one)) => "Mathematics",
+      root_path => "Rankings",
+      trending_path => "Rankings",
+      cat_path(categories(:one)) => "View all",
       users_path => "Publishers"
     }
 
@@ -16,6 +73,9 @@ class PackagesControllerTest < ActionDispatch::IntegrationTest
       assert_select "nav[aria-label='Browse catalog']", count: 2 do |menus|
         menus.each do |menu|
           assert_select menu, "a[aria-current='page']", count: 1, text: label
+          if path == cat_path(categories(:one))
+            assert_select menu, "a[aria-current='page'][aria-label='View all Mathematics packages'][href='#{path}']"
+          end
         end
       end
     end
@@ -167,6 +227,10 @@ class PackagesControllerTest < ActionDispatch::IntegrationTest
     unknown.update!(stars: nil, updated: nil)
     zero.update!(stars: 0, updated: Time.utc(2026, 1, 1))
     expected = [zero.id, unknown.id]
+    get packages_url, params: { sort: "stars" }
+    assert_response :success
+    assert_select "#packages_table a[href=?]", pkg_path(zero), text: /0 stars/
+    assert_select "#packages_table a[href=?] span.tabular-nums", pkg_path(unknown), count: 0
 
     [{}, { sort: "stars", order: "asc" }, { sort: "stars", order: "desc" },
      { sort: "updated", order: "asc" }, { sort: "updated", order: "desc" }].each do |params|

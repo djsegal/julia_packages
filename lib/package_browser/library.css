@@ -1,0 +1,54 @@
+.compare,dialog{background:var(--paper);border:1px solid var(--rule);border-radius:16px;box-shadow:var(--shadow)}
+.caption{font-size:12.5px;color:var(--muted)}
+.empty{text-align:center;padding:60px 20px;max-width:460px;margin:auto}
+.empty svg{color:var(--brand);height:33px;width:33px}
+.empty p{color:var(--muted);margin:8px 0 16px}
+.empty h2{font-size:21px;margin-top:12px}
+.compare{overflow:auto}
+.compare table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+.compare th,.compare td{border-bottom:1px solid var(--rule);padding:16px;vertical-align:top;overflow-wrap:anywhere}
+.compare th:first-child{width:145px;font-size:13px;color:var(--muted)}
+.compare .entry-title{font-size:17px;color:var(--brand)}
+.compare th .avatar{display:flex;margin-bottom:8px}
+#tools{margin-top:18px}
+dialog{max-width:min(465px,95vw);max-height:90dvh;padding:24px;color:var(--ink);margin:auto}
+dialog h2{font-size:22px}
+dialog section{margin-top:12px;padding-top:14px;border-top:1px solid var(--rule)}
+dialog p{margin:6px 0;font-size:14px;color:var(--muted)}
+dialog::backdrop{background:#15152873}
+.list-tools{border-top:1px solid var(--rule);display:grid;gap:14px;padding-top:20px}
+.list-tools .caption{margin-top:5px;font-size:13px}
+.list-tools .project{padding-top:12px;border-top:1px solid var(--rule)}
+#list-message,#list-note{font-size:14px;min-height:20px;color:var(--brand);margin:0}
+#list-input{padding:10px;width:100%;border:1px solid var(--rule);border-radius:8px;resize:vertical;font:13px/1.5 ui-monospace,monospace;color:var(--ink);background:var(--soft)}
+#transfer .actions,#compare-actions{margin-top:14px}
+.notice{margin:14px 0;padding:12px 16px;font-size:14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);overflow-wrap:anywhere}
+.notice summary{cursor:pointer;color:var(--brand);font-weight:550}
+.notice p{margin:8px 0;color:var(--muted)}
+.notice details>div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:480px}
+.notice code{min-width:0;font-size:13px}
+.notice .link{min-height:32px;flex-shrink:0;white-space:nowrap}
+@media(max-width:799px){
+  .compare{--count:1;overflow:visible}
+  .compare.columns-2{--count:2}
+  .compare.columns-3{--count:3}
+  .compare :is(table,thead,tbody){display:block}
+  .compare tr{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+  .compare th,.compare td{font-size:14px;border:0;padding:4px 10px 12px;line-height:1.45}
+  .compare th:first-child{width:auto;grid-column:1/-1;text-align:left;background:var(--soft);padding:7px 10px}
+  .compare thead :is(th,th:first-child){background:none}
+  .compare thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%)}
+  .compare thead th{padding:14px 10px 0}
+  .compare th .avatar{margin-bottom:4px}
+  .compare .entry-title{font-size:15px;line-height:1.25}
+  .compare .link{min-height:44px}
+  .compare td{padding-top:9px}
+  .compare :is(td,th):not(:last-child,:first-child),.compare td:first-of-type:not(:last-child){border-right:1px solid var(--rule)}
+  .compare tbody tr:last-child td{font-size:12px}
+  .compare.columns-3 :is(td,th,.entry-title){font-size:13px;padding-inline:6px}
+  .compare.columns-3 .entry-title{padding:0}
+}
+@media(min-height:660px) and (max-width:799px){
+  .compare thead{position:sticky;top:calc(var(--sticky) - 16px);background:var(--paper);border-radius:16px 16px 0 0;box-shadow:0 1px var(--rule);z-index:2}
+  .library .compare thead{top:0}
+}

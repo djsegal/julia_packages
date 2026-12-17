@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  get "publisher-photos/:login", to: "publisher_photos#show", as: :publisher_photo, format: false, constraints: { login: /[a-zA-Z0-9_-]{1,39}/ }
   get "ui", to: "ui#show", format: false if Rails.env.development? || ENV["JULIAPACKAGES_PREVIEW"] == "1"
 
   get "api/v1/catalog.jsonl.gz", to: "catalog#bulk", format: false
@@ -28,6 +29,11 @@ Rails.application.routes.draw do
   get "llms.txt", to: "catalog#llms"
   get "coverage", to: "catalog#coverage"
   get "compare", to: "catalog#compare"
+  get "saved", to: "package_tools#show", defaults: { section: "saved" }, as: :saved_packages
+  get "compare/selection", to: "package_tools#show", defaults: { section: "compare" }, as: :selected_packages
+  get "charts", to: "package_tools#show", defaults: { section: "charts" }, as: :package_charts
+  get "catalog/fields/:kind", to: "package_tools#fields", constraints: { kind: /charts|library/ },
+      defaults: { format: :json }, as: :package_fields
   get "changes", to: "catalog#changes"
   get "explore", to: "explore#index", as: :explore
   get "explore/ecosystems", to: "explore#ecosystems", as: :explore_ecosystems
@@ -41,6 +47,7 @@ Rails.application.routes.draw do
       constraints: { version: /[^\/]+/ }, format: false
   resources :evidence, only: [:index, :show], controller: "evidence"
   get "api/v1/coverage", to: "catalog#coverage", defaults: { format: :json }
+  get "api/v1/coverage/labels", to: "catalog#label_batches", defaults: { format: :json }, format: false
 
   get "p/:package_slug/correction", to: "suggestions#new", as: :package_correction
   get "p/xmlstructtools", to: "packages#xml_workspace"

@@ -72,7 +72,7 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
                    packages_by_host: { registered: { "github.com" => 2 }, unregistered: { "unknown" => 1 } },
                    registry_refresh: { active_generation: generation },
                    registry_reconciliation: { cataloged_uuids: 2, eligible_uuids: 3, missing_registration_claims: 1 },
-                   build: { census: { eligible: 5, verified: 1, failed: 1, pending: 3 } },
+                   build: { census: { registry_generation: generation, eligible: 5, verified: 1, failed: 1, pending: 3 } },
                    evidence_coverage: { uuids_awaiting_first_reviewed_purpose: 1 },
                    label_review: { with_reviewed_purpose: 1, without_public_description: 1, pending_taxonomy: 0,
                                    pending_source_resolution: 1,
@@ -80,8 +80,15 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
                    label_review_sample: { sampled_uuids: 400, precision: 0.8399, recall: 0.9039 },
                    linked_project_checks: { "bitbucket.org" => { name: "Bitbucket", linked_repositories: 2,
                      observations: { verified: 1, pending: 1 }, catalog_outcomes: { cataloged_with_different_source: 1 } } },
-                   mirror: { unregistered_latest_by_host: { "github.com" => {
-                     current_by_history_scope: { depth_one_blob_limit_1m: 2, whole_history: 1 }
+                   mirror: { origin_reconciliation: {
+                     registry_generation: generation, label_only_policy_available: true,
+                     unregistered_label_only: { counts: { eligible: 12, verified_whole_history: 3,
+                       approved_depth_one: 4, completed: 7, pending: 3, terminal_hold: 2 },
+                       by_host: { "example.org" => { eligible: 12, verified_whole_history: 3,
+                         approved_depth_one: 4, completed: 7, pending: 3, terminal_hold: 2 } } }
+                   }, unregistered_latest_by_host: { "github.com" => {
+                     latest: { tree_verified: 1, commit_verified_tree_unrecorded: 1, awaiting_matching_mirror_receipt: 2 },
+                     trees: { "example" => { tree: "f" * 40 } }, current_by_history_scope: { depth_one_blob_limit_1m: 2, whole_history: 1 }
                    } } } }
       File.write(File.join(root, "snapshots", revision, "coverage.json"), coverage.to_json)
       File.write(File.join(root, "snapshots", revision, "manifest-compact.json"),
@@ -106,10 +113,24 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       assert response.parsed_body.dig("build", "live_census", "published_at").present?
       assert_nil response.parsed_body.dig("build", "live_census", "attempted")
       assert_nil response.parsed_body["passage_corpus"]
+      complete = response.parsed_body
+      host = complete.dig("mirror", "unregistered_latest_by_host", "github.com")
+      assert_equal "f" * 40, host.delete("trees").dig("example", "tree")
+      get "/api/v1/coverage", params: { summary: "compact" }
+      assert_equal complete, response.parsed_body
       assert_equal prior_revision, response.parsed_body.dig("historical_passage_corpus", "catalog_revision")
 
       get "/coverage"
       assert_response :success
+      assert_select "#unregistered-source-trees strong", text: "1 of 4"
+      assert_select "#unregistered-source-trees", text: /3 still need verification/
+      assert_select "#mirror-origins", text: "Repository mirror coverage"
+      assert_select 'section[aria-labelledby="mirror-origins"]' do
+        assert_select "tbody tr", count: 2 do |rows|
+          assert_equal ["Unregistered · label only", "example.org"], rows.map { |r| r.at_css("th").text.strip }
+          rows.each { |r| assert_equal %w[12 3 4 7 3 2], r.css("td").map { |c| c.text.strip } }
+        end
+      end
       assert_select "dt", text: "Verified build census roots", count: 1 do |rows|
         assert_equal "2", rows.first.next_element.text.strip
       end
@@ -132,26 +153,55 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       assert_select "dt", text: "Unregistered packages with a current shallow snapshot", count: 1 do |rows|
         assert_equal "2", rows.first.next_element.text.strip
       end
-      assert_select "p", text: /Tuning review of 400 packages measured\s+84\.0% label precision and\s+90\.4% recall/,
-                            count: 1
-      coverage[:label_review_sample] = { evaluation: "fresh_test", sampled_uuids: 200, precision: 0.544, recall: 0.893 }
-      File.write(File.join(root, "snapshots", revision, "coverage.json"), coverage.to_json)
+      assert_select "p", text: /label export check.*sampled 200 packages.*58\.0%.*88\.0%/m
+      assert_select "p", text: /Tuning review of 400/i, count: 0
+      with_label_batches(File.join(root, "absent.json")) do
+        get "/coverage"
+        assert_select "p", text: /Historical tuning review of 400 packages measured\s+84\.0% label precision and\s+90\.4% recall/
+        coverage[:label_review_sample] = { evaluation: "fresh_test", sampled_uuids: 200, precision: 0.544, recall: 0.893 }
+        File.write(File.join(root, "snapshots", revision, "coverage.json"), coverage.to_json)
+        get "/coverage"
+        assert_response :success
+        assert_select "p", text: /Historical test of 200 packages measured\s+54\.4% label precision and\s+89\.3% recall/
+      end
       get "/coverage"
-      assert_response :success
-      assert_select "p", text: /Fresh test of 200 packages measured\s+54\.4% label precision and\s+89\.3% recall/,
-                         count: 1
+      assert_select "p", text: /54\.4% label precision/, count: 0
+      assert_select "a[href='#label-batches']", text: "label export check"
+      assert_select "p", text: /These scores exclude labels added during release reviews/
+      assert_select "p", text: /Published packages can have additional labels from release reviews/
+
+      pause = File.join(root, "build-census", "laptop-pause.json")
+      observed = Time.current.to_i - 1
+      File.write(pause, { paused: true, observed_at: observed, free_bytes: 123456789 }.to_json)
+      get "/coverage"
+      assert_select "#census-storage-pause time[datetime=?]", Time.at(observed).utc.iso8601
+      get "/api/v1/coverage", params: { summary: "compact" }
+      assert_equal Time.at(observed).utc.iso8601, response.parsed_body.dig("build", "live_census", "storage_pause_observed_at")
+      refute_includes response.body, "123456789"
+      File.write(pause, { paused: false, observed_at: observed }.to_json)
+      get "/coverage"
+      assert_select "#census-storage-pause", count: 0
+      ["", "{", "null", { paused: true, observed_at: observed - 120 }.to_json,
+       { paused: true, observed_at: observed + 120 }.to_json].each do |raw|
+        File.write(pause, raw)
+        get "/api/v1/coverage"
+        assert_equal 2, response.parsed_body.dig("build", "live_census", "pending")
+        assert_nil response.parsed_body.dig("build", "live_census", "storage_pause_observed_at")
+      end
 
       tier_census = live_census.merge(
         failed: 0, pending: 1, policy_only: 2,
         observation_window: { start: "2026-11-13", end: "2026-12-12" },
         tiers: {
-          "1" => { eligible: 2, done: 2 },
+          "1" => { eligible: 2, done: 2, verified: 1 },
           "2" => { eligible: 2, done: 1, pending: 1 },
           "3" => { eligible: 1, done: 1, not_built_no_observed_use: 1 }
         },
         platforms: { "arm64 macOS laptop" => { verified: 2 }, "x86_64 linux anvil" => { exercised_by_dependent: 1 } },
         jll: { eligible: 1, exercised_by_dependent: 1 },
-        tier_1_completed_at: "2026-12-13T16:30:45+00:00"
+        tier_1_completed_at: "2026-12-13T16:30:45+00:00",
+        tier_outcomes: { "1" => { "verified" => 1, "coverage_gap: archive_origin_limit" => 1 } },
+        tier_generations: { "1" => { generation => 1, "e" * 64 => 1 }, "2" => { "unrecorded" => 1 } }
       )
       File.write(pointer, tier_census.to_json)
       get "/api/v1/coverage"
@@ -161,10 +211,17 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
 
       get "/coverage"
       assert_response :success
+      assert_select "p", text: /Build census counts are unavailable/, count: 0
+      assert_select "p", text: /Build census counts come from the catalog snapshot/, count: 0
       assert_select "dt", text: "Build census roots with policy outcomes only", count: 1
       assert_select 'section[aria-labelledby="census-tiers"]' do
         assert_select "dt", text: "Tier 1 · 100 or more requests", count: 1
         assert_select "p", text: /2 of 2 with an outcome ·\s+0 pending/, count: 1
+        assert_select "p", text: /1 verified ·\s+1 classified by reason/, count: 1
+        assert_select "p", text: "Outcomes: 1 coverage gap: archive origin limit · 1 verified", count: 1
+        assert_select "details p", text: "1 at cccccccc (active) · 1 at eeeeeeee", count: 1
+        assert_select "details p", text: "1 unrecorded", count: 1
+        assert_select "details summary", text: /excludes policy-only outcomes/, count: 2
         assert_select "p", text: /requests from 2026-11-13 through 2026-12-12/, count: 1
         assert_select "p", text: "1 skipped because no use was observed.", count: 1
         assert_select "p", text: "Tier 1 completed 2026-12-13 16:30 UTC.", count: 1
@@ -177,13 +234,50 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_nil response.parsed_body.dig("build", "live_census")
 
+      coverage.fetch(:build)[:live_census] = live_census
+      File.write(File.join(root, "snapshots", revision, "coverage.json"), coverage.to_json)
       File.write(pointer, live_census.merge(registry_generation: "d" * 64).to_json)
       get "/api/v1/coverage"
       assert_response :success
       assert_nil response.parsed_body.dig("build", "live_census")
+      get "/coverage"
+      assert_response :success
+      assert_select "p", text: /Build census counts come from the catalog snapshot for registry generation cccccccc/, count: 1
+      assert_select "h3", text: "Scheduled census progress", count: 0
+      assert_select "p", text: /Build census counts are unavailable/, count: 0
+
+      coverage.fetch(:build)[:census] = {}
+      File.write(File.join(root, "snapshots", revision, "coverage.json"), coverage.to_json)
+      get "/coverage"
+      assert_response :success
+      assert_select "p", text: "Build census counts are unavailable for registry generation cccccccc.", count: 1
+      assert_select "dt", text: "Eligible build census roots", count: 0
+      assert_select "h3", text: "Scheduled census progress", count: 0
     ensure
       ENV["JULIAPACKAGES_DATA"] = previous_root
     end
+  end
+
+  test "a registry without a setup URL identifies the registry and package without guessing an install command" do
+    package = packages(:one)
+    registry = { "uuid" => SecureRandom.uuid, "name" => "PrivateRegistry", "url" => nil }
+    entry = { "registry" => registry, "versions" => { "0.1.0" => { "git-tree-sha1" => "a" * 40 } } }
+    package.update!(registered: true, catalog_metadata: { "registrations" => [entry], "latest_version" => "0.1.0" })
+    get pkg_path(package)
+    assert_response :success
+    assert_select "#registry-setup strong", registry["name"]
+    assert_select "#registry-setup code", text: registry["uuid"]
+    assert_select "#install-package-uuid", package.uuid
+    assert_select "button[data-copy-command=install-package-uuid]", "Copy package UUID"
+    assert_select "#install-command", count: 0
+    get "/api/v1/packages/#{package.uuid}"
+    assert_nil response.parsed_body.fetch("install")
+
+    registry["url"] = "https://example.org/registry.git"
+    package.update!(catalog_metadata: { "registrations" => [entry], "latest_version" => "0.1.0" })
+    get pkg_path(package)
+    assert_select "#registry-setup", count: 0
+    assert_select "#install-command", /Pkg.Registry.add/
   end
 
   test "GenAstro declares the General prerequisite without certifying a version-only build" do
@@ -750,6 +844,22 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_nil response.parsed_body["pkg_apps"]
   end
 
+  test "comparison lists every equally ranked identity and honors a later UUID choice" do
+    owner = packages(:one).user
+    ids = 13.times.map do |i|
+      Package.create!(name: "SharedExample", user: owner, registered: false, uuid: SecureRandom.uuid,
+                      slug: "shared-example-#{i}").uuid
+    end
+    get "/api/v1/compare", params: { left: "SharedExample.jl" }
+    assert_response :success
+    assert_nil response.parsed_body.fetch("packages").first
+    assert_equal ids, response.parsed_body.dig("choices", "0").pluck("uuid")
+    get "/compare", params: { left: "SharedExample" }
+    assert_select "section[aria-label='Package identity choices'] li a", count: ids.size
+    get "/api/v1/compare", params: { left: ids.last }
+    assert_equal ids.last, response.parsed_body.dig("packages", 0, "uuid")
+  end
+
   test "ships Julia's identity ahead of a namesake and links the release manual" do
     package = packages(:one)
     source = "https://docs.julialang.org/en/v1.13/stdlib/Example/#Example.adjust!"
@@ -791,6 +901,27 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "Pkg.add"
   end
 
+  test "a registry commit retains its URL and identifies its root separately" do
+    package = packages(:one)
+    registry = "76d15e20-ac82-11ea-2d25-771ae7017780"
+    commit = "1ab4d49be27132e469f36cdbaecd2f7b7439db20"
+    root = "919f6035c5269aaedb97ded10a5b59fad73b14cf"
+    package.update!(registered: true, catalog_metadata: { "latest_version" => "0.1.1", "registrations" => [{
+      "registry" => { "uuid" => registry, "name" => "Example" },
+      "versions" => { "0.1.1" => { "git-tree-sha1" => commit } }
+    }] })
+    path = "/releases/#{package.uuid}/#{registry}/0.1.1"
+    get "/api/v1#{path}", params: { tree: commit }
+    assert_response :success
+    assert_equal [commit, root, nil], response.parsed_body.values_at("source_tree", "commit_root_tree", "archive")
+    get path, params: { tree: commit }
+    assert_response :success
+    assert_select "dt", text: "Registry commit"
+    assert_includes response.body, root
+    get "/api/v1#{path}", params: { tree: root }
+    assert_response :not_found
+  end
+
   test "serves an exact registry release and filters passages by its tree" do
     package = packages(:one)
     registry = "23338594-aafe-5451-b93e-139f81909106"
@@ -816,6 +947,7 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     get "/api/v1/releases/#{package.uuid}/#{registry}/0.5.5"
     assert_response :success
     assert_equal tree, response.parsed_body.fetch("source_tree")
+    assert_nil response.parsed_body["commit_root_tree"]
     assert_equal evidence, response.parsed_body.fetch("pkgeval")
     assert_equal [observation], response.parsed_body.fetch("source_observations")
     assert_equal [source, commit, "/evidence/#{tree}"],
@@ -904,6 +1036,8 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     get "/sitemap.xml"
     assert_response :success
     assert_includes response.body, "/p/example"
+    expected = Package.order(:id).map { |package| "<url><loc>#{CGI.escapeHTML("#{Rails.configuration.x.catalog_origin}#{pkg_path(package)}")}</loc></url>" }
+    assert_includes response.body, expected.join
     get "/llms.txt"
     assert_response :success
     origin = Rails.configuration.x.catalog_origin
@@ -954,6 +1088,26 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_equal({ "build" => package.catalog_build }, response.parsed_body.slice("build"))
     get pkg_path(package)
     assert_select "dt + dd", text: "0.5.5 · Alternate · Verified · Julia 1.13.5 · arm64 macOS laptop"
+    path = "/releases/#{package.uuid}/#{alternate}/0.5.5"
+    get path
+    assert_select "dt", text: "Previous registry generation", count: 0
+    [true, false].each do |scheduled|
+      selection = { "scheduled" => scheduled, "current_generation" => "d" * 64,
+                    "previous_generation" => scheduled ? "c" * 64 : nil }
+      row = exact.merge("execution_selection" => selection, "registry_generation" => "d" * 64)
+      package.update!(catalog_metadata: package.catalog_metadata.merge("runtime_observations" => [row]))
+      get path
+      assert_select "dt + dd", text: scheduled ? "Scheduled" : "Manual"
+      assert_select "dt + dd code", text: scheduled ? "c" * 64 : "None selected"
+    end
+    blocked = exact.merge("runtime_status" => "unsupported",
+      "source_closure_limit" => { "publisher_sources" => 85, "source_limit" => 64 })
+    package.update!(catalog_metadata: package.catalog_metadata.merge("runtime_observations" => [blocked]))
+    get path
+    assert_select "p", text: "This run required 85 package sources. The limit was 64, so testing did not start."
+    get "/api/v1#{path}"
+    assert_equal [blocked], response.parsed_body.fetch("runtime_observations")
+    package.update!(catalog_metadata: package.catalog_metadata.merge("runtime_observations" => [exact]))
     get "/api/v1/releases/#{package.uuid}/#{alternate}/0.5.5"
     assert_equal [exact], response.parsed_body.fetch("runtime_observations")
     get "/api/v1/releases/#{package.uuid}/#{general}/0.5.5"
@@ -970,6 +1124,42 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", "/releases/#{package.uuid}/#{alternate}/0.5.5?tree=#{tree}", text: "0.5.5 · Alternate"
     get "/api/v1/packages", params: { build: "current_loaded" }
     assert_equal [package.uuid], response.parsed_body.fetch("packages").pluck("uuid")
+  end
+
+  test "stored comparison survives removal of both versions from the active registry" do
+    previous = ENV["JULIAPACKAGES_DATA"]
+    Dir.mktmpdir do |root|
+      ENV["JULIAPACKAGES_DATA"] = root
+      package = packages(:one)
+      registry = "23338594-aafe-5451-b93e-139f81909106"
+      versions = { "1.0.0" => { "git-tree-sha1" => "a" * 40 }, "2.0.0" => { "git-tree-sha1" => "b" * 40 } }
+      row = { uuid: package.uuid, name: "Original", registrations: [{ registry: { uuid: registry, name: "General" }, versions: versions }] }
+      archive = Zlib.gzip(row.to_json)
+      pin = Digest::SHA256.hexdigest(archive)
+      directory = File.join(root, "snapshots", pin)
+      FileUtils.mkdir_p(directory)
+      File.binwrite(File.join(directory, "catalog.jsonl.gz"), archive)
+      File.write(File.join(directory, "manifest.json"), { snapshot: pin, schema_version: 2 }.to_json)
+      package.update!(catalog_metadata: { "latest_version" => "3.0.0", "registrations" => [] })
+      path = "/releases/#{package.uuid}/#{registry}/2.0.0"
+      query = { comparison_snapshot: pin, tree: "b" * 40, compare_version: "1.0.0", compare_tree: "a" * 40 }
+      get path, params: query
+      assert_response :ok
+      assert_select "h1", /Original/
+      assert_select "a", text: "Permalink to stored diff"
+      get "/api/v1#{path}", params: query
+      assert_response :ok
+      assert_equal [2, pin, package.uuid, registry], response.parsed_body.values_at("schema_version", "catalog_revision", "uuid", "registry")
+      assert_equal %w[1.0.0 2.0.0], response.parsed_body.fetch("releases").pluck("version")
+      get path, params: query.merge(compare_tree: "c" * 40)
+      assert_response :not_found
+      get path, params: query.except(:tree)
+      assert_response :bad_request
+      get path, params: query.merge(comparison_snapshot: "../invalid")
+      assert_response :bad_request
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = previous
   end
 
   test "compares exact release declarations and keeps execution evidence scoped" do
@@ -1117,6 +1307,50 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     ENV["JULIAPACKAGES_DATA"] = old_root
   end
 
+  test "feed requests reject damaged and missing files listed by a retained snapshot" do
+    old_root = ENV["JULIAPACKAGES_DATA"]
+    pin = "a" * 64
+    uuid = packages(:one).uuid
+    prefix = uuid.first(3)
+    Dir.mktmpdir do |root|
+      ENV["JULIAPACKAGES_DATA"] = root
+      dir = Pathname.new(root).join("snapshots", pin)
+      dir.join("package-feeds").mkpath
+      manifest = { snapshot: pin, observed_at: "2026-12-10T00:00:00Z",
+                   changes_sha256: Digest::SHA256.hexdigest("[]"), observations_sha256: Digest::SHA256.hexdigest("[]") }
+      dir.join("manifest-compact.json").write(manifest.merge(package_feed_shards: 1).to_json)
+      full = dir.join("manifest.json")
+      full.write(manifest.merge(package_feeds: { prefix => Digest::SHA256.hexdigest("{}") }).to_json)
+
+      [
+        ["changes.json", "[]", "/changes.json?snapshot=#{pin}"],
+        ["observations.json", "[]", "/observations.atom?snapshot=#{pin}"],
+        ["observations.json", "[]", "/api/v1/snapshots/#{pin}/observations.json"],
+        ["package-feeds/#{prefix}.json", "{}", "/changes.json?snapshot=#{pin}&uuid=#{uuid}"]
+      ].each do |name, bytes, url|
+        file = dir.join(name)
+        file.write(bytes + " ")
+        get url
+        assert_response :service_unavailable
+        file.unlink
+        get url
+        assert_response :service_unavailable
+        file.write(bytes)
+        get url
+        assert_response :success
+      end
+      full.unlink
+      get "/changes.json", params: { snapshot: pin, uuid: uuid }
+      assert_response :service_unavailable
+      full.write(manifest.merge(package_feeds: { "fff" => "0" * 64 }).to_json)
+      get "/changes.json", params: { snapshot: pin, uuid: uuid }
+      assert_response :success
+      assert_empty response.parsed_body.fetch("releases")
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = old_root
+  end
+
   test "retained global and package feeds keep their exact snapshot and archive outcomes" do
     active = "a" * 64
     historical = "b" * 64
@@ -1158,6 +1392,9 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       get "/observations", params: { snapshot: historical }
       assert_select "li", /Archive request returned HTTP 404/
       assert_select "li", /Release archive check/
+      assert_select "li", /Measured regression · Warm median rose/
+      assert_select "li code", text: regression["baseline_receipt_sha256"]
+      assert_select "li code", text: regression["receipt_sha256"]
       assert_select "li a[href=?]", "/releases/#{uuid}/#{registry}/1.0?tree=#{archive['tree']}", count: 4
       get "/observations.atom", params: { snapshot: historical, uuid: uuid, kind: "release" }
       assert_includes response.body, "Archive request returned HTTP 404"
@@ -1216,6 +1453,12 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       assert_response :ok
       schema, revision = response.parsed_body.values_at("schema_version", "catalog_revision")
       assert_equal [2, pin], [schema, revision]
+      File.write(File.join(snapshot, "coverage.json"), { catalog_revision: pin }.to_json)
+      ["/api/v1/coverage", "/api/v1/topics", "/api/v1/evidence?search=Example"].each do |endpoint|
+        get endpoint
+        assert_response :ok
+        assert_equal [schema, revision], response.parsed_body.values_at("schema_version", "catalog_revision")
+      end
       get "/api/v1/snapshots/#{pin}"
       assert_equal [schema, revision], response.parsed_body.values_at("schema_version", "snapshot")
       get "/api/v1/catalog.sha256"
@@ -1230,6 +1473,163 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       get "/llms.txt"
       assert_response :ok
       assert_includes response.body, "/api/v1/catalog.jsonl.gz"
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = old_root
+  end
+
+  test "only a staging process reports its actual database snapshot and ranking flag" do
+    old_root, old_stage, old_ranking = ENV.values_at("JULIAPACKAGES_DATA", "JULIAPACKAGES_STAGE_ID", "JULIAPACKAGES_TASK_RANKING")
+    Dir.mktmpdir do |root|
+      ENV["JULIAPACKAGES_DATA"] = root
+      ENV.delete("JULIAPACKAGES_STAGE_ID")
+      File.write(File.join(root, "catalog.sha256"), "#{'a' * 64}  catalog.jsonl.gz\n")
+      get "/api/v1/catalog.sha256"
+      assert_response :success
+      assert_nil response.headers["X-Preview-Stage"]
+      assert_nil response.headers["X-Preview-Database"]
+      Package.connection_pool.internal_metadata[CatalogImport::SNAPSHOT_KEY] = "b" * 64
+      ENV["JULIAPACKAGES_STAGE_ID"] = "run"
+      %w[0 1].each do |ranking|
+        ENV["JULIAPACKAGES_TASK_RANKING"] = ranking
+        get "/api/v1/catalog.sha256"
+        assert_response :success
+        assert_equal "#{'a' * 64}  catalog.jsonl.gz\n", response.body
+        assert_equal "run", response.headers["X-Preview-Stage"]
+        assert_equal "b" * 64, response.headers["X-Preview-Database"]
+        assert_equal ranking, response.headers["X-Preview-Task-Ranking"]
+        assert_includes response.headers["Cache-Control"], "no-store"
+      end
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = old_root
+    ENV["JULIAPACKAGES_STAGE_ID"] = old_stage
+    ENV["JULIAPACKAGES_TASK_RANKING"] = old_ranking
+  end
+
+  test "clean imports recover reviewed exclusions only for the installed snapshot" do
+    old_root = ENV["JULIAPACKAGES_DATA"]
+    Dir.mktmpdir do |root|
+      ENV["JULIAPACKAGES_DATA"] = root
+      uuid = "e98bf66b-9717-42b0-9fc5-e7945bd2d42f"
+      pin = "f" * 64
+      folder = Pathname.new(root).join("snapshots", pin)
+      folder.mkpath
+      receipt = Pathname.new(root).join("maintenance/catalog-refresh.json")
+      receipt.dirname.mkpath
+      receipt.write({ catalog_sha256: pin }.to_json)
+      registry = "86ba33be-7049-4085-81d3-e6c7c1095232"
+      row = { uuid: uuid, name: "day01", registry: { uuid: registry, name: "Test" },
+              versions: { "1.0" => { "git-tree-sha1" => "a" * 40 } } }
+      active = packages(:one).uuid
+      history = folder.join("fixture-history.json")
+      write_history = lambda do |bytes|
+        history.write(bytes)
+        folder.join("manifest-compact.json").write({ snapshot: pin, fixture_history_sha256: Digest::SHA256.hexdigest(bytes) }.to_json)
+      end
+      oddframes_test = "18a1604b-bf8b-4013-a677-65860b13cafc"
+      fixture = { uuid: oddframes_test, name: "test", disposition: "repository_test_infrastructure" }
+      tutorial = "e39a1088-0b52-11e9-0e07-0737281375f9"
+      vendored = "4ee78ca3-4e78-462f-a078-747ed543fa85"
+      retired = %w[
+        adfixtures adfixtures-114781d2 adfixtures-38d65565 adfixtures-41449461 adfixtures-87deffd3
+        adfixtures-88035cd3 adfixtures-a039981f adfixtures-a4d4e52d adfixtures-ec1ee8ad adfixtures-f886e973
+        allplugins appproject apptestpkg artifactselectordependency artifactselectorwithdependency
+        asyncfinalizerstests b bar-ab000000 basedirs_testbadassign basedirs_testjuliac
+        basedirs_testpromiseassign basic-1a2b3c4d basicpkg basicpkg-b19a1c2f benchmarkconfigsweepstests
+        benchperfconfigsweepstests benchperftests colorpackage concurrentcollectionstests concurrentutilstests
+        conformance contextmanagerstests continuoustimesemtestcache convertbindings counterbindings
+        cputargetdep customtestset defaultsapp defaultshandlers defaultshost
+        demo-e92d82a4 differentcompatworkspace diffusion3d_amdgpu diffusion3d_polyester diffusion3d_threads
+        documentationoverviewtests dontpass dummypackage equalitycompatpackage externaldocstringstests
+        fakeci fakepackage fakepackage1 fakepackage2 fakepackage3
+        faulty fixturepkg foldschainrulestests foldscudatests foldspreviewtests
+        fromfiletestpack generateddemo glob-5b1c6f1e greeter greeting
+        hangingpackage hangpkg hellobindings hellopurifier historictests
+        images-0084eb82 inferopttestutils invalida invalidb invalidc
+        invalidd invalide issue67 jllpackage jnvkernelonly
+        jottest1 jottest2 juliamoduletest juliaprojectformattertests juliotests
+        leftrighttests librarypackage lintpkg localpkg-fcf55292 localutils
+        locationpackage lockstests loglevelpkg magictests memoryaccessestests
+        memorypackage mimefileextensionstests miplearnt moda modb
+        modc mossquantumdemobackend mossquantumdemogates myapp myapp-db720973
+        myifeproject nodeps orihimetests parallelidmappingstests parallelismhintstests
+        parametricinversiontestutils pars pkg1-0d733eb5 pkg2 pkg3
+        pkgc pkgd pkge pkgf pkgtest1
+        pkgtest2 pkgtest3 precompile2 precompiletest preludedictstests
+        reagentstests recyclerstests relappproject relogt routesapp
+        runtimefixture samplemockedtests samplemultiplepackage1 samplemultiplepackage2 samplesimplepass
+        schedulerstests selfdevtestmanifest selftestpkg shop-5a3c7e61 showgraphviztests
+        skippkg slope-93c09503 stalec standalone staticstoragestests
+        stopwatchestests strictnegative strictpositive subpackagea subpackageb
+        syncbarrierstests tandemrngpurerngsconformance tandemrngpurerngscpuconformance tandemrngreactantconformance tapirbenchmarks2tests
+        tapirschedulerstests taskdaganalyzerstests terminatorstests test-7afedf44 testdirectextension
+        testendexpr testfunctionrunnertests testpackage-2474edba testpackage-3de84ad7 testpackage-5558094e
+        testpackage-ccdc5d33 testpackage1 testpackage2-e96a28cf testparseerror testpkg
+        testpkg-0b677583 testpkg-87ba5f82 testpkg-9d101d48 testpkg-ca9a62f7 testprecompile
+        testprecompile2 testprojectfile testproviderpkg testsinsrc testswithdeps
+        testusingnames threadedscanstests tinygeometry toystencilstests trytests
+        undefinedpositive unionarrayscudatests unionarraystests unitcommitmentt usescompiletimepreferences
+        utils-8f1e0d2c versioned2 versionedmanifestpackage virtualexecutionfixture
+      ]
+      records = retired.to_h do |slug|
+        id = Package::RETIRED_SLUGS.fetch(slug)
+        [id, [fixture.merge(uuid: id, name: slug)]]
+      end
+      write_history.call(records.merge(
+        uuid => [row], active => [row.merge(uuid: active)], oddframes_test => [fixture],
+        tutorial => [{ uuid: tutorial, name: "GitlabJuliaDemo", disposition: "repository_ci_tutorial" }],
+        vendored => [fixture.merge(uuid: vendored, name: "C")]
+      ).to_json)
+      url = "/api/v1/packages/#{uuid}"
+      get url
+      assert_response :not_found
+      Package.connection_pool.internal_metadata[CatalogImport::SNAPSHOT_KEY] = pin
+      assert_no_difference "Package.unscoped.count" do
+        get url
+        assert_response :gone
+        assert_equal [row.deep_stringify_keys], response.parsed_body.fetch("historical_registrations")
+        assert_not response.parsed_body.key?("install")
+        get "/p/test"
+        assert_response :gone
+        get "/p/test.json"
+        assert_response :gone
+        retired.each do |slug|
+          get "/p/#{slug}"
+          assert_response :gone
+          get "/api/v1/packages/#{Package::RETIRED_SLUGS.fetch(slug)}"
+          assert_response :gone
+          assert_not response.parsed_body.key?("install")
+        end
+        get "/p/c-4ee78ca3"
+        assert_response :gone
+        assert_includes response.body, "test fixture"
+        get "/p/gitlabjuliademo"
+        assert_response :gone
+        assert_includes response.body, "continuous integration tutorial"
+        get "/api/v1/packages/#{tutorial}"
+        assert_response :gone
+        assert_equal "historical_tutorial", response.parsed_body.fetch("status")
+        assert_not response.parsed_body.key?("install")
+        get "/p/day01-e98bf66b.json"
+        assert_response :gone
+        get "/p/Day01-e98bf66b"
+        assert_response :gone
+        get "/api/v1/releases/#{uuid}/#{registry}/1.0"
+        assert_response :success
+        assert_equal "historical_fixture", response.parsed_body.fetch("registry_authority")
+        get "/api/v1/packages/#{active}"
+        assert_response :success
+      end
+      history.write(history.read + " ")
+      assert_raises(ActiveRecord::RecordNotFound) { get "/p/day01-e98bf66b.json" }
+      get url
+      assert_response :not_found
+      ["{", { uuid => [row.merge(uuid: active)] }.to_json, "{}"].each do |bytes|
+        write_history.call(bytes)
+        get url
+        assert_response :not_found
+      end
     end
   ensure
     ENV["JULIAPACKAGES_DATA"] = old_root
@@ -1290,6 +1690,7 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     repository = "https://github.com/example/Example.jl"
     package.update!(repository_url: repository)
     package.readme.update!(source_url: "#{repository}/blob/#{revision}/README.md", html: <<~HTML)
+      <a href="#missing-section"><strong>Missing section</strong></a>
       <a id="readme" name="install" href="#install">Installation</a>
       <div class="markdown-heading"><h1>Read me</h1><a class="anchor" id="user-content-readme" aria-label="Permalink: Read me" href="#readme"><svg></svg></a></div>
       <h3 id="typing"><a href="#typing">Typing</a></h3>
@@ -1297,12 +1698,29 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
       <h3 id="démo">Démo</h3><a href="#d%C3%A9mo">Unicode target</a>
       <ul><li><a href="#readme">Contents</a></li><li><a href="docs/start.md#intro">Reference</a></li></ul>
       <p>Excerpt <a href="https://example.com/manual#intro">Manual</a> <a href="javascript:alert(1)">Unsafe</a>.</p>
+      <a href="/examples/">Examples</a>
+      <a href="/src/lowlevel.jl">Source</a>
+      <a href="/cache/build/runner/bundled">Build path</a>
+      <a href="(https://example.invalid/path)">Malformed</a>
+      <a href="#fn1" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+      <ol><li id="fn1">Footnote <a href="#fnref1">Return</a></li></ol>
+      <a name="Budden1955a"></a>Reference <a href="#Budden1955a">Citation</a>
+      <h2 id="rocket-quick-start">🚀 Quick Start</h2><a href="#-quick-start">Start</a>
+      <a href="mailto://example@example.invalid">Contributor</a>
+      <a href="mailto://example@example.invalid"><img alt="" src="logo.svg"></a>
+      <a id="Pkg.method!" href="#Pkg.method!">Method</a>
+      <p id="footnote-1">Notes</p><a href="#footnote-1">Footnote</a>
+      <span id="R1">Book</span><a href="#R1">Reference one</a>
+      <a href="#Typing">Case</a><a href="#user-content-typing">GitHub</a>
+      <img id="diagram" src="diagram.png" alt="Architecture diagram"><a href="#diagram">See diagram</a>
     HTML
 
     get "/p/example"
     assert_response :success
     assert_select "#readme", 1
     assert_select ".markdown-body a[name]", 0
+    assert_select ".markdown-body a[href='#missing-section']", 0
+    assert_select ".markdown-body a:not([href]) strong", "Missing section"
     assert_select "h1", 1
     assert_select ".markdown-body h3#package-readme-readme", "Read me"
     assert_select ".markdown-body h4#package-readme-typing", 1
@@ -1313,7 +1731,55 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_select ".markdown-body a[href='#{repository}/blob/#{revision}/docs/start.md#intro']", "Reference"
     assert_select ".markdown-body a[href='https://example.com/manual#intro']", "Manual"
     assert_select ".markdown-body a[href^='javascript:'], .markdown-body a.anchor", 0
+    assert_select ".markdown-body a[href='#{repository}/tree/#{revision}/examples/']", "Examples"
+    assert_select ".markdown-body a[href='#{repository}/blob/#{revision}/src/lowlevel.jl']", "Source"
+    assert_select ".markdown-body a[href^='/'], .markdown-body a[href^='(']", 0
+    assert_select ".markdown-body a#package-readme-fnref1[href='#package-readme-fn1']", "1"
+    assert_select ".markdown-body li#package-readme-fn1 a[href='#package-readme-fnref1']", "Return"
+    assert_select ".markdown-body a#package-readme-Budden1955a", 1
+    assert_select ".markdown-body a[href='#package-readme-Budden1955a']", "Citation"
+    assert_select ".markdown-body a[href='#package-readme-rocket-quick-start']", "Start"
+    assert_select ".markdown-body a[href^='mailto://']", 0
+    assert_select ".markdown-body a:not([href])", text: "Contributor"
+    assert_select ".markdown-body a[href='#package-readme-Pkg.method!']", "Method"
+    assert_select ".markdown-body a[href='#package-readme-footnote-1']", "Footnote"
+    assert_select ".markdown-body a[href='#package-readme-R1']", "Reference one"
+    assert_select ".markdown-body a[href='#package-readme-typing']", text: "Case"
+    assert_select ".markdown-body a[href='#package-readme-typing']", text: "GitHub"
+    assert_select ".markdown-body #package-readme-diagram", 1
+    assert_select ".markdown-body a[href='#package-readme-diagram']", "See diagram"
     assert_includes response.body, "Excerpt"
+  end
+
+  test "withholds moving checkout commands only for the reviewed source and commit" do
+    package = packages(:one)
+    uuid = "00000000-0000-0000-0000-000000000005"
+    review = Package::SOURCE_ENTRY_REVIEWS.fetch(uuid)
+    metadata = { "forge" => { "defaultBranchRef" => { "target" => { "oid" => review.fetch("revision") } } } }
+    package.update!(name: review.fetch("name"), uuid: uuid, registered: false,
+                    repository_url: review.fetch("repository"), catalog_metadata: metadata)
+    get "/api/v1/packages/#{uuid}"
+    assert_response :success
+    assert_nil response.parsed_body.fetch("install")
+    assert_nil response.parsed_body.fetch("source_install_recipe")
+    assert_equal "missing", response.parsed_body.dig("source_entry_issue", "reason")
+    get "/p/#{package.slug}"
+    assert_select "#source-entry-issue code", "src/OnlinePCAModule.jl"
+    assert_select "#source-entry-issue a[href=?]", package.source_entry_issue.fetch("source")
+    assert_select "#install-command", count: 0
+
+    package.repository_url = "https://github.com/example/other"
+    assert_nil package.source_entry_issue
+    package.reload
+    package.catalog_metadata = metadata.merge("subdir" => "other")
+    assert_nil package.source_entry_issue
+    package.catalog_metadata = metadata.merge("project_declarations" => { "revision" => "a" * 40 })
+    assert_nil package.source_entry_issue
+    metadata["forge"]["defaultBranchRef"]["target"]["oid"] = "b" * 40
+    package.update!(catalog_metadata: metadata)
+    get "/api/v1/packages/#{uuid}"
+    assert_nil response.parsed_body["source_entry_issue"]
+    assert_equal "moving_checkout", response.parsed_body.dig("source_install_recipe", "status")
   end
 
   test "keeps source recipes tied to the selected package and origin" do
@@ -1335,6 +1801,13 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     assert_select "#install-command", /#{revision}/
     get "/api/v1/packages/#{namesake.uuid}"
     assert_equal "moving_checkout", response.parsed_body.dig("source_install_recipe", "status")
+    [{ "name" => "Other" }, { "uuid" => namesake.uuid }].each do |conflict|
+      package.update!(catalog_metadata: metadata.merge("project_declarations" => proof.merge(conflict)))
+      assert_nil package.install_command
+      get "/api/v1/packages/#{package.uuid}"
+      assert_nil response.parsed_body.fetch("install")
+      assert_nil response.parsed_body.fetch("source_install_recipe")
+    end
     package.update!(catalog_metadata: metadata.merge("subdir" => "../Example"))
     assert_nil package.install_command
     authority = { "status" => "unresolved", "claims" => [{ "repository" => repository, "revision" => revision }] }
@@ -1375,5 +1848,72 @@ class CatalogControllerTest < ActionDispatch::IntegrationTest
     get "/c/optimization"
     assert_response :success
     assert_select "a[href='/p/example']", /Example/
+  end
+
+  test "coverage shows label quality per batch from committed receipts" do
+    receipts = JSON.parse(CatalogController::LABEL_BATCHES.read)
+    get "/api/v1/coverage/labels"
+    assert_response :success
+    assert_equal receipts, response.parsed_body
+    batches = response.parsed_body.fetch("batches")
+    assert_equal %w[label1394b label1412], batches.pluck("id")
+    assert_equal response.parsed_body.dig("catalog", "uuids"), batches.sum { |batch| batch.fetch("uuids") }
+    checks = batches.flat_map { |batch| batch.values_at("spot_check", "deployed_rows_check") }.compact
+    (checks << response.parsed_body.fetch("catalog_check")).each do |check|
+      assert_match(/\A[0-9a-f]{40}\z/, check.dig("receipt", "commit"))
+      assert check.dig("receipt", "path").present?
+    end
+
+    revision = "a" * 64
+    previous_root = ENV["JULIAPACKAGES_DATA"]
+    Dir.mktmpdir do |root|
+      ENV["JULIAPACKAGES_DATA"] = root
+      FileUtils.mkdir_p(File.join(root, "maintenance"))
+      FileUtils.mkdir_p(File.join(root, "snapshots", revision))
+      File.write(File.join(root, "maintenance", "catalog-refresh.json"), { catalog_sha256: revision }.to_json)
+      File.write(File.join(root, "snapshots", revision, "coverage.json"),
+                 { catalog_revision: revision, catalog_uuids: 1, registry_identities: 1,
+                   packages_by_host: { registered: { "github.com" => 1 }, unregistered: {} } }.to_json)
+      get "/coverage"
+      assert_response :success
+      assert_select "#label-batch-label1394b td", text: /0\.813\s*0\.759–0\.865/, count: 1
+      assert_select "#label-batch-label1394b td", text: /0\.790\s*0\.736–0\.842/, count: 1
+      assert_select "#label-batch-label1412 td", text: /0\.781\s*0\.629–0\.913/, count: 1
+      assert_select "#label-batch-label1412 td", text: /0\.658\s*0\.537–0\.792/, count: 1
+      assert_select "#label-batch-label1412 th", text: /501 UUIDs: 501 labeled/, count: 1
+      assert_select "td", text: /0\.580\s*0\.536–0\.626/, count: 1
+      assert_select "p", text: /pinned label export, 7,700\s+of 44,544 UUIDs had no public description/, count: 1
+      assert_select "td", text: "Not measured", count: 0
+
+      Tempfile.create(["label-batches", ".json"]) do |file|
+        receipts["batches"].last.delete("spot_check")
+        file.write(receipts.to_json)
+        file.flush
+        with_label_batches(file.path) do
+          get "/coverage"
+          assert_select "#label-batch-label1412 td", text: "Not measured", count: 1
+          assert_select "#label-batch-label1412 td", text: /0\.781/, count: 0
+        end
+      end
+      with_label_batches(File.join(root, "missing.json")) do
+        get "/coverage"
+        assert_response :success
+        assert_select "#label-batches", count: 0
+        get "/api/v1/coverage/labels"
+        assert_response :service_unavailable
+      end
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = previous_root
+  end
+
+  private
+
+  def with_label_batches(path)
+    original = CatalogController::LABEL_BATCHES
+    silence_warnings { CatalogController.const_set(:LABEL_BATCHES, Pathname(path)) }
+    yield
+  ensure
+    silence_warnings { CatalogController.const_set(:LABEL_BATCHES, original) }
   end
 end

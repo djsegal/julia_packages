@@ -21,18 +21,24 @@ class TrendingControllerTest < ActionDispatch::IntegrationTest
     write.call(newer, "2026-11-11", "2026-12-10", 0)
     write.call(older, "2026-11-10", "2026-12-09", 200)
     get trending_url, params: { view: "requests", sort: "name", order: "desc" }
-    assert_select "[data-request-window] time", text: "2026-12-10"
+    assert_select "[data-request-window] time[datetime='2026-12-10']"
     assert_select "#packages_table li", count: 1
     assert_select "#packages_table li", /0 requests/
-    assert_select ".cs-tab[href*='sort=name'][href*='order=desc']", text: "Trending"
+    assert_select ".cs-tab[href='#{trending_path}']", text: "Trending"
+    assert_select ".ranking-tabs [aria-current=page]", text: "Name Z–A"
+    get root_url, params: { sort: "updated", registration: "registered" }
+    assert_select ".ranking-tabs .cs-tab[aria-current=page]", count: 1, text: "Updated"
+    assert_select ".cs-tab[href='#{trending_path(registration: "registered", view: "requests")}']", text: "Most requested"
+    assert_select "a[href='#{root_path(sort: "updated")}']", text: "Clear filters"
+    assert_select "select[name=depth]", count: 0
 
     write.call(older, "2026-11-12", "2026-12-11", 7)
     get root_url
-    assert_select "[data-request-window] time", text: "2026-12-11"
+    assert_select "[data-request-window] time[datetime='2026-12-11']"
     assert_select "#packages_table li", count: 1
     assert_select "#packages_table li", /7 requests/
     get trending_url, params: { view: "requests", registration: "legacy" }
-    assert_select "[data-request-window] time", text: "2026-12-11"
+    assert_select "[data-request-window] time[datetime='2026-12-11']"
     assert_select "#packages_table li", count: 0
 
     newer.update!(catalog_metadata: {})

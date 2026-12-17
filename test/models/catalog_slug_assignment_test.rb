@@ -31,6 +31,37 @@ class CatalogSlugAssignmentTest < ActiveSupport::TestCase
     end
   end
 
+  test "a retired URL stays reserved on fresh import and repairs a misplaced namesake" do
+    uuid = "05e73fc9-5677-47be-adfa-3166f7236474"
+    Dir.mktmpdir do |directory|
+      catalog = File.join(directory, "catalog.jsonl")
+      File.write(catalog, record(uuid, 1).merge(name: "Bootcamp").to_json + "\n")
+      CatalogImport.new(registry_path: catalog, legacy_path: File.join(directory, "absent.csv")).call
+      active = Package.find_by!(uuid: uuid)
+      assert_equal "bootcamp-05e73fc9", active.slug
+      active.update_column(:slug, "bootcamp")
+      Package.reassign_slugs
+      assert_equal "bootcamp-05e73fc9", active.reload.slug
+      assert_nil Package.permalink_record("bootcamp")
+      assert_empty Package.reassign_slugs(dry_run: true).moves
+      refute Package.reserved_package_slug?("bootcamp", Package::RETIRED_SLUGS.fetch("bootcamp"))
+    end
+  end
+
+  test "the retired OddFrames test path cannot move to another Test package" do
+    retired = "18a1604b-bf8b-4013-a677-65860b13cafc"
+    active = "58cf205f-539a-4e9d-856d-221131505388"
+    assert_equal retired, Package::RETIRED_SLUGS.fetch("test")
+    refute Package.reserved_package_slug?("test", retired)
+    Dir.mktmpdir do |directory|
+      catalog = File.join(directory, "catalog.jsonl")
+      File.write(catalog, record(active, 1).merge(name: "Test").to_json + "\n")
+      CatalogImport.new(registry_path: catalog, legacy_path: File.join(directory, "absent.csv")).call
+      assert_equal "test-58cf205f", Package.find_by!(uuid: active).slug
+      assert_nil Package.permalink_record("test")
+    end
+  end
+
   private
 
   def record(uuid, stars)

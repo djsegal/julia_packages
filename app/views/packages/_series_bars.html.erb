@@ -1,0 +1,18 @@
+<% maximum = [counts.compact.max, 1].compact.max %>
+<div class="jp-bars<%= " jp-daily" if daily %>" aria-hidden="true">
+  <% counts.each_with_index do |count, index| %>
+    <% label = "#{start + index * (daily ? 1 : 7)} · #{count.nil? ? 'No observation' : number_with_delimiter(count)}" %>
+    <% if count.nil? %>
+      <span data-unknown title="<%= label %>"></span>
+    <% elsif count.zero? %>
+      <span data-zero title="<%= label %>"></span>
+    <% else %>
+      <span style="height:<%= 100.0 * count / maximum %>%" title="<%= label %>"></span>
+    <% end %>
+  <% end %>
+</div>
+<div class="jp-dates"><time datetime="<%= start %>"><%= start.strftime("%b %-d, %Y") %></time>
+  <time datetime="<%= last_day %>"><%= last_day.strftime("%b %-d, %Y") %></time></div>
+<% if counts.include?(nil) || counts.include?(0) %>
+  <p>Dots mark observed zero. Dashes mark no observation.</p>
+<% end %>

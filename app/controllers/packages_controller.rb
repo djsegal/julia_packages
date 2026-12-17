@@ -32,6 +32,8 @@ class PackagesController < ApplicationController
       redirect_to pkg_path(@package, format: params[:format], params: request.query_parameters),
                   status: :moved_permanently
     elsif !request.format.json?
+      @dependency_page = browse_page if DependencyGraph::DIRECTIONS.key?(params[:indirect] || params[:direct])
+      @package_census = package_census(@package) if request.format.html?
       @package_feeds = PackageFeeds.read(catalog_receipt["catalog_sha256"], @package.uuid) if request.format.html?
       if @package.uuid && !@package.registered? && @package.catalog_metadata.dig("readme", "revision")
         @publisher_readme_browsable, @publisher_readme_searchable =
@@ -114,10 +116,20 @@ class PackagesController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_package
       record = Package.permalink_record(params[:id])
+      if !record && (uuid = Package::RETIRED_SLUGS[params[:id].downcase.delete_suffix(".jl")])
+        historical = catalog_record(uuid)
+        record = historical if historical&.fixture_excluded?
+      end
       if (status = record&.excluded_project_status)
         message = case status
         when "historical_application_environment" then "This historical listing referred to a repository benchmark environment."
         when "historical_generated_sample" then "This historical listing referred to a generated repository sample."
+        when "historical_tutorial" then "This historical listing referred to a continuous integration tutorial."
+        when "historical_exercise_solution" then "This historical listing referred to an exercise solution."
+        when "historical_placeholder" then "This historical listing referred to a placeholder module."
+        when "historical_documentation_environment" then "This historical listing referred to a documentation environment."
+        when "historical_reproduction_environment" then "This historical listing referred to a reproduction environment."
+        when "historical_example_scaffold" then "This historical listing referred to an example project template."
         else "This historical listing referred to a Julia test fixture."
         end
         return render plain: message, status: :gone

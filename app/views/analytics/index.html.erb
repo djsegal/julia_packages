@@ -1,3 +1,4 @@
+<% content_for :page_title, "Site activity" %>
 <% content_for :head do %>
   <%= javascript_include_tag "analytics" %>
 <% end %>
@@ -12,7 +13,8 @@
 
     <main>
 
-      <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="mb-5 text-2xl font-semibold">Site activity</h1>
 
         <div class="bg-white overflow-hidden shadow sm:rounded-lg mb-7">
           <div class="border-b border-gray-200 px-4 py-5 sm:px-6">
@@ -42,10 +44,14 @@
             <span class="float-right text-sm text-gray-500">
               <%= custom_int_to_text @page_view_count %> total
             </span>
-            <h2 class="font-semibold">Page Views</h2>
+            <h2 class="font-semibold">Page views</h2>
           </div>
           <div class="px-4 py-5 sm:p-6">
-            <%= area_chart @page_views_by_day %>
+            <% if @page_views_by_day.any? %>
+              <%= area_chart @page_views_by_day %>
+            <% else %>
+              <p class="text-gray-700">No page views recorded.</p>
+            <% end %>
           </div>
         </div>
 

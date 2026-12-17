@@ -1,7 +1,9 @@
 <% content_for :page_title, "#{@package.name} #{@version}" %>
 <main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
   <nav class="mb-5 flex flex-wrap gap-4 text-sm text-indigo-700 dark:text-indigo-300">
-    <%= link_to @package.name, pkg_path(@package, anchor: "versions"), class: "underline" %>
+    <% unless @package.fixture_excluded? %>
+      <%= link_to @package.name, pkg_path(@package, anchor: "versions"), class: "underline" %>
+    <% end %>
     <%= link_to "Release JSON", "/api/v1#{request.path}?#{request.query_parameters.merge('tree' => @tree, 'compare_tree' => @compare_tree).compact.to_query}", class: "underline" %>
   </nav>
   <h1 class="wrap-anywhere text-3xl font-semibold text-gray-900 dark:text-gray-100"><%= @package.julia_runtime? ? "Julia runtime source" : @package.name %> <%= @version %></h1>
@@ -9,6 +11,18 @@
     <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Historical registry source. <%= link_to "Install Julia", Package::JULIA_INSTALL_URL, class: "font-medium text-indigo-700 dark:text-indigo-300 underline" %>.</p>
   <% end %>
   <p class="mt-2 text-gray-700 dark:text-gray-300"><%= @registration.dig("registry", "name") %> registry<%= " · Yanked" if @release["yanked"] %></p>
+  <% if @commit_root %>
+    <p class="mt-2 text-sm">This registry lists a commit in <code>git-tree-sha1</code>.
+      Its root tree is <code class="break-all"><%= @commit_root %></code>.</p>
+  <% end %>
+  <% if @release_version_note %>
+    <section id="release-project-version" class="catalog-panel mt-4 text-sm">
+      <h2 class="font-semibold">Archived project version</h2>
+      <p class="mt-2"><%= release_version_message(@release_version_note) %></p>
+      <p class="mt-2">Project blob <code class="break-all"><%= @release_version_note.fetch("project_blob") %></code></p>
+      <p class="mt-2">Archive SHA-256 <code class="break-all"><%= @release_version_note.fetch("archive_sha256") %></code></p>
+    </section>
+  <% end %>
   <% if @registered_release_tag %>
     <% timestamp = @registered_release_tag.fetch("tagged_at") %>
     <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">
@@ -74,42 +88,15 @@
   <% if @selection %>
     <%= render "release_selection", selection: @selection %>
     <% if @compare_tree %>
-      <% snapshot = params[:comparison_snapshot].presence || @catalog_revision[:catalog_revision] %>
+      <% snapshot = @catalog_revision[:catalog_revision] %>
       <%= link_to "Permalink to this comparison", package_release_path(uuid: @package.uuid,
                   registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree,
                   compare_version: @compare_version, compare_tree: @compare_tree, platform: @platform, julia_version: @julia_version),
                   class: "mt-2 inline-block text-sm text-indigo-700 dark:text-indigo-300 underline" %>
       <% registry = @registration.dig("registry", "uuid") %>
-      <% difference = ReleaseSelection.snapshot_difference(ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}"),
+      <% difference = ReleaseSelection.snapshot_difference(ENV.fetch("JULIAPACKAGES_DATA") { Rails.root.join("data").to_s },
                 snapshot, @package.uuid, registry, before: [@compare_version, @compare_tree], after: [@version, @tree]) %>
-      <section class="mt-4 rounded-lg border border-panel-boundary p-4" aria-labelledby="snapshot-diff">
-        <h2 id="snapshot-diff" class="text-lg font-semibold">Stored release diff</h2>
-        <% if difference %>
-          <%= link_to "Permalink to stored diff", package_release_path(uuid: @package.uuid, registry: registry,
-              version: @version, tree: @tree, compare_version: @compare_version, compare_tree: @compare_tree,
-              comparison_snapshot: snapshot, anchor: "snapshot-diff"), class: "text-sm text-indigo-700 dark:text-indigo-300 underline" %>
-          <p class="break-all text-sm">Snapshot <code><%= snapshot %></code></p>
-          <% difference.fetch(:releases).each do |release| %>
-            <details class="mt-2 text-sm">
-              <summary>Release <%= release.fetch(:version) %> declarations and receipt coordinates</summary>
-              <pre class="whitespace-pre-wrap break-all"><%= JSON.pretty_generate(release.except(:files)) %></pre>
-            </details>
-          <% end %>
-          <% if difference[:files].nil? %>
-            <p class="mt-2 text-sm">The snapshot lacks indexed source files for at least one tree.</p>
-          <% elsif difference[:files].empty? %>
-            <p class="mt-2 text-sm">No blob changes among indexed release files.</p>
-          <% else %>
-            <ul class="mt-2 space-y-2 text-sm">
-              <% difference[:files].each do |path, before, after| %>
-                <li class="break-all"><strong><%= path %></strong> · <%= before || "Added" %> → <%= after || "Removed" %></li>
-              <% end %>
-            </ul>
-          <% end %>
-        <% else %>
-          <p class="mt-2 text-sm">No stored comparison matches these release coordinates.</p>
-        <% end %>
-      </section>
+      <%= render "stored_diff", difference: difference, snapshot: snapshot, registry: registry, uuid: @package.uuid %>
     <% end %>
   <% else %>
     <%= render "julia_compatibility", checks: [@julia_compatibility] %>
@@ -119,7 +106,7 @@
     <summary class="cursor-pointer font-semibold">Release provenance</summary>
     <dl class="my-3 space-y-3">
       <div><dt class="font-semibold">Package UUID</dt><dd class="break-all font-mono text-sm"><%= @package.uuid %></dd></div>
-      <div><dt class="font-semibold">Git tree</dt><dd class="break-all font-mono text-sm"><%= @tree %></dd></div>
+      <div><dt class="font-semibold"><%= @commit_root ? "Registry commit" : "Git tree" %></dt><dd class="break-all font-mono text-sm"><%= @tree %></dd></div>
       <% if !@release_identity_conflict && (authors = @release_fields&.dig("project", "authors")).present? %>
         <div><dt class="font-semibold">Authors listed in this release</dt><dd class="break-words text-sm"><%= authors.join(", ") %></dd></div>
       <% end %>
@@ -374,7 +361,9 @@
       <%= link_to "Dependents for this release", release_dependents_path(uuid: @package.uuid,
                   registry: @registration.dig("registry", "uuid"), version: @version, tree: @tree), class: "text-indigo-700 dark:text-indigo-300 underline" %>
     <% end %>
-    <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 dark:text-indigo-300 underline" %>
+    <% unless @package.fixture_excluded? %>
+      <%= link_to "Latest catalog dependents", packages_path(dependee: @package.slug), class: "text-indigo-700 dark:text-indigo-300 underline" %>
+    <% end %>
   </nav>
   <% { "compat" => "Declared compatibility", "dependencies" => "Direct dependencies",
        "weak_dependencies" => "Weak dependencies", "weak_compat" => "Weak dependency compatibility" }.each do |field, heading| %>

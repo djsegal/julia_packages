@@ -4,7 +4,9 @@
       <h2 id="catalog-title" class="text-xl/8 font-semibold">Package catalog</h2>
       <p class="mt-1 text-sm/6 text-gray-500 dark:text-gray-400">Search registered packages and browse by topic.</p>
     </div>
-    <%= ui_dropdown "Filters", [["Registered", "#catalog"], ["Namespace", "#namespace"], ["No matching results", "#empty-results"]] %>
+    <div class="ms-auto [&_ul]:start-auto [&_ul]:end-0">
+      <%= ui_dropdown "Filters", [["Registered", "#catalog"], ["Namespace", "#namespace"], ["No matching results", "#empty-results"]] %>
+    </div>
   </div>
   <div data-ui-current-group>
     <%= ui_tabs [["All packages", "#catalog"], ["Releases", "#releases"], ["Namespaces", "#namespace"]], label: "Catalog views", current: "#catalog" %>

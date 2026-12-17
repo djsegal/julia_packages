@@ -2,6 +2,90 @@ require "test_helper"
 require "tempfile"
 
 class LegacyPackageAliasTest < ActionDispatch::IntegrationTest
+  test "a clean import preserves the former DRTools URL after registration" do
+    uuid = "c2778373-d352-4825-9be9-4e13c61f0902"
+    source = "https://github.com/tduretz/DynamicRelaxationTools.jl.git"
+    row = { uuid: uuid, name: "DynamicRelaxationTools", repository: source,
+            registrations: [{ registry: { name: "General" }, repository: source }] }
+    Tempfile.create do |file|
+      file.puts row.to_json
+      file.flush
+      2.times { CatalogImport.new(registry_path: file.path, legacy_path: "missing.csv").call }
+    end
+    get "/p/drtools.json"
+    assert_redirected_to "/p/dynamicrelaxationtools.json"
+    follow_redirect!
+    assert_equal Package.find_by!(uuid: uuid).id, response.parsed_body.fetch("id")
+    assert_equal 1, Package.slug_history.where(slug: "drtools").count
+  end
+
+  test "a fresh import protects reviewed Resolver from the registered ReSolver namesake" do
+    rows = [
+      { name: "ReSolver", uuid: "9a172a43-bfaf-4cc4-8edb-b32fc4c49da3",
+        repository: "https://github.com/Davide-Lasagna-s-Lab/ReSolver.jl", registrations: [{ registry: { name: "Other" } }] },
+      { name: "Resolver", uuid: "ecd60e94-5748-11e9-04dc-1fe0f95e4121",
+        repository: "https://github.com/JuliaLang/Resolver.jl", registrations: [] }
+    ]
+    Tempfile.create do |file|
+      rows.each { |row| file.puts row.to_json }
+      file.flush
+      2.times { CatalogImport.new(registry_path: file.path, legacy_path: "missing.csv").call }
+    end
+    get "/p/resolver.json"
+    assert_redirected_to "/p/resolver-ecd60e94.json"
+    follow_redirect!
+    assert_equal Package.find_by!(uuid: rows.last[:uuid]).id, response.parsed_body.fetch("id")
+    get "/p/resolver-9a172a43.json"
+    assert_equal Package.find_by!(uuid: rows.first[:uuid]).id, response.parsed_body.fetch("id")
+  end
+
+  test "a targeted alias repair restores a missing permalink on an existing catalog" do
+    package = packages(:one)
+    package.update!(repository_url: "https://example.org/renamed")
+    Tempfile.create do |file|
+      %w[requested unrequested].each do |slug|
+        file.puts({ slug: slug, uuid: package.uuid, canonical_repository: package.repository_url,
+                    evidence: [{ kind: "transfer" }] }.to_json)
+      end
+      file.flush
+      LegacyPackageAliases.apply(file.path)
+      assert_not Package.slug_history.exists?(slug: "requested")
+      2.times { LegacyPackageAliases.apply(file.path, slugs: ["requested"]) }
+      assert_equal [package.id], Package.slug_history.where(slug: "requested").pluck(:sluggable_id)
+      assert_not Package.slug_history.exists?(slug: "unrequested")
+    end
+  end
+
+  test "a missing historical row cannot reserve a URL for an unrelated repository" do
+    package = packages(:one)
+    package.update_column(:slug, nil)
+    Tempfile.create do |file|
+      file.puts({ slug: "old-example", uuid: package.uuid, canonical_repository: "https://example.invalid/other",
+                  evidence: [{ kind: "transfer" }] }.to_json)
+      file.flush
+      LegacyPackageAliases.apply(file.path, slugs: ["old-example"])
+    end
+    assert_not Package.slug_history.exists?(slug: "old-example")
+  end
+
+  test "reviewed URL needs the exact historic revision and leaves source authority unresolved" do
+    package = packages(:one)
+    observed = { "repository" => "https://example.invalid/original", "revision" => "a" * 40 }
+    metadata = { "source_authority" => { "status" => "unresolved", "claims" => [observed] } }
+    package.update_columns(slug: nil, catalog_metadata: metadata)
+    Tempfile.create do |file|
+      %w[a b].each do |revision|
+        file.puts({ slug: "old-#{revision}", uuid: package.uuid, canonical_repository: observed["repository"],
+                    evidence: [{ revision: revision * 40 }] }.to_json)
+      end
+      file.flush
+      LegacyPackageAliases.apply(file.path)
+    end
+    assert_equal package, Package.find_permalink("old-a")
+    assert_nil Package.find_permalink("old-b")
+    assert_equal metadata, package.reload.catalog_metadata
+  end
+
   test "a verified duplicate keeps its historical URL, metadata, edges, and categories on import" do
     canonical = packages(:one)
     legacy = Package.create!(name: canonical.name, slug: "old-example", user: canonical.user,

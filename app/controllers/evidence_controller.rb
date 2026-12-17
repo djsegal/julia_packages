@@ -87,7 +87,9 @@ class EvidenceController < ApplicationController
     end
 
     passages = @julia_version ? EvidencePassage.release_scope(Package.all, nil, runtime: @julia_version) : EvidencePassage.attributable
-    @passage = passages.find(params[:id])
+    id = params[:id]
+    replacement = PassageLineCorrections::ALIASES[id]
+    @passage = (passages.find_by(id: replacement) if replacement) || passages.find(id)
     if @passage.source_only? && !EvidencePassage.current_source_passages(Package.all).exists?(id: @passage.id)
       raise ActiveRecord::RecordNotFound
     end

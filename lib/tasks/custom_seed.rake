@@ -64,7 +64,7 @@ namespace :custom_seed do
   task catalog_readmes: :environment do
     require "rdoc"
 
-    root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    root = ENV.fetch("JULIAPACKAGES_DATA") { Rails.root.join("data").to_s }
     cache = CatalogReadmeCache.new(root)
     current = Readme.pluck(:package_id, :revision, :source_url, :is_empty).to_h { |id, oid, source, empty| [id, [oid, source, empty]] }
     escaped_tables = Readme.where("html LIKE ?", "%&lt;table%").pluck(:package_id).to_set
@@ -129,9 +129,9 @@ namespace :custom_seed do
     puts "Imported or reindexed #{count} catalog README blobs (#{plain_text} plain-text fallbacks)"
   end
 
-  desc "Upsert rendered public README evidence for exact repository matches"
+  desc "Import rendered README text matching the current source and Git blob"
   task current_readmes: :environment do
-    root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+    root = ENV.fetch("JULIAPACKAGES_DATA") { Rails.root.join("data").to_s }
     package_ids = Package.where.not(repository_url: nil)
       .where.not(PackageSearch::STDLIB)
       .where("catalog_metadata->>'subdir' IS NULL")
@@ -144,15 +144,24 @@ namespace :custom_seed do
       matches = package_ids[evidence.fetch("repository").downcase]
       next unless matches&.one?
 
-      package = Package.find(matches.first.first)
-      readme = package.readme || package.build_readme
-      next if readme.revision == evidence.fetch("revision")
+      oid, source, raw = evidence.values_at("revision", "source_url", "text")
+      next unless source.present? && CatalogReadmeCache.verified_blob?(oid, raw)
 
-      text = evidence.fetch("text").delete("\0")
+      package = Package.find(matches.first.first)
+      metadata = package.catalog_metadata
+      next unless metadata["readme"]&.values_at("oid", "source") == [oid, source]
+      next if package.unresolved_source? || metadata["readme_source_conflict"].present?
+      next if metadata.dig("label_review", "readme_conflict", "revision") == oid
+
+      readme = package.readme || package.build_readme
+      text = raw.delete("\0")
+      search = [package.name, package.description, text.presence].compact.join(" ")
+      readme.assign_attributes(source_url: source, revision: oid, html: evidence.fetch("html").delete("\0"), is_empty: text.blank?)
+      next unless readme.changed? || package.search != search
+
       Readme.transaction do
-        readme.update!(source_url: evidence.fetch("source_url"), revision: evidence.fetch("revision"),
-                       html: evidence.fetch("html").delete("\0"), is_empty: text.blank?)
-        package.update_columns(search: [package.name, package.description, text].compact.join(" "))
+        readme.save! if readme.changed?
+        package.update_columns(search: search) if package.search != search
       end
       count += 1
     end

@@ -22,6 +22,29 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
 
   setup { SuggestionsController::RATE_LIMIT_STORE.clear }
 
+  test "a read-only preview skips analytics and refuses direct corrections" do
+    old = ENV["JULIAPACKAGES_READ_ONLY"]
+    ENV["JULIAPACKAGES_READ_ONLY"] = "1"
+    package = packages(:one)
+    assert_no_difference ["Ahoy::Visit.count", "Ahoy::Event.count", "Suggestion.count", "Label.count"] do
+      get packages_path
+      assert_response :success
+      assert_nil cookies[:ahoy_visit]
+      assert_nil cookies[:ahoy_visitor]
+      get package_correction_path(package.slug)
+      assert_response :success
+      assert_select "input[type=submit][disabled]"
+      assert_select "#suggestion_sub_package_slug, input[name=spinner]", count: 0
+      input = { package_slug: package.slug, package_uuid: package.uuid, category_slug: categories(:one).slug }
+      post suggestions_path, params: { suggestion: input }
+      assert_response :forbidden
+      post suggestions_path, params: { suggestion: input }, as: :json
+      assert_response :forbidden
+    end
+  ensure
+    ENV["JULIAPACKAGES_READ_ONLY"] = old
+  end
+
   test "validates corrections and queues the pinned identity without adding a label" do
     package = packages(:one)
     category = categories(:one)
@@ -29,6 +52,8 @@ class SuggestionsControllerTest < ActionDispatch::IntegrationTest
     get package_correction_path(package.slug)
     assert_response :success
     assert_select "form[action=?]", suggestions_path
+    assert_select "div[inert][aria-hidden=true] #suggestion_sub_package_slug[tabindex='-1']"
+    assert_select "input[name=spinner]", count: 1
     assert_select "input[name='suggestion[package_uuid]'][value=?]", package.uuid
 
     input = { package_slug: package.slug, package_uuid: package.uuid, category_slug: category.slug,

@@ -1,4 +1,4 @@
-root = ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}")
+root = ENV.fetch("JULIAPACKAGES_DATA") { Rails.root.join("data").to_s }
 julia = ENV.fetch("JULIAPACKAGES_JULIA_ROOT", Rails.root.join("../JuliaPackages.jl"))
 
 CatalogImport.new(

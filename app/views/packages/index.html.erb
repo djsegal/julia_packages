@@ -1,3 +1,4 @@
+<% content_for :page_title, "All packages" if package_query.blank? %>
 <% content_for :page_title, "Search results for #{package_query}" if package_query.present? %>
 <p id="notice"><%= notice %></p>
 
@@ -11,12 +12,11 @@
 
     <%= render partial: 'layouts/index_navbar' %>
 
-    <main class="cs-index-main" <%= 'x-data onscroll="loadNextPage()"'.html_safe if package_query.blank? %>
+    <main class="cs-index-main flex flex-col" <%= 'x-data onscroll="loadNextPage()"'.html_safe if package_query.blank? %>
       data-search-results="<%= package_query.present? %>" data-turbolinks="<%= package_query.blank? %>">
 
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
-        <%= render partial: 'layouts/index_tabs', locals: { cur_path: :packages_path, cur_id: nil } %>
-
+      <div class="mx-auto w-full max-w-6xl grow shrink-0 space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
+        <%= render "layouts/package_tools" %>
         <%
           is_search = params[:search].present? || params[:s].present?
           is_dependency = params[:depender].present? || params[:dependee].present?
@@ -26,6 +26,7 @@
           ( cur_header = "Dependency" ) if is_dependency
 
           local_dict = {
+            cur_path: :packages_path, cur_id: nil,
             is_unscoped: !is_search && !is_dependency,
             search_recovery: is_search,
             package_header: cur_header,
@@ -63,7 +64,10 @@
           </div>
         <% end %>
 
-        <div id="div_next_link">
+        <div id="div_next_link" class="jp-pager">
+          <% if @name_matches && @pagy.page > 1 %>
+            <%= link_to "Previous page", url_for(request.query_parameters.merge(page: @pagy.page - 1)), rel: "prev", class: "inline-flex min-h-11 items-center text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:underline" %>
+          <% end %>
           <%= render partial: 'layouts/next_link', locals: { remote: !is_search } %>
         </div>
       </div>

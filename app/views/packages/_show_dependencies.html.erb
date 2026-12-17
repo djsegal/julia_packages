@@ -1,21 +1,38 @@
+<p class="text-sm text-gray-600 dark:text-gray-400">
+  Indirect links follow dependency declarations across packages. Installed versions and platforms can change the result.
+</p>
 <div class="grid grid-cols-1 gap-5 pb-5 sm:grid-cols-2">
-  <% [
-    ["Required packages", @package.depender_dependencies, :dependee, "depender"],
-    ["Used by", @package.dependee_dependencies, :depender, "dependee"]
-  ].each do |label, dependencies, other_side, more_param| %>
-    <% scoped = dependencies.includes(other_side).order("packages.name").limit(41) %>
-    <% direct = scoped.where(shallow: true).to_a %>
-    <% transitive = scoped.where(shallow: false).to_a %>
-    <% has_more = direct.size > 40 || transitive.size > 40 %>
-    <% rows = (direct.first(40) + transitive.first(40)).filter_map do |dependency|
-      other_package = dependency.public_send(other_side)
-      [other_package, dependency.shallow?] if other_package
-    end.sort_by { |other_package, _| other_package.slug } %>
-    <div class="px-4 pt-4 sm:px-0">
-      <section class="dependency-panel overflow-hidden rounded-lg bg-white dark:bg-gray-900 shadow" aria-labelledby="<%= more_param %>-heading">
-        <%= render "show_dependencies_header", label: label, list_id: "#{more_param}-packages",
-                   heading_id: "#{more_param}-heading", has_transitive: rows.any? { |_, shallow| !shallow } %>
-        <%= render "show_dependencies_list", cur_dependencies: rows, has_more: has_more, more_param: more_param %>
+  <% [["Required packages", "required", "depender"], ["Used by", "used_by", "dependee"]].each do |label, direction, more_param| %>
+    <% graph = DependencyGraph.new(@package, direction) %>
+    <% indirect = params[:indirect] == direction %>
+    <% filter_key = "#{direction}_search" %>
+    <% term = params[filter_key].is_a?(String) ? params[filter_key].strip.first(80) : "" %>
+    <% page = (params[:indirect] || params[:direct]) == direction ? @dependency_page : 1 %>
+    <% scope = indirect ? graph.indirect : graph.direct %>
+    <% if term.present? %>
+      <% pattern = "%#{Package.sanitize_sql_like(term)}%" %>
+      <% scope = scope.joins(:user).where("packages.name ILIKE :q OR users.name ILIKE :q", q: pattern) %>
+    <% end %>
+    <% rows = scope.select(:id, :slug, :name, "COUNT(*) OVER() AS relation_count")
+                   .order(:name, :id).offset((page - 1) * 40).limit(41).to_a %>
+    <% count = rows.first&.relation_count.to_i %>
+    <% anchor = "#{more_param}-heading" %>
+    <div class="min-w-0">
+      <section class="dependency-panel overflow-hidden rounded-lg bg-white dark:bg-gray-900 shadow" aria-labelledby="<%= anchor %>">
+        <%= render "show_dependencies_header", label: label, heading_id: anchor, direction: direction,
+                   indirect: indirect, count: count, switchable: indirect || graph.indirect? %>
+        <% if count >= 8 || term.present? %>
+          <form class="jp-relation-filter" action="<%= pkg_path(@package, anchor: anchor) %>" method="get" data-turbolinks="false">
+            <%= hidden_field_tag "indirect", direction, id: nil if indirect %>
+            <%= search_field_tag filter_key, term, placeholder: "Name or publisher", maxlength: 80, aria: { label: (direction == "required" ? "Filter required packages" : "Filter packages using #{@package.name}") } %>
+            <button type="submit">Find</button>
+            <% if term.present? %>
+              <%= link_to "Clear", pkg_path(@package, indirect: (direction if indirect), anchor: anchor) %>
+            <% end %>
+          </form>
+        <% end %>
+        <%= render "show_dependencies_list", cur_dependencies: rows.first(40), has_more: rows.size > 40,
+                   more_param: more_param, indirect: indirect, direction: direction, page: page, anchor: anchor, term: term, filter_key: filter_key %>
       </section>
     </div>
   <% end %>

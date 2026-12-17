@@ -1,6 +1,10 @@
 class SuggestionsController < ApplicationController
   RATE_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new
 
+  prepend_before_action only: :create do
+    head :forbidden if read_only_preview?
+  end
+
   rate_limit to: 5, within: 1.minute, only: :create, name: "suggestions-minute", store: RATE_LIMIT_STORE,
              with: -> { redirect_back fallback_location: suggestions_path, alert: "Too many suggestions. Please try again in a minute." }
   rate_limit to: 30, within: 1.day, only: :create, name: "suggestions-day", store: RATE_LIMIT_STORE,

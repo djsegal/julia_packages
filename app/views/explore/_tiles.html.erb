@@ -1,6 +1,6 @@
 <ul role="list" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
   <% rows.each do |label, path, detail| %>
-    <li class="rounded-lg border border-panel-boundary bg-white px-3 py-2 shadow-sm dark:bg-gray-900 dark:shadow-none">
+    <li class="jp-tile rounded-lg border border-panel-boundary bg-white px-3 py-2 shadow-sm dark:bg-gray-900 dark:shadow-none">
       <%= render "explore/link", label: label, path: path %>
       <p class="px-2 pb-2 text-sm text-gray-700 dark:text-gray-300"><%= detail %></p>
     </li>

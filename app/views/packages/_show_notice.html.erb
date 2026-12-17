@@ -4,10 +4,10 @@
   case notice_type
   when 'success'
     notice_color = 'green'
-    notice_header = 'Success'
+    notice_header = 'Thank you'
   when 'warning'
     notice_color = 'pink'
-    notice_header = 'Error'
+    notice_header = 'Correction not submitted'
   when 'info'
     notice_color = 'yellow'
     notice_header = 'Notice'
@@ -34,18 +34,18 @@
             <% end %>
           </div>
 
-          <div class="ml-3 w-0 flex-1 pt-0.5">
+          <div role="status" class="ml-3 w-0 flex-1 pt-0.5">
             <p class="text-sm leading-5 font-medium text-gray-900 dark:text-gray-100">
-              Suggestion <%= notice_header %>
+              <%= notice_header %>
             </p>
             <p class="mt-1 text-sm leading-5 text-gray-500 dark:text-gray-400">
-              <%= raw notice_message %>
+              <%= notice_message %>
             </p>
           </div>
 
           <div class="ml-4 flex-shrink-0 flex">
-            <button class="inline-flex text-gray-500 dark:text-gray-400 focus:outline-none focus:text-gray-500 dark:focus:text-gray-400 transition ease-in-out duration-150 js-close-alert" @click="isOpen = false;">
-              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <button type="button" aria-label="Dismiss notification" class="inline-flex items-center justify-center rounded-md text-gray-600 dark:text-gray-300 js-close-alert" style="width:44px;height:44px;margin:-10px" @click="isOpen = false;">
+              <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
               </svg>
             </button>

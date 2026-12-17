@@ -1,0 +1,49 @@
+<% scopes = { "registered" => "Registered", "unregistered_whole_history" => "Unregistered · full history required",
+              "unregistered_label_only" => "Unregistered · label only" }.select { |key, _| origins.dig(key, "counts") } %>
+<% columns = { "eligible" => "Eligible", "verified_whole_history" => "Full history", "approved_depth_one" => "Shallow",
+               "completed" => "Complete", "pending" => "Pending", "terminal_hold" => "On hold" } %>
+<section class="catalog-panel space-y-4" aria-labelledby="mirror-origins">
+  <h2 id="mirror-origins" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Repository mirror coverage</h2>
+  <p class="text-sm text-gray-700 dark:text-gray-300">
+    Each source repository counts once within its group, even when it contains multiple packages.
+    <% if origins["label_only_policy_available"] %>
+      A verified copy of one revision counts as complete only for repositories needed solely for labeling.
+    <% else %>
+      The dependency index is unavailable. All unregistered repositories require full history for this count.
+    <% end %>
+    Repositories on hold are excluded from the complete count.
+  </p>
+  <% if origins["registry_generation"].present? %>
+    <p class="text-sm break-all">Registry generation <code><%= origins["registry_generation"] %></code></p>
+  <% end %>
+  <% groups = { "All hosts" => scopes.map { |key, label| [label, origins.dig(key, "counts")] } } %>
+  <% scopes.each do |key, label| %>
+    <% hosts = origins.dig(key, "by_host") %>
+    <% groups["#{label} by host"] = hosts.sort if hosts.present? %>
+  <% end %>
+  <% groups.each_with_index do |(title, rows), index| %>
+    <details <%= "open" if index.zero? %>>
+      <summary class="cursor-pointer py-3 font-medium"><%= title %></summary>
+      <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Mirror coverage · <%= title %>">
+        <table class="w-full border-collapse text-sm">
+          <thead><tr class="bg-gray-100 dark:bg-gray-800">
+            <th scope="col" class="p-3 text-left"><%= index.zero? ? "Repository group" : "Host" %></th>
+            <% columns.each_value do |heading| %>
+              <th scope="col" class="p-3 text-right"><%= heading %></th>
+            <% end %>
+          </tr></thead>
+          <tbody>
+            <% rows.each do |label, counts| %>
+              <tr class="border-b border-list-divider">
+                <th scope="row" class="p-3 text-left font-medium"><%= label %></th>
+                <% columns.each_key do |key| %>
+                  <td class="p-3 text-right"><%= number_with_delimiter(counts[key]) || "—" %></td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  <% end %>
+</section>

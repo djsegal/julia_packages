@@ -1,0 +1,73 @@
+<%
+  filters = package_navigation_params.except("view", "sort", "order")
+  measured = filters.merge(view: "requests")
+  rising = @package_header == "Trending"
+  sort = @package_browse_sort
+  ascending = params[:order] == "asc"
+  active = if sort
+    [sort, ascending || (sort == "name" && params[:order] != "desc")]
+  else
+    rising ? :trending : :requests
+  end
+  primary = { :requests => "Most requested", :trending => "Trending",
+              ["updated", false] => "Updated", ["stars", false] => "Most stars" }
+  other = { ["name", true] => "Name A–Z", ["name", false] => "Name Z–A",
+            ["created", false] => "Newest repositories", ["created", true] => "Oldest repositories",
+            ["updated", true] => "Least recently updated", ["stars", true] => "Fewest stars" }
+  rankings = primary.merge(other)
+  target = lambda do |key|
+    case key
+    when :trending then filters
+    when :requests then measured
+    else
+      measured.merge(sort: key.first, order: (key.last ? "asc" : "desc"))
+    end
+  end
+%>
+<section class="@container" aria-label="Package list controls">
+  <div class="px-4 sm:px-6">
+    <div class="catalog-toolbar">
+      <nav class="ranking-tabs flex min-h-11 flex-wrap items-center gap-x-6 pr-32" aria-label="Package ranking">
+        <% primary.each do |key, label| %>
+          <%= link_to label, trending_path(target.call(key)),
+                      class: class_names("cs-tab hidden min-h-11 items-center @2xl:inline-flex", "cs-active" => key == active),
+                      aria: { current: ("page" if key == active) } %>
+        <% end %>
+        <details name="package-list-controls" class="group">
+          <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1 py-3 text-sm font-medium">
+            <span class="@2xl:hidden"><%= rankings.fetch(active, "Sort packages") %></span>
+            <span class="hidden @2xl:inline"><%= other.fetch(active, "More") %></span>
+            <svg aria-hidden="true" class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor">
+              <path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+            </svg>
+          </summary>
+          <div class="absolute z-10 grid max-h-80 w-56 overflow-y-auto rounded-lg border border-panel-boundary bg-white p-1 shadow-lg dark:bg-gray-900">
+            <% rankings.each do |key, label| %>
+              <%= link_to label, trending_path(target.call(key)),
+                          class: class_names("rounded-md px-3 py-3 text-sm hover:bg-gray-100 dark:hover:bg-gray-800",
+                                             "@2xl:hidden" => primary.key?(key), "font-semibold text-indigo-700 dark:text-indigo-300" => active == key),
+                          aria: { current: ("page" if active == key) } %>
+            <% end %>
+          </div>
+        </details>
+      </nav>
+      <%= render "layouts/index_filters", cur_path: request.path == root_path ? :root_path : :trending_path, cur_id: nil, compact: true %>
+    </div>
+  </div>
+  <% if @trend %>
+    <details class="mt-3 px-4 text-sm text-gray-600 sm:px-6 dark:text-gray-400" data-trend-window>
+      <summary class="catalog-disclosure cursor-pointer">Request increase · 14-day windows</summary>
+      <p class="mt-1"><%= @trend["start"] %> through <%= @trend["end"] %> compared with
+        <%= @trend["previous_start"] %> through <%= @trend["previous_end"] %>.</p>
+    </details>
+  <% elsif rising %>
+    <p>Trending requires two complete 14-day request windows.</p>
+  <% elsif @request_window && (!sort || sort == "name") %>
+    <% first, last = @request_window.values_at(0, -1).map { |date| Date.iso8601(date) } %>
+    <p class="mt-3 px-4 text-xs text-gray-600 sm:px-6 dark:text-gray-400" data-request-window>
+      Package server requests · <span class="whitespace-nowrap"><time datetime="<%= first.iso8601 %>"><%= first.strftime(first.year == last.year ? "%b %-d" : "%b %-d, %Y") %></time>–<time datetime="<%= last.iso8601 %>"><%= last.strftime("%b %-d, %Y") %></time></span>
+    </p>
+  <% elsif !@request_window %>
+    <p>No package-server request window has been observed.</p>
+  <% end %>
+</section>

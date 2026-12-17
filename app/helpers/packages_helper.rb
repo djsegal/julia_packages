@@ -58,7 +58,7 @@ module PackagesHelper
       else
         link.remove_attribute("href")
       end
-    rescue URI::InvalidURIError
+    rescue URI::Error
       link.remove_attribute("href")
     end
     source = package.readme.source_url.to_s
@@ -88,14 +88,25 @@ module PackagesHelper
       html.css("a[href], img[src]").each do |node|
         attribute = node.name == "a" ? "href" : "src"
         value = node[attribute]
+        next if value.start_with?("#")
+
         begin
           uri = URI.parse(value)
-          next if uri.absolute? || uri.host || value.start_with?("#", "/")
+          next if uri.absolute? || uri.host
+          if value.start_with?("/cache/build/")
+            node.remove_attribute(attribute)
+            next
+          end
 
           base = node.name == "a" ? "https://github.com/#{match[1]}/blob" : "https://raw.githubusercontent.com/#{match[1]}"
-          node[attribute] = URI.join("#{base}/#{folder}/", value).to_s
-        rescue URI::InvalidURIError
-          next
+          root_path = value.start_with?("/")
+          if root_path && node.name == "a" && uri.path.end_with?("/")
+            base = "https://github.com/#{match[1]}/tree"
+          end
+          path = root_path ? commit : folder
+          node[attribute] = URI.join("#{base}/#{path}/", value.delete_prefix("/")).to_s
+        rescue URI::Error
+          node.remove_attribute(attribute)
         end
       end
     end
@@ -107,6 +118,9 @@ module PackagesHelper
   def normalize_readme_anchors(html)
     headings = %w[h1 h2 h3 h4 h5 h6]
     original_ids = html.css(headings.map { |tag| "#{tag}[id]" }.join(",")).map { |node| [node, node["id"]] }
+    references = html.css("li[id], p[id], span[id], img[id], a[id], a:not([href])[name]").map do |node|
+      [node, node["id"] || node["name"]]
+    end
     html.css("[id], a[name]").each do |node|
       node.remove_attribute("id")
       node.remove_attribute("name") if node.name == "a"
@@ -114,7 +128,7 @@ module PackagesHelper
     targets = {}
     add_target = lambda do |heading, fragment|
       next unless heading && fragment.valid_encoding? && fragment.bytesize <= 200 &&
-        fragment.match?(/\A[\p{L}\p{M}\p{N}_-]+\z/) && !targets.key?(fragment)
+        fragment.match?(/\A[\p{L}\p{M}\p{N}_.!-]+\z/) && !targets.key?(fragment)
 
       heading["id"] ||= "package-readme-#{fragment}"
       targets[fragment] = "##{heading["id"]}"
@@ -130,9 +144,29 @@ module PackagesHelper
       add_target.call(heading, URI::DEFAULT_PARSER.unescape(link["href"].delete_prefix("#")))
       link.remove
     end
+    references.each { |node, id| add_target.call(node, id) }
+    # Pandoc spells out emoji in IDs. GitHub drops them but keeps adjacent spaces as hyphens.
+    original_ids.each do |heading, _|
+      next unless heading.text.match?(/\p{So}/)
+
+      fragment = heading.text.strip.downcase.gsub(/[^\p{L}\p{M}\p{N}_ -]/, "").tr(" ", "-")
+      add_target.call(heading, fragment)
+    end
+    # Preserve exact IDs first. Only accept a case variant when it identifies a single target.
+    folded = targets.group_by { |id, _| id.downcase }
     html.css('a[href^="#"]').each do |link|
       fragment = URI::DEFAULT_PARSER.unescape(link["href"].delete_prefix("#"))
-      link["href"] = targets[fragment] if targets.key?(fragment)
+      next unless fragment.valid_encoding?
+
+      key = targets.key?(fragment) ? fragment : fragment.delete_prefix("user-content-")
+      variants = folded[key.downcase]
+      target = targets[key] || (variants.first.last if variants&.one?)
+      if target
+        link["href"] = target
+      elsif !%w[install readme].include?(fragment)
+        # Keep the author's label when the README has no matching destination.
+        link.remove_attribute("href")
+      end
     end
   end
 

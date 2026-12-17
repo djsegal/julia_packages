@@ -16,15 +16,20 @@
 
       <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
         <section class="catalog-panel space-y-4">
+          <a href="/packages" data-browser-back data-turbolinks="false" class="font-medium text-sm text-indigo-700 dark:text-indigo-300 hover:underline" hidden>Back to results</a>
             <div class="flex items-center gap-4">
-              <%= render "avatar", user: @user, namespace: @namespace_url, size: "h-16 w-16" %>
+              <%= render "avatar", user: @user, namespace: @namespace_url, size: "h-16 w-16" unless @user.unattributed? %>
               <div class="min-w-0">
                 <h1 class="break-words text-xl font-medium text-gray-900"><%= @user.display_name %></h1>
                 <p class="mt-1 text-sm text-gray-700">
-                  <% year = @user.packages.minimum(:created)&.year %>
-                  <%= pluralize(@verified_package_count, "verified package") %><%= " · first repository in #{year}" if year && !@user.unattributed? %>
+                  <% if @user.unattributed? %>
+                    <%= pluralize(number_with_delimiter(@verified_package_count), "package") %> without a known publisher.
+                  <% else %>
+                    <% year = @user.packages.minimum(:created)&.year %>
+                    <%= pluralize(number_with_delimiter(@verified_package_count), "package") %><%= " · first repository in #{year}" if year %>
+                  <% end %>
                 </p>
-                <%= link_to "Forge namespace", @namespace_url, class: "mt-1 inline-block text-sm text-indigo-700 underline" if @namespace_url %>
+                <%= link_to (@namespace_url.start_with?("https://github.com/") ? "View on GitHub" : "Publisher profile"), @namespace_url, class: "mt-1 inline-block text-sm text-indigo-700 underline" if @namespace_url %>
               </div>
             </div>
             <% if (activity = @publisher_activity) %>
@@ -32,12 +37,12 @@
                 <h2 id="publisher-activity" class="font-semibold text-gray-900">Repository activity</h2>
                 <p class="mt-1">
                   <%= l(activity[:start], format: :long) %> through <%= l(activity[:finish] - 1, format: :long) %> UTC.
-                  Observed <%= activity[:known] %> of <%= activity[:eligible] %> eligible repositories in this namespace.
+                  Activity data covers <%= activity[:known] %> of <%= activity[:eligible] %> repositories for these 12 weeks.
                 </p>
                 <% if activity[:known].positive? %>
-                  <p><%= pluralize(activity[:commits], "commit") %> in observed repository heads.</p>
+                  <p><%= pluralize(activity[:commits], "commit") %> on the recorded default branches.</p>
                 <% else %>
-                  <p>Commit count unknown.</p>
+                  <p>Commit counts are unavailable for this period.</p>
                 <% end %>
                 <% if activity[:checked] < activity[:eligible] %>
                   <p>Checked receipts for <%= activity[:checked] %> repositories.</p>
@@ -101,9 +106,7 @@
             <% end %>
         </section>
 
-        <%= render partial: 'layouts/index_tabs', locals: { cur_path: :usr_path, cur_id: @user.slug } %>
-
-        <%= render partial: 'layouts/index_list', locals: { package_header: ("Namespace" unless @user.unattributed?) } %>
+        <%= render partial: 'layouts/index_list', locals: { cur_path: :usr_path, cur_id: @user.slug, package_header: nil, list_title: (@user.unattributed? ? "Packages" : "Packages by #{@user.display_name}") } %>
 
         <div id="div_next_link">
           <%= render partial: 'layouts/next_link' %>

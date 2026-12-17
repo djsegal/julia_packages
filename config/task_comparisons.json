@@ -148,6 +148,7 @@
     "reviewed_on": "2026-12-10",
     "packages": {
       "27fb9038-6a9d-4e07-8d5d-d0805b53c4cb": {
+        "blob": "32a3a01c3189d474c028cbe061b12b4b124e2cff",
         "name": "AstroCoords",
         "path": "docs/src/coordinates/GEqOE.md",
         "registry": "23338594-aafe-5451-b93e-139f81909106",
@@ -218,7 +219,7 @@
   "zstandard-streams": {
     "task": "Read a Zstandard stream",
     "title": "Compare Zstandard stream readers",
-    "reviewed_on": "2026-12-10",
+    "reviewed_on": "2026-12-17",
     "current_release": true,
     "packages": {
       "6b39b394-51ab-5f42-8807-6242bab2b4c2": {
@@ -237,18 +238,17 @@
         ]
       },
       "357b4dbe-ca3e-425f-8b58-c37fe13fa826": {
-        "role": "Decodes Zstandard in Julia and can wrap an existing readable IO stream. The release README records limited vetting.",
+        "role": "Decodes Zstandard in Julia. InflateZstdStream wraps any readable IO object. The README recommends review and testing before production use.",
         "registry": "23338594-aafe-5451-b93e-139f81909106",
-        "version": "0.2.1",
-        "tree": "386dc3a71a9af02ea68afa95505e20b40e8df7de",
-        "source": "https://storage.julialang.net/package/357b4dbe-ca3e-425f-8b58-c37fe13fa826/386dc3a71a9af02ea68afa95505e20b40e8df7de",
+        "version": "0.2.2",
+        "tree": "5be30a4433f213cdee7d81b9b920cb9bf1279292",
         "path": "README.md",
-        "blob": "1c641670be09bf75e06e9da18ce1879af490d2f0",
+        "blob": "5025ba0297c9e365883c90bfaca4a6ee1474900b",
         "name": "ZstdInflate",
-        "passage": "0d80ddff9e5a697ce609c1e85a2b277b36e6e27e3950a2f6afcff3b0611820d2",
+        "passage": "01697b11c727f88a09a87af0db5845a5e656b1eba0503c711bf70ad60acadb26",
         "proof_lines": [
-          34,
-          49
+          3,
+          47
         ]
       }
     }
@@ -742,7 +742,7 @@
       "b8a86587-4115-5ab1-83bc-aa920d37bbce": {
         "blob": "c3e447a5bfe2ce335df443d97fd757586c0ffe39",
         "name": "NearestNeighbors",
-        "passage": "c6ab6037aeb8c81de098428458750f5829718c6b3ebab1faf53008c6bf59bb2c",
+        "passage": "361a07e0f78d538aa80490b76efb40a79910634a0f37eed40c138fe08d8b5210",
         "path": "README.md",
         "proof_lines": [
           23,
@@ -750,11 +750,11 @@
         ],
         "registry": "23338594-aafe-5451-b93e-139f81909106",
         "role": "Find the closest points or points within a radius using KDTree. The package also offers BallTree and BruteTree.",
-        "tree": "a39bf5ba9803e2020ded3073881f67bf81f8532b",
-        "version": "1.0.0"
+        "tree": "9275214d1031c9f13822fae0ea60e2904f0c94fa",
+        "version": "1.1.0"
       }
     },
-    "reviewed_on": "2026-12-11",
+    "reviewed_on": "2026-12-16",
     "task": "Find nearest neighbors",
     "title": "Compare exact and approximate nearest-neighbor search"
   },

@@ -17,9 +17,9 @@
       <%= render "layouts/index_navbar", search_path: cat_path(@topic_slug), search_suggestions: false %>
     <% end %>
 
-    <main class="cs-index-main" x-data onscroll="loadNextPage()">
+    <main class="cs-index-main flex flex-col" x-data onscroll="loadNextPage()">
 
-      <div class="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
+      <div class="mx-auto w-full max-w-6xl grow shrink-0 space-y-8 px-4 sm:px-6 lg:px-8" data-layout-grid>
         <p class="px-4 text-sm text-gray-600 sm:px-6 dark:text-gray-300">
           <% if (subject = $sub_category_map[@category.name]) %>
             <%= link_to subject, cat_path(subject.parameterize, filters.except("topic")), class: "text-indigo-700 underline dark:text-indigo-300" %>
@@ -38,9 +38,7 @@
           </section>
         <% end %>
 
-        <%= render partial: 'layouts/index_tabs', locals: { cur_path: :cat_path, cur_id: @topic_slug } %>
-
-        <%= render partial: 'layouts/index_list', locals: { package_header: @category.name, heading: :h1 } %>
+        <%= render partial: 'layouts/index_list', locals: { cur_path: :cat_path, cur_id: @topic_slug, package_header: @category.name, heading: :h1 } %>
 
         <div id="div_next_link">
           <%= render partial: 'layouts/next_link' %>

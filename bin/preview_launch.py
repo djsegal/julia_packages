@@ -7,7 +7,7 @@ import signal
 import subprocess
 import sys
 
-ROOT = Path('${JULIAPACKAGES_DATA}')
+ROOT = Path(os.environ['JULIAPACKAGES_DATA'])
 TOOLCHAIN = ROOT / 'toolchains/bin'
 
 
@@ -30,7 +30,7 @@ def main():
     env = {**os.environ, 'PATH': f'{TOOLCHAIN}:{ROOT / "gems/bin"}:/usr/bin:/bin',
            'RAILS_ENV': 'production', 'RAILS_LOG_LEVEL': 'info', 'SECRET_KEY_BASE_DUMMY': '1',
            'JULIAPACKAGES_ORIGIN': origin, 'JULIAPACKAGES_DATA': str(ROOT),
-           'JULIAPACKAGES_JULIA_ROOT': '${JULIAPACKAGES_JULIA_ROOT}',
+           'JULIAPACKAGES_JULIA_ROOT': os.environ.get('JULIAPACKAGES_JULIA_ROOT', str(Path(__file__).resolve().parents[2] / 'JuliaPackages.jl')),
            'JULIAPACKAGES_PG_SOCKET': str(socket), 'TMPDIR': str(socket),
            'PIDFILE': str(ROOT / 'maintenance' / f'preview-{port}.pid'),
            'DATABASE_URL': f'postgresql:///julia_packages_development?host={socket}&username={getpass.getuser()}',

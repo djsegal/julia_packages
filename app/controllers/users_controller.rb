@@ -18,7 +18,10 @@ class UsersController < ApplicationController
     else
       User.where(packages_count: 2..Float::INFINITY)
     end
-    user_scope = user_scope.order(packages_count: :desc, id: :asc)
+    user_scope = user_scope.where.not(name: "Unknown", slug: "unknown").order(packages_count: :desc, id: :asc)
+    if @namespace_query.blank? && browse_page == 1
+      @unattributed = User.find_by(name: "Unknown", slug: "unknown")
+    end
 
     @pagy, @users = pagy(user_scope, items: 25, page: browse_page)
     ranked = Package.where(user_id: @users.map(&:id))
@@ -31,6 +34,12 @@ class UsersController < ApplicationController
   # GET /users/1
   # GET /users/1.json
   def show
+    # A clean import never creates publishers known only from excluded fixtures.
+    if @user.packages_count.to_i.zero? && !@user.packages.exists? &&
+        Package.unscoped.exists?(user_id: @user.id, fixture_excluded: true)
+      return head :not_found
+    end
+
     set_packages @user.packages
     unless @user.unattributed?
       @namespace_url = @user.namespace_url(@user.packages.where.not(repository_url: nil).order(:id).pick(:repository_url))
@@ -41,15 +50,20 @@ class UsersController < ApplicationController
         candidates = verified.where(user_id: @user.id)
         if @namespace_url
           previous = "#{Package.sanitize_sql_like(@namespace_url)}/%"
-          candidates = candidates.or(verified.where(<<~SQL.squish, previous))
-            EXISTS (SELECT 1 FROM jsonb_array_elements(COALESCE(catalog_metadata->'source_history', '[]')) AS event
-                    WHERE event->>'kind' = 'publisher_repository_move' AND event->>'previous_repository' ILIKE ?)
+          candidates = candidates.or(verified.where(<<~SQL.squish, previous: previous))
+            catalog_metadata ? 'source_history' AND
+            EXISTS (SELECT 1 FROM jsonb_array_elements(catalog_metadata->'source_history') AS event
+                    WHERE event->>'kind' = 'publisher_repository_move' AND event->>'previous_repository' ILIKE :previous)
           SQL
         end
         moves = reviews.fetch("moves").select do |move|
           move.values_at("previous_repository", "repository").any? { |repository| @user.namespace_url(repository) }
         end.group_by { |move| move.fetch("uuid") }
-        @publisher_history = candidates.or(verified.where(uuid: moves.keys)).order(:name, :uuid).filter_map do |package|
+        # Reviewed moves can exist independently of the catalog's own history.
+        candidates = candidates.where("catalog_metadata @? '$.release_fields[*].project.authors' OR catalog_metadata ? 'source_history'")
+        history = candidates.or(verified.where(uuid: moves.keys)).order(:name, :uuid)
+          .select(:id, :name, :uuid, :repository_url, :catalog_metadata)
+        @publisher_history = history.filter_map do |package|
           package.publisher_timeline(@user, reviewed_moves: moves.fetch(package.uuid, []))
         end
         authors = reviews.fetch("authors").select do |author|
@@ -118,7 +132,7 @@ class UsersController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_user
-      @user = User.friendly.find(params[:id].downcase)
+      @user = User.find_permalink(params[:id].downcase)
     end
 
     # Only allow a list of trusted parameters through.

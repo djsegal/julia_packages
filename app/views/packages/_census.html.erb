@@ -1,0 +1,21 @@
+<% [outcome, *outcome.fetch("other_platforms", [])].each do |result| %>
+  <span class="block">
+    <% case result["status"] %>
+    <% when "exercised_by_dependent" %>
+      Exercised by a dependent on <%= result["platform"] %>. No direct build recorded on this platform.
+    <% when "not_built_no_observed_use" %>
+      No build scheduled. No requests observed from <%= result.dig("window", "start") %> through <%= result.dig("window", "end") %>.
+    <% when "pending" %>
+      Pending for <%= result["version"] %>
+    <% else %>
+      <%= (result["reason"].presence || result["status"]).humanize %> on <%= result["platform"] %>.
+      <% if PackageCensus.infrastructure_or_coverage?(result["reason"].presence || result["status"]) %>
+        Infrastructure or coverage limit; not a confirmed package failure.
+      <% end %>
+      <% if result["scope"] == "historical_or_unknown" %>
+        Earlier or unrecorded registry environment.
+      <% end %>
+    <% end %>
+  </span>
+<% end %>
+<span class="block text-sm">Tier <%= outcome["tier"] %> · Census published <%= outcome["published_at"] %></span>

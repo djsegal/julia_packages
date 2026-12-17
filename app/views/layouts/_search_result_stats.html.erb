@@ -10,7 +10,7 @@
   <% end %>
   <% requests = package.catalog_metadata.dig("downloads", "successful_user_requests") %>
   <span title="Successful package-server requests in the observed window">
-    <%= requests ? "#{number_with_delimiter(requests)} downloads" : "Downloads unknown" %>
+    <%= requests ? "#{number_with_delimiter(requests)} #{'request'.pluralize(requests)}" : "Requests unknown" %>
   </span>
   <span title="Repository stars">
     <%= package.stars ? "#{number_with_delimiter(package.stars)} #{'star'.pluralize(package.stars)}" : "Stars unknown" %>

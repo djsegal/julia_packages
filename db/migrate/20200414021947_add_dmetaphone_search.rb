@@ -1,5 +1,7 @@
 class AddDmetaphoneSearch < ActiveRecord::Migration[6.0]
   def self.up
+    return unless connection.extension_enabled?("fuzzystrmatch")
+
     say_with_time("Adding support functions for pg_search :dmetaphone") do
       execute <<-'SQL'
 CREATE OR REPLACE FUNCTION pg_search_dmetaphone(text) RETURNS text LANGUAGE SQL IMMUTABLE STRICT AS $function$
@@ -10,6 +12,8 @@ $function$;
   end
 
   def self.down
+    return unless connection.extension_enabled?("fuzzystrmatch")
+
     say_with_time("Dropping support functions for pg_search :dmetaphone") do
       execute <<-'SQL'
 DROP FUNCTION pg_search_dmetaphone(text);

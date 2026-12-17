@@ -1,3 +1,4 @@
+<% content_for :page_title, "Publishers" %>
 <p id="notice"><%= notice %></p>
 
 <div class="cs-index-shell">
@@ -10,24 +11,24 @@
 
     <main class="cs-index-main">
 
-      <div class="max-w-4xl mx-auto px-8">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="pt-5 mt-0.5 pb-4 mb-2">
 
           <div class="bg-white shadow overflow-hidden rounded-md">
 
             <div class="bg-white px-4 py-6 sm:px-6">
-              <h1 class="text-xl leading-6 text-gray-700">
+              <h1 class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">
                 Publishers
               </h1>
-              <%= form_with url: users_path, method: :get, local: true, class: "mt-4 flex flex-wrap items-end gap-2" do |form| %>
+              <%= form_with url: users_path, method: :get, local: true, class: "jp-publisher-search mt-4 flex flex-wrap items-end gap-2" do |form| %>
                 <% package_navigation_params.each do |key, value| %>
                   <%= hidden_field_tag key, value, id: nil %>
                 <% end %>
                 <div class="min-w-0">
                   <%= form.label :namespace, "Publisher name", class: "block text-sm text-gray-700" %>
-                  <%= form.search_field :namespace, value: @namespace_query, class: "mt-1 max-w-full rounded-md border border-panel-boundary bg-white px-3 py-2 text-gray-700" %>
+                  <%= form.search_field :namespace, value: @namespace_query, placeholder: "e.g. SciML", class: "mt-1 max-w-full rounded-md border border-panel-boundary bg-white px-3 py-2 text-gray-700" %>
                 </div>
-                <%= form.submit "Find publisher", class: "cs-pagination-button" %>
+                <%= form.submit "Search", class: "cs-pagination-button" %>
                 <%= link_to "Clear", users_path(package_navigation_params), class: "cs-pagination-button" if @namespace_query.present? %>
               <% end %>
             </div>
@@ -37,6 +38,12 @@
             <% else %>
               <%= render partial: 'users_list', locals: { init_params: package_navigation_params } %>
               <%= render partial: 'users_pagination', locals: { init_params: package_navigation_params.merge(namespace: @namespace_query.presence).compact } %>
+            <% end %>
+            <% if @unattributed %>
+              <p class="border-t border-panel-boundary px-4 py-4 text-sm sm:px-6">
+                <%= link_to "Browse packages without a known publisher", usr_path(@unattributed, package_navigation_params),
+                            class: "text-indigo-700 underline dark:text-indigo-300" %>
+              </p>
             <% end %>
 
           </div>

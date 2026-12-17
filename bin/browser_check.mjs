@@ -95,7 +95,7 @@ try {
       assert.ok(textContrast >= 4.5, path);
       if (path === "/trending") {
         assert.ok(await evaluate('document.querySelector("[data-trend-window]").innerText.includes("14-day")'));
-        assert.equal(await evaluate('document.querySelector("select#sort").selectedOptions[0].text'), "Request increase");
+        assert.equal(await evaluate('document.querySelector(".ranking-tabs .cs-active").textContent'), "Trending");
       }
       if (path === "/p/example?section=tests#pkgeval") {
         assert.ok(await evaluate('document.querySelector("#pkgeval").parentElement.innerText.includes("development commit")'));
@@ -121,7 +121,7 @@ try {
             rowWidth: row.borderTopWidth,
             rowColor: row.borderTopColor,
             background: panel.backgroundColor,
-            sort: sort.selectedOptions[0].text
+            sort: sort ? sort.selectedOptions[0].text : document.querySelector(".ranking-tabs .cs-active").textContent
           };
         })()`);
         assert.equal(borders.panelWidth, "1px", path);

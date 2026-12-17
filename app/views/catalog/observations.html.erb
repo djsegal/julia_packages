@@ -40,6 +40,10 @@
           <% if event["kind"] == "runtime_observation" %>
             · <%= event["phase"].capitalize %> · <%= event["status"].humanize %> · Julia <%= event["julia"] %> · <%= event["platform"] %>
             <% if (reason = event.dig("result", "reason")) %> · <%= reason %><% end %>
+          <% elsif event["kind"] == "runtime_regression" %>
+            · Measured regression · <%= event["summary"] %>
+            <p class="mt-1 break-all text-xs">Baseline receipt <code><%= event["baseline_receipt_sha256"] %></code>
+              · Measurement receipt <code><%= event["receipt_sha256"] %></code></p>
           <% else %>
             · <%= {"release" => archive_observation_label(event["method"]), "registry_addition" => "Added to #{event.fetch('registry_name', 'General')}",
                  "registry_yank" => "Yanked in #{event.fetch('registry_name', 'General')}"}.fetch(event["kind"], "Release observation") %>

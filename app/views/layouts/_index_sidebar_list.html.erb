@@ -19,10 +19,10 @@
     <%= inline_svg_tag "nav-database.svg", class: "sidebar-icon" %>
     All Packages
   <% end %>
-  <%= link_to trending_path(init_params), class: "cs-sidebar-tab group",
+  <%= link_to trending_path(init_params.except(:order, :sort)), class: "cs-sidebar-tab group",
       aria: { current: ("page" if [trending_path, root_path].include?(request.path)) } do %>
     <%= inline_svg_tag "nav-stats-dots.svg", class: "sidebar-icon" %>
-    Trending
+    Rankings
   <% end %>
   <%= link_to categories_path(init_params), class: "cs-sidebar-tab group",
       aria: { current: ("page" if [categories_path, cats_path].include?(request.path)) } do %>
@@ -37,11 +37,20 @@
 </div>
 <nav class="my-4 border-y border-list-divider py-3" aria-label="Explore">
   <h3 class="px-2 text-xs font-medium text-gray-500 dark:text-gray-400">Explore</h3>
+  <%= link_to saved_packages_path, data: { turbolinks: false }, class: "cs-sidebar-tab" do %>
+      Saved packages<span data-saved-count></span>
+    <% end %>
+  <a class="cs-sidebar-tab" href="<%= selected_packages_path %>" data-list-compare data-turbolinks="false" hidden>Review comparison</a>
+  <%= link_to "Catalog charts", package_charts_path, data: { turbolinks: false }, class: "cs-sidebar-tab" %>
+  <%= link_to "Package ecosystems", explore_ecosystems_path, class: "cs-sidebar-tab" %>
   <%= link_to "Compare packages", compare_path, class: "cs-sidebar-tab" %>
   <%= link_to "Coverage", coverage_path, class: "cs-sidebar-tab" %>
   <% if catalog_changes_available? %>
     <%= link_to "Recent releases", changes_path, class: "cs-sidebar-tab" %>
     <%= link_to "First observed registrations", observations_path(kind: "first_registration"), class: "cs-sidebar-tab" %>
+  <% end %>
+  <% if ENV["JULIAPACKAGES_DOWNLOADS"] == "1" %>
+    <%= link_to "Download app", "/download/", data: { turbolinks: false }, class: "cs-sidebar-tab" %>
   <% end %>
 </nav>
 <% @taxonomy_counts ||= Category.taxonomy_package_counts %>
@@ -51,13 +60,13 @@
   <% $category_map.each do |subject, topics| %>
     <details data-taxonomy-subject="<%= subject.parameterize %>" <%= "open" if active_subject == subject %>>
       <summary class="cs-sidebar-tab catalog-disclosure min-h-11 cursor-pointer gap-2 focus-visible:outline-2 focus-visible:outline-indigo-600<%= ' active' if active_subject == subject %>">
-        <span class="min-w-0 break-words"><%= subject %></span>
+        <span class="min-w-0 text-balance break-words"><%= subject %></span>
         <span class="ml-auto shrink-0 tabular-nums"><%= number_with_delimiter(@taxonomy_counts.fetch(subject, 0)) %><span class="sr-only"> packages</span></span>
       </summary>
-      <div class="ml-3 border-l border-list-divider pl-1">
-        <%= link_to subject, cat_path(subject.parameterize, init_params), class: "cs-sidebar-tab",
-                    aria: { current: ("page" if @category&.name == subject) } %>
-        <%= render "categories/topic_links", topics: topics, filters: init_params,
+      <div class="subject-links ml-4 border-l border-list-divider py-1 pl-2">
+        <%= link_to "View all", cat_path(subject.parameterize, init_params), class: "cs-sidebar-tab",
+                    aria: { label: "View all #{subject} packages", current: ("page" if @category&.name == subject) } %>
+        <%= render "categories/topic_links", topics: topics, filters: init_params, sidebar: true,
                    link_classes: "cs-sidebar-tab min-h-11 gap-2" %>
       </div>
     </details>

@@ -1,5 +1,5 @@
 class PackageDiscovery
-  LIST_COLUMNS = %w[id name slug description stars registered uuid updated created repository_url catalog_metadata]
+  LIST_COLUMNS = %w[id name slug description stars registered uuid user_id fixture_excluded updated created repository_url catalog_metadata]
     .map { |column| "packages.#{column}" }.freeze
   PREVIEW_COLUMNS = %w[packages.id packages.name packages.slug packages.description].freeze
 
@@ -21,6 +21,7 @@ class PackageDiscovery
       token.match?(/\A[@\p{L}_][\p{L}\p{N}_.]*!?\z/) && token.match?(/[.!@]/) ||
       EvidencePassage.reviewed_task_ids(query).any? || EvidencePassage.task_query(token).present? ||
       (token.match?(/\s/) && EvidencePassage::TASK_VERB.match?(token)) ||
+      token.match?(/\A(?:wrap|call)\s+\S+\s+\S/) ||
       token.match?(/\bstiff (?:odes?|differential equations?)\b/)
   end
 
@@ -28,7 +29,7 @@ class PackageDiscovery
     query.downcase.delete_suffix(".jl").match?(/\A[\p{L}][\p{L}\p{N}_]{2,62}\z/)
   end
 
-  def self.search(scope, query, fields: LIST_COLUMNS, include_evidence: false)
+  def self.search(scope, query, fields: LIST_COLUMNS, include_evidence: false, result_limit: nil)
     return scope.none if RuntimeManual.malformed_qualification?(query)
 
     identities = PackageSearch.identity(scope, query, fields: fields)
@@ -88,8 +89,22 @@ class PackageDiscovery
     end
     capability = PackageTaskSearch.match(include_evidence ? PackageTaskSearch.reviewed_ids(scope, query) : [])
     education = "WHEN #{PackageTaskSearch::DESCRIPTION} THEN 11" if PackageTaskSearch.demote?(query)
-    matches = PackageSearch.join_matching_ids(scope, [prefix, component, adjacent, typo, subject, capability, readme_match, release_match],
-                                              extra_sources: [metadata.to_sql])
+    sources = [metadata.to_sql]
+    predicates = [prefix, component, adjacent, typo, capability, readme_match, release_match]
+    if result_limit && EvidencePassage.short_topic?(token)
+      # A subject alone ranks below name and description hits. Retain English
+      # stems even when the simple prefix search missed them.
+      higher = scope.where(id: metadata).where("#{name_match} OR #{description}")
+      higher = higher.where.not(PackageTaskSearch::DESCRIPTION) if education
+      enough = higher.reorder(nil).reselect("packages.id").distinct.limit(1).offset(result_limit - 1)
+      english = Package.unscoped.where("catalog_rank_vector @@ #{terms}").select(:id)
+      eligible = PackageSearch.reviewed_subjects(token)
+        .where("NOT EXISTS (#{enough.to_sql}) OR labels.package_id IN (#{english.to_sql})")
+      sources << eligible.select("labels.package_id AS id").to_sql
+    else
+      predicates << subject
+    end
+    matches = PackageSearch.join_matching_ids(scope, predicates, extra_sources: sources)
     reason = <<~SQL.squish
       CASE WHEN #{prefix} THEN 'Name prefix'
            WHEN #{component} THEN 'Name component'
@@ -140,7 +155,8 @@ class PackageDiscovery
     return [] unless token.length >= 3 && token.match?(/[\p{L}\p{N}]/)
 
     distance = "lower(packages.name) <-> #{Package.connection.quote(token)}"
-    scope.reorder(Arel.sql(distance)).limit(limit).pluck(:name)
+    # Namesakes share one suggestion link. Break distance ties before limiting.
+    scope.group("packages.name").reorder(Arel.sql(distance), :name).limit(limit).pluck(:name)
   end
 
   def self.categories(packages)

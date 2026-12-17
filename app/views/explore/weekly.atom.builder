@@ -13,7 +13,7 @@ xml.feed xmlns: "http://www.w3.org/2005/Atom" do
       date = row[:date] || "#{row.fetch(:ending).iso8601}T00:00:00Z"
       link = row[:source] || pkg_url(package)
       xml.entry do
-        xml.id row[:source] || pkg_url(package, discovery: label.parameterize, observed: date.first(10))
+        xml.id row[:source] || explore_weekly_url(anchor: "#{package.uuid}-#{label.parameterize}-#{date.first(10)}")
         xml.title [package.name, row[:tag], label].compact.join(" · ")
         xml.link href: link
         xml.updated date

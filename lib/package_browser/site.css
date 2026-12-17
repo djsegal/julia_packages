@@ -1,0 +1,34 @@
+/* The Rails page owns its navigation and filters. Size the shared controls to the remaining space. */
+:host{container-type:inline-size}
+.browser{padding:0 20px 20px;background:var(--paper);border-radius:0 0 16px 16px}
+#workspace{gap:16px;grid-template-columns:minmax(0,1.4fr) minmax(355px,1fr)}
+#detail{top:78px;max-height:calc(100dvh - 94px);padding:20px}
+.entry{padding-inline:17px}
+@container(max-width:940px){.entry{padding-inline:13px}.browser{padding-inline:13px}#detail{padding:16px}.actions.quick>*{padding-inline:9px}}
+@container(max-width:799px){.browser{padding:0 12px 12px}#detail{position:relative;max-height:none;top:0;margin-top:0!important}.entry{padding-inline:12px}.browser .entry.chosen:has(.choose:hover){background:var(--soft)}}
+@container(max-width:420px){.entry{padding-inline:10px}.browser{padding:0 8px 8px}.entry .avatar{width:31px;height:31px}.entry-title{font-size:16px}.entry .icon{margin-right:-4px}#detail{padding:14px}}
+
+.library{padding:10px 0;background:none;color:var(--ink)}
+.library h1,.library h2,.library h3{margin:0;line-height:1.26;letter-spacing:-.025em}
+.library h1{font-size:clamp(24px,4vw,31px)}
+.library h2{font-size:20px}
+.library .guide-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.library :is(.guide-head a,.actions>*,.link,summary){min-height:44px}
+.library .link{font-size:14px}
+.library .pane{padding:22px;border:1px solid var(--rule);border-radius:16px;background:var(--paper);min-width:0}
+.library .pane p{margin:8px 0 0;color:var(--muted)}
+.library .pane summary{cursor:pointer;color:var(--brand);font-weight:550;padding:12px 0}
+.library .caption{font-size:14px}
+.library :is(input:not([type=range]),select){width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:10px;color:inherit;background:var(--paper);font:inherit;font-size:16px;min-width:0}
+.library-filter{display:grid;grid-template-columns:1fr minmax(0,200px);gap:10px;margin:18px 0 10px}
+.library select{appearance:auto}
+.library #results{margin-top:12px}
+.library #total{font-weight:530}
+.library .actions{flex-wrap:wrap}
+.library .no-match{padding:22px}
+@container(max-width:550px){
+ .library .pane{padding:16px}
+ .library-filter{grid-template-columns:minmax(0,1fr) minmax(134px,39%)}
+ .library-filter select,.library-filter input{padding:6px}
+ .library .link{font-size:13px}
+}

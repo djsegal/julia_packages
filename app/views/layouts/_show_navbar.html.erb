@@ -1,3 +1,4 @@
+<% content_for :catalog_navigation_rendered, "true" %>
 <nav class="catalog-topbar relative z-10 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
 
   <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
@@ -11,12 +12,12 @@
 
         <div class="flex min-w-0 flex-1 items-center justify-center lg:ml-6 lg:justify-end">
           <div class="w-full max-w-lg lg:max-w-xs">
-            <%= render "layouts/package_search", id: "search", label: "Search packages", value: package_query, primary: true %>
+            <%= render "layouts/package_search", id: local_assigns.fetch(:field_id, "search"), label: "Search packages", value: (package_query unless local_assigns[:field_id]), primary: true %>
           </div>
         </div>
       </div>
 
-      <%= link_to "⌘K", packages_path, aria: { label: "Search shortcut", keyshortcuts: "Meta+K Control+K" }, title: "Search (⌘K or Ctrl+K)", data: { package_jump: true },
+      <%= link_to "Search", packages_path, aria: { label: "Search shortcut", keyshortcuts: "Meta+K Control+K" }, title: "Search (⌘K or Ctrl+K)", data: { package_jump: true },
                   class: "my-auto inline-flex min-h-11 items-center rounded-md px-2 text-sm font-medium sm:px-3 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800" %>
       <%= render "layouts/settings_dropdown" %>
     </div>

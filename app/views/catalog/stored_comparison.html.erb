@@ -1,0 +1,11 @@
+<% content_for :page_title, "Stored comparison · #{@difference[:name] || @uuid}" %>
+<main class="mx-auto max-w-4xl px-4 py-8 sm:px-8">
+  <nav class="mb-5 flex flex-wrap gap-4 text-sm text-indigo-700 dark:text-indigo-300">
+    <%= link_to "Catalog", root_path, class: "underline" %>
+    <%= link_to "Comparison JSON", "/api/v1#{request.path}?#{request.query_parameters.to_query}", class: "underline" %>
+    <%= link_to "Snapshot manifest", "/api/v1/snapshots/#{@snapshot}", class: "underline" %>
+  </nav>
+  <h1 class="wrap-anywhere text-3xl font-semibold"><%= @difference[:name] || @uuid %> · <%= @compare_version %> to <%= @version %></h1>
+  <p class="mt-2 break-all text-sm">Package <code><%= @uuid %></code> · Registry <code><%= @registry %></code></p>
+  <%= render "stored_diff", difference: @difference, snapshot: @snapshot, registry: @registry, uuid: @uuid %>
+</main>

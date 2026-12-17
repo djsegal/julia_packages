@@ -1,0 +1,36 @@
+intent	query_a	query_b
+task	see which frequencies are present in a sampled signal	compute a fast Fourier transform of a real array
+task	train a small neural network on my labeled data	define dense layers and backpropagate a loss with gradient descent
+task	summarize each group of rows in a table	split apply combine aggregation on a data frame
+task	load a Parquet file exported from a data lake	read columnar parquet data into a Julia table
+task	keep several large numeric datasets in one binary file	read and write datasets in an HDF5 container
+task	save my workspace variables to disk and reload them tomorrow	persist arbitrary Julia objects to a file
+task	convert meeting times between New York and Tokyo	handle time zones and daylight saving for timestamps
+task	pick which warehouses to open when decisions are yes or no	solve a mixed integer linear program
+task	build a circuit model by connecting resistors and capacitors	acausal equation based modeling of physical components
+task	draw a picture of a network with labeled nodes	plot a graph layout of vertices and edges
+task	choose a perceptually uniform palette for a heatmap	convert colors between RGB HSV and Lab color spaces
+task	make an animated GIF of a figure changing over time	record plot frames into an animation file
+task	read individual frames out of an mp4 file	decode video into a sequence of image arrays
+task	quick plot right inside the terminal with no GUI	text based line chart printed in the REPL
+task	notebook where dependent cells rerun when I edit one	reactive notebook environment for Julia
+task	find out why my function is slow because of type instability	detect runtime dispatch and inference failures in Julia code
+task	automatically tidy the indentation and spacing of my source files	format Julia code to a consistent style
+task	pick up edits to my package without restarting the REPL	automatically reload modified source code in a running session
+task	send log messages to a file as well as the console	compose loggers with filters and file sinks
+task	avoid recomputing an expensive function for the same inputs	memoize function results in a cache
+task	start Julia workers on nodes allocated by Slurm	add distributed worker processes through an HPC batch scheduler
+task	pass messages between ranks on a supercomputer	MPI bindings for distributed memory parallel programs
+task	simulate a quantum circuit with a handful of qubits	state vector simulation of quantum gates
+task	load a protein structure downloaded from the PDB	parse macromolecular atom coordinates from PDB or mmCIF files
+task	read DNA reads from a FASTQ file	parse FASTA and FASTQ sequence records
+task	open a telescope image stored as FITS	read FITS image and table extensions
+task	solve an elasticity problem on an unstructured mesh	finite element assembly and solution of PDEs
+task	triangulate a set of scattered 2D points	compute a Delaunay triangulation and Voronoi tessellation
+task	estimate how long patients survive when some drop out of the study	Kaplan Meier estimator and Cox proportional hazards with censored data
+task	regression with a separate random intercept for every subject	fit linear mixed effects models
+task	nonparametric regression that also reports predictive uncertainty	fit a Gaussian process with a kernel to noisy data
+task	multiply multidimensional arrays using index notation like ij,jk->ik	einstein summation tensor contraction
+task	ship my Julia program as an executable that starts quickly	compile an app or system image ahead of time
+task	use packages written in R from my Julia session	call R functions and exchange data frames with R
+task	minimize a noisy simulation output where I cannot get gradients	derivative free black box global optimization

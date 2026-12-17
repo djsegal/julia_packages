@@ -1,0 +1,1700 @@
+{
+  "snapshot": "17d028cb066e062961dc88df702ead6724a6cc2ea12430896315191907698f32",
+  "baseline": {
+    "queries": 40,
+    "identity_top_one": 0,
+    "identity_total": 10,
+    "task_top_five": 6,
+    "task_total": 14,
+    "zero_results": 6,
+    "median_ms": 2615.25
+  },
+  "summary": {
+    "queries": 40,
+    "identity_top_one": 10,
+    "identity_total": 10,
+    "task_top_five": 14,
+    "task_total": 14,
+    "zero_results": 0,
+    "median_ms": 60.8095
+  },
+  "results": [
+    {
+      "intent": "identity",
+      "query": "Example",
+      "ms": 58.703,
+      "targets": [
+        "example"
+      ],
+      "target_uuids": [],
+      "first_five": [
+        "/p/example",
+        "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+        "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+        "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+        "/p/example-24737460-d699-470d-babd-176301b49870"
+      ],
+      "matches": [
+        {
+          "name": "Example",
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "url": "/p/example",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "e83e49e0-9c73-11ea-0f72-7b2612c12766",
+          "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "e7912160-ecff-48a0-884f-bb41edbba5ea",
+          "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "4b09cd0b-9172-4840-a79f-b48550c7f881",
+          "url": "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "5556c4b5-2cf8-4f84-b0e7-e12e93698712",
+          "url": "/p/example-24737460-d699-470d-babd-176301b49870",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "Example.jl",
+      "ms": 12.839,
+      "targets": [
+        "example"
+      ],
+      "target_uuids": [],
+      "first_five": [
+        "/p/example",
+        "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+        "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+        "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+        "/p/example-24737460-d699-470d-babd-176301b49870"
+      ],
+      "matches": [
+        {
+          "name": "Example",
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "url": "/p/example",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "e83e49e0-9c73-11ea-0f72-7b2612c12766",
+          "url": "/p/example-4a0e4f80-9be6-4295-b1c5-9d659e35b2c0",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "e7912160-ecff-48a0-884f-bb41edbba5ea",
+          "url": "/p/example-f75eec0f-a134-4210-9d7c-b431ae816fb1",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "4b09cd0b-9172-4840-a79f-b48550c7f881",
+          "url": "/p/example-a6a9db35-1e07-4c67-97f7-84b9153519d6",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Example",
+          "uuid": "5556c4b5-2cf8-4f84-b0e7-e12e93698712",
+          "url": "/p/example-24737460-d699-470d-babd-176301b49870",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "Makie",
+      "ms": 23.722,
+      "targets": [
+        "makie"
+      ],
+      "target_uuids": [
+        "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
+      ],
+      "first_five": [
+        "/p/makie"
+      ],
+      "matches": [
+        {
+          "name": "Makie",
+          "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+          "url": "/p/makie",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "CSV",
+      "ms": 20.537,
+      "targets": [
+        "csv"
+      ],
+      "target_uuids": [
+        "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+      ],
+      "first_five": [
+        "/p/csv",
+        "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a"
+      ],
+      "matches": [
+        {
+          "name": "CSV",
+          "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "url": "/p/csv",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "CSV",
+          "uuid": "b80cb336-d18a-4855-aad4-5acfc9b361a0",
+          "url": "/p/csv-b2e288f3-d4a2-4d17-9daa-890711b3691a",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "DataFrames",
+      "ms": 10.55,
+      "targets": [
+        "dataframes"
+      ],
+      "target_uuids": [
+        "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+      ],
+      "first_five": [
+        "/p/dataframes"
+      ],
+      "matches": [
+        {
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+          "url": "/p/dataframes",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "Plots",
+      "ms": 12.003,
+      "targets": [
+        "plots"
+      ],
+      "target_uuids": [],
+      "first_five": [
+        "/p/plots",
+        "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+        "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a"
+      ],
+      "matches": [
+        {
+          "name": "Plots",
+          "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+          "url": "/p/plots",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "Plots",
+          "uuid": "90851b43-1319-4523-8ba0-be51ac244080",
+          "url": "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+          "match_reason": "Exact name"
+        },
+        {
+          "name": "plots",
+          "uuid": "4cf51e78-14cf-4c74-b016-0058f85bafb7",
+          "url": "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "OrdinaryDiffEq",
+      "ms": 11.156,
+      "targets": [
+        "ordinarydiffeq"
+      ],
+      "target_uuids": [
+        "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+      ],
+      "first_five": [
+        "/p/ordinarydiffeq"
+      ],
+      "matches": [
+        {
+          "name": "OrdinaryDiffEq",
+          "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+          "url": "/p/ordinarydiffeq",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "StatsBase",
+      "ms": 16.769,
+      "targets": [
+        "statsbase"
+      ],
+      "target_uuids": [],
+      "first_five": [
+        "/p/statsbase"
+      ],
+      "matches": [
+        {
+          "name": "StatsBase",
+          "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+          "url": "/p/statsbase",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "CairoMakie",
+      "ms": 12.451,
+      "targets": [
+        "cairomakie"
+      ],
+      "target_uuids": [],
+      "first_five": [
+        "/p/cairomakie"
+      ],
+      "matches": [
+        {
+          "name": "CairoMakie",
+          "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+          "url": "/p/cairomakie",
+          "match_reason": "Exact name"
+        }
+      ]
+    },
+    {
+      "intent": "identity",
+      "query": "7876af07-990d-54b4-ab0e-23690620f79a",
+      "ms": 5.471,
+      "targets": [
+        "example"
+      ],
+      "target_uuids": [],
+      "first_five": [
+        "/p/example"
+      ],
+      "matches": [
+        {
+          "name": "Example",
+          "uuid": "7876af07-990d-54b4-ab0e-23690620f79a",
+          "url": "/p/example",
+          "match_reason": "UUID match"
+        }
+      ]
+    },
+    {
+      "intent": "typo",
+      "query": "Dataframse",
+      "ms": 43.494,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/dataframes",
+        "/p/dataframedbs"
+      ],
+      "matches": [
+        {
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+          "url": "/p/dataframes",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "DataFrameDBs",
+          "uuid": "5cc002ec-8380-45e7-9294-52b8dd080882",
+          "url": "/p/dataframedbs",
+          "match_reason": "Similar name"
+        }
+      ]
+    },
+    {
+      "intent": "typo",
+      "query": "OrdinayDiffEq",
+      "ms": 21.909,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/ordinarydiffeq"
+      ],
+      "matches": [
+        {
+          "name": "OrdinaryDiffEq",
+          "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+          "url": "/p/ordinarydiffeq",
+          "match_reason": "Similar name"
+        }
+      ]
+    },
+    {
+      "intent": "typo",
+      "query": "Makiee",
+      "ms": 21.36,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/makie",
+        "/p/makieextra",
+        "/p/makieextras",
+        "/p/makierc",
+        "/p/makieapp"
+      ],
+      "matches": [
+        {
+          "name": "Makie",
+          "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+          "url": "/p/makie",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "MakieExtra",
+          "uuid": "54e234d5-9986-40d8-815f-a5e42de435f6",
+          "url": "/p/makieextra",
+          "match_reason": "Name prefix"
+        },
+        {
+          "name": "MakieExtras",
+          "uuid": "298d008f-8aeb-4429-988e-255aefbbbef8",
+          "url": "/p/makieextras",
+          "match_reason": "Name prefix"
+        },
+        {
+          "name": "Makierc",
+          "uuid": "bb99d6b5-8312-4a68-a88b-7d9bf4c5e89f",
+          "url": "/p/makierc",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "MakieApp",
+          "uuid": "37d4a051-6180-4ae2-9c2f-4e37d2b7b260",
+          "url": "/p/makieapp",
+          "match_reason": "Similar name"
+        }
+      ]
+    },
+    {
+      "intent": "typo",
+      "query": "CairoMaki",
+      "ms": 68.706,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/cairomakie",
+        "/p/cairomakie_demos",
+        "/p/modiaplot_cairomakie",
+        "/p/signaltablesinterface_cairomakie",
+        "/p/fancymakie"
+      ],
+      "matches": [
+        {
+          "name": "CairoMakie",
+          "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+          "url": "/p/cairomakie",
+          "match_reason": "Name prefix"
+        },
+        {
+          "name": "cairomakie_demos",
+          "uuid": "9796ea4b-f020-471f-aaf0-caebd971be60",
+          "url": "/p/cairomakie_demos",
+          "match_reason": "Name prefix"
+        },
+        {
+          "name": "ModiaPlot_CairoMakie",
+          "uuid": "9f8f4483-481e-4903-91bb-7ade42e914e0",
+          "url": "/p/modiaplot_cairomakie",
+          "match_reason": "Name match"
+        },
+        {
+          "name": "SignalTablesInterface_CairoMakie",
+          "uuid": "9a677d73-819a-4685-8db0-bdf9b06384c4",
+          "url": "/p/signaltablesinterface_cairomakie",
+          "match_reason": "Name match"
+        },
+        {
+          "name": "FancyMakie",
+          "uuid": "aa8846d6-bb89-4e5c-8db1-9add4ad434f9",
+          "url": "/p/fancymakie",
+          "match_reason": "Description match"
+        }
+      ]
+    },
+    {
+      "intent": "typo",
+      "query": "StatBase",
+      "ms": 24.931,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/statsbase",
+        "/p/stanbase"
+      ],
+      "matches": [
+        {
+          "name": "StatsBase",
+          "uuid": "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91",
+          "url": "/p/statsbase",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "StanBase",
+          "uuid": "d0ee94f6-a23d-54aa-bbe9-7f572d6da7f5",
+          "url": "/p/stanbase",
+          "match_reason": "Similar name"
+        }
+      ]
+    },
+    {
+      "intent": "typo",
+      "query": "Plotss",
+      "ms": 33.084,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/plots",
+        "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+        "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+        "/p/plotsvg",
+        "/p/plotslh"
+      ],
+      "matches": [
+        {
+          "name": "Plots",
+          "uuid": "91a5bcdd-55d7-5caf-9e0b-520d859cae80",
+          "url": "/p/plots",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "Plots",
+          "uuid": "90851b43-1319-4523-8ba0-be51ac244080",
+          "url": "/p/plots-ed43ea8c-000a-4a1d-813e-db15052fc223",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "plots",
+          "uuid": "4cf51e78-14cf-4c74-b016-0058f85bafb7",
+          "url": "/p/plots-37714a4c-9d29-4db0-ab4b-15472961315a",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "PlotSVG",
+          "uuid": "38244590-38c0-4f85-8105-e5c469effcd5",
+          "url": "/p/plotsvg",
+          "match_reason": "Similar name"
+        },
+        {
+          "name": "PlotsLH",
+          "uuid": "3b0e1a96-b255-4d83-a0e1-e023bc9c9868",
+          "url": "/p/plotslh",
+          "match_reason": "Similar name"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "stiff differential equations",
+      "ms": 133.97,
+      "targets": [
+        "dassl",
+        "delaydiffeq",
+        "ordinarydiffeq",
+        "ordinarydiffeqbdf",
+        "ordinarydiffeqrosenbrock",
+        "sundials"
+      ],
+      "target_uuids": [
+        "e993076c-0cfd-5d6b-a1ac-36489fdf7917",
+        "bcd4f6db-9728-5f36-b5f7-82caef46ccdb",
+        "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+        "6ad6398a-0878-4a85-9266-38940aa047c8",
+        "43230ef6-c299-4910-a778-202eb28ce4ce",
+        "c3572dad-4567-51f8-b174-8c6c989267f4"
+      ],
+      "first_five": [
+        "/p/sundials",
+        "/p/parameterizedfunctions",
+        "/p/seetodee",
+        "/p/ordinarydiffeq",
+        "/p/hestia"
+      ],
+      "matches": [
+        {
+          "name": "Sundials",
+          "uuid": "c3572dad-4567-51f8-b174-8c6c989267f4",
+          "url": "/p/sundials",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "ParameterizedFunctions",
+          "uuid": "65888b18-ceab-5e60-b2b9-181511a3b968",
+          "url": "/p/parameterizedfunctions",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SeeToDee",
+          "uuid": "1c904df7-48cd-41e7-921b-d889ed9a470c",
+          "url": "/p/seetodee",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "OrdinaryDiffEq",
+          "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
+          "url": "/p/ordinarydiffeq",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Hestia",
+          "uuid": "75036a29-a2ca-4eb4-a964-4c35e636f9a9",
+          "url": "/p/hestia",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "read csv missing values",
+      "ms": 78.172,
+      "targets": [
+        "csv",
+        "csvfiles"
+      ],
+      "target_uuids": [
+        "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+        "5d742f6a-9f54-50ce-8119-2520741973ca"
+      ],
+      "first_five": [
+        "/p/missings",
+        "/p/datavalues",
+        "/p/sentinelarrays",
+        "/p/csv",
+        "/p/ncdatasets-6b6a710a-37b0-4eb2-9f42-c91170fb2a14"
+      ],
+      "matches": [
+        {
+          "name": "Missings",
+          "uuid": "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28",
+          "url": "/p/missings",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "DataValues",
+          "uuid": "e7dc6d0d-1eca-5fa6-8ad6-5aecde8b7ea5",
+          "url": "/p/datavalues",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "SentinelArrays",
+          "uuid": "91c51154-3ec4-41a3-a24f-3f23e20d615c",
+          "url": "/p/sentinelarrays",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "CSV",
+          "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "url": "/p/csv",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "NCDatasets",
+          "uuid": "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+          "url": "/p/ncdatasets-6b6a710a-37b0-4eb2-9f42-c91170fb2a14",
+          "match_reason": "Package purpose and capability"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "linear mixed models",
+      "ms": 138.017,
+      "targets": [
+        "metida",
+        "mixedmodels",
+        "mixedmodelsim"
+      ],
+      "target_uuids": [
+        "a1dec852-9fe5-11e9-361f-8d9fde67cfa2",
+        "ff71e718-51f3-5ec2-a782-8ffcbfa3c316",
+        "d5ae56c5-23ca-4a1f-b505-9fc4796fc1fe"
+      ],
+      "first_five": [
+        "/p/flxqtl",
+        "/p/bulklmm",
+        "/p/mixedmodelsdatasets",
+        "/p/fastlmmlight",
+        "/p/mixedmodelssim"
+      ],
+      "matches": [
+        {
+          "name": "FlxQTL",
+          "uuid": "ede81e08-c6d8-4fe3-94c2-f928d9d678ed",
+          "url": "/p/flxqtl",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "BulkLMM",
+          "uuid": "b8d15608-0852-4141-ae38-222578e2ed7b",
+          "url": "/p/bulklmm",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "MixedModelsDatasets",
+          "uuid": "7e9fb7ac-9f67-43bf-b2c8-96ba0796cbb6",
+          "url": "/p/mixedmodelsdatasets",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "FaSTLMMlight",
+          "uuid": "26e330ee-2514-4fac-b42d-929ac0d6997d",
+          "url": "/p/fastlmmlight",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "MixedModelsSim",
+          "uuid": "d5ae56c5-23ca-4a1f-b505-9fc4796fc1fe",
+          "url": "/p/mixedmodelssim",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "automatic differentiation",
+      "ms": 790.648,
+      "targets": [
+        "differentiationinterface",
+        "diffractor",
+        "enzyme",
+        "finitediff",
+        "forwarddiff",
+        "reversediff",
+        "zygote"
+      ],
+      "target_uuids": [
+        "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+        "9f5e2b26-1114-432f-b630-d3fe2085c51c",
+        "7da242da-08ed-463a-9acd-ee780be4f1d9",
+        "6a86dc24-6348-571c-b903-95158fe2bd41",
+        "f6369f11-7733-5829-9624-2563aa707210",
+        "37e2e3b7-166d-5795-8a7a-e32c996b4267",
+        "e88e6eb3-aa80-5325-afca-941959d7151f"
+      ],
+      "first_five": [
+        "/p/forwarddiff",
+        "/p/characteristicinvfourier",
+        "/p/optimization",
+        "/p/integrals",
+        "/p/roots"
+      ],
+      "matches": [
+        {
+          "name": "ForwardDiff",
+          "uuid": "f6369f11-7733-5829-9624-2563aa707210",
+          "url": "/p/forwarddiff",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "CharacteristicInvFourier",
+          "uuid": "a9d857e3-08c1-4480-86de-23e87aa49497",
+          "url": "/p/characteristicinvfourier",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Optimization",
+          "uuid": "7f7a1694-90dd-40f0-9382-eb1efda571ba",
+          "url": "/p/optimization",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Integrals",
+          "uuid": "de52edbc-65ea-441a-8357-d3a637375a31",
+          "url": "/p/integrals",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Roots",
+          "uuid": "f2b01f46-fcfa-551c-844a-d8ac1e96c665",
+          "url": "/p/roots",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "sparse linear solve",
+      "ms": 124.299,
+      "targets": [
+        "iterativesolvers",
+        "klu",
+        "krylov",
+        "linearsolve",
+        "pardiso",
+        "sparsearrays"
+      ],
+      "target_uuids": [
+        "42fd0dbc-a981-5370-80f2-aaf504508153",
+        "ef3ab10e-7fda-4108-b977-705223b18434",
+        "ba0b0d4f-ebba-5204-a429-3ac8c609bfb7",
+        "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae",
+        "46dd5b70-b6fb-5a00-ae2d-e8fea33afaf2",
+        "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+      ],
+      "first_five": [
+        "/p/krylovsubspacemethods",
+        "/p/raytraceheattransfer",
+        "/p/linearsolve",
+        "/p/powernetworkmatrices-91548531-4764-4f43-bab7-f40e31473e94",
+        "/p/visualgeometrytoolkitestimation"
+      ],
+      "matches": [
+        {
+          "name": "KrylovSubspaceMethods",
+          "uuid": "9e8b6824-14be-4b37-8378-62f0e0ada108",
+          "url": "/p/krylovsubspacemethods",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "RayTraceHeatTransfer",
+          "uuid": "7cf1493d-886e-405c-b582-53b49fa147b6",
+          "url": "/p/raytraceheattransfer",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "LinearSolve",
+          "uuid": "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae",
+          "url": "/p/linearsolve",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PowerNetworkMatrices",
+          "uuid": "bed98974-b02a-5e2f-9fe0-a103f5c450dd",
+          "url": "/p/powernetworkmatrices-91548531-4764-4f43-bab7-f40e31473e94",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "VisualGeometryToolkitEstimation",
+          "uuid": "9a478df9-9a37-4dc7-9070-58617efe7573",
+          "url": "/p/visualgeometrytoolkitestimation",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "read netcdf",
+      "ms": 414.721,
+      "targets": [
+        "ncdatasets",
+        "netcdf"
+      ],
+      "target_uuids": [
+        "85f8d34a-cbdd-5861-8df4-14fed0d494ab",
+        "30363a11-5582-574a-97bb-aa9a979735b9"
+      ],
+      "first_five": [
+        "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+        "/p/seismicwavepc",
+        "/p/yaxarrays",
+        "/p/springsteel",
+        "/p/climaanalysis"
+      ],
+      "matches": [
+        {
+          "name": "NetCDF",
+          "uuid": "30363a11-5582-574a-97bb-aa9a979735b9",
+          "url": "/p/netcdf-bbb10038-7b54-43fe-b08b-ddfe7d7eca42",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SeismicWavePC",
+          "uuid": "2a62f5b1-65eb-4f43-9ac1-72d262d189d8",
+          "url": "/p/seismicwavepc",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "YAXArrays",
+          "uuid": "c21b50f5-aa40-41ea-b809-c0f5e47bfa5c",
+          "url": "/p/yaxarrays",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Springsteel",
+          "uuid": "66b52f22-0fad-4358-9559-2105d4560aaf",
+          "url": "/p/springsteel",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "ClimaAnalysis",
+          "uuid": "29b5916a-a76c-4e73-9657-3c8fd22e65e6",
+          "url": "/p/climaanalysis",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "fourier transform",
+      "ms": 583.797,
+      "targets": [
+        "abstractffts",
+        "dsp",
+        "fasttransforms",
+        "fftw",
+        "nfft"
+      ],
+      "target_uuids": [
+        "621f4979-c628-5d54-868e-fcf4e3e8185c",
+        "717857b8-e6f2-59f4-9121-6e50c889abd2",
+        "057dd010-8810-581a-b7be-e3fc3b93f78c",
+        "7a1cc6ca-52ef-59f5-83cd-3a7055c09341",
+        "efe261a4-0d2b-5849-be55-fc731d526b0d"
+      ],
+      "first_five": [
+        "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+        "/p/pnufft",
+        "/p/scimloperators",
+        "/p/vlbiskymodels",
+        "/p/nfft"
+      ],
+      "matches": [
+        {
+          "name": "FourierTransforms",
+          "uuid": "e12684bc-438d-4bdc-9b38-afa7db36157b",
+          "url": "/p/fouriertransforms-3ee870cf-51f1-41f5-8440-749a9cfe6c3d",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "Pnufft",
+          "uuid": "023b42a8-6582-4d22-97c6-73cb7e203889",
+          "url": "/p/pnufft",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "SciMLOperators",
+          "uuid": "c0aeaf25-5076-4817-a8d5-81caf7dfa961",
+          "url": "/p/scimloperators",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "VLBISkyModels",
+          "uuid": "d6343c73-7174-4e0f-bb64-562643efbeca",
+          "url": "/p/vlbiskymodels",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "NFFT",
+          "uuid": "efe261a4-0d2b-5849-be55-fc731d526b0d",
+          "url": "/p/nfft",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "sparse jacobian",
+      "ms": 779.239,
+      "targets": [
+        "differentiationinterface",
+        "finitediff",
+        "forwarddiff",
+        "sparsedifftools",
+        "sparsematrixcolorings"
+      ],
+      "target_uuids": [
+        "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+        "6a86dc24-6348-571c-b903-95158fe2bd41",
+        "f6369f11-7733-5829-9624-2563aa707210",
+        "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+        "0a514795-09f3-496d-8182-132a7b665d35"
+      ],
+      "first_five": [
+        "/p/powerfulcore",
+        "/p/abstractdifferentiation",
+        "/p/sparsedifftools",
+        "/p/nlpmodels",
+        "/p/differentiationinterface-476ebb3e-6e46-415a-9bf4-81c1462c7f2d"
+      ],
+      "matches": [
+        {
+          "name": "PowerfulCore",
+          "uuid": "7ec54247-6ba0-49ff-bb80-8518a6c4e144",
+          "url": "/p/powerfulcore",
+          "match_reason": "Pinned publisher source"
+        },
+        {
+          "name": "AbstractDifferentiation",
+          "uuid": "c29ec348-61ec-40c8-8164-b8c60e9d9f3d",
+          "url": "/p/abstractdifferentiation",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SparseDiffTools",
+          "uuid": "47a9eef4-7e08-11e9-0b38-333d64bd3804",
+          "url": "/p/sparsedifftools",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "NLPModels",
+          "uuid": "a4795742-8479-5a88-8948-cc11e1c8c1a6",
+          "url": "/p/nlpmodels",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "DifferentiationInterface",
+          "uuid": "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63",
+          "url": "/p/differentiationinterface-476ebb3e-6e46-415a-9bf4-81c1462c7f2d",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "bayesian inference",
+      "ms": 238.373,
+      "targets": [
+        "bayesbase",
+        "dynamicppl",
+        "gen",
+        "soss",
+        "stan",
+        "stansample",
+        "turing"
+      ],
+      "target_uuids": [
+        "b4ee3484-f114-42fe-b91c-797d54a0c67e",
+        "366bfd00-2699-11ea-058f-f148b4cae6d8",
+        "ea4f424c-a589-11e8-07c0-fd5c91b9da4a",
+        "8ce77f84-9b61-11e8-39ff-d17a774bf41c",
+        "682df890-35be-576f-97d0-3d8c8b33a550",
+        "c1514b29-d3a0-5178-b312-660c88baa699",
+        "fce5fe82-541a-59a6-adf8-730c64b5f9a0"
+      ],
+      "first_five": [
+        "/p/turing",
+        "/p/gen",
+        "/p/rxinfer",
+        "/p/stansample",
+        "/p/reactivemp"
+      ],
+      "matches": [
+        {
+          "name": "Turing",
+          "uuid": "fce5fe82-541a-59a6-adf8-730c64b5f9a0",
+          "url": "/p/turing",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Gen",
+          "uuid": "ea4f424c-a589-11e8-07c0-fd5c91b9da4a",
+          "url": "/p/gen",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "RxInfer",
+          "uuid": "86711068-29c9-4ff7-b620-ae75d7495b3d",
+          "url": "/p/rxinfer",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "StanSample",
+          "uuid": "c1514b29-d3a0-5178-b312-660c88baa699",
+          "url": "/p/stansample",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "ReactiveMP",
+          "uuid": "a194aa59-28ba-4574-a09c-4a745416d6e3",
+          "url": "/p/reactivemp",
+          "match_reason": "Description match"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "integer programming",
+      "ms": 471.903,
+      "targets": [
+        "cbc",
+        "cplex",
+        "glpk",
+        "gurobi",
+        "highs",
+        "jump",
+        "scip"
+      ],
+      "target_uuids": [
+        "9961bab8-2fa3-5c5a-9d89-47fab24efd76",
+        "a076750e-1247-5638-91d2-ce28b192dca0",
+        "60bf3e95-4087-53dc-ae20-288a0d20c6a6",
+        "2e9cd046-0924-5485-92f1-d5272153d98b",
+        "87dc4568-4c63-4d18-b0c0-bb2238e4078b",
+        "4076af6c-e467-56ae-b986-b466b2749572",
+        "82193955-e24f-5292-bf16-6f2c5261a85f"
+      ],
+      "first_five": [
+        "/p/guessworkquantumsideinfo",
+        "/p/powerwatermodels",
+        "/p/layeredlayouts",
+        "/p/simplegraphalgorithms",
+        "/p/glpk"
+      ],
+      "matches": [
+        {
+          "name": "GuessworkQuantumSideInfo",
+          "uuid": "43bf2e5e-2e2b-4a4c-a80a-78ff5d909e07",
+          "url": "/p/guessworkquantumsideinfo",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PowerWaterModels",
+          "uuid": "7f4f7f52-2f44-4c87-b9ed-462dc784f1b2",
+          "url": "/p/powerwatermodels",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "LayeredLayouts",
+          "uuid": "f4a74d36-062a-4d48-97cd-1356bad1de4e",
+          "url": "/p/layeredlayouts",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SimpleGraphAlgorithms",
+          "uuid": "41400c72-0c58-5c16-8579-4ecbce768449",
+          "url": "/p/simplegraphalgorithms",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "GLPK",
+          "uuid": "60bf3e95-4087-53dc-ae20-288a0d20c6a6",
+          "url": "/p/glpk",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "survival analysis",
+      "ms": 396.646,
+      "targets": [
+        "survival",
+        "survivalmodels"
+      ],
+      "target_uuids": [
+        "8a913413-2070-5976-9d4c-2b364fdc2f7f",
+        "230d35e3-bb2c-48f4-adfc-0b42c4b39395"
+      ],
+      "first_five": [
+        "/p/bayesian_survival_analysis",
+        "/p/discretedynamicsurvivalanalysis",
+        "/p/survivaldistributions",
+        "/p/survivalmodels",
+        "/p/epibranch"
+      ],
+      "matches": [
+        {
+          "name": "Bayesian_Survival_Analysis",
+          "uuid": "f56b9ea8-bbf9-4a2c-8f86-275e29a62cea",
+          "url": "/p/bayesian_survival_analysis",
+          "match_reason": "Name match"
+        },
+        {
+          "name": "DiscreteDynamicSurvivalAnalysis",
+          "uuid": "4fe4a33c-7f64-4fb5-9872-eaaefb88660f",
+          "url": "/p/discretedynamicsurvivalanalysis",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "SurvivalDistributions",
+          "uuid": "7121986e-ae89-4673-ae4e-1cb822919a18",
+          "url": "/p/survivaldistributions",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SurvivalModels",
+          "uuid": "230d35e3-bb2c-48f4-adfc-0b42c4b39395",
+          "url": "/p/survivalmodels",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "EpiBranch",
+          "uuid": "d1aa5d78-c683-4158-9743-7109392647a5",
+          "url": "/p/epibranch",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "write parquet",
+      "ms": 330.439,
+      "targets": [
+        "parquet",
+        "parquet2"
+      ],
+      "target_uuids": [
+        "626c502c-15b0-58ad-a749-f091afb673ae",
+        "98572fba-bba0-415d-956f-fa77e587d26d"
+      ],
+      "first_five": [
+        "/p/parquet",
+        "/p/parquet2",
+        "/p/banyandataframes",
+        "/p/tidierfiles",
+        "/p/quansiftmarketdata"
+      ],
+      "matches": [
+        {
+          "name": "Parquet",
+          "uuid": "626c502c-15b0-58ad-a749-f091afb673ae",
+          "url": "/p/parquet",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Parquet2",
+          "uuid": "98572fba-bba0-415d-956f-fa77e587d26d",
+          "url": "/p/parquet2",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "BanyanDataFrames",
+          "uuid": "dfdd4555-3ad7-41cc-a503-a251c9c652f9",
+          "url": "/p/banyandataframes",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "TidierFiles",
+          "uuid": "8ae5e7a9-bdd3-4c93-9cc3-9df4d5d947db",
+          "url": "/p/tidierfiles",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "QuansiftMarketData",
+          "uuid": "1316d3df-ea13-4eef-8810-037e2b70086f",
+          "url": "/p/quansiftmarketdata",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "parallel hdf5",
+      "ms": 109.667,
+      "targets": [
+        "hdf5",
+        "mpihdf5"
+      ],
+      "target_uuids": [
+        "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f"
+      ],
+      "first_five": [
+        "/p/vahana",
+        "/p/pencilarrays",
+        "/p/hdf5",
+        "/p/carlo",
+        "/p/pincflow"
+      ],
+      "matches": [
+        {
+          "name": "Vahana",
+          "uuid": "e9033725-1633-496a-b29a-3bc5a5543602",
+          "url": "/p/vahana",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PencilArrays",
+          "uuid": "0e08944d-e94e-41b1-9406-dcf66b6a9d2e",
+          "url": "/p/pencilarrays",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "HDF5",
+          "uuid": "f67ccb44-e63f-5c2f-98bd-6dc0ccc4ba2f",
+          "url": "/p/hdf5",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Carlo",
+          "uuid": "780c37f4-4e5a-43de-9e79-65c261e525a4",
+          "url": "/p/carlo",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PinCFlow",
+          "uuid": "230a4047-f24c-41d9-8d93-b3b8a5ef3847",
+          "url": "/p/pincflow",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "task",
+      "query": "spectral clustering",
+      "ms": 195.989,
+      "targets": [
+        "clustering",
+        "graphs",
+        "spectralclustering"
+      ],
+      "target_uuids": [
+        "aaaa29a8-35af-508c-8bc3-b662a17a0fe5",
+        "86223c79-3864-5bf0-83f7-82e725a168b6",
+        "a9453432-0461-11e9-1276-9b1ac3d3d0c6"
+      ],
+      "first_five": [
+        "/p/graphclustering",
+        "/p/spectralclustering",
+        "/p/pccaplus",
+        "/p/sgcrnas",
+        "/p/similaritynetworkfusion"
+      ],
+      "matches": [
+        {
+          "name": "GraphClustering",
+          "uuid": "8ff72e77-ac1c-440e-8064-6af5ea7625d8",
+          "url": "/p/graphclustering",
+          "match_reason": "Description match"
+        },
+        {
+          "name": "SpectralClustering",
+          "uuid": "a9453432-0461-11e9-1276-9b1ac3d3d0c6",
+          "url": "/p/spectralclustering",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PCCAPlus",
+          "uuid": "f48fc343-7e38-490c-be15-e66d68689cd5",
+          "url": "/p/pccaplus",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SGCRNAs",
+          "uuid": "4c411929-775e-4429-ac3f-feb95d997042",
+          "url": "/p/sgcrnas",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SimilarityNetworkFusion",
+          "uuid": "6c1fd854-37c7-5216-bfd6-aad91993916b",
+          "url": "/p/similaritynetworkfusion",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "symbol",
+      "query": "DataFrames.select!",
+      "ms": 52.524,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/dataframes",
+        "/p/bioprofiling",
+        "/p/keyedframes"
+      ],
+      "matches": [
+        {
+          "name": "DataFrames",
+          "uuid": "a93c6f00-e57d-5684-b7b6-d8193f3e46c0",
+          "url": "/p/dataframes",
+          "match_reason": "Qualified module owner"
+        },
+        {
+          "name": "BioProfiling",
+          "uuid": "cef322dc-4d82-11ea-04a7-113231db804d",
+          "url": "/p/bioprofiling",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "KeyedFrames",
+          "uuid": "ddd84059-9b64-5d1b-85eb-da48df743e32",
+          "url": "/p/keyedframes",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "symbol",
+      "query": "CSV.File",
+      "ms": 28.234,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/csv"
+      ],
+      "matches": [
+        {
+          "name": "CSV",
+          "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "url": "/p/csv",
+          "match_reason": "Qualified module owner"
+        }
+      ]
+    },
+    {
+      "intent": "symbol",
+      "query": "Makie.Figure",
+      "ms": 32.951,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/makie",
+        "/p/manifoldmakie"
+      ],
+      "matches": [
+        {
+          "name": "Makie",
+          "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+          "url": "/p/makie",
+          "match_reason": "Qualified module owner"
+        },
+        {
+          "name": "ManifoldMakie",
+          "uuid": "9d80ff41-dd3c-46f9-b125-88bb271360e5",
+          "url": "/p/manifoldmakie",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "symbol",
+      "query": "LinearAlgebra.mul!",
+      "ms": 53.728,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/linearalgebra-966c3bde-44e8-464b-95bd-76933576f634",
+        "/p/cusparse-73afeafa-0bba-43fd-b292-ab35d50d67a4",
+        "/p/fields",
+        "/p/invariantmeasures",
+        "/p/markovmodels"
+      ],
+      "matches": [
+        {
+          "name": "LinearAlgebra",
+          "uuid": "37e2e46d-f89d-539d-b4ee-838fcccc9c8e",
+          "url": "/p/linearalgebra-966c3bde-44e8-464b-95bd-76933576f634",
+          "match_reason": "Official Julia manual"
+        },
+        {
+          "name": "cuSPARSE",
+          "uuid": "b26da814-b3bc-49ef-b0ee-c816305aa060",
+          "url": "/p/cusparse-73afeafa-0bba-43fd-b292-ab35d50d67a4",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Fields",
+          "uuid": "54c0c897-3bff-4ba2-acae-d4c1acf2c14a",
+          "url": "/p/fields",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "InvariantMeasures",
+          "uuid": "07926553-d30c-41c2-8456-6c4d18765e90",
+          "url": "/p/invariantmeasures",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "MarkovModels",
+          "uuid": "c2ae6250-d0a1-11ea-0991-234599ce5244",
+          "url": "/p/markovmodels",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "symbol",
+      "query": "solve!",
+      "ms": 333.11,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/dampedlinearsolve",
+        "/p/powermatricescore",
+        "/p/hypre",
+        "/p/juliavariables",
+        "/p/tumorgrowth"
+      ],
+      "matches": [
+        {
+          "name": "DampedLinearSolve",
+          "uuid": "d0bc3897-303a-4c2a-8def-9d5e444f89b8",
+          "url": "/p/dampedlinearsolve",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PowerMatricesCore",
+          "uuid": "d468fdeb-a9d8-47d1-a5e6-1c14dd2e267b",
+          "url": "/p/powermatricescore",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "HYPRE",
+          "uuid": "b5ffcf37-a2bd-41ab-a3da-4bd9bc8ad771",
+          "url": "/p/hypre",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "JuliaVariables",
+          "uuid": "b14d175d-62b4-44ba-8fb7-3064adc8c3ec",
+          "url": "/p/juliavariables",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "TumorGrowth",
+          "uuid": "f6b3d34e-977a-4e7e-a738-d5ddf4b5a606",
+          "url": "/p/tumorgrowth",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "symbol",
+      "query": "@variable",
+      "ms": 304.272,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/relog",
+        "/p/setprog",
+        "/p/switchonsafety",
+        "/p/mkltwostagero",
+        "/p/cdclsat"
+      ],
+      "matches": [
+        {
+          "name": "RELOG",
+          "uuid": "a2afcdf7-cf04-4913-85f9-c0d81ddf2008",
+          "url": "/p/relog",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SetProg",
+          "uuid": "39881422-4b75-5582-a5c7-0feb14562a65",
+          "url": "/p/setprog",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "SwitchOnSafety",
+          "uuid": "ceb7f16a-07bf-5f4a-9354-b68f01b1610f",
+          "url": "/p/switchonsafety",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "MKLTwoStageRO",
+          "uuid": "93898484-63e5-4ba9-b4a0-175f12ac17f3",
+          "url": "/p/mkltwostagero",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "CDCLsat",
+          "uuid": "b71133ba-6b01-47a0-b4fe-e7a9e8ed2c06",
+          "url": "/p/cdclsat",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "alternatives",
+      "query": "alternatives to DataFrames",
+      "ms": 100.387,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/tables",
+        "/p/csv",
+        "/p/statsplots",
+        "/p/dimensionaldata",
+        "/p/arrowtypes"
+      ],
+      "matches": [
+        {
+          "name": "Tables",
+          "uuid": "bd369af6-aec1-5ad0-b16a-f7cc5008161c",
+          "url": "/p/tables",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "CSV",
+          "uuid": "336ed68f-0bac-5ca0-87d4-7b16caf5d00b",
+          "url": "/p/csv",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "StatsPlots",
+          "uuid": "f3b207a7-027a-5e70-b257-86293d7955fd",
+          "url": "/p/statsplots",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "DimensionalData",
+          "uuid": "0703355e-b756-11e9-17c0-8b28908087d0",
+          "url": "/p/dimensionaldata",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "ArrowTypes",
+          "uuid": "31f734f8-188a-4ce0-8406-c8a06bd891cd",
+          "url": "/p/arrowtypes",
+          "match_reason": "Package purpose and capability"
+        }
+      ]
+    },
+    {
+      "intent": "alternatives",
+      "query": "alternatives to Plots",
+      "ms": 141.151,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/recipesbase-8d608d9c-c77b-403d-8e63-58a3fa179d37",
+        "/p/makie",
+        "/p/recipespipeline",
+        "/p/cairomakie",
+        "/p/plotthemes-9874a1e3-a0b4-47d6-99eb-3be0af99d100"
+      ],
+      "matches": [
+        {
+          "name": "RecipesBase",
+          "uuid": "3cdcf5f2-1ef4-517c-9805-6587b60abb01",
+          "url": "/p/recipesbase-8d608d9c-c77b-403d-8e63-58a3fa179d37",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "Makie",
+          "uuid": "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a",
+          "url": "/p/makie",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "RecipesPipeline",
+          "uuid": "01d81517-befc-4cb6-b9ec-a95719d0359c",
+          "url": "/p/recipespipeline",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "CairoMakie",
+          "uuid": "13f3f980-e62b-5c42-98c6-ff1f3baf88f0",
+          "url": "/p/cairomakie",
+          "match_reason": "Package purpose and capability"
+        },
+        {
+          "name": "PlotThemes",
+          "uuid": "ccf2f8ad-2431-5c83-bf29-c5338b663b6a",
+          "url": "/p/plotthemes-9874a1e3-a0b4-47d6-99eb-3be0af99d100",
+          "match_reason": "Package purpose and capability"
+        }
+      ]
+    },
+    {
+      "intent": "alternatives",
+      "query": "ODE solvers with events",
+      "ms": 60.436,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/bloodflowtrixi",
+        "/p/quantizedsystemsolver",
+        "/p/fmiexchange",
+        "/p/catalyst",
+        "/p/kinematicdriver"
+      ],
+      "matches": [
+        {
+          "name": "BloodFlowTrixi",
+          "uuid": "7b46d5ad-635f-4b66-9393-904f183e39b5",
+          "url": "/p/bloodflowtrixi",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "QuantizedSystemSolver",
+          "uuid": "1012ed6b-4eb4-43ec-b9f7-8dc4179649a3",
+          "url": "/p/quantizedsystemsolver",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "FMIExchange",
+          "uuid": "d0f58030-e4f1-4214-a600-bc055fa6d38e",
+          "url": "/p/fmiexchange",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "Catalyst",
+          "uuid": "479239e8-5488-4da2-87a7-35f2df7eef83",
+          "url": "/p/catalyst",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "KinematicDriver",
+          "uuid": "83200819-b45f-4027-aa6a-8223b29c73a7",
+          "url": "/p/kinematicdriver",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    },
+    {
+      "intent": "alternatives",
+      "query": "CSV readers with streaming",
+      "ms": 61.183,
+      "targets": [],
+      "target_uuids": [],
+      "first_five": [
+        "/p/opencage",
+        "/p/celestialmechanics",
+        "/p/practicalmechanicalsimulation",
+        "/p/rxnhelperutils",
+        "/p/miniobserve"
+      ],
+      "matches": [
+        {
+          "name": "OpenCage",
+          "uuid": "e1e3fe5e-4688-4726-96ed-777e2723f4c1",
+          "url": "/p/opencage",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "CelestialMechanics",
+          "uuid": "af6ca793-50c9-46f3-a3bd-2b03a7581173",
+          "url": "/p/celestialmechanics",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "PracticalMechanicalSimulation",
+          "uuid": "13f7075a-5e82-49ea-8d80-8386663f0f42",
+          "url": "/p/practicalmechanicalsimulation",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "RxnHelperUtils",
+          "uuid": "58b8660e-aa37-4837-a287-8893ee0015f8",
+          "url": "/p/rxnhelperutils",
+          "match_reason": "Pinned release evidence"
+        },
+        {
+          "name": "MiniObserve",
+          "uuid": "fcdc8f60-d396-456b-adf3-1a67625f7fcb",
+          "url": "/p/miniobserve",
+          "match_reason": "Pinned release evidence"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "source": {
+  "repository": "JuliaPackages.jl",
+  "commit": "e0e6794bac9552d0754bb67246ba18b1996d0728",
+  "labels_path": "data/labels.jsonl",
+  "labels_sha256": "f0b973c8e2402f971317d948a7929c64333372d80c66776bae8cede712facadc"
+ },
+ "catalog": {
+  "uuids": 44544,
+  "no_public_description": 7700,
+  "no_public_description_causes": {
+   "no_supported_topical_pair": 7114,
+   "no_fitting_subcategory": 586
+  },
+  "receipt": {
+   "path": "data/labels.jsonl",
+   "key": "review.state, review.cause",
+   "commit": "e0e6794bac9552d0754bb67246ba18b1996d0728"
+  }
+ },
+ "batches": [
+  {
+   "id": "label1394b",
+   "title": "Strict Astra rollout",
+   "labeler": "gpt-6.2-astra, rule astra-high-or-strongest",
+   "selector": "rows of data/labels.jsonl without judgment.lane",
+   "uuids": 44043,
+   "labeled": 36343,
+   "no_public_description": 7700,
+   "uuids_sha256": "2bfdc1e0f0dfb4543845b3e7b0842c7765a9bed7188d8a1aa2d04cac5ae23924",
+   "date": "2026-12-13",
+   "spot_check": {
+    "seed": 1395,
+    "sample": 200,
+    "judges": [
+     "Sol",
+     "Gemini",
+     "Grok"
+    ],
+    "gold": "pairs with at least two of three votes",
+    "scope": "The frozen rule's selection run, before the rollout re-judged these UUIDs",
+    "precision": 0.8125,
+    "precision_ci95": [
+     0.7589743589743589,
+     0.8653846153846154
+    ],
+    "recall": 0.7897196261682243,
+    "recall_ci95": [
+     0.7361702127659574,
+     0.8423645320197044
+    ],
+    "matched": 169,
+    "extra": 39,
+    "missing": 45,
+    "date": "2026-12-13",
+    "receipt": {
+     "path": "data/label-shards/1394/coverage.json",
+     "key": "reported_spot_check",
+     "commit": "70c224f119ca3be87049d4551a12bc7c37bc32e3"
+    }
+   },
+   "deployed_rows_check": {
+    "seed": 1395,
+    "sample": 200,
+    "judges": [
+     "Sol",
+     "Gemini",
+     "Grok"
+    ],
+    "gold": "the same seed-1395 gold",
+    "scope": "The deployed rows for the same 200 UUIDs",
+    "precision": 0.6383763837638377,
+    "precision_ci95": [
+     0.5797101449275363,
+     0.6993006993006993
+    ],
+    "recall": 0.8084112149532711,
+    "recall_ci95": [
+     0.7575757575757576,
+     0.8587570621468926
+    ],
+    "matched": 173,
+    "extra": 98,
+    "missing": 41,
+    "date": "2026-12-14",
+    "receipt": {
+     "path": "docs/evidence/label1417/dev.json",
+     "key": "metrics.deployed",
+     "commit": "a8d1b335447def1ea13c970f3dc146d25fdf010c"
+    }
+   }
+  },
+  {
+   "id": "label1412",
+   "title": "Unlabeled registered and starred packages",
+   "labeler": "claude-opus, rule high-or-strongest",
+   "selector": "rows of data/labels.jsonl with judgment.lane = label1412",
+   "uuids": 501,
+   "labeled": 501,
+   "no_public_description": 0,
+   "uuids_sha256": "d7fa2d08606e4e299141ff9ce4fe8770ae026100b8f319ecd85ba1b39ca25b44",
+   "date": "2026-12-14",
+   "spot_check": {
+    "seed": 1412,
+    "sample": 100,
+    "graded": 91,
+    "empty": 9,
+    "judges": [
+     "Fable"
+    ],
+    "gold": "claude fable, all pairs except refused BinaryBuilder citations",
+    "scope": "Drawn from the batch's 1,923 selected UUIDs",
+    "precision": 0.78125,
+    "precision_ci95": [
+     0.6285714285714286,
+     0.9130434782608695
+    ],
+    "recall": 0.6578947368421053,
+    "recall_ci95": [
+     0.5365853658536586,
+     0.7916666666666666
+    ],
+    "matched": 25,
+    "extra": 7,
+    "missing": 13,
+    "date": "2026-12-14",
+    "receipt": {
+     "path": "data/label-evidence/1412/spotcheck.json",
+     "key": "metrics",
+     "commit": "3fa94c808db4d5affd4103d454dd4a45f9f5cbee"
+    }
+   }
+  }
+ ],
+ "catalog_check": {
+  "seed": 1417,
+  "sample": 200,
+  "judges": [
+   "Fable",
+   "Grok",
+   "Gemini"
+  ],
+  "gold": "pairs with at least two of three votes",
+  "scope": "All deployed labels",
+  "sample_by_batch": {
+   "label1394b": 197,
+   "label1412": 3
+  },
+  "precision": 0.5800524934383202,
+  "precision_ci95": [
+   0.5363408521303258,
+   0.6260387811634349
+  ],
+  "recall": 0.8804780876494024,
+  "recall_ci95": [
+   0.83984375,
+   0.918918918918919
+  ],
+  "matched": 221,
+  "extra": 160,
+  "missing": 30,
+  "date": "2026-12-15",
+  "receipt": {
+   "path": "docs/evidence/label1417/test.json",
+   "key": "metrics.deployed",
+   "commit": "fc8df45a4bc82fcb44bf4ee9c0fd15fa140d85c9"
+  }
+ }
+}

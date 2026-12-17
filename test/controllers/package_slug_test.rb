@@ -116,6 +116,22 @@ class PackageSlugTest < ActionDispatch::IntegrationTest
     assert_empty Package.reassign_slugs.moves
   end
 
+  test "a fresh import resolves a promoted UUID suffix only when unambiguous" do
+    target = package("Cards", "cards", "1234abcd-1000-4000-8000-000000000001")
+    assert_redirects_once "cards-1234abcd", "cards", target
+    assert_nil Package.find_permalink("other-1234abcd")
+    assert_nil Package.find_permalink("cards-1234abc")
+    package("Cards", "cards-1234abcd2", "1234abcd-2000-4000-8000-000000000001")
+    assert_nil Package.find_permalink("cards-1234abcd")
+    assert_redirects_once "cards-1234abcd1", "cards", target
+    other = package("Other", "cards-1234abcd1", "abcd1234-1000-4000-8000-000000000001")
+    assert_equal other, Package.find_permalink("cards-1234abcd1")
+    Package.slug_history.insert_all!([{ slug: "cards-1234abcd10", sluggable_id: other.id }])
+    assert_equal other, Package.find_permalink("cards-1234abcd10")
+    target.update_column(:fixture_excluded, true)
+    assert_nil Package.find_permalink("cards-1234abcd100")
+  end
+
   private
 
   def package(name, slug, uuid, **attributes)

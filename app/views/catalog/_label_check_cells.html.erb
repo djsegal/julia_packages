@@ -1,0 +1,17 @@
+<%# One spot check as table cells, or "Not measured" when the batch has none. %>
+<% score = ->(key) { format("%.3f", check.fetch(key).round(3)) } %>
+<% interval = ->(key) { check.fetch("#{key}_ci95").map { |bound| format("%.3f", bound.round(3)) }.join("–") } %>
+<% if check %>
+  <td class="p-3 align-top text-right tabular-nums"><%= check.fetch("seed") %></td>
+  <td class="p-3 align-top text-right tabular-nums">
+    <%= number_with_delimiter(check.fetch("sample")) %>
+    <% if check["graded"] %><span class="block text-xs text-gray-600 dark:text-gray-400"><%= check["graded"] %> graded, <%= check["empty"] %> empty</span><% end %>
+  </td>
+  <td class="p-3 align-top text-right tabular-nums"><%= score.("precision") %><span class="block text-xs text-gray-600 dark:text-gray-400"><%= interval.("precision") %></span></td>
+  <td class="p-3 align-top text-right tabular-nums"><%= score.("recall") %><span class="block text-xs text-gray-600 dark:text-gray-400"><%= interval.("recall") %></span></td>
+  <td class="p-3 align-top"><%= check.fetch("judges").to_sentence %></td>
+  <td class="p-3 align-top whitespace-nowrap"><time datetime="<%= check.fetch("date") %>"><%= check.fetch("date") %></time></td>
+  <td class="p-3 align-top"><%= check.fetch("scope") %>. <%= render "label_receipt", receipt: check.fetch("receipt") %></td>
+<% else %>
+  <td colspan="7" class="p-3 align-top font-medium text-gray-900 dark:text-gray-100">Not measured</td>
+<% end %>

@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
 
-const qa = process.env.BROWSER_QA || "${JULIAPACKAGES_DATA}/toolchains/browser-qa";
+const qa = process.env.BROWSER_QA || `${process.env.JULIAPACKAGES_DATA || "data"}/toolchains/browser-qa`;
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(qa, "engines");
 const playwright = require(path.join(qa, "node_modules/playwright"));
 const origin = "http://127.0.0.1:3778";
@@ -38,6 +38,16 @@ async function audit(browser, engine, width, colorScheme) {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   try {
+    await visit(page, "/explore");
+    const back = page.getByRole("navigation", { name: "Explore navigation" }).getByRole("link").first();
+    await back.focus();
+    for (const key of ["/", "Control+k", "Meta+k"]) {
+      await page.keyboard.press(key);
+      assert.equal(await page.evaluate(() => document.activeElement.id), "package-jump-query");
+      await page.keyboard.press("Escape");
+      await page.locator("#package-jump").waitFor({ state: "hidden" });
+      assert.ok(await back.evaluate(link => document.activeElement === link));
+    }
     await visit(page, "/");
     await page.waitForFunction(() => getComputedStyle(document.documentElement).colorScheme !== "normal");
     assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), colorScheme);
@@ -137,13 +147,16 @@ async function audit(browser, engine, width, colorScheme) {
     assert.ok(await page.locator("#packages_table mark").count());
     assert.ok(await page.locator("[data-result-stats]").count());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    await page.locator("summary").filter({ hasText: "Sort by relevance" }).click();
-    await page.getByRole("combobox", { name: "Sort packages" }).selectOption("downloads");
     await Promise.all([page.waitForURL(url => url.searchParams.get("sort") === "downloads"),
-      page.getByRole("button", { name: "Apply", exact: true }).click()]);
-    await page.getByText("Filter packages", { exact: true }).click();
-    assert.ok(await page.getByLabel("Declared Julia version").isVisible());
-    await page.getByText("Filter packages", { exact: true }).click();
+      page.getByRole("combobox", { name: "Sort packages" }).selectOption("downloads")]);
+    const filters = page.locator('button[aria-controls="package-filters"]');
+    await filters.click();
+    const filterField = page.getByLabel("Declared Julia version");
+    await filterField.waitFor({ state: "visible" });
+    assert.ok(await filterField.isVisible());
+    const panel = await page.locator("form[data-catalog-filters]").boundingBox();
+    assert.ok(panel.y + panel.height <= (await page.locator("#packages_table").boundingBox()).y);
+    await filters.click();
     assert.equal(new URL(page.url()).searchParams.get("search"), "plot");
     const main = page.locator('[data-search-results="true"]');
     const rows = main.locator("#packages_table > li > a");

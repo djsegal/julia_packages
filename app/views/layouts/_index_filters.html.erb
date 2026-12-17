@@ -1,9 +1,10 @@
+<% compact = local_assigns.fetch(:compact, false) %>
 <% keys = %i[registration registered depth min_stars since topic build julia_version] %>
 <% controls = "min-h-11 min-w-0 w-full rounded-md border border-panel-boundary bg-white dark:bg-gray-900 px-2 py-2 text-sm" %>
 <% select_controls = "#{controls} appearance-none pr-8 forced-colors:appearance-auto" %>
 <% select_arrow = "relative after:pointer-events-none after:absolute after:right-3 after:top-1/2 after:size-2 after:-translate-y-3/4 after:rotate-45 after:border-r after:border-b after:border-current after:text-gray-600 dark:after:text-gray-300 forced-colors:after:hidden" %>
 <% scope = params[:registered] == "true" ? "registered" : params[:registration] %>
-<% scopes = [["All identities", ""], ["Registered", "registered"], ["Standard library", "stdlib"],
+<% scopes = [["All packages", ""], ["Registered", "registered"], ["Standard library", "stdlib"],
              ["Verified unregistered", "unregistered"], ["Legacy", "legacy"]] %>
 <% builds = [["Any result", ""], ["Current census load verified", "current_loaded"],
              ["Current census attempted", "current_attempted"], ["Earlier load passed", "loaded"],
@@ -19,68 +20,65 @@
 <% applied << builds.find { |_, value| value == params[:build] }&.first if params[:build].present? %>
 <% applied << "Declares Julia #{params[:julia_version]} support" if RegistryRelease.runtime?(params[:julia_version]) %>
 <% applied.compact! %>
-<details name="package-list-controls">
-  <summary aria-label="Filter packages<%= " (#{applied.size} active)" if applied.any? %>" class="catalog-disclosure min-h-11 cursor-pointer rounded-lg border border-panel-boundary px-2 py-2.5 text-sm font-medium sm:px-3">
-    <% if local_assigns[:compact] %>
-      <span class="sm:hidden">Filters</span>
-      <span class="hidden sm:inline">Filter packages</span>
-    <% else %>
-      Filter packages
-    <% end %>
+<details name="package-list-controls" <%= 'id="package-filters" x-bind:open="filtersOpen"'.html_safe unless compact %>>
+  <summary <%= 'x-show="false"'.html_safe unless compact %> aria-label="Filter packages<%= " (#{applied.size} active)" if applied.any? %>" class="catalog-disclosure min-h-11 cursor-pointer rounded-lg border border-panel-boundary px-2 py-2.5 text-sm font-medium sm:px-3 <%= "absolute top-0 right-0 bg-white dark:bg-gray-900" if compact %>">
+    Filters
     <%= "(#{applied.size})" if applied.any? %>
   </summary>
   <%= form_with url: public_send(cur_path, cur_id), method: :get, local: true, namespace: "package_filters",
-                class: "catalog-toolbar-popover grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4", data: { catalog_filters: true } do |form| %>
+                class: class_names("grid text-sm", compact ? "mt-4 grid-cols-1 gap-4 rounded-xl border border-panel-boundary bg-white p-4 @xs:grid-cols-2 @2xl:grid-cols-3 @2xl:gap-x-6 @2xl:p-6 dark:bg-gray-900" : "mt-4 grid-cols-1 gap-4 border-t border-list-divider pt-4 @xs:grid-cols-2 @2xl:grid-cols-3 @2xl:gap-x-6"), data: { catalog_filters: true } do |form| %>
     <% package_navigation_params.except(*keys.map(&:to_s)).each do |key, value| %>
       <%= hidden_field_tag key, value, id: nil %>
     <% end %>
-    <% if applied.any? %>
-      <p class="col-span-full text-gray-600 dark:text-gray-400"><%= applied.join(" · ") %></p>
-    <% end %>
     <div>
-      <%= form.label :registration, "Package scope", class: "mb-1 block" %>
+      <%= form.label :registration, "Package scope", class: "mb-2 block" %>
       <div class="<%= select_arrow %>">
         <%= form.select :registration, options_for_select(scopes, scope), {}, class: select_controls %>
       </div>
     </div>
-    <div class="col-span-full sm:col-span-1">
-      <%= form.label :depth, "Search in", class: "mb-1 block" %>
-      <div class="<%= select_arrow %>">
-        <%= form.select :depth, options_for_select([["Automatic", ""], ["Names and summaries", "shallow"], ["Include README and source", "deep"]], params[:depth]), {}, class: select_controls %>
+    <% unless compact %>
+      <div class="min-w-0">
+        <%= form.label :depth, "Search in", class: "mb-2 block" %>
+        <div class="<%= select_arrow %>">
+          <%= form.select :depth, options_for_select([["Automatic", ""], ["Names and summaries", "shallow"], ["Include README and source", "deep"]], params[:depth]), {}, class: select_controls %>
+        </div>
       </div>
-    </div>
+    <% end %>
     <div>
-      <%= form.label :min_stars, "More than this many stars", class: "mb-1 block" %>
+      <%= form.label :min_stars, "Stars above", class: "mb-2 block" %>
       <%= form.number_field :min_stars, value: params[:min_stars], min: 0, placeholder: "Any", class: controls %>
     </div>
     <div>
-      <%= form.label :since, "Updated since (MM-YYYY)", class: "mb-1 block" %>
-      <%= form.text_field :since, value: params[:since], pattern: "(0[1-9]|1[0-2])-[0-9]{4}", placeholder: "01-2012", class: controls %>
+      <%= form.label :since, "Updated since", class: "mb-2 block" %>
+      <%= form.text_field :since, value: params[:since], pattern: "(0[1-9]|1[0-2])-[0-9]{4}", placeholder: "MM-YYYY", class: controls %>
     </div>
     <div>
-      <%= form.label :topic, "Reviewed topic", class: "mb-1 block" %>
+      <%= form.label :topic, "Topic", class: "mb-2 block" %>
       <div class="<%= select_arrow %>">
         <%= form.select :topic, options_for_select(topics, params[:topic]),
                       { include_blank: "All topics" }, class: select_controls %>
       </div>
     </div>
     <div>
-      <%= form.label :build, "Local build", class: "mb-1 block" %>
+      <%= form.label :build, "Local build", class: "mb-2 block" %>
       <div class="<%= select_arrow %>">
         <%= form.select :build, options_for_select(builds, params[:build]), {}, class: select_controls %>
       </div>
     </div>
     <div>
-      <%= form.label :julia_version, "Declared Julia version", class: "mb-1 block" %>
+      <%= form.label :julia_version, compact ? "Julia compatibility" : "Declared Julia version", class: "mb-2 block" %>
       <%= form.text_field :julia_version, value: params[:julia_version], pattern: "[0-9]{1,10}\.[0-9]{1,10}\.[0-9]{1,10}",
                           placeholder: "1.13.5", class: controls %>
     </div>
-    <div class="col-span-2 flex flex-wrap items-end gap-3">
+    <div class="col-span-full justify-end flex flex-wrap items-end gap-3">
       <%= form.submit "Apply filters", name: nil, class: "min-h-11 rounded-md bg-indigo-600 px-4 py-2 font-semibold text-white" %>
-      <% if applied.any? %>
-        <%= link_to "Clear filters", public_send(cur_path, request.query_parameters.except(*keys.map(&:to_s), "page").merge(id: cur_id).compact),
-                    class: "rounded-md px-2 py-2 text-indigo-700 dark:text-indigo-300 underline" %>
-      <% end %>
     </div>
   <% end %>
 </details>
+<% if applied.any? %>
+  <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
+    <span><%= applied.join(" · ") %></span>
+    <%= link_to "Clear filters", public_send(cur_path, *[cur_id].compact, package_navigation_params.except(*keys.map(&:to_s))),
+                class: "px-2 py-2 text-indigo-700 dark:text-indigo-300 underline" %>
+  </div>
+<% end %>

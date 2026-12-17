@@ -1,4 +1,5 @@
 class DiscoverySignals
+  PROJECTION_KEY = "juliapackages_explore_sha256".freeze
   WEEK = 7
   MIN_REQUESTS = 100
   EARLY_REQUESTS = 10
@@ -17,15 +18,59 @@ class DiscoverySignals
     cached_projection(page) do |result|
       if result
         result[:ending] = Date.iso8601(result.fetch(:ending))
-        result.fetch(:rising).each { |row| row[:ending] = Date.iso8601(row.fetch(:ending)) }
+        restore_rising_dates(result)
         next result
       end
       landing_data(page)
     end
   end
 
+  def topic_page(slug)
+    topics = cached_projection(:topics) do |rows|
+      rows&.to_h&.transform_values do |page|
+        restore_rising_dates(page.fetch(:topic))
+        page
+      end
+    end
+    if topics
+      return unless (page = topics[slug])
+
+      coordinates = page.fetch(:examples)
+      packages = Package.where(id: coordinates.pluck(:package_id)).index_by(&:id)
+      passages = EvidencePassage.attributable.where(id: coordinates.pluck(:passage_id)).index_by(&:id)
+      rows = coordinates.filter_map do |row|
+        package = packages[row.fetch(:package_id)]
+        passage = passages[row.fetch(:passage_id)]
+        row.merge(package: package, passage: passage) if package && passage
+      end
+      [page.fetch(:topic), rows]
+    elsif (result = topic(slug))
+      [result, examples(result.fetch(:ids))]
+    end
+  end
+
+  def ecosystem_page(owner, ids)
+    featured = cached_projection(:featured_ecosystems) do |rows|
+      rows&.to_h&.transform_values do |result|
+        result.fetch(:activity).each do |row|
+          row[:activity] = row[:activity]&.stringify_keys
+        end
+        result
+      end
+    end
+    featured&.fetch(owner, nil) || ecosystem(ids)
+  end
+
   # Run after the staged database and its snapshot files are complete.
   def precompute_landing!
+    Package.transaction do
+      Package.lock_slugs
+      Package.connection.execute("SELECT pg_advisory_xact_lock(hashtext('catalog:passages'))")
+      write_projection!
+    end
+  end
+
+  def write_projection!
     path = snapshot_path("explore-v1.json")
     unless path && @revision[:catalog_loaded_at].present? &&
         Package.connection_pool.internal_metadata[CatalogImport::SNAPSHOT_KEY] == @revision[:catalog_revision]
@@ -35,11 +80,26 @@ class DiscoverySignals
     @owners = owner_groups
     data = { snapshot: @revision[:catalog_revision], loaded_at: @revision[:catalog_loaded_at],
              index: landing_data(:index), weekly: landing_data(:weekly), owners: @owners.to_a }
-    data.values_at(:index, :weekly).each do |result|
+    data[:topics] = subjects.map do |subject|
+      slug = subject.fetch(:slug)
+      result = topic(slug)
+      coordinates = examples(result.fetch(:ids)).map do |row|
+        row.slice(:permalink, :tutorials).merge(package_id: row.fetch(:package).id, passage_id: row.fetch(:passage).id)
+      end
+      [slug, { topic: result, examples: coordinates }]
+    end
+    data[:featured_ecosystems] = @owners.first(LIST_SIZE).map do |owner, group|
+      [owner, ecosystem(group.fetch(:ids))]
+    end
+    (data.values_at(:index, :weekly) + data[:topics].map { |_, page| page.fetch(:topic) }).each do |result|
       result.fetch(:rising).each { |row| row[:growth] = row.fetch(:growth).to_f }
     end
-    File.atomic_write(path, File.dirname(path)) { |file| file.write(JSON.generate(data)) }
+    Category.precompute_taxonomy_package_counts!(@revision.fetch(:catalog_revision))
+    bytes = JSON.generate(data)
+    File.atomic_write(path, File.dirname(path)) { |file| file.write(bytes) }
+    Package.connection_pool.internal_metadata[PROJECTION_KEY] = Digest::SHA256.hexdigest(bytes)
   end
+  private :write_projection!
 
   def self.growth(downloads)
     return unless downloads.is_a?(Hash)
@@ -181,16 +241,26 @@ class DiscoverySignals
     own_claims = Label.where(package_id: package.id).where.not(catalog_evidence: nil)
     own_labels = subject_claims(own_claims).map { |_, slug, _, subcategory| [slug, subcategory] }.uniq
     own_count = usage(packages.where(id: package.id)).dig(package.id, :count).to_i
-    labels = if own_count.positive? && own_labels.any?
-      subject_claims(Label.where(category_id: own_claims.select(:category_id)).where.not(package_id: package.id))
-        .group_by(&:first).transform_values { |rows| rows.map { |_, slug, _, subcategory| [slug, subcategory] }.uniq }
-    else
-      {}
+    shared = {}
+    if own_count.positive? && own_labels.any?
+      candidates = Label.where(category_id: own_claims.select(:category_id)).where.not(package_id: package.id)
+      # Reject unrelated subcategories before loading their evidence. Keep the
+      # full slug and category checks below, including legacy non-string claims.
+      names = own_labels.map(&:last).uniq
+      if names.all?(String)
+        candidates = candidates.where(
+          "jsonb_exists_any(jsonb_path_query_array(catalog_evidence, '$[*].subcategory'), ARRAY[?]::text[])", names
+        )
+      end
+      subject_claims(candidates).each do |id, slug, _, subcategory|
+        pair = [slug, subcategory]
+        (shared[id] ||= Set.new) << pair if own_labels.include?(pair)
+      end
     end
-    comparable = labels.empty? ? {} : usage(packages.where(id: labels.keys))
+    comparable = shared.empty? ? {} : usage(packages.where(id: shared.keys))
     neighbors = outgoing.pluck(:dependee_id) | incoming.pluck(:depender_id)
     alternatives = comparable.filter_map do |id, requests|
-      count = (labels.fetch(id) & own_labels).size
+      count = shared.fetch(id).size
       next unless count.positive? && !neighbors.include?(id) && requests[:count].between?(own_count.fdiv(4), own_count * 4)
 
       { id: id, count: count, requests: requests }
@@ -248,12 +318,21 @@ class DiscoverySignals
 
   private
 
+  def restore_rising_dates(result)
+    result.fetch(:rising).each { |row| row[:ending] = Date.iso8601(row.fetch(:ending)) }
+  end
+
   def cached_projection(key)
     path = snapshot_path("explore-v1.json")
     return yield unless path
 
-    Rails.cache.fetch(["explore-v1", path, @revision[:catalog_loaded_at], key], expires_in: 5.minutes) do
-      data = JSON.parse(File.read(path), symbolize_names: true) if File.file?(path)
+    # Row IDs differ between a rebuild and an incremental import of the same snapshot.
+    digest = Package.connection_pool.internal_metadata[PROJECTION_KEY]
+    return yield if digest.blank?
+
+    Rails.cache.fetch(["explore-v1", path, digest, @revision[:catalog_loaded_at], key], expires_in: 5.minutes) do
+      bytes = File.binread(path) if File.file?(path)
+      data = JSON.parse(bytes, symbolize_names: true) if bytes && Digest::SHA256.hexdigest(bytes) == digest
       entry = data[key] if data&.values_at(:snapshot, :loaded_at) == @revision.values_at(:catalog_revision, :catalog_loaded_at)
       yield entry
     end
@@ -351,15 +430,14 @@ class DiscoverySignals
   end
 
   def snapshot_rows(name)
-    path = snapshot_path(name)
-    path && File.file?(path) ? JSON.parse(File.read(path)) : []
+    PackageFeeds.new(@revision[:catalog_revision]).rows(name) || []
   end
 
   def snapshot_path(name)
     snapshot = @revision[:catalog_revision]
     return unless snapshot.to_s.match?(/\A[a-f0-9]{64}\z/)
 
-    File.join(ENV.fetch("JULIAPACKAGES_DATA", "${JULIAPACKAGES_DATA}"), "snapshots", snapshot, name)
+    File.join(ENV.fetch("JULIAPACKAGES_DATA") { Rails.root.join("data").to_s }, "snapshots", snapshot, name)
   end
 
   def in_window?(value, ending, days)

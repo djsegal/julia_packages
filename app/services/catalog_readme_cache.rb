@@ -69,15 +69,21 @@ class CatalogReadmeCache
 
     oid, raw = blob.values_at("oid", "text")
     return unless (!expected || expected == oid) && targets.include?(oid) && raw.is_a?(String)
-    digest = case oid
-    when SHA1_OID then Digest::SHA1
-    when SHA256_OID then Digest::SHA256
-    end
-    return unless digest && digest.hexdigest("blob #{raw.bytesize}\0".b + raw.b) == oid
+    return unless self.class.verified_blob?(oid, raw)
 
     [oid, raw]
   rescue Errno::ENOENT, JSON::ParserError
     nil
+  end
+
+  def self.verified_blob?(oid, raw)
+    return false unless raw.is_a?(String)
+
+    digest = case oid
+    when SHA1_OID then Digest::SHA1
+    when SHA256_OID then Digest::SHA256
+    end
+    digest && digest.hexdigest("blob #{raw.bytesize}\0".b + raw.b) == oid
   end
 
   private

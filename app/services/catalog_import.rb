@@ -4,6 +4,7 @@ require "uri"
 require "zlib"
 
 class CatalogImport
+  IMPORT_BATCH_SIZE = 128
   LOCK_ID = Package::SLUG_LOCK_ID
   SNAPSHOT_KEY = "juliapackages_catalog_snapshot"
   LEGACY_ALIASES = Rails.root.join("db/legacy_package_aliases.jsonl")
@@ -36,6 +37,7 @@ class CatalogImport
   def call
     Package.transaction do
       Package.lock_slugs
+      User.stabilize_slugs!
       metadata = Package.connection_pool.internal_metadata
       projected = metadata[SNAPSHOT_KEY] if metadata.table_exists?
       verified_delta = @delta_path && @delta_sha256 &&
@@ -43,13 +45,22 @@ class CatalogImport
       @readme_locations = Readme.pluck(:package_id, :revision, :source_url).to_h { |id, oid, source| [id, [oid, source]] }
       @labeled_ids = Label.where.not(catalog_evidence: nil).distinct.pluck(:package_id).to_set
       Category.find_or_create_by!(name: "Trending")
-      each_catalog_record(verified_delta) do |record|
-        package = import_package(record)
+      path = ENV["JULIAPACKAGES_FIXTURE_TOMBSTONES"]
+      tombstones = path && File.file?(path) ? JSON.parse(File.read(path)) : {}
+      @reviewed_deletions = Set.new
+      each_catalog_record(verified_delta) do |record, existing|
+        if tombstones.key?(record.fetch("uuid"))
+          raise ArgumentError, "Active catalog record also marked for exclusion: #{record.fetch('uuid')}"
+        end
+        package = import_package(record, existing)
         if record["labels"] || record["review"] || @labeled_ids.include?(package.id)
           import_labels(record, package)
         end
       end
-      apply_fixture_tombstones
+      apply_fixture_tombstones(tombstones)
+      if @reviewed_deletions.any? && Package.where(uuid: @reviewed_deletions.to_a).exists?
+        raise ArgumentError, "Catalog delta reviewed exclusion still active"
+      end
       LegacyPackageAliases.apply(LEGACY_ALIASES)
       Package.reassign_slugs
       import_dependencies if @dependencies_path && File.file?(@dependencies_path)
@@ -60,13 +71,18 @@ class CatalogImport
   private
 
   def each_catalog_record(verified_delta)
-    if verified_delta
-      each_verified_delta_record { |record| yield record }
-    else
-      File.foreach(@registry_path) do |line|
-        record = JSON.parse(line)
-        yield record unless @changed_uuids && !@changed_uuids.include?(record["uuid"])
-      end
+    reader = verified_delta ? :each_verified_delta_record : :each_registry_record
+    enum_for(reader).each_slice(IMPORT_BATCH_SIZE) do |records|
+      packages = Package.unscoped.where(uuid: records.pluck("uuid")).preload(:labels).index_by(&:uuid)
+      # A repeated UUID in a legacy stream must see the preceding write.
+      records.each { |record| yield record, packages.delete(record["uuid"].to_s.downcase) }
+    end
+  end
+
+  def each_registry_record
+    File.foreach(@registry_path) do |line|
+      record = JSON.parse(line)
+      yield record unless @changed_uuids && !@changed_uuids.include?(record["uuid"])
     end
   end
 
@@ -80,13 +96,21 @@ class CatalogImport
 
       compressed.rewind
       Zlib::GzipReader.wrap(compressed) do |stream|
+        seen = Set.new
         stream.each_line do |line|
           delta = JSON.parse(line)
-          next if delta["op"] == "deleted"
+          uuid = delta["uuid"] if delta.is_a?(Hash)
+          unless uuid.is_a?(String) && PackageSearch::UUID.match?(uuid) && seen.add?(uuid.downcase)
+            raise ArgumentError, "Invalid catalog delta record"
+          end
+
+          if delta["op"] == "deleted"
+            @reviewed_deletions << uuid if delta["reason"] == "reviewed_fixture_exclusion"
+            next
+          end
 
           package = delta["package"]
-          uuid = delta["uuid"]
-          unless %w[added changed].include?(delta["op"]) && uuid.is_a?(String) &&
+          unless %w[added changed].include?(delta["op"]) &&
                  package.is_a?(Hash) && package["uuid"] == uuid
             raise ArgumentError, "Invalid catalog delta record"
           end
@@ -96,14 +120,18 @@ class CatalogImport
     end
   end
 
-  def apply_fixture_tombstones
-    path = ENV["JULIAPACKAGES_FIXTURE_TOMBSTONES"]
-    return unless path && File.file?(path)
+  def apply_fixture_tombstones(tombstones)
+    return if tombstones.empty?
 
-    tombstones = JSON.parse(File.read(path))
     Package.unscoped.where(uuid: tombstones.keys, canonical_package_id: nil).find_each do |package|
       next if package.stdlib
       evidence = tombstones.fetch(package.uuid)
+      valid = evidence.is_a?(Array) && evidence.any? && evidence.all? do |row|
+        row.is_a?(Hash) && row.present? && row.fetch("uuid", package.uuid) == package.uuid
+      end
+      unless valid
+        raise ArgumentError, "Invalid catalog exclusion evidence for #{package.uuid}"
+      end
       history = evidence.select { |row| row.key?("registry") }
       next if package.registered && history.empty?
 
@@ -126,7 +154,7 @@ class CatalogImport
     nil
   end
 
-  def import_package(record)
+  def import_package(record, package = nil)
     uuid, name = record.values_at("uuid", "name")
     stdlib = record["stdlib"]
     repository = http_url(record["repository"])
@@ -140,14 +168,15 @@ class CatalogImport
     else
       record["forge"] || (cached_forge unless redirected_forge) || {}
     end
-    package = Package.unscoped.find_or_initialize_by(uuid: uuid)
+    package ||= Package.unscoped.find_or_initialize_by(uuid: uuid)
     if package.catalog_metadata.key?("fixture_exclusion")
       User.update_counters(package.user_id, packages_count: 1)
     end
     unresolved = record.dig("source_authority", "status") == "unresolved"
-    same_origin = key(package.repository_url) == normalized && package.catalog_metadata["subdir"] == record["subdir"]
-    previous_readme = package.catalog_metadata["readme"]
+    previous_origin = key(package.repository_url)
     same_subdir = package.catalog_metadata["subdir"] == record["subdir"]
+    same_origin = previous_origin == normalized && same_subdir
+    previous_readme = package.catalog_metadata["readme"]
     owner_path = URI.parse(repository.to_s).path.to_s.split("/").reject(&:empty?)[0...-1].join("/")
     owner_name = forge["nameWithOwner"]&.rpartition("/")&.first.presence || owner_path.presence || "Unknown"
     unless forge["url"].to_s.start_with?("https://github.com") || normalized.start_with?("https://github.com/")
@@ -187,13 +216,15 @@ class CatalogImport
         "downloads" => record["downloads"] || download_observation(uuid) || package.catalog_metadata["downloads"]
       )
     )
+    package.catalog_metadata["label_review"] = record["review"] if record["review"]
     if stdlib
       package.catalog_metadata["historical_stdlib_labels"] = legacy_labels || []
     end
     cached_readme = @readme_locations[package.id]
     pinned_readme = record["readme"]&.values_at("oid", "source")
     same_pinned_readme = same_subdir && pinned_readme&.all?(&:present?) && pinned_readme == cached_readme
-    legacy_readme = !readme_conflict && !previous_readme && !pinned_readme && record["subdir"].blank? &&
+    same_repository = previous_origin == key(package.repository_url)
+    legacy_readme = same_repository && !readme_conflict && !previous_readme && !pinned_readme && record["subdir"].blank? &&
       same_origin && cached_readme && cached_readme.none?(&:present?)
     same_readme = legacy_readme || (same_pinned_readme && !package.name_changed? && !package.description_changed?)
     unless same_readme && !stdlib && !unresolved
@@ -201,11 +232,17 @@ class CatalogImport
     end
     package.defer_slug_assignment = true
     package.save!
-    if (readme_conflict || (redirected_forge && previous_readme)) && cached_readme && !same_pinned_readme
-      # Keep the public raw blob evidence. Retire the rendered cache for the wrong UUID.
+    # Without a pin the page falls back to the rendered legacy README.
+    # Only a stable repository root can inherit that cache.
+    retire_unpinned = !pinned_readme && (previous_readme || !same_subdir || record["subdir"].present? ||
+      !same_repository)
+    if cached_readme && !same_pinned_readme && (retire_unpinned || readme_conflict || (redirected_forge && previous_readme))
       Readme.where(package_id: package.id).update_all(html: nil, is_empty: true, revision: nil, source_url: nil)
     end
-    package.labels.where(catalog_evidence: nil).each(&:destroy!) if stdlib && legacy_labels.present?
+    if stdlib && legacy_labels.present?
+      package.labels.where(catalog_evidence: nil).each(&:destroy!)
+      package.labels.reset
+    end
     package
   end
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Source this file before running JuliaPackages development commands.
-export JULIAPACKAGES_DATA=${JULIAPACKAGES_DATA}
+export JULIAPACKAGES_DATA="${JULIAPACKAGES_DATA:?Set JULIAPACKAGES_DATA to the catalog data root}"
 export JULIA_PKG_GC_AUTO=false
 export JULIA_NUM_PRECOMPILE_TASKS=1
 export JULIAPACKAGES_PG_SOCKET="$JULIAPACKAGES_DATA/tmp"

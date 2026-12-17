@@ -62,6 +62,19 @@ class ExploreControllerTest < ActionDispatch::IntegrationTest
     assert_includes xml.at_xpath("//atom:entry/atom:summary", "atom" => xml.root.namespace.href).text, "350 successful user requests"
   end
 
+  test "weekly Atom keeps the same rising entry when a package changes slugs" do
+    id = explore_weekly_url(anchor: "#{@package.uuid}-rising-2026-12-12")
+    %w[example example-7876af07].each do |slug|
+      @package.update_column(:slug, slug)
+      get explore_weekly_path(format: :atom)
+      assert_response :success
+      xml = Nokogiri::XML(response.body) { |config| config.strict }
+      entry = xml.at_xpath("//a:entry[a:id=$id]", { "a" => xml.root.namespace.href }, { "id" => id })
+      assert entry, "missing stable entry #{id}"
+      assert_equal pkg_url(@package), entry.at_xpath("./a:link", "a" => xml.root.namespace.href)["href"]
+    end
+  end
+
   test "package page links to declared dependency highlights" do
     downstream = packages(:two)
     downstream.update!(uuid: SecureRandom.uuid)

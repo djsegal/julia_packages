@@ -1,6 +1,12 @@
 module ApplicationHelper
   include Pagy::Frontend
 
+  def release_version_message(note)
+    file = note.fetch("project_path")
+    declaration = note["declared_version"] ? "declares version #{note.fetch('declared_version')}" : "omits the version"
+    "The registry lists version #{note.fetch('version')}. The archived #{file} #{declaration}."
+  end
+
   def custom_int_to_text(cur_int)
     return 0 if cur_int.zero?
 

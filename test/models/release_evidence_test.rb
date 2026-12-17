@@ -79,18 +79,25 @@ class ReleaseEvidenceTest < ActiveSupport::TestCase
         "changelogs" => [{ "path" => "NEWS.md", "blob" => tree }] }
     end
     Dir.mktmpdir do |root|
-      folder = File.join(root, "snapshots", SNAPSHOT)
+      data = Zlib.gzip(@package.catalog_metadata.merge("uuid" => @package.uuid, "release_fields" => fields).to_json)
+      pin = Digest::SHA256.hexdigest(data)
+      folder = File.join(root, "snapshots", pin)
       FileUtils.mkdir_p(folder)
-      File.write(File.join(folder, "manifest.json"), { snapshot: SNAPSHOT }.to_json)
-      Zlib::GzipWriter.open(File.join(folder, "catalog.jsonl.gz")) do |writer|
-        writer.puts(@package.catalog_metadata.merge("uuid" => @package.uuid, "release_fields" => fields).to_json)
-      end
-      original = ReleaseSelection.snapshot_difference(root, SNAPSHOT, @package.uuid, REGISTRY, **coordinates)
+      File.write(File.join(folder, "manifest.json"), { snapshot: pin }.to_json)
+      archive = File.join(folder, "catalog.jsonl.gz")
+      File.binwrite(archive, data)
+      original = ReleaseSelection.snapshot_difference(root, pin, @package.uuid, REGISTRY, **coordinates)
       assert_equal [["NEWS.md", OLD_TREE, TREE]], original.fetch(:files)
       @package.update!(catalog_metadata: { "latest_version" => "3.0.0" })
-      assert_equal original, ReleaseSelection.snapshot_difference(root, SNAPSHOT, @package.uuid, REGISTRY, **coordinates)
-      assert_nil ReleaseSelection.snapshot_difference(root, SNAPSHOT, @package.uuid, REGISTRY,
+      assert_equal original, ReleaseSelection.snapshot_difference(root, pin, @package.uuid, REGISTRY, **coordinates)
+      assert_nil ReleaseSelection.snapshot_difference(root, pin, @package.uuid, REGISTRY,
         before: coordinates.fetch(:before), after: ["2.0.0", OLD_TREE])
+      # A valid gzip stream with the same length and timestamps can have different bytes.
+      stamp = File.mtime(archive)
+      data.setbyte(4, data.getbyte(4) ^ 1)
+      File.binwrite(archive, data)
+      File.utime(stamp, stamp, archive)
+      assert_nil ReleaseSelection.snapshot_difference(root, pin, @package.uuid, REGISTRY, **coordinates)
     end
   end
 

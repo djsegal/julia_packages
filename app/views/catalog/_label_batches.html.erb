@@ -1,0 +1,73 @@
+<%# Per-batch label quality. Every figure comes from label-batches.json, which cites its JuliaPackages.jl receipt. %>
+<% catalog = data.fetch("catalog") %>
+<section class="catalog-panel space-y-4" aria-labelledby="label-batches">
+  <h2 id="label-batches" class="text-xl font-semibold text-gray-900 dark:text-gray-100">Label quality by batch</h2>
+  <p class="text-sm text-gray-700 dark:text-gray-300">
+    Each labeling batch is scored only by a spot check drawn for it. A batch without one shows “Not measured”.
+    Figures come from <code>JuliaPackages.jl</code> at <code><%= data.dig("source", "commit").first(8) %></code>
+    (<code>labels.jsonl</code> <code><%= data.dig("source", "labels_sha256").first(8) %></code>).
+    <%= link_to "Label quality JSON", "/api/v1/coverage/labels", class: "text-indigo-700 underline dark:text-indigo-300" %>
+  </p>
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Label quality by batch">
+    <table class="w-full border-collapse text-sm text-gray-800 dark:text-gray-200">
+      <caption class="sr-only">Labeling batches with their spot checks</caption>
+      <%= render "label_check_head", first: "Batch" %>
+      <tbody>
+        <% data.fetch("batches").each do |batch| %>
+          <tr class="border-b border-list-divider" id="label-batch-<%= batch.fetch("id") %>">
+            <th scope="row" class="p-3 align-top text-left font-medium">
+              <%= batch.fetch("id") %>
+              <span class="block font-normal text-gray-700 dark:text-gray-300"><%= batch.fetch("title") %>, <time datetime="<%= batch.fetch("date") %>"><%= batch.fetch("date") %></time></span>
+              <span class="block font-normal text-gray-700 dark:text-gray-300">
+                <%= number_with_delimiter(batch.fetch("uuids")) %> UUIDs: <%= number_with_delimiter(batch.fetch("labeled")) %> labeled,
+                <%= number_with_delimiter(batch.fetch("no_public_description")) %> no public description
+              </span>
+              <span class="block text-xs font-normal text-gray-600 dark:text-gray-400"><%= batch.fetch("labeler") %></span>
+            </th>
+            <%= render "label_check_cells", check: batch["spot_check"] %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">Spot checks of the deployed rows</h3>
+  <p class="text-sm text-gray-700 dark:text-gray-300">
+    The rollout re-judged its UUIDs after the seed-1395 selection run, so the deployed rows were scored again.
+    These checks cover the pinned label export. Published packages can have additional labels from release reviews.
+    The seed-1417 sample drew from packages with topical labels across batches and excluded previously sampled packages.
+  </p>
+  <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Spot checks of the deployed rows">
+    <table class="w-full border-collapse text-sm text-gray-800 dark:text-gray-200">
+      <caption class="sr-only">Spot checks of the deployed label rows</caption>
+      <%= render "label_check_head", first: "Rows checked" %>
+      <tbody>
+        <% data.fetch("batches").filter_map { |batch| [batch.fetch("id"), batch["deployed_rows_check"]] if batch["deployed_rows_check"] }.each do |id, check| %>
+          <tr class="border-b border-list-divider">
+            <th scope="row" class="p-3 align-top text-left font-medium"><%= id %></th>
+            <%= render "label_check_cells", check: check %>
+          </tr>
+        <% end %>
+        <% if (check = data["catalog_check"]) %>
+          <tr class="border-b border-list-divider">
+            <th scope="row" class="p-3 align-top text-left font-medium">
+              All batches
+              <span class="block font-normal text-gray-700 dark:text-gray-300">
+                <%= check.fetch("sample_by_batch").map { |id, count| "#{count} from #{id}" }.to_sentence %>
+              </span>
+            </th>
+            <%= render "label_check_cells", check: check %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-gray-700 dark:text-gray-300">
+    In the pinned label export, <strong class="font-semibold text-gray-900 dark:text-gray-100"><%= number_with_delimiter(catalog.fetch("no_public_description")) %></strong>
+    of <%= number_with_delimiter(catalog.fetch("uuids")) %> UUIDs had no public description.
+    Review kept no topical pair for them, so their package pages show no inferred topic:
+    <% reasons = { "no_supported_topical_pair" => "the public evidence supported no topical pair",
+                   "no_fitting_subcategory" => "the documented purpose has no subcategory in the current taxonomy" } %>
+    <%= catalog.fetch("no_public_description_causes").map { |cause, count| "#{number_with_delimiter(count)} because #{reasons.fetch(cause, cause.humanize(capitalize: false))}" }.to_sentence %>.
+    <%= render "label_receipt", receipt: catalog.fetch("receipt") %>
+  </p>
+</section>

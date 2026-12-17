@@ -579,7 +579,7 @@ class EvidencePassage < ApplicationRecord
       WITH stored AS MATERIALIZED (
         SELECT package_uuid, tree, locator->>'registry' AS registry, locator->>'version' AS version,
                count(*) AS passages
-        FROM evidence_passages
+        FROM (#{attributable.select(:package_uuid, :tree, :locator).to_sql}) AS visible
         GROUP BY 1, 2, 3, 4
       ), measured AS (
         SELECT release.package_id, sum(coalesce(stored.passages, 0)) AS passages
@@ -617,7 +617,7 @@ class EvidencePassage < ApplicationRecord
     normalized = query.downcase
     token = connection.quote(normalized)
     tsquery = "plainto_tsquery('english', #{token})"
-    vector = "to_tsvector('english', excerpt)"
+    vector = "excerpt_vector"
     stiff_vector = nil
     matches = "lower(symbol) = #{token}"
     owner_match = "false"
@@ -656,6 +656,8 @@ class EvidencePassage < ApplicationRecord
       owner_match = "(#{owner} AND (#{owner_entries} OR #{literal_match(qualified_name)}))"
       matches = spelling == query ? "(#{matches} OR #{owner_match})" : owner_match
     elsif normalized.match?(/\A(?:@[\p{L}_][\p{L}\p{N}_]*|[\p{L}_][\p{L}\p{N}_]*!)\z/)
+      # A declaration can call a macro or mutating function without defining it.
+      binding_match = matches
       matches = "(#{matches} OR #{literal_match(normalized)})"
     end
     prose = "#{vector} @@ #{tsquery}"
@@ -753,6 +755,8 @@ class EvidencePassage < ApplicationRecord
              WHEN #{owner_match} AND kind = 'declaration' THEN -2
              WHEN #{owner_match} AND kind = 'export' THEN -1
              WHEN #{owner_match} AND kind IN ('heading', 'paragraph') THEN 0
+             WHEN #{binding_match || "false"} AND kind = 'declaration' THEN 0
+             WHEN #{binding_match || "false"} THEN 0.5
              WHEN #{matches} AND kind = 'declaration' THEN 1
              WHEN #{matches} THEN 2
              WHEN #{direct_format_writer} AND kind = 'paragraph' THEN 3
@@ -785,24 +789,32 @@ class EvidencePassage < ApplicationRecord
     end
   end
 
-  def self.release_topic_passages(packages, terms)
-    release_scope(packages.except(:order), nil)
-      .where("to_tsvector('english', excerpt) @@ #{terms}")
+  scope :topic_matches, ->(terms) {
+    where("excerpt_vector @@ #{terms}")
       .where(kind: %w[paragraph example heading])
       .where("locator->>'path' ~ '(^docs/|^README)' AND locator->>'review_scope' IS DISTINCT FROM 'task'")
+  }
+
+  def self.release_topic_passages(packages, terms)
+    release_scope(packages.except(:order), nil).topic_matches(terms)
   end
 
   def self.release_phrase_candidates(query, packages)
     terms = "phraseto_tsquery('english', #{connection.quote(query)})"
-    score = "ts_rank_cd(to_tsvector('english', excerpt), #{terms}, 32)"
-    requests = "GREATEST(COALESCE(#{PackageDiscovery::DOWNLOADS}, 0), 0)"
-    current = release_topic_passages(packages, terms)
-      .joins("INNER JOIN packages ON packages.id = current_evidence_releases.package_id")
-    best = current.select(Arel.sql("DISTINCT ON (evidence_passages.package_uuid) evidence_passages.id, " \
-                                   "evidence_passages.package_uuid, #{score} AS phrase_score, " \
-                                   "(1 + log(1 + #{requests})) * #{score} AS weighted_score"))
+    score = "ts_rank_cd(excerpt_vector, #{terms}, 32)"
+    # Visibility and conflicts apply to a whole release coordinate. Keep its best
+    # passage before checking eligibility, then choose the best eligible release.
+    key = "package_uuid, tree, (locator->>'registry'), (locator->>'version')"
+    winners = topic_matches(terms)
+      .select(Arel.sql("DISTINCT ON (#{key}) id, package_uuid, tree, locator, #{score} AS phrase_score"))
+      .order(Arel.sql("#{key}, phrase_score DESC, id"))
+    best = release_scope(packages.except(:order), nil).from(winners, :evidence_passages)
+      .select(Arel.sql("DISTINCT ON (evidence_passages.package_uuid) evidence_passages.id, " \
+                       "evidence_passages.package_uuid, current_evidence_releases.package_id, phrase_score"))
       .order(Arel.sql("evidence_passages.package_uuid, phrase_score DESC, evidence_passages.id"))
-    from(best, :evidence_passages).order(Arel.sql("weighted_score DESC, package_uuid"))
+    requests = "GREATEST(COALESCE(#{PackageDiscovery::DOWNLOADS}, 0), 0)"
+    from(best, :evidence_passages).joins("INNER JOIN packages ON packages.id = evidence_passages.package_id")
+      .order(Arel.sql("(1 + log(1 + #{requests})) * phrase_score DESC, evidence_passages.package_uuid"))
   end
 
   def self.search_publisher_readmes(query, packages, uuids = nil, distinct_packages: false, exact_phrase: false)
@@ -811,7 +823,7 @@ class EvidencePassage < ApplicationRecord
 
     parser = exact_phrase ? "phraseto_tsquery" : "plainto_tsquery"
     terms = "#{parser}('english', #{connection.quote(normalized)})"
-    vector = "to_tsvector('english', excerpt)"
+    vector = "excerpt_vector"
     prose = "#{vector} @@ #{terms}"
     if normalized.match?(/\A[\p{L}][\p{L}\p{N}]*(?:_[\p{L}\p{N}]+)+\z/)
       literal = literal_match(normalized)
@@ -819,7 +831,14 @@ class EvidencePassage < ApplicationRecord
       priority = "(#{literal}) DESC, "
     end
     rows = publisher_readmes(packages.except(:select, :order, :limit, :offset))
-      .where("#{PUBLISHER_README_SEARCHABLE} AND #{prose}")
+      .where(PUBLISHER_README_SEARCHABLE)
+    # Keep phrase matching inside the text index scan before checking publisher
+    # coordinates. OFFSET 0 prevents PostgreSQL from flattening this subquery.
+    rows = if exact_phrase && distinct_packages
+      rows.from(where(prose).offset(0), :evidence_passages)
+    else
+      rows.where(prose)
+    end
     rows = rows.where(evidence_passages: { package_uuid: uuids }) if uuids
     score = "ts_rank_cd(#{vector}, #{terms}, 32)"
     return rows.order(Arel.sql("#{priority}#{score} DESC, evidence_passages.id")) unless distinct_packages
@@ -845,17 +864,21 @@ class EvidencePassage < ApplicationRecord
   def self.prefer_concrete_examples(passages, query)
     return passages unless query.match?(/\A[a-z]{2,20} [a-z]{2,20}\z/)
 
-    originals = where(id: passages.map(&:id)).select(:package_uuid, :tree, :locator, :excerpt, :kind)
+    originals = where(id: passages.map(&:id)).select(:package_uuid, :tree, :locator, :excerpt, :kind).offset(0)
     type = query.split.map(&:capitalize).join
     phrase = connection.quote("\\m#{query}\\M")
     identifier = connection.quote("\\m#{type}\\M")
-    replacements = joins(<<~SQL.squish)
+    # Filter by indexed terms before joining the owners. Keep the final word
+    # boundary checks and exact release coordinates for each replacement.
+    examples = where(kind: "example")
+      .where("excerpt_vector @@ (plainto_tsquery('english', ?) || plainto_tsquery('english', ?))", query, type)
+      .offset(0)
+    replacements = from(examples, :evidence_passages).joins(<<~SQL.squish)
       INNER JOIN (#{originals.to_sql}) original
         ON original.package_uuid = evidence_passages.package_uuid AND original.tree = evidence_passages.tree
        AND original.locator->>'registry' = evidence_passages.locator->>'registry'
        AND original.locator->>'version' = evidence_passages.locator->>'version'
     SQL
-      .where(kind: "example")
       .where("original.excerpt !~ #{identifier} AND (original.kind <> 'example' OR lower(original.excerpt) !~ #{phrase})")
       .where("length(evidence_passages.excerpt) >= 40 AND (evidence_passages.excerpt ~ #{identifier} OR lower(evidence_passages.excerpt) ~ #{phrase})")
       .select("DISTINCT ON (evidence_passages.package_uuid) evidence_passages.id, evidence_passages.package_uuid")

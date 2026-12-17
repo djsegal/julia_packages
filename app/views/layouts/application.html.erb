@@ -11,7 +11,7 @@
       @page_description = yield(:page_description)
 
       if @page_description.blank?
-          @page_description = "One stop shop for the Julia package ecosystem."
+          @page_description = "Find Julia packages, compare releases, and check compatibility with your Julia version."
       end
 
       if @page_title.blank?
@@ -22,7 +22,7 @@
     %>
 
     <title><%= used_title %></title>
-    <meta property="og:title" content="<%= @page_title.blank? ? site_name : ( @page_title + '.jl' ) %>">
+    <meta property="og:title" content="<%= yield(:share_title).presence || @page_title.presence || site_name %>">
     <meta property="og:site_name" content="<%= site_name %>">
 
     <meta name="description" content="<%= @page_description %>">
@@ -45,6 +45,10 @@
 
     <%= stylesheet_link_tag 'tailwind' %>
     <%= javascript_include_tag 'catalog' %>
+    <link rel="stylesheet" href="/jp-project.css">
+    <script src="/jp-project.js" defer></script>
+    <link rel="stylesheet" href="/jp-packages.css">
+    <script src="/jp-browse.js" defer></script>
     <%= yield :head %>
     <%= favicon_link_tag "catalog-icon.png", type: "image/png" %>
 
@@ -52,6 +56,7 @@
 
   <body class="bg-gray-50 text-gray-700 dark:bg-gray-950 dark:text-gray-100 <%= "catalog-legacy" unless controller_name.in?(%w[catalog categories packages trending]) %>">
 
+    <%= render "layouts/show_navbar", field_id: "catalog-search" unless content_for?(:catalog_navigation_rendered) %>
     <%= yield %>
 
     <%= render "layouts/catalog_footer" unless content_for?(:catalog_footer_rendered) %>

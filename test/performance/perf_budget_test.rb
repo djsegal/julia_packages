@@ -7,6 +7,10 @@ class PerfBudgetTest < ActiveSupport::TestCase
     assert_equal 19, PerfBudget.p95((1..20).to_a.reverse)
   end
 
+  test "warm time is judged on the median sample" do
+    assert_equal 60.0, PerfBudget.median([182.9, 59.9, 71.6, 60.0, 58.1])
+  end
+
   test "a snapshot etag revalidates the public response and never replays cookies" do
     previous_data = ENV["JULIAPACKAGES_DATA"]
     previous_cache = Rails.cache

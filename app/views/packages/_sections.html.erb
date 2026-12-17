@@ -1,0 +1,12 @@
+<nav class="jp-section-nav" data-package-sections aria-label="Package sections" data-turbolinks="false">
+  <% BrowserHelper::PACKAGE_SECTIONS.each do |id, label| %>
+    <% next if %w[dependencies dependee-heading].include?(id) && !dependencies %>
+    <% next if id == "versions" && @package.catalog_metadata.fetch("registrations", []).empty? %>
+    <% next if id == "activity" && !activity %>
+    <% if id == "publisher" %>
+      <%= link_to label, usr_path(@package.user), data: { publisher: true }, title: @package.user.display_name %>
+    <% else %>
+      <%= link_to label, "##{id}", data: { jump: id } %>
+    <% end %>
+  <% end %>
+</nav>

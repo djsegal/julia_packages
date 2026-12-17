@@ -3,12 +3,12 @@
 <% [visible, empty].each do |names| %>
   <% next if names.empty? %>
   <% links = capture do %>
-    <ul class="divide-y divide-list-divider">
+    <ul class="<%= "divide-y divide-list-divider" unless local_assigns[:sidebar] %>">
       <% names.each do |name| %>
         <li>
           <%= link_to cat_path(name.parameterize, filters), class: link_classes,
                       aria: { current: ("page" if name == @category&.name) } do %>
-            <span class="min-w-0 break-words"><%= name %></span>
+            <span class="min-w-0 text-balance break-words"><%= name %></span>
             <span class="ml-auto shrink-0 tabular-nums"><%= number_with_delimiter(@taxonomy_counts.fetch(name, 0)) %><span class="sr-only"> packages</span></span>
           <% end %>
         </li>

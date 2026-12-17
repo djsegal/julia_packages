@@ -11,7 +11,7 @@ class VisionHorizonChecksTest < ApplicationSystemTestCase
       File.write(File.join(root, "catalog-summary.json"), { observed_at: stamp, catalog_uuids: 1, registry_identities: 1,
         packages_by_host: { registered: { "github.com" => 1 }, unregistered: {} } }.to_json)
       visit packages_path
-      click_link "Catalog coverage"
+      within("footer") { click_link "Catalog coverage" }
       assert_current_path coverage_path
       assert_selector "h1", text: /coverage/i
       assert_selector "main time[datetime='#{stamp}']"
@@ -95,6 +95,10 @@ class VisionHorizonChecksTest < ApplicationSystemTestCase
         assert_equal date, html.at_css("#documentation-evidence time")[:datetime]
       else
         assert_nil html.at_css("#official-manual")
+      end
+      unless detail["build"]
+        labels = html.css("dt").map { |node| node.text.strip }
+        assert_empty labels & ["Local build", "Install check", "Precompile check", "Load check", "Test check"]
       end
       if package.registered?
         assert_includes html.at_css("#install-command").text, detail.fetch("install")

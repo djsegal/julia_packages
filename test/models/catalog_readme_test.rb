@@ -14,7 +14,7 @@ class CatalogReadmeTest < ActiveSupport::TestCase
                "repository" => repository, "forge" => forge, "readme" => evidence }
     package.update!(repository_url: forge["url"], description: forge["description"],
                     catalog_metadata: { "readme" => evidence }, search: "Example Pinned example lexicalbody")
-    package.readme.update!(revision: evidence["oid"], source_url: source)
+    package.readme.update!(revision: evidence["oid"], source_url: source, html: "<p>lexicalbody</p>", is_empty: false)
 
     Dir.mktmpdir do |dir|
       path = File.join(dir, "catalog.jsonl")
@@ -30,6 +30,10 @@ class CatalogReadmeTest < ActiveSupport::TestCase
       assert_equal "Example Pinned example", import.call(record.merge("readme" => evidence.merge("oid" => "c" * 40)))
       package.update!(search: "Example Pinned example lexicalbody")
       assert_equal "Example", import.call(record.merge("subdir" => "nested", "readme" => nil))
+      assert package.readme.reload.is_empty?
+      assert_nil package.readme.html
+      assert_nil package.readme.revision
+      assert_nil package.readme.source_url
     end
   end
 
@@ -54,6 +58,25 @@ class CatalogReadmeTest < ActiveSupport::TestCase
     assert_equal package.name, package.search
     assert package.readme.reload.is_empty?
     assert_equal repository, package.repository_url
+  end
+
+  test "install recipes skip empty and yanked registry releases while preserving legacy metadata" do
+    package = packages(:one)
+    general = { "registry" => { "name" => "General" }, "versions" => {} }
+    package.assign_attributes(registered: true, catalog_metadata: { "registrations" => [general], "latest_version" => "1.0" })
+    general = package.catalog_metadata["registrations"].first
+    build = { "version" => "1.0", "install" => true }
+    [{}, { "1.0" => { "yanked" => true, "git-tree-sha1" => "b" * 40 } }].each do |versions|
+      general["versions"] = versions
+      assert_nil package.install_command
+      assert_empty package.general_shortcut_commands
+      assert_nil package.verified_install_command(build)
+    end
+    general["versions"]["2.0"] = { "git-tree-sha1" => "c" * 40 }
+    assert_includes package.install_command, package.uuid
+    assert_nil package.verified_install_command(build)
+    general.delete("versions")
+    assert_includes package.verified_install_command(build), 'version=v"1.0"'
   end
 
   test "withholds a registry recipe when the selected archive declares a different UUID" do
@@ -140,6 +163,46 @@ class CatalogReadmeTest < ActiveSupport::TestCase
 
     assert_equal tests, package.reload.catalog_metadata["publisher_source_tests"]
     assert_equal review, package.catalog_metadata["description_review_status"]
+  end
+
+  test "rendered imports require current undisputed source and verified bytes" do
+    Rails.application.load_tasks unless Rake::Task.task_defined?("custom_seed:current_readmes")
+    task = Rake::Task["custom_seed:current_readmes"]
+    package = packages(:one)
+    repository = package.repository_url
+    source = "#{repository}/blob/#{'a' * 40}/README.md"
+    text = "Current README π"
+    oid = Digest::SHA1.hexdigest("blob #{text.bytesize}\0#{text}")
+    row = { repository: repository, source_url: source, revision: oid, text: text, html: "<p>#{text}</p>" }
+    pin = { "readme" => { "oid" => oid, "source" => source } }
+    old_data = ENV["JULIAPACKAGES_DATA"]
+    Dir.mktmpdir do |dir|
+      ENV["JULIAPACKAGES_DATA"] = dir
+      import = lambda do |record|
+        File.write(File.join(dir, "rendered-readmes.jsonl"), JSON.generate(record) + "\n")
+        capture_io { task.execute }.first
+      end
+      before = package.search
+      [{}, pin.merge("source_authority" => { "status" => "unresolved" }),
+       pin.merge("readme_source_conflict" => { "status" => "different_publisher_uuid" }),
+       pin.merge("label_review" => { "readme_conflict" => { "revision" => oid } })].each do |metadata|
+        package.update!(catalog_metadata: metadata)
+        assert_includes import.call(row), "Imported 0"
+      end
+      package.update!(catalog_metadata: pin)
+      [row.merge(text: "other"), row.merge(source_url: source.sub("aaa", "bbb")),
+       row.merge(revision: Digest::SHA1.hexdigest("blob 5\0other"), text: "other")].each do |record|
+        assert_includes import.call(record), "Imported 0"
+      end
+      assert_equal before, package.reload.search
+      package.readme.update!(revision: oid, source_url: source.sub("aaa", "bbb"))
+      assert_includes import.call(row), "Imported 1"
+      assert_equal source, package.reload.readme.source_url
+      assert_includes package.search, text
+      assert_includes import.call(row), "Imported 0"
+    end
+  ensure
+    ENV["JULIAPACKAGES_DATA"] = old_data
   end
 
   test "ordinary README rebuild restores checked lexical text once and honors conflicts and empty blobs" do
